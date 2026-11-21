@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igTreeGridUpdating widget. The widget is pluggable to the element where the treegrid is instantiated and the actual igTreeGrid object doesn"t know about this
 		The treegrid updating widget just attaches its functionality to the treegrid
@@ -124,7 +123,7 @@
 			/* Classes applied to the container of Done and Cancel editing buttons. Default value is "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus" */
 			addChildIcon: "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus"
 		},
-		changeLocale:function() {
+		changeLocale: function() {
 			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridupdating#options:language)
 			Note that this method is for rare scenarios, see [language](ui.igtreegridupdating#options:language) or [locale](ui.igtreegridupdating#options:locale) option setter
 			```
@@ -629,8 +628,8 @@
 					we need to add position top of the row"s container */
 					v = go.virtualization || go.rowVirtualization || go.columnVirtualization;
 					scrContainer = v ?
-						this.grid._vdisplaycontainer()
-						: this.grid.scrollContainer();
+						this.grid._vdisplaycontainer() :
+						this.grid.scrollContainer();
 					if (scrContainer.length) {
 						offset = scrContainer.igPosition().top;
 					}

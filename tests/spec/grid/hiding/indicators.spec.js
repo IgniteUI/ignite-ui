@@ -9,7 +9,7 @@ import {
     showFromDropDown,
 } from './hiding.js';
 
-const $ = await loadIgnite({ modules: ['igGridHiding'] });
+await loadIgnite({ modules: ['igGridHiding'] });
 
 describe('igGridHiding hidden-column indicators', () => {
     it('leaves out the initially hidden columns and marks where the one that can be shown was', async () => {

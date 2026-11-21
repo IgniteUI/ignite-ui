@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.de = $.ig.locale.de || {};
@@ -71,7 +70,7 @@
 		editOccurrenceDialogTitle: "Serienelement bearbeiten",
 		editSeriesDialogTitle: "Serie bearbeiten",
 		editSeriesButtonText: "Terminserie bearbeiten"
-	}
+	};
     $.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.de.SchedulerLocale;
 	return $.ig.locale.de;
 }));// REMOVE_FROM_COMBINED_FILES

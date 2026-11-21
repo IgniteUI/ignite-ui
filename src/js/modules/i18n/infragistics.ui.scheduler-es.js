@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.es = $.ig.locale.es || {};
@@ -71,7 +70,7 @@
 		editOccurrenceDialogTitle: "Editar repetición",
 		editSeriesDialogTitle: "Editar serie",
 		editSeriesButtonText: "Editar elemento periódico"
-	}
+	};
 	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale.es.SchedulerLocale;
 	return $.ig.locale.es;
 }));// REMOVE_FROM_COMBINED_FILES

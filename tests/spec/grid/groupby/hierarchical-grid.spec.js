@@ -6,7 +6,7 @@ import { click, clickExactly, hover, loadIgnite } from '#harness';
 import { childGrid, clickExpander, createHierarchicalGrid, parentRow } from '../hierarchical/hierarchy.js';
 import { customerColumns, customerLayouts, customers } from './data.js';
 import { clickLabel, groupByArea } from './group-by-area.js';
-import { applyGroupByDialog, groupByDialog, openGroupByDialog, selectLayout } from './group-by-dialog.js';
+import { applyGroupByDialog, openGroupByDialog, selectLayout } from './group-by-dialog.js';
 import { bodyRows, cellOf, groupRows, groupRowText } from './group-rows.js';
 
 await loadIgnite({

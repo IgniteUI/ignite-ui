@@ -9,15 +9,15 @@ let current;
  * Prepare bundles for each localization
  */
 function buildLocaleBundles() {
-    var locales = ["bg", "cs", "da", "de", "en", "es", "fr", "hu", "it", "ja", "nb", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "zh-Hans", "zh-Hant"],
+    var locales = ['bg', 'cs', 'da', 'de', 'en', 'es', 'fr', 'hu', 'it', 'ja', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'tr', 'zh-Hans', 'zh-Hant'],
         newFiles = {}, i;
 
     for (i = 0; i < locales.length; i++) {
-        newFiles["./dist/RELEASE/en/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/en/js/modules/i18n/*-" + locales[i] + ".js";
-        newFiles["./dist/RELEASE/ja/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/ja/js/modules/i18n/*-" + locales[i] + ".js";
-        newFiles["./dist/TRIAL/en/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/en/js/modules/i18n/*-" + locales[i] + ".js";
-        newFiles["./dist/TRIAL/ja/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/TRIAL/ja/js/modules/i18n/*-" + locales[i] + ".js";
-        newFiles["./dist/RELEASE/debug/js/i18n/infragistics-" + locales[i] + ".js"] = "./dist/RELEASE/debug/js/modules/i18n/*-" + locales[i] + ".js";
+        newFiles['./dist/RELEASE/en/js/i18n/infragistics-' + locales[i] + '.js'] = './dist/RELEASE/en/js/modules/i18n/*-' + locales[i] + '.js';
+        newFiles['./dist/RELEASE/ja/js/i18n/infragistics-' + locales[i] + '.js'] = './dist/RELEASE/ja/js/modules/i18n/*-' + locales[i] + '.js';
+        newFiles['./dist/TRIAL/en/js/i18n/infragistics-' + locales[i] + '.js'] = './dist/TRIAL/en/js/modules/i18n/*-' + locales[i] + '.js';
+        newFiles['./dist/TRIAL/ja/js/i18n/infragistics-' + locales[i] + '.js'] = './dist/TRIAL/ja/js/modules/i18n/*-' + locales[i] + '.js';
+        newFiles['./dist/RELEASE/debug/js/i18n/infragistics-' + locales[i] + '.js'] = './dist/RELEASE/debug/js/modules/i18n/*-' + locales[i] + '.js';
     }
     return newFiles;
 }
@@ -48,13 +48,13 @@ function coreBundle(rootPath, locale, trial) {
         `${rootPath}/js/modules/infragistics.ext_text.js`,
         `${rootPath}/js/modules/infragistics.ext_io.js`,
         `${rootPath}/js/modules/infragistics.ext_xml.js`,
-        `${rootPath}/js/modules/infragistics.ext_web.js`
+        `${rootPath}/js/modules/infragistics.ext_web.js`,
     ];
-    if (locale === "ja") {
+    if (locale === 'ja') {
         files.push(`${rootPath}/js/modules/i18n/regional/infragistics.ui.regional-ja.js`);
     }
     if (trial) {
-        files.push(`./Source/ClientUI/js/modules/licensing.js`)
+        files.push('./Source/ClientUI/js/modules/licensing.js');
     }
 
     return files;
@@ -126,11 +126,11 @@ function lobBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.treegrid.updating.js`,
         `${rootPath}/js/modules/infragistics.ui.treegrid.rowselectors.js`,
         `${rootPath}/js/modules/infragistics.ui.treegrid.columnmoving.js`,
-        `${rootPath}/js/modules/infragistics.ui.treegrid.resizing.js`
+        `${rootPath}/js/modules/infragistics.ui.treegrid.resizing.js`,
     ];
 
     if (trial) {
-        files.push(`./Source/ClientUI/js/modules/licensing.js`)
+        files.push('./Source/ClientUI/js/modules/licensing.js');
     }
 
     return files;
@@ -190,7 +190,7 @@ function dvBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.shapechart.js`,
         `${rootPath}/js/modules/infragistics.dvcommonwidget.js`,
         `${rootPath}/js/modules/infragistics.ui.basechart.js`,
-		`${rootPath}/js/modules/infragistics.zoomslider_core.js`,
+        `${rootPath}/js/modules/infragistics.zoomslider_core.js`,
         `${rootPath}/js/modules/infragistics.financialchart.js`,
         `${rootPath}/js/modules/infragistics.ui.chartlegend.js`,
         `${rootPath}/js/modules/infragistics.ui.datalegend.js`,
@@ -198,7 +198,7 @@ function dvBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.categorychart.js`,
         `${rootPath}/js/modules/infragistics.ui.doughnutchart.js`,
         `${rootPath}/js/modules/infragistics.ui.funnelchart.js`,
-		`${rootPath}/js/modules/infragistics.ui.zoomslider.js`,
+        `${rootPath}/js/modules/infragistics.ui.zoomslider.js`,
         `${rootPath}/js/modules/infragistics.ui.financialchart.js`,
         `${rootPath}/js/modules/infragistics.ui.radialgauge.js`,
         `${rootPath}/js/modules/infragistics.ui.radialmenu.js`,
@@ -208,11 +208,11 @@ function dvBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.sparkline.js`,
         `${rootPath}/js/modules/infragistics.ui.qrcodebarcode.js`,
         `${rootPath}/js/modules/infragistics.ui.shapechart.js`,
-        `${rootPath}/js/modules/infragistics.ui.zoombar.js`
+        `${rootPath}/js/modules/infragistics.ui.zoombar.js`,
     ];
 
     if (trial) {
-        files.push(`./Source/ClientUI/js/modules/licensing.js`)
+        files.push('./Source/ClientUI/js/modules/licensing.js');
     }
 
     return files;
@@ -237,11 +237,11 @@ function excelBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.undo.js`,
         `${rootPath}/js/modules/infragistics.dv_core.js`,
         `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
-        `${rootPath}/js/modules/infragistics.dv_interactivity.js`
+        `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
     ];
 
     if (trial) {
-        files.push(`./Source/ClientUI/js/modules/licensing.js`)
+        files.push('./Source/ClientUI/js/modules/licensing.js');
     }
 
     return files;
@@ -255,11 +255,11 @@ function excelBundle(rootPath, trial) {
 function spreadsheetBundle(rootPath, trial) {
     var files = [
         `${rootPath}/js/modules/infragistics.spreadsheet.js`,
-        `${rootPath}/js/modules/infragistics.ui.spreadsheet.js`
+        `${rootPath}/js/modules/infragistics.ui.spreadsheet.js`,
     ];
 
     if (trial) {
-        files.push(`./Source/ClientUI/js/modules/licensing.js`)
+        files.push('./Source/ClientUI/js/modules/licensing.js');
     }
 
     return files;
@@ -279,11 +279,11 @@ function schedulerBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.dv_visualdata.js`,
         `${rootPath}/js/modules/infragistics.scheduler.core.js`,
         `${rootPath}/js/modules/infragistics.ui.scheduler.core.js`,
-        `${rootPath}/js/modules/infragistics.ui.scheduler.js`
+        `${rootPath}/js/modules/infragistics.ui.scheduler.js`,
     ];
 
     if (trial) {
-        files.push(`./Source/ClientUI/js/modules/licensing.js`)
+        files.push('./Source/ClientUI/js/modules/licensing.js');
     }
 
     return files;
@@ -294,16 +294,16 @@ function schedulerBundle(rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
-function allModuleTrialFiles(rootPath, trial) {
-    var files = expand(rootPath + "/*.js"),
+function allModuleTrialFiles(rootPath) {
+    var files = expand(rootPath + '/*.js'),
         pairs = {};
 
-    files = files.concat(expand(rootPath + "/../infragistics.loader.js"));
+    files = files.concat(expand(rootPath + '/../infragistics.loader.js'));
     for (var i = 0; i < files.length; i++) {
-        if (files[i].indexOf("licensing") === -1) {
+        if (files[i].indexOf('licensing') === -1) {
             pairs[files[i]] = [
                 files[i],
-                `./Source/ClientUI/js/modules/licensing.js`
+                './Source/ClientUI/js/modules/licensing.js',
             ];
         }
     }
@@ -316,14 +316,14 @@ function allModuleTrialFiles(rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  */
 function allCSSTrialFiles(rootPath) {
-    var files = expand(rootPath + "/*.css"),
+    var files = expand(rootPath + '/*.css'),
         pairs = {};
 
     for (var i = 0; i < files.length; i++) {
-        if (files[i].indexOf("licensing") === -1) {
+        if (files[i].indexOf('licensing') === -1) {
             pairs[files[i]] = [
                 files[i],
-                `./node_modules/ignite-ui/src/css/structure/modules/licensing.css`
+                './node_modules/ignite-ui/src/css/structure/modules/licensing.css',
             ];
         }
     }
@@ -337,30 +337,30 @@ function allCSSTrialFiles(rootPath) {
  */
 function buildLocaleMergePairs(locale, rootPath) {
     var pairs = {}, i,
-        modulePath = rootPath + locale + "/js/modules/",
-        i18nPath = modulePath + "i18n/",
-        srcPath = rootPath + locale + "/js/modules/i18n/",
-        fileName = "",
-        localeFiles = expand(srcPath + "*-" + locale + ".js");
+        modulePath = rootPath + locale + '/js/modules/',
+        i18nPath = modulePath + 'i18n/',
+        srcPath = rootPath + locale + '/js/modules/i18n/',
+        fileName,
+        localeFiles = expand(srcPath + '*-' + locale + '.js');
 
     for (i = 0; i < localeFiles.length; i++) {
-        fileName = localeFiles[i].split("/").pop();
-        if (fileName === "infragistics.shared-" + locale + ".js") {
+        fileName = localeFiles[i].split('/').pop();
+        if (fileName === 'infragistics.shared-' + locale + '.js') {
             // shared resource file doesn't have "ui" in it.
-            pairs[modulePath + "infragistics.ui.shared.js"] = [
+            pairs[modulePath + 'infragistics.ui.shared.js'] = [
                 i18nPath + fileName,
-                modulePath + "infragistics.ui.shared.js"
+                modulePath + 'infragistics.ui.shared.js',
             ];
         } else if (fileName === `infragistics.ui.grid-${locale}.js`) {
             // grid framework locale
-            pairs[modulePath + "infragistics.ui.grid.framework.js"] = [
+            pairs[modulePath + 'infragistics.ui.grid.framework.js'] = [
                 i18nPath + fileName,
-                modulePath + "infragistics.ui.grid.framework.js"
+                modulePath + 'infragistics.ui.grid.framework.js',
             ];
         } else {
-            pairs[modulePath + fileName.replace("-" + locale, "")] = [
+            pairs[modulePath + fileName.replace('-' + locale, '')] = [
                 i18nPath + fileName,
-                modulePath + fileName.replace("-" + locale, "")
+                modulePath + fileName.replace('-' + locale, ''),
             ];
         }
     }
@@ -381,32 +381,32 @@ function processLocaleFiles(config, locale) {
             var pairName = pairNameFromLocale(filepath, locale);
             if (files[pairName]) {
                 //save the bit of locale required and drop the file
-                files[pairName].locale = replaceAMDWraps(src, "", true);
-                return "";
+                files[pairName].locale = replaceAMDWraps(src, '', true);
+                return '';
             }
         } else if (files[filepath].locale) {
-            src = appendAfterAMDWraps(src, "<%= locale %>");
-            src = src.split("<%= locale %>").join(files[filepath].locale);
+            src = appendAfterAMDWraps(src, '<%= locale %>');
+            src = src.split('<%= locale %>').join(files[filepath].locale);
             return src;
         }
         // fail miserably
-        console.log("failed to find match/locale!", filepath);
+        console.log('failed to find match/locale!', filepath);
         return src;
     };
 }
 
 /**
- * Gets target file of locale 
+ * Gets target file of locale
  * @param {string} path Path of locale file
  * @param {string} locale Path of locale file
  */
 function pairNameFromLocale(path, locale) {
-    if (path.indexOf("/infragistics.shared") !== -1) {
-        path = path.replace("infragistics.shared", "infragistics.ui.shared");
-    } else if (path.indexOf("/infragistics.ui.grid-") !== -1) {
-        path = path.replace("infragistics.ui.grid", "infragistics.ui.grid.framework")
+    if (path.indexOf('/infragistics.shared') !== -1) {
+        path = path.replace('infragistics.shared', 'infragistics.ui.shared');
+    } else if (path.indexOf('/infragistics.ui.grid-') !== -1) {
+        path = path.replace('infragistics.ui.grid', 'infragistics.ui.grid.framework');
     }
-    return path.replace("i18n/", "").replace("-" + locale, "");
+    return path.replace('i18n/', '').replace('-' + locale, '');
 }
 
 /**
@@ -437,7 +437,7 @@ function processForBundling(src, filepath, skipLineRemove) {
  * @param {*} src Text to process
  */
 function removeStrictStatements(src) {
-    src = src.replace(/\"use strict\";\r?\n|\r/g, '');
+    src = src.replace(/"use strict";\r?\n|\r/g, '');
     return src;
 }
 
@@ -452,7 +452,7 @@ function removeStrictStatements(src) {
  */
 function replaceAMDWraps(src, filepath, skipLineRemove) {
     src = src.replace(/\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{/g, '(function ($1) {');
-    src = src.replace(/\}\)\)\;\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '})($);');
+    src = src.replace(/\}\)\);\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '})($);');
     if (!skipLineRemove) {
         src = src.replace(/.*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '');
     }
@@ -465,21 +465,21 @@ function replaceAMDWraps(src, filepath, skipLineRemove) {
  */
 export function createBundleConfig() {
     const config = {
-    concat: {
-        locale: {
-            files: buildLocaleBundles()
-        },
-        controls: {
-            files: buildLocaleMergePairs("en", "./dist/RELEASE/"),
-            options: {
+        concat: {
+            locale: {
+                files: buildLocaleBundles(),
+            },
+            controls: {
+                files: buildLocaleMergePairs('en', './dist/RELEASE/'),
+                options: {
                 // Process locale pairs
-                process: processLocaleFiles("controls", "en")
-            }
-        },
-        core: {
-            options: {
+                    process: processLocaleFiles('controls', 'en'),
+                },
+            },
+            core: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){' + '\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -498,17 +498,17 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/en/js/infragistics.core.js',
+                src: coreBundle('./dist/RELEASE/debug', 'en'),
             },
-            dest: "./dist/RELEASE/en/js/infragistics.core.js",
-            src: coreBundle("./dist/RELEASE/debug", "en")
-        },
-        lob: {
-            options: {
+            lob: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
                 // Replace all "use strict"; statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -533,16 +533,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});',
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/en/js/infragistics.lob.js',
+                src: lobBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/en/js/infragistics.lob.js",
-            src: lobBundle("./dist/RELEASE/debug")
-        },
-        dv: {
-            options: {
+            dv: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -567,16 +567,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/en/js/infragistics.dv.js',
+                src: dvBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/en/js/infragistics.dv.js",
-            src: dvBundle("./dist/RELEASE/debug")
-        },
-        excel: {
-            options: {
+            excel: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -589,16 +589,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/en/js/infragistics.excel-bundled.js',
+                src: excelBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/en/js/infragistics.excel-bundled.js",
-            src: excelBundle("./dist/RELEASE/debug")
-        },
-        spreadsheet: {
-            options: {
+            spreadsheet: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -612,16 +612,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/en/js/infragistics.spreadsheet-bundled.js',
+                src: spreadsheetBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/en/js/infragistics.spreadsheet-bundled.js",
-            src: spreadsheetBundle("./dist/RELEASE/debug")
-        },
-        scheduler: {
-            options: {
+            scheduler: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -634,23 +634,23 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/en/js/infragistics.scheduler-bundled.js',
+                src: schedulerBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/en/js/infragistics.scheduler-bundled.js",
-            src: schedulerBundle("./dist/RELEASE/debug")
-        },
-        controlsja: {
-            files: buildLocaleMergePairs("ja", "./dist/RELEASE/"),
-            options: {
+            controlsja: {
+                files: buildLocaleMergePairs('ja', './dist/RELEASE/'),
+                options: {
                 // Process locale pairs
-                process: processLocaleFiles("controlsja", "ja")
-            }
-        },
-        coreja: {
-            options: {
+                    process: processLocaleFiles('controlsja', 'ja'),
+                },
+            },
+            coreja: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){' + '\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -669,16 +669,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/ja/js/infragistics.core.js',
+                src: coreBundle('./dist/RELEASE/debug', 'ja'),
             },
-            dest: "./dist/RELEASE/ja/js/infragistics.core.js",
-            src: coreBundle("./dist/RELEASE/debug", "ja")
-        },
-        lobja: {
-            options: {
+            lobja: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -703,16 +703,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/ja/js/infragistics.lob.js',
+                src: lobBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/ja/js/infragistics.lob.js",
-            src: lobBundle("./dist/RELEASE/debug")
-        },
-        dvja: {
-            options: {
+            dvja: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -737,16 +737,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/ja/js/infragistics.dv.js',
+                src: dvBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/ja/js/infragistics.dv.js",
-            src: dvBundle("./dist/RELEASE/debug")
-        },
-        excelja: {
-            options: {
+            excelja: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -759,16 +759,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/ja/js/infragistics.excel-bundled.js',
+                src: excelBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/ja/js/infragistics.excel-bundled.js",
-            src: excelBundle("./dist/RELEASE/debug")
-        },
-        spreadsheetja: {
-            options: {
+            spreadsheetja: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -782,16 +782,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/ja/js/infragistics.spreadsheet-bundled.js',
+                src: spreadsheetBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/ja/js/infragistics.spreadsheet-bundled.js",
-            src: spreadsheetBundle("./dist/RELEASE/debug")
-        },
-        schedulerja: {
-            options: {
+            schedulerja: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -804,26 +804,26 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/RELEASE/ja/js/infragistics.scheduler-bundled.js',
+                src: schedulerBundle('./dist/RELEASE/debug'),
             },
-            dest: "./dist/RELEASE/ja/js/infragistics.scheduler-bundled.js",
-            src: schedulerBundle("./dist/RELEASE/debug")
-        },
-        controlsTrialLocale: {
-            files: buildLocaleMergePairs("en", "./dist/TRIAL/"),
-            options: {
+            controlsTrialLocale: {
+                files: buildLocaleMergePairs('en', './dist/TRIAL/'),
+                options: {
                 // Process locale pairs
-                process: processLocaleFiles("controlsTrialLocale", "en")
-            }
-        },
-        controlsTrialEn: {
-            files: allModuleTrialFiles("./dist/TRIAL/en/js/modules")
-        },
-        coretrialen: {
-            options: {
+                    process: processLocaleFiles('controlsTrialLocale', 'en'),
+                },
+            },
+            controlsTrialEn: {
+                files: allModuleTrialFiles('./dist/TRIAL/en/js/modules'),
+            },
+            coretrialen: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){' + '\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -842,16 +842,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/en/js/infragistics.core.js',
+                src: coreBundle('./dist/RELEASE/debug', 'en', true),
             },
-            dest: "./dist/TRIAL/en/js/infragistics.core.js",
-            src: coreBundle("./dist/RELEASE/debug", "en", true)
-        },
-        lobtrialen: {
-            options: {
+            lobtrialen: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -876,16 +876,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/en/js/infragistics.lob.js',
+                src: lobBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/en/js/infragistics.lob.js",
-            src: lobBundle("./dist/RELEASE/debug", true)
-        },
-        dvtrialen: {
-            options: {
+            dvtrialen: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -910,16 +910,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/en/js/infragistics.dv.js',
+                src: dvBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/en/js/infragistics.dv.js",
-            src: dvBundle("./dist/RELEASE/debug", true)
-        },
-        excelTrialEn: {
-            options: {
+            excelTrialEn: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -932,16 +932,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/en/js/infragistics.excel-bundled.js',
+                src: excelBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/en/js/infragistics.excel-bundled.js",
-            src: excelBundle("./dist/RELEASE/debug", true)
-        },
-        spreadsheetTrialEn: {
-            options: {
+            spreadsheetTrialEn: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -955,16 +955,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/en/js/infragistics.spreadsheet-bundled.js',
+                src: spreadsheetBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/en/js/infragistics.spreadsheet-bundled.js",
-            src: spreadsheetBundle("./dist/RELEASE/debug", true)
-        },
-        schedulerTrialEn: {
-            options: {
+            schedulerTrialEn: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -977,26 +977,26 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/en/js/infragistics.scheduler-bundled.js',
+                src: schedulerBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/en/js/infragistics.scheduler-bundled.js",
-            src: schedulerBundle("./dist/RELEASE/debug", true)
-        },
-        controlsTrialJaLocale: {
-            files: buildLocaleMergePairs("ja", "./dist/TRIAL/"),
-            options: {
+            controlsTrialJaLocale: {
+                files: buildLocaleMergePairs('ja', './dist/TRIAL/'),
+                options: {
                 // Process locale pairs
-                process: processLocaleFiles("controlsTrialJaLocale", "ja")
-            }
-        },
-        controlsTrialJa: {
-            files: allModuleTrialFiles("./dist/TRIAL/ja/js/modules")
-        },
-        coreTrialJa: {
-            options: {
+                    process: processLocaleFiles('controlsTrialJaLocale', 'ja'),
+                },
+            },
+            controlsTrialJa: {
+                files: allModuleTrialFiles('./dist/TRIAL/ja/js/modules'),
+            },
+            coreTrialJa: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){' + '\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -1015,16 +1015,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/ja/js/infragistics.core.js',
+                src: coreBundle('./dist/RELEASE/debug', 'ja', true),
             },
-            dest: "./dist/TRIAL/ja/js/infragistics.core.js",
-            src: coreBundle("./dist/RELEASE/debug", "ja", true)
-        },
-        lobTrialJa: {
-            options: {
+            lobTrialJa: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -1049,16 +1049,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/ja/js/infragistics.lob.js',
+                src: lobBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/ja/js/infragistics.lob.js",
-            src: lobBundle("./dist/RELEASE/debug", true)
-        },
-        dvTrialJa: {
-            options: {
+            dvTrialJa: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -1083,16 +1083,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/ja/js/infragistics.dv.js',
+                src: dvBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/ja/js/infragistics.dv.js",
-            src: dvBundle("./dist/RELEASE/debug", true)
-        },
-        excelTrialJa: {
-            options: {
+            excelTrialJa: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -1105,16 +1105,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/ja/js/infragistics.excel-bundled.js',
+                src: excelBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/ja/js/infragistics.excel-bundled.js",
-            src: excelBundle("./dist/RELEASE/debug", true)
-        },
-        spreadsheetTrialJa: {
-            options: {
+            spreadsheetTrialJa: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -1128,16 +1128,16 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/ja/js/infragistics.spreadsheet-bundled.js',
+                src: spreadsheetBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/ja/js/infragistics.spreadsheet-bundled.js",
-            src: spreadsheetBundle("./dist/RELEASE/debug", true)
-        },
-        schedulerTrialJa: {
-            options: {
+            schedulerTrialJa: {
+                options: {
                 // Replace all AMD define statements with a single one at the top
-                banner: '"use strict";\n' +
+                    banner: '"use strict";\n' +
                     '(function(factory){\n' +
                     '	if(typeof define==="function"&&define.amd){\n' +
                     '		define([\n' +
@@ -1150,17 +1150,17 @@ export function createBundleConfig() {
                     '		factory(jQuery)\n' +
                     '	}\n' +
                     '})(function($){\n',
-                process: processForBundling,
-                footer: '});'
+                    process: processForBundling,
+                    footer: '});',
+                },
+                dest: './dist/TRIAL/ja/js/infragistics.scheduler-bundled.js',
+                src: schedulerBundle('./dist/RELEASE/debug', true),
             },
-            dest: "./dist/TRIAL/ja/js/infragistics.scheduler-bundled.js",
-            src: schedulerBundle("./dist/RELEASE/debug", true)
-        }
-    },
-    cssmin: {
-        trialModules: allCSSTrialFiles("./dist/TRIAL/*/css/structure/modules")
-    }
-};
+        },
+        cssmin: {
+            trialModules: allCSSTrialFiles('./dist/TRIAL/*/css/structure/modules'),
+        },
+    };
     current = config;
     return config;
 }

@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ja = $.ig.locale.ja || {};
@@ -53,7 +51,7 @@
 		multiRowLayoutHidingNotSupported: "複数行レイアウトは非表示の列をサポートしません。非表示の列を列定義から削除してください。",
 		scrollableGridAreaNotVisible: "固定ヘッダーおよび固定フッター領域は利用可能なグリッドの高さより大きくなります。スクロール可能な領域が表示されていません。グリッドの高さをより大きく設定してください。",
 		featureNotSupportedWithMRL: "{featureName} は複数行レイアウトでサポートされません。機能リストから機能を削除してください。",
-		editorTypeCannotBeDetermined: '更新操作には異なる構成が必要です。グリッドの primaryKey オプションを構成してください。'
+		editorTypeCannotBeDetermined: "更新操作には異なる構成が必要です。グリッドの primaryKey オプションを構成してください。"
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -173,15 +171,15 @@
 				modalDialogCaptionButtonAsc: "降順に並べ替え",
 				modalDialogCaptionButtonUngroup: "グループ化解除",
 				modalDialogGroupByButtonText: "グループ化",
-				modalDialogCaptionText: 'グループ化に追加する',
-				modalDialogDropDownLabel: '表示: ',
-				modalDialogClearAllButtonLabel: 'すべてクリア',
-				modalDialogRootLevelHierarchicalGrid: 'ルート',
+				modalDialogCaptionText: "グループ化に追加する",
+				modalDialogDropDownLabel: "表示: ",
+				modalDialogClearAllButtonLabel: "すべてクリア",
+				modalDialogRootLevelHierarchicalGrid: "ルート",
 				modalDialogDropDownButtonCaption: "表示／非表示",
-				modalDialogButtonApplyText: '適用',
-				modalDialogButtonCancelText: 'キャンセル',
+				modalDialogButtonApplyText: "適用",
+				modalDialogButtonCancelText: "キャンセル",
 				fixedVirualizationNotSupported: 'GroupBy に他の仮想化設定を使用してください。virtualizationMode は "continuous" に設定してください。',
-				summaryRowTitle: 'グループ化された集計行',
+				summaryRowTitle: "グループ化された集計行",
 				summaryIconTitle: "{0}: {1} の集計"
 		};
 
@@ -201,8 +199,8 @@
 				columnChooserShowText: "非表示",
 				columnChooserHideText: "表示",
 				columnChooserResetButtonLabel: "リセット",
-				columnChooserButtonApplyText: '適用',
-				columnChooserButtonCancelText: 'キャンセル'
+				columnChooserButtonApplyText: "適用",
+				columnChooserButtonCancelText: "キャンセル"
 		};
 
 		$.ig.GridResizing = $.ig.GridResizing || {};
@@ -219,6 +217,7 @@
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				pageSizeDropDownLabel: "表示: ",
 				pageSizeDropDownTrailingLabel: "レコード",
+
 				//pageSizeDropDownTemplate: "${dropdown} レコードの表示",
 				nextPageLabelText: "次へ",
 				prevPageLabelText: "前へ",
@@ -226,6 +225,7 @@
 				lastPageLabelText: "",
 				currentPageDropDownLeadingLabel: "ページ",
 				currentPageDropDownTrailingLabel: " / ${count}",
+
 				//currentPageDropDownTemplate: "ページ ${dropdown} / ${count}",
 				currentPageDropDownTooltip: "ページ インデックスの選択",
 				pageSizeDropDownTooltip: "ページのレコード数の選択",
@@ -263,22 +263,23 @@
 
 		$.ig.locale.ja.GridSorting = {
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-				sortedColumnTooltip: '${direction}で並べ替え済み',
-				unsortedColumnTooltip: '列の並べ替え',
-				ascending: '昇順',
-				descending: '降順',
-				modalDialogSortByButtonText: '並べ替える',
+				sortedColumnTooltip: "${direction}で並べ替え済み",
+				unsortedColumnTooltip: "列の並べ替え",
+				ascending: "昇順",
+				descending: "降順",
+				modalDialogSortByButtonText: "並べ替える",
 				modalDialogResetButton: "リセット",
 				modalDialogCaptionButtonDesc: "クリックして降順に並べ替える",
 				modalDialogCaptionButtonAsc: "クリックして昇順に並べ替える",
 				modalDialogCaptionButtonUnsort: "クリックして並べ替えを解除する",
 				featureChooserText: "並べ替え",
 				modalDialogCaptionText: "複数列の並べ替え",
-				modalDialogButtonApplyText: '適用',
-				modalDialogButtonCancelText: 'キャンセル',
-				sortingHiddenColumnNotSupport: '指定した列が非表示のため並べ替えできません。並べ替えの前に showColumn() メソッドを使用してください。',
-				featureChooserSortAsc: '昇順',
-				featureChooserSortDesc: '降順'
+				modalDialogButtonApplyText: "適用",
+				modalDialogButtonCancelText: "キャンセル",
+				sortingHiddenColumnNotSupport: "指定した列が非表示のため並べ替えできません。並べ替えの前に showColumn() メソッドを使用してください。",
+				featureChooserSortAsc: "昇順",
+				featureChooserSortDesc: "降順"
+
 				//modalDialogButtonSlideCaption: "クリックして並べ替えた列の表示状態を切り替える"
 		};
 
@@ -288,16 +289,16 @@
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
 				featureChooserText: "集計非表示",
 				featureChooserTextHide: "集計の表示",
-				dialogButtonOKText: 'OK',
-				dialogButtonCancelText: 'キャンセル',
-				emptyCellText: '',
-				summariesHeaderButtonTooltip: '集計の表示/非表示',
-				defaultSummaryRowDisplayLabelCount: 'カウント',
-				defaultSummaryRowDisplayLabelMin: '最小値',
-				defaultSummaryRowDisplayLabelMax: '最大値',
-				defaultSummaryRowDisplayLabelSum: '合計',
-				defaultSummaryRowDisplayLabelAvg: '平均',
-				defaultSummaryRowDisplayLabelCustom: 'カスタム',
+				dialogButtonOKText: "OK",
+				dialogButtonCancelText: "キャンセル",
+				emptyCellText: "",
+				summariesHeaderButtonTooltip: "集計の表示/非表示",
+				defaultSummaryRowDisplayLabelCount: "カウント",
+				defaultSummaryRowDisplayLabelMin: "最小値",
+				defaultSummaryRowDisplayLabelMax: "最大値",
+				defaultSummaryRowDisplayLabelSum: "合計",
+				defaultSummaryRowDisplayLabelAvg: "平均",
+				defaultSummaryRowDisplayLabelCustom: "カスタム",
 				calculateSummaryColumnKeyNotSpecified: "列キーがありません。集計の計算に列キーを指定してください。",
 				featureChooserNotReferenced: "FeatureChooser への参照がありません。プロジェクトに infragistics.ui.grid.featurechooser.js を含めるか、結合スクリプト ファイルのいずれかを使用してください。"
 		};
@@ -306,37 +307,37 @@
 
 		$.ig.locale.ja.GridUpdating = {
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-				doneLabel: 'OK',
-				doneTooltip: '編集を終了して更新します',
-				cancelLabel: 'キャンセル',
-				cancelTooltip: '更新せずに編集を終了します',
-				addRowLabel: '新規行の追加',
-				addRowTooltip: '新しい行を追加',
-				deleteRowLabel: '行の削除',
-				deleteRowTooltip: '行の削除',
-				igTextEditorException: 'グリッドの文字列型の列を更新できません。最初に ui.igTextEditor を読み込んでください。',
-				igNumericEditorException: 'グリッドの数値型の列を更新できません。最初に ui.igNumericEditor を読み込んでください。',
-				igCheckboxEditorException: 'グリッドのチェックボックス型の列を更新できません。最初に ui.igCheckboxEditor を読み込んでください。',
-				igCurrencyEditorException: 'グリッドの通貨書式の数値型の列を更新できません。最初に ui.igCurrencyEditor を読み込んでください。',
-				igPercentEditorException: 'グリッドのパーセンテージ書式の数値型の列を更新できません。最初に ui.igPercentEditor を読み込んでください。',
-				igDateEditorException: 'グリッドの日付型の列を更新できません。最初に ui.igDateEditor を読み込んでください。',
-				igDatePickerException: 'グリッドの日付型の列を更新できません。最初に ui.igDatePicker を読み込んでください。',
-				igTimePickerException: 'グリッドの日付型の列を更新できません。最初に ui.igTimePicker を読み込んでください。',
-				igComboException: 'グリッドにコンボを使用できません。最初に ui.igCombo を読み込んでください。',
-				igRatingException: 'グリッドにエディターとして igRating を使用できません。最初に ui.igRating を読み込んでください。',
-				igValidatorException: 'igGridUpdating で定義されるオプションと検証をサポートできません。最初に ui.igValidator を読み込んでください。',
-				noPrimaryKeyException: '更新操作には異なる構成が必要です。グリッドの primaryKey オプションを構成してください。',
-				hiddenColumnValidationException: '非表示の列および有効にした検証の行を編集できません。行編集の前に showColumn() メソッドを使用するか列の検証を無効にしてください。',
-				dataDirtyException: 'グリッドに保留中のトランザクションがあるため、データの描画に影響する可能性があります。igGrid の autoCommit オプションを有効にするか、dataDirty イベントで false を返す処理をしてください。このイベントの処理中にオプションで commit() メソッドを呼び出すこともできます。',
-				recordOrPropertyNotFoundException: '指定したレコードまたはプロパティが見つかりませんでした。検索の条件を確認して必要に応じて調整してください。',
-				rowUpdatingNotSupportedWithColumnVirtualization: 'editModeを使用した更新：「行」は異なる設定が必要です。 列の仮想化を無効にする必要があります。',
-				rowEditDialogCaptionLabel: '行データの編集',
+				doneLabel: "OK",
+				doneTooltip: "編集を終了して更新します",
+				cancelLabel: "キャンセル",
+				cancelTooltip: "更新せずに編集を終了します",
+				addRowLabel: "新規行の追加",
+				addRowTooltip: "新しい行を追加",
+				deleteRowLabel: "行の削除",
+				deleteRowTooltip: "行の削除",
+				igTextEditorException: "グリッドの文字列型の列を更新できません。最初に ui.igTextEditor を読み込んでください。",
+				igNumericEditorException: "グリッドの数値型の列を更新できません。最初に ui.igNumericEditor を読み込んでください。",
+				igCheckboxEditorException: "グリッドのチェックボックス型の列を更新できません。最初に ui.igCheckboxEditor を読み込んでください。",
+				igCurrencyEditorException: "グリッドの通貨書式の数値型の列を更新できません。最初に ui.igCurrencyEditor を読み込んでください。",
+				igPercentEditorException: "グリッドのパーセンテージ書式の数値型の列を更新できません。最初に ui.igPercentEditor を読み込んでください。",
+				igDateEditorException: "グリッドの日付型の列を更新できません。最初に ui.igDateEditor を読み込んでください。",
+				igDatePickerException: "グリッドの日付型の列を更新できません。最初に ui.igDatePicker を読み込んでください。",
+				igTimePickerException: "グリッドの日付型の列を更新できません。最初に ui.igTimePicker を読み込んでください。",
+				igComboException: "グリッドにコンボを使用できません。最初に ui.igCombo を読み込んでください。",
+				igRatingException: "グリッドにエディターとして igRating を使用できません。最初に ui.igRating を読み込んでください。",
+				igValidatorException: "igGridUpdating で定義されるオプションと検証をサポートできません。最初に ui.igValidator を読み込んでください。",
+				noPrimaryKeyException: "更新操作には異なる構成が必要です。グリッドの primaryKey オプションを構成してください。",
+				hiddenColumnValidationException: "非表示の列および有効にした検証の行を編集できません。行編集の前に showColumn() メソッドを使用するか列の検証を無効にしてください。",
+				dataDirtyException: "グリッドに保留中のトランザクションがあるため、データの描画に影響する可能性があります。igGrid の autoCommit オプションを有効にするか、dataDirty イベントで false を返す処理をしてください。このイベントの処理中にオプションで commit() メソッドを呼び出すこともできます。",
+				recordOrPropertyNotFoundException: "指定したレコードまたはプロパティが見つかりませんでした。検索の条件を確認して必要に応じて調整してください。",
+				rowUpdatingNotSupportedWithColumnVirtualization: "editModeを使用した更新：「行」は異なる設定が必要です。 列の仮想化を無効にする必要があります。",
+				rowEditDialogCaptionLabel: "行データの編集",
 				excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation に異なる構成を使用してください。editMode は cell または row に設定してください。",
 				columnNotFound: "指定した列キーが表示列コレクションで見つからないか、指定したインデックスが範囲外です。",
 				rowOrColumnSpecifiedOutOfView: "行または列が表示範囲外のため、指定した行または列の編集を開始できません。行または列がその他のページにあるか、その他の仮想化フレームにあります。",
 				editingInProgress: "行またはセルは現在編集中です。他の更新プロシージャは、現在の編集が終了するまで開始できません。",
-				undefinedCellValue: 'undefined はセルの値に設定できません。',
-				addChildTooltip: '子行の追加',
+				undefinedCellValue: "undefined はセルの値に設定できません。",
+				addChildTooltip: "子行の追加",
 				multiRowGridNotSupportedWithCurrentEditMode: "グリッドで複数行レイアウトが有効の場合、ダイアログ編集モードのみサポートされます。",
 				virtualizationNotSupportedWithoutAutoCommit: "autoCommit が false に設定される場合、更新および仮想化の有効化はサポートされません。グリッドの autoCommit オプションを true に設定してください。"
 		};
@@ -352,21 +353,21 @@
 
 		$.ig.locale.ja.ColumnMoving = {
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-				movingDialogButtonApplyText: '適用',
-				movingDialogButtonCancelText: 'キャンセル',
-				movingDialogCaptionButtonDesc: '下へ移動',
-				movingDialogCaptionButtonAsc: '上へ移動',
-				movingDialogCaptionText: '列の移動',
-				movingDialogDisplayText: '列の移動',
+				movingDialogButtonApplyText: "適用",
+				movingDialogButtonCancelText: "キャンセル",
+				movingDialogCaptionButtonDesc: "下へ移動",
+				movingDialogCaptionButtonAsc: "上へ移動",
+				movingDialogCaptionText: "列の移動",
+				movingDialogDisplayText: "列の移動",
 				movingDialogDropTooltipText: "ここへ移動",
-				movingDialogCloseButtonTitle: '「列の移動」ダイアログを閉じる',
-				dropDownMoveLeftText: '左へ移動',
-				dropDownMoveRightText: '右へ移動',
-				dropDownMoveFirstText: '最初へ移動',
-				dropDownMoveLastText: '最後へ移動',
+				movingDialogCloseButtonTitle: "「列の移動」ダイアログを閉じる",
+				dropDownMoveLeftText: "左へ移動",
+				dropDownMoveRightText: "右へ移動",
+				dropDownMoveFirstText: "最初へ移動",
+				dropDownMoveLastText: "最後へ移動",
 				featureChooserNotReferenced: "FeatureChooser への参照がありません。プロジェクトに infragistics.ui.grid.featurechooser.js を含めるか、結合スクリプト ファイルのいずれかを使用してください。",
-				movingToolTipMove: '移動',
-				featureChooserSubmenuText: '移動',
+				movingToolTipMove: "移動",
+				featureChooserSubmenuText: "移動",
 				columnVirtualizationEnabled: "列移動に異なる仮想化設定が必要です。rowVirtualization を使用、または virtualizationMode を 'continuous' に設定してください。"
 		};
 
@@ -374,63 +375,62 @@
 
 		$.ig.locale.ja.ColumnFixing = {
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-				headerFixButtonText: 'この列を固定',
-				headerUnfixButtonText: 'この列の固定解除',
-				featureChooserTextFixedColumn: '列の固定',
-				featureChooserTextUnfixedColumn: '列の固定解除',
-				groupByNotSupported: 'ColumnFixing に異なる構成を使用してください。GroupBy 機能を無効にしてください。',
-				virtualizationNotSupported: 'ColumnFixing の仮想化設定に rowVirtualization を使用してください。',
-				columnVirtualizationNotSupported: 'ColumnFixing の仮想化設定で columnVirtualization を無効にしてください。',
-				columnMovingNotSupported: 'ColumnFixing に異なる構成を使用してください。ColumnMoving を無効にしてください。',
-				hidingNotSupported: 'ColumnFixing に異なる構成を使用してください。Hiding 機能を無効にしてください。',
-				hierarchicalGridNotSupported: 'igHierarchicalGrid で ColumnFixing はサポートされません。ColumnFixing を無効にしてください。',
-				responsiveNotSupported: 'ColumnFixing に異なる構成を使用してください。Responsive 機能を無効にしてください。',
-				noGridWidthNotSupported: '列固定に他の構成を使用してください。グリッド幅にパーセンテージまたはピクセル単位の数値を設定してください。',
-				gridHeightInPercentageNotSupported: '列固定に他の構成を使用してください。グリッドの高さはピクセルで設定してください。',
+				headerFixButtonText: "この列を固定",
+				headerUnfixButtonText: "この列の固定解除",
+				featureChooserTextFixedColumn: "列の固定",
+				featureChooserTextUnfixedColumn: "列の固定解除",
+				groupByNotSupported: "ColumnFixing に異なる構成を使用してください。GroupBy 機能を無効にしてください。",
+				virtualizationNotSupported: "ColumnFixing の仮想化設定に rowVirtualization を使用してください。",
+				columnVirtualizationNotSupported: "ColumnFixing の仮想化設定で columnVirtualization を無効にしてください。",
+				columnMovingNotSupported: "ColumnFixing に異なる構成を使用してください。ColumnMoving を無効にしてください。",
+				hidingNotSupported: "ColumnFixing に異なる構成を使用してください。Hiding 機能を無効にしてください。",
+				hierarchicalGridNotSupported: "igHierarchicalGrid で ColumnFixing はサポートされません。ColumnFixing を無効にしてください。",
+				responsiveNotSupported: "ColumnFixing に異なる構成を使用してください。Responsive 機能を無効にしてください。",
+				noGridWidthNotSupported: "列固定に他の構成を使用してください。グリッド幅にパーセンテージまたはピクセル単位の数値を設定してください。",
+				gridHeightInPercentageNotSupported: "列固定に他の構成を使用してください。グリッドの高さはピクセルで設定してください。",
 				defaultColumnWidthInPercentageNotSupported: "ColumnFixing に異なる構成を使用してください。デフォルトの列幅はピクセル単位の数値で設定してください。",
-				columnsWidthShouldBeSetInPixels: 'ColumnFixing の列幅を変更してください。キー {key} のある列幅はピクセルで設定してください。',
-				unboundColumnsNotSupported: 'ColumnFixing に異なる構成を使用してください。UnboundColumns を無効にしてください。',
+				columnsWidthShouldBeSetInPixels: "ColumnFixing の列幅を変更してください。キー {key} のある列幅はピクセルで設定してください。",
+				unboundColumnsNotSupported: "ColumnFixing に異なる構成を使用してください。UnboundColumns を無効にしてください。",
 				excelNavigationNotSupportedWithCurrentEditMode: "ExcelNavigation に異なる構成を使用してください。editMode は cell または row に設定してください。",
-				initialFixingNotApplied: '初期化の固定設定を {0} キーの列に適用できませんでした。理由: {1}', // {0} is placeholder for columnKey, {1} error message
-				setOptionGridWidthException: 'グリッドの幅の値が無効です。固定列がある場合、固定されていない列の表示可能な領域の幅を minimalVisibleAreaWidth の値以上に設定する必要があります。',
-				noneError: 'グリッドが正しく構成されました。',
-				notValidIdentifierError: '指定した列キーは有効ではありません。定義済みグリッド列のいずれかのキーと一致する列キーを使用してください。',
-				fixingRefusedError: 'この列の固定は現在サポートされていません。他の表示列の固定解除または非表示の固定解除列で最初に showColumn() メソッドを使用してください。 ',
-				fixingRefusedMinVisibleAreaWidthError: 'この列は固定できません。グリッドの幅が列を固定するための利用可能なスペースを超えています。',
-				alreadyHiddenError: 'この列の固定または固定解除は現在できません。showColumn() メソッドは、最初に列に使用してください。',
-				alreadyUnfixedError: 'この列はすでに固定解除されています。',
-				alreadyFixedError: 'この列はすでに固定されています。',
-				unfixingRefusedError: '現在この列の固定解除はできません。showColumn() メソッドは、最初に非表示の固定列に使用してください。',
-				targetNotFoundError: 'キー {key} のあるターゲット列がありません。検索でキーが使用されることを確認し、必要に応じて変更してください。'
+				initialFixingNotApplied: "初期化の固定設定を {0} キーの列に適用できませんでした。理由: {1}", // {0} is placeholder for columnKey, {1} error message
+				setOptionGridWidthException: "グリッドの幅の値が無効です。固定列がある場合、固定されていない列の表示可能な領域の幅を minimalVisibleAreaWidth の値以上に設定する必要があります。",
+				noneError: "グリッドが正しく構成されました。",
+				notValidIdentifierError: "指定した列キーは有効ではありません。定義済みグリッド列のいずれかのキーと一致する列キーを使用してください。",
+				fixingRefusedError: "この列の固定は現在サポートされていません。他の表示列の固定解除または非表示の固定解除列で最初に showColumn() メソッドを使用してください。 ",
+				fixingRefusedMinVisibleAreaWidthError: "この列は固定できません。グリッドの幅が列を固定するための利用可能なスペースを超えています。",
+				alreadyHiddenError: "この列の固定または固定解除は現在できません。showColumn() メソッドは、最初に列に使用してください。",
+				alreadyUnfixedError: "この列はすでに固定解除されています。",
+				alreadyFixedError: "この列はすでに固定されています。",
+				unfixingRefusedError: "現在この列の固定解除はできません。showColumn() メソッドは、最初に非表示の固定列に使用してください。",
+				targetNotFoundError: "キー {key} のあるターゲット列がありません。検索でキーが使用されることを確認し、必要に応じて変更してください。"
 		};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.ja.GridAppendRowsOnDemand = {
 				optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-				loadMoreDataButtonText: 'その他のデータを読み込む',
-				appendRowsOnDemandRequiresHeight: 'AppendRowsOnDemand に他の構成を使用してください。グリッドの高さを設定してください。',
-				groupByNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。GroupBy を無効にしてください。',
-				pagingNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。ページングを無効にしてください。',
-				cellMergingNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。CellMerging を無効にしてください。',
-				virtualizationNotSupported: 'AppendRowsOnDemand に他の構成を使用してください。仮想化を無効にしてください。'
+				loadMoreDataButtonText: "その他のデータを読み込む",
+				appendRowsOnDemandRequiresHeight: "AppendRowsOnDemand に他の構成を使用してください。グリッドの高さを設定してください。",
+				groupByNotSupported: "AppendRowsOnDemand に他の構成を使用してください。GroupBy を無効にしてください。",
+				pagingNotSupported: "AppendRowsOnDemand に他の構成を使用してください。ページングを無効にしてください。",
+				cellMergingNotSupported: "AppendRowsOnDemand に他の構成を使用してください。CellMerging を無効にしてください。",
+				virtualizationNotSupported: "AppendRowsOnDemand に他の構成を使用してください。仮想化を無効にしてください。"
 		};
-
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
 	$.ig.locale.ja.igGridResponsive = {
 			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-			fixedVirualizationNotSupported: 'レスポンシブ機能の仮想化設定で virtualizationMode を continuous に設定してください。'
+			fixedVirualizationNotSupported: "レスポンシブ機能の仮想化設定で virtualizationMode を continuous に設定してください。"
 	};
 
 	$.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
 	$.ig.locale.ja.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} は初期化後に編集できません。値は初期化後に設定してください。 ",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: '複数列ヘッダーの構成で columnVirtualization を無効にしてください。',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "複数列ヘッダーの構成で columnVirtualization を無効にしてください。",
 			cannotExpandMultiColumnHeader: "複数列ヘッダーが固定領域の最大幅を超えているため、展開できません。",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: '複数列ヘッダーを展開/縮小するときに 1 列以上表示されている必要があります。',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "複数列ヘッダーを展開/縮小するときに 1 列以上表示されている必要があります。",
 			collapsedColumnIconTooltip: "展開",
 			expandedColumnIconTooltip: "縮小"
 	};

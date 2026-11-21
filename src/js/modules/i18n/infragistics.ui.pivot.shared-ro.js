@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
-	
-	$.ig.PivotShared = $.ig.PivotShared || {}
+
+	$.ig.PivotShared = $.ig.PivotShared || {};
 	$.ig.locale.ro.PivotShared = {
             invalidDataSource: "Sursa de date transmisă este nulă sau nu este acceptată.",
             measureList: "Măsuri",

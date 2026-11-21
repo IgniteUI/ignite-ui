@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nl = $.ig.locale.nl || {};
@@ -39,6 +37,7 @@
 			virtualizationRequiresHeight: "Voor virtualisatie moet de hoogte van het raster worden ingesteld. Er moet een waarde voor de rasterhoogte worden opgegeven.",
 			colVirtualizationDenied: "columnVirtualization vereist een andere instelling voor virtualizationMode. De virtualizationMode moet worden ingesteld op 'fixed'.",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns is uitgeschakeld en er zijn geen kolommen gedefinieerd voor het raster. Schakel autoGenerateColumns in of geef de kolommen handmatig op.",
+
 			//templatingEnabledButNoTemplate: "Het inschakelen van jQueryTemplating werkt alleen wanneer een sjabloon is gedefinieerd. De sjabloon moet worden ingesteld via de optie rowTemplate.",
 			expandTooltip: "Vouw rij uit",
 			collapseTooltip: "Rij samenvouwen",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "De lay-out met meerdere rijen ondersteunt geen verborgen kolommen. Verwijder verborgen kolommen uit de kolomdefinities.",
 			scrollableGridAreaNotVisible: "Vaste kop- en voettekstgebieden zijn groter dan de beschikbare rasterhoogte. Het schuifbare gebied is niet zichtbaar. Stel een grotere rasterhoogte in.",
 			featureNotSupportedWithMRL: "{featureName} wordt niet ondersteund met lay-out met meerdere rijen. Verwijder de functie uit de lijst met functies.",
-			editorTypeCannotBeDetermined: 'Bijwerken had onvoldoende informatie om het type editor dat voor de kolom moet worden gebruikt, correct te bepalen: '
+			editorTypeCannotBeDetermined: "Bijwerken had onvoldoende informatie om het type editor dat voor de kolom moet worden gebruikt, correct te bepalen: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "${condition} filter toegepast",
 			dropDownButtonLabel: "Schakel filterdropdown in",
 			advancedFilterButtonLabel: "Dialoogvenster Geavanceerd filteren openen",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Filter verbergen",
 			featureChooserTextHide: "Filter tonen",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Geavanceerd filter",
 			virtualizationSimpleFilteringNotAllowed: "Kolomvirtualisatie vereist een ander type filtering. Stel de filtermodus in op 'advanced' of schakel advancedModeEditorsVisible uit.",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Aflopend sorteren",
 			modalDialogCaptionButtonUngroup: "Groepering opheffen",
 			modalDialogGroupByButtonText: "Groeperen op",
-			modalDialogCaptionText: 'Toevoegen aan groeperen op',
-			modalDialogDropDownLabel: 'Weergegeven:',
-			modalDialogClearAllButtonLabel: 'ALLES wissen',
-			modalDialogRootLevelHierarchicalGrid: 'Root',
+			modalDialogCaptionText: "Toevoegen aan groeperen op",
+			modalDialogDropDownLabel: "Weergegeven:",
+			modalDialogClearAllButtonLabel: "ALLES wissen",
+			modalDialogRootLevelHierarchicalGrid: "Root",
 			modalDialogDropDownButtonCaption: "Weergeven/verbergen",
-			modalDialogButtonApplyText: 'Toepassen',
-			modalDialogButtonCancelText: 'Annuleren',
+			modalDialogButtonApplyText: "Toepassen",
+			modalDialogButtonCancelText: "Annuleren",
 			fixedVirualizationNotSupported: "Groeperen op vereist een andere virtualisatie-instelling. De virtualizationMode moet worden ingesteld op 'continuous'.",
-			summaryRowTitle: 'Overzichtsrij groeperen',
+			summaryRowTitle: "Overzichtsrij groeperen",
 			summaryIconTitle: "Samenvatting voor {0}: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Verborgen kolom(men)",
 			columnHideText: "Verbergen",
 			columnChooserCaptionLabel: "Kolomkiezer",
+
 			//columnChooserCheckboxesHeader: "Bekijken",
 			//columnChooserColumnsHeader: "Kolom",
 			columnChooserCloseButtonTooltip: "Sluiten",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Weergeven",
 			columnChooserHideText: "Verbergen",
 			columnChooserResetButtonLabel: "Resetten",
-			columnChooserButtonApplyText: 'Toepassen',
-			columnChooserButtonCancelText: 'Annuleren'
+			columnChooserButtonApplyText: "Toepassen",
+			columnChooserButtonCancelText: "Annuleren"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "{optionName} kan na initialisatie niet worden bewerkt. De waarde moet tijdens de initialisatie worden ingesteld.",
 			pageSizeDropDownLabel: "Weergeven ",
 			pageSizeDropDownTrailingLabel: "records",
+
 			//pageSizeDropDownTemplate: "${dropdown} records weergeven",
 			nextPageLabelText: "Volgende",
 			prevPageLabelText: "Vorige",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Pag.",
 			currentPageDropDownTrailingLabel: "van ${count}",
+
 			//currentPageDropDownTemplate: "Pag. ${dropdown} van ${count}",
 			currentPageDropDownTooltip: "Kies pagina-index",
 			pageSizeDropDownTooltip: "Kies het aantal records per pagina",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.nl.GridSorting = {
 			optionChangeNotSupported: "{optionName} kan na initialisatie niet worden bewerkt. De waarde moet tijdens de initialisatie worden ingesteld.",
-			sortedColumnTooltip: '${direction} gesorteerd',
-			unsortedColumnTooltip: 'Kolom sorteren',
-			ascending: 'oplopend',
-			descending: 'aflopend',
-			modalDialogSortByButtonText: 'Sorteren op',
+			sortedColumnTooltip: "${direction} gesorteerd",
+			unsortedColumnTooltip: "Kolom sorteren",
+			ascending: "oplopend",
+			descending: "aflopend",
+			modalDialogSortByButtonText: "Sorteren op",
 			modalDialogResetButton: "Resetten",
 			modalDialogCaptionButtonDesc: "Klik om aflopend te sorteren",
 			modalDialogCaptionButtonAsc: "Klik om oplopend te sorteren",
 			modalDialogCaptionButtonUnsort: "Klik om het sorteren te verwijderen",
 			featureChooserText: "Sorteren op meerdere",
 			modalDialogCaptionText: "Sorteren op meerdere",
-			modalDialogButtonApplyText: 'Toepassen',
-			modalDialogButtonCancelText: 'Annuleren',
-			sortingHiddenColumnNotSupport: 'De opgegeven kolom kon niet worden gesorteerd omdat deze verborgen is. Gebruik de methode showColumn() erop voordat u het probeert te sorteren.',
-			featureChooserSortAsc: 'Oplopend sorteren',
-			featureChooserSortDesc: 'Aflopend sorteren'
+			modalDialogButtonApplyText: "Toepassen",
+			modalDialogButtonCancelText: "Annuleren",
+			sortingHiddenColumnNotSupport: "De opgegeven kolom kon niet worden gesorteerd omdat deze verborgen is. Gebruik de methode showColumn() erop voordat u het probeert te sorteren.",
+			featureChooserSortAsc: "Oplopend sorteren",
+			featureChooserSortDesc: "Aflopend sorteren"
+
 			//modalDialogButtonSlideCaption: "Klik om gesorteerde kolommen weer te geven/te verbergen"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "{optionName} kan na initialisatie niet worden bewerkt. De waarde moet tijdens de initialisatie worden ingesteld.",
 			featureChooserText: "Samenvattingen verbergen",
 			featureChooserTextHide: "Samenvattingen tonen",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Annuleren',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Samenvattingen tonen/verbergen',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Annuleren",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Samenvattingen tonen/verbergen",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Aantal',
-			defaultSummaryRowDisplayLabelMin: 'Min',
-			defaultSummaryRowDisplayLabelMax: 'Max',
-			defaultSummaryRowDisplayLabelSum: 'Som',
-			defaultSummaryRowDisplayLabelAvg: 'Gem',
-			defaultSummaryRowDisplayLabelCustom: 'Aangepast',
+			defaultSummaryRowDisplayLabelCount: "Aantal",
+			defaultSummaryRowDisplayLabelMin: "Min",
+			defaultSummaryRowDisplayLabelMax: "Max",
+			defaultSummaryRowDisplayLabelSum: "Som",
+			defaultSummaryRowDisplayLabelAvg: "Gem",
+			defaultSummaryRowDisplayLabelCustom: "Aangepast",
 			calculateSummaryColumnKeyNotSpecified: "Kolomsleutel ontbreekt. Er moet een kolomsleutel worden opgegeven om samenvattingen te berekenen.",
 			featureChooserNotReferenced: "Een verwijzing naar Functiekiezer ontbreekt. Voeg infragistics.ui.grid.featurechooser.js toe aan uw project of gebruik een van de gecombineerde scriptbestanden."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.nl.GridUpdating = {
 			optionChangeNotSupported: "{optionName} kan na initialisatie niet worden bewerkt. De waarde moet tijdens de initialisatie worden ingesteld.",
-			doneLabel: 'Klaar',
-			doneTooltip: 'Stop met bewerken en bijwerken',
-			cancelLabel: 'Annuleren',
-			cancelTooltip: 'Stop met bewerken zonder te updaten',
-			addRowLabel: 'Nieuwe rij toevoegen',
-			addRowTooltip: 'Begin met het toevoegen van een nieuwe rij',
-			deleteRowLabel: 'Rij verwijderen',
-			deleteRowTooltip: 'Rij verwijderen',
-			igTextEditorException: 'Het is momenteel niet mogelijk tekenreekskolommen in het raster bij te werken. ui.igTextEditor moet eerst worden geladen.',
-			igNumericEditorException: 'Het is momenteel niet mogelijk om numerieke kolommen in het raster bij te werken. ui.igNumericEditor moet eerst worden geladen.',
-			igCheckboxEditorException: 'Het is momenteel niet mogelijk om de selectievakkolommen in het raster bij te werken. ui.igCheckboxEditor moet eerst worden geladen.',
-			igCurrencyEditorException: 'Het is momenteel niet mogelijk om numerieke kolommen met valutanotatie in het raster bij te werken. ui.igCurrencyEditor moet eerst worden geladen.',
-			igPercentEditorException: 'Het is momenteel niet mogelijk om numerieke kolommen met procentopmaak in het raster bij te werken. ui.igPercentEditor moet eerst worden geladen.',
-			igDateEditorException: 'Het is momenteel niet mogelijk om datumkolommen in het raster bij te werken. ui.igDateEditor moet eerst worden geladen.',
-			igDatePickerException: 'Het is momenteel niet mogelijk om datumkolommen in het raster bij te werken. ui.igDatePicker moet eerst worden geladen.',
-			igTimePickerException: 'Het is momenteel niet mogelijk om datumkolommen in het raster bij te werken. ui.igTimePicker moet eerst worden geladen.',
-			igComboException: 'Het is momenteel niet mogelijk om een combinatie in het raster te gebruiken. ui.igCombo moet eerst worden geladen.',
-			igRatingException: 'Het is momenteel niet mogelijk om igRating als editor in het raster te gebruiken. ui.igRating moet eerst worden geladen.',
-			igValidatorException: 'Het is momenteel niet mogelijk om validatie te ondersteunen met de opties die zijn gedefinieerd in igGridUpdating. ui.igValidator moet eerst worden geladen.',
-			noPrimaryKeyException: 'Om updatebewerkingen te ondersteunen nadat een rij is verwijderd, moet de toepassing primaryKey definiëren in opties van igGrid.',
-			hiddenColumnValidationException: 'Kan rij met een verborgen kolom met geactiveerde validatie niet bewerken.',
-			dataDirtyException: 'Grid heeft transacties in behandeling die de weergave van gegevens kunnen beïnvloeden. Om een uitzondering te voorkomen, kan de toepassing de autoCommit-optie van igGrid inschakelen, of het moet de dataDirty-gebeurtenis van igGridUpdating verwerken en false teruggeven. Tijdens het verwerken van die gebeurtenis kan de toepassing ook commit() gegevens in igGrid.',
-			recordOrPropertyNotFoundException: 'De opgegeven record of eigenschap is niet gevonden. Controleer de criteria voor uw zoekopdracht en pas ze indien nodig aan.',
+			doneLabel: "Klaar",
+			doneTooltip: "Stop met bewerken en bijwerken",
+			cancelLabel: "Annuleren",
+			cancelTooltip: "Stop met bewerken zonder te updaten",
+			addRowLabel: "Nieuwe rij toevoegen",
+			addRowTooltip: "Begin met het toevoegen van een nieuwe rij",
+			deleteRowLabel: "Rij verwijderen",
+			deleteRowTooltip: "Rij verwijderen",
+			igTextEditorException: "Het is momenteel niet mogelijk tekenreekskolommen in het raster bij te werken. ui.igTextEditor moet eerst worden geladen.",
+			igNumericEditorException: "Het is momenteel niet mogelijk om numerieke kolommen in het raster bij te werken. ui.igNumericEditor moet eerst worden geladen.",
+			igCheckboxEditorException: "Het is momenteel niet mogelijk om de selectievakkolommen in het raster bij te werken. ui.igCheckboxEditor moet eerst worden geladen.",
+			igCurrencyEditorException: "Het is momenteel niet mogelijk om numerieke kolommen met valutanotatie in het raster bij te werken. ui.igCurrencyEditor moet eerst worden geladen.",
+			igPercentEditorException: "Het is momenteel niet mogelijk om numerieke kolommen met procentopmaak in het raster bij te werken. ui.igPercentEditor moet eerst worden geladen.",
+			igDateEditorException: "Het is momenteel niet mogelijk om datumkolommen in het raster bij te werken. ui.igDateEditor moet eerst worden geladen.",
+			igDatePickerException: "Het is momenteel niet mogelijk om datumkolommen in het raster bij te werken. ui.igDatePicker moet eerst worden geladen.",
+			igTimePickerException: "Het is momenteel niet mogelijk om datumkolommen in het raster bij te werken. ui.igTimePicker moet eerst worden geladen.",
+			igComboException: "Het is momenteel niet mogelijk om een combinatie in het raster te gebruiken. ui.igCombo moet eerst worden geladen.",
+			igRatingException: "Het is momenteel niet mogelijk om igRating als editor in het raster te gebruiken. ui.igRating moet eerst worden geladen.",
+			igValidatorException: "Het is momenteel niet mogelijk om validatie te ondersteunen met de opties die zijn gedefinieerd in igGridUpdating. ui.igValidator moet eerst worden geladen.",
+			noPrimaryKeyException: "Om updatebewerkingen te ondersteunen nadat een rij is verwijderd, moet de toepassing primaryKey definiëren in opties van igGrid.",
+			hiddenColumnValidationException: "Kan rij met een verborgen kolom met geactiveerde validatie niet bewerken.",
+			dataDirtyException: "Grid heeft transacties in behandeling die de weergave van gegevens kunnen beïnvloeden. Om een uitzondering te voorkomen, kan de toepassing de autoCommit-optie van igGrid inschakelen, of het moet de dataDirty-gebeurtenis van igGridUpdating verwerken en false teruggeven. Tijdens het verwerken van die gebeurtenis kan de toepassing ook commit() gegevens in igGrid.",
+			recordOrPropertyNotFoundException: "De opgegeven record of eigenschap is niet gevonden. Controleer de criteria voor uw zoekopdracht en pas ze indien nodig aan.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'Bijwerken met editMode: "row" vereist een andere configuratie. columnVirtualization moet worden uitgeschakeld.',
-			rowEditDialogCaptionLabel: 'Rijgegevens bewerken',
+			rowEditDialogCaptionLabel: "Rijgegevens bewerken",
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel-navigatie vereist een andere configuratie. editMode moet worden ingesteld op 'cell' of 'row'",
 			columnNotFound: "De opgegeven kolomsleutel is niet gevonden in de collectie van de zichtbare kolommen of de opgegeven index viel buiten het bereik.",
 			rowOrColumnSpecifiedOutOfView: "Het bewerken van de opgegeven rij of kolom is momenteel niet mogelijk. Het moet zichtbaar zijn op de huidige pagina en het virtualisatieframe.",
 			editingInProgress: "Een rij of cel wordt momenteel bewerkt. Een andere updateprocedure kan niet starten voordat de huidige bewerking is voltooid.",
-			undefinedCellValue: 'Ongedefinieerd kan niet worden ingesteld als celwaarde.',
-			addChildTooltip: 'Voeg een onderliggende rij toe',
+			undefinedCellValue: "Ongedefinieerd kan niet worden ingesteld als celwaarde.",
+			addChildTooltip: "Voeg een onderliggende rij toe",
 			multiRowGridNotSupportedWithCurrentEditMode: "Als het raster Lay-out met meerdere rijen heeft ingeschakeld, wordt alleen de bewerkingsmodus voor het dialoogvenster ondersteund.",
 			virtualizationNotSupportedWithoutAutoCommit: " Het inschakelen van updates en virtualisatie terwijl autoCommit is ingesteld op onwaar, wordt niet ondersteund. Stel de autoCommit-optie van het raster in op waar."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.nl.ColumnMoving = {
 			optionChangeNotSupported: "{optionName} kan na initialisatie niet worden bewerkt. De waarde moet tijdens de initialisatie worden ingesteld.",
-			movingDialogButtonApplyText: 'Toepassen',
-			movingDialogButtonCancelText: 'Annuleren',
-			movingDialogCaptionButtonDesc: 'Omlaag verplaatsen',
-			movingDialogCaptionButtonAsc: 'Omhoog verplaatsen',
-			movingDialogCaptionText: 'Kolommen verplaatsen',
-			movingDialogDisplayText: 'Kolommen verplaatsen',
+			movingDialogButtonApplyText: "Toepassen",
+			movingDialogButtonCancelText: "Annuleren",
+			movingDialogCaptionButtonDesc: "Omlaag verplaatsen",
+			movingDialogCaptionButtonAsc: "Omhoog verplaatsen",
+			movingDialogCaptionText: "Kolommen verplaatsen",
+			movingDialogDisplayText: "Kolommen verplaatsen",
 			movingDialogDropTooltipText: "Hierheen verplaatsen",
-			movingDialogCloseButtonTitle: 'Dialoogvenster verplaatsen sluiten',
-			dropDownMoveLeftText: 'Naar links verplaatsen',
-			dropDownMoveRightText: 'Naar rechts verplaatsen',
-			dropDownMoveFirstText: 'Eerste verplaatsen',
-			dropDownMoveLastText: 'Laatste verplaatsen',
-			featureChooserNotReferenced: 'Een verwijzing naar Functiekiezer ontbreekt. Voeg infragistics.ui.grid.featurechooser.js toe aan uw project of gebruik een van de gecombineerde scriptbestanden.',
-			movingToolTipMove: 'Verplaatsen',
-			featureChooserSubmenuText: 'Verplaatsen naar',
+			movingDialogCloseButtonTitle: "Dialoogvenster verplaatsen sluiten",
+			dropDownMoveLeftText: "Naar links verplaatsen",
+			dropDownMoveRightText: "Naar rechts verplaatsen",
+			dropDownMoveFirstText: "Eerste verplaatsen",
+			dropDownMoveLastText: "Laatste verplaatsen",
+			featureChooserNotReferenced: "Een verwijzing naar Functiekiezer ontbreekt. Voeg infragistics.ui.grid.featurechooser.js toe aan uw project of gebruik een van de gecombineerde scriptbestanden.",
+			movingToolTipMove: "Verplaatsen",
+			featureChooserSubmenuText: "Verplaatsen naar",
 			columnVirtualizationEnabled: "Kolomverplaatsing vereist een andere virtualisatie-instelling. Gebruik rowVirtualization of stel de virtualizationMode in op 'continuous'."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.nl.ColumnFixing = {
 			optionChangeNotSupported: "{optionName} kan na initialisatie niet worden bewerkt. De waarde moet tijdens de initialisatie worden ingesteld.",
-			headerFixButtonText: 'Deze kolom vastmaken',
-			headerUnfixButtonText: 'Deze kolom losmaken',
-			featureChooserTextFixedColumn: 'Kolom vastmaken',
-			featureChooserTextUnfixedColumn: 'Kolom losmaken',
-			groupByNotSupported: 'Kolommen vastmaken vereist een andere configuratie. De functionaliteit Groeperen op moet worden uitgeschakeld.',
-			virtualizationNotSupported: 'Kolommen vastmaken vereist een andere virtualisatie-instelling. rowVirtualization moet in plaats daarvan worden gebruikt.',
-			columnVirtualizationNotSupported: 'Kolommen vastmaken vereist een andere virtualisatie-instelling. columnVirtualization moet worden uitgeschakeld.',
-			columnMovingNotSupported: 'Kolommen vastmaken vereist een andere configuratie. Kolomverplaatsing moet zijn uitgeschakeld.',
-			hidingNotSupported: 'Kolommen vastmaken vereist een andere configuratie. De functie Verbergen moet worden uitgeschakeld.',
-			hierarchicalGridNotSupported: 'igHierarchicalGrid ondersteunt kolommen vastmaken niet. Kolommen vastmaken moet worden uitgeschakeld.',
-			responsiveNotSupported: 'Kolommen vastmaken vereist een andere configuratie. De responsieve functionaliteit moet worden uitgeschakeld.',
-			noGridWidthNotSupported: 'Kolommen vastmaken vereist een andere configuratie. De rasterbreedte moet worden ingesteld als percentages of als getal in pixels.',
-			gridHeightInPercentageNotSupported: 'Kolommen vastmaken vereist een andere configuratie. De rasterhoogte moet worden ingesteld in pixels.',
+			headerFixButtonText: "Deze kolom vastmaken",
+			headerUnfixButtonText: "Deze kolom losmaken",
+			featureChooserTextFixedColumn: "Kolom vastmaken",
+			featureChooserTextUnfixedColumn: "Kolom losmaken",
+			groupByNotSupported: "Kolommen vastmaken vereist een andere configuratie. De functionaliteit Groeperen op moet worden uitgeschakeld.",
+			virtualizationNotSupported: "Kolommen vastmaken vereist een andere virtualisatie-instelling. rowVirtualization moet in plaats daarvan worden gebruikt.",
+			columnVirtualizationNotSupported: "Kolommen vastmaken vereist een andere virtualisatie-instelling. columnVirtualization moet worden uitgeschakeld.",
+			columnMovingNotSupported: "Kolommen vastmaken vereist een andere configuratie. Kolomverplaatsing moet zijn uitgeschakeld.",
+			hidingNotSupported: "Kolommen vastmaken vereist een andere configuratie. De functie Verbergen moet worden uitgeschakeld.",
+			hierarchicalGridNotSupported: "igHierarchicalGrid ondersteunt kolommen vastmaken niet. Kolommen vastmaken moet worden uitgeschakeld.",
+			responsiveNotSupported: "Kolommen vastmaken vereist een andere configuratie. De responsieve functionaliteit moet worden uitgeschakeld.",
+			noGridWidthNotSupported: "Kolommen vastmaken vereist een andere configuratie. De rasterbreedte moet worden ingesteld als percentages of als getal in pixels.",
+			gridHeightInPercentageNotSupported: "Kolommen vastmaken vereist een andere configuratie. De rasterhoogte moet worden ingesteld in pixels.",
 			defaultColumnWidthInPercentageNotSupported: "Kolommen vastmaken vereist een andere configuratie. De standaard kolombreedte moet worden ingesteld als een getal in pixels.",
-			columnsWidthShouldBeSetInPixels: 'Kolommen vastmaken vereist een andere kolombreedte-instelling. De breedte van de kolom met sleutel {key} moet in pixels worden ingesteld.',
-			unboundColumnsNotSupported: 'Kolommen vastmaken vereist een andere configuratie. Ongebonden kolommen moeten worden uitgeschakeld.',
+			columnsWidthShouldBeSetInPixels: "Kolommen vastmaken vereist een andere kolombreedte-instelling. De breedte van de kolom met sleutel {key} moet in pixels worden ingesteld.",
+			unboundColumnsNotSupported: "Kolommen vastmaken vereist een andere configuratie. Ongebonden kolommen moeten worden uitgeschakeld.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel-navigatie vereist een andere configuratie. editMode moet worden ingesteld op 'cell' of 'row'.",
-			initialFixingNotApplied: 'Eerste correctie kon niet worden toegepast voor kolom met sleutel: {0}. Reden: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Onjuiste waarde voor optie rasterbreedte. Wanneer er vaste kolommen zijn, moet de breedte van het zichtbare gebied van niet-gerepareerde kolom(men) groter zijn dan of gelijk zijn aan de waarde van minimalVisibleAreaWidth.',
-			noneError: 'Uw netwerkconfiguratie is gelukt!',
-			notValidIdentifierError: 'De opgegeven kolomsleutel is niet geldig. Geef een kolomsleutel op die overeenkomt met de sleutel van een van de gedefinieerde rasterkolommen.',
-			fixingRefusedError: 'Het vastmaken van deze kolom wordt momenteel niet ondersteund. Maak een andere zichtbare kolom los of gebruik eerst de methode showColumn() in een verborgen losse kolom.',
-			fixingRefusedMinVisibleAreaWidthError: 'Deze kolom kan niet worden vastgemaakt. De breedte is groter dan de beschikbare ruimte voor het vastmaken van een kolom in het raster.',
-			alreadyHiddenError: 'Het vastmaken/losmaken van deze kolom is momenteel niet mogelijk. De methode showColumn() moet eerst in de kolom worden gebruikt.',
-			alreadyUnfixedError: 'Deze kolom is al losgemaakt.',
-			alreadyFixedError: 'Deze kolom is al vastgemaakt.',
-			unfixingRefusedError: 'Het losmaken van deze kolom is momenteel niet mogelijk. De methode showColumn() moet eerst op elke verborgen vastgemaakte kolom worden gebruikt.',
-			targetNotFoundError: 'Doelkolom met sleutel {key} kon niet worden gevonden. Controleer de sleutel die voor de zoekopdracht is gebruikt en pas deze indien nodig aan.'
+			initialFixingNotApplied: "Eerste correctie kon niet worden toegepast voor kolom met sleutel: {0}. Reden: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Onjuiste waarde voor optie rasterbreedte. Wanneer er vaste kolommen zijn, moet de breedte van het zichtbare gebied van niet-gerepareerde kolom(men) groter zijn dan of gelijk zijn aan de waarde van minimalVisibleAreaWidth.",
+			noneError: "Uw netwerkconfiguratie is gelukt!",
+			notValidIdentifierError: "De opgegeven kolomsleutel is niet geldig. Geef een kolomsleutel op die overeenkomt met de sleutel van een van de gedefinieerde rasterkolommen.",
+			fixingRefusedError: "Het vastmaken van deze kolom wordt momenteel niet ondersteund. Maak een andere zichtbare kolom los of gebruik eerst de methode showColumn() in een verborgen losse kolom.",
+			fixingRefusedMinVisibleAreaWidthError: "Deze kolom kan niet worden vastgemaakt. De breedte is groter dan de beschikbare ruimte voor het vastmaken van een kolom in het raster.",
+			alreadyHiddenError: "Het vastmaken/losmaken van deze kolom is momenteel niet mogelijk. De methode showColumn() moet eerst in de kolom worden gebruikt.",
+			alreadyUnfixedError: "Deze kolom is al losgemaakt.",
+			alreadyFixedError: "Deze kolom is al vastgemaakt.",
+			unfixingRefusedError: "Het losmaken van deze kolom is momenteel niet mogelijk. De methode showColumn() moet eerst op elke verborgen vastgemaakte kolom worden gebruikt.",
+			targetNotFoundError: "Doelkolom met sleutel {key} kon niet worden gevonden. Controleer de sleutel die voor de zoekopdracht is gebruikt en pas deze indien nodig aan."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.nl.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "{optionName} kan na initialisatie niet worden bewerkt. De waarde moet tijdens de initialisatie worden ingesteld.",
-			loadMoreDataButtonText: 'Meer gegevens laden',
-			appendRowsOnDemandRequiresHeight: 'Append Rows On Demand vereist een andere configuratie. De rasterhoogte moet worden ingesteld.',
-			groupByNotSupported: 'Append Rows On Demand vereist een andere configuratie. Groeperen op moet worden uitgeschakeld.',
-			pagingNotSupported: 'Append Rows On Demand vereist een andere configuratie. Paginering moet zijn uitgeschakeld.',
-			cellMergingNotSupported: 'Append Rows On Demand vereist een andere configuratie. Cellen samenvoegen moet worden uitgeschakeld.',
-			virtualizationNotSupported: 'Append Rows On Demand vereist een andere configuratie. Virtualisatie moet worden uitgeschakeld.'
+			loadMoreDataButtonText: "Meer gegevens laden",
+			appendRowsOnDemandRequiresHeight: "Append Rows On Demand vereist een andere configuratie. De rasterhoogte moet worden ingesteld.",
+			groupByNotSupported: "Append Rows On Demand vereist een andere configuratie. Groeperen op moet worden uitgeschakeld.",
+			pagingNotSupported: "Append Rows On Demand vereist een andere configuratie. Paginering moet zijn uitgeschakeld.",
+			cellMergingNotSupported: "Append Rows On Demand vereist een andere configuratie. Cellen samenvoegen moet worden uitgeschakeld.",
+			virtualizationNotSupported: "Append Rows On Demand vereist een andere configuratie. Virtualisatie moet worden uitgeschakeld."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.nl.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} kan na initialisatie niet worden bewerkt. De waarde moet tijdens de initialisatie worden ingesteld.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Koptekst met meerdere kolommen vereist een andere configuratie. columnVirtualization moet worden uitgeschakeld.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Koptekst met meerdere kolommen vereist een andere configuratie. columnVirtualization moet worden uitgeschakeld.",
 			cannotExpandMultiColumnHeader: "De koptekst met meerdere kolommen overschrijdt de maximaal toegestane breedte van het vaste gebied en kan daarom niet worden uitgevouwen",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Er moet minimaal één kolom worden weergegeven wanneer u een koptekst met meerdere kolommen uitvouwt of samenvouwt.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Er moet minimaal één kolom worden weergegeven wanneer u een koptekst met meerdere kolommen uitvouwt of samenvouwt.",
 			collapsedColumnIconTooltip: "Uitvouwen",
 			expandedColumnIconTooltip: "Samenvouwen"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.nl.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.nl.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.nl.GridGroupBy;

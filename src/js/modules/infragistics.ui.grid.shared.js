@@ -29,8 +29,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igGridModalDialog summary
 		Modal dialog will show content for advanced group by, column chooser and multiple sorting
@@ -51,7 +50,6 @@
 			tabIndex: null
 		},
 		css: {
-			/*jscs:disable*/
 			/* Classes applied to the modal dialog element */
 			"modalDialog": "ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all",
 			/* Classes applied to the modal dialog dialog header caption area */
@@ -70,7 +68,6 @@
 			"buttonset": "ui-dialog-buttonset",
 			/* Classes applied to block area over which it is shown modal dialog */
 			"blockArea": "ui-widget-overlay ui-iggrid-blockarea"
-			/*jscs:enable*/
 		},
 		events: {
 			/* cancel="true" event fired before the modal dialog is opened.
@@ -362,13 +359,13 @@
 				.find("#" + this._id("footer_buttonok"))
 				.igButton("option", {
 					"labelText":	this._getLocaleValue("buttonApplyText"),
-					"title":		this._getLocaleValue("buttonApplyTitle")
+					"title":	this._getLocaleValue("buttonApplyTitle")
 				});
 			this.element
 				.find("#" + this._id("footer_buttoncancel"))
 				.igButton("option", {
 					"labelText":	this._getLocaleValue("buttonCancelText"),
-					"title":		this._getLocaleValue("buttonCancelTitle")
+					"title":	this._getLocaleValue("buttonCancelTitle")
 				});
 			this.element
 				.find("span.ui-dialog-title:eq(0)")
@@ -709,7 +706,7 @@
 	$.extend($.ui.igEditorFilter, { version: "<build_number>" });
 	/* editor providers */
 	/* M.P.: 183193 - The igniteui.d.ts file is not compilign */
-	/* jshint unused:false */
+
 	$.ig.EditorProvider = $.ig.EditorProvider || Class.extend({
 		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
 			/* create handlers cache */
@@ -1171,7 +1168,7 @@
 			}
 		}
 	});
-	/* jshint unused:true */
+
 	$.ig.EditorProviderCombo = $.ig.EditorProviderCombo || $.ig.EditorProvider.extend({
 		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
 			element = element || $("<span />");
@@ -1383,9 +1380,7 @@
 			for (i = 0; i < seLength; i++) {
 				if (se[ i ].fieldName === key &&
 					((!layout && !se[ i ].layout) || (layout && layout === se[ i ].layout))) {
-					/*jshint -W018 */
 					if (!!se[ i ].isGroupBy === isGB) {
-					/*jshint +W018 */
 						se[ i ] = expr;
 						return se;
 					} else if (!isGB) {

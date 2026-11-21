@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
-	
-	$.ig.PivotShared = $.ig.PivotShared || {}
+
+	$.ig.PivotShared = $.ig.PivotShared || {};
 	$.ig.locale.bg.PivotShared = {
 			invalidDataSource: "Подаденият източник на данни е или нулев, или не се поддържа.",
 			measureList: "Мерки",

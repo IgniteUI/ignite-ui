@@ -22,7 +22,6 @@
 *   infragistics.ui.scroll.js
 *   infragistics.ui.tree.js
 */
-/*jscs:disable*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -39,8 +38,7 @@
 		/*  Browser globals*/
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	var _aNull = function (val) { return val === null || val === undefined; },
 		_draggable = $.ui.draggable.prototype.widgetFullName || $.ui.draggable.prototype.widgetName,
@@ -70,7 +68,6 @@
 			/*  Detect IE.*/
 			ie: !!/msie [\w.]+/.exec(navigator.userAgent.toLowerCase())
 		},
-		/*jscs:enable*/
 		_insertIndex: 0,
 		_showLastLevelExpanders: true,
 		_createDataSource: function (dataSource, dataSourceOptions) {
@@ -768,7 +765,7 @@
 			var dataSource = this._ds, isValid = true,
 				targetRole = $(targetElement).attr("data-role"),
 				targetIndex = this._insertIndex, item, type, sourceRole, sourceIndex,
-				filterMembers, i, isTreeLayout, noCancel, dimensionName;
+				filterMembers, i, isTreeLayout, noCancel;
 
 			/*  Detach from the draggable events in a safe way.*/
 			ui.draggable.off("." + this.widgetName);
@@ -810,7 +807,7 @@
 				default:
 					return false;
 			}
-			item = this._getDefaultHierarchy(dimensionName, name, dataSource, typeName);
+			item = this._getDefaultHierarchy(undefined, name, dataSource, typeName);
 			if (null === item) {
 				item = dataSource.getCoreElement(
 					function (el) { return el.uniqueName() === name; },
@@ -942,7 +939,7 @@
 			var $this = this, options = this.options, dataSource = this._ds,
 				closestDropArea, dropDownParent, dropDownElement, menu,
 				addMeasureList, addHierarchy, items, item, customValidation,
-				dimensionName, defaultHierarchy, defaultHierarchyElement, i;
+				defaultHierarchy, defaultHierarchyElement, i;
 
 			/*  Determine if the metadata item is in a drop area.*/
 			closestDropArea = $(targetElement).closest(".ui-igpivot-droparea").attr("data-role");
@@ -981,7 +978,7 @@
 			/* Add buttons to the drop down depending on the type and the
 			location of the metadata item.*/
 			menu = $("<ul class='ui-widget'></ul>").appendTo(dropDownElement);
-			defaultHierarchy = this._getDefaultHierarchy(dimensionName,
+			defaultHierarchy = this._getDefaultHierarchy(undefined,
 														metadataItem.uniqueName(),
 														dataSource,
 														metadataItem.getType().typeName());
@@ -1108,7 +1105,7 @@
 		},
 		_createFilterDropDown: function (event, targetElement, hierarchy) {
 			var $this = this, hierarchyName, hierarchyFilterView, dropDownParent, dropDownElement,
-				filterMembersTree, buttonContainer, removeFilterDropDown, noCancel;
+				buttonContainer, removeFilterDropDown, noCancel;
 
 			noCancel = this._triggerFilterDropDownOpening(event, hierarchy);
 			if (noCancel) {
@@ -1138,7 +1135,7 @@
 						event1.stopPropagation();
 					});
 				/* Create the element for the tree.*/
-				filterMembersTree = $("<div class='" + this.css.filterMembers + "'></div>")
+				$("<div class='" + this.css.filterMembers + "'></div>")
 					.appendTo(dropDownElement);
 				/* Append the container for the OK and Cancel buttons.*/
 				buttonContainer = $("<div class='ui-igpivot-filterdropdown-buttoncontainer'></div>")
@@ -1478,7 +1475,8 @@
 				indicator = ul.children("li")
 								.igLoading({
 									includeVerticalOffset: true,
-									cssClass: "ui-igpivotgrid-tree-blockarea" })
+									cssClass: "ui-igpivotgrid-tree-blockarea"
+})
 								.data("igLoading")
 								.indicator();
 				indicator.show();

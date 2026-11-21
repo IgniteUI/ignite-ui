@@ -7,19 +7,17 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
-	
+
 	$.ig.Grid = $.ig.Grid || {};
 	$.ig.locale.bg.Grid = {
 		noSuchWidget: "{featureName} не е разпознато. Уверете се, че съществува такава функция, и че е правилно изписана.",
@@ -52,7 +50,7 @@
 		multiRowLayoutHidingNotSupported: "В Multi-Row Layout не се поддържат скрити колони. Моля премахнете скритите колони от дефинициите на колоните.",
 		scrollableGridAreaNotVisible: "Фиксираните горен колонтитул и долен колонтитул са по-големи от наличната височина на мрежата. Зоната, която може да се превърта, не е видима. Задайте по-голяма височина на мрежата.",
 		featureNotSupportedWithMRL: "{featureName} не се поддържа в Multi-Row Layout. Моля премахнете функцията от списъка с функции.",
-		editorTypeCannotBeDetermined: 'Обновяването нямаше достатъчно информация за да определи типа на редактора, който да използва за колона: '
+		editorTypeCannotBeDetermined: "Обновяването нямаше достатъчно информация за да определи типа на редактора, който да използва за колона: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -68,7 +66,7 @@
 	};
 
 	$.ig.GridFiltering = $.ig.GridFiltering || {};
-	
+
 	$.ig.locale.bg.GridFiltering = {
 		optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
 		startsWithNullText: "Започва с...",
@@ -146,9 +144,11 @@
 		tooltipTemplate: "${condition} филтър приложен",
 		dropDownButtonLabel: "Превключване на падащото меню за филтриране",
 		advancedFilterButtonLabel: "Отваряне на диалога за подробен филтър",
+
 		// M.H. 13 Oct. 2011 Fix for bug #91007
 		featureChooserText: "Скрий филтъра",
 		featureChooserTextHide: "Покажи филтъра",
+
 		// M.H. 17 Oct. 2011 Fix for bug #91007
 		featureChooserTextAdvancedFilter: "Подробен филтър",
 		virtualizationSimpleFilteringNotAllowed: 'ColumnVirtualization изисква различен тип на филтрацията. Настройте режима на филтриране на "advanced" или изключете advancedModeEditorsVisible.',
@@ -174,15 +174,15 @@
 		modalDialogCaptionButtonAsc: "Сортиране във низходящ ред",
 		modalDialogCaptionButtonUngroup: "Премахване на групирането",
 		modalDialogGroupByButtonText: "Групирай",
-		modalDialogCaptionText: 'Прибави към групирането',
-		modalDialogDropDownLabel: 'Показване:',
-		modalDialogClearAllButtonLabel: 'изчисти всички',
-		modalDialogRootLevelHierarchicalGrid: 'Най-горно ниво',
+		modalDialogCaptionText: "Прибави към групирането",
+		modalDialogDropDownLabel: "Показване:",
+		modalDialogClearAllButtonLabel: "изчисти всички",
+		modalDialogRootLevelHierarchicalGrid: "Най-горно ниво",
 		modalDialogDropDownButtonCaption: "Покажи/Скрий",
-		modalDialogButtonApplyText: 'Приложи',
-		modalDialogButtonCancelText: 'Отказ',
+		modalDialogButtonApplyText: "Приложи",
+		modalDialogButtonCancelText: "Отказ",
 		fixedVirualizationNotSupported: 'GroupBy изисква още една виртуализационна настройка. virtualizationMode трябва да бъде зададен като "continuous".',
-		summaryRowTitle: 'Групиране на сумарния ред',
+		summaryRowTitle: "Групиране на сумарния ред",
 		summaryIconTitle: "Обобщение за {0}: {1}"
 	};
 
@@ -202,8 +202,8 @@
 		columnChooserShowText: "Покажи",
 		columnChooserHideText: "Скрий",
 		columnChooserResetButtonLabel: "върни към начално състояние",
-		columnChooserButtonApplyText: 'Приложи',
-		columnChooserButtonCancelText: 'Отказ'
+		columnChooserButtonApplyText: "Приложи",
+		columnChooserButtonCancelText: "Отказ"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -220,6 +220,7 @@
 		optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
 		pageSizeDropDownLabel: "Покажи ",
 		pageSizeDropDownTrailingLabel: "записи",
+
 		//pageSizeDropDownTemplate: "Show ${dropdown} records",
 		nextPageLabelText: "следваща",
 		prevPageLabelText: "предишна",
@@ -227,6 +228,7 @@
 		lastPageLabelText: "",
 		currentPageDropDownLeadingLabel: "Страница",
 		currentPageDropDownTrailingLabel: "от ${count}",
+
 		//currentPageDropDownTemplate: "Pg ${dropdown} of ${count}",
 		currentPageDropDownTooltip: "Избиране на страница",
 		pageSizeDropDownTooltip: "Избиране на брой записи на страница",
@@ -264,22 +266,23 @@
 
 	$.ig.locale.bg.GridSorting = {
 			optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
-			sortedColumnTooltip: 'сортирано ${direction}',
-			unsortedColumnTooltip: 'Сортиране на колона',
-			ascending: 'възходящ ред',
-			descending: 'низходящ ред',
-			modalDialogSortByButtonText: 'сортирай по',
+			sortedColumnTooltip: "сортирано ${direction}",
+			unsortedColumnTooltip: "Сортиране на колона",
+			ascending: "възходящ ред",
+			descending: "низходящ ред",
+			modalDialogSortByButtonText: "сортирай по",
 			modalDialogResetButton: "върни към начално състояние",
 			modalDialogCaptionButtonDesc: "Натиснете, за да сортирате в низходящ ред",
 			modalDialogCaptionButtonAsc: "Натиснете, за да сортирате във възходящ ред",
 			modalDialogCaptionButtonUnsort: "Натиснете, за да премахнете сортирането",
 			featureChooserText: "Сортиране",
 			modalDialogCaptionText: "Сортиране по множество колони",
-			modalDialogButtonApplyText: 'Приложи',
-			modalDialogButtonCancelText: 'Отказ',
-			sortingHiddenColumnNotSupport: 'Зададената колона не може да бъде сортирана защото е скрита. Използвайте метода showColumn() преди да се опитате да я сортирате.',
-			featureChooserSortAsc: 'Сортиране във възходящ ред',
-			featureChooserSortDesc: 'Сортиране във низходящ ред'
+			modalDialogButtonApplyText: "Приложи",
+			modalDialogButtonCancelText: "Отказ",
+			sortingHiddenColumnNotSupport: "Зададената колона не може да бъде сортирана защото е скрита. Използвайте метода showColumn() преди да се опитате да я сортирате.",
+			featureChooserSortAsc: "Сортиране във възходящ ред",
+			featureChooserSortDesc: "Сортиране във низходящ ред"
+
 			//modalDialogButtonSlideCaption: "Click to show/hide sorted columns"
 	};
 
@@ -289,17 +292,18 @@
 			optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
 			featureChooserText: "Скрий обобщение",
 			featureChooserTextHide: "Покажи обобщение",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Отказ',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Покажи/Скрий обобщените стойности',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Отказ",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Покажи/Скрий обобщените стойности",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Брой',
-			defaultSummaryRowDisplayLabelMin: 'Минимум',
-			defaultSummaryRowDisplayLabelMax: 'Максимум',
-			defaultSummaryRowDisplayLabelSum: 'Сума',
-			defaultSummaryRowDisplayLabelAvg: 'Осреднено',
-			defaultSummaryRowDisplayLabelCustom: '',
+			defaultSummaryRowDisplayLabelCount: "Брой",
+			defaultSummaryRowDisplayLabelMin: "Минимум",
+			defaultSummaryRowDisplayLabelMax: "Максимум",
+			defaultSummaryRowDisplayLabelSum: "Сума",
+			defaultSummaryRowDisplayLabelAvg: "Осреднено",
+			defaultSummaryRowDisplayLabelCustom: "",
 			calculateSummaryColumnKeyNotSpecified: "Липсва ключа на колоната. Трябва да бъде подаден ключ на колона за да се изчислят обобщените стойности.",
 			featureChooserNotReferenced: "Липсва референция към FeatureChooser. Реферирайте infragistics.ui.grid.featurechooser.js във Вашия проект или един от комбинираните скриптови файлове."
 	};
@@ -308,37 +312,37 @@
 
 	$.ig.locale.bg.GridUpdating = {
 			optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
-			doneLabel: 'Готово',
-			doneTooltip: 'Излез и запази промените',
-			cancelLabel: 'Отказ',
-			cancelTooltip: 'Излез без да запазваш промените',
-			addRowLabel: 'Пробави нов ред',
-			addRowTooltip: 'Започни добавянето на нови редове',
-			deleteRowLabel: 'Изтрий реда',
-			deleteRowTooltip: 'Изтрий реда',
-			igTextEditorException: 'В момента не е възможно актуализирането на низовите колони в мрежата. Първо трябва да бъде зареден ui.igTextEditor.',
-			igNumericEditorException: 'В момента не е възможно актуализирането на числовите колони в мрежата. Първо трябва да бъде зареден ui.igNumericEditor.',
-			igCheckboxEditorException: 'В момента не е възможно актуализирането на чекбокс колони в мрежата. Първо трябва да бъде зареден ui.igCheckboxEditor.',
-			igCurrencyEditorException: 'В момента не е възможно актуализирането на числовите колони в мрежата с валутен формат. Първо трябва да бъде зареден ui.igCurrencyEditor.',
-			igPercentEditorException: 'В момента не е възможно актуализирането на числовите колони в мрежата с валутен формат. Първо трябва да бъде зареден ui.igPercentEditor.',
-			igDateEditorException: 'В момента не е възможно актуализирането на дата колони в мрежата. Първо трябва да бъде зареден ui.igDateEditor.',
-			igDatePickerException: 'В момента не е възможно актуализирането на дата колони в мрежата. Първо трябва да бъде зареден ui.igDatePicker.',
-			igTimePickerException: 'В момента не е възможно актуализирането на дата колони в мрежата. Първо трябва да бъде зареден ui.igTimePicker.',
-			igComboException: 'В момента не е възможно използването на combo в мрежата. ui.igCombo трябва да бъде зареден първо.',
-			igRatingException: 'В момента не е възможно използването на igRating като редактор в мрежата. ui.igRating трябва да бъде зареден първо.',
-			igValidatorException: 'В момента не възможно поддържането на валидиране с опциите дефинирани в igGridUpdating. ui.igValidator трябва да бъде зареден първо.',
-			noPrimaryKeyException: 'Операциите за обновяване изискват различна конфигурация. Опцията primaryKey на мрежата трябва да бъде настроена.',
-			hiddenColumnValidationException: 'Не е възможно редактирането на ред със скрита колона и включена валидация. Използвайте метода showColumn() или изключете валидацията на колоната преди да се опитате да редактирате реда.',
+			doneLabel: "Готово",
+			doneTooltip: "Излез и запази промените",
+			cancelLabel: "Отказ",
+			cancelTooltip: "Излез без да запазваш промените",
+			addRowLabel: "Пробави нов ред",
+			addRowTooltip: "Започни добавянето на нови редове",
+			deleteRowLabel: "Изтрий реда",
+			deleteRowTooltip: "Изтрий реда",
+			igTextEditorException: "В момента не е възможно актуализирането на низовите колони в мрежата. Първо трябва да бъде зареден ui.igTextEditor.",
+			igNumericEditorException: "В момента не е възможно актуализирането на числовите колони в мрежата. Първо трябва да бъде зареден ui.igNumericEditor.",
+			igCheckboxEditorException: "В момента не е възможно актуализирането на чекбокс колони в мрежата. Първо трябва да бъде зареден ui.igCheckboxEditor.",
+			igCurrencyEditorException: "В момента не е възможно актуализирането на числовите колони в мрежата с валутен формат. Първо трябва да бъде зареден ui.igCurrencyEditor.",
+			igPercentEditorException: "В момента не е възможно актуализирането на числовите колони в мрежата с валутен формат. Първо трябва да бъде зареден ui.igPercentEditor.",
+			igDateEditorException: "В момента не е възможно актуализирането на дата колони в мрежата. Първо трябва да бъде зареден ui.igDateEditor.",
+			igDatePickerException: "В момента не е възможно актуализирането на дата колони в мрежата. Първо трябва да бъде зареден ui.igDatePicker.",
+			igTimePickerException: "В момента не е възможно актуализирането на дата колони в мрежата. Първо трябва да бъде зареден ui.igTimePicker.",
+			igComboException: "В момента не е възможно използването на combo в мрежата. ui.igCombo трябва да бъде зареден първо.",
+			igRatingException: "В момента не е възможно използването на igRating като редактор в мрежата. ui.igRating трябва да бъде зареден първо.",
+			igValidatorException: "В момента не възможно поддържането на валидиране с опциите дефинирани в igGridUpdating. ui.igValidator трябва да бъде зареден първо.",
+			noPrimaryKeyException: "Операциите за обновяване изискват различна конфигурация. Опцията primaryKey на мрежата трябва да бъде настроена.",
+			hiddenColumnValidationException: "Не е възможно редактирането на ред със скрита колона и включена валидация. Използвайте метода showColumn() или изключете валидацията на колоната преди да се опитате да редактирате реда.",
 			dataDirtyException: 'Мрежата има неизпълнени транзакции, което може да доведе до рендирането на информацията ѝ. Включете опцията "autoCommit" на igGrid или обработете събитието "dataDirty", което връща false. Докато обработвате това събитие може по избор да извикате метода commit().',
-			recordOrPropertyNotFoundException: 'Зададеният запис или свойство не е намерено. Проверете критериите за търсене и ги променете ако е необходимо.',
-			rowUpdatingNotSupportedWithColumnVirtualization: 'Зададената конфигурация на редактиране чрез ред не работи с опцията за виртуализация на колони.',
-			rowEditDialogCaptionLabel: 'Редактирай данните в реда',
+			recordOrPropertyNotFoundException: "Зададеният запис или свойство не е намерено. Проверете критериите за търсене и ги променете ако е необходимо.",
+			rowUpdatingNotSupportedWithColumnVirtualization: "Зададената конфигурация на редактиране чрез ред не работи с опцията за виртуализация на колони.",
+			rowEditDialogCaptionLabel: "Редактирай данните в реда",
 			excelNavigationNotSupportedWithCurrentEditMode: 'ExcelNavigation изисква различна конфигурация. editMode трябва да бъде зададен като "cell" или "row".',
 			columnNotFound: "Зададения ключ на колона не беше намерен във видимата колекция от колони или зададеният индекс е бил извън границите.",
 			rowOrColumnSpecifiedOutOfView: "В момента не е възможна промяната на зададения ред или колона. Те трябва да бъдат видими на конкретната страница и във виртуализационната рамка.",
 			editingInProgress: "В момента се променя ред или клетка. Не може да се започне нова процедура по промяна ако сегашната не е завършена.",
-			undefinedCellValue: 'Недефинирани не могат да бъдат зададени като стойност на клетка.',
-			addChildTooltip: 'Добави нов подред',
+			undefinedCellValue: "Недефинирани не могат да бъдат зададени като стойност на клетка.",
+			addChildTooltip: "Добави нов подред",
 			multiRowGridNotSupportedWithCurrentEditMode: "Когато мрежата има включен multi-row-layout се поддържа единствено режим на редактиране на диалози.",
 			virtualizationNotSupportedWithoutAutoCommit: " Не е поддържано активирането на Ъпдейтване и виртуализация докато autoCommit е настроено на false. Моля настройте опцията rautoCommit на мрежата на true."
 	};
@@ -354,21 +358,21 @@
 
 	$.ig.locale.bg.ColumnMoving = {
 			optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
-			movingDialogButtonApplyText: 'Приложи',
-			movingDialogButtonCancelText: 'Отказ',
-			movingDialogCaptionButtonDesc: 'Премести надолу',
-			movingDialogCaptionButtonAsc: 'Премести нагоре',
-			movingDialogCaptionText: 'Премести колоните',
-			movingDialogDisplayText: 'Премести колоните',
-			movingDialogDropTooltipText: 'Премести тук',
-			movingDialogCloseButtonTitle: 'Затваряне на движещия се диалог',
-			dropDownMoveLeftText: 'Премести наляво',
-			dropDownMoveRightText: 'Премести надясно',
-			dropDownMoveFirstText: 'Премести в началото',
-			dropDownMoveLastText: 'Премести в края',
-			featureChooserNotReferenced: 'Липсва референция към FeatureChooser. Реферирайте infragistics.ui.grid.featurechooser.js във Вашия проект или един от комбинираните скриптови файлове.',
-			movingToolTipMove: 'Премести',
-			featureChooserSubmenuText: 'Премести',
+			movingDialogButtonApplyText: "Приложи",
+			movingDialogButtonCancelText: "Отказ",
+			movingDialogCaptionButtonDesc: "Премести надолу",
+			movingDialogCaptionButtonAsc: "Премести нагоре",
+			movingDialogCaptionText: "Премести колоните",
+			movingDialogDisplayText: "Премести колоните",
+			movingDialogDropTooltipText: "Премести тук",
+			movingDialogCloseButtonTitle: "Затваряне на движещия се диалог",
+			dropDownMoveLeftText: "Премести наляво",
+			dropDownMoveRightText: "Премести надясно",
+			dropDownMoveFirstText: "Премести в началото",
+			dropDownMoveLastText: "Премести в края",
+			featureChooserNotReferenced: "Липсва референция към FeatureChooser. Реферирайте infragistics.ui.grid.featurechooser.js във Вашия проект или един от комбинираните скриптови файлове.",
+			movingToolTipMove: "Премести",
+			featureChooserSubmenuText: "Премести",
 			columnVirtualizationEnabled: "Преместването на колони изисква различни настройки на виртуализация. Използвайте rowVirtualization или настройте virtualizationMode на 'continuous'."
 	};
 
@@ -376,46 +380,46 @@
 
 	$.ig.locale.bg.ColumnFixing = {
 			optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
-			headerFixButtonText: 'Фиксирай колоната',
-			headerUnfixButtonText: 'Освободи колоната',
-			featureChooserTextFixedColumn: 'Фиксирай колоната',
-			featureChooserTextUnfixedColumn: 'Освободи колоната',
-			groupByNotSupported: 'ColumnFixing изисква различна конфигурация. Функцията GroupBy трябва да бъде изключена.',
-			virtualizationNotSupported: 'ColumnFixing изисква различни настройки на виртуализация. Вместо това трябва да се използва rowVirtualization.',
-			columnVirtualizationNotSupported: 'ColumnFixing изисква различни настройки на виртуализация. columnVirtualization трябва да се изключи.',
-			columnMovingNotSupported: 'ColumnFixing изисква различна конфигурация. ColumnMoving трябва да бъде изключено.',
-			hidingNotSupported: 'ColumnFixing изисква различна конфигурация. Функцията Hiding трябва да бъде изключена.',
-			hierarchicalGridNotSupported: 'igHierarchicalGrid не поддържа ColumnFixing. ColumnFixing трябва да бъде изключено.',
-			responsiveNotSupported: 'ColumnFixing изисква различна конфигурация. Функцията Responsive трябва да бъде изключена.',
-			noGridWidthNotSupported: 'Фиксирането на колони изисква различна конфигурация. Ширината на мрежата трябва да бъде зададена като проценти или като число в пиксели.',
-			gridHeightInPercentageNotSupported: 'Фиксирането на колони изисква различна конфигурация. Ширината на мрежата трябва да бъде зададена в пиксели.',
+			headerFixButtonText: "Фиксирай колоната",
+			headerUnfixButtonText: "Освободи колоната",
+			featureChooserTextFixedColumn: "Фиксирай колоната",
+			featureChooserTextUnfixedColumn: "Освободи колоната",
+			groupByNotSupported: "ColumnFixing изисква различна конфигурация. Функцията GroupBy трябва да бъде изключена.",
+			virtualizationNotSupported: "ColumnFixing изисква различни настройки на виртуализация. Вместо това трябва да се използва rowVirtualization.",
+			columnVirtualizationNotSupported: "ColumnFixing изисква различни настройки на виртуализация. columnVirtualization трябва да се изключи.",
+			columnMovingNotSupported: "ColumnFixing изисква различна конфигурация. ColumnMoving трябва да бъде изключено.",
+			hidingNotSupported: "ColumnFixing изисква различна конфигурация. Функцията Hiding трябва да бъде изключена.",
+			hierarchicalGridNotSupported: "igHierarchicalGrid не поддържа ColumnFixing. ColumnFixing трябва да бъде изключено.",
+			responsiveNotSupported: "ColumnFixing изисква различна конфигурация. Функцията Responsive трябва да бъде изключена.",
+			noGridWidthNotSupported: "Фиксирането на колони изисква различна конфигурация. Ширината на мрежата трябва да бъде зададена като проценти или като число в пиксели.",
+			gridHeightInPercentageNotSupported: "Фиксирането на колони изисква различна конфигурация. Ширината на мрежата трябва да бъде зададена в пиксели.",
 			defaultColumnWidthInPercentageNotSupported: "ColumnFixing изисква различна конфигурация. Стандартната ширина на колоната трябва да бъде зададена като число в пиксели.",
-			columnsWidthShouldBeSetInPixels: 'ColumnFixing изисква други настройки на ширината на колоната. Ширината на колоната с ключ {key} трябва да бъде зададена в пиксели.',
-			unboundColumnsNotSupported: 'ColumnFixing изисква различна конфигурация. UnboundColumns трябва да бъде изключено.',
+			columnsWidthShouldBeSetInPixels: "ColumnFixing изисква други настройки на ширината на колоната. Ширината на колоната с ключ {key} трябва да бъде зададена в пиксели.",
+			unboundColumnsNotSupported: "ColumnFixing изисква различна конфигурация. UnboundColumns трябва да бъде изключено.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Режима Excel Navigation се поддържа само за режимите Cell Edit и Row Edit. За да избегнете тази грешка или изключете excelNavigationMode, или настройте editMode на клетки или редове.",
-			initialFixingNotApplied: 'Първоначалното фиксиране не може да бъде приложено за колoна с ключ: {0}. Причина: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Невалидна стойност за опцията за размера на ширината на мрежата. Когато има фиксирани колони ширината на видимата зона на нефиксираните колони/нефиксираната колона трябва да бъде по-голяма или равна на стойността на minimalVisibleAreaWidth.',
-			noneError: 'Вие успешно конфигурирахте мрежата!',
-			notValidIdentifierError: 'Зададеният ключ за колоната не е валиден. Подайте ключ за колоната, който а съвпада с един от ключовете на дефинираната колона в мрежата.',
-			fixingRefusedError: 'Фиксирането на тази колона в момента не се поддържа. Освободете друга видима колона или първо използвайте метода showColumn() върху всяка една скрита свободна колона.',
-			fixingRefusedMinVisibleAreaWidthError: 'Тази колона неможе да бъде фиксирана. Ширината ѝ надхвърля наличното място за фиксиране на колона в мрежата.',
-			alreadyHiddenError: 'В момента не е възможно фиксирането/освобождаването на тази колона. Методът showColumn() трябва първо да бъде използван върху колоната.',
-			alreadyUnfixedError: 'Тази колона е вече свободна.',
-			alreadyFixedError: 'Тази колона е вече фиксирана.',
-			unfixingRefusedError: 'В момента не е възможно освобождаването на тази колона. Методът showColumn() трябва първо да бъде използван върху някоя скрита, фиксирана колоната.',
-			targetNotFoundError: 'Не е намерена целевата колона с ключ {key}. Проверете ключа използван за тъсенете и го променете ако е необходимо.'
+			initialFixingNotApplied: "Първоначалното фиксиране не може да бъде приложено за колoна с ключ: {0}. Причина: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Невалидна стойност за опцията за размера на ширината на мрежата. Когато има фиксирани колони ширината на видимата зона на нефиксираните колони/нефиксираната колона трябва да бъде по-голяма или равна на стойността на minimalVisibleAreaWidth.",
+			noneError: "Вие успешно конфигурирахте мрежата!",
+			notValidIdentifierError: "Зададеният ключ за колоната не е валиден. Подайте ключ за колоната, който а съвпада с един от ключовете на дефинираната колона в мрежата.",
+			fixingRefusedError: "Фиксирането на тази колона в момента не се поддържа. Освободете друга видима колона или първо използвайте метода showColumn() върху всяка една скрита свободна колона.",
+			fixingRefusedMinVisibleAreaWidthError: "Тази колона неможе да бъде фиксирана. Ширината ѝ надхвърля наличното място за фиксиране на колона в мрежата.",
+			alreadyHiddenError: "В момента не е възможно фиксирането/освобождаването на тази колона. Методът showColumn() трябва първо да бъде използван върху колоната.",
+			alreadyUnfixedError: "Тази колона е вече свободна.",
+			alreadyFixedError: "Тази колона е вече фиксирана.",
+			unfixingRefusedError: "В момента не е възможно освобождаването на тази колона. Методът showColumn() трябва първо да бъде използван върху някоя скрита, фиксирана колоната.",
+			targetNotFoundError: "Не е намерена целевата колона с ключ {key}. Проверете ключа използван за тъсенете и го променете ако е необходимо."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.bg.GridAppendRowsOnDemand = {
 		optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
-		loadMoreDataButtonText: 'Зареди още данни',
-		appendRowsOnDemandRequiresHeight: 'AppendRowsOnDemand изисква различна конфигурация. Височината на мрежата трябва да бъде зададена.',
-		groupByNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. GroupBy трябва да бъде изключено.',
-		pagingNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. Paging трябва да бъде изключено.',
-		cellMergingNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. CellMerging трябва да бъде изключено.',
-		virtualizationNotSupported: 'AppendRowsOnDemand изисква различна конфигурация. Virtualization трябва да бъде изключено.'
+		loadMoreDataButtonText: "Зареди още данни",
+		appendRowsOnDemandRequiresHeight: "AppendRowsOnDemand изисква различна конфигурация. Височината на мрежата трябва да бъде зададена.",
+		groupByNotSupported: "AppendRowsOnDemand изисква различна конфигурация. GroupBy трябва да бъде изключено.",
+		pagingNotSupported: "AppendRowsOnDemand изисква различна конфигурация. Paging трябва да бъде изключено.",
+		cellMergingNotSupported: "AppendRowsOnDemand изисква различна конфигурация. CellMerging трябва да бъде изключено.",
+		virtualizationNotSupported: "AppendRowsOnDemand изисква различна конфигурация. Virtualization трябва да бъде изключено."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -429,9 +433,9 @@
 
 	$.ig.locale.bg.igGridMultiColumnHeaders = {
 		optionChangeNotSupported: "{optionName} не може да бъде променяно след инициализиране. Трябва да бъде настроено по време на инициализацията.",
-		multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers изисква различна конфигурация. columnVirtualization трябва да бъде изключен.',
+		multiColumnHeadersNotSupportedWithColumnVirtualization: "Multi-column headers изисква различна конфигурация. columnVirtualization трябва да бъде изключен.",
 		cannotExpandMultiColumnHeader: "Multi-Column header exceeds the maximum allowed fixed area width and therefore cannot be expanded",
-		atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Трябва да има поне 1 показана колона, когато multi-column header е collapsed или expanded.',
+		atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Трябва да има поне 1 показана колона, когато multi-column header е collapsed или expanded.",
 		collapsedColumnIconTooltip: "Разтвори",
 		expandedColumnIconTooltip: "Свий"
 	};

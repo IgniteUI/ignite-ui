@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.it = $.ig.locale.it || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.it.TreeGridColumnFixing = $.extend({}, $.ig.locale.it.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.it.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.it.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.it.TreeGridPaging =$.extend({}, $.ig.locale.it.GridPaging, {
+	$.ig.locale.it.TreeGridPaging = $.extend({}, $.ig.locale.it.GridPaging, {
 		contextRowLoadingText: "Caricamento in corso...",
 		contextRowRootText: "Root",
 		columnFixingWithContextRowNotSupported: "La correzione delle colonne richiede un'impostazione contextRowMode diversa. contextRowMode deve essere impostato su 'none' per abilitare il fissaggio delle colonne."

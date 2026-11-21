@@ -9,18 +9,17 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
+	$.ig.locale[ "zh-Hans" ] = $.ig.locale[ "zh-Hans" ] || {};
 
 	$.ig.SchedulerLocale = $.ig.SchedulerLocale || {};
-	$.ig.locale['zh-Hans'].SchedulerLocale = {
+	$.ig.locale[ "zh-Hans" ].SchedulerLocale = {
 		tag: "zh-Hans", // DO NOT TRANSLATE
 		agenda: "议程",
 		month: "月",
@@ -72,6 +71,6 @@
 		editSeriesDialogTitle: "编辑系列",
 		editSeriesButtonText: "编辑重复项目"
 	};
-	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale['zh-Hans'].SchedulerLocale;
-	return $.ig.locale['zh-Hans'];
+	$.ig.SchedulerLocale.locale = $.ig.SchedulerLocale.locale || $.ig.locale[ "zh-Hans" ].SchedulerLocale;
+	return $.ig.locale[ "zh-Hans" ];
 }));// REMOVE_FROM_COMBINED_FILES

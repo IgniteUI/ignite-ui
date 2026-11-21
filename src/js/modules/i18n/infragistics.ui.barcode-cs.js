@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.cs = $.ig.locale.cs || {};
-	
-	$.ig.Barcode = $.ig.Barcode || {}
+
+	$.ig.Barcode = $.ig.Barcode || {};
 	$.ig.locale.cs.Barcode = {
 			aILength: "AI by měla mít alespoň 2 číslice.",
 			badFormedUCCValue: "Hodnota vlastnosti Data čárového kódu UCC není správně vytvořena. Mělo by to vypadat jako (AI)GTIN.",

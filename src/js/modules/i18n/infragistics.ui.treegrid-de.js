@@ -7,21 +7,19 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.de = $.ig.locale.de || {};
 	$.ig.TreeGridHiding = $.ig.TreeGridHiding || {};
 	$.ig.locale.de.TreeGridHiding = $.extend({}, $.ig.locale.de.GridHiding);
-	
+
 	$.ig.TreeGridResizing = $.ig.TreeGridResizing || {};
 	$.ig.locale.de.TreeGridResizing = $.extend({}, $.ig.locale.de.GridResizing);
 
@@ -42,7 +40,7 @@
 
 	$.ig.TreeGridTooltips = $.ig.TreeGridTooltips || {};
 	$.ig.locale.de.TreeGridTooltips = $.extend({}, $.ig.locale.de.GridTooltips);
-	
+
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.de.TreeGrid = $.extend({}, $.ig.locale.de.Grid, {
 				fixedVirtualizationNotSupported: 'RowVirtualization erfordert eine andere virtualizationMode-Konfiguration. Der virtualizationMode sollte auf "continuous" eingestellt sein.'
@@ -64,12 +62,12 @@
 	$.ig.locale.de.TreeGridRowSelectors = $.extend({}, $.ig.locale.de.GridRowSelectors, {
 			multipleSelectionWithTriStateCheckboxesNotSupported: "Multiples Auswählen erfordert eine andere checkBoxMode-Konfiguration. checkBoxMode sollte auf biState gestellt werden, um multiples Auswählen zu aktivieren."
 	});
-	
+
 	$.ig.TreeGridUpdating = $.ig.TreeGridUpdating || {};
 	$.ig.locale.de.TreeGridUpdating = $.extend({}, $.ig.locale.de.GridUpdating, {
 		addChildButtonLabel: "Tochterzeile hinzufügen"
 	});
-	
+
 	$.ig.TreeGrid.locale = $.ig.TreeGrid.locale || $.ig.locale.de.TreeGrid;
 	$.ig.TreeGridHiding.locale = $.ig.TreeGridHiding.locale || $.ig.locale.de.TreeGridHiding;
 	$.ig.TreeGridPaging.locale = $.ig.TreeGridPaging.locale || $.ig.locale.de.TreeGridPaging;

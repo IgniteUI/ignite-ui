@@ -7,15 +7,13 @@
 *
 */
 
-/*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.PivotGrid = $.ig.PivotGrid || {};
 	$.ig.locale = $.ig.locale || {};
@@ -31,8 +29,8 @@
 		disabledRowsHeader: "行フィールド",
 		disabledColumnsHeader: "列フィールド",
 		noSuchAxis: "指定した軸はありません。"
-     }
- 
+     };
+
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.ja.PivotGrid;
 	return $.ig.locale.ja.PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

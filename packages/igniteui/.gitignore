@@ -6,8 +6,6 @@ npm-shrinkwrap.json
 # Output of the old Grunt and QUnit test runs
 tests/coverageReport
 tests/coverageReportJSON
-jscs/
-jshint/
 instrumentedFiles/
 Tests/err
 Tests/qunitReport.*

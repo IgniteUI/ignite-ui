@@ -18,7 +18,7 @@
  *	infragistics.ui.grid.featurechooser.js
  */
 
-/*jshint -W106 */
+/* eslint-disable camelcase */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -31,8 +31,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	/* We will define a new widget for sorting. That kind of widget is completely independent one and doesn't subclass the grid
 	it subscribes to grid events such as BodyRendering/BodyRendered, and has the grid instance (igGrid) injected into it
@@ -47,7 +46,6 @@
 			the widget also implements has full keyboard support with the TAB , SPACE/ENTER keys.
 		*/
 		css: {
-			/*jscs:disable*/
 			/* classes applied to a sortable column header */
 			"sortableColumnHeader": "ui-iggrid-sortableheader ui-state-default",
 			/* classes appied to a sortable header when it's active (navigated with keyboard / clicked) */
@@ -109,7 +107,6 @@
 			"dialogButtonsHover": "ui-state-hover",
 			/* Classes applied to the feature chooser icon to show multiple sorting dialog */
 			"featureChooserModalDialogIcon": "ui-icon ui-iggrid-icon-multiple-sorting"
-			/*jscs:enable*/
 		},
 		options: {
 			/* type="remote|local" Defines local or remote sorting operations.
@@ -1953,10 +1950,12 @@
 						this.grid._renderData();
 						if (!apiCall) {
 							this._trigger(this.events.columnSorted, null,
-								{ columnKey: colKey,
+								{
+									columnKey: colKey,
 									direction: s.currentSortDirection,
 									owner: this,
-									expressions: this.grid.dataSource.settings.sorting.expressions });
+									expressions: this.grid.dataSource.settings.sorting.expressions
+								});
 						}
 					}
 					this._curSortDir = s.currentSortDirection;
@@ -2287,9 +2286,11 @@
 						this.grid.getUnboundColumnByKey(this.grid.options.columns[ i ].key) !== null) {
 						allowSorting = false;
 					}
-					settings[ i ] = { "columnIndex": colIndex,
+					settings[ i ] = {
+						"columnIndex": colIndex,
 						"columnKey": this.grid.options.columns[ i ].key,
-						"allowSorting": allowSorting };
+						"allowSorting": allowSorting
+					};
 					/* M.H. 19 May 2012 Fix for bug #112103
 					column index should be set properly when hiding is set on init. Otherwise clearsortstates does not clear the sort state for the proper column */
 					if (this.grid.options.columns[ i ].hidden !== true) {
@@ -2302,7 +2303,6 @@
 					if (cs[ i ].hasOwnProperty(key) && key !== "columnKey" && key !== "columnIndex") {
 						if (key === "userSet_currentSortDirection") {
 							/* M.H. 10 Apr 2014 Fix for bug #169650: Missing headers in Sorting dialog after clicking reset button in multiple sorting dialog*/
-							/*jscs:disable*/
 							if (cs[ i ].userSet_currentSortDirection === "undefined" ||
 								!cs[ i ].userSet_currentSortDirection) {
 								delete cs[ i ].currentSortDirection;
@@ -2310,7 +2310,6 @@
 							} else {
 								cs[ i ].currentSortDirection = cs[ i ].userSet_currentSortDirection;
 							}
-							/*jscs:enable*/
 						} else if (key === "userSet_allowSorting") {
 							/*A.T. 22 Feb 2012 - Fix for #102444 - The column which "allowSorting" option is false came to be sortable after dataSource is set. */
 							cs[ i ].allowSorting = cs[ i ][ key ];
@@ -2383,13 +2382,17 @@
 									}
 									defaultExpressions.push({
 										fieldName: settings[ j ].columnKey,
-										isSorting: true, dir: cs[ i ][ key ].startsWith("asc") ? "asc" : "desc",
-										compareFunc: cs[ i ].compareFunc });
+										isSorting: true,
+dir: cs[ i ][ key ].startsWith("asc") ? "asc" : "desc",
+										compareFunc: cs[ i ].compareFunc
+});
 								} else {
 									defaultExpressions.push({
 										fieldIndex: settings[ j ].columnKey,
-										isSorting: true, dir: cs[ i ][ key ].startsWith("asc") ? "asc" : "desc",
-										compareFunc: cs[ i ].compareFunc });
+										isSorting: true,
+dir: cs[ i ][ key ].startsWith("asc") ? "asc" : "desc",
+										compareFunc: cs[ i ].compareFunc
+});
 								}
 							}
 						}
@@ -2398,9 +2401,7 @@
 			}
 			for (i = 0; i < settings.length; i++) {
 				if (!settings[ i ].hasOwnProperty("currentSortDirection")) {
-					/*jscs:disable*/
 					settings[ i ].userSet_currentSortDirection = "undefined";
-					/*jscs:enable*/
 				}
 				/* M.K. Fix for bug 194383: Sorting styles are not applied when sorting from igDataSource */
 				for (j = 0; j < this.grid.dataSource.settings.sorting.expressions.length; j++) {
@@ -2681,10 +2682,12 @@
 			/* fire column sorted if rendering has been triggered by sorting*/
 			if (this._shouldFireColumnSorted) {
 				this._trigger(this.events.columnSorted, null,
-					{ columnKey: this._curColKey,
+					{
+						columnKey: this._curColKey,
 						direction: this._curSortDir,
 						owner: this,
-						expressions: this.grid.dataSource.settings.sorting.expressions });
+						expressions: this.grid.dataSource.settings.sorting.expressions
+					});
 				this._shouldFireColumnSorted = false;
 			}
 			this._loadingIndicator.hide();
@@ -2738,9 +2741,8 @@
 			for (i = 0; i < exprs.length; i++) {
 				skip = false;
 				for (j = 0; j < cs.length; j++) {
-					/*jscs:disable*/
-					if (exprs[ i ].isGroupBy === true || (cs[ j ].columnKey === exprs[ i ].fieldName && cs[ j ].userSet_currentSortDirection)) {
-						/*jscs:enable*/
+					if (exprs[ i ].isGroupBy === true ||
+						(cs[ j ].columnKey === exprs[ i ].fieldName && cs[ j ].userSet_currentSortDirection)) {
 						skip = true;
 						break;
 					}
@@ -2759,9 +2761,7 @@
 			var i, header, csd, isMCH = this.grid._isMultiColumnGrid, persist = this.options.persist;
 			for (i = 0; this._headers && i < this._headers.length; i++) {
 				/* A.T. fix for bug 72281 - (Related to bug #67517)*/
-				/*jscs:disable*/
 				csd = this.options.columnSettings[ i ].userSet_currentSortDirection;
-				/*jscs:enable*/
 				/* M.H. 13 Mar 2014 Fix for bug #166980: When data bind sorting applies an extra sorting indicator when there are multi column headers*/
 				if ((isMCH || persist) && this.options.columnSettings[ i ].columnKey) {
 					header = $("#" + this.grid.element[ 0 ].id + "_" + this.options.columnSettings[ i ].columnKey);
@@ -3414,19 +3414,15 @@
 				columnKey = cs.columnKey;
 				for (j = 0; j < expr.length; j++) {
 					if (expr[ j ].fieldName === columnKey) {
-						/*jscs:disable*/
 						if (cs.userSet_currentSortDirection !== expr[ j ].dir) {
-							/*jscs:enable*/
 							return true;
 						}
 						break;
 					}
 				}
 				/* M.H. 10 Apr 2014 Fix for bug #169650: Missing headers in Sorting dialog after clicking reset button in multiple sorting dialog */
-				/*jscs:disable*/
 				if (j === expr.length && cs.userSet_currentSortDirection !== "undefined" &&
 					cs.userSet_currentSortDirection) {
-					/*jscs:enable*/
 					return true;
 				}
 			}
@@ -3449,23 +3445,25 @@
 		_onDialogButtonClearAllClick: function (e) {
 			var noCancel, i, cs = this.options.columnSettings;
 			noCancel = this._trigger(this.events.modalDialogButtonResetClick, e,
-				{ modalDialogElement: $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog"),
-					owner: this });
+				{
+					modalDialogElement: $("#" + this.grid.element[ 0 ].id + "_multiplesorting_modalDialog"),
+					owner: this
+				});
 			if (noCancel) {
 				/* M.H. 21 March 2012 Fix for bug #105464
 					M.H. 28 March 2012 Fix for bug #107039 */
 				this._tempExpr = [  ];
 				for (i = 0; i < cs.length; i++) {
 					/* M.H. 10 Apr 2014 Fix for bug #169650: Missing headers in Sorting dialog after clicking reset button in multiple sorting dialog */
-					if (/*jscs:disable*/
+					if (
 						cs[ i ].userSet_currentSortDirection &&
 						cs[ i ].userSet_currentSortDirection !== "undefined" &&
 						this._checkSortingAllowed(cs[ i ].columnKey) !== false) {
 						this._tempExpr.push({
 							fieldName: cs[ i ].columnKey,
 							isSorting: true,
-							dir: cs[ i ].userSet_currentSortDirection });
-						/*jscs:enable*/
+							dir: cs[ i ].userSet_currentSortDirection
+});
 					}
 				}
 				this.renderMultipleSortingDialogContent(false);
@@ -3748,4 +3746,4 @@
 	$.extend($.ui.igGridSorting, { version: "<build_number>" });
 	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
-/*jshint +W106 */
+/* eslint-enable camelcase */

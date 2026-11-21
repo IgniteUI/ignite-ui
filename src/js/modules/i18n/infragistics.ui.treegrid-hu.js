@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.hu = $.ig.locale.hu || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.hu.TreeGridColumnFixing = $.extend({}, $.ig.locale.hu.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.hu.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.hu.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.hu.TreeGridPaging =$.extend({}, $.ig.locale.hu.GridPaging, {
+	$.ig.locale.hu.TreeGridPaging = $.extend({}, $.ig.locale.hu.GridPaging, {
 		contextRowLoadingText: "Betöltés...",
 		contextRowRootText: "Gyökér",
 		columnFixingWithContextRowNotSupported: "Az oszlopok rögzítéséhez más contextRowMode beállítás szükséges. Az contextRowMode értékét 'none' értékre kell állítani ahhoz, hogy az oszlopok rögzítése engedélyezve legyen."

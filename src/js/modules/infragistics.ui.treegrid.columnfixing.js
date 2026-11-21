@@ -17,7 +17,7 @@
  *	infragistics.ui.grid.columnfixing.js
  */
 
-/*jshint -W098 */
+/* eslint-disable no-unused-vars */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -31,8 +31,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igTreeGridColumnFixing widget. The widget is pluggable to the element
 		where the treegrid is instantiated and the actual igTreeGrid object doesn't know about this
@@ -219,4 +218,4 @@
 	$.extend($.ui.igTreeGridColumnFixing, { version: "<build_number>" });
 	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
-/*jshint -W098 */
+/* eslint-enable no-unused-vars */

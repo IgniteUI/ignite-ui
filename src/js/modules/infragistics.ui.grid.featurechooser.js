@@ -35,8 +35,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 
 	"use strict";
 	$.widget("ui.igGridFeatureChooserPopover", $.ui.igPopover, {
@@ -980,7 +979,7 @@
 				liId = this._id("featurechooser_dd_li_" + columnKey, featureName),
 				groupName = data.groupName,
 				groupOrder = data.groupOrder,
-				listItemsGroup,// items which belongs to specific group (or does not belong to any group)
+				listItemsGroup, // items which belongs to specific group (or does not belong to any group)
 				insertElementObj,
 				labelText;
 

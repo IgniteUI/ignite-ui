@@ -17,7 +17,7 @@
  */
 
 /*global Class */
-/*jshint -W106 */
+
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 
 	"use strict";
 	$.widget("ui.igGridResponsive", $.ui.igWidget, {
@@ -1119,11 +1118,9 @@
 				str += " class=\"" + this.grid.css.recordAltClass + "\"";
 			}
 			if (pk !== null && pk !== undefined) {
-				/*jscs:disable*/
 				str += " data-id=\"" + this.grid._kval_from_key(pk, data) + "\"";
 			} else if (data.ig_pk !== null && pk !== undefined) {
 				str += " data-id=\"" + data.ig_pk + "\"";
-				/*jscs:enable*/
 			}
 			str += "><td aria-readonly=\"true\"";
 			/* format the cells */

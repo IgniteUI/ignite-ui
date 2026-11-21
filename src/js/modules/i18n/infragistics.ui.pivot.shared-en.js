@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.en = $.ig.locale.en || {};
-	
-	$.ig.PivotShared = $.ig.PivotShared || {}
+
+	$.ig.PivotShared = $.ig.PivotShared || {};
 	$.ig.locale.en.PivotShared = {
             invalidDataSource: "The passed data source either null or not supported.",
             measureList: "Measures",

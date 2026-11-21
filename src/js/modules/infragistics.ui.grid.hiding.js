@@ -18,7 +18,6 @@
  *	infragistics.ui.grid.featurechooser.js
  */
 
-/*jscs:disable*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -31,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 
 	/*
@@ -1101,7 +1099,6 @@
 		},
 		renderInFeatureChooser: true,
 		_headerHashDataKey: "igGrid-hiding-hash",
-		/*jscs:enable*/
 		_createWidget: function () {
 			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
 			this.options.columnSettings = [];
@@ -1861,21 +1858,22 @@
 			});
 			if (!this.grid._isHidingAllowed(columnsToHide)) {
 				this._trigger(this.events.columnHidingRefused, null, {
-					owner: this, columnKeys: columnsToHide
+					owner: this,
+columnKeys: columnsToHide
 				});
 				return;
 			}
 			/* M.H. 25 Feb 2014 Fix for bug #165105: When the width of the fixed columns plus the width of the hidden fixed columns is bigger than grid"s defined width showing the hidden columns via the column chooser makes the fixed area as big as the grid itself. */
 			if (!this.grid._isShowingAllowed(columnsToShow)) {
 				this._trigger(this.events.columnShowingRefused, null, {
-					owner: this, columnKeys: columnsToShow
+					owner: this,
+columnKeys: columnsToShow
 				});
 				return;
 			}
 			if (noCancel) {
 				self._setHiddenMultipleColumns(columnsToShow, columnsToHide, true);
-				self._getModalDialog()
-					[ this.options.dialogWidget ]("closeModalDialog", true);
+				self._getModalDialog()[ this.options.dialogWidget ]("closeModalDialog", true);
 			}
 		},
 		isToRenderButtonReset: function () {
@@ -1934,11 +1932,13 @@
 				countColumnsAllowHiding = 0,
 				modalDialog = this._getModalDialog();
 			noCancel = this._trigger(this.events.columnChooserOpening, null, {
-				columnChooserElement: modalDialog, owner: this
+				columnChooserElement: modalDialog,
+owner: this
 			});
 			if (noCancel) {
 				noCancel = this._trigger(this.events.columnChooserContentsRendering, null, {
-					columnChooserElement: modalDialog, owner: this
+					columnChooserElement: modalDialog,
+owner: this
 				});
 				if (noCancel) {
 					this.removeColumnChooserResetButton();
@@ -2031,7 +2031,8 @@
 						self._renderColumnChooserHideButton($a, column.hidden);
 					});
 					this._trigger(this.events.columnChooserContentsRendered, null, {
-						columnChooserElement: modalDialog, owner: this
+						columnChooserElement: modalDialog,
+owner: this
 					});
 					/* M.H. 29 March 2012 Fix for bug #107039 */
 					if (o.columnChooserHideOnClick === false && self.isToRenderButtonReset()) {
@@ -2039,7 +2040,8 @@
 					}
 				}
 				this._trigger(this.events.columnChooserOpened, null, {
-					columnChooserElement: modalDialog, owner: this
+					columnChooserElement: modalDialog,
+owner: this
 				});
 			}
 			return noCancel;
@@ -2100,7 +2102,8 @@
 					labelText: this._getLocaleValue("columnChooserResetButtonLabel"),
 					click: function (e) {
 						self._trigger(self.events.columnChooserButtonResetClick, e, {
-							columnChooserElement: modalDialog, owner: self
+							columnChooserElement: modalDialog,
+owner: self
 						});
 						self.resetHidingColumnChooser();
 					}
@@ -2177,12 +2180,14 @@
 				},
 				modalDialogClosing: function () {
 					return self._trigger(self.events.columnChooserClosing, null, {
-						columnChooserElement: modalDialog, owner: self
+						columnChooserElement: modalDialog,
+owner: self
 					});
 				},
 				modalDialogClosed: function () {
 					self._trigger(self.events.columnChooserClosed, null, {
-						columnChooserElement: modalDialog, owner: self
+						columnChooserElement: modalDialog,
+owner: self
 					});
 				}
 			});

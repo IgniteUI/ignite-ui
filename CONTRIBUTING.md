@@ -28,7 +28,7 @@ When fixing a bug you need to follow these guidelines:
    * e.g. `K.D. June 28th, 2016 #1234 Adding this comment as an example`
    * e.g. `K.D. June 28th, 2016 https://github.com/IgniteUI/ignite-ui/issues/1234 Adding this comment as an example`
 2. Write unit tests that cover your change. The test should fail prior to your change and pass after it
-3. Run JSHint, JSCS, Unit tests and make sure they all pass
+3. Run `npm run lint` and `npm test` and make sure they both pass
 4. Pull request your changes and reference the issue. Use the following title/description format.
    * Title: `<Issue Number> <Change Title>` Description: `closes <Issue Number> <Longer Description>`
    * e.g. Title: `#123 Changing foo to bar` Description: `closes #123`

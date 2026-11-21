@@ -7,21 +7,19 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
-	
-	$.ig.PivotShared = $.ig.PivotShared || {}
-	$.ig.locale['zh-Hans'].PivotShared = {
+	$.ig.locale[ "zh-Hans" ] = $.ig.locale[ "zh-Hans" ] || {};
+
+	$.ig.PivotShared = $.ig.PivotShared || {};
+	$.ig.locale[ "zh-Hans" ].PivotShared = {
             invalidDataSource: "传递的数据源为 null 或不受支持。",
             measureList: "度量",
             ok: "确定",
@@ -32,6 +30,6 @@
             addToRows: "添加至行"
     };
 
-    $.ig.PivotShared.locale = $.ig.PivotShared.locale || $.ig.locale['zh-Hans'].PivotShared;
-	return $.ig.locale['zh-Hans'].PivotShared;
+    $.ig.PivotShared.locale = $.ig.PivotShared.locale || $.ig.locale[ "zh-Hans" ].PivotShared;
+	return $.ig.locale[ "zh-Hans" ].PivotShared;
 }));// REMOVE_FROM_COMBINED_FILES

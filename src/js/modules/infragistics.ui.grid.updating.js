@@ -33,8 +33,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 	igGridUpdating is a widget based on jQuery UI that provides support for functionality related to data updates of igGrid.
 	*/
@@ -2177,7 +2176,6 @@
 			rowEditDialogContentsRendered: "rowEditDialogContentsRendered"
 		},
 		css: {
-			/*jscs:disable*/
 			/* Classes applied to the container of the Done and Cancel buttons. */
 			buttonContainer: "ui-iggrid-buttoncontainer ui-widget-content ui-corner-all",
 			/* Classes applied to the Done, Cancel and Delete buttons. */
@@ -2226,7 +2224,6 @@
 			rowEditDialogButtonsContainer: "ui-dialog-buttonpane ui-widget-content ui-helper-clearfix",
 			/* Classes applied to the default Row Edit Dialog table. */
 			rowEditDialogTable: "ui-iggrid-filtertable ui-helper-reset"
-			/*jscs:enable*/
 		},
 		_createWidget: function () {
 			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
@@ -2363,7 +2360,8 @@
 			if ($.ig.util.getType(column) === "string") {
 				columnKey = column;
 				columnIndex = this._getVisibleIndexForKey(columnKey);
-			} else if ($.ig.util.getType(column) === "number" && column >= 0 && column < visibleColumns.length) {
+			} else if ($.ig.util.getType(column) === "number" && column >= 0 &&
+				column < visibleColumns.length) {
 				columnKey = visibleColumns[ column ].key;
 				columnIndex = column;
 			}
@@ -3487,7 +3485,7 @@
 		_startEditForCell: function (evt, suppress, rowId, columnKey, element, focus, isAdding, value) {
 			var providerWrapper,
 				provider,
-				validator, args,
+				args,
 				editor, newValue,
 				width, height;
 			/* redundant checks to ensure proper use */
@@ -3533,7 +3531,7 @@
 				providerWrapper.css("z-index", $.ig.getZIndex(this.grid.container()) + 1);
 				providerWrapper.prependTo(element);
 				provider.setSize(Math.max(8, width), Math.max(10, height));
-				validator = provider.validator();
+				provider.validator();
 				newValue = args.value;
 				provider.setValue(newValue,
 					false,
@@ -3832,7 +3830,8 @@
 			var key, noChange = true;
 			for (key in newValues) {
 				if (newValues.hasOwnProperty(key)) {
-					if ($.ig.util.getType(newValues[ key ]) === "date" && $.ig.util.getType(prevValues[ key ]) === "date") {
+					if ($.ig.util.getType(newValues[ key ]) === "date" &&
+						$.ig.util.getType(prevValues[ key ]) === "date") {
 						noChange = noChange && newValues[ key ].getTime() === prevValues[ key ].getTime();
 					} else {
 						noChange = noChange && newValues[ key ] === prevValues[ key ];
@@ -3842,7 +3841,7 @@
 			return !noChange; // returns if changed
 		},
 		_closeEditingForRow: function (colElements) {
-			var i, colKey, editor, provider, providerWrapper;
+			var i, colKey, editor, providerWrapper;
 			if ($.ig.util.isIE && document.activeElement) {
 				document.activeElement.blur();
 			}
@@ -3850,7 +3849,6 @@
 				colKey = colElements[ i ].colKey;
 				editor = this._providerForKey(colKey);
 				providerWrapper = editor.data("igEditorFilter");
-				provider = providerWrapper.options.provider;
 				providerWrapper.remove();
 				colElements[ i ].element.closest("td").removeClass(this.css.editingCell);
 			}
@@ -4613,8 +4611,8 @@
 		},
 		_disableDoneButton: function () {
 			if (this.options.editMode === "dialog") {
-				$("#" + this.grid.id() + "_updating_dialog_container")
-					[ this.options.dialogWidget ]("option", "buttonApplyDisabled", true);
+				$("#" + this.grid.id() + "_updating_dialog_container")[ this.options.dialogWidget ](
+					"option", "buttonApplyDisabled", true);
 			} else {
 				$("#" + this.grid.id() + "_updating_done")
 					.addClass(this.css.buttonDisabled)
@@ -4624,8 +4622,8 @@
 		},
 		_enableDoneButton: function () {
 			if (this.options.editMode === "dialog") {
-				$("#" + this.grid.id() + "_updating_dialog_container")
-					[ this.options.dialogWidget ]("option", "buttonApplyDisabled", false);
+				$("#" + this.grid.id() + "_updating_dialog_container")[ this.options.dialogWidget ](
+					"option", "buttonApplyDisabled", false);
 			} else {
 				$("#" + this.grid.id() + "_updating_done")
 					.removeClass(this.css.buttonDisabled)
@@ -4669,7 +4667,7 @@
 				}
 				totalHeight = rowGrp.last().igPosition().top + rowGrp.last().outerHeight() -
 					rowGrp.first().igPosition().top;
-				left = sc.outerWidth() - db.outerWidth() - sbw + sc.scrollLeft() - 5 /* indentation from right edge */;
+				left = sc.outerWidth() - db.outerWidth() - sbw + sc.scrollLeft() - 5;
 				top = rowGrp.first().igPosition().top + totalHeight / 2 - db.outerHeight() / 2 +
 					sc.scrollTop() + offset;
 				db.css({
@@ -5230,7 +5228,8 @@
 			errorCallback params to the igDataSource.saveChanges API */
 			fS = this.options.saveChangesSuccessHandler;
 			if (fS) {
-				if ($.ig.util.getType(fS) === "string" && window[ fS ] && $.ig.util.getType(window[ fS ]) === "function") {
+				if ($.ig.util.getType(fS) === "string" && window[ fS ] &&
+					$.ig.util.getType(window[ fS ]) === "function") {
 					fS = window[ fS ];
 				}
 			}
@@ -5260,7 +5259,8 @@
 			errorCallback params to the igDataSource.saveChanges API */
 			if (this.options.saveChangesErrorHandler) {
 				fE = this.options.saveChangesErrorHandler;
-				if ($.ig.util.getType(fE) === "string" && window[ fE ] && $.ig.util.getType(window[ fE ]) === "function") {
+				if ($.ig.util.getType(fE) === "string" && window[ fE ] &&
+					$.ig.util.getType(window[ fE ]) === "function") {
 					fE = window[ fE ];
 				}
 				if ($.ig.util.getType(fE) === "function") {

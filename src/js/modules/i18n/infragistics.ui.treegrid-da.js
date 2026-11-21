@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.da = $.ig.locale.da || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.da.TreeGridColumnFixing = $.extend({}, $.ig.locale.da.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.da.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.da.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.da.TreeGridPaging =$.extend({}, $.ig.locale.da.GridPaging, {
+	$.ig.locale.da.TreeGridPaging = $.extend({}, $.ig.locale.da.GridPaging, {
 		contextRowLoadingText: "Indlæser...",
 		contextRowRootText: "Rod",
 		columnFixingWithContextRowNotSupported: "Kolonnefiksering kræver en anden contextRowMode-indstilling. contextRowMode skal indstilles til 'none' for at muliggøre kolonnefiksering."

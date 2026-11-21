@@ -27,8 +27,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	$.widget("ui.igGridMultiColumnHeaders", $.ui.igWidget, {
 		localeWidgetName: "igGridMultiColumnHeaders",
@@ -38,7 +37,6 @@
 		The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn"t know about it.
 		*/
 		css: {
-			/*jscs:disable*/
 			/* classes applied to the multi-column header cell(group header cell which has children in the multi-column headers) */
 			multiHeaderCell: "ui-iggrid-multiheader-cell",
 			/* classes applied to expanded header button */
@@ -47,7 +45,6 @@
 			collapsedHeaderIndicator: "ui-iggrid-multiheader-collapsed",
 			/* classes applied to the container of the collapsible header button */
 			collapsibleIndicatorContainer: "ui-iggrid-indicatorcontainer ui-iggrid-collapsibleindicatorcontainer"
-			/*jscs:enable*/
 		},
 		options: {
 			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. */
@@ -333,10 +330,9 @@
                                             $th = this.grid.container()
                                                 .find("#" + gridId + "_" + mchChildren[ k ].key);
                                         } else {
-                                            /*jscs:disable*/
                                             $th = headersTable
-                                                .find("th[data-mch-id=" + mchChildren[ k ].identifier + "]");
-                                            /*jscs:enable*/
+                                                .find("th[data-mch-id=" +
+                                                    mchChildren[ k ].identifier + "]");
                                         }
                                         if (!$th.is(":visible")) {
                                             isToHide = false;
@@ -422,7 +418,7 @@
 			return $headerCell;
 		},
 		_renderCollapsibleHeaderIndicator: function ($th, col) {
-			var $container, $anchor, $button, self = this,
+			var $container, $anchor, self = this,
 				shouldExpand = false, title;
 
 			if (col && col.groupOptions && col.groupOptions.allowGroupCollapsing === true) {
@@ -452,7 +448,7 @@
 						}
 					})
 					.appendTo($container);
-				$button = $("<span></span>")
+				$("<span></span>")
 					.addClass(shouldExpand ?
 							this.css.expandedHeaderIndicator : this.css.collapsedHeaderIndicator)
 					.on({

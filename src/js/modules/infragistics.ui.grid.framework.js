@@ -16,7 +16,7 @@
 *	infragistics.util.js
 */
 /*global MSApp */
-/*jshint -W106 */
+/* eslint-disable camelcase */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -34,8 +34,7 @@
 		// Browser globals
 		return factory(jQuery);
 }
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	var _hovTR, _aNull = function (val) { return val === null || val === undefined; };
 	/*
@@ -2156,7 +2155,8 @@
 			this.options.features = null;
 			if (options) {
 				if (options.dataSource &&
-					($.ig.util.getType(options.dataSource) === "array" || $.ig.util.getType(options.dataSource) === "object")) {
+					($.ig.util.getType(options.dataSource) === "array" ||
+					$.ig.util.getType(options.dataSource) === "object")) {
 					this.tmpDataSource = options.dataSource;
 					options.dataSource = null;
 					this._originalOptions = options;
@@ -2330,11 +2330,11 @@
 						this._vdisplaycontainer().data("igScroll") &&
 						typeof this._vdisplaycontainer().data("igScroll")._onElementMutation ===
 							"function") {
-						this._vdisplaycontainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
+						this._vdisplaycontainer().data("igScroll")._onElementMutation([ { attributeName: "style" } ]);
 					} else if (this.scrollContainer().data("igScroll") &&
 								typeof this.scrollContainer().data("igScroll")._onElementMutation ===
 							"function") {
-						this.scrollContainer().data("igScroll")._onElementMutation([{ attributeName: "style" }]);
+						this.scrollContainer().data("igScroll")._onElementMutation([ { attributeName: "style" } ]);
 					}
 				} else {
 					throw new Error(this._getLocaleValue("optionChangeNotScrollingGrid")
@@ -2744,9 +2744,7 @@
 			} else {
 				data = this.dataSource._data;
 				if (data && data.length > 0) {
-					/*jscs:disable*/
 					if (typeof data[ 0 ].ig_pk === "number") {
-						/*jscs:enable*/
 						val = parseInt(val, 10);
 					}
 				}
@@ -3157,7 +3155,8 @@
 			}
 		},
 		_analyzeMCLWidths: function () {
-			var t = this._rlm, i, j, col, colKey, minColSpan, colSpan, isPercentage = false;
+			// minColSpan is never assigned, so the check that uses it is always true.
+			var t = this._rlm, i, j, col, colKey, minColSpan, colSpan, isPercentage = false; // eslint-disable-line no-unassigned-vars
 			this._colGroupWidths = [];
 			isPercentage = this._checkForPercentageWidths();
 			for (i = 0; i < t.length; i++) {
@@ -3177,7 +3176,7 @@
 
 			if (isPercentage) {
 				$(this.options.columns).each(function () {
-					if (this.width && (typeof(this.width) !== "string" || !this.width.contains("%"))) {
+					if (this.width && (typeof (this.width) !== "string" || !this.width.contains("%"))) {
 						this.width = parseInt(this.width) + "%";
 					}
 				});
@@ -3248,7 +3247,10 @@
 								continue;
 							}
 							subCol = {
-								key: currCol.key + ind, rowIndex: currCol.rowIndex, columnIndex: ind, colSpan: 1
+								key: currCol.key + ind,
+rowIndex: currCol.rowIndex,
+columnIndex: ind,
+colSpan: 1
 							};
 							subCol.width = this._resolveWidth(subCol, col.key);
 							if (subCol.width) {
@@ -3563,7 +3565,7 @@
 			// returns if the grid is rendered in a multi-row-style
 			return !!this._rlm;
 		},
-		/* jshint unused:false */
+		/* eslint-disable no-unused-vars */
 		_multiRowLayoutRenderingHelper: function (fixed) {
 			// simple rendering helper accessor that should return the layout of the specified area
 			// until fixing is integrated with mrl, this will simply return this._rlp
@@ -3622,7 +3624,7 @@
 		},
 		_getRowsByRecordIndex: function (recIndex) {
 			var rows = [], i, tbody = this.element.find("tbody")[ 0 ];
-			for (i = 0 ; i < this._recordVerticalSize() ; i++) {
+			for (i = 0; i < this._recordVerticalSize(); i++) {
 				rows.push(tbody.rows[ recIndex * this._recordVerticalSize() + i ]);
 			}
 			return $(rows);
@@ -4915,13 +4917,11 @@
 				if (t && t.is("table") && t.find("thead th").length > 0) {
 					// generate column headers
 					headers = t.find("thead tr th");
-					/*jscs:disable*/
 					this._tb_h = true;
 					this._tb_h_arr = [];
 					for (i = 0; i < headers.length; i++) {
-						this._tb_h_arr.push($(headers[i]).text());
+						this._tb_h_arr.push($(headers[ i ]).text());
 					}
-					/*jscs:enable*/
 					/*
 					if (this.options.columns.length > 0) {
 						for (i = 0; i < headers.length && i < this.options.columns.length; i++) {
@@ -5119,7 +5119,8 @@
 							if (rec.hasOwnProperty(prop)) {
 								// if the column isn't already defined in the columns collection
 								if (this.columnByKey(prop) === null && !this._fieldExists(prop, schema) &&
-									$.ig.util.getType(rec[ prop ]) !== "object" && $.ig.util.getType(rec[ prop ]) !== "array") {
+									$.ig.util.getType(rec[ prop ]) !== "object" &&
+								$.ig.util.getType(rec[ prop ]) !== "array") {
 									schema.fields.push({ name: prop, type: $.ig.getColType(rec[ prop ]) });
 								} else if (this.options.columnLayouts &&
 									this.options.columnLayouts.filter(colLayoutFilter).length > 0 ) {
@@ -5276,9 +5277,7 @@
 				}
 				if ($.ig.util.getType(r) === "array" || isTable) {
 					// check if we aren't binding to a table that has headers defined already
-					/*jscs:disable*/
 					hasHeaders = this._tb_h;
-					/*jscs:enable*/
 					if (isTable) {
 						$(r).find("td").each(function () { arr.push($(this).text()); });
 						r = arr;
@@ -5287,9 +5286,7 @@
 						// detect type
 						if (this.columnByKey(i + 1) === null && $.ig.getColType(r[ i ]) !== "object") {
 							col = {
-								/*jscs:disable*/
 								headerText: hasHeaders ? this._tb_h_arr[ i ] : this._getLocaleValue("colPrefix") + (i + 1),
-								/*jscs:enable*/
 								/* M.H. 25 Mar 2014 Fix for bug #159801: When the grid is bound to
 								html table and the columns are autogenerated hiding does not work */
 								key: String((i + 1)),
@@ -5312,9 +5309,7 @@
 							this.options.columns.push(col);
 							this._visibleColumnsArray = undefined;
 						} else if (hasHeaders && !this.columnByKey(i + 1).headerText) {
-							/*jscs:disable*/
 							this.columnByKey(i + 1).headerText = this._tb_h_arr[ i ];
-							/*jscs:enable*/
 						}
 					}
 				} else {
@@ -5713,8 +5708,7 @@
 				div = this.scrollContainer();
 
 				/* S.K. Fix for bug 227477 Second vertical scrollbar appears after scrolling the grid */
-				if (!div.data("igScroll")._bMixedEnvironment && $.ig.util.isTouchDevice())
-				{
+				if (!div.data("igScroll")._bMixedEnvironment && $.ig.util.isTouchDevice()) {
 					div.css("overflow", "hidden");
 				}
 				/**	S.K. 10 Aug 2016 Fix for bug 223233 Scrolling with mouse wheel is not working with Updating */
@@ -5828,8 +5822,7 @@
 				this.fixingDirection() === "left") {
 					$(".igscroll-hcontainer", this.container()).css("left", this.fixedBodyContainer().width());
 				} else if ($(".igscroll-hcontainer", this.container()).length > 0 &&
-				this.fixingDirection() === "right")
-				{
+				this.fixingDirection() === "right") {
 					$(".igscroll-hcontainer", this.container()).css("right", this.fixedBodyContainer().width());
 				}
 				if ($(".igscroll-hnative-outer", this.container()).length > 0 &&
@@ -7817,7 +7810,8 @@
 			var c;
 			if (_aNull(this.options.height) ||
 					!this.options.height ||
-					($.ig.util.getType(this.options.height) === "string" && this.options.height.indexOf("%") > 0)) {
+					($.ig.util.getType(this.options.height) === "string" &&
+					this.options.height.indexOf("%") > 0)) {
 				return;
 			}
 			c = this.container();
@@ -8390,7 +8384,8 @@
 			/* this._fireInternalEvent("_optionWidthChanged"); */
 		},
 		_setGridContentWidth: function (gridContentWidth) {
-			var o = this.options, w, $hscrlbar, $parent, oAvgRowHeight,
+			// oAvgRowHeight is never assigned, so avgRowHeightChanged fires whenever the height is calculated.
+			var o = this.options, w, $hscrlbar, $parent, oAvgRowHeight, // eslint-disable-line no-unassigned-vars
 				fixedCols = this.hasFixedColumns(),
 				fixedDirRight = this.fixingDirection() === "right",
 				v = o.virtualization === true ||
@@ -9210,7 +9205,7 @@
 				noCancelError = true,
 				isRemoteDS = (this._inferOpType() === "remote"),
 				ucFormulaFunction,
-				tbody,//gridElement.find('tbody')
+				tbody, //gridElement.find('tbody')
 				newW,
 				totalWidth,
 				isToRefreshUI = false,
@@ -10930,13 +10925,11 @@
 						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
 						if (data[ iRow ]) {
-							/*jscs:disable*/
 							if (!_aNull(key)) {
 								tr.setAttribute("data-id", this._kval_from_key(key, data[ iRow ]));
 							} else if (!_aNull(data[ iRow ].ig_pk)) {
 								tr.setAttribute("data-id", data[ iRow ].ig_pk);
 							}
-							/*jscs:enable*/
 						}
 					}
 				} else if (isFixed) {
@@ -10953,13 +10946,11 @@
 						tr.className = (this.options.alternateRowStyles && (iRow % 2) ?
 							"ui-iggrid-virtualrow ui-ig-altrecord" : "ui-iggrid-virtualrow");
 						if (data[ iRow ]) {
-							/*jscs:disable*/
 							if (!_aNull(key)) {
 								tr.setAttribute("data-id", this._kval_from_key(key, data[ iRow ]));
 							} else if (!_aNull(data[ iRow ].ig_pk)) {
 								tr.setAttribute("data-id", data[ iRow ].ig_pk);
 							}
-							/*jscs:enable*/
 						}
 					}
 				}
@@ -11186,13 +11177,11 @@
 				row.attr("tabindex", this.options.tabIndex);
 				/* } */
 				if (data[ i + startIndex ]) {
-					/*jscs:disable*/
 					if (!_aNull(key)) {
 						row.attr("data-id", this._kval_from_key(key, data[ i + startIndex ]));
 					} else if (!_aNull(data[ i + startIndex ].ig_pk)) {
 						row.attr("data-id", data[ i + startIndex ].ig_pk);
 					}
-					/*jscs:enable*/
 				}
 				dataLinkFn(row, i, this._virtualColumnCount);
 				/* K.D. April 2nd, 2012 Bug #107070 "flag is not defined" error
@@ -11860,7 +11849,7 @@
 		},
 		_renderRecord: function (data, rowIndex, isFixed, dataIndex, delimiter) {
 			// generate a Tr and append it to the table
-			var key = this.options.primaryKey,/*ar = this.options.accessibilityRendering,*/
+			var key = this.options.primaryKey, /*ar = this.options.accessibilityRendering,*/
 				gridId = this.id(), cellClass,
 				grid = this, dstr = "", cols = this.options.columns, noVisibleColumns, temp;
 			delimiter = delimiter || "";
@@ -11870,19 +11859,16 @@
 				dstr += " class=\"" + grid.css.recordAltClass + "\"";
 			}
 			if (this.options.rowAttributeTemplate) {
-				dstr += " " +this._tmplWrappers[ this.id() + "_rowtmpl" ]
-				(
+				dstr += " " + this._tmplWrappers[ this.id() + "_rowtmpl" ](
 					$.extend({}, { rowData: data, index: dataIndex }),
 					this._jsrnd ? undefined : this.options.rowAttributeTemplate
 				);
 			}
-			/*jscs:disable*/
 			if (!_aNull(key)) {
 				dstr += " data-id=\"" + this._kval_from_key(key, data) + "\"";
 			} else if (!_aNull(data.ig_pk)) {
 				dstr += " data-id=\"" + data.ig_pk + "\"";
 			}
-			/*jscs:enable*/
 			/* data index to which the row is bound */
 			if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
 				dstr += " data-row-idx=\"" + rowIndex + "\"";
@@ -11929,14 +11915,12 @@
 				alt = rowIndex % 2 !== 0 && this.options.alternateRowStyles;
 			for (i = 0; i < t.length; i++) {
 				l = t[ i ];
-				/*jscs:disable*/
 				dstr += "<tr" + (alt ? " class=\"" + this.css.recordAltClass + "\"" : "");
 				if (!_aNull(key)) {
 					dstr += " data-id=\"" + this._kval_from_key(key, data) + "\"";
 				} else if (!_aNull(data.ig_pk)) {
 					dstr += " data-id=\"" + data.ig_pk + "\"";
 				}
-				/*jscs:enable*/
 				/* data index to which the row is bound */
 				if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
 					dstr += " data-row-idx=\"" + rowIndex + "\"";
@@ -12142,8 +12126,8 @@
 			/* M.H. 28 Feb 2017 Fix for bug 231717: "&nbsp" string is rendered for empty numeric cells with template and format set */
 			v = (v === "&nbsp;") ? null : v;
 			d[ col.key ] = v;
-			return this._tmplWrappers[ this.id() + "_" + col.key ]
-				(d, this._jsrnd ? undefined : col.template);
+			return this._tmplWrappers[ this.id() + "_" + col.key ](d,
+				this._jsrnd ? undefined : col.template);
 		},
 		_defaultTemplateFunc: function (d, tmpl) {
 			return $.ig.tmpl(tmpl, d);
@@ -12197,10 +12181,20 @@
 		},
 		_initFeature: function (featureObject) {
 			var widget, featureNotSupportedWithMrl = [
-				"Hiding", "ColumnMoving", "GroupBy",
-				"CellMerging", "AppendRowsOnDemand", "MultiColumnHeaders",
-				"ColumnFixing", "Resizing", "Responsive", "RowSelectors",
-				"Selection", "Summaries", "Tooltips" ];
+				"Hiding",
+"ColumnMoving",
+"GroupBy",
+				"CellMerging",
+"AppendRowsOnDemand",
+"MultiColumnHeaders",
+				"ColumnFixing",
+"Resizing",
+"Responsive",
+"RowSelectors",
+				"Selection",
+"Summaries",
+"Tooltips"
+];
 
 			if (!featureObject) {
 				return;
@@ -12264,7 +12258,6 @@
 				}
 			}
 		},
-		/*jscs:disable*/
 		_kval_from_key: function (key, data) {
 			var k, k_val = "", i;
 			if (key.indexOf(",") !== -1) {
@@ -12280,13 +12273,10 @@
 			}
 			return k_val;
 		},
-		/*jscs:enable*/
 		/* returns key of row, or index of row, or last index of rows */
 		_rowId: function (rec, index) {
 			var key = this.options.primaryKey;
-			/*jscs:disable*/
 			key = key ? this._kval_from_key(key, rec) : null;
-			/*jscs:enable*/
 			if (!key) {
 				key = index;
 				if (key !== 0) {
@@ -13337,4 +13327,4 @@
 	$.extend($.ui.igGrid, { version: "<build_number>" });
 	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
-/*jshint +W106 */
+/* eslint-enable camelcase */

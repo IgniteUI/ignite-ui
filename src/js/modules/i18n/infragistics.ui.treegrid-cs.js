@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.cs = $.ig.locale.cs || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.cs.TreeGridColumnFixing = $.extend({}, $.ig.locale.cs.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.cs.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.cs.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.cs.TreeGridPaging =$.extend({}, $.ig.locale.cs.GridPaging, {
+	$.ig.locale.cs.TreeGridPaging = $.extend({}, $.ig.locale.cs.GridPaging, {
 		contextRowLoadingText: "Načítání...",
 		contextRowRootText: "Vykořenit",
 		columnFixingWithContextRowNotSupported: "Oprava sloupce vyžaduje jiné nastavení contextRowMode. contextRowMode by měl být nastaven na 'none', aby bylo možné povolit opravu sloupců."

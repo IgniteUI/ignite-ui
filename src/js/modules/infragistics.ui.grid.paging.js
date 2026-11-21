@@ -17,7 +17,6 @@
  *	infragistics.util.js
  */
 
-/*jscs:disable*/
 /*global toStaticHTML */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
@@ -32,8 +31,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	/* We will define a new widget for paging. That kind of widget is completely independent one and doesn't subclass the grid */
 	/* it subscribes to grid events such as BodyRendered, and has the grid instance (igGrid) injected into it */
@@ -883,7 +881,7 @@
 			```
 			*/
 			persist: true,
-			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. 
+			/* type="bool" Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 			```
 				// Initialize
 				$(".selector").igHierarchicalGrid({
@@ -1107,7 +1105,6 @@
 		_onVirtRecordsRender: function () {
 			this._dataRendered();
 		},
-		/*jscs:enable*/
 		_create: function () {
 			/* M.H. 2 Dec 2014 Fix for bug #185831: When persistence for paging is disabled, databinding does not cause the grid to go on the currentPageIndex */
 			this._oPageIndex = this.options.currentPageIndex;

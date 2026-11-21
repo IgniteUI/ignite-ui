@@ -18,7 +18,6 @@
 *	infragistics.ui.grid.featurechooser.js
 */
 
-/*jscs:disable*/
 /*global MSApp*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
@@ -33,8 +32,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	$.widget("ui.igGridGroupBy", $.ui.igWidget, {
 		css: {
@@ -824,7 +822,7 @@
 								{
 									name: "GroupBy",
 									groupSummariesPosition: "top",
-									groupSummaries:  
+									groupSummaries:
 									[
 										{
 											summaryFunction: "Sum",
@@ -895,7 +893,7 @@
 									]
 								});
 							```
-							string type="string" the name of the summary that will be used. All summaries are defined in $.ig.util.defaultSummaryMethods. 
+							string type="string" the name of the summary that will be used. All summaries are defined in $.ig.util.defaultSummaryMethods.
 							function type="function" custom function that will be used as a summary.
 							*/
 							summaryFunction: null,
@@ -979,7 +977,7 @@
 			modalDialogCaptionButtonDesc: undefined,
 			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
 			Specifies caption for each ascending sorted column in GroupBy Dialog. Use option [locale.modalDialogCaptionButtonAsc](ui.iggridgroupby#options:locale.modalDialogCaptionButtonAsc). */
-			modalDialogCaptionButtonAsc:undefined,
+			modalDialogCaptionButtonAsc: undefined,
 			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
 			Specifies caption button ungroup in GroupBy Dialog. Use option [locale.modalDialogCaptionButtonUngroup](ui.iggridgroupby#options:locale.modalDialogCaptionButtonUngroup).*/
 			modalDialogCaptionButtonUngroup: undefined,
@@ -992,13 +990,13 @@
 			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
 			Specifies caption of layouts dropdown button in the GroupBy Dialog. Use option [locale.modalDialogRootLevelHierarchicalGrid](ui.iggridgroupby#options:locale.modalDialogRootLevelHierarchicalGrid).*/
 			modalDialogRootLevelHierarchicalGrid: undefined,
-			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. 
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
 			Specifies caption of layouts dropdown button in the GroupBy Dialog. Use option [locale.modalDialogDropDownButtonCaption](ui.iggridgroupby#options:locale.modalDialogDropDownButtonCaption).*/
 			modalDialogDropDownButtonCaption: undefined,
-			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. 
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
 			Specifies label for "Clear all" button in the GroupBy Dialog. Use option [locale.modalDialogClearAllButtonLabel](ui.iggridgroupby#options:locale.modalDialogClearAllButtonLabel).*/
 			modalDialogClearAllButtonLabel: undefined,
-			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release. 
+			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
 			Specifies caption for the hyperlink which opens the GroupBy Dialog. Use option [locale.emptyGroupByAreaContentSelectColumnsCaption](ui.iggridgroupby#options:locale.emptyGroupByAreaContentSelectColumnsCaption).*/
 			emptyGroupByAreaContentSelectColumnsCaption: undefined,
 			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
@@ -1595,7 +1593,7 @@
 			inherit: false,
 			/* type="true|false|array"  Specifies default summaries that will appear when grouping by a column on the bottom of each group as a row.
 				This option has a lower priority than the groupSummaries defined under columnSettings for each column.
-				All default summaries are defined under $.ig.util.defaultSummaryMethods 
+				All default summaries are defined under $.ig.util.defaultSummaryMethods
 			```
 				//Initialize
 				$(".selector").igGrid({
@@ -2284,7 +2282,6 @@
 			*/
 			modalDialogSortGroupedColumn: "modalDialogSortGroupedColumn"
 		},
-		/*jscs:enable*/
 		_create: function () {
 			/* A.T. 21 March 2012 - fix for #91992 */
 			this._orderedGroupedCols = [  ];
@@ -2972,7 +2969,8 @@
 			noCancel = this._trigger(this.events.modalDialogButtonApplyClick, null,
 				{
 					modalDialogElement: modalDialog,
-					owner: this, groupedColumns: this._tempGroupedColumns,
+					owner: this,
+groupedColumns: this._tempGroupedColumns,
 					groupedColumnLayouts: this._tempOptions.columnLayouts,
 					sortingExpr: this._tempSortingExpr
 				});
@@ -4097,7 +4095,7 @@
 				gbData = ds.groupByData(),
 				vgbData = ds.visibleGroupByData();
 			res = ds._generateGroupByData(data,
-					[{ fieldName: colKey, isGroupBy: true }]);
+					[ { fieldName: colKey, isGroupBy: true } ]);
 			if (idval !== undefined) {
 				len = res.length;
 				for (i = 0; i < len; i++) {
@@ -4131,21 +4129,18 @@
 				customName = colCustomSetting.customGroupName,
 				margin = indent > 0 ? parseInt(this.options.indentation, 10) * indent : 0,
 				cscol, htext, text, state, css, i, cs = this.options.columnSettings,
-				shtml = "", tmpl, title, j, hide = false;
+				shtml = "", tmpl, title, j;
 			if (!collapsed) {
 				css = this.css.groupByExpandCellExpanded;
 				title = this._getLocaleValue("collapseTooltip");
 			} else {
 				css = this.css.groupByExpandCellCollapsed;
 				title = this._getLocaleValue("expandTooltip");
-				if (indent > 0 && !this.grid.options.virtualization) {
-					hide = true;
-				}
 			}
 			if (this.options.expansionIndicatorVisibility) {
 				/*L.A. 04 May 2012 - Fixing bug #Bug 107316 - The icon in the expander cell is misaligned to the left side of the cell*/
 				expcell = "<td class='" + this.css.groupByExpandColumn +
-						classAttr.replace(/class=\"/, "").replace(/\"/, "") +
+						classAttr.replace(/class="/, "").replace(/"/, "") +
 					"' gbexpandcell='1'" +
 					" tabindex='" + this.grid.options.tabIndex +
 					"'><span class='ui-iggrid-expandbuttoncontainer-group-by' style='margin-left:" +
@@ -4155,7 +4150,7 @@
 					"></span></span></td>";
 			} else {
 				expcell = "<td class='" + this.css.groupByExpandColumn +
-							classAttr.replace(/class=\"/, "").replace(/\"/, "") +
+							classAttr.replace(/class="/, "").replace(/"/, "") +
 							"' gbexpandcell='1'></td>";
 			}
 			/*text = this.grid.columnByKey(field).headerText + ": " + val + " (__sum__)";
@@ -6261,7 +6256,8 @@
 							fieldName: layoutGrouped[ i ].key,
 							dir: layoutGrouped[ i ].dir || "asc",
 							layout: this.grid.options.key || null,
-							isGroupBy: true };
+							isGroupBy: true
+};
 						if (this.options.type === "local") {
 							this._addSortingExpression(this.grid.dataSource.settings.sorting.defaultFields, gcsort);
 						}

@@ -7,21 +7,19 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hant'] = $.ig.locale['zh-Hant'] || {};
-	
-	$.ig.Barcode = $.ig.Barcode || {}
-	$.ig.locale['zh-Hant'].Barcode = {
+	$.ig.locale[ "zh-Hant" ] = $.ig.locale[ "zh-Hant" ] || {};
+
+	$.ig.Barcode = $.ig.Barcode || {};
+	$.ig.locale[ "zh-Hant" ].Barcode = {
 			aILength: "AI 至少應有 2 位數字。",
 			badFormedUCCValue: "UCC 條形碼的數據屬性值格式不正確。它看起來應該像 (AI)GTIN。",
 			code39_NonNumericError: "字元 '{0}' 對於 CODE39 數據屬性值無效。有效的是: {1}",
@@ -59,6 +57,6 @@
 			notLoadedEncoding: "未載入 {0} 編碼。"
 	};
 
-	$.ig.Barcode.locale = $.ig.Barcode.locale || $.ig.locale['zh-Hant'].Barcode;
-	return $.ig.locale['zh-Hant'].Barcode;
+	$.ig.Barcode.locale = $.ig.Barcode.locale || $.ig.locale[ "zh-Hant" ].Barcode;
+	return $.ig.locale[ "zh-Hant" ].Barcode;
 }));// REMOVE_FROM_COMBINED_FILES

@@ -25,7 +25,6 @@
 *	infragistics.ui.tree.js
 *	infragistics.ui.pivot.shared.js
 */
-/*jscs:disable*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -39,8 +38,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	var _droppable = $.ui.droppable.prototype.widgetFullName || $.ui.droppable.prototype.widgetName;
 
@@ -90,6 +88,7 @@
 			filterDropDown: "ui-igpivot-filterdropdown ui-widget ui-widget-content",
 			/* Class applied to the tree containing the filter members. */
 			filterMembers: "ui-igpivot-filtermembers"
+
 			///* Class applied to the overlay element, which is over the data selector when a filter drop down is open. */
 			//filterDropDownOverlay: "ui-igpivot-overlay"
 		},
@@ -935,7 +934,6 @@
 			filterDropDownClosed: null
 		},
 		_deferUpdate: false,
-		/*jscs:enable*/
 		_create: function () {
 			var $this = this,
 				elementName = this.element[ 0 ].nodeName.toUpperCase();
@@ -1070,7 +1068,8 @@
 					if (droppable) {
 						droppable.destroy();
 					}
-				} else /*if (!$.ig.util.isTouchDevice()) TFS 202229 & 205976 – allowing drag drop on touch devices */{
+				} else {
+					/*if (!$.ig.util.isTouchDevice()) TFS 202229 & 205976 – allowing drag drop on touch devices */
 					dropArea.droppable(this._createDropAreaOptions());
 				}
 				this._fillDropArea(dropArea, this._ds.rowAxis(), this.options.disableRowsDropArea);
@@ -1083,7 +1082,8 @@
 					if (droppable) {
 						droppable.destroy();
 					}
-				} else /*if (!$.ig.util.isTouchDevice()) TFS 202229 & 205976 – allowing drag drop on touch devices */ {
+				} else {
+					/*if (!$.ig.util.isTouchDevice()) TFS 202229 & 205976 – allowing drag drop on touch devices */
 					dropArea.droppable(this._createDropAreaOptions());
 				}
 				this._fillDropArea(dropArea,
@@ -1098,7 +1098,8 @@
 					if (droppable) {
 						droppable.destroy();
 					}
-				} else /*if (!$.ig.util.isTouchDevice()) TFS 202229 & 205976 – allowing drag drop on touch devices */{
+				} else {
+					/*if (!$.ig.util.isTouchDevice()) TFS 202229 & 205976 – allowing drag drop on touch devices */
 					dropArea.droppable(this._createDropAreaOptions());
 				}
 				this._fillDropArea(dropArea,
@@ -1113,7 +1114,8 @@
 					if (droppable) {
 						droppable.destroy();
 					}
-				} else /*if (!$.ig.util.isTouchDevice()) TFS 202229 & 205976 – allowing drag drop on touch devices */{
+				} else {
+					/*if (!$.ig.util.isTouchDevice()) TFS 202229 & 205976 – allowing drag drop on touch devices */
 					dropArea.droppable(this._createDropAreaOptions());
 				}
 				this._fillDropArea(dropArea,
@@ -1129,7 +1131,7 @@
 		_initUI: function () {
 			var $this = this, dataSource = this._ds,
 				rootDiv, comboOptions, droppableOptions, dropAreasTable, tableRow, tableHeader,
-				tableColumn, dropArea, deferUpdateCheck, deferUpdateLabel;
+				tableColumn, dropArea, deferUpdateLabel;
 
 			if (this.options.width) {
 				this.element.width(this.options.width);
@@ -1222,13 +1224,15 @@
 			tableColumn = $("<td></td>").appendTo(tableRow);
 			dropArea = $("<ul class='" + this.css.dropArea + "' data-role='filters'></ul>")
 						.appendTo(tableColumn);
-			if (!this.options.disableFiltersDropArea /*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+			/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+			if (!this.options.disableFiltersDropArea) {
 				dropArea.droppable(droppableOptions);
 			}
 			tableColumn = $("<td></td>").appendTo(tableRow);
 			dropArea = $("<ul class='" + this.css.dropArea + "' data-role='columns'></ul>")
 						.appendTo(tableColumn);
-			if (!this.options.disableColumnsDropArea /*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+			/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+			if (!this.options.disableColumnsDropArea) {
 				dropArea.droppable(droppableOptions);
 			}
 
@@ -1252,13 +1256,15 @@
 			tableColumn = $("<td></td>").appendTo(tableRow);
 			dropArea = $("<ul class='" + this.css.dropArea + "' data-role='rows'></ul>")
 						.appendTo(tableColumn);
-			if (!this.options.disableRowsDropArea /*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+			/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+			if (!this.options.disableRowsDropArea) {
 				dropArea.droppable(droppableOptions);
 			}
 			tableColumn = $("<td></td>").appendTo(tableRow);
 			dropArea = $("<ul class='" + this.css.dropArea + "' data-role='measures'></ul>")
 						.appendTo(tableColumn);
-			if (!this.options.disableMeasuresDropArea /*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+			/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+			if (!this.options.disableMeasuresDropArea) {
 				dropArea.droppable(droppableOptions);
 			}
 
@@ -1274,8 +1280,7 @@
 								})
 								.appendTo(rootDiv)
 								.text(this._getLocaleValue("deferUpdate"));
-			deferUpdateCheck =
-				$("<input class='ui-igpivotdataselector-deferupdate' type='checkbox' />")
+			$("<input class='ui-igpivotdataselector-deferupdate' type='checkbox' />")
 				.prependTo(deferUpdateLabel)
 				.change(function (event) {
 					$this._deferUpdate = $(event.target).is(":checked");
@@ -1631,7 +1636,8 @@
 					/*  Add the (All) measure group.*/
 					measureGroups.splice(0, 0, {
 							_caption: $this._getLocaleValue("measureGroupAll"),
-							_name: $this._getLocaleValue("measureGroupAll") });
+							_name: $this._getLocaleValue("measureGroupAll")
+});
 					$this._fillCombo(".ui-igpivotdataselector-measuregroup",
 								measureGroups,
 								measureGroup);

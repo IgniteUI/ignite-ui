@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.fr = $.ig.locale.fr || {};
@@ -45,7 +43,7 @@
 
 	$.ig.TreeGrid = $.ig.TreeGrid || {};
 	$.ig.locale.fr.TreeGrid = $.extend({}, $.ig.locale.fr.Grid, {
-		fixedVirtualizationNotSupported: 'RowVirtualization requiert un paramètre virtualizationMode différent. virtualizationMode doit être réglé sur « continuous ».'
+		fixedVirtualizationNotSupported: "RowVirtualization requiert un paramètre virtualizationMode différent. virtualizationMode doit être réglé sur « continuous »."
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};

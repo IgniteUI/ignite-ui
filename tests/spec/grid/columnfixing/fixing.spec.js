@@ -6,7 +6,7 @@ import { createGrid, loadIgnite } from '#harness';
 import { expectPartsAligned, expectSplitLayout, fixColumn, fixedPart, unfixColumn } from './fixed-layout.js';
 import { columnKeys, columnKeysExcept, columns, employees, records } from './records.js';
 
-const $ = await loadIgnite({ modules: ['igGridColumnFixing', 'igGridSummaries'] });
+await loadIgnite({ modules: ['igGridColumnFixing', 'igGridSummaries'] });
 
 function grid({ columnFixing = {}, features = [], ...options } = {}) {
     return createGrid({

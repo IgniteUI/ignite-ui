@@ -31,8 +31,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igTreeGridRowSelectors are extending igGrid RowSelectors
 	*/
@@ -124,7 +123,7 @@
 			this._superApply(arguments);
 			this.element.removeData($.ui.igGridRowSelectors.prototype.widgetName);
 		},
-		changeLocale:function() {
+		changeLocale: function() {
 			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridrowselectors#options:language)
 			Note that this method is for rare scenarios, see [language](ui.igtreegridrowselectors#options:language) or [locale](ui.igtreegridrowselectors#options:locale) option setter
 			```

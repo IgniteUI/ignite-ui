@@ -19,7 +19,7 @@
  */
 
 /*global Class, saveAs */
-/*jshint -W106 */
+
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -37,8 +37,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 
     $.ig = $.ig || {};
 
@@ -629,17 +628,9 @@
 		},
 
 		_createExcelTableRegion: function () {
-            // Z.K. counter?
-			var i, regionRowsLength,
-				counter = 0;
+			var regionRowsLength;
 
 			regionRowsLength = this.dataToExport.length;
-
-			for (i = 0; i < this._columnsToExport.length; i++) {
-				if (this._columnsToExport[ i ].hidden) {
-					counter++;
-				}
-			}
 
 			this._worksheetRegion =
                 new $.ig.excel.WorksheetRegion(this._worksheet, 0, 0,
@@ -663,7 +654,8 @@
 				args = {
 					headerText: gridColumn.headerText,
 					columnKey: gridColumn.key,
-					columnIndex: columnIndex, xlRow: xlRow
+					columnIndex: columnIndex,
+xlRow: xlRow
 				};
 				noCancel = this._handleEventCallback(this.callbacks.headerCellExporting, args);
 
@@ -851,9 +843,7 @@
 								xlRow.outlineLevel(indent);
 								rowId = childGrid.length > 0 && childGrid.data().igGrid.options.primaryKey ?
 									dataRowObj[ i ][ childGrid.data().igGrid.options.primaryKey ] :
-									/*jscs:disable*/
 									dataRowObj[ i ].ig_pk;
-									/*jscs:enable*/
 								if (!(rowId)) {
 								    rowId = i;
 								}
@@ -1093,7 +1083,8 @@
 			if (gridColumn) {
 
 			    // H.A. 10.07.2017 fix bug #238473 - Child grids' cell values on a exported excel file are different from those on the browser when exporting igHierarchicalGrid.
-			    if (!isHeader && gridColumn.dataType === "date" && $.ig.util.getType(cellValue) === "string") {
+			    if (!isHeader && gridColumn.dataType === "date" &&
+					$.ig.util.getType(cellValue) === "string") {
 					// H.P. February 5th 2019 fix bug #260932 - IgGridExcelExporter does not properly parse ISo 8601 date string
 					cellValue = new Date(Date.parse(cellValue));
 			    }

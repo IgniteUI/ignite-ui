@@ -1,4 +1,4 @@
-# Builds packages/igniteui and runs its tests (Vitest in headless Chromium) against every
+# Lints and builds packages/igniteui and runs its tests (Vitest in headless Chromium) against every
 # supported jQuery line. A known product bug is covered by a test that fails, so a red job
 # here can be intended: the failing test names the issue.
 name: igniteui CI
@@ -25,6 +25,31 @@ env:
   NODE_VERSION: '26.x' # current LTS; Vitest needs 22.12 or later
 
 jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: packages/igniteui/package-lock.json
+      # npm ci installs the whole lock file, the private packages included.
+      - name: Authenticate to the private feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      - run: npm ci
+      # setup-node registers a problem matcher for ESLint's default output, so each problem is also
+      # an annotation on the changed line.
+      - run: npm run lint
+
   test:
     name: Tests (jQuery ${{ matrix.jquery }})
     runs-on: ubuntu-latest

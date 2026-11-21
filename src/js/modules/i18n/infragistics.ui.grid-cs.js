@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.cs = $.ig.locale.cs || {};
@@ -39,6 +37,7 @@
 			virtualizationRequiresHeight: "Virtualizace vyžaduje nastavení výšky mřížky. Měla by být uvedena hodnota výšky mřížky.",
 			colVirtualizationDenied: "columnVirtualization vyžaduje jiné nastavení virtualizationMode. virtualizationMode by měl být nastaven na 'fixed'.",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns je zakázáno a pro mřížku nejsou definovány žádné sloupce. Povolte autoGenerateColumns nebo sloupce zadejte ručně.",
+
 			//templatingEnabledButNoTemplate: "Povolení jQueryTemplating funguje, pouze když je definována šablona. Šablona by měla být nastavena pomocí možnosti rowTemplate.",
 			expandTooltip: "Rozbalte řádek",
 			collapseTooltip: "Sbalit řádek",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "Víceřádkové rozložení nepodporuje skryté sloupce. Odeberte skryté sloupce z definic sloupců.",
 			scrollableGridAreaNotVisible: "Opravené oblasti záhlaví a zápatí jsou větší než dostupná výška mřížky. Posuvná oblast není viditelná. Nastavte prosím větší výšku mřížky.",
 			featureNotSupportedWithMRL: "Funkce {featureName} není u víceřádkového rozvržení podporována. Odeberte funkci ze seznamu funkcí.",
-			editorTypeCannotBeDetermined: 'Aktualizace neměla dostatek informací ke správnému určení typu editoru, který se má použít pro sloupec: '
+			editorTypeCannotBeDetermined: "Aktualizace neměla dostatek informací ke správnému určení typu editoru, který se má použít pro sloupec: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "Použit filtr ${condition}",
 			dropDownButtonLabel: "Přepnout rozevírací nabídku filtrování",
 			advancedFilterButtonLabel: "Otevřít pokročilé dialogové okno filtru",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Skrýt filtr",
 			featureChooserTextHide: "Zobrazit filtr",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Pokročilý filtr",
 			virtualizationSimpleFilteringNotAllowed: "Virtualizace sloupců vyžaduje jiný typ filtrování. Nastavte režim filtrování na 'advanced' nebo deaktivujte advancedModeEditorsVisible.",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Řadit sestupně",
 			modalDialogCaptionButtonUngroup: "Oddělit",
 			modalDialogGroupByButtonText: "Skupina vytvořená",
-			modalDialogCaptionText: 'Přidat do skupiny podle',
-			modalDialogDropDownLabel: 'Zobrazeno:',
-			modalDialogClearAllButtonLabel: 'Vymazat vše',
-			modalDialogRootLevelHierarchicalGrid: 'Vykořenit',
+			modalDialogCaptionText: "Přidat do skupiny podle",
+			modalDialogDropDownLabel: "Zobrazeno:",
+			modalDialogClearAllButtonLabel: "Vymazat vše",
+			modalDialogRootLevelHierarchicalGrid: "Vykořenit",
 			modalDialogDropDownButtonCaption: "Zobrazit/Skrýt",
-			modalDialogButtonApplyText: 'Aplikovat',
-			modalDialogButtonCancelText: 'Zrušení',
+			modalDialogButtonApplyText: "Aplikovat",
+			modalDialogButtonCancelText: "Zrušení",
 			fixedVirualizationNotSupported: "Seskupit podle vyžaduje další nastavení virtualizace. virtualizationMode by měl být nastaven na 'continuous'.",
-			summaryRowTitle: 'Řádek shrnutí seskupení',
+			summaryRowTitle: "Řádek shrnutí seskupení",
 			summaryIconTitle: "Souhrn pro {0}: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Skryté sloupce",
 			columnHideText: "Skrýt",
 			columnChooserCaptionLabel: "Výběr sloupců",
+
 			//columnChooserCheckboxesHeader: "Pohled",
 			//columnChooserColumnsHeader: "Sloupec",
 			columnChooserCloseButtonTooltip: "Zavřít",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Ukázat",
 			columnChooserHideText: "Skrýt",
 			columnChooserResetButtonLabel: "Resetovat",
-			columnChooserButtonApplyText: 'Aplikovat',
-			columnChooserButtonCancelText: 'Zrušení'
+			columnChooserButtonApplyText: "Aplikovat",
+			columnChooserButtonCancelText: "Zrušení"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "{optionName} nelze po inicializaci upravit. Jeho hodnota by měla být nastavena během inicializace.",
 			pageSizeDropDownLabel: "Ukázat ",
 			pageSizeDropDownTrailingLabel: "evidence",
+
 			//pageSizeDropDownTemplate: "Zobrazit záznamy ${dropdown}",
 			nextPageLabelText: "další",
 			prevPageLabelText: "Předchozí",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Str",
 			currentPageDropDownTrailingLabel: "z ${count}",
+
 			//currentPageDropDownTemplate: "Pg ${dropdown} z ${count}",
 			currentPageDropDownTooltip: "Vyberte rejstřík stránek",
 			pageSizeDropDownTooltip: "Vyberte počet záznamů na stránku",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.cs.GridSorting = {
 			optionChangeNotSupported: "{optionName} nelze po inicializaci upravit. Jeho hodnota by měla být nastavena během inicializace.",
-			sortedColumnTooltip: 'Seřazeno ${direction}',
-			unsortedColumnTooltip: 'Řadit sloupec',
-			ascending: 'vzestupně',
-			descending: 'klesající',
-			modalDialogSortByButtonText: 'Seřazeno podle',
+			sortedColumnTooltip: "Seřazeno ${direction}",
+			unsortedColumnTooltip: "Řadit sloupec",
+			ascending: "vzestupně",
+			descending: "klesající",
+			modalDialogSortByButtonText: "Seřazeno podle",
 			modalDialogResetButton: "Resetovat",
 			modalDialogCaptionButtonDesc: "Kliknutím seřadíte sestupně",
 			modalDialogCaptionButtonAsc: "Kliknutím seřadíte vzestupně",
 			modalDialogCaptionButtonUnsort: "Kliknutím odeberete řazení",
 			featureChooserText: "Řadit na více",
 			modalDialogCaptionText: "Řadit na více",
-			modalDialogButtonApplyText: 'Aplikovat',
-			modalDialogButtonCancelText: 'Zrušení',
-			sortingHiddenColumnNotSupport: 'Zadaný sloupec nelze řadit, protože je skrytý. Než se pokusíte jej seřadit, použijte na něj metodu showColumn().',
-			featureChooserSortAsc: 'Řadit vzestupně',
-			featureChooserSortDesc: 'Řadit sestupně'
+			modalDialogButtonApplyText: "Aplikovat",
+			modalDialogButtonCancelText: "Zrušení",
+			sortingHiddenColumnNotSupport: "Zadaný sloupec nelze řadit, protože je skrytý. Než se pokusíte jej seřadit, použijte na něj metodu showColumn().",
+			featureChooserSortAsc: "Řadit vzestupně",
+			featureChooserSortDesc: "Řadit sestupně"
+
 			//modalDialogButtonSlideCaption: "Kliknutím zobrazíte/skryjete seřazené sloupce"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "{optionName} nelze po inicializaci upravit. Jeho hodnota by měla být nastavena během inicializace.",
 			featureChooserText: "Skrýt shrnutí",
 			featureChooserTextHide: "Zobrazit souhrny",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Zrušení',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Zobrazit/skrýt souhrny',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Zrušení",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Zobrazit/skrýt souhrny",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Počet',
-			defaultSummaryRowDisplayLabelMin: 'Min',
-			defaultSummaryRowDisplayLabelMax: 'Max',
-			defaultSummaryRowDisplayLabelSum: 'Součet',
-			defaultSummaryRowDisplayLabelAvg: 'Prům',
-			defaultSummaryRowDisplayLabelCustom: 'Zvyk',
+			defaultSummaryRowDisplayLabelCount: "Počet",
+			defaultSummaryRowDisplayLabelMin: "Min",
+			defaultSummaryRowDisplayLabelMax: "Max",
+			defaultSummaryRowDisplayLabelSum: "Součet",
+			defaultSummaryRowDisplayLabelAvg: "Prům",
+			defaultSummaryRowDisplayLabelCustom: "Zvyk",
 			calculateSummaryColumnKeyNotSpecified: "Klíč sloupce chybí. Pro výpočet souhrnů je třeba zadat klíč sloupce.",
 			featureChooserNotReferenced: "Chybí odkaz na výběr funkcí. Zahrňte do svého projektu soubor infragistics.ui.grid.featurechooser.js nebo použijte jeden z kombinovaných souborů skriptu."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.cs.GridUpdating = {
 			optionChangeNotSupported: "{optionName} nelze po inicializaci upravit. Jeho hodnota by měla být nastavena během inicializace.",
-			doneLabel: 'Hotovo',
-			doneTooltip: 'Zastavte úpravy a aktualizace',
-			cancelLabel: 'Zrušení',
-			cancelTooltip: 'Zastavte úpravy bez aktualizace',
-			addRowLabel: 'Přidat nový řádek',
-			addRowTooltip: 'Začněte přidávat nový řádek',
-			deleteRowLabel: 'Smazat řádek',
-			deleteRowTooltip: 'Smazat řádek',
-			igTextEditorException: 'V současné době není možné aktualizovat sloupcové řetězce v mřížce. ui.igTextEditor by měl být načten jako první.',
-			igNumericEditorException: 'V současné době není možné aktualizovat číselné sloupce v mřížce. ui.igNumericEditor by měl být načten jako první.',
-			igCheckboxEditorException: 'V současné době není možné aktualizovat sloupce zaškrtávacích políček v mřížce. Nejprve by se měl načíst ui.igCheckboxEditor.',
-			igCurrencyEditorException: 'V současné době není možné v mřížce aktualizovat číselné sloupce s formátem měny. ui.igCurrencyEditor by měl být načten jako první.',
-			igPercentEditorException: 'V současné době není možné aktualizovat číselné sloupce s formátem procent v mřížce. ui.igPercentEditor by měl být načten jako první.',
-			igDateEditorException: 'V současné době není možné aktualizovat sloupce data v mřížce. ui.igDateEditor by měl být načten jako první.',
-			igDatePickerException: 'V současné době není možné aktualizovat sloupce data v mřížce. ui.igDatePicker by měl být načten jako první.',
-			igTimePickerException: 'V současné době není možné aktualizovat sloupce data v mřížce. ui.igTimePicker by měl být načten jako první.',
-			igComboException: 'V současné době není možné použít kombinaci v mřížce. ui.igCombo by měl být načten jako první.',
-			igRatingException: 'V současné době není možné použít igRating jako editor v mřížce. ui.igRating by měl být načten jako první.',
-			igValidatorException: 'V současné době není možné podporovat ověřování pomocí možností definovaných v igGridUpdating. ui.igValidator by měl být načten jako první.',
-			noPrimaryKeyException: 'Aby bylo možné podporovat operace aktualizace po odstranění řádku, aplikace by měla definovat primaryKey v možnostech igGrid.',
-			hiddenColumnValidationException: 'Nelze upravit řádek, který má skrytý sloupec s povoleným ověřením.',
-			dataDirtyException: 'Grid má nevyřízené transakce, které mohou ovlivnit vykreslování dat. Aby se zabránilo výjimce, aplikace může povolit možnost autoCommit igGrid, nebo by měla zpracovat událost dataDirty igGridUpdating a vrátit false. Při zpracování této události může aplikace také provádět commit() data v igGrid.',
-			recordOrPropertyNotFoundException: 'Zadaný záznam nebo vlastnost nebyla nalezena. Ověřte kritéria pro vyhledávání a v případě potřeby je upravte.',
+			doneLabel: "Hotovo",
+			doneTooltip: "Zastavte úpravy a aktualizace",
+			cancelLabel: "Zrušení",
+			cancelTooltip: "Zastavte úpravy bez aktualizace",
+			addRowLabel: "Přidat nový řádek",
+			addRowTooltip: "Začněte přidávat nový řádek",
+			deleteRowLabel: "Smazat řádek",
+			deleteRowTooltip: "Smazat řádek",
+			igTextEditorException: "V současné době není možné aktualizovat sloupcové řetězce v mřížce. ui.igTextEditor by měl být načten jako první.",
+			igNumericEditorException: "V současné době není možné aktualizovat číselné sloupce v mřížce. ui.igNumericEditor by měl být načten jako první.",
+			igCheckboxEditorException: "V současné době není možné aktualizovat sloupce zaškrtávacích políček v mřížce. Nejprve by se měl načíst ui.igCheckboxEditor.",
+			igCurrencyEditorException: "V současné době není možné v mřížce aktualizovat číselné sloupce s formátem měny. ui.igCurrencyEditor by měl být načten jako první.",
+			igPercentEditorException: "V současné době není možné aktualizovat číselné sloupce s formátem procent v mřížce. ui.igPercentEditor by měl být načten jako první.",
+			igDateEditorException: "V současné době není možné aktualizovat sloupce data v mřížce. ui.igDateEditor by měl být načten jako první.",
+			igDatePickerException: "V současné době není možné aktualizovat sloupce data v mřížce. ui.igDatePicker by měl být načten jako první.",
+			igTimePickerException: "V současné době není možné aktualizovat sloupce data v mřížce. ui.igTimePicker by měl být načten jako první.",
+			igComboException: "V současné době není možné použít kombinaci v mřížce. ui.igCombo by měl být načten jako první.",
+			igRatingException: "V současné době není možné použít igRating jako editor v mřížce. ui.igRating by měl být načten jako první.",
+			igValidatorException: "V současné době není možné podporovat ověřování pomocí možností definovaných v igGridUpdating. ui.igValidator by měl být načten jako první.",
+			noPrimaryKeyException: "Aby bylo možné podporovat operace aktualizace po odstranění řádku, aplikace by měla definovat primaryKey v možnostech igGrid.",
+			hiddenColumnValidationException: "Nelze upravit řádek, který má skrytý sloupec s povoleným ověřením.",
+			dataDirtyException: "Grid má nevyřízené transakce, které mohou ovlivnit vykreslování dat. Aby se zabránilo výjimce, aplikace může povolit možnost autoCommit igGrid, nebo by měla zpracovat událost dataDirty igGridUpdating a vrátit false. Při zpracování této události může aplikace také provádět commit() data v igGrid.",
+			recordOrPropertyNotFoundException: "Zadaný záznam nebo vlastnost nebyla nalezena. Ověřte kritéria pro vyhledávání a v případě potřeby je upravte.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'Aktualizace pomocí editMode: "row" vyžaduje jinou konfiguraci. columnVirtualization by měl být deaktivován.',
-			rowEditDialogCaptionLabel: 'Upravte data řádku',
+			rowEditDialogCaptionLabel: "Upravte data řádku",
 			excelNavigationNotSupportedWithCurrentEditMode: "Navigace v Excelu vyžaduje jinou konfiguraci. editMode by měl být nastaven na 'cell' nebo 'row'",
 			columnNotFound: "Klíč zadaného sloupce nebyl nalezen v kolekci viditelných sloupců nebo zadaný index byl mimo rozsah.",
 			rowOrColumnSpecifiedOutOfView: "Úpravy zadaného řádku nebo sloupce aktuálně nejsou možné. Mělo by být v zobrazení na aktuální stránce a rámci virtualizace.",
 			editingInProgress: "Řádek nebo buňka se právě upravují. Další postup aktualizace nelze spustit, dokud není dokončena aktuální úprava.",
-			undefinedCellValue: 'Nedefinováno nelze nastavit jako hodnotu buňky.',
-			addChildTooltip: 'Přidejte podřízený řádek',
+			undefinedCellValue: "Nedefinováno nelze nastavit jako hodnotu buňky.",
+			addChildTooltip: "Přidejte podřízený řádek",
 			multiRowGridNotSupportedWithCurrentEditMode: "Pokud má mřížka povoleno víceřádkové rozložení, je podporován pouze režim úprav dialogu.",
 			virtualizationNotSupportedWithoutAutoCommit: " Povolení aktualizace a virtualizace, když je funkce autoCommit nastavena na hodnotu false, není podporována. Nastavte možnost autoCommit mřížky na true."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.cs.ColumnMoving = {
 			optionChangeNotSupported: "{optionName} nelze po inicializaci upravit. Jeho hodnota by měla být nastavena během inicializace.",
-			movingDialogButtonApplyText: 'Aplikovat',
-			movingDialogButtonCancelText: 'Zrušení',
-			movingDialogCaptionButtonDesc: 'Posunout dolů',
-			movingDialogCaptionButtonAsc: 'Posuňte se nahoru',
-			movingDialogCaptionText: 'Přesunout sloupce',
-			movingDialogDisplayText: 'Přesunout sloupce',
+			movingDialogButtonApplyText: "Aplikovat",
+			movingDialogButtonCancelText: "Zrušení",
+			movingDialogCaptionButtonDesc: "Posunout dolů",
+			movingDialogCaptionButtonAsc: "Posuňte se nahoru",
+			movingDialogCaptionText: "Přesunout sloupce",
+			movingDialogDisplayText: "Přesunout sloupce",
 			movingDialogDropTooltipText: "Pojď sem",
-			movingDialogCloseButtonTitle: 'Zavřít pohybující se dialog',
-			dropDownMoveLeftText: 'Pohyb doleva',
-			dropDownMoveRightText: 'Pohyb vpravo',
-			dropDownMoveFirstText: 'Nejprve se pohněte',
-			dropDownMoveLastText: 'Přesunout poslední',
-			featureChooserNotReferenced: 'Chybí odkaz na výběr funkcí. Zahrňte do svého projektu soubor infragistics.ui.grid.featurechooser.js nebo použijte jeden z kombinovaných souborů skriptu.',
-			movingToolTipMove: 'Hýbat se',
-			featureChooserSubmenuText: 'Přesunout do',
+			movingDialogCloseButtonTitle: "Zavřít pohybující se dialog",
+			dropDownMoveLeftText: "Pohyb doleva",
+			dropDownMoveRightText: "Pohyb vpravo",
+			dropDownMoveFirstText: "Nejprve se pohněte",
+			dropDownMoveLastText: "Přesunout poslední",
+			featureChooserNotReferenced: "Chybí odkaz na výběr funkcí. Zahrňte do svého projektu soubor infragistics.ui.grid.featurechooser.js nebo použijte jeden z kombinovaných souborů skriptu.",
+			movingToolTipMove: "Hýbat se",
+			featureChooserSubmenuText: "Přesunout do",
 			columnVirtualizationEnabled: "Přesouvání sloupců vyžaduje jiné nastavení virtualizace. Použijte rowVirtualization nebo nastavte virtualizationMode na 'continuous'."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.cs.ColumnFixing = {
 			optionChangeNotSupported: "{optionName} nelze po inicializaci upravit. Jeho hodnota by měla být nastavena během inicializace.",
-			headerFixButtonText: 'Opravte tento sloupec',
-			headerUnfixButtonText: 'Odpojit tento sloupec',
-			featureChooserTextFixedColumn: 'Opravit sloupec',
-			featureChooserTextUnfixedColumn: 'Odinstalovat sloupec',
-			groupByNotSupported: 'Oprava sloupce vyžaduje jinou konfiguraci. Funkce seskupit podle by měla být zakázána.',
-			virtualizationNotSupported: 'Oprava sloupců vyžaduje jiné nastavení virtualizace. místo toho by měla být použita rowVirtualization.',
-			columnVirtualizationNotSupported: 'Oprava sloupců vyžaduje jiné nastavení virtualizace. columnVirtualization by měl být deaktivován.',
-			columnMovingNotSupported: 'Oprava sloupce vyžaduje jinou konfiguraci. Pohyb sloupců by měl být deaktivován.',
-			hidingNotSupported: 'Oprava sloupce vyžaduje jinou konfiguraci. Funkce skrytí by měla být deaktivována.',
-			hierarchicalGridNotSupported: 'igHierarchicalGrid nepodporuje upevňování sloupců. Oprava sloupců by měla být deaktivována.',
-			responsiveNotSupported: 'Oprava sloupce vyžaduje jinou konfiguraci. Responzivní funkce by měla být deaktivována.',
-			noGridWidthNotSupported: 'Oprava sloupce vyžaduje jinou konfiguraci. Šířka mřížky by měla být nastavena jako procenta nebo jako číslo v pixelech.',
-			gridHeightInPercentageNotSupported: 'Oprava sloupce vyžaduje jinou konfiguraci. Výška mřížky by měla být nastavena v pixelech.',
+			headerFixButtonText: "Opravte tento sloupec",
+			headerUnfixButtonText: "Odpojit tento sloupec",
+			featureChooserTextFixedColumn: "Opravit sloupec",
+			featureChooserTextUnfixedColumn: "Odinstalovat sloupec",
+			groupByNotSupported: "Oprava sloupce vyžaduje jinou konfiguraci. Funkce seskupit podle by měla být zakázána.",
+			virtualizationNotSupported: "Oprava sloupců vyžaduje jiné nastavení virtualizace. místo toho by měla být použita rowVirtualization.",
+			columnVirtualizationNotSupported: "Oprava sloupců vyžaduje jiné nastavení virtualizace. columnVirtualization by měl být deaktivován.",
+			columnMovingNotSupported: "Oprava sloupce vyžaduje jinou konfiguraci. Pohyb sloupců by měl být deaktivován.",
+			hidingNotSupported: "Oprava sloupce vyžaduje jinou konfiguraci. Funkce skrytí by měla být deaktivována.",
+			hierarchicalGridNotSupported: "igHierarchicalGrid nepodporuje upevňování sloupců. Oprava sloupců by měla být deaktivována.",
+			responsiveNotSupported: "Oprava sloupce vyžaduje jinou konfiguraci. Responzivní funkce by měla být deaktivována.",
+			noGridWidthNotSupported: "Oprava sloupce vyžaduje jinou konfiguraci. Šířka mřížky by měla být nastavena jako procenta nebo jako číslo v pixelech.",
+			gridHeightInPercentageNotSupported: "Oprava sloupce vyžaduje jinou konfiguraci. Výška mřížky by měla být nastavena v pixelech.",
 			defaultColumnWidthInPercentageNotSupported: "Oprava sloupce vyžaduje jinou konfiguraci. Výchozí šířka sloupce by měla být nastavena jako číslo v pixelech.",
-			columnsWidthShouldBeSetInPixels: 'Oprava sloupce vyžaduje jiné nastavení šířky sloupce. Šířka sloupce s klíčem {key} by měla být nastavena v pixelech.',
-			unboundColumnsNotSupported: 'Oprava sloupce vyžaduje jinou konfiguraci. Nevázané sloupce by měly být zakázány.',
+			columnsWidthShouldBeSetInPixels: "Oprava sloupce vyžaduje jiné nastavení šířky sloupce. Šířka sloupce s klíčem {key} by měla být nastavena v pixelech.",
+			unboundColumnsNotSupported: "Oprava sloupce vyžaduje jinou konfiguraci. Nevázané sloupce by měly být zakázány.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Navigace v Excelu vyžaduje jinou konfiguraci. editMode by měl být nastaven na 'cell' nebo 'row'.",
-			initialFixingNotApplied: 'Počáteční opravu nebylo možné použít pro sloupec s klíčem: {0}. Důvod: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Nesprávná hodnota pro šířku mřížky možnosti. Pokud existují pevné sloupce, šířka viditelné oblasti nefixovaných sloupců by měla být větší nebo rovna hodnotě minimalVisibleAreaWidth.',
-			noneError: 'Vaše konfigurace mřížky je úspěšná!',
-			notValidIdentifierError: 'Zadaný klíč sloupce je neplatný. Zadejte klíč sloupce, který odpovídá klíči jednoho z definovaných sloupců mřížky.',
-			fixingRefusedError: 'Oprava tohoto sloupce není aktuálně podporována. Uvolněte další viditelný sloupec nebo nejprve použijte metodu showColumn() na skrytém nefixovaném sloupci.',
-			fixingRefusedMinVisibleAreaWidthError: 'Tento sloupec nelze opravit. Jeho šířka přesahuje dostupné místo pro upevnění sloupu v mřížce.',
-			alreadyHiddenError: 'Oprava/uvolnění tohoto sloupce není momentálně možné. Nejprve by měla být použita metoda showColumn() na sloupci.',
-			alreadyUnfixedError: 'Tento sloupec je již nefixovaný.',
-			alreadyFixedError: 'Tento sloupec je již opraven.',
-			unfixingRefusedError: 'Opravauvolnění tohoto sloupce není momentálně možné. Nejprve by měla být použita m/etoda showColumn() na sloupci.',
-			targetNotFoundError: 'Cílový sloupec s klíčem {key} nebyl nalezen. Ověřte klíč použitý pro vyhledávání a v případě potřeby jej upravte.'
+			initialFixingNotApplied: "Počáteční opravu nebylo možné použít pro sloupec s klíčem: {0}. Důvod: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Nesprávná hodnota pro šířku mřížky možnosti. Pokud existují pevné sloupce, šířka viditelné oblasti nefixovaných sloupců by měla být větší nebo rovna hodnotě minimalVisibleAreaWidth.",
+			noneError: "Vaše konfigurace mřížky je úspěšná!",
+			notValidIdentifierError: "Zadaný klíč sloupce je neplatný. Zadejte klíč sloupce, který odpovídá klíči jednoho z definovaných sloupců mřížky.",
+			fixingRefusedError: "Oprava tohoto sloupce není aktuálně podporována. Uvolněte další viditelný sloupec nebo nejprve použijte metodu showColumn() na skrytém nefixovaném sloupci.",
+			fixingRefusedMinVisibleAreaWidthError: "Tento sloupec nelze opravit. Jeho šířka přesahuje dostupné místo pro upevnění sloupu v mřížce.",
+			alreadyHiddenError: "Oprava/uvolnění tohoto sloupce není momentálně možné. Nejprve by měla být použita metoda showColumn() na sloupci.",
+			alreadyUnfixedError: "Tento sloupec je již nefixovaný.",
+			alreadyFixedError: "Tento sloupec je již opraven.",
+			unfixingRefusedError: "Opravauvolnění tohoto sloupce není momentálně možné. Nejprve by měla být použita m/etoda showColumn() na sloupci.",
+			targetNotFoundError: "Cílový sloupec s klíčem {key} nebyl nalezen. Ověřte klíč použitý pro vyhledávání a v případě potřeby jej upravte."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.cs.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "{optionName} nelze po inicializaci upravit. Jeho hodnota by měla být nastavena během inicializace.",
-			loadMoreDataButtonText: 'Načíst více dat',
-			appendRowsOnDemandRequiresHeight: 'Append Rows On Demand vyžaduje jinou konfiguraci. Výška mřížky by měla být nastavena.',
-			groupByNotSupported: 'Append Rows On Demand vyžaduje jinou konfiguraci. Seskupit podle by mělo být deaktivováno.',
-			pagingNotSupported: 'Append Rows On Demand vyžaduje jinou konfiguraci. Stránkování by mělo být deaktivováno.',
-			cellMergingNotSupported: 'Append Rows On Demand vyžaduje jinou konfiguraci. Sloučení buněk by mělo být zakázáno.',
-			virtualizationNotSupported: 'Append Rows On Demand vyžaduje jinou konfiguraci. Virtualizace by měla být deaktivována.'
+			loadMoreDataButtonText: "Načíst více dat",
+			appendRowsOnDemandRequiresHeight: "Append Rows On Demand vyžaduje jinou konfiguraci. Výška mřížky by měla být nastavena.",
+			groupByNotSupported: "Append Rows On Demand vyžaduje jinou konfiguraci. Seskupit podle by mělo být deaktivováno.",
+			pagingNotSupported: "Append Rows On Demand vyžaduje jinou konfiguraci. Stránkování by mělo být deaktivováno.",
+			cellMergingNotSupported: "Append Rows On Demand vyžaduje jinou konfiguraci. Sloučení buněk by mělo být zakázáno.",
+			virtualizationNotSupported: "Append Rows On Demand vyžaduje jinou konfiguraci. Virtualizace by měla být deaktivována."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.cs.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} nelze po inicializaci upravit. Jeho hodnota by měla být nastavena během inicializace.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Záhlaví více sloupců vyžadují jinou konfiguraci. columnVirtualization by měl být deaktivován.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Záhlaví více sloupců vyžadují jinou konfiguraci. columnVirtualization by měl být deaktivován.",
 			cannotExpandMultiColumnHeader: "Záhlaví více sloupců přesahuje maximální povolenou šířku pevné oblasti, a proto ji nelze rozbalit",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Při rozbalení nebo sbalení záhlaví více sloupců by se měl zobrazit alespoň jeden sloupec.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Při rozbalení nebo sbalení záhlaví více sloupců by se měl zobrazit alespoň jeden sloupec.",
 			collapsedColumnIconTooltip: "Rozšířit",
 			expandedColumnIconTooltip: "Kolaps"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.cs.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.cs.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.cs.GridGroupBy;

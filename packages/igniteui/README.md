@@ -79,6 +79,25 @@ The build fails when:
 - a bundle list in `build/bundles.mjs` names a file that does not exist;
 - a style sheet cannot be minified without losing part of it (any error or warning from clean-css).
 
+## Lint
+
+```bash
+npm run lint             # ESLint over the sources, build scripts, specs and harness
+npm run lint -- --fix    # also fixes what can be fixed automatically
+```
+
+[`eslint.config.mjs`](eslint.config.mjs) has two sets of rules:
+
+- The shipped sources in `Source/` are ES5 scripts that customers load without a transpiler, so they
+  are parsed as ES5: newer syntax is an error. The rules carry over what JSHint and the JSCS jQuery
+  preset checked: double quotes, spaces inside brackets, lines of at most 100 characters (a tab
+  counts as one). Indentation is not checked. The locale files in `i18n/` have no line limit.
+- The build scripts, the Vitest configuration, specs, harness and test data are ES modules with
+  4-space indentation and single quotes.
+
+Where a rule has to be switched off for a line or a region, use an `eslint-disable` comment and say
+why. A disable comment that is no longer needed is an error.
+
 ## Tests
 
 The tests run with [Vitest](https://vitest.dev) in a real, headless Chromium, against the sources (no

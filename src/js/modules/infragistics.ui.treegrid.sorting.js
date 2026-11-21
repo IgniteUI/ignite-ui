@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igTreeGridSorting widget. The widget is pluggable to the element where the treegrid is instantiated and the actual igTreeGrid object doesn't know about this
 		the filtering widget just attaches its functionality to the treegrid
@@ -86,7 +85,7 @@
 			);
 			$.ui.igGridSorting.prototype._create.apply(this, arguments);
 		},
-		changeLocale:function() {
+		changeLocale: function() {
 			/* changes the all locales into the widget element to the language specified in [options.language](ui.igtreegridsorting#options:language)
 			Note that this method is for rare scenarios, see [language](ui.igtreegridsorting#options:language) or [locale](ui.igtreegridsorting#options:locale) option setter
 			```

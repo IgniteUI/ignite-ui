@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.ro.TreeGridColumnFixing = $.extend({}, $.ig.locale.ro.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.ro.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.ro.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.ro.TreeGridPaging =$.extend({}, $.ig.locale.ro.GridPaging, {
+	$.ig.locale.ro.TreeGridPaging = $.extend({}, $.ig.locale.ro.GridPaging, {
 		contextRowLoadingText: "Se încarcă...",
 		contextRowRootText: "Rădăcină",
 		columnFixingWithContextRowNotSupported: "Fixarea coloanei necesită o altă setare contextRowMode. contextRowMode trebuie setat la 'none' pentru a permite fixarea coloanei."

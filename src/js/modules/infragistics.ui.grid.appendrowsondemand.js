@@ -26,8 +26,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
     $.widget("ui.igGridAppendRowsOnDemand", $.ui.igWidget, {
 		options: {
@@ -582,7 +581,8 @@
 						owner: this,
 						chunkIndex: this.options.currentChunkIndex,
 						chunkSize: this.options.chunkSize,
-						rows: currentPage });
+						rows: currentPage
+});
 			}
 			this._triggerEvents = true;
 			if (this._initialProbeForChunkIndex || (this.options.type === "local")) {
