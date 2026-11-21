@@ -4140,7 +4140,7 @@ groupedColumns: this._tempGroupedColumns,
 			if (this.options.expansionIndicatorVisibility) {
 				/*L.A. 04 May 2012 - Fixing bug #Bug 107316 - The icon in the expander cell is misaligned to the left side of the cell*/
 				expcell = "<td class='" + this.css.groupByExpandColumn +
-						classAttr.replace(/class="/, "").replace(/"/, "") +
+						classAttr.replace(/class="([^"]*)"/, "$1") +
 					"' gbexpandcell='1'" +
 					" tabindex='" + this.grid.options.tabIndex +
 					"'><span class='ui-iggrid-expandbuttoncontainer-group-by' style='margin-left:" +
@@ -4150,7 +4150,7 @@ groupedColumns: this._tempGroupedColumns,
 					"></span></span></td>";
 			} else {
 				expcell = "<td class='" + this.css.groupByExpandColumn +
-							classAttr.replace(/class="/, "").replace(/"/, "") +
+							classAttr.replace(/class="([^"]*)"/, "$1") +
 							"' gbexpandcell='1'></td>";
 			}
 			/*text = this.grid.columnByKey(field).headerText + ": " + val + " (__sum__)";
