@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	$.widget("ui.igGridSummaries", $.ui.igWidget, {
 		/*
@@ -44,7 +43,6 @@
 		/* the instance of the grid to which this feature is going to attach its functionality */
 		grid: null,
 		css: {
-			/*jscs:disable*/
 			/* classes applied to dropdown */
 			columnSummariesDropdown: "ui-iggrid-summaries-dialog",
 			/* classes applied to DOM element in the summary cell which contains text for summaries result */
@@ -89,7 +87,6 @@
 			footerRowTextContainerEmpty: "ui-iggrid-summaries-footer-text-container-empty",
 			/* class for IE7 */
 			"baseClassIE7": "ui-ie7"
-			/*jscs:enable*/
 		},
 		/* A list of default summary methods
 			For now these are: Count, Min, Max, Sum, Avg and custom.
@@ -175,7 +172,7 @@
 			onselect type="string" summaries are updated when checkbox is checked/unchecked
 			okcancelbuttons type="string" summaries are updated only when OK button is clicked
 			*/
-			calculateRenderMode: "okcancelbuttons",//okcancelbuttons|onselect
+			calculateRenderMode: "okcancelbuttons", //okcancelbuttons|onselect
 			/* type="true|false|auto" Specifies how compact the summaries are rendered.
 			```
 				//Initialize
@@ -1287,12 +1284,15 @@
 			this.defaultSummaryMethods = this.defaultSummaryMethods || [
 				{
 					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelCount"),
-					"type": "count", "allowed": "all", "active": true,
+					"type": "count",
+"allowed": "all",
+"active": true,
 					"order": 0
 				},
 				{
 					"rowDisplayLabel": this._getLocaleValue("defaultSummaryRowDisplayLabelMin"),
-					"type": "min", "allowed": [ "number", "date", "time", "numeric" ],
+					"type": "min",
+"allowed": [ "number", "date", "time", "numeric" ],
 					"active": true,
 					"order": 1
 				},
@@ -4026,8 +4026,7 @@
 					oColumnFormat = column.format;
 					oColumnType = column.dataType;
 					oFormatted = column.formatted;
-					if (summaryOperand === "count")
-					{
+					if (summaryOperand === "count") {
 						column.format = "0";
 						column.dataType = "number";
 					}

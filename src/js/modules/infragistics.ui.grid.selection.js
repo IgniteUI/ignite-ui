@@ -27,8 +27,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/* Grid selection jQuery UI widget */
 	"use strict";
 	$.widget("ui.igGridSelection", $.ui.igWidget, {
@@ -137,7 +136,6 @@
 						}
 					]
 				});
-
 
 				//Get
 				var wrap = $(".selector").%%WidgetName%%("option", "wrapAround");
@@ -1958,8 +1956,7 @@
 			/*	Save the last selected elements
 				Used only for left/right interaction when having elements with rowspans
 				The element with index 0 is the previous element of the current, the 1 is older selection and so on */
-			if (!this._selectionHistory)
-			{
+			if (!this._selectionHistory) {
 				this._maxHistoryLength = this.grid.options.columns.length;
 				this._selectionHistory = [{
 					elem: nextElement,
@@ -2182,13 +2179,11 @@
 		_createUidForData: function () {
 			var i = 0, ds = this.grid.dataSource ? this.grid.dataSource._data : [];
 			for (i = 0; i < ds.length; i++) {
-				/*jshint -W106*/
-				/*jscs:disable*/
-				if (!ds[i].ig_pk) {
-					ds[i].ig_pk = $.ig.util.getCheckSumForObject(ds[i]);
+				/* eslint-disable camelcase */
+				if (!ds[ i ].ig_pk) {
+					ds[ i ].ig_pk = $.ig.util.getCheckSumForObject(ds[ i ]);
 				}
-				/*jscs:enable*/
-				/*jshint +W106*/
+				/* eslint-enable camelcase */
 			}
 		},
 		_initSelectionCollection: function () {
@@ -3375,7 +3370,7 @@
 			this.settings.owner = newOwner;
 		},
 		/* M.P.: 183193 - The igniteui.d.ts file is not compiling */
-		/* jshint unused:false */
+
 		isSelected: function (identifier, forOwner) {
 			return false;
 		},
@@ -3385,7 +3380,7 @@
 		elementFromIdentifier: function (identifier) {
 			return $();
 		},
-		/* jshint unused:true */
+
 		toggle: function (element) {
 			// toggles selection for the active element
 			// optionally add the element if available to speed up processing

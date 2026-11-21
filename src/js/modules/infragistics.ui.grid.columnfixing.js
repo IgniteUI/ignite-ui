@@ -17,7 +17,6 @@
  */
 
 /*global MSApp */
-/*jshint -W018 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -30,8 +29,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	var _aNull = function (val) { return val === null || val === undefined; };
 
@@ -232,7 +230,7 @@
 			/* Classes applied to header cell button for fixing column */
 			headerButtonIcon: "ui-icon ui-corner-all ui-icon-pin-w",
 			/* Classes applied to header cell button for fixing column */
-			headerButtonIconHover: "",//ui-state-hover
+			headerButtonIconHover: "", //ui-state-hover
 			/* Classes applied to header cell button for unfixing column */
 			headerButtonUnfixIcon: "ui-icon ui-corner-all ui-icon-pin-s",
 			/* Classes applied in feature chooser icon when column is not fixed */
@@ -675,7 +673,7 @@
 				/* get unfixed columns */
 				cols = grid._isMultiColumnGrid ? grid._oldCols : grid.options.columns;
 				$.each(cols, function (i, c) {
-					if (c.fixed !== true && !(!!c.hidden)) {
+					if (c.fixed !== true && !(c.hidden)) {
 						target = c.key || c.identifier;
 						return false;
 					}
@@ -1016,7 +1014,7 @@
 			var grid = this.grid, w, $col, $cntnr,
 				widthInPerc = grid._gridHasWidthInPercent(),
 				$displCntnr = grid._vdisplaycontainer(),
-				$virtTbl = grid._virtualcontainer(),// table that holds virtual containers - have 2 TDs - first is for tables, second for scrollbar;
+				$virtTbl = grid._virtualcontainer(), // table that holds virtual containers - have 2 TDs - first is for tables, second for scrollbar;
 				$virtColgroup = $virtTbl.children("colgroup");
 			/* update col width for fixed container */
 			$col = $virtColgroup.children("col[data-fixed-col]");
@@ -2885,19 +2883,12 @@
 			if (this._isVirtualGrid()) {
 				return this._updateHScrollbarWidthVirt(delta);
 			}
-			var scrollContainer, grid = this.grid, $hScrollerContainer, scW,
+			var grid = this.grid, $hScrollerContainer,
 				fdirLeft = this.options.fixingDirection === "left",
 				oTableWidth = this._containers.body.unfixedTable.outerWidth();
-			scrollContainer = this._containers.body.unfixedContainer;
 			if (oTableWidth > 0) {
 				/* M.H. 27 Feb 2013 Fix for bug #133875: The records in fixed column are not synchronized with the unfixed columns when the grid is vertically scrolled. */
 				$hScrollerContainer = grid._hscrollbar();
-				/* M.H. 19 August 2015 Fix for bug 204865: Horizontal scrollbar is not displayed if columns are fixed and the grid is inside a tile of TileManager. */
-				if (scrollContainer.is(":visible")) {
-					scW = scrollContainer.width();
-				} else {
-					scW = parseInt(grid.options.width, 10) - this.getWidthOfFixedColumns();
-				}
 				/* M.H. 18 Aug 2014 Fix for bug #178044: Changing the grid width at runtime breaks the scrollbars of ColumnFixing */
 				$hScrollerContainer.css({
 					/*width:  scW + 'px', */
@@ -3178,7 +3169,7 @@
 		_gridContainersRendered: function () {//grid containers rendered on INIT - called before DOM rendered
 			/* apply initial column fixing */
 			var i, j, cs = this.options.columnSettings, csLength = cs.length,
-				columnKeys = [], hasColumnKey, hasColumnIndex, res,
+				columnKeys = [], hasColumnKey, hasColumnIndex,
 				cols = this.grid.options.columns, col,
 				countHidden = 0,
 				colsLength = cols.length;
@@ -3215,7 +3206,7 @@
 			}
 			/* M.H. 4 Mar 2013 Fix for bug #134230: ColumnSettings do not work with columnIndex. */
 			for (j = 0; j < columnKeys.length; j++) {
-				res = this.fixColumn(columnKeys[ j ]);
+				this.fixColumn(columnKeys[ j ]);
 			}
 			if (this.options.fixNondataColumns) {
 				this.fixDataSkippedColumns();
@@ -4123,7 +4114,7 @@
 				}
 			},
 			_virtualrecordsrender: function () {
-				var grid = this.grid, fnRemoveHeigths, h, $fixedTable, $unfixedTable, fc, ufc, $fRows, $ufRows,
+				var grid = this.grid, h, $fixedTable, $unfixedTable, fc, ufc, $fRows, $ufRows,
 					cvirt = this._isContinuousVirtualization();
 				if (!grid.hasFixedColumns() || !this.options.syncRowHeights) {
 					return;
@@ -4143,12 +4134,6 @@
 					}
 					return;
 				}
-				fnRemoveHeigths = function ($rows) {
-					var i, len = $rows.length;
-					for (i = 0; i < len; i++) {
-						$rows[ i ].style.height = "";
-					}
-				};
 				$ufRows = $unfixedTable.children("tbody").children("tr");
 				$fRows = $fixedTable.children("tbody").children("tr");
 				this._removeRowsHeights($ufRows);
@@ -4331,4 +4316,3 @@
 	$.extend($.ui.igGridColumnFixing, { version: "<build_number>" });
 	return $;// REMOVE_FROM_COMBINED_FILES
 }));// REMOVE_FROM_COMBINED_FILES
-/*jshint +W018 */

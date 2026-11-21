@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ru = $.ig.locale.ru || {};
-	
-	$.ig.Barcode = $.ig.Barcode || {}
+
+	$.ig.Barcode = $.ig.Barcode || {};
 	$.ig.locale.ru.Barcode = {
 			aILength: "AI должен состоять из минимум 2-х цифр.",
 			badFormedUCCValue: "Значение свойства Data в штрих-коде UCC задано некорректно. Допустимый формат: (AI)GTIN.",

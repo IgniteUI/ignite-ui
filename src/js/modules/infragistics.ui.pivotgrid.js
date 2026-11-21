@@ -25,7 +25,6 @@
 *	infragistics.ui.grid.multicolumnheaders.js
 *	infragistics.ui.pivot.shared.js
 */
-/*jscs:disable*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -39,8 +38,7 @@
 		/*  Browser globals*/
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	function Matrix() {
 		this[ 0 ] = [  ];
@@ -66,7 +64,7 @@
 	Matrix.prototype.setColumnCount = function (columnCount) {
 		var i;
 		for (i = 0; i < this.length; i++) {
-			this[i].length = columnCount;
+			this[ i ].length = columnCount;
 		}
 	};
 
@@ -1578,7 +1576,6 @@
 			top: 0,
 			left: 0
 		},
-		/*jscs:enable*/
 		_create: function () {
 			var $this = this;
 
@@ -1837,7 +1834,8 @@
 			}
 		},
 		_updateDropArea: function (dropArea, items, isDisabled, emptyMessageOption) {
-			if (!this._ds.isUpdating()/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+			/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+			if (!this._ds.isUpdating()) {
 				dropArea.empty().css({
 					"display": "",
 					"overflow": "",
@@ -2127,13 +2125,13 @@
 						expandButtonMarkup = expandButtonMarkup
 										.replace("$$margin$$", headerCellLinkIndent);
 						headerMarkup += expandButtonMarkup;
-						/*jshint -W083*/
+						/* eslint-disable no-loop-func */
 						hierarchy = dataSource.rowAxis()[ headerCell.memberIndex() ];
 						linkText = dataSource.getCoreElement(function(element) {
 							return element.hierarchyUniqueName() === hierarchy.uniqueName() &&
 									element.depth() === (headerCell.levelNumber() + 1);
 						}, $.ig.Level.prototype.getType());
-						/*jshint +W083*/
+						/* eslint-enable no-loop-func */
 						if (linkText) {
 							headerMarkup += "<span class='ui-igpivot-rowheaderlink'>" +
 												linkText.caption() + "</span>";
@@ -2559,11 +2557,11 @@
 		_renderExtraColInColgroup: function (colgroup) {
 			/* Add extra col elements.
 			Set the extra COL elements to the grid's table, based on the value of rowsMatrix.length */
-			var i, col, extraColsCount = this._rowsMatrix.length > 0 ? this._rowsMatrix[ 0 ].length : 1;
+			var i, extraColsCount = this._rowsMatrix.length > 0 ? this._rowsMatrix[ 0 ].length : 1;
 			for (i = 0; i < extraColsCount; i++) {
 				/*  PP TFS 142541; 142542*/
 				/*  because of bug in jQuery 2.0.0 keep setting attribute value separate from tag creation*/
-				col = $("<col></col>").prependTo(colgroup).attr("data-skip", "true");
+				$("<col></col>").prependTo(colgroup).attr("data-skip", "true");
 			}
 			/*  M.H. 24 Sep 2015 Fix for bug 207137: igPivotGrid resizing is blinking when height is not set*/
 			if (extraColsCount) {
@@ -2635,7 +2633,8 @@
 
 					dropArea = $("<ul data-role='rows' class='" + this.css.dropArea + "'></ul>")
 								.appendTo(header);
-					if (!this.options.disableRowsDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+					/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+					if (!this.options.disableRowsDropArea) {
 						dropArea.droppable(droppableOptions);
 					}
 				} else {
@@ -2654,7 +2653,8 @@
 							.prependTo(row);
 					dropArea = $("<ul data-role='columns' class='" +
 									this.css.dropArea + "'></ul>").appendTo(header);
-					if (!this.options.disableColumnsDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+					/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+					if (!this.options.disableColumnsDropArea) {
 						dropArea.droppable(droppableOptions);
 						if ($("#" + id + "_columns_overlay").length < 1) {
 							$("<div id='" + id + "_columns_overlay' data-role='columns' class='" +
@@ -2675,7 +2675,8 @@
 								this.css.dropAreaHeader + "'></th>").prependTo(row);
 					dropArea = $("<ul data-role='measures' class='" +
 								this.css.dropArea + "'></ul>").appendTo(header);
-					if (!this.options.disableMeasuresDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+					/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+					if (!this.options.disableMeasuresDropArea) {
 						dropArea.droppable(droppableOptions);
 					}
 				} else if (!this.options.hideColumnsDropArea) {
@@ -2691,7 +2692,8 @@
 								this.css.dropAreaHeader + "'></th>").prependTo(row);
 					dropArea = $("<ul data-role='filters' class='" +
 									this.css.dropArea + "'></ul>").appendTo(header);
-					if (!this.options.disableFiltersDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+					/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+					if (!this.options.disableFiltersDropArea) {
 						dropArea.droppable(droppableOptions);
 					}
 				}
@@ -2810,15 +2812,13 @@
 			if (rowIndex % 2 !== 0 && this.options.alternateRowStyles) {
 				dstr += " class='" + grid.css.recordAltClass + "'";
 			}
-			/*jshint -W106*/
-			/*jscs:disable*/
+
 			if (!_aNull(key)) {
 				dstr += " data-id='" + this._kval_from_key(key, data) + "'";
 			} else if (!_aNull(data.ig_pk)) {
 				dstr += " data-id='" + data.ig_pk + "'";
 			}
-			/*jscs:enable*/
-			/*jshint +W106*/
+
 			/*  Data index to which the row is bound.*/
 			if (this.options.virtualization && this.options.virtualizationMode === "continuous") {
 				dstr += " data-row-idx='" + rowIndex + "'";
@@ -3209,13 +3209,13 @@
 			measures =  dataSource.measures();
 			for (i = measures.length - 1; i >= 0; i--) {
 				kpiObject = {};
-				/*jshint -W083*/
+				/* eslint-disable no-loop-func */
 				if ("KpiMeasure" === measures[ i ].getType().typeName()) {
 					kpi = dataSource.getCoreElements(function(el) {
 						return el.uniqueName() === measures[ i ].uniqueName();
 					}, $.ig.KpiMeasure.prototype.getType());
 				}
-				/*jshint +W083*/
+				/* eslint-enable no-loop-func */
 				if (undefined !== kpi && 1 === kpi.length) {
 					if (null !== kpi[ 0 ].graphic()) {
 						kpiObject.name = kpi[ 0 ].caption();
@@ -3458,7 +3458,8 @@
 				grid.scrollContainer().scrollTop(this._gridScrollOffsets.top);
 				$("#" + id + "_hscroller").scrollLeft(this._gridScrollOffsets.left);
 			}
-			if (!this.options.disableRowsDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+			/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+			if (!this.options.disableRowsDropArea) {
 				if ($("#" + id + "_rows_overlay").length < 1) {
 					$("<div id='" + id + "_rows_overlay' data-role='rows' class='" +
 							this.css.overlayDropArea +
@@ -3467,7 +3468,8 @@
 					.droppable(overlayDropAreaOptions);
 				}
 			}
-			if (!this.options.disableMeasuresDropArea/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */) {
+			/*&& !$.ig.util.isTouchDevice() TFS 202229 & 205976 – allowing drag drop on touch devices */
+			if (!this.options.disableMeasuresDropArea) {
 				if ($("#" + id + "_measures_overlay").length < 1) {
 					$("<div id='" + id + "_measures_overlay' data-role='measures' class='" +
 									this.css.overlayDropArea +
@@ -3831,7 +3833,8 @@
 					if (level) {
 						hierarchyName = level.hierarchyUniqueName();
 						return $.grep($this._ds.rowAxis(), function (h) {
-								return h.uniqueName() === hierarchyName; }).length === 0;
+								return h.uniqueName() === hierarchyName;
+}).length === 0;
 					}
 					return false;
 				});
@@ -3916,7 +3919,8 @@
 				/* clear all column sort directions.*/
 				hierarchyName = level.hierarchyUniqueName();
 				if ($.grep(this._ds.rowAxis(), function (h) {
-						return h.uniqueName() === hierarchyName; })
+						return h.uniqueName() === hierarchyName;
+})
 					.length > 0) {
 					this._tableView.columnSortDirections([  ]);
 				}

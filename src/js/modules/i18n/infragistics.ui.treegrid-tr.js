@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.tr = $.ig.locale.tr || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.tr.TreeGridColumnFixing = $.extend({}, $.ig.locale.tr.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.tr.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.tr.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.tr.TreeGridPaging =$.extend({}, $.ig.locale.tr.GridPaging, {
+	$.ig.locale.tr.TreeGridPaging = $.extend({}, $.ig.locale.tr.GridPaging, {
 		contextRowLoadingText: "Yükleniyor...",
 		contextRowRootText: "Kök",
 		columnFixingWithContextRowNotSupported: "Sütun Sabitleme, farklı bir contextRowMode ayarı gerektirir. Sütun sabitlemeyi etkinleştirmek için contextRowMode 'none' olarak ayarlanmalıdır."

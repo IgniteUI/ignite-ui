@@ -22,8 +22,7 @@
 	} else {
 		factory(jQuery, ko);
 	}
-}
-(function ($, ko) {
+}(function ($, ko) {
 	ko.bindingHandlers.igGrid = {
 		init: function (element, valueAccessor) {
 			var grid = $(element), gridObj = grid.data("igGrid"), binding, options, key;
@@ -212,8 +211,8 @@
 				pageSize = gridElement.data("igGridPaging") ? gridElement.data("igGridPaging").pageSize() : 0,
 				startRowIndex = (pageIndex * pageSize),
 				opts = owner.options,
-				dataIdSelector = $.ig.util.getType(rowId) === "number" || $.ig.util.getType(rowId) === "string" ?
-					"[data-id='" + rowId + "']" : "",
+				dataIdSelector = $.ig.util.getType(rowId) === "number" ||
+					$.ig.util.getType(rowId) === "string" ? "[data-id='" + rowId + "']" : "",
 				bindingFunction;
 			if (ko.isObservable(owner.dataSource.kods)) {
 				ds = owner.dataSource.kods();

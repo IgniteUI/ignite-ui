@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nl = $.ig.locale.nl || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.nl.TreeGridColumnFixing = $.extend({}, $.ig.locale.nl.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.nl.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.nl.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.nl.TreeGridPaging =$.extend({}, $.ig.locale.nl.GridPaging, {
+	$.ig.locale.nl.TreeGridPaging = $.extend({}, $.ig.locale.nl.GridPaging, {
 		contextRowLoadingText: "Laden...",
 		contextRowRootText: "Hoofdmap",
 		columnFixingWithContextRowNotSupported: "Kolommen vastmaken vereist een andere instelling voor contextRowMode. contextRowMode moet worden ingesteld op 'none' om het vastmaken van kolommen mogelijk te maken."

@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	/*
 		igGridResizing summary

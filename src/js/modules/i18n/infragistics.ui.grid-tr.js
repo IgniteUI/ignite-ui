@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.tr = $.ig.locale.tr || {};
@@ -39,6 +37,7 @@
 			virtualizationRequiresHeight: "Sanallaştırma, kılavuz yüksekliğinin ayarlanmasını gerektirir. Kılavuz yüksekliği için bir değer sağlanmalıdır.",
 			colVirtualizationDenied: "columnVirtualization farklı bir sanallaştırma modu ayarı gerektirir. Sanallaştırma modu 'fixed' olarak ayarlanmalıdır.",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns devre dışı bırakıldı ve kılavuz için hiçbir sütun tanımlanmadı. AutoGenerateColumns'u etkinleştirin veya sütunları manuel olarak belirtin.",
+
 			//templatingEnabledButNoTemplate: "JQueryTemplating'i etkinleştirmek yalnızca bir şablon tanımlandığında çalışır. Şablon, rowTemplate seçeneği ile ayarlanmalıdır.",
 			expandTooltip: "Satırı Genişlet",
 			collapseTooltip: "Satırı Daralt",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "Çok Satırlı Düzen gizli sütunları desteklemez. Lütfen gizli sütunları sütun tanımlarından kaldırın.",
 			scrollableGridAreaNotVisible: "Sabit üstbilgi ve altbilgi alanları, mevcut kılavuz yüksekliğinden daha büyük. Kaydırılabilir alan görünmüyor. Lütfen daha büyük bir kılavuz yüksekliği ayarlayın.",
 			featureNotSupportedWithMRL: "{featureName}, Çok Satırlı Düzen ile desteklenmez. Lütfen özelliği özellikler listesinden kaldırın.",
-			editorTypeCannotBeDetermined: 'Güncelleme, sütun için kullanılacak düzenleyicinin türünü doğru şekilde belirlemek için yeterli bilgiye sahip değildi: '
+			editorTypeCannotBeDetermined: "Güncelleme, sütun için kullanılacak düzenleyicinin türünü doğru şekilde belirlemek için yeterli bilgiye sahip değildi: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "${condition} filtresi uygulandı",
 			dropDownButtonLabel: "Filtreleme açılır menüsünü aç/kapat",
 			advancedFilterButtonLabel: "Gelişmiş filtreleme iletişim kutusunu aç",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Filtreyi Gizle",
 			featureChooserTextHide: "Filtreyi Göster",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Gelişmiş Filtre",
 			virtualizationSimpleFilteringNotAllowed: "Sütun sanallaştırma, farklı türde bir filtreleme gerektirir. Filtreleme modunu 'advanced' olarak ayarlayın veya advancedModeEditorsVisible'ı devre dışı bırakın",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Azalan düzende sırala",
 			modalDialogCaptionButtonUngroup: "Grubu çöz",
 			modalDialogGroupByButtonText: "Gruplama Ölçütü",
-			modalDialogCaptionText: 'Gruba Ekleme Ölçütü',
-			modalDialogDropDownLabel: 'Gösterilen:',
-			modalDialogClearAllButtonLabel: 'TÜMÜNÜ Temizle',
-			modalDialogRootLevelHierarchicalGrid: 'Kök',
+			modalDialogCaptionText: "Gruba Ekleme Ölçütü",
+			modalDialogDropDownLabel: "Gösterilen:",
+			modalDialogClearAllButtonLabel: "TÜMÜNÜ Temizle",
+			modalDialogRootLevelHierarchicalGrid: "Kök",
 			modalDialogDropDownButtonCaption: "Göster/Gizle",
-			modalDialogButtonApplyText: 'Uygula',
-			modalDialogButtonCancelText: 'İptal',
+			modalDialogButtonApplyText: "Uygula",
+			modalDialogButtonCancelText: "İptal",
 			fixedVirualizationNotSupported: "Gruplama Ölçütü, başka bir sanallaştırma ayarı gerektirir. VirtualizationMode, 'continuous' olarak ayarlanmalıdır.",
-			summaryRowTitle: 'Gruplama özeti satırı',
+			summaryRowTitle: "Gruplama özeti satırı",
 			summaryIconTitle: "{0} için özet: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Gizli Sütunlar",
 			columnHideText: "Gizle",
 			columnChooserCaptionLabel: "Sütun Seçici",
+
 			//columnChooserCheckboxesHeader: "Görünüm",
 			//columnChooserColumnsHeader: "Sütun",
 			columnChooserCloseButtonTooltip: "Kapat",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Göster",
 			columnChooserHideText: "Gizle",
 			columnChooserResetButtonLabel: "Sıfırla",
-			columnChooserButtonApplyText: 'Uygula',
-			columnChooserButtonCancelText: 'İptal'
+			columnChooserButtonApplyText: "Uygula",
+			columnChooserButtonCancelText: "İptal"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "{optionName} başlatıldıktan sonra düzenlenemez. Değeri, başlatma sırasında ayarlanmalıdır.",
 			pageSizeDropDownLabel: "Göster ",
 			pageSizeDropDownTrailingLabel: "kayıt",
+
 			//pageSizeDropDownTemplate: "${dropdown} kayıtlarını göster",
 			nextPageLabelText: "Sonraki",
 			prevPageLabelText: "Önceki",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Sf",
 			currentPageDropDownTrailingLabel: "/ ${count}",
+
 			//currentPageDropDownTemplate: "Sf ${dropdown}/${count}",
 			currentPageDropDownTooltip: "Sayfa dizini seçin",
 			pageSizeDropDownTooltip: "Sayfa başına kayıt sayısını seçin",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.tr.GridSorting = {
 			optionChangeNotSupported: "{optionName} başlatıldıktan sonra düzenlenemez. Değeri, başlatma sırasında ayarlanmalıdır.",
-			sortedColumnTooltip: '${direction} sıralandı',
-			unsortedColumnTooltip: 'Sütunu sırala',
-			ascending: 'artan',
-			descending: 'azalan',
-			modalDialogSortByButtonText: 'Sıralama ölçütü',
+			sortedColumnTooltip: "${direction} sıralandı",
+			unsortedColumnTooltip: "Sütunu sırala",
+			ascending: "artan",
+			descending: "azalan",
+			modalDialogSortByButtonText: "Sıralama ölçütü",
 			modalDialogResetButton: "Sıfırla",
 			modalDialogCaptionButtonDesc: "Azalan düzende sıralamak için tıklayın",
 			modalDialogCaptionButtonAsc: "Artan düzende sıralamak için tıklayın",
 			modalDialogCaptionButtonUnsort: "Sıralamayı kaldırmak için tıklayın",
 			featureChooserText: "Birden Çok Sırala",
 			modalDialogCaptionText: "Birden Çok Sırala",
-			modalDialogButtonApplyText: 'Uygula',
-			modalDialogButtonCancelText: 'İptal',
-			sortingHiddenColumnNotSupport: 'Belirtilen sütun gizli olduğu için sıralanamadı. Sıralamaya çalışmadan önce üzerinde showColumn() yöntemini kullanın.',
-			featureChooserSortAsc: 'Artan düzende sırala',
-			featureChooserSortDesc: 'Azalan düzende sırala'
+			modalDialogButtonApplyText: "Uygula",
+			modalDialogButtonCancelText: "İptal",
+			sortingHiddenColumnNotSupport: "Belirtilen sütun gizli olduğu için sıralanamadı. Sıralamaya çalışmadan önce üzerinde showColumn() yöntemini kullanın.",
+			featureChooserSortAsc: "Artan düzende sırala",
+			featureChooserSortDesc: "Azalan düzende sırala"
+
 			//modalDialogButtonSlideCaption: "Sıralanmış sütunları göstermek/gizlemek için tıklayın"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "{optionName} başlatıldıktan sonra düzenlenemez. Değeri, başlatma sırasında ayarlanmalıdır.",
 			featureChooserText: "Özetleri Gizle",
 			featureChooserTextHide: "Özetleri Göster",
-			dialogButtonOKText: 'Tamam',
-			dialogButtonCancelText: 'iptal',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Özetleri göster/gizle',
+			dialogButtonOKText: "Tamam",
+			dialogButtonCancelText: "iptal",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Özetleri göster/gizle",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Sayım',
-			defaultSummaryRowDisplayLabelMin: 'Min',
-			defaultSummaryRowDisplayLabelMax: 'Maks',
-			defaultSummaryRowDisplayLabelSum: 'Toplam',
-			defaultSummaryRowDisplayLabelAvg: 'Ort.',
-			defaultSummaryRowDisplayLabelCustom: 'Özel',
+			defaultSummaryRowDisplayLabelCount: "Sayım",
+			defaultSummaryRowDisplayLabelMin: "Min",
+			defaultSummaryRowDisplayLabelMax: "Maks",
+			defaultSummaryRowDisplayLabelSum: "Toplam",
+			defaultSummaryRowDisplayLabelAvg: "Ort.",
+			defaultSummaryRowDisplayLabelCustom: "Özel",
 			calculateSummaryColumnKeyNotSpecified: "Sütun anahtarı eksik. Özetleri hesaplamak için bir sütun anahtarı belirtilmelidir.",
 			featureChooserNotReferenced: "Özellik Seçici'ye ilişkin bir referans eksik. infragistics.ui.grid.featurechooser.js'yi projenize ekleyin veya birleştirilmiş komut dosyalarından birini kullanın."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.tr.GridUpdating = {
 			optionChangeNotSupported: "{optionName} başlatıldıktan sonra düzenlenemez. Değeri, başlatma sırasında ayarlanmalıdır.",
-			doneLabel: 'Bitti',
-			doneTooltip: 'Düzenlemeyi ve güncellemeyi durdurun',
-			cancelLabel: 'İptal',
-			cancelTooltip: 'Güncellemeden düzenlemeyi durdurun',
-			addRowLabel: 'Yeni satır ekle',
-			addRowTooltip: 'Yeni bir satır eklemeye başlayın',
-			deleteRowLabel: 'Satırı sil',
-			deleteRowTooltip: 'Satırı sil',
-			igTextEditorException: 'Şu anda kılavuzdaki dizgi sütunlarını güncellemek mümkün değildir. Önce ui.igTextEditor yüklenmelidir.',
-			igNumericEditorException: 'Kılavuzdaki sayısal sütunları güncellemek şu anda mümkün değildir. Önce ui.igNumericEditor yüklenmelidir.',
-			igCheckboxEditorException: 'Kılavuzdaki onay kutusu sütunlarını güncellemek şu anda mümkün değildir. Önce ui.igCheckboxEditor yüklenmelidir.',
-			igCurrencyEditorException: 'Kılavuzda para birimi biçimiyle sayısal sütunları güncellemek şu anda mümkün değildir. Önce ui.igCurrencyEditor yüklenmelidir.',
-			igPercentEditorException: 'Kılavuzdaki yüzde biçimiyle sayısal sütunları güncellemek şu anda mümkün değildir. Önce ui.igPercentEditor yüklenmelidir.',
-			igDateEditorException: 'Kılavuzdaki tarih sütunlarının güncellenmesi şu anda mümkün değildir. Önce ui.igDateEditor yüklenmelidir.',
-			igDatePickerException: 'Kılavuzdaki tarih sütunlarının güncellenmesi şu anda mümkün değildir. Önce ui.igDatePicker yüklenmelidir.',
-			igTimePickerException: 'Kılavuzdaki tarih sütunlarının güncellenmesi şu anda mümkün değildir. Önce ui.igTimePicker yüklenmelidir.',
-			igComboException: 'Şu anda şebekede bir combo kullanmak mümkün değildir. Önce ui.igCombo yüklenmelidir.',
-			igRatingException: 'Kılavuzda düzenleyici olarak igRating kullanmak şu anda mümkün değildir. Önce ui.igRating yüklenmelidir.',
-			igValidatorException: 'İgGridUpdating\'de tanımlanan seçeneklerle doğrulamayı desteklemek şu anda mümkün değildir. Önce ui.igValidator yüklenmelidir.',
-			noPrimaryKeyException: 'Bir satır silindikten sonra güncelleme işlemlerini desteklemek için, uygulamanın igGrid seçeneklerinde primaryKey\'i tanımlaması gerekir.',
-			hiddenColumnValidationException: 'Doğrulaması etkinleştirilmiş gizli bir sütunu olan satır düzenlenemez.',
-			dataDirtyException: 'Kılavuz, verilerin işlenmesini etkileyebilecek bekleyen işlemlere sahip. Uygulama istisnayı önlemek için igGrid\'in autoCommit seçeneğini etkinleştirebilir veya igGridUpdating\'in dataDirty olayını işlemesi ve yanlış vermesi gerekir. Uygulama bu olayı işlerken igGrid\'de commit() verisi de yapabilir.',
-			recordOrPropertyNotFoundException: 'Belirtilen kayıt veya özellik bulunamadı. Aramanız için kriterleri doğrulayın ve gerekirse ayarlayın.',
+			doneLabel: "Bitti",
+			doneTooltip: "Düzenlemeyi ve güncellemeyi durdurun",
+			cancelLabel: "İptal",
+			cancelTooltip: "Güncellemeden düzenlemeyi durdurun",
+			addRowLabel: "Yeni satır ekle",
+			addRowTooltip: "Yeni bir satır eklemeye başlayın",
+			deleteRowLabel: "Satırı sil",
+			deleteRowTooltip: "Satırı sil",
+			igTextEditorException: "Şu anda kılavuzdaki dizgi sütunlarını güncellemek mümkün değildir. Önce ui.igTextEditor yüklenmelidir.",
+			igNumericEditorException: "Kılavuzdaki sayısal sütunları güncellemek şu anda mümkün değildir. Önce ui.igNumericEditor yüklenmelidir.",
+			igCheckboxEditorException: "Kılavuzdaki onay kutusu sütunlarını güncellemek şu anda mümkün değildir. Önce ui.igCheckboxEditor yüklenmelidir.",
+			igCurrencyEditorException: "Kılavuzda para birimi biçimiyle sayısal sütunları güncellemek şu anda mümkün değildir. Önce ui.igCurrencyEditor yüklenmelidir.",
+			igPercentEditorException: "Kılavuzdaki yüzde biçimiyle sayısal sütunları güncellemek şu anda mümkün değildir. Önce ui.igPercentEditor yüklenmelidir.",
+			igDateEditorException: "Kılavuzdaki tarih sütunlarının güncellenmesi şu anda mümkün değildir. Önce ui.igDateEditor yüklenmelidir.",
+			igDatePickerException: "Kılavuzdaki tarih sütunlarının güncellenmesi şu anda mümkün değildir. Önce ui.igDatePicker yüklenmelidir.",
+			igTimePickerException: "Kılavuzdaki tarih sütunlarının güncellenmesi şu anda mümkün değildir. Önce ui.igTimePicker yüklenmelidir.",
+			igComboException: "Şu anda şebekede bir combo kullanmak mümkün değildir. Önce ui.igCombo yüklenmelidir.",
+			igRatingException: "Kılavuzda düzenleyici olarak igRating kullanmak şu anda mümkün değildir. Önce ui.igRating yüklenmelidir.",
+			igValidatorException: "İgGridUpdating'de tanımlanan seçeneklerle doğrulamayı desteklemek şu anda mümkün değildir. Önce ui.igValidator yüklenmelidir.",
+			noPrimaryKeyException: "Bir satır silindikten sonra güncelleme işlemlerini desteklemek için, uygulamanın igGrid seçeneklerinde primaryKey'i tanımlaması gerekir.",
+			hiddenColumnValidationException: "Doğrulaması etkinleştirilmiş gizli bir sütunu olan satır düzenlenemez.",
+			dataDirtyException: "Kılavuz, verilerin işlenmesini etkileyebilecek bekleyen işlemlere sahip. Uygulama istisnayı önlemek için igGrid'in autoCommit seçeneğini etkinleştirebilir veya igGridUpdating'in dataDirty olayını işlemesi ve yanlış vermesi gerekir. Uygulama bu olayı işlerken igGrid'de commit() verisi de yapabilir.",
+			recordOrPropertyNotFoundException: "Belirtilen kayıt veya özellik bulunamadı. Aramanız için kriterleri doğrulayın ve gerekirse ayarlayın.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'EditMode ile güncelleme: "row" farklı konfigürasyon gerektirir. columnVirtualization devre dışı bırakılmalıdır.',
-			rowEditDialogCaptionLabel: 'Satır verilerini düzenleyin',
+			rowEditDialogCaptionLabel: "Satır verilerini düzenleyin",
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Gezinme, farklı bir yapılandırma gerektirir. editMode, 'cell' veya 'row' olarak ayarlanmalıdır",
 			columnNotFound: "Belirtilen sütun anahtarı, görünür sütunların koleksiyonunda bulunamadı veya belirtilen dizin aralık dışındaydı.",
 			rowOrColumnSpecifiedOutOfView: "Belirtilen satırı veya sütunu düzenlemek şu anda mümkün değildir. Mevcut sayfada ve sanallaştırma çerçevesinde görüntülenmelidir.",
 			editingInProgress: "Şu anda bir satır veya hücre düzenleniyor. Mevcut düzenleme bitmeden başka bir güncelleme prosedürü başlayamaz.",
-			undefinedCellValue: 'Tanımsız, hücre değeri olarak ayarlanamaz.',
-			addChildTooltip: 'Alt satır ekle',
+			undefinedCellValue: "Tanımsız, hücre değeri olarak ayarlanamaz.",
+			addChildTooltip: "Alt satır ekle",
 			multiRowGridNotSupportedWithCurrentEditMode: "Kılavuzda Çok Satırlı Düzen etkinleştirildiğinde, yalnızca iletişim kutusu düzenleme modu desteklenir.",
 			virtualizationNotSupportedWithoutAutoCommit: " AutoCommit false olarak ayarlıyken Güncelleme ve Sanallaştırmanın etkinleştirilmesi desteklenmez. Lütfen kılavuzun autoCommit seçeneğini doğru olarak ayarlayın."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.tr.ColumnMoving = {
 			optionChangeNotSupported: "{optionName} başlatıldıktan sonra düzenlenemez. Değeri, başlatma sırasında ayarlanmalıdır.",
-			movingDialogButtonApplyText: 'Uygula',
-			movingDialogButtonCancelText: 'İptal',
-			movingDialogCaptionButtonDesc: 'Aşağı Taşı',
-			movingDialogCaptionButtonAsc: 'Yukarı Taşı',
-			movingDialogCaptionText: 'Sütunları Taşı',
-			movingDialogDisplayText: 'Sütunları Taşı',
+			movingDialogButtonApplyText: "Uygula",
+			movingDialogButtonCancelText: "İptal",
+			movingDialogCaptionButtonDesc: "Aşağı Taşı",
+			movingDialogCaptionButtonAsc: "Yukarı Taşı",
+			movingDialogCaptionText: "Sütunları Taşı",
+			movingDialogDisplayText: "Sütunları Taşı",
 			movingDialogDropTooltipText: "Buraya taşı",
-			movingDialogCloseButtonTitle: 'Hareketli iletişim kutusunu kapat',
-			dropDownMoveLeftText: 'Sola taşı',
-			dropDownMoveRightText: 'Sağa taşı',
-			dropDownMoveFirstText: 'İlk taşı',
-			dropDownMoveLastText: 'Son taşı',
-			featureChooserNotReferenced: 'Özellik Seçici\'ye ilişkin bir referans eksik. infragistics.ui.grid.featurechooser.js\'yi projenize ekleyin veya birleştirilmiş komut dosyalarından birini kullanın.',
-			movingToolTipMove: 'Taşı',
-			featureChooserSubmenuText: 'Taşıma Hedefi',
+			movingDialogCloseButtonTitle: "Hareketli iletişim kutusunu kapat",
+			dropDownMoveLeftText: "Sola taşı",
+			dropDownMoveRightText: "Sağa taşı",
+			dropDownMoveFirstText: "İlk taşı",
+			dropDownMoveLastText: "Son taşı",
+			featureChooserNotReferenced: "Özellik Seçici'ye ilişkin bir referans eksik. infragistics.ui.grid.featurechooser.js'yi projenize ekleyin veya birleştirilmiş komut dosyalarından birini kullanın.",
+			movingToolTipMove: "Taşı",
+			featureChooserSubmenuText: "Taşıma Hedefi",
 			columnVirtualizationEnabled: "Sütun Taşıma, farklı bir sanallaştırma ayarı gerektirir. RowVirtualization'ı kullanın veya sanallaştırma modunu 'continuous' olarak ayarlayın."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.tr.ColumnFixing = {
 			optionChangeNotSupported: "{optionName} başlatıldıktan sonra düzenlenemez. Değeri, başlatma sırasında ayarlanmalıdır.",
-			headerFixButtonText: 'Bu sütunu sabitle',
-			headerUnfixButtonText: 'Bu sütunun sabitlemesini kaldır',
-			featureChooserTextFixedColumn: 'Sütunu sabitle',
-			featureChooserTextUnfixedColumn: 'Sütunun sabitlemesini kaldır',
-			groupByNotSupported: 'Sütun Sabitleme farklı bir konfigürasyon gerektirir. Gruplama Ölçütü işlevi devre dışı bırakılmalıdır.',
-			virtualizationNotSupported: 'Sütun Sabitleme, farklı bir sanallaştırma ayarı gerektirir. Bunun yerine rowVirtualization kullanılmalıdır.',
-			columnVirtualizationNotSupported: 'Sütun Sabitleme, farklı bir sanallaştırma ayarı gerektirir. columnVirtualization devre dışı bırakılmalıdır.',
-			columnMovingNotSupported: 'Sütun Sabitleme farklı bir konfigürasyon gerektirir. Sütun Taşıma devre dışı bırakılmalıdır.',
-			hidingNotSupported: 'Sütun Sabitleme farklı bir konfigürasyon gerektirir. Gizleme işlevi devre dışı bırakılmalıdır.',
-			hierarchicalGridNotSupported: 'igHierarchicalGrid, Sütun Sabitlemeyi desteklemez. Sütun Sabitleme devre dışı bırakılmalıdır.',
-			responsiveNotSupported: 'Sütun Sabitleme farklı bir konfigürasyon gerektirir. Duyarlı işlevsellik devre dışı bırakılmalıdır.',
-			noGridWidthNotSupported: 'Sütun Sabitleme farklı bir konfigürasyon gerektirir. Kılavuz genişliği ya yüzde olarak ya da piksel cinsinden sayı olarak ayarlanmalıdır.',
-			gridHeightInPercentageNotSupported: 'Sütun Sabitleme farklı bir konfigürasyon gerektirir. Kılavuz yüksekliği piksel cinsinden ayarlanmalıdır.',
+			headerFixButtonText: "Bu sütunu sabitle",
+			headerUnfixButtonText: "Bu sütunun sabitlemesini kaldır",
+			featureChooserTextFixedColumn: "Sütunu sabitle",
+			featureChooserTextUnfixedColumn: "Sütunun sabitlemesini kaldır",
+			groupByNotSupported: "Sütun Sabitleme farklı bir konfigürasyon gerektirir. Gruplama Ölçütü işlevi devre dışı bırakılmalıdır.",
+			virtualizationNotSupported: "Sütun Sabitleme, farklı bir sanallaştırma ayarı gerektirir. Bunun yerine rowVirtualization kullanılmalıdır.",
+			columnVirtualizationNotSupported: "Sütun Sabitleme, farklı bir sanallaştırma ayarı gerektirir. columnVirtualization devre dışı bırakılmalıdır.",
+			columnMovingNotSupported: "Sütun Sabitleme farklı bir konfigürasyon gerektirir. Sütun Taşıma devre dışı bırakılmalıdır.",
+			hidingNotSupported: "Sütun Sabitleme farklı bir konfigürasyon gerektirir. Gizleme işlevi devre dışı bırakılmalıdır.",
+			hierarchicalGridNotSupported: "igHierarchicalGrid, Sütun Sabitlemeyi desteklemez. Sütun Sabitleme devre dışı bırakılmalıdır.",
+			responsiveNotSupported: "Sütun Sabitleme farklı bir konfigürasyon gerektirir. Duyarlı işlevsellik devre dışı bırakılmalıdır.",
+			noGridWidthNotSupported: "Sütun Sabitleme farklı bir konfigürasyon gerektirir. Kılavuz genişliği ya yüzde olarak ya da piksel cinsinden sayı olarak ayarlanmalıdır.",
+			gridHeightInPercentageNotSupported: "Sütun Sabitleme farklı bir konfigürasyon gerektirir. Kılavuz yüksekliği piksel cinsinden ayarlanmalıdır.",
 			defaultColumnWidthInPercentageNotSupported: "Sütun Sabitleme farklı bir konfigürasyon gerektirir. Varsayılan sütun genişliği piksel cinsinden bir sayı olarak ayarlanmalıdır.",
-			columnsWidthShouldBeSetInPixels: 'Sütun Sabitleme, farklı bir sütun genişliği ayarı gerektirir. {Key} anahtarına sahip sütunun genişliği piksel cinsinden ayarlanmalıdır.',
-			unboundColumnsNotSupported: 'Sütun Sabitleme farklı bir konfigürasyon gerektirir. Bağlantısız Sütunlar devre dışı bırakılmalıdır.',
+			columnsWidthShouldBeSetInPixels: "Sütun Sabitleme, farklı bir sütun genişliği ayarı gerektirir. {Key} anahtarına sahip sütunun genişliği piksel cinsinden ayarlanmalıdır.",
+			unboundColumnsNotSupported: "Sütun Sabitleme farklı bir konfigürasyon gerektirir. Bağlantısız Sütunlar devre dışı bırakılmalıdır.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Gezinme, farklı bir yapılandırma gerektirir. editMode 'cell' veya 'row' olarak ayarlanmalıdır.",
-			initialFixingNotApplied: 'Anahtarlı sütun için ilk düzeltme uygulanamadı: {0}. Sebep: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Seçenek kılavuz genişliği için yanlış değer. Sabitlenmemiş sütunların görünür alanının sabit sütun genişliği olduğunda, minimalVisibleAreaWidth değerinden büyük veya bu değere eşit olmalıdır.',
-			noneError: 'Kılavuz konfigürasyonunuz başarılı!',
-			notValidIdentifierError: 'Belirtilen sütun anahtarı geçerli değil. Tanımlanmış kılavuz sütunlarından birinin anahtarıyla eşleşen bir sütun anahtarı sağlayın.',
-			fixingRefusedError: 'Bu sütunun sabitlenmesi şu anda desteklenmemektedir. Başka bir görünür sütunun düzeltmesini kaldırın veya önce herhangi bir gizli sabitlenmemiş sütunda showColumn() yöntemini kullanın.',
-			fixingRefusedMinVisibleAreaWidthError: 'Bu sütun sabitlenemez. Genişliği, kılavuzdaki bir sütunu sabitlemek için mevcut alanı aşıyor.',
-			alreadyHiddenError: 'Bu sütunun sabitlenmesi/sabitlemesinin kaldırılması şu anda mümkün değildir. ShowColumn() yöntemi ilk olarak sütunda kullanılmalıdır.',
-			alreadyUnfixedError: 'Bu sütunun sabitlenmesi zaten kaldırıldı.',
-			alreadyFixedError: 'Bu sütun zaten sabitlendi.',
-			unfixingRefusedError: 'Bu sütunun sabitlenmesi şu anda mümkün değildir. ShowColumn() yöntemi, önce herhangi bir gizli sabit sütunda kullanılmalıdır.',
-			targetNotFoundError: '{Key} anahtarına sahip hedef sütun bulunamadı. Arama için kullanılan anahtarı doğrulayın ve gerekirse ayarlayın.'
+			initialFixingNotApplied: "Anahtarlı sütun için ilk düzeltme uygulanamadı: {0}. Sebep: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Seçenek kılavuz genişliği için yanlış değer. Sabitlenmemiş sütunların görünür alanının sabit sütun genişliği olduğunda, minimalVisibleAreaWidth değerinden büyük veya bu değere eşit olmalıdır.",
+			noneError: "Kılavuz konfigürasyonunuz başarılı!",
+			notValidIdentifierError: "Belirtilen sütun anahtarı geçerli değil. Tanımlanmış kılavuz sütunlarından birinin anahtarıyla eşleşen bir sütun anahtarı sağlayın.",
+			fixingRefusedError: "Bu sütunun sabitlenmesi şu anda desteklenmemektedir. Başka bir görünür sütunun düzeltmesini kaldırın veya önce herhangi bir gizli sabitlenmemiş sütunda showColumn() yöntemini kullanın.",
+			fixingRefusedMinVisibleAreaWidthError: "Bu sütun sabitlenemez. Genişliği, kılavuzdaki bir sütunu sabitlemek için mevcut alanı aşıyor.",
+			alreadyHiddenError: "Bu sütunun sabitlenmesi/sabitlemesinin kaldırılması şu anda mümkün değildir. ShowColumn() yöntemi ilk olarak sütunda kullanılmalıdır.",
+			alreadyUnfixedError: "Bu sütunun sabitlenmesi zaten kaldırıldı.",
+			alreadyFixedError: "Bu sütun zaten sabitlendi.",
+			unfixingRefusedError: "Bu sütunun sabitlenmesi şu anda mümkün değildir. ShowColumn() yöntemi, önce herhangi bir gizli sabit sütunda kullanılmalıdır.",
+			targetNotFoundError: "{Key} anahtarına sahip hedef sütun bulunamadı. Arama için kullanılan anahtarı doğrulayın ve gerekirse ayarlayın."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.tr.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "{optionName} başlatıldıktan sonra düzenlenemez. Değeri, başlatma sırasında ayarlanmalıdır.",
-			loadMoreDataButtonText: 'Daha fazla veri yükle',
-			appendRowsOnDemandRequiresHeight: 'İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Kılavuz yüksekliği ayarlanmalıdır.',
-			groupByNotSupported: 'İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Gruplama Ölçütü devre dışı bırakılmalıdır.',
-			pagingNotSupported: 'İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Çağrı devre dışı bırakılmalıdır.',
-			cellMergingNotSupported: 'İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Hücre Birleştirme devre dışı bırakılmalıdır.',
-			virtualizationNotSupported: 'İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Sanallaştırma devre dışı bırakılmalıdır.'
+			loadMoreDataButtonText: "Daha fazla veri yükle",
+			appendRowsOnDemandRequiresHeight: "İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Kılavuz yüksekliği ayarlanmalıdır.",
+			groupByNotSupported: "İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Gruplama Ölçütü devre dışı bırakılmalıdır.",
+			pagingNotSupported: "İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Çağrı devre dışı bırakılmalıdır.",
+			cellMergingNotSupported: "İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Hücre Birleştirme devre dışı bırakılmalıdır.",
+			virtualizationNotSupported: "İstek Üzerine Satır Ekle, farklı bir yapılandırma gerektirir. Sanallaştırma devre dışı bırakılmalıdır."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.tr.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} başlatıldıktan sonra düzenlenemez. Değeri, başlatma sırasında ayarlanmalıdır.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Çok sütunlu başlıklar farklı bir yapılandırma gerektirir. columnVirtualization devre dışı bırakılmalıdır.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Çok sütunlu başlıklar farklı bir yapılandırma gerektirir. columnVirtualization devre dışı bırakılmalıdır.",
 			cannotExpandMultiColumnHeader: "Çok Sütunlu başlık, izin verilen maksimum sabit alan genişliğini aşıyor ve bu nedenle genişletilemez",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Çok sütunlu bir başlığı genişlettiğinizde veya daralttığınızda gösterilen en az bir sütununuz olmalıdır.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Çok sütunlu bir başlığı genişlettiğinizde veya daralttığınızda gösterilen en az bir sütununuz olmalıdır.",
 			collapsedColumnIconTooltip: "Genişlet",
 			expandedColumnIconTooltip: "Daralt"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.tr.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.tr.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.tr.GridGroupBy;

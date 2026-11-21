@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
-	
-	$.ig.Barcode = $.ig.Barcode || {}
+
+	$.ig.Barcode = $.ig.Barcode || {};
 	$.ig.locale.bg.Barcode = {
 			aILength: "AI трябва да се състои от поне 2 цифри.",
 			badFormedUCCValue: "Данните за UCC баркода не са зададени коректно. Трябва да имат следния формат: (AI)GTIN.",

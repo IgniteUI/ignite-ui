@@ -17,8 +17,7 @@
         // Browser globals
         factory(jQuery);
     }
-}
-(function ($) {
+}(function ($) {
 	$(document).ready(function () {
 		var wm = $("#__ig_wm__").length > 0 ? $("#__ig_wm__") :
 			$("<div id='__ig_wm__'></div>").appendTo(document.body);

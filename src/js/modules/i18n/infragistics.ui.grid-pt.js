@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pt = $.ig.locale.pt || {};
@@ -39,6 +37,7 @@
 			virtualizationRequiresHeight: "A virtualização exige que a altura da grelha seja definida. Deve ser fornecido um valor para a altura da grelha.",
 			colVirtualizationDenied: "a columnVirtualization requer uma configuração de um modoDeVirtualização diferente. O virtualizationMode  deve ser definido como 'fixed'.",
 			noColumnsButAutoGenerateTrue: "GeraçãoAutomáticaDeColunas está desativado e nenhuma coluna é definida para a grelha. Ative geraçãoAutomáticaDeColunas ou especifique manualmente as colunas.",
+
 			//templatingEnabledButNoTemplate: "A ativação do jQueryTemplating funciona apenas quando um modelo é definido. O modelo deve ser definido através da opção modeloDeLinhas.",
 			expandTooltip: "Expandir linha",
 			collapseTooltip: "Recolher linha",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "O esquema de várias linhas não suporta colunas ocultas. Remova as colunas ocultas das definições de coluna.",
 			scrollableGridAreaNotVisible: "As áreas fixas de cabeçalho e rodapé são maiores que a altura da grelha disponível. A área de deslocação não é visível. Defina uma altura de grelha maior.",
 			featureNotSupportedWithMRL: "{featureName} não é suportado com esquema multilinha. Remova a funcionalidade da lista de funcionalidades.",
-			editorTypeCannotBeDetermined: 'A atualização não possui informações suficientes para determinar adequadamente o tipo de editor a ser usado na coluna: '
+			editorTypeCannotBeDetermined: "A atualização não possui informações suficientes para determinar adequadamente o tipo de editor a ser usado na coluna: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "Filtro ${condition} aplicado",
 			dropDownButtonLabel: "Alternar lista pendente de filtragem",
 			advancedFilterButtonLabel: "Abrir caixa de diálogo de filtragem avançada",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Ocultar filtro",
 			featureChooserTextHide: "Mostrar filtro",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Filtro avançado",
 			virtualizationSimpleFilteringNotAllowed: "A virtualização de colunas requer um tipo diferente de filtragem. Defina o modo de filtragem para 'advanced' ou desative advancedModeEditorsVisible",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Ordenação descendente",
 			modalDialogCaptionButtonUngroup: "Desagrupar",
 			modalDialogGroupByButtonText: "Agrupar por",
-			modalDialogCaptionText: 'Adicionar ao grupo por',
-			modalDialogDropDownLabel: 'A mostrar:',
-			modalDialogClearAllButtonLabel: 'Limpar tudo',
-			modalDialogRootLevelHierarchicalGrid: 'Raiz',
+			modalDialogCaptionText: "Adicionar ao grupo por",
+			modalDialogDropDownLabel: "A mostrar:",
+			modalDialogClearAllButtonLabel: "Limpar tudo",
+			modalDialogRootLevelHierarchicalGrid: "Raiz",
 			modalDialogDropDownButtonCaption: "Mostrar/Ocultar",
-			modalDialogButtonApplyText: 'Aplicar',
-			modalDialogButtonCancelText: 'Cancelar',
+			modalDialogButtonApplyText: "Aplicar",
+			modalDialogButtonCancelText: "Cancelar",
 			fixedVirualizationNotSupported: "Agrupar Por requer outra configuração de virtualização. O virtualizationMode deve ser definido como 'continuous'.",
-			summaryRowTitle: 'A agrupar linha de resumo',
+			summaryRowTitle: "A agrupar linha de resumo",
 			summaryIconTitle: "Resumo para {0}: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Coluna(s) oculta(s)",
 			columnHideText: "Ocultar",
 			columnChooserCaptionLabel: "Seletor de coluna",
+
 			//columnChooserCheckboxesHeader: "Ver",
 			//columnChooserColumnsHeader: "Coluna",
 			columnChooserCloseButtonTooltip: "Fechar",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Mostrar",
 			columnChooserHideText: "Ocultar",
 			columnChooserResetButtonLabel: "Reiniciar",
-			columnChooserButtonApplyText: 'Aplicar',
-			columnChooserButtonCancelText: 'Cancelar'
+			columnChooserButtonApplyText: "Aplicar",
+			columnChooserButtonCancelText: "Cancelar"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "{optionName} não pode ser editado após a inicialização. O seu valor deve ser definido durante a inicialização.",
 			pageSizeDropDownLabel: "Mostrar ",
 			pageSizeDropDownTrailingLabel: "registos",
+
 			//pageSizeDropDownTemplate: "Mostrar registos de ${dropdown}",
 			nextPageLabelText: "Seguinte",
 			prevPageLabelText: "Anterior",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Pág.",
 			currentPageDropDownTrailingLabel: "de ${count}",
+
 			//currentPageDropDownTemplate: "Página ${dropdown} de ${count}",
 			currentPageDropDownTooltip: "Escolher índice da página",
 			pageSizeDropDownTooltip: "Escolha o número de registos por página",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.pt.GridSorting = {
 			optionChangeNotSupported: "{optionName} não pode ser editado após a inicialização. O seu valor deve ser definido durante a inicialização.",
-			sortedColumnTooltip: 'Ordenado ${direction}',
-			unsortedColumnTooltip: 'Ordenar coluna',
-			ascending: 'ascendente',
-			descending: 'descendente',
-			modalDialogSortByButtonText: 'Ordenar por',
+			sortedColumnTooltip: "Ordenado ${direction}",
+			unsortedColumnTooltip: "Ordenar coluna",
+			ascending: "ascendente",
+			descending: "descendente",
+			modalDialogSortByButtonText: "Ordenar por",
 			modalDialogResetButton: "Reiniciar",
 			modalDialogCaptionButtonDesc: "Clique para ordenar por ordem descendente",
 			modalDialogCaptionButtonAsc: "Clique para ordenar ascendente",
 			modalDialogCaptionButtonUnsort: "Clique para remover a ordenação",
 			featureChooserText: "Ordenar por Múltiplos",
 			modalDialogCaptionText: "Ordenar por Múltiplos",
-			modalDialogButtonApplyText: 'Aplicar',
-			modalDialogButtonCancelText: 'Cancelar',
-			sortingHiddenColumnNotSupport: 'A coluna especificada não pôde ser ordenada porque está oculta. Use o método showColumn() antes de tentar ordenar.',
-			featureChooserSortAsc: 'Ordenação ascendente',
-			featureChooserSortDesc: 'Ordenação descendente'
+			modalDialogButtonApplyText: "Aplicar",
+			modalDialogButtonCancelText: "Cancelar",
+			sortingHiddenColumnNotSupport: "A coluna especificada não pôde ser ordenada porque está oculta. Use o método showColumn() antes de tentar ordenar.",
+			featureChooserSortAsc: "Ordenação ascendente",
+			featureChooserSortDesc: "Ordenação descendente"
+
 			//modalDialogButtonSlideCaption: "Clique para mostrar/ocultar colunas ordenadas"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "{optionName} não pode ser editado após a inicialização. O seu valor deve ser definido durante a inicialização.",
 			featureChooserText: "Ocultar resumos",
 			featureChooserTextHide: "Mostrar resumos",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Cancelar',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Mostrar/ocultar resumos',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Cancelar",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Mostrar/ocultar resumos",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Contagem',
-			defaultSummaryRowDisplayLabelMin: 'Mín.',
-			defaultSummaryRowDisplayLabelMax: 'Máx.',
-			defaultSummaryRowDisplayLabelSum: 'Soma',
-			defaultSummaryRowDisplayLabelAvg: 'Média',
-			defaultSummaryRowDisplayLabelCustom: 'Personalizado',
+			defaultSummaryRowDisplayLabelCount: "Contagem",
+			defaultSummaryRowDisplayLabelMin: "Mín.",
+			defaultSummaryRowDisplayLabelMax: "Máx.",
+			defaultSummaryRowDisplayLabelSum: "Soma",
+			defaultSummaryRowDisplayLabelAvg: "Média",
+			defaultSummaryRowDisplayLabelCustom: "Personalizado",
 			calculateSummaryColumnKeyNotSpecified: "A chave da coluna está em falta. Uma chave de coluna deve ser especificada para calcular resumos.",
 			featureChooserNotReferenced: "Uma referência ao Seletor de Funcionalidades está ausente. Inclua infragistics.ui.grid.featurechooser.js no seu projeto ou use um dos ficheiros de script combinados."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.pt.GridUpdating = {
 			optionChangeNotSupported: "{optionName} não pode ser editado após a inicialização. O seu valor deve ser definido durante a inicialização.",
-			doneLabel: 'Concluído',
-			doneTooltip: 'Parar de editar e atualizar',
-			cancelLabel: 'Cancelar',
-			cancelTooltip: 'Parar de editar sem atualizar',
-			addRowLabel: 'Adicionar nova linha',
-			addRowTooltip: 'Comece a adicionar uma nova linha',
-			deleteRowLabel: 'Eliminar linha',
-			deleteRowTooltip: 'Eliminar linha',
-			igTextEditorException: 'De momento, não é possível atualizar as colunas de cadeia em grid. ui.igTextEditor deve ser carregado primeiro.',
-			igNumericEditorException: 'De momento, não é possível atualizar as colunas numéricas em grid. ui.igNumericEditor deve ser carregado primeiro.',
-			igCheckboxEditorException: 'De momento, não é possível atualizar as colunas da caixa de verificação em grid. ui.igCheckboxEditor deve ser carregado primeiro.',
-			igCurrencyEditorException: 'De momento, não é possível atualizar as colunas numéricas com formato de moeda em grid. ui.igCurrencyEditor deve ser carregado primeiro.',
-			igPercentEditorException: 'De momento, não é possível atualizar as colunas numéricas com formato percentual em grid. ui.igPercentEditor deve ser carregado primeiro.',
-			igDateEditorException: 'De momento, não é possível atualizar as colunas da data na grelha. ui.igDateEditor deve ser carregado primeiro.',
-			igDatePickerException: 'De momento, não é possível atualizar as colunas da data na grelha. ui.igDatePicker deve ser carregado primeiro.',
-			igTimePickerException: 'De momento, não é possível atualizar as colunas da data na grelha. ui.igTimePicker deve ser carregado primeiro.',
-			igComboException: 'De momento, não é possível utilizar uma combinação na grelha. ui.igCombo deve ser carregado primeiro.',
-			igRatingException: 'De momento, não é possível utilizar a igRating como editor na grelha. ui.igRating deve ser carregado primeiro.',
-			igValidatorException: 'De momento, não é possível suportar a validação com as opções definidas em igGridUpdating. ui.igValidator deve ser carregado primeiro.',
-			noPrimaryKeyException: 'Para dar suporte às operações de atualização após a eliminação de uma linha, a aplicação deve definir a chavePrimária nas opções de igGrid.',
-			hiddenColumnValidationException: 'Não é possível editar a linha que tem uma coluna oculta com a validação ativada.',
-			dataDirtyException: 'A grade tem transações pendentes que podem afetar a composição de dados. Para evitar exceções, a aplicação pode ativar a opção consolidaçãoAutomática de igGrid ou deve processar o evento dataDirty de igGridUpdating e devolver falso. Durante o processamento desse evento, a aplicação também pode commit() dados em igGrid.',
-			recordOrPropertyNotFoundException: 'O registo ou propriedade especificado não foi encontrado. Verifique os critérios para a sua pesquisa e ajuste-os, se necessário.',
+			doneLabel: "Concluído",
+			doneTooltip: "Parar de editar e atualizar",
+			cancelLabel: "Cancelar",
+			cancelTooltip: "Parar de editar sem atualizar",
+			addRowLabel: "Adicionar nova linha",
+			addRowTooltip: "Comece a adicionar uma nova linha",
+			deleteRowLabel: "Eliminar linha",
+			deleteRowTooltip: "Eliminar linha",
+			igTextEditorException: "De momento, não é possível atualizar as colunas de cadeia em grid. ui.igTextEditor deve ser carregado primeiro.",
+			igNumericEditorException: "De momento, não é possível atualizar as colunas numéricas em grid. ui.igNumericEditor deve ser carregado primeiro.",
+			igCheckboxEditorException: "De momento, não é possível atualizar as colunas da caixa de verificação em grid. ui.igCheckboxEditor deve ser carregado primeiro.",
+			igCurrencyEditorException: "De momento, não é possível atualizar as colunas numéricas com formato de moeda em grid. ui.igCurrencyEditor deve ser carregado primeiro.",
+			igPercentEditorException: "De momento, não é possível atualizar as colunas numéricas com formato percentual em grid. ui.igPercentEditor deve ser carregado primeiro.",
+			igDateEditorException: "De momento, não é possível atualizar as colunas da data na grelha. ui.igDateEditor deve ser carregado primeiro.",
+			igDatePickerException: "De momento, não é possível atualizar as colunas da data na grelha. ui.igDatePicker deve ser carregado primeiro.",
+			igTimePickerException: "De momento, não é possível atualizar as colunas da data na grelha. ui.igTimePicker deve ser carregado primeiro.",
+			igComboException: "De momento, não é possível utilizar uma combinação na grelha. ui.igCombo deve ser carregado primeiro.",
+			igRatingException: "De momento, não é possível utilizar a igRating como editor na grelha. ui.igRating deve ser carregado primeiro.",
+			igValidatorException: "De momento, não é possível suportar a validação com as opções definidas em igGridUpdating. ui.igValidator deve ser carregado primeiro.",
+			noPrimaryKeyException: "Para dar suporte às operações de atualização após a eliminação de uma linha, a aplicação deve definir a chavePrimária nas opções de igGrid.",
+			hiddenColumnValidationException: "Não é possível editar a linha que tem uma coluna oculta com a validação ativada.",
+			dataDirtyException: "A grade tem transações pendentes que podem afetar a composição de dados. Para evitar exceções, a aplicação pode ativar a opção consolidaçãoAutomática de igGrid ou deve processar o evento dataDirty de igGridUpdating e devolver falso. Durante o processamento desse evento, a aplicação também pode commit() dados em igGrid.",
+			recordOrPropertyNotFoundException: "O registo ou propriedade especificado não foi encontrado. Verifique os critérios para a sua pesquisa e ajuste-os, se necessário.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'A atualização com modoDeEdição: "fila" requer uma configuração diferente. columnVirtualization deve estar desativado.',
-			rowEditDialogCaptionLabel: 'Editar dados da linha',
+			rowEditDialogCaptionLabel: "Editar dados da linha",
 			excelNavigationNotSupportedWithCurrentEditMode: "A Navegação do Excel requer uma configuração diferente. O editMode deve estar definido para 'célula' ou 'linha'",
 			columnNotFound: "A chave da coluna especificada não foi encontrada na coleção das colunas visíveis ou o índice especificado estava fora do intervalo.",
 			rowOrColumnSpecifiedOutOfView: "A edição da linha ou coluna especificada não é atualmente possível. Deve aparecer na página atual e no quadro de virtualização.",
 			editingInProgress: "Uma linha ou célula está a ser editada. Outro procedimento de atualização não pode ser iniciado antes de terminar a edição atual.",
-			undefinedCellValue: 'Indefinido não pode ser definido como um valor de célula.',
-			addChildTooltip: 'Adicionar uma linha subordinada',
+			undefinedCellValue: "Indefinido não pode ser definido como um valor de célula.",
+			addChildTooltip: "Adicionar uma linha subordinada",
 			multiRowGridNotSupportedWithCurrentEditMode: "Quando a grelha tem o Esquema Multilinhas ativado, só o modo de edição de diálogo é suportado.",
 			virtualizationNotSupportedWithoutAutoCommit: " A ativação da Atualização e da Virtualização enquanto o autoCommit está definido como falso não é suportada. Defina a opção consolidaçãoAutomática da grelha como verdadeira."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.pt.ColumnMoving = {
 			optionChangeNotSupported: "{optionName} não pode ser editado após a inicialização. O seu valor deve ser definido durante a inicialização.",
-			movingDialogButtonApplyText: 'Aplicar',
-			movingDialogButtonCancelText: 'Cancelar',
-			movingDialogCaptionButtonDesc: 'Mover para baixo',
-			movingDialogCaptionButtonAsc: 'Mover para cima',
-			movingDialogCaptionText: 'Mover colunas',
-			movingDialogDisplayText: 'Mover colunas',
+			movingDialogButtonApplyText: "Aplicar",
+			movingDialogButtonCancelText: "Cancelar",
+			movingDialogCaptionButtonDesc: "Mover para baixo",
+			movingDialogCaptionButtonAsc: "Mover para cima",
+			movingDialogCaptionText: "Mover colunas",
+			movingDialogDisplayText: "Mover colunas",
 			movingDialogDropTooltipText: "Mover para aqui",
-			movingDialogCloseButtonTitle: 'Fechar caixa de diálogo em movimento',
-			dropDownMoveLeftText: 'Mover para a esquerda',
-			dropDownMoveRightText: 'Mover para a direita',
-			dropDownMoveFirstText: 'Mover primeiro',
-			dropDownMoveLastText: 'Mover por último',
-			featureChooserNotReferenced: 'Uma referência ao Seletor de Funcionalidades está ausente. Inclua infragistics.ui.grid.featurechooser.js no seu projeto ou use um dos ficheiros de script combinados.',
-			movingToolTipMove: 'Mover',
-			featureChooserSubmenuText: 'Mover para',
+			movingDialogCloseButtonTitle: "Fechar caixa de diálogo em movimento",
+			dropDownMoveLeftText: "Mover para a esquerda",
+			dropDownMoveRightText: "Mover para a direita",
+			dropDownMoveFirstText: "Mover primeiro",
+			dropDownMoveLastText: "Mover por último",
+			featureChooserNotReferenced: "Uma referência ao Seletor de Funcionalidades está ausente. Inclua infragistics.ui.grid.featurechooser.js no seu projeto ou use um dos ficheiros de script combinados.",
+			movingToolTipMove: "Mover",
+			featureChooserSubmenuText: "Mover para",
 			columnVirtualizationEnabled: "A movimentação da coluna requer uma configuração de virtualização diferente. Use rowVirtualization ou defina o virtualizationMode como 'continuous'."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.pt.ColumnFixing = {
 			optionChangeNotSupported: "{optionName} não pode ser editado após a inicialização. O seu valor deve ser definido durante a inicialização.",
-			headerFixButtonText: 'Corrigir esta coluna',
-			headerUnfixButtonText: 'Desmarcar esta coluna',
-			featureChooserTextFixedColumn: 'Fixar coluna',
-			featureChooserTextUnfixedColumn: 'Desafixar coluna',
-			groupByNotSupported: 'A fixação da coluna requer uma configuração diferente. A funcionalidade Agrupar Por deve estar desativada.',
-			virtualizationNotSupported: 'A fixação da coluna requer uma configuração de virtualização diferente. rowVirtualization deve ser usada.',
-			columnVirtualizationNotSupported: 'A fixação da coluna requer uma configuração de virtualização diferente. columnVirtualization deve ser desativada.',
-			columnMovingNotSupported: 'A fixação da coluna requer uma configuração diferente. A movimentação da coluna deve estar desativada.',
-			hidingNotSupported: 'A fixação da coluna requer uma configuração diferente. A funcionalidade Ocultar deve estar desativada.',
-			hierarchicalGridNotSupported: 'igHierarchicalGrid não suporta a fixação de colunas. A fixação da coluna deve estar desativada.',
-			responsiveNotSupported: 'A fixação da coluna requer uma configuração diferente. A funcionalidade reativa deve ser desativada.',
-			noGridWidthNotSupported: 'A fixação da coluna requer uma configuração diferente. A largura da grelha deve ser definida como percentagem ou como número em pixels.',
-			gridHeightInPercentageNotSupported: 'A fixação da coluna requer uma configuração diferente. A altura da grelha deve ser definida em pixels.',
+			headerFixButtonText: "Corrigir esta coluna",
+			headerUnfixButtonText: "Desmarcar esta coluna",
+			featureChooserTextFixedColumn: "Fixar coluna",
+			featureChooserTextUnfixedColumn: "Desafixar coluna",
+			groupByNotSupported: "A fixação da coluna requer uma configuração diferente. A funcionalidade Agrupar Por deve estar desativada.",
+			virtualizationNotSupported: "A fixação da coluna requer uma configuração de virtualização diferente. rowVirtualization deve ser usada.",
+			columnVirtualizationNotSupported: "A fixação da coluna requer uma configuração de virtualização diferente. columnVirtualization deve ser desativada.",
+			columnMovingNotSupported: "A fixação da coluna requer uma configuração diferente. A movimentação da coluna deve estar desativada.",
+			hidingNotSupported: "A fixação da coluna requer uma configuração diferente. A funcionalidade Ocultar deve estar desativada.",
+			hierarchicalGridNotSupported: "igHierarchicalGrid não suporta a fixação de colunas. A fixação da coluna deve estar desativada.",
+			responsiveNotSupported: "A fixação da coluna requer uma configuração diferente. A funcionalidade reativa deve ser desativada.",
+			noGridWidthNotSupported: "A fixação da coluna requer uma configuração diferente. A largura da grelha deve ser definida como percentagem ou como número em pixels.",
+			gridHeightInPercentageNotSupported: "A fixação da coluna requer uma configuração diferente. A altura da grelha deve ser definida em pixels.",
 			defaultColumnWidthInPercentageNotSupported: "A fixação da coluna requer uma configuração diferente. A largura predefinida da coluna deve ser definida como um número em pixels.",
-			columnsWidthShouldBeSetInPixels: 'A fixação da coluna requer uma configuração de largura da coluna diferente. A largura da coluna com a tecla {key} deve ser definida em pixels.',
-			unboundColumnsNotSupported: 'A fixação da coluna requer uma configuração diferente. As colunas não ligadas devem estar desativadas.',
+			columnsWidthShouldBeSetInPixels: "A fixação da coluna requer uma configuração de largura da coluna diferente. A largura da coluna com a tecla {key} deve ser definida em pixels.",
+			unboundColumnsNotSupported: "A fixação da coluna requer uma configuração diferente. As colunas não ligadas devem estar desativadas.",
 			excelNavigationNotSupportedWithCurrentEditMode: "A Navegação do Excel requer uma configuração diferente. editMode deve ser definido como 'cell' ou 'row'.",
-			initialFixingNotApplied: 'A fixação inicial não pôde ser aplicada para a coluna com a chave: {0}. Motivo: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Valor incorreto para a largura da grelha. Quando houver colunas fixas, a largura da área visível das colunas não fixadas deve ser maior ou igual ao valor da minimalVisibleAreaWidth.',
-			noneError: 'A sua configuração de rede foi bem sucedida!',
-			notValidIdentifierError: 'A chave da coluna especificada não é válida. Forneça uma chave de coluna que corresponda à chave de uma das colunas de grelha definidas.',
-			fixingRefusedError: 'A correção desta coluna não é suportada no momento. Desmarque outra coluna visível ou utilize primeiro o método showColumn() em qualquer coluna oculta não fixada.',
-			fixingRefusedMinVisibleAreaWidthError: 'Esta coluna não pode ser fixada. A sua largura excede o espaço disponível para a fixação de uma coluna na grelha.',
-			alreadyHiddenError: 'Não é possível fixar/desafixar esta coluna. O método showColumn() deve ser utilizado primeiro na coluna.',
-			alreadyUnfixedError: 'Esta coluna já não está fixada.',
-			alreadyFixedError: 'Esta coluna já está fixada.',
-			unfixingRefusedError: 'Não é possível desafixar esta coluna neste momento. O método showColumn() deve ser usado primeiro em qualquer coluna oculta fixada.',
-			targetNotFoundError: 'Não foi possível encontrar a coluna de destino com a chave {key}. Verifique a chave utilizada para a pesquisa e ajuste-a, se necessário.'
+			initialFixingNotApplied: "A fixação inicial não pôde ser aplicada para a coluna com a chave: {0}. Motivo: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Valor incorreto para a largura da grelha. Quando houver colunas fixas, a largura da área visível das colunas não fixadas deve ser maior ou igual ao valor da minimalVisibleAreaWidth.",
+			noneError: "A sua configuração de rede foi bem sucedida!",
+			notValidIdentifierError: "A chave da coluna especificada não é válida. Forneça uma chave de coluna que corresponda à chave de uma das colunas de grelha definidas.",
+			fixingRefusedError: "A correção desta coluna não é suportada no momento. Desmarque outra coluna visível ou utilize primeiro o método showColumn() em qualquer coluna oculta não fixada.",
+			fixingRefusedMinVisibleAreaWidthError: "Esta coluna não pode ser fixada. A sua largura excede o espaço disponível para a fixação de uma coluna na grelha.",
+			alreadyHiddenError: "Não é possível fixar/desafixar esta coluna. O método showColumn() deve ser utilizado primeiro na coluna.",
+			alreadyUnfixedError: "Esta coluna já não está fixada.",
+			alreadyFixedError: "Esta coluna já está fixada.",
+			unfixingRefusedError: "Não é possível desafixar esta coluna neste momento. O método showColumn() deve ser usado primeiro em qualquer coluna oculta fixada.",
+			targetNotFoundError: "Não foi possível encontrar a coluna de destino com a chave {key}. Verifique a chave utilizada para a pesquisa e ajuste-a, se necessário."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.pt.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "{optionName} não pode ser editado após a inicialização. O seu valor deve ser definido durante a inicialização.",
-			loadMoreDataButtonText: 'Carregar mais dados',
-			appendRowsOnDemandRequiresHeight: 'Anexar linhas a pedido requer uma configuração diferente. A altura da grelha deve ser definida.',
-			groupByNotSupported: 'Anexar linhas a pedido requer uma configuração diferente. Agrupar Por deve estar desativado.',
-			pagingNotSupported: 'Anexar linhas a pedido requer uma configuração diferente. A paginação deve estar desativada.',
-			cellMergingNotSupported: 'Anexar linhas a pedido requer uma configuração diferente. A união de células deve estar desativada.',
-			virtualizationNotSupported: 'Anexar linhas a pedido requer uma configuração diferente. A virtualização deve estar desativada.'
+			loadMoreDataButtonText: "Carregar mais dados",
+			appendRowsOnDemandRequiresHeight: "Anexar linhas a pedido requer uma configuração diferente. A altura da grelha deve ser definida.",
+			groupByNotSupported: "Anexar linhas a pedido requer uma configuração diferente. Agrupar Por deve estar desativado.",
+			pagingNotSupported: "Anexar linhas a pedido requer uma configuração diferente. A paginação deve estar desativada.",
+			cellMergingNotSupported: "Anexar linhas a pedido requer uma configuração diferente. A união de células deve estar desativada.",
+			virtualizationNotSupported: "Anexar linhas a pedido requer uma configuração diferente. A virtualização deve estar desativada."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.pt.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} não pode ser editado após a inicialização. O seu valor deve ser definido durante a inicialização.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Os cabeçalhos de várias colunas requerem uma configuração diferente. A columnVirtualization deve estar desativada.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Os cabeçalhos de várias colunas requerem uma configuração diferente. A columnVirtualization deve estar desativada.",
 			cannotExpandMultiColumnHeader: "O cabeçalho multicoluna excede a largura máxima permitida da área fixa e, portanto, não pode ser expandido",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Deve ter pelo menos uma coluna exibida ao expandir ou fechar um cabeçalho multicoluna.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Deve ter pelo menos uma coluna exibida ao expandir ou fechar um cabeçalho multicoluna.",
 			collapsedColumnIconTooltip: "Expandir",
 			expandedColumnIconTooltip: "Fechar"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.pt.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.pt.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.pt.GridGroupBy;

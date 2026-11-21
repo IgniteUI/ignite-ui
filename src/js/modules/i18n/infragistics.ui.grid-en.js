@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.en = $.ig.locale.en || {};
@@ -39,6 +37,7 @@
 			virtualizationRequiresHeight: "Virtualization requires the height of the grid to be set. A value for the grid height should be provided.",
 			colVirtualizationDenied: "columnVirtualization requires a different virtualizationMode setting. The virtualizationMode should be set to 'fixed'.",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns is disabled and no columns are defined for the grid. Either enable autoGenerateColumns or manually specify the columns.",
+
 			//templatingEnabledButNoTemplate: "Enabling the jQueryTemplating works only when a template is defined. The template should be set through the rowTemplate option.",
 			expandTooltip: "Expand Row",
 			collapseTooltip: "Collapse Row",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "The Multi-Row Layout does not support hidden columns. Please remove hidden columns from the column definitions.",
 			scrollableGridAreaNotVisible: "Fixed header and footer areas are larger than the available grid height. The scrollable area is not visible.Please set a larger grid height.",
 			featureNotSupportedWithMRL: "{featureName} is not supported with Multi-Row Layout. Please remove the feature from the features' list.",
-			editorTypeCannotBeDetermined: 'Updating did not have enough information to properly determine the type of editor to use for column: '
+			editorTypeCannotBeDetermined: "Updating did not have enough information to properly determine the type of editor to use for column: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "${condition} filter applied",
 			dropDownButtonLabel: "Toggle filtering dropdown",
 			advancedFilterButtonLabel: "Open advanced filter dialog",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Hide Filter",
 			featureChooserTextHide: "Show Filter",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Advanced Filter",
 			virtualizationSimpleFilteringNotAllowed: "Column virtualization requires a different type of filtering. Set filtering mode to 'advanced' or disable advancedModeEditorsVisible",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Sort descending",
 			modalDialogCaptionButtonUngroup: "Ungroup",
 			modalDialogGroupByButtonText: "Group By",
-			modalDialogCaptionText: 'Add to Group By',
-			modalDialogDropDownLabel: 'Showing:',
-			modalDialogClearAllButtonLabel: 'Clear ALL',
-			modalDialogRootLevelHierarchicalGrid: 'Root',
+			modalDialogCaptionText: "Add to Group By",
+			modalDialogDropDownLabel: "Showing:",
+			modalDialogClearAllButtonLabel: "Clear ALL",
+			modalDialogRootLevelHierarchicalGrid: "Root",
 			modalDialogDropDownButtonCaption: "Show/Hide",
-			modalDialogButtonApplyText: 'Apply',
-			modalDialogButtonCancelText: 'Cancel',
+			modalDialogButtonApplyText: "Apply",
+			modalDialogButtonCancelText: "Cancel",
 			fixedVirualizationNotSupported: "Group By requires another virtualization setting. The virtualizationMode should be set to 'continuous'.",
-			summaryRowTitle: 'Grouping summary row',
+			summaryRowTitle: "Grouping summary row",
 			summaryIconTitle: "Summary for {0}: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Hidden Column(s)",
 			columnHideText: "Hide",
 			columnChooserCaptionLabel: "Column Chooser",
+
 			//columnChooserCheckboxesHeader: "View",
 			//columnChooserColumnsHeader: "Column",
 			columnChooserCloseButtonTooltip: "Close",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Show",
 			columnChooserHideText: "Hide",
 			columnChooserResetButtonLabel: "Reset",
-			columnChooserButtonApplyText: 'Apply',
-			columnChooserButtonCancelText: 'Cancel'
+			columnChooserButtonApplyText: "Apply",
+			columnChooserButtonCancelText: "Cancel"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			pageSizeDropDownLabel: "Show ",
 			pageSizeDropDownTrailingLabel: "records",
+
 			//pageSizeDropDownTemplate: "Show ${dropdown} records",
 			nextPageLabelText: "Next",
 			prevPageLabelText: "Prev",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Pg",
 			currentPageDropDownTrailingLabel: "of ${count}",
+
 			//currentPageDropDownTemplate: "Pg ${dropdown} of ${count}",
 			currentPageDropDownTooltip: "Choose page index",
 			pageSizeDropDownTooltip: "Choose number of records per page",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.en.GridSorting = {
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
-			sortedColumnTooltip: 'Sorted ${direction}',
-			unsortedColumnTooltip: 'Sort column',
-			ascending: 'ascending',
-			descending: 'descending',
-			modalDialogSortByButtonText: 'Sort by',
+			sortedColumnTooltip: "Sorted ${direction}",
+			unsortedColumnTooltip: "Sort column",
+			ascending: "ascending",
+			descending: "descending",
+			modalDialogSortByButtonText: "Sort by",
 			modalDialogResetButton: "Reset",
 			modalDialogCaptionButtonDesc: "Click to sort descending",
 			modalDialogCaptionButtonAsc: "Click to sort ascending",
 			modalDialogCaptionButtonUnsort: "Click to remove sorting",
 			featureChooserText: "Sort on Multiple",
 			modalDialogCaptionText: "Sort on Multiple",
-			modalDialogButtonApplyText: 'Apply',
-			modalDialogButtonCancelText: 'Cancel',
-			sortingHiddenColumnNotSupport: 'The specified column could not be sorted because it is hidden. Use the showColumn() method on it before trying to sort it.',
-			featureChooserSortAsc: 'Sort ascending',
-			featureChooserSortDesc: 'Sort descending'
+			modalDialogButtonApplyText: "Apply",
+			modalDialogButtonCancelText: "Cancel",
+			sortingHiddenColumnNotSupport: "The specified column could not be sorted because it is hidden. Use the showColumn() method on it before trying to sort it.",
+			featureChooserSortAsc: "Sort ascending",
+			featureChooserSortDesc: "Sort descending"
+
 			//modalDialogButtonSlideCaption: "Click to show/hide sorted columns"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
 			featureChooserText: "Hide Summaries",
 			featureChooserTextHide: "Show Summaries",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Cancel',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Show/Hide summaries',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Cancel",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Show/Hide summaries",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Count',
-			defaultSummaryRowDisplayLabelMin: 'Min',
-			defaultSummaryRowDisplayLabelMax: 'Max',
-			defaultSummaryRowDisplayLabelSum: 'Sum',
-			defaultSummaryRowDisplayLabelAvg: 'Avg',
-			defaultSummaryRowDisplayLabelCustom: 'Custom',
+			defaultSummaryRowDisplayLabelCount: "Count",
+			defaultSummaryRowDisplayLabelMin: "Min",
+			defaultSummaryRowDisplayLabelMax: "Max",
+			defaultSummaryRowDisplayLabelSum: "Sum",
+			defaultSummaryRowDisplayLabelAvg: "Avg",
+			defaultSummaryRowDisplayLabelCustom: "Custom",
 			calculateSummaryColumnKeyNotSpecified: "Column key is missing. A column key should be specified to calculate summaries.",
 			featureChooserNotReferenced: "A reference to Feature Chooser is missing. Include infragistics.ui.grid.featurechooser.js in your project or use one of the combined script files."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.en.GridUpdating = {
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
-			doneLabel: 'Done',
-			doneTooltip: 'Stop editing and update',
-			cancelLabel: 'Cancel',
-			cancelTooltip: 'Stop editing without updating',
-			addRowLabel: 'Add new row',
-			addRowTooltip: 'Start adding a new row',
-			deleteRowLabel: 'Delete row',
-			deleteRowTooltip: 'Delete row',
-			igTextEditorException: 'It is currently not possible to update string columns in the grid. ui.igTextEditor should be loaded first.',
-			igNumericEditorException: 'It is currently not possible to update numeric columns in the grid. ui.igNumericEditor should be loaded first.',
-			igCheckboxEditorException: 'It is currently not possible to update checkbox columns in the grid. ui.igCheckboxEditor should be loaded first.',
-			igCurrencyEditorException: 'It is currently not possible to update numeric columns with currency format in the grid. ui.igCurrencyEditor should be loaded first.',
-			igPercentEditorException: 'It is currently not possible to update numeric columns with percent format in the grid. ui.igPercentEditor should be loaded first.',
-			igDateEditorException: 'It is currently not possible to update date columns in the grid. ui.igDateEditor should be loaded first.',
-			igDatePickerException: 'It is currently not possible to update date columns in the grid. ui.igDatePicker should be loaded first.',
-			igTimePickerException: 'It is currently not possible to update date columns in the grid. ui.igTimePicker should be loaded first.',
-			igComboException: 'It is currently not possible to use a combo in the grid. ui.igCombo should be loaded first.',
-			igRatingException: 'It is currently not possible to use igRating as an editor in the grid. ui.igRating should be loaded first.',
-			igValidatorException: 'It is currently not possible to support validation with the options defined in igGridUpdating. ui.igValidator should be loaded first.',
-			noPrimaryKeyException: 'In order to support update operations after a row was deleted, application should define primaryKey in options of igGrid.',
-			hiddenColumnValidationException: 'Cannot edit row which has a hidden column with enabled validation.',
-			dataDirtyException: 'Grid has pending transactions which may affect rendering of data. To prevent exception, application may enable autoCommit option of igGrid, or it should process dataDirty event of igGridUpdating and return false. While processing that event, application also may do commit() data in igGrid.',
-			recordOrPropertyNotFoundException: 'The specified record or property was not found. Verify the criteria for your search and adjust them if necessary.',
+			doneLabel: "Done",
+			doneTooltip: "Stop editing and update",
+			cancelLabel: "Cancel",
+			cancelTooltip: "Stop editing without updating",
+			addRowLabel: "Add new row",
+			addRowTooltip: "Start adding a new row",
+			deleteRowLabel: "Delete row",
+			deleteRowTooltip: "Delete row",
+			igTextEditorException: "It is currently not possible to update string columns in the grid. ui.igTextEditor should be loaded first.",
+			igNumericEditorException: "It is currently not possible to update numeric columns in the grid. ui.igNumericEditor should be loaded first.",
+			igCheckboxEditorException: "It is currently not possible to update checkbox columns in the grid. ui.igCheckboxEditor should be loaded first.",
+			igCurrencyEditorException: "It is currently not possible to update numeric columns with currency format in the grid. ui.igCurrencyEditor should be loaded first.",
+			igPercentEditorException: "It is currently not possible to update numeric columns with percent format in the grid. ui.igPercentEditor should be loaded first.",
+			igDateEditorException: "It is currently not possible to update date columns in the grid. ui.igDateEditor should be loaded first.",
+			igDatePickerException: "It is currently not possible to update date columns in the grid. ui.igDatePicker should be loaded first.",
+			igTimePickerException: "It is currently not possible to update date columns in the grid. ui.igTimePicker should be loaded first.",
+			igComboException: "It is currently not possible to use a combo in the grid. ui.igCombo should be loaded first.",
+			igRatingException: "It is currently not possible to use igRating as an editor in the grid. ui.igRating should be loaded first.",
+			igValidatorException: "It is currently not possible to support validation with the options defined in igGridUpdating. ui.igValidator should be loaded first.",
+			noPrimaryKeyException: "In order to support update operations after a row was deleted, application should define primaryKey in options of igGrid.",
+			hiddenColumnValidationException: "Cannot edit row which has a hidden column with enabled validation.",
+			dataDirtyException: "Grid has pending transactions which may affect rendering of data. To prevent exception, application may enable autoCommit option of igGrid, or it should process dataDirty event of igGridUpdating and return false. While processing that event, application also may do commit() data in igGrid.",
+			recordOrPropertyNotFoundException: "The specified record or property was not found. Verify the criteria for your search and adjust them if necessary.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'Updating with editMode: "row" requires different configuration. columnVirtualization should be disabled.',
-			rowEditDialogCaptionLabel: 'Edit row data',
+			rowEditDialogCaptionLabel: "Edit row data",
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Navigation requires a different configuration. editMode should be set to 'cell' or 'row'",
 			columnNotFound: "The specified column key was not found in the visible columns' collection or the specified index was out of range.",
 			rowOrColumnSpecifiedOutOfView: "Editing the specified row or column is currently not possible. It should be in view on the current page and virtualization frame.",
 			editingInProgress: "A row or cell is currently being edited. Another updating procedure cannot start before the current editing is finished.",
-			undefinedCellValue: 'Undefined cannot be set as a cell value.',
-			addChildTooltip: 'Add a child row',
+			undefinedCellValue: "Undefined cannot be set as a cell value.",
+			addChildTooltip: "Add a child row",
 			multiRowGridNotSupportedWithCurrentEditMode: "When the grid has Multi-Row Layout enabled only dialog edit mode is supported.",
 			virtualizationNotSupportedWithoutAutoCommit: " Enabling Updating and Virtualization while autoCommit is set to false is not supported. Please set the grid's autoCommit option to true."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.en.ColumnMoving = {
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
-			movingDialogButtonApplyText: 'Apply',
-			movingDialogButtonCancelText: 'Cancel',
-			movingDialogCaptionButtonDesc: 'Move down',
-			movingDialogCaptionButtonAsc: 'Move up',
-			movingDialogCaptionText: 'Move Columns',
-			movingDialogDisplayText: 'Move Columns',
+			movingDialogButtonApplyText: "Apply",
+			movingDialogButtonCancelText: "Cancel",
+			movingDialogCaptionButtonDesc: "Move down",
+			movingDialogCaptionButtonAsc: "Move up",
+			movingDialogCaptionText: "Move Columns",
+			movingDialogDisplayText: "Move Columns",
 			movingDialogDropTooltipText: "Move here",
-			movingDialogCloseButtonTitle: 'Close moving dialog',
-			dropDownMoveLeftText: 'Move left',
-			dropDownMoveRightText: 'Move right',
-			dropDownMoveFirstText: 'Move first',
-			dropDownMoveLastText: 'Move last',
-			featureChooserNotReferenced: 'A reference to Feature Chooser is missing. Include infragistics.ui.grid.featurechooser.js in your project or use one of the combined script files.',
-			movingToolTipMove: 'Move',
-			featureChooserSubmenuText: 'Move To',
+			movingDialogCloseButtonTitle: "Close moving dialog",
+			dropDownMoveLeftText: "Move left",
+			dropDownMoveRightText: "Move right",
+			dropDownMoveFirstText: "Move first",
+			dropDownMoveLastText: "Move last",
+			featureChooserNotReferenced: "A reference to Feature Chooser is missing. Include infragistics.ui.grid.featurechooser.js in your project or use one of the combined script files.",
+			movingToolTipMove: "Move",
+			featureChooserSubmenuText: "Move To",
 			columnVirtualizationEnabled: "Column Moving requires a different virtualization setting. Use rowVirtualization or set the virtualizationMode to 'continuous'."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.en.ColumnFixing = {
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
-			headerFixButtonText: 'Fix this column',
-			headerUnfixButtonText: 'Unfix this column',
-			featureChooserTextFixedColumn: 'Fix column',
-			featureChooserTextUnfixedColumn: 'Unfix column',
-			groupByNotSupported: 'Column Fixing requires a different configuration. The Group By functionality should be disabled.',
-			virtualizationNotSupported: 'Column Fixing requires a different virtualization setting. rowVirtualization should be used instead.',
-			columnVirtualizationNotSupported: 'Column Fixing requires a different virtualization setting. columnVirtualization should be disabled.',
-			columnMovingNotSupported: 'Column Fixing requires a different configuration. Column Moving should be disabled.',
-			hidingNotSupported: 'Column Fixing requires a different configuration. The Hiding functionality should be disabled.',
-			hierarchicalGridNotSupported: 'igHierarchicalGrid does not support Column Fixing. Column Fixing should be disabled.',
-			responsiveNotSupported: 'Column Fixing requires a different configuration. The Responsive functionality should be disabled.',
-			noGridWidthNotSupported: 'Column Fixing requires a different configuration. The grid width should be set either as percentages or as number in pixels.',
-			gridHeightInPercentageNotSupported: 'Column Fixing requires a different configuration. The grid height should be set in pixels.',
+			headerFixButtonText: "Fix this column",
+			headerUnfixButtonText: "Unfix this column",
+			featureChooserTextFixedColumn: "Fix column",
+			featureChooserTextUnfixedColumn: "Unfix column",
+			groupByNotSupported: "Column Fixing requires a different configuration. The Group By functionality should be disabled.",
+			virtualizationNotSupported: "Column Fixing requires a different virtualization setting. rowVirtualization should be used instead.",
+			columnVirtualizationNotSupported: "Column Fixing requires a different virtualization setting. columnVirtualization should be disabled.",
+			columnMovingNotSupported: "Column Fixing requires a different configuration. Column Moving should be disabled.",
+			hidingNotSupported: "Column Fixing requires a different configuration. The Hiding functionality should be disabled.",
+			hierarchicalGridNotSupported: "igHierarchicalGrid does not support Column Fixing. Column Fixing should be disabled.",
+			responsiveNotSupported: "Column Fixing requires a different configuration. The Responsive functionality should be disabled.",
+			noGridWidthNotSupported: "Column Fixing requires a different configuration. The grid width should be set either as percentages or as number in pixels.",
+			gridHeightInPercentageNotSupported: "Column Fixing requires a different configuration. The grid height should be set in pixels.",
 			defaultColumnWidthInPercentageNotSupported: "Column Fixing requires a different configuration. The default column width should be set as a number in pixels.",
-			columnsWidthShouldBeSetInPixels: 'Column Fixing requires a different column width setting. The width of column with key {key} should be set in pixels.',
-			unboundColumnsNotSupported: 'Column Fixing requires a different configuration. Unbound Columns should be disabled.',
+			columnsWidthShouldBeSetInPixels: "Column Fixing requires a different column width setting. The width of column with key {key} should be set in pixels.",
+			unboundColumnsNotSupported: "Column Fixing requires a different configuration. Unbound Columns should be disabled.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Navigation requires a different configuration. editMode should be set to 'cell' or 'row'.",
-			initialFixingNotApplied: 'Initial fixing could not be applied for column with key: {0}. Reason: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Incorrect value for option grid width. When there are fixed columns width of the visible area of unfixed column(s) should be greater that or equal to value of minimalVisibleAreaWidth.',
-			noneError: 'Your grid configuration is successful!',
-			notValidIdentifierError: 'The specified column key is not valid. Provide a column key that matches the key of one of the defined grid columns.',
-			fixingRefusedError: 'Fixing this column is not currently supported. Unfix another visible column or use the showColumn() method on any hidden unfixed column first.',
-			fixingRefusedMinVisibleAreaWidthError: 'This column cannot be fixed. Its width exceeds the available space for fixing a column in the grid.',
-			alreadyHiddenError: 'Fixing/Unfixing this column is currently not possible. The showColumn() method should be used on the column first.',
-			alreadyUnfixedError: 'This column is already unfixed.',
-			alreadyFixedError: 'This column is already fixed.',
-			unfixingRefusedError: 'Unfixing this column is currently not possible. The showColumn() method should be used on any hidden fixed column first.',
-			targetNotFoundError: 'Target column with key {key} could not be found. Verify the key used for the search and adjust it if necessary.'
+			initialFixingNotApplied: "Initial fixing could not be applied for column with key: {0}. Reason: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Incorrect value for option grid width. When there are fixed columns width of the visible area of unfixed column(s) should be greater that or equal to value of minimalVisibleAreaWidth.",
+			noneError: "Your grid configuration is successful!",
+			notValidIdentifierError: "The specified column key is not valid. Provide a column key that matches the key of one of the defined grid columns.",
+			fixingRefusedError: "Fixing this column is not currently supported. Unfix another visible column or use the showColumn() method on any hidden unfixed column first.",
+			fixingRefusedMinVisibleAreaWidthError: "This column cannot be fixed. Its width exceeds the available space for fixing a column in the grid.",
+			alreadyHiddenError: "Fixing/Unfixing this column is currently not possible. The showColumn() method should be used on the column first.",
+			alreadyUnfixedError: "This column is already unfixed.",
+			alreadyFixedError: "This column is already fixed.",
+			unfixingRefusedError: "Unfixing this column is currently not possible. The showColumn() method should be used on any hidden fixed column first.",
+			targetNotFoundError: "Target column with key {key} could not be found. Verify the key used for the search and adjust it if necessary."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.en.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
-			loadMoreDataButtonText: 'Load more data',
-			appendRowsOnDemandRequiresHeight: 'Append Rows On Demand requires a different configuration. The grid height should be set.',
-			groupByNotSupported: 'Append Rows On Demand requires a different configuration. Group By should be disabled.',
-			pagingNotSupported: 'Append Rows On Demand requires a different configuration. Paging should be disabled.',
-			cellMergingNotSupported: 'Append Rows On Demand requires a different configuration. Cell Merging should be disabled.',
-			virtualizationNotSupported: 'Append Rows On Demand requires a different configuration. Virtualization should be disabled.'
+			loadMoreDataButtonText: "Load more data",
+			appendRowsOnDemandRequiresHeight: "Append Rows On Demand requires a different configuration. The grid height should be set.",
+			groupByNotSupported: "Append Rows On Demand requires a different configuration. Group By should be disabled.",
+			pagingNotSupported: "Append Rows On Demand requires a different configuration. Paging should be disabled.",
+			cellMergingNotSupported: "Append Rows On Demand requires a different configuration. Cell Merging should be disabled.",
+			virtualizationNotSupported: "Append Rows On Demand requires a different configuration. Virtualization should be disabled."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.en.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} cannot be edited after initialization. Its value should be set during initialization.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Multi-column headers require a different configuration. columnVirtualization should be disabled.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Multi-column headers require a different configuration. columnVirtualization should be disabled.",
 			cannotExpandMultiColumnHeader: "Multi-Column header exceeds the maximum allowed fixed area width and therefore cannot be expanded",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'You should have at least one column shown when you expand or collapse a multi-column header.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "You should have at least one column shown when you expand or collapse a multi-column header.",
 			collapsedColumnIconTooltip: "Expand",
 			expandedColumnIconTooltip: "Collapse"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.en.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.en.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.en.GridGroupBy;

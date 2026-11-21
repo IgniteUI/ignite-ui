@@ -6,7 +6,7 @@ import { clickExactly, createGrid, dataRows, hoverExactly, loadIgnite, waitForEv
 import { employees, productColumns, products } from './data.js';
 import { createHostedGrid, responsiveHost } from './responsive.js';
 
-const $ = await loadIgnite({ modules: ['igGridResponsive', 'igGridHiding'] });
+await loadIgnite({ modules: ['igGridResponsive', 'igGridHiding'] });
 
 /** The product columns with Product ID, Product Name and Reorder Point hidden. */
 function threeHiddenColumns() {

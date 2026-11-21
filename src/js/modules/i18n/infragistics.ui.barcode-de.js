@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.de = $.ig.locale.de || {};
-	
-	$.ig.Barcode = $.ig.Barcode || {}
+
+	$.ig.Barcode = $.ig.Barcode || {};
 	$.ig.locale.de.Barcode = {
 			aILength: "Der AI muss mindestens 2-stellig sein.",
 			badFormedUCCValue: "Die UCC Barcode-Daten sind nicht korrekt formatiert. Das korrekte Format lautet (AI)GTIN.",

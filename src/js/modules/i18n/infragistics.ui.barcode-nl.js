@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nl = $.ig.locale.nl || {};
-	
-	$.ig.Barcode = $.ig.Barcode || {}
+
+	$.ig.Barcode = $.ig.Barcode || {};
 	$.ig.locale.nl.Barcode = {
 			aILength: "De AI moet minimaal 2 cijfers hebben.",
 			badFormedUCCValue: "De waarde van de eigenschap Data van de UCC-streepjescode is niet goed gevormd. Het zou eruit moeten zien als (AI)GTIN.",

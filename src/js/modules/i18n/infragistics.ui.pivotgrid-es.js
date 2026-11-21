@@ -7,15 +7,13 @@
 *
 */
 
-/*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.PivotGrid = $.ig.PivotGrid || {};
 	$.ig.locale = $.ig.locale || {};
@@ -31,8 +29,8 @@
 		disabledRowsHeader: "Campos de fila",
 		disabledColumnsHeader: "Campos de columna",
 		noSuchAxis: "No hay tal eje"
-     }
- 
+     };
+
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.es.PivotGrid;
 	return $.ig.locale.es.PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

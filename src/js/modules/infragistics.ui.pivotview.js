@@ -28,7 +28,6 @@
 *	infragistics.ui.pivotdataselector.js
 *	infragistics.ui.pivotgrid.js
 */
-/*jscs:disable*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -43,11 +42,12 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
-	var _igPivotGrid = $.ui.igPivotGrid.prototype.widgetFullName || $.ui.igPivotGrid.prototype.widgetName,
-		_igPivotDataSelector = $.ui.igPivotDataSelector.prototype.widgetFullName || $.ui.igPivotDataSelector.prototype.widgetName,
+	var _igPivotGrid = $.ui.igPivotGrid.prototype.widgetFullName ||
+			$.ui.igPivotGrid.prototype.widgetName,
+		_igPivotDataSelector = $.ui.igPivotDataSelector.prototype.widgetFullName ||
+			$.ui.igPivotDataSelector.prototype.widgetName,
 		_igSplitter = $.ui.igSplitter.prototype.widgetFullName || $.ui.igSplitter.prototype.widgetName;
 
 	$.widget("ui.igPivotView", $.ui.igWidget, {
@@ -684,7 +684,6 @@
 				size: 250
 			}
 		},
-		/*jscs:enable*/
 		_create: function () {
 			var $this = this, elementName, splitter, panel, pivotGrid, dataSelector,
 				panels, dataSelectorLocation, dataSource;

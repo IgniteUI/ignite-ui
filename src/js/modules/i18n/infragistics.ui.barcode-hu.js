@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.hu = $.ig.locale.hu || {};
-	
-	$.ig.Barcode = $.ig.Barcode || {}
+
+	$.ig.Barcode = $.ig.Barcode || {};
 	$.ig.locale.hu.Barcode = {
 			aILength: "Az AI-nek legalább 2 számjegyből kell állnia.",
 			badFormedUCCValue: "Az UCC vonalkód Data tulajdonság értéke nincs megfelelően megformázva. A formázásnak (AI)GTIN alakúnak kell lennie.",

@@ -7,15 +7,13 @@
 *
 */
 
-/*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.PivotDataSelector = $.ig.PivotDataSelector || {};
 	$.ig.locale = $.ig.locale || {};
@@ -34,8 +32,8 @@
                 deferUpdate: "Güncellemeyi Ertele",
                 updateLayout: "Düzeni Güncelle",
                 selectAll: "Tümünü Seç"
-     }
- 
+     };
+
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.tr.PivotDataSelector;
 	return $.ig.locale.tr.PivotDataSelector;
 }));// REMOVE_FROM_COMBINED_FILES

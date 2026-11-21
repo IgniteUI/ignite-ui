@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.it = $.ig.locale.it || {};
-	
-	$.ig.Barcode = $.ig.Barcode || {}
+
+	$.ig.Barcode = $.ig.Barcode || {};
 	$.ig.locale.it.Barcode = {
 			aILength: "L'intelligenza artificiale deve contenere almeno 2 cifre.",
 			badFormedUCCValue: "Il valore della proprietà Data del codice a barre UCC non è corretto. Dovrebbe apparire come (AI)GTIN.",

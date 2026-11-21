@@ -8,12 +8,13 @@ the repo is and how it is laid out.
 This monorepo was assembled from several Azure DevOps repositories on 2026-11-17. The code is here, but
 **most builds are not wired to the new layout yet**. Concretely:
 
-- `packages/igniteui` builds: `npm ci && npm run build` (see its README). Its tests are moving from
+- `packages/igniteui` builds: `npm ci && npm run build` (see its README), and lints with ESLint:
+  `npm run lint`. Its tests are moving from
   QUnit pages to Vitest specs run in headless Chromium: `npm test`. Only `grid/paging` is migrated;
   the rest of `Tests/Dev` has no runner until it is migrated.
 - `apps/script-combiner` and `apps/theme-exporter` still reference shared files through
   `..\modules\samples-browser\…`, another former submodule. Those files are now in `apps/samples-browser`.
-- GitHub workflows: `igniteui-ci.yml` builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
+- GitHub workflows: `igniteui-ci.yml` lints, builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
   release (`docs/release-process.md`) when a GitHub release is published, and checks itself on pull requests that
@@ -28,8 +29,8 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   Actions secrets, so the workflows that need the private feed fail on them or, like `release.yml`, skip
   them. The other apps have no build workflow yet; their old pipelines were classic Azure
   DevOps definitions on on-premises agents.
-- The remaining toolchains are old: JSHint and JSCS configuration for linting; classic (non-SDK) .NET
-  Framework 4.x projects with `packages.config` for most of the .NET code. Bower is gone: the
+- The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
+  for most of the .NET code. Bower is gone: the
   unmigrated QUnit pages in `Tests/Dev` still point into `bower_components`, but nothing runs them,
   and each goes when it is migrated. Do not add Bower back.
 
@@ -154,8 +155,10 @@ same pull request.
 - Pull requests may be squash-merged, which keeps only the title as the commit message. Put the closing
   keywords (`Closes #12`, one per issue) in the pull request description, not only in commit messages.
   A pull request that does part of an issue says `Part of #10` instead.
-- JavaScript in `packages/igniteui` follows the jQuery style preset in `.jscsrc` and the rules in
-  `.jshintrc`. Match the style of the file you are editing.
+- JavaScript in `packages/igniteui` passes `npm run lint` (`eslint.config.mjs`). The shipped sources in
+  `Source/` are ES5 and follow the jQuery style; the build scripts, specs and harness are ES modules
+  with 4 spaces and single quotes. Indentation of the sources is not checked: match the file you are
+  editing. Do not switch a rule off to get a change through; an `eslint-disable` comment says why.
 - `.editorconfig` records the indentation each area already uses and leaves mixed areas unset. Do not
   reformat code to match it.
 - Line endings come from `.gitattributes`: text is stored with LF, and `.sln`, `.bat` and `.cmd` files

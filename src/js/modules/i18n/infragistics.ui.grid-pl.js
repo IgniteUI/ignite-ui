@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pl = $.ig.locale.pl || {};
@@ -39,6 +37,7 @@
 			virtualizationRequiresHeight: "Funkcja Virtualization wymaga ustawienia wysokości siatki. Należy podać wartość wysokości siatki.",
 			colVirtualizationDenied: "Funkcja columnVirtualization wymaga innego ustawienia virtualizationMode. Element VirtualizationMode należy ustawić na 'fixed'.",
 			noColumnsButAutoGenerateTrue: "Funkcja autoGenerateColumns jest wyłączona, a dla siatki nie zdefiniowano żadnych kolumn. Włącz funkcję autoGenerateColumns lub ręcznie określ kolumny.",
+
 			//templatingEnabledButNoTemplate: "Włączenie funkcji jQueryTemplating ma zastosowanie tylko wtedy, gdy zdefiniowano szablon. Szablon należy ustawić za pomocą opcji rowTemplate.",
 			expandTooltip: "Rozszerz wiersz",
 			collapseTooltip: "Zwiń wiersz",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "Układ wielowierszowy nie obsługuje ukrytych kolumn. Usuń ukryte kolumny z definicji kolumn.",
 			scrollableGridAreaNotVisible: "Stałe obszary nagłówka i stopki są większe niż dostępna wysokość siatki. Przewijany obszar nie jest widoczny. Ustaw większą wysokość siatki.",
 			featureNotSupportedWithMRL: "Funkcja {featureName} nie jest obsługiwana w układzie wielowierszowym. Usuń funkcję z listy funkcji.",
-			editorTypeCannotBeDetermined: 'Aktualizacja nie zawierała wystarczających informacji, aby prawidłowo określić typ edytora używanego dla kolumny: '
+			editorTypeCannotBeDetermined: "Aktualizacja nie zawierała wystarczających informacji, aby prawidłowo określić typ edytora używanego dla kolumny: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "Zastosowano filtr ${condition}",
 			dropDownButtonLabel: "Przełącz listę rozwijaną filtrowania",
 			advancedFilterButtonLabel: "Otwórz okno dialogowe zaawansowanego filtrowania",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Ukryj filtr",
 			featureChooserTextHide: "Pokaż filtr",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Filtr zaawansowany",
 			virtualizationSimpleFilteringNotAllowed: "Wirtualizacja kolumn wymaga innego typu filtrowania. Ustaw tryb filtrowania na 'zaawansowany' lub wyłącz opcję advancedModeEditorsVisible",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Sortuj malejąco",
 			modalDialogCaptionButtonUngroup: "Rozgrupuj",
 			modalDialogGroupByButtonText: "Grupuj według",
-			modalDialogCaptionText: 'Dodaj do grupy według',
-			modalDialogDropDownLabel: 'Pokazane:',
-			modalDialogClearAllButtonLabel: 'Wyczyść WSZYSTKO',
-			modalDialogRootLevelHierarchicalGrid: 'Katalog główny',
+			modalDialogCaptionText: "Dodaj do grupy według",
+			modalDialogDropDownLabel: "Pokazane:",
+			modalDialogClearAllButtonLabel: "Wyczyść WSZYSTKO",
+			modalDialogRootLevelHierarchicalGrid: "Katalog główny",
 			modalDialogDropDownButtonCaption: "Pokaż/Ukryj",
-			modalDialogButtonApplyText: 'Zastosuj',
-			modalDialogButtonCancelText: 'Anuluj',
+			modalDialogButtonApplyText: "Zastosuj",
+			modalDialogButtonCancelText: "Anuluj",
 			fixedVirualizationNotSupported: "Funkcja Grupuj według wymaga innego ustawienia wirtualizacji. Element virtualizationMode powinien być ustawiony na 'continuous'.",
-			summaryRowTitle: 'Grupowanie wiersza podsumowania',
+			summaryRowTitle: "Grupowanie wiersza podsumowania",
 			summaryIconTitle: "Podsumowanie dla {0}: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Ukryte kolumny",
 			columnHideText: "Ukryj",
 			columnChooserCaptionLabel: "Wybór kolumn",
+
 			//columnChooserCheckboxesHeader: "Pokaż",
 			//columnChooserColumnsHeader: "Kolumna",
 			columnChooserCloseButtonTooltip: "Zamknij",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Pokaż",
 			columnChooserHideText: "Ukryj",
 			columnChooserResetButtonLabel: "Resetuj",
-			columnChooserButtonApplyText: 'Zastosuj',
-			columnChooserButtonCancelText: 'Anuluj'
+			columnChooserButtonApplyText: "Zastosuj",
+			columnChooserButtonCancelText: "Anuluj"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "Opcji {optionName} nie można edytować po zainicjowaniu. Jej wartość należy ustawić podczas inicjowania.",
 			pageSizeDropDownLabel: "Pokaż ",
 			pageSizeDropDownTrailingLabel: "rekordy",
+
 			//pageSizeDropDownTemplate: "Pokaż rekordy: ${dropdown}",
 			nextPageLabelText: "Dalej",
 			prevPageLabelText: "Wstecz",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Str.",
 			currentPageDropDownTrailingLabel: "z ${count}",
+
 			//currentPageDropDownTemplate: "Str. ${dropdown} z ${count}",
 			currentPageDropDownTooltip: "Wybierz indeks strony",
 			pageSizeDropDownTooltip: "Wybierz liczbę rekordów na stronę",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.pl.GridSorting = {
 			optionChangeNotSupported: "Opcji {optionName} nie można edytować po zainicjowaniu. Jej wartość należy ustawić podczas inicjowania.",
-			sortedColumnTooltip: 'Posortowano: ${direction}',
-			unsortedColumnTooltip: 'Sortuj kolumnę',
-			ascending: 'rosnąco',
-			descending: 'malejąco',
-			modalDialogSortByButtonText: 'Sortuj według',
+			sortedColumnTooltip: "Posortowano: ${direction}",
+			unsortedColumnTooltip: "Sortuj kolumnę",
+			ascending: "rosnąco",
+			descending: "malejąco",
+			modalDialogSortByButtonText: "Sortuj według",
 			modalDialogResetButton: "Resetuj",
 			modalDialogCaptionButtonDesc: "Kliknij, aby posortować malejąco",
 			modalDialogCaptionButtonAsc: "Kliknij, aby posortować rosnąco",
 			modalDialogCaptionButtonUnsort: "Kliknij, aby usunąć sortowanie",
 			featureChooserText: "Sortuj dla wielu",
 			modalDialogCaptionText: "Sortuj dla wielu",
-			modalDialogButtonApplyText: 'Zastosuj',
-			modalDialogButtonCancelText: 'Anuluj',
-			sortingHiddenColumnNotSupport: 'Nie można posortować wskazanej kolumny, ponieważ jest ukryta. Użyj względem niej metody showColumn() przed próbą sortowania.',
-			featureChooserSortAsc: 'Sortuj rosnąco',
-			featureChooserSortDesc: 'Sortuj malejąco'
+			modalDialogButtonApplyText: "Zastosuj",
+			modalDialogButtonCancelText: "Anuluj",
+			sortingHiddenColumnNotSupport: "Nie można posortować wskazanej kolumny, ponieważ jest ukryta. Użyj względem niej metody showColumn() przed próbą sortowania.",
+			featureChooserSortAsc: "Sortuj rosnąco",
+			featureChooserSortDesc: "Sortuj malejąco"
+
 			//modalDialogButtonSlideCaption: "Kliknij, aby wyświetlić/ukryć posortowane kolumny"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "Opcji {optionName} nie można edytować po zainicjowaniu. Jej wartość należy ustawić podczas inicjowania.",
 			featureChooserText: "Ukryj podsumowania",
 			featureChooserTextHide: "Pokaż podsumowania",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Anuluj',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Pokaż/ukryj podsumowania',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Anuluj",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Pokaż/ukryj podsumowania",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Liczba',
-			defaultSummaryRowDisplayLabelMin: 'Min.',
-			defaultSummaryRowDisplayLabelMax: 'Maks',
-			defaultSummaryRowDisplayLabelSum: 'Suma',
-			defaultSummaryRowDisplayLabelAvg: 'Śr.',
-			defaultSummaryRowDisplayLabelCustom: 'Niestandardowo',
+			defaultSummaryRowDisplayLabelCount: "Liczba",
+			defaultSummaryRowDisplayLabelMin: "Min.",
+			defaultSummaryRowDisplayLabelMax: "Maks",
+			defaultSummaryRowDisplayLabelSum: "Suma",
+			defaultSummaryRowDisplayLabelAvg: "Śr.",
+			defaultSummaryRowDisplayLabelCustom: "Niestandardowo",
 			calculateSummaryColumnKeyNotSpecified: "Brak klucza kolumny. Aby obliczyć sumy, należy określić klucz kolumny.",
 			featureChooserNotReferenced: "Brak odwołania do selektora funkcji. Uwzględnij plik infragistics.ui.grid.featurechooser.js w swoim projekcie lub użyj jednego z połączonych plików skryptów."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.pl.GridUpdating = {
 			optionChangeNotSupported: "Opcji {optionName} nie można edytować po zainicjowaniu. Jej wartość należy ustawić podczas inicjowania.",
-			doneLabel: 'Gotowe',
-			doneTooltip: 'Zatrzymaj edycję i zaktualizuj',
-			cancelLabel: 'Anuluj',
-			cancelTooltip: 'Zatrzymaj edycję bez aktualizowania',
-			addRowLabel: 'Dodaj nowy wiersz',
-			addRowTooltip: 'Zacznij dodawać nowy wiersz',
-			deleteRowLabel: 'Usuń wiersz',
-			deleteRowTooltip: 'Usuń wiersz',
-			igTextEditorException: 'Obecnie nie jest możliwa aktualizacja kolumn z formatem tekstowym w siatce. Najpierw należy załadować edytor ui.igTextEditor.',
-			igNumericEditorException: 'Obecnie nie jest możliwa aktualizacja kolumn z formatem liczbowym w siatce. Najpierw należy załadować edytor ui.igNumericEditor.',
-			igCheckboxEditorException: 'Obecnie nie jest możliwa aktualizacja kolumn z polami wyboru w siatce. Najpierw należy załadować edytor Ui.igCheckboxEditor.',
-			igCurrencyEditorException: 'Obecnie nie jest możliwa aktualizacja kolumn liczbowych z formatem walutowym w siatce. Najpierw należy załadować edytor ui.igCurrencyEditor.',
-			igPercentEditorException: 'Obecnie nie jest możliwa aktualizacja kolumn liczbowych z formatem procentowym w siatce. Najpierw należy załadować edytor ui.igPercentEditor.',
-			igDateEditorException: 'Obecnie nie jest możliwa aktualizacja kolumn z formatem daty w siatce. Najpierw należy załadować edytor ui.igDateEditor.',
-			igDatePickerException: 'Obecnie nie jest możliwa aktualizacja kolumn z formatem daty w siatce. Najpierw należy załadować edytor Ui.igDatePicker.',
-			igTimePickerException: 'Obecnie nie jest możliwa aktualizacja kolumn z formatem daty w siatce. Najpierw należy załadować edytor ui.igTimePicker.',
-			igComboException: 'Obecnie nie jest możliwe użycie formatu złożonego w siatce. Najpierw należy załadować edytor ui.igCombo.',
-			igRatingException: 'Obecnie nie jest możliwe użycie edytora igRating w siatce. Najpierw należy załadować edytor ui.igRating.',
-			igValidatorException: 'Obecnie nie jest możliwa obsługa weryfikacji z opcjami zdefiniowanymi w igGridUpdating. Najpierw należy załadować element Ui.igValidator.',
-			noPrimaryKeyException: 'W celu obsługi operacji aktualizacji po usunięciu wiersza aplikacja powinna zdefiniować klucz podstawowy primaryKey w opcjach siatki igGrid.',
-			hiddenColumnValidationException: 'Nie można edytować wiersza, który zawiera ukrytą kolumnę z włączoną weryfikacją.',
+			doneLabel: "Gotowe",
+			doneTooltip: "Zatrzymaj edycję i zaktualizuj",
+			cancelLabel: "Anuluj",
+			cancelTooltip: "Zatrzymaj edycję bez aktualizowania",
+			addRowLabel: "Dodaj nowy wiersz",
+			addRowTooltip: "Zacznij dodawać nowy wiersz",
+			deleteRowLabel: "Usuń wiersz",
+			deleteRowTooltip: "Usuń wiersz",
+			igTextEditorException: "Obecnie nie jest możliwa aktualizacja kolumn z formatem tekstowym w siatce. Najpierw należy załadować edytor ui.igTextEditor.",
+			igNumericEditorException: "Obecnie nie jest możliwa aktualizacja kolumn z formatem liczbowym w siatce. Najpierw należy załadować edytor ui.igNumericEditor.",
+			igCheckboxEditorException: "Obecnie nie jest możliwa aktualizacja kolumn z polami wyboru w siatce. Najpierw należy załadować edytor Ui.igCheckboxEditor.",
+			igCurrencyEditorException: "Obecnie nie jest możliwa aktualizacja kolumn liczbowych z formatem walutowym w siatce. Najpierw należy załadować edytor ui.igCurrencyEditor.",
+			igPercentEditorException: "Obecnie nie jest możliwa aktualizacja kolumn liczbowych z formatem procentowym w siatce. Najpierw należy załadować edytor ui.igPercentEditor.",
+			igDateEditorException: "Obecnie nie jest możliwa aktualizacja kolumn z formatem daty w siatce. Najpierw należy załadować edytor ui.igDateEditor.",
+			igDatePickerException: "Obecnie nie jest możliwa aktualizacja kolumn z formatem daty w siatce. Najpierw należy załadować edytor Ui.igDatePicker.",
+			igTimePickerException: "Obecnie nie jest możliwa aktualizacja kolumn z formatem daty w siatce. Najpierw należy załadować edytor ui.igTimePicker.",
+			igComboException: "Obecnie nie jest możliwe użycie formatu złożonego w siatce. Najpierw należy załadować edytor ui.igCombo.",
+			igRatingException: "Obecnie nie jest możliwe użycie edytora igRating w siatce. Najpierw należy załadować edytor ui.igRating.",
+			igValidatorException: "Obecnie nie jest możliwa obsługa weryfikacji z opcjami zdefiniowanymi w igGridUpdating. Najpierw należy załadować element Ui.igValidator.",
+			noPrimaryKeyException: "W celu obsługi operacji aktualizacji po usunięciu wiersza aplikacja powinna zdefiniować klucz podstawowy primaryKey w opcjach siatki igGrid.",
+			hiddenColumnValidationException: "Nie można edytować wiersza, który zawiera ukrytą kolumnę z włączoną weryfikacją.",
 			dataDirtyException: 'Siatka ma oczekujące transakcje, które mogą mieć wpływ na renderowanie danych. Aby zapobiec wystąpieniu wyjątku, aplikacja może włączyć opcję autoCommit w siatce igGrid lub powinna przetworzyć zdarzenie dataDirty z igGridUpdating i zwrócić wartość "false". Podczas przetwarzania tego zdarzenia aplikacja może również wykonywać operację commit() data w siatce igGrid.',
-			recordOrPropertyNotFoundException: 'Nie znaleziono podanego rekordu lub podanej właściwości. Sprawdź kryteria wyszukiwania i zmień je, jeśli to konieczne.',
+			recordOrPropertyNotFoundException: "Nie znaleziono podanego rekordu lub podanej właściwości. Sprawdź kryteria wyszukiwania i zmień je, jeśli to konieczne.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'Aktualizowanie za pomocą trybu editMode: "row" wymaga innej konfiguracji. Należy wyłączyć funkcję columnVirtualization.',
-			rowEditDialogCaptionLabel: 'Edytuj dane wiersza',
+			rowEditDialogCaptionLabel: "Edytuj dane wiersza",
 			excelNavigationNotSupportedWithCurrentEditMode: "Nawigacja w programie Excel wymaga innej konfiguracji. Tryb edycji editMode powinien być ustawiony na 'cell' lub 'row'.",
 			columnNotFound: "Podany klucz kolumny nie został znaleziony w kolekcji widocznych kolumn lub podany indeks był poza zakresem.",
 			rowOrColumnSpecifiedOutOfView: "Edycja podanego wiersza lub podanej kolumny nie jest obecnie możliwa. Powinien być widoczny na bieżącej stronie i w ramce wirtualizacji.",
 			editingInProgress: "Obecnie trwa edycja wiersza lub komórki. Inną procedurę aktualizacji można rozpocząć dopiero po zakończeniu bieżącej edycji.",
-			undefinedCellValue: 'Nie można ustawić wartości niezdefiniowanej jako wartości komórki.',
-			addChildTooltip: 'Dodaj wiersz podrzędny',
+			undefinedCellValue: "Nie można ustawić wartości niezdefiniowanej jako wartości komórki.",
+			addChildTooltip: "Dodaj wiersz podrzędny",
 			multiRowGridNotSupportedWithCurrentEditMode: "Gdy siatka ma włączony układ wielowierszowy, obsługiwany jest wyłącznie tryb edycji okna dialogowego.",
 			virtualizationNotSupportedWithoutAutoCommit: " Włączanie aktualizacji i wirtualizacji, gdy opcja autoCommit jest ustawiona na 'false', nie jest obsługiwane. Ustaw opcję autoCommit siatki na 'true'."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.pl.ColumnMoving = {
 			optionChangeNotSupported: "Opcji {optionName} nie można edytować po zainicjowaniu. Jej wartość należy ustawić podczas inicjowania.",
-			movingDialogButtonApplyText: 'Zastosuj',
-			movingDialogButtonCancelText: 'Anuluj',
-			movingDialogCaptionButtonDesc: 'Przenieś w dół',
-			movingDialogCaptionButtonAsc: 'Przenieś w górę',
-			movingDialogCaptionText: 'Przenieś kolumny',
-			movingDialogDisplayText: 'Przenieś kolumny',
+			movingDialogButtonApplyText: "Zastosuj",
+			movingDialogButtonCancelText: "Anuluj",
+			movingDialogCaptionButtonDesc: "Przenieś w dół",
+			movingDialogCaptionButtonAsc: "Przenieś w górę",
+			movingDialogCaptionText: "Przenieś kolumny",
+			movingDialogDisplayText: "Przenieś kolumny",
 			movingDialogDropTooltipText: "Przenieś tutaj",
-			movingDialogCloseButtonTitle: 'Zamknij ruchome okno dialogowe',
-			dropDownMoveLeftText: 'Przenieś w lewo',
-			dropDownMoveRightText: 'Przenieś w prawo',
-			dropDownMoveFirstText: 'Przesuń pierwsze',
-			dropDownMoveLastText: 'Przesuń ostatnie',
-			featureChooserNotReferenced: 'Brak odwołania do selektora funkcji. Uwzględnij plik infragistics.ui.grid.featurechooser.js w swoim projekcie lub użyj jednego z połączonych plików skryptów.',
-			movingToolTipMove: 'Przenieś',
-			featureChooserSubmenuText: 'Przenieś do',
+			movingDialogCloseButtonTitle: "Zamknij ruchome okno dialogowe",
+			dropDownMoveLeftText: "Przenieś w lewo",
+			dropDownMoveRightText: "Przenieś w prawo",
+			dropDownMoveFirstText: "Przesuń pierwsze",
+			dropDownMoveLastText: "Przesuń ostatnie",
+			featureChooserNotReferenced: "Brak odwołania do selektora funkcji. Uwzględnij plik infragistics.ui.grid.featurechooser.js w swoim projekcie lub użyj jednego z połączonych plików skryptów.",
+			movingToolTipMove: "Przenieś",
+			featureChooserSubmenuText: "Przenieś do",
 			columnVirtualizationEnabled: "Przenoszenie kolumn wymaga innego ustawienia wirtualizacji. Użyj funkcji rowVirtualization lub ustaw element virtualizationMode na 'continuous'."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.pl.ColumnFixing = {
 			optionChangeNotSupported: "Opcji {optionName} nie można edytować po zainicjowaniu. Jej wartość należy ustawić podczas inicjowania.",
-			headerFixButtonText: 'Zablokuj tę kolumnę',
-			headerUnfixButtonText: 'Odblokuj tę kolumnę',
-			featureChooserTextFixedColumn: 'Zablokuj kolumnę',
-			featureChooserTextUnfixedColumn: 'Odblokuj kolumnę',
-			groupByNotSupported: 'Blokowanie kolumn wymaga innej konfiguracji. Funkcja Grupuj według powinna być wyłączona.',
-			virtualizationNotSupported: 'Blokowanie kolumn wymaga innego ustawienia wirtualizacji. Zamiast tego należy użyć funkcji rowVirtualization.',
-			columnVirtualizationNotSupported: 'Blokowanie kolumn wymaga innego ustawienia wirtualizacji. Należy wyłączyć funkcję columnVirtualization.',
-			columnMovingNotSupported: 'Blokowanie kolumn wymaga innej konfiguracji. Przenoszenie kolumn powinno być wyłączone.',
-			hidingNotSupported: 'Blokowanie kolumn wymaga innej konfiguracji. Funkcja ukrywania powinna być wyłączona.',
-			hierarchicalGridNotSupported: 'Siatka igHierarchicalGrid nie obsługuje blokowania kolumn. Blokowanie kolumn powinno być wyłączone.',
-			responsiveNotSupported: 'Blokowanie kolumn wymaga innej konfiguracji. Funkcja czasu odpowiedzi powinna być wyłączona.',
-			noGridWidthNotSupported: 'Blokowanie kolumn wymaga innej konfiguracji. Szerokość siatki należy ustawić w procentach lub w pikselach.',
-			gridHeightInPercentageNotSupported: 'Blokowanie kolumn wymaga innej konfiguracji. Wysokość siatki należy ustawić w pikselach.',
+			headerFixButtonText: "Zablokuj tę kolumnę",
+			headerUnfixButtonText: "Odblokuj tę kolumnę",
+			featureChooserTextFixedColumn: "Zablokuj kolumnę",
+			featureChooserTextUnfixedColumn: "Odblokuj kolumnę",
+			groupByNotSupported: "Blokowanie kolumn wymaga innej konfiguracji. Funkcja Grupuj według powinna być wyłączona.",
+			virtualizationNotSupported: "Blokowanie kolumn wymaga innego ustawienia wirtualizacji. Zamiast tego należy użyć funkcji rowVirtualization.",
+			columnVirtualizationNotSupported: "Blokowanie kolumn wymaga innego ustawienia wirtualizacji. Należy wyłączyć funkcję columnVirtualization.",
+			columnMovingNotSupported: "Blokowanie kolumn wymaga innej konfiguracji. Przenoszenie kolumn powinno być wyłączone.",
+			hidingNotSupported: "Blokowanie kolumn wymaga innej konfiguracji. Funkcja ukrywania powinna być wyłączona.",
+			hierarchicalGridNotSupported: "Siatka igHierarchicalGrid nie obsługuje blokowania kolumn. Blokowanie kolumn powinno być wyłączone.",
+			responsiveNotSupported: "Blokowanie kolumn wymaga innej konfiguracji. Funkcja czasu odpowiedzi powinna być wyłączona.",
+			noGridWidthNotSupported: "Blokowanie kolumn wymaga innej konfiguracji. Szerokość siatki należy ustawić w procentach lub w pikselach.",
+			gridHeightInPercentageNotSupported: "Blokowanie kolumn wymaga innej konfiguracji. Wysokość siatki należy ustawić w pikselach.",
 			defaultColumnWidthInPercentageNotSupported: "Blokowanie kolumn wymaga innej konfiguracji. Domyślną szerokość kolumny należy ustawić w pikselach.",
-			columnsWidthShouldBeSetInPixels: 'Blokowanie kolumn wymaga innego ustawienia szerokości kolumny. Szerokość kolumny z kluczem {key} powinna być ustawiona w pikselach.',
-			unboundColumnsNotSupported: 'Blokowanie kolumn wymaga innej konfiguracji. Niepowiązane kolumny powinny być wyłączone.',
+			columnsWidthShouldBeSetInPixels: "Blokowanie kolumn wymaga innego ustawienia szerokości kolumny. Szerokość kolumny z kluczem {key} powinna być ustawiona w pikselach.",
+			unboundColumnsNotSupported: "Blokowanie kolumn wymaga innej konfiguracji. Niepowiązane kolumny powinny być wyłączone.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Nawigacja w programie Excel wymaga innej konfiguracji. Tryc edycji editMode powinien być ustawiony na 'cell' lub 'row'.",
-			initialFixingNotApplied: 'Nie można było zastosować początkowej korekty dla kolumny z kluczem: {0}. Powód: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Nieprawidłowa wartość szerokości siatki opcji. W przypadku stałych kolumn szerokość widocznego obszaru niezablokowanych kolumn powinna być większa lub równa wartości minimalVisibleAreaWidth.',
-			noneError: 'Twoja konfiguracja siatki jest prawidłowa!',
-			notValidIdentifierError: 'Podany klucz kolumny jest nieprawidłowy. Podaj klucz kolumny, który jest zgodny z kluczem jednej ze zdefiniowanych kolumn siatki.',
-			fixingRefusedError: 'Blokowanie tej kolumny nie jest obecnie obsługiwane. Najpierw odblokuj inną widoczną kolumnę lub użyj metody showColumn() względem dowolnej ukrytej, niezablokowanej kolumny.',
-			fixingRefusedMinVisibleAreaWidthError: 'Nie można zablokować tej kolumny. Jej szerokość przekracza przestrzeń dostępną na zablokowanie kolumny w siatce.',
-			alreadyHiddenError: 'Zablokowanie/odblokowanie tej kolumny nie jest obecnie możliwe. Najpierw należy użyć metody showColumn() względem kolumny.',
-			alreadyUnfixedError: 'Ta kolumna jest już odblokowana.',
-			alreadyFixedError: 'Ta kolumna jest już zablokowana.',
-			unfixingRefusedError: 'Usunięcie tej kolumny nie jest obecnie możliwe. Najpierw należy użyć metody showColumn() względem dowolnej ukrytej zablokowanej kolumny.',
-			targetNotFoundError: 'Nie można znaleźć kolumny docelowej z kluczem {key}. Sprawdź klucz używany do wyszukiwania i zmień go, jeśli to konieczne.'
+			initialFixingNotApplied: "Nie można było zastosować początkowej korekty dla kolumny z kluczem: {0}. Powód: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Nieprawidłowa wartość szerokości siatki opcji. W przypadku stałych kolumn szerokość widocznego obszaru niezablokowanych kolumn powinna być większa lub równa wartości minimalVisibleAreaWidth.",
+			noneError: "Twoja konfiguracja siatki jest prawidłowa!",
+			notValidIdentifierError: "Podany klucz kolumny jest nieprawidłowy. Podaj klucz kolumny, który jest zgodny z kluczem jednej ze zdefiniowanych kolumn siatki.",
+			fixingRefusedError: "Blokowanie tej kolumny nie jest obecnie obsługiwane. Najpierw odblokuj inną widoczną kolumnę lub użyj metody showColumn() względem dowolnej ukrytej, niezablokowanej kolumny.",
+			fixingRefusedMinVisibleAreaWidthError: "Nie można zablokować tej kolumny. Jej szerokość przekracza przestrzeń dostępną na zablokowanie kolumny w siatce.",
+			alreadyHiddenError: "Zablokowanie/odblokowanie tej kolumny nie jest obecnie możliwe. Najpierw należy użyć metody showColumn() względem kolumny.",
+			alreadyUnfixedError: "Ta kolumna jest już odblokowana.",
+			alreadyFixedError: "Ta kolumna jest już zablokowana.",
+			unfixingRefusedError: "Usunięcie tej kolumny nie jest obecnie możliwe. Najpierw należy użyć metody showColumn() względem dowolnej ukrytej zablokowanej kolumny.",
+			targetNotFoundError: "Nie można znaleźć kolumny docelowej z kluczem {key}. Sprawdź klucz używany do wyszukiwania i zmień go, jeśli to konieczne."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.pl.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "Opcji {optionName} nie można edytować po zainicjowaniu. Jej wartość należy ustawić podczas inicjowania.",
-			loadMoreDataButtonText: 'Załaduj więcej danych',
-			appendRowsOnDemandRequiresHeight: 'Dołączanie wierszy na żądanie wymaga innej konfiguracji. Należy ustawić wysokość siatki.',
-			groupByNotSupported: 'Dołączanie wierszy na żądanie wymaga innej konfiguracji. Funkcja Grupuj według powinna być wyłączona.',
-			pagingNotSupported: 'Dołączanie wierszy na żądanie wymaga innej konfiguracji. Należy wyłączyć stronicowanie.',
-			cellMergingNotSupported: 'Dołączanie wierszy na żądanie wymaga innej konfiguracji. Należy wyłączyć scalanie komórek.',
-			virtualizationNotSupported: 'Dołączanie wierszy na żądanie wymaga innej konfiguracji. Należy wyłączyć wirtualizację.'
+			loadMoreDataButtonText: "Załaduj więcej danych",
+			appendRowsOnDemandRequiresHeight: "Dołączanie wierszy na żądanie wymaga innej konfiguracji. Należy ustawić wysokość siatki.",
+			groupByNotSupported: "Dołączanie wierszy na żądanie wymaga innej konfiguracji. Funkcja Grupuj według powinna być wyłączona.",
+			pagingNotSupported: "Dołączanie wierszy na żądanie wymaga innej konfiguracji. Należy wyłączyć stronicowanie.",
+			cellMergingNotSupported: "Dołączanie wierszy na żądanie wymaga innej konfiguracji. Należy wyłączyć scalanie komórek.",
+			virtualizationNotSupported: "Dołączanie wierszy na żądanie wymaga innej konfiguracji. Należy wyłączyć wirtualizację."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.pl.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "Opcji {optionName} nie można edytować po zainicjowaniu. Jej wartość należy ustawić podczas inicjowania.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Nagłówki wielokolumnowe wymagają innej konfiguracji. Należy wyłączyć funkcję columnVirtualization.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Nagłówki wielokolumnowe wymagają innej konfiguracji. Należy wyłączyć funkcję columnVirtualization.",
 			cannotExpandMultiColumnHeader: "Nagłówek wielokolumnowy przekracza maksymalną dozwoloną stałą szerokość obszaru i dlatego nie można go rozwinąć",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Podczas rozwijania lub zwijania nagłówka wielokolumnowego powinna być widoczna co najmniej jedna kolumna.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Podczas rozwijania lub zwijania nagłówka wielokolumnowego powinna być widoczna co najmniej jedna kolumna.",
 			collapsedColumnIconTooltip: "Rozwiń",
 			expandedColumnIconTooltip: "Zwiń"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.pl.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.pl.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.pl.GridGroupBy;

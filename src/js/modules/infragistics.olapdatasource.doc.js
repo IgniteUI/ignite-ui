@@ -12,7 +12,7 @@
 *	infragistics.util.js
 *
 */
-/*global Class, ActiveXObject, DOMParser, XPathResult*/ /*jshint unused:false*/
+/*global Class*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -26,8 +26,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 
     $.ig = $.ig || {};
     $.ig.OlapXmlaDataSource = $.ig.OlapXmlaDataSource || Class.extend({

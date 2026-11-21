@@ -7,15 +7,13 @@
 *
 */
 
-/*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.PivotGrid = $.ig.PivotGrid || {};
 	$.ig.locale = $.ig.locale || {};
@@ -31,8 +29,8 @@
 		disabledRowsHeader: "Câmpuri de rând",
 		disabledColumnsHeader: "Câmpuri de coloană",
 		noSuchAxis: "Nu există o astfel de axă"
-     }
- 
+     };
+
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.ro.PivotGrid;
 	return $.ig.locale.ro.PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

@@ -67,8 +67,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igScheduler is a schedule control.
 	*/
@@ -632,7 +631,6 @@
 			resources: null
 		},
 
-		// jscs:disable
 		css: {
 			/* Class applied to the main/top element. Default value is 'ui-igscheduler' */
 			scheduler: "ui-igscheduler",
@@ -756,7 +754,6 @@
             recurrenceCheckbox: "ui-igscheduler-recurrence-checkbox"
 		},
 
-		// jscs:enable
 		events: {
 			/* igWidget events go here */
 			/*  cancel="true" Fired before agenda view range is changed when using previous and next buttons (fired only in Agenda View)
@@ -2140,7 +2137,6 @@
 				selectedDateHours = selectedDate.getHours(),
 				selectedDateMinutes = selectedDate.getMinutes(),
 				fromDate,
-				fromHours = this._options.appointmentDialogDefaultFromTimeHours,
 				toDate,
 				toMinutes = new Date(selectedDate.getTime() +
 					this._options.appointmentHalfHourTimeRange).getMinutes(),
@@ -2148,7 +2144,6 @@
 					this._options.appointmentHalfHourTimeRange).getHours();
 
 			if (selectedDateHours === 0) {
-				fromHours = this._options.appointmentDialogDefaultFromTimeHours;
 				toHours = this._options.appointmentDialogDefaultToTimeHours;
 			}
 
@@ -2386,7 +2381,8 @@
 			editor._spinEditMode = function (delta, userInteraction) {
 				oldSpinEditMode.apply(editor, [
 					delta * self._getDelta(editor, spinMinutesDelta, delta),
-					userInteraction ]);
+					userInteraction
+]);
 			};
 			oldSpinDisplayMode = editor._spinDisplayMode;
 			editor._spinDisplayMode = function (delta, userInteraction) {

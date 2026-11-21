@@ -20,7 +20,6 @@
  *	infragistics.util.js
  */
 
-/*jscs:disable*/
 /*global toStaticHTML */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
@@ -35,8 +34,7 @@
 		// Browser globals
 		return factory(jQuery);
 }
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	/*
 		igGridFiltering widget. The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this
@@ -91,7 +89,7 @@
 			```
 			*/
 			filterSummaryAlwaysVisible: true,
-			/* type="bool" Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser) 
+			/* type="bool" Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser)
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -138,7 +136,7 @@
 			```
 			*/
 			filterDropDownAnimations: "linear",
-			/* type="number" Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations). 
+			/* type="number" Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations).
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -244,7 +242,7 @@
 				false type="bool" No icons will be rendered.
 			*/
 			filterDropDownItemIcons: true,
-			/* type="array" A list of column settings that specifies custom filtering options on a per column basis. 
+			/* type="array" A list of column settings that specifies custom filtering options on a per column basis.
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -253,7 +251,7 @@
 						name : "Filtering",
 						columnSettings : [
 							{
-								columnKey: "ProductDescription", 
+								columnKey: "ProductDescription",
 								condition: "endsWith"
 							}
 						]
@@ -265,8 +263,8 @@
 			var colSettings = $(".selector").%%WidgetName%%("option", "columnSettings");
 
 			// Set
-			$(".selector").%%WidgetName%%("option", "columnSettings", 
-				[{columnKey: "ProductDescription", 
+			$(".selector").%%WidgetName%%("option", "columnSettings",
+				[{columnKey: "ProductDescription",
 					condition: "endsWith"
 				}]
 			);
@@ -274,7 +272,7 @@
 			*/
 			columnSettings: [
 				{
-					/* type="string" Identifies the grid column by key. Either key or index must be set in every column setting. 
+					/* type="string" Identifies the grid column by key. Either key or index must be set in every column setting.
 					```
 					//Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -283,7 +281,7 @@
 								name : "Filtering",
 								columnSettings : [
 									{
-										columnKey: "ProductDescription", 
+										columnKey: "ProductDescription",
 										allowFiltering: false
 									}
 								]
@@ -464,7 +462,7 @@
 					```
 					*/
 					editorOptions: null,
-					/* type="number" Identifies the grid column by index. Either key or index must be set in every column setting. 
+					/* type="number" Identifies the grid column by index. Either key or index must be set in every column setting.
 					```
 					// Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -487,7 +485,7 @@
 					```
 					*/
 					columnIndex: null,
-					/* type="bool" Enables/disables filtering for the column. 
+					/* type="bool" Enables/disables filtering for the column.
 					```
 					//Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -496,7 +494,7 @@
 								name : "Filtering",
 								columnSettings : [
 									{
-										columnKey: "ProductDescription", 
+										columnKey: "ProductDescription",
 										allowFiltering: false
 									}
 								]
@@ -522,7 +520,7 @@
 								name : "Filtering",
 								columnSettings : [
 									{
-										columnKey: "ProductDescription", 
+										columnKey: "ProductDescription",
 										condition: "startsWith"
 									}
 								]
@@ -571,7 +569,7 @@
 					atAfter type="string"
 					*/
 					condition: null,
-					/* type="array" An array of strings that determine which [conditions](ui.iggridfiltering#options:columnSettings.condition) to display for this column. 
+					/* type="array" An array of strings that determine which [conditions](ui.iggridfiltering#options:columnSettings.condition) to display for this column.
 					```
 					//Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -591,7 +589,7 @@
 					```
 					*/
 					conditionList: [],
-					/* type="object" Initial filtering expressions - if set they will be applied on initialization together with the preset [condition](ui.iggridfiltering#options:columnSettings.condition). 
+					/* type="object" Initial filtering expressions - if set they will be applied on initialization together with the preset [condition](ui.iggridfiltering#options:columnSettings.condition).
 					```
 					// Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -600,7 +598,7 @@
 								name : "Filtering",
 								columnSettings : [
 									{
-										columnKey: "Name", 
+										columnKey: "Name",
 										defaultExpressions: [
 											{ expr: "B", cond: "startsWith" }
 										]
@@ -661,7 +659,7 @@
 					*/
 					customConditions: null,
 					/* type="string" Specifies the template to use for a visual label that then appears on top of each filtering editor. By default no label is created.
-						The template context has the following signature: { column: <column object>, settings: <column seettings object> } 
+						The template context has the following signature: { column: <column object>, settings: <column seettings object> }
 					```
 					// Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -706,7 +704,7 @@
 			local type="string" Filtering is performed locally by the [$.ig.DataSource](ig.datasource).
 			 */
 			type: null,
-			/* type="number" Time in milliseconds for which widget will wait between keystrokes before sending filtering requests. 
+			/* type="number" Time in milliseconds for which widget will wait between keystrokes before sending filtering requests.
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -748,7 +746,7 @@
 				advanced type="string" Allows to configure multiple filters from a dialog - Excel style.
 			*/
 			mode: null,
-			/* type="bool" Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode). 
+			/* type="bool" Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode).
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -864,7 +862,7 @@
 						{
 							name : "Filtering",
 							filterDialogExprInputDefaultWidth : 100
-					    }
+						}
 					]
 				});
 
@@ -886,7 +884,7 @@
 						{
 							name : "Filtering",
 							filterDialogColumnDropDownDefaultWidth : 100
-					    }
+						}
 					]
 				});
 
@@ -2361,7 +2359,7 @@
 				```
 				*/
 				filterDialogClearAllLabel: undefined,
-				/* type="string" Custom tooltip template for the filter button, when a filter is applied. 
+				/* type="string" Custom tooltip template for the filter button, when a filter is applied.
 				```
 					//Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -2608,7 +2606,7 @@
 						{
 							name : "Filtering",
 							filterDialogContainment : "window"
-					    }
+						}
 					]
 				});
 
@@ -2659,7 +2657,7 @@
 			```
 			*/
 			showNullConditions: false,
-			/* type="string" Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. 
+			/* type="string" Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -2718,7 +2716,7 @@
 			```
 			*/
 			filterCellLabelTemplate: null,
-			/* type="bool" Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid). 
+			/* type="bool" Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid).
 			```
 			// Initialize
 			$(".selector").igHierarchicalGrid({
@@ -2902,7 +2900,7 @@
                     //return the new filtering expressions that are going to be applied to the data source
                     ui.newExpressions;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -2936,7 +2934,7 @@
                      //return filtering expressions from the data source
                      ui.expressions;
                  });
-                 
+
                  //Initialize
                  $(".selector").%%ParentWidgetName%%({
                      features: [
@@ -2965,7 +2963,7 @@
                     //return dropdown html element in the DOM
                     ui.dropDown;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -2993,7 +2991,7 @@
                     //return dropdown html element in the DOM
                     ui.dropDown;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3022,7 +3020,7 @@
                     //return dropdown html element in the DOM
                     ui.dropDown;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3050,7 +3048,7 @@
                     //return dropdown html element in the DOM
                     ui.dropDown;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3079,7 +3077,7 @@
                     //return dialog html element in the DOM
                     ui.dialog;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3107,7 +3105,7 @@
                     //return dialog html element in the DOM
                     ui.dialog;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3137,7 +3135,7 @@
                     //return dialog html element in the DOM
                     ui.dialog;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3166,7 +3164,7 @@
                     //return filters table body element in the DOM
                     ui.filtersTableBody;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3194,7 +3192,7 @@
                     //return filters table row element in the DOM
                     ui.filter;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3220,7 +3218,7 @@
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3245,7 +3243,7 @@
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3274,7 +3272,7 @@
                     //return dialog html element in the DOM
                     ui.dialogElement;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3302,7 +3300,7 @@
                     //return dialog html element in the DOM
                     ui.dialogElement;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3330,7 +3328,7 @@
                     //return dialog html element in the DOM
                     ui.dialog;
                 });
-                
+
                 //Initialize
                 $(".selector").%%ParentWidgetName%%({
                     features: [
@@ -3344,7 +3342,6 @@
 			*/
 			filterDialogFiltering: "filterDialogFiltering"
 		},
-		/*jscs:enable*/
 		_createWidget: function () {
 			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
 			this.options.columnSettings = [];
@@ -3711,7 +3708,8 @@
 				this._trigger(this.events.dataFiltered, null, {
 					columnKey: this._curColKey,
 					columnIndex: this._curColIndex,
-					owner: this, expressions: exprs
+					owner: this,
+expressions: exprs
 				});
 			}
 			/* M.H. 17 May 2013 Fix for bug #142492: When you filter a column and then clear the filter the height of the grid decreases. */
@@ -4038,8 +4036,7 @@
 							this.grid._tmplWrappers[ tkey ] = this.grid._defaultTemplateFunc;
 						}
 						cell.attr("data-column-label",
-							this.grid._tmplWrappers[ tkey ]
-							(
+							this.grid._tmplWrappers[ tkey ](
 								$.extend({}, { column: cols[ i ], settings: colSettings }),
 								jsrnd ? undefined : tmpl
 							)
@@ -4649,7 +4646,7 @@
 				this._timeoutId = setTimeout($.proxy(this._filterInternal, this), this.options.filterDelay);
 			}
 		},
-		/*jshint -W106 */
+
 		_filterInternal: function (colIndex, colKey) {
 			/* determine the column */
 			var args = this._args, _colIndex, _colKey, noCancel, editorProvider, exprs;
@@ -4667,7 +4664,8 @@
 									{
 										columnKey: _colKey,
 										columnIndex: _colIndex,
-										owner: this, newExpressions: exprs
+										owner: this,
+newExpressions: exprs
 									});
 			if (noCancel) {
 				this._loadingIndicator.show();
@@ -4832,7 +4830,8 @@
 											{
 												columnKey: this._curColKey,
 												columnIndex: this._curColIndex,
-												owner: this, expressions: exprs
+												owner: this,
+expressions: exprs
 											});
 						}
 					}
@@ -4874,7 +4873,8 @@
 													{
 														columnKey: this._curColKey,
 														columnIndex: this._curColIndex,
-														owner: this, newExpressions: exprs
+														owner: this,
+newExpressions: exprs
 													});
 			/*M.K. Fix for bug 207107: When I clear filter with no filter applied the grid requests data from the server */
 			/*When there are no expressions to clear there's no need to apply filtering. */
@@ -4922,7 +4922,8 @@
 									{
 										columnKey: this._curColKey,
 										columnIndex: this._curColIndex,
-										owner: this, expressions: exprs
+										owner: this,
+expressions: exprs
 									});
 					}
 				}
@@ -5281,10 +5282,12 @@
 			if ($.ig.util.getType(expressionValue) === "array") {
 				var i;
 				for (i = 0; i < expressionValue.length; i++) {
-					expressionsList.push({ fieldName: fieldName,
-									   cond: condition,
-									   expr: expressionValue[ i ],
-									   logic: "OR" });
+					expressionsList.push({
+						fieldName: fieldName,
+						cond: condition,
+						expr: expressionValue[ i ],
+						logic: "OR"
+					});
 				}
 			} else {
 				expressionsList.push({ fieldName: fieldName, cond: condition, expr: expressionValue });
@@ -5952,15 +5955,18 @@
 			/*var dialog = $('#' + this.grid._rootContainer().attr('id') + '_dialog'), left, top, newLeft, newTop, noCancel = true; */
 			this._trigger(this.events.filterDialogMoving, null, {
 				/* M.H. 22 May 2014 Fix for bug #162225: Allow Users to Position the igGrid Advanced Filter Dialog Anywhere in Browser Window */
-				dialog: e.target, owner: this, originalPosition: ui.originalPosition, position: ui.position
+				dialog: e.target,
+owner: this,
+originalPosition: ui.originalPosition,
+position: ui.position
 			});
 		},
 		_renderFilterDialog: function () {
-			var dialog, condObj, dropDownData, condElement, condDropDown, closeButton, f = this,
+			var dialog, condObj, dropDownData, condElement, condDropDown, f = this,
 				opts = this.options,
 				id = this.grid.container().attr("id"),
 				captionsContainer, dialogContent,
-				noCancel = true, addClearButtons, limit, container, containment,
+				noCancel = true, addClearButtons, container, containment,
 				titleLabel = this._getLocaleValue("filterDialogCaptionLabel"),
 				searchButtonLabel = this._getLocaleValue("filterDialogOkLabel"),
 				cancelButtonLabel = this._getLocaleValue("filterDialogCancelLabel");
@@ -5993,7 +5999,7 @@
 				tabIndex: this._getNextTabIndex()
 			});
             captionsContainer = dialog[ this.options.dialogWidget ]("getCaptionButtonContainer");
-            closeButton = $("<span></span>")
+            $("<span></span>")
                 .appendTo($("<a></a>")
                     .appendTo(captionsContainer)
                     .attr({
@@ -6126,13 +6132,6 @@
 					.css("width", "100%")
 					.css("border-collapse", "collapse")
 					.css("border-spacing", "0px");
-				/*A.T. 14 Feb 2011 - Fix for #64483 */
-				if (this._hc === true) {
-					limit = this.grid._rootContainer()
-						.find("#" + this.grid.element[ 0 ].id.split("_")[ 0 ] + "_container");
-				} else {
-					limit = this.grid._rootContainer();
-				}
 				dialog.on({
 					keydown: function (e) {
 						var tabElems, first, last;
@@ -6286,9 +6285,8 @@
 					if ( cond === this._getDefaultCondition(this._getColType(key)) ) {
 						return condList[ 0 ];
 					} else {
-							throw new Error($.ig.util.stringFormat(
-											this._getLocaleValue
-											("initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions"), key));
+							throw new Error($.ig.util.stringFormat(this._getLocaleValue(
+								"initialConditionIsNotInTheConditionsListArrayOrIsNotInTheDefaultConditions"), key));
 					}
 				}
 			}
@@ -6443,8 +6441,10 @@
 				/* M.H. 4 Dec 2015 Fix for bug 210323: When applying a boolean filter "true" from dialog in igGrid filtering expression returns null */
 				if (cnd.length && !this.requiresFilteringExpression(condition)) {
 					this._dialogCurrentColumn = this._dialogCurrentColumn || col.key;
-					this._changeFilterCondition({ target: cnd[ 0 ],
-						initCond: this._getIntialConditionForCol(cs, col.key) });
+					this._changeFilterCondition({
+						target: cnd[ 0 ],
+						initCond: this._getIntialConditionForCol(cs, col.key)
+					});
 				}
 				/*3. remove button for the filter */
 				this._getDialogRmvBtnByRow(filterRow)
@@ -6536,7 +6536,7 @@
 				tabIndex: this._getNextTabIndex(),
 				buttonHidden: type !== "date",
 				button: "dropdown",
-				readOnly:this. _isBool(type),
+				readOnly: this. _isBool(type),
 				maxDecimals: 12,
 				textAlign: (type === "number") ? "right" : "left",
 				width: this.options.filterDialogExprInputDefaultWidth,
@@ -6789,10 +6789,14 @@
 			}
 			if (this.options.showNullConditions) {
 				validConditions.push({
-					condition: "null", text: this._getLocaleValue("nullLabel"), imgClass: css.filterItemIcon
+					condition: "null",
+text: this._getLocaleValue("nullLabel"),
+imgClass: css.filterItemIcon
 				});
 				validConditions.push({
-					condition: "notNull", text: this._getLocaleValue("notNullLabel"), imgClass: css.filterItemIcon
+					condition: "notNull",
+text: this._getLocaleValue("notNullLabel"),
+imgClass: css.filterItemIcon
 				});
 			}
 			for (i = 0; i < cs.length; ++i) {
@@ -6927,8 +6931,10 @@
 				});
 				if (this._editorProviders[ colIndex ] &&
 					typeof this._editorProviders[ colIndex ].getEditor === "function") {
-					this._closeDropDown({ target: this._editorProviders[ colIndex ].getEditor().element,
-						currentTarget: this._editorProviders[ colIndex ].getEditor().element });
+					this._closeDropDown({
+						target: this._editorProviders[ colIndex ].getEditor().element,
+						currentTarget: this._editorProviders[ colIndex ].getEditor().element
+					});
 				}
 			} else if (this._cancelNextBlur) {
 				this.grid._rootContainer()
@@ -7005,16 +7011,13 @@
 		},
 		_deactivateButton: function (event) {
 			var target = $(event.target).find("span"),
-			id = $(event.target).attr("id") || $(event.currentTarget).attr("id"),
-			ddId, dd, colKey, index;
+			ddId, dd;
 			if (this.options.mode === "advanced" && !this.options.advancedModeEditorsVisible) {
 				target.removeClass(this.css.filterButtonAdvancedActive);
 			} else {
 				ddId =  this.grid.id() + "_filtering_dd";
 				dd = this.grid._rootContainer()
 				.find("#" + ddId).find("ul");
-				index = (this.grid.id() + "_dd_").length;
-				colKey = id.substring(index, id.lastIndexOf("_button"));
 				dd.data("focussed", false);
 				/* S.S. 7 August 2024 Removing the dropdown close functionality as we want to be
 				able to focus items in the dropdown for ARIA purposes */
@@ -7063,14 +7066,16 @@
 				this._renderDropDown(this._getColType(colKey), this.grid.id() + "_dd_filtering", colKey);
 				if (!close) {
 					noCancel = this._trigger(this.events.dropDownOpening, null, {
-						dropDown: dd, owner: this
+						dropDown: dd,
+owner: this
 					});
 				}
 			}
 
 			if (dd.is(":visible")) {
 				noCancel = this._trigger(this.events.dropDownClosing, null, {
-					dropDown: dd, owner: this
+					dropDown: dd,
+owner: this
 				});
 			}
 			/* M.H. 1 Nov 2012 Fix for bug #123537 */
@@ -7234,9 +7239,8 @@
 			}
 		},
 		_handleKeyboardNavigation: function (event) {
-				var $target = $(event.target), dd, colKey;
+				var $target = $(event.target), dd;
 				if ($target.is("a") || $target.is("input")) {
-					colKey = this.grid.getColumnByTD($target.closest("td")).column.key;
 					dd = $("#" + this.grid.id() + "_filtering_dd").find("ul");
 					$target = dd.find("li.ui-iggrid-filterddlistitemactive").length > 0 ?
 						 dd.find("li.ui-iggrid-filterddlistitemactive") : dd;

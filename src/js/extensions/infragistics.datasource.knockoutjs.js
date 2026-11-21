@@ -24,8 +24,7 @@
 	} else {
 		factory(jQuery, ko);
 	}
-}
-(function ($, ko) {
+}(function ($, ko) {
 
 	$.ig.KnockoutDataSource = $.ig.KnockoutDataSource || $.ig.DataSource.extend({
 		init: function (options) {

@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pt = $.ig.locale.pt || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.pt.TreeGridColumnFixing = $.extend({}, $.ig.locale.pt.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.pt.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.pt.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.pt.TreeGridPaging =$.extend({}, $.ig.locale.pt.GridPaging, {
+	$.ig.locale.pt.TreeGridPaging = $.extend({}, $.ig.locale.pt.GridPaging, {
 		contextRowLoadingText: "A carregar...",
 		contextRowRootText: "Raiz",
 		columnFixingWithContextRowNotSupported: "A fixação da coluna requer uma configuração modoDeLinhaDeContexto diferente. O modoDeLinhaDeContexto deve ser definido como 'nenhum' para permitir a fixação da coluna."

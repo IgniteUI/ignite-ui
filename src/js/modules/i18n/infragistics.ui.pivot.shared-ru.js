@@ -7,20 +7,18 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ru = $.ig.locale.ru || {};
-	
-	$.ig.PivotShared = $.ig.PivotShared || {}
+
+	$.ig.PivotShared = $.ig.PivotShared || {};
 	$.ig.locale.ru.PivotShared = {
 			invalidDataSource: "Предоставленный источник данных либо null, либо не поддерживается.",
 			measureList: "Меры",

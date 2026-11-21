@@ -29,8 +29,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igGridCellMerging widget.
 		The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this.
@@ -378,7 +377,6 @@
 			*/
 			cellsMerged: "cellsMerged"
 		},
-		/*jscs:enable*/
 		_createWidget: function () {
 			/* !Strip dummy objects from options, because they are defined for documentation purposes only! */
 			this.options.columnSettings = [];
@@ -939,7 +937,7 @@
 			} else {
 				tbody = this.grid.element.children("tbody");
 			}
-			cells = tbody.find("tr>td[aria-describedby=\'" + cellAria + "\']:not([gbsummarycell])");
+			cells = tbody.find("tr>td[aria-describedby='" + cellAria + "']:not([gbsummarycell])");
 			if (this._hasGroupedColumns()) {
 				this._addDummyGroupElements(dv, cells);
 			}
@@ -966,7 +964,7 @@
 							rowIndex: i - sri,
 							rowId: pkProp ? prevRec[ pkProp ] : null,
 							columnKey: key,
-							firstRecord:prevRec,
+							firstRecord: prevRec,
 							record: curRec
 						};
 						if (raiseEvents) {

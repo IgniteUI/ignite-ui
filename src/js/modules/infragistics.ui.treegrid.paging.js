@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igTreeGridPaging widget. The widget is pluggable to the element where the treegrid is instantiated and the actual igTreeGrid object doesn't know about this.
 		the paging widget just attaches its functionality to the treegrid
@@ -111,7 +110,6 @@
 
 					//	Get array of the parent rows(of the ui.dataRow)
 					ui.parentRows;
-
 
 					//	Get current page index
 					ui.currentPageIndex;

@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.hu = $.ig.locale.hu || {};
@@ -39,6 +37,7 @@
 			virtualizationRequiresHeight: "A virtualizáláshoz be kell állítani a rács magasságát. Meg kell adni a rács magasságának értékét.",
 			colVirtualizationDenied: "A columnVirtualization használatához másik virtualizationMode-ot kell beállítani. A virtualizationMode-ot 'fixed'-re kell állítani.",
 			noColumnsButAutoGenerateTrue: "Az autoGenerateColumns ki van kapcsolva, és a rácshoz nincs megadva oszlop. Kapcsolja be az autoGenerateColumns opciót, vagy manuálisan adjon meg oszlopokat.",
+
 			//templatingEnabledButNoTemplate: "A jQueryTemplating engedélyezése csak akkor működik, ha meg van adva sablon. A sablont a rowTemplate opció segítségével kell beállítani.",
 			expandTooltip: "Sor kibontása",
 			collapseTooltip: "Sor összecsukása",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "A többsoros elrendezés nem támogatja a rejtett oszlopok használatát. Távolítsa el az elrejtett oszlopokat az oszlopdefiníciókból.",
 			scrollableGridAreaNotVisible: "A rögzített fejléc- és láblécterületek nagyobbak, mint a rendelkezésre álló rácsmagasság. A görgethető terület nem látható. Kérjük, állítson be nagyobb rácsmagasságot.",
 			featureNotSupportedWithMRL: "A(z) {featureName} funkció nem támogatott a többsoros elrendezésben. Kérjük, távolítsa el a funkciót a funkciók listájáról.",
-			editorTypeCannotBeDetermined: 'A frissítés nem rendelkezett elegendő információval ahhoz, hogy megfelelően meg tudja határozni az alkalmazandó szerkesztőprogram típusát a következő oszlopban: '
+			editorTypeCannotBeDetermined: "A frissítés nem rendelkezett elegendő információval ahhoz, hogy megfelelően meg tudja határozni az alkalmazandó szerkesztőprogram típusát a következő oszlopban: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "${condition} szűrő alkalmazva",
 			dropDownButtonLabel: "Szűrés legördülő váltása",
 			advancedFilterButtonLabel: "Nyissa meg a speciális szűrési párbeszédpanel",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Szűrő elrejtése",
 			featureChooserTextHide: "Szűrő megjelenítése",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Speciális szűrő",
 			virtualizationSimpleFilteringNotAllowed: "Az oszlopok virtualizálásához más típusú szűrés szükséges. Állítsa át a szűrési módot 'advanced' értékre, vagy kapcsolja ki az advancedModeEditorsVisible beállítást",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Rendezés csökkenő sorrendben",
 			modalDialogCaptionButtonUngroup: "Csoportosítás megszüntetése",
 			modalDialogGroupByButtonText: "Csoportosítás",
-			modalDialogCaptionText: 'Hozzáadás a csoportosításhoz',
-			modalDialogDropDownLabel: 'Megjelenítve:',
-			modalDialogClearAllButtonLabel: 'ÖSSZES törlése',
-			modalDialogRootLevelHierarchicalGrid: 'Gyökér',
+			modalDialogCaptionText: "Hozzáadás a csoportosításhoz",
+			modalDialogDropDownLabel: "Megjelenítve:",
+			modalDialogClearAllButtonLabel: "ÖSSZES törlése",
+			modalDialogRootLevelHierarchicalGrid: "Gyökér",
 			modalDialogDropDownButtonCaption: "Mutatás/elrejtés",
-			modalDialogButtonApplyText: 'Alkalmaz',
-			modalDialogButtonCancelText: 'Mégse',
+			modalDialogButtonApplyText: "Alkalmaz",
+			modalDialogButtonCancelText: "Mégse",
 			fixedVirualizationNotSupported: "A csoportosítás használatához másik virtualizációs beállítás szükséges. A virtualizationMode értékét 'continuous' értékre kell beállítani.",
-			summaryRowTitle: 'Összefoglaló sor csoportosítása',
+			summaryRowTitle: "Összefoglaló sor csoportosítása",
 			summaryIconTitle: "Összefoglaló a következőhöz: {0}: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Rejtett oszlop(ok)",
 			columnHideText: "Elrejtés",
 			columnChooserCaptionLabel: "Oszlopválasztó",
+
 			//columnChooserCheckboxesHeader: "Nézet",
 			//columnChooserColumnsHeader: "Oszlop",
 			columnChooserCloseButtonTooltip: "Bezárás",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Mutatás",
 			columnChooserHideText: "Elrejtés",
 			columnChooserResetButtonLabel: "Visszaállítás",
-			columnChooserButtonApplyText: 'Alkalmaz',
-			columnChooserButtonCancelText: 'Mégse'
+			columnChooserButtonApplyText: "Alkalmaz",
+			columnChooserButtonCancelText: "Mégse"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "A(z) {optionName} inicializálás után nem szerkeszthető. Az értékét az inicializálás során kell beállítani.",
 			pageSizeDropDownLabel: "Mutatás ",
 			pageSizeDropDownTrailingLabel: "rekordok",
+
 			//pageSizeDropDownTemplate: "${dropdown} rekord mutatása",
 			nextPageLabelText: "Következő",
 			prevPageLabelText: "Előző",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Oldal",
 			currentPageDropDownTrailingLabel: "összesen: ${count}",
+
 			//currentPageDropDownTemplate: "{$dropdown}. oldal, összesen: ${count}",
 			currentPageDropDownTooltip: "Oldalszám kiválasztása",
 			pageSizeDropDownTooltip: "Oldalanként megjelenített rekordok számának kiválasztása",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.hu.GridSorting = {
 			optionChangeNotSupported: "A(z) {optionName} inicializálás után nem szerkeszthető. Az értékét az inicializálás során kell beállítani.",
-			sortedColumnTooltip: 'Rendezés: ${direction}',
-			unsortedColumnTooltip: 'Oszlop rendezése',
-			ascending: 'növekvő',
-			descending: 'csökkenő',
-			modalDialogSortByButtonText: 'Rendezés',
+			sortedColumnTooltip: "Rendezés: ${direction}",
+			unsortedColumnTooltip: "Oszlop rendezése",
+			ascending: "növekvő",
+			descending: "csökkenő",
+			modalDialogSortByButtonText: "Rendezés",
 			modalDialogResetButton: "Visszaállítás",
 			modalDialogCaptionButtonDesc: "Kattintson a csökkenő rendezéshez",
 			modalDialogCaptionButtonAsc: "Kattintson a növekvő rendezéshez",
 			modalDialogCaptionButtonUnsort: "Kattintson a rendezés eltávolításához",
 			featureChooserText: "Többszintű rendezés",
 			modalDialogCaptionText: "Többszintű rendezés",
-			modalDialogButtonApplyText: 'Alkalmaz',
-			modalDialogButtonCancelText: 'Mégse',
-			sortingHiddenColumnNotSupport: 'A megadott oszlop nem rendezhető, mert rejtett. A rendezés előtt használja a showColumn() metódust.',
-			featureChooserSortAsc: 'Rendezés növekvő sorrendben',
-			featureChooserSortDesc: 'Rendezés csökkenő sorrendben'
+			modalDialogButtonApplyText: "Alkalmaz",
+			modalDialogButtonCancelText: "Mégse",
+			sortingHiddenColumnNotSupport: "A megadott oszlop nem rendezhető, mert rejtett. A rendezés előtt használja a showColumn() metódust.",
+			featureChooserSortAsc: "Rendezés növekvő sorrendben",
+			featureChooserSortDesc: "Rendezés csökkenő sorrendben"
+
 			//modalDialogButtonSlideCaption: "Kattintson a rendezett oszlopok mutatásához/elrejtéséhez"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "A(z) {optionName} inicializálás után nem szerkeszthető. Az értékét az inicializálás során kell beállítani.",
 			featureChooserText: "Összesítések elrejtése",
 			featureChooserTextHide: "Összesítések mutatása",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Mégse',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Összesítések mutatása/elrejtése',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Mégse",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Összesítések mutatása/elrejtése",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Darab',
-			defaultSummaryRowDisplayLabelMin: 'Min',
-			defaultSummaryRowDisplayLabelMax: 'Max',
-			defaultSummaryRowDisplayLabelSum: 'Szum',
-			defaultSummaryRowDisplayLabelAvg: 'Átlag',
-			defaultSummaryRowDisplayLabelCustom: 'Egyéni',
+			defaultSummaryRowDisplayLabelCount: "Darab",
+			defaultSummaryRowDisplayLabelMin: "Min",
+			defaultSummaryRowDisplayLabelMax: "Max",
+			defaultSummaryRowDisplayLabelSum: "Szum",
+			defaultSummaryRowDisplayLabelAvg: "Átlag",
+			defaultSummaryRowDisplayLabelCustom: "Egyéni",
 			calculateSummaryColumnKeyNotSpecified: "Hiányzik az oszlopkulcs. Az összesítések kiszámításához meg kell adni egy oszlopkulcsot.",
 			featureChooserNotReferenced: "Hiányzik a Feature Chooser-re mutató hivatkozás. Vegyen bele az infragistics.ui.grid.featurechooser.js fájlt a projektjébe, vagy használja a kombinált parancsfájlok egyikét."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.hu.GridUpdating = {
 			optionChangeNotSupported: "A(z) {optionName} inicializálás után nem szerkeszthető. Az értékét az inicializálás során kell beállítani.",
-			doneLabel: 'Kész',
-			doneTooltip: 'Szerkesztés leállítása és frissítés',
-			cancelLabel: 'Mégse',
-			cancelTooltip: 'Szerkesztés leállítása frissítés nélkül',
-			addRowLabel: 'Új sor hozzáadása',
-			addRowTooltip: 'Új sor hozzáadásának megkezdése',
-			deleteRowLabel: 'Sor törlése',
-			deleteRowTooltip: 'Sor törlése',
-			igTextEditorException: 'A karakterláncokat tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igTextEditor alkalmazást.',
-			igNumericEditorException: 'A numerikus értékeket tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igNumericEditor alkalmazást.',
-			igCheckboxEditorException: 'A jelölőnégyzeteket tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igCheckboxEditor alkalmazást.',
-			igCurrencyEditorException: 'A pénznem formátumú numerikus értékeket tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igCurrencyEditor alkalmazást.',
-			igPercentEditorException: 'A százalékos formátumú numerikus értékeket tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igPercentEditor alkalmazást.',
-			igDateEditorException: 'A dátumokat tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igDateEditor alkalmazást.',
-			igDatePickerException: 'A dátumokat tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igDatePicker alkalmazást.',
-			igTimePickerException: 'A dátumokat tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igTimePicker alkalmazást.',
-			igComboException: 'A rácsban jelenleg nem használhatók legördülő listák. Először be kell tölteni az ui.igCombo alkalmazást.',
-			igRatingException: 'Az igRating jelenleg nem használható szerkesztőként a rácsban. Először be kell tölteni az ui.igRating alkalmazást.',
-			igValidatorException: 'A validáció jelenleg nem támogatott az igGridUpdating alkalmazásban definiált opciókkal. Először be kell tölteni az ui.igValidator alkalmazást.',
-			noPrimaryKeyException: 'Ahhoz, hogy a frissítési műveletek elérhetőek legyenek egy sor törlése után, az alkalmazásnak meg kell határoznia a primaryKey értékét az igGrid rácsban.',
-			hiddenColumnValidationException: 'Nem lehet szerkeszteni egy olyan sort, amelynek olyan rejtett oszlopa van, amelyen engedélyezve van a validáció.',
-			dataDirtyException: 'A rácshoz függőben lévő tranzakciók tartoznak, amelyek befolyásolhatják az adatok megjelenítését. A kivétel elkerülése érdekében az alkalmazás engedélyezheti az igGrid autoCommit opcióját, vagy fel kell dolgoznia az igGridUpdating alkalmazás dataDirty eseményét, és hamis értéket kell visszaadnia. Az esemény feldolgozása közben az alkalmazás is meghívhatja a commit() metódust az igGrid-ben.',
-			recordOrPropertyNotFoundException: 'A megadott rekord vagy tulajdonság nem található. Ellenőrizze a keresés feltételeit, és szükség esetén módosítsa azokat.',
+			doneLabel: "Kész",
+			doneTooltip: "Szerkesztés leállítása és frissítés",
+			cancelLabel: "Mégse",
+			cancelTooltip: "Szerkesztés leállítása frissítés nélkül",
+			addRowLabel: "Új sor hozzáadása",
+			addRowTooltip: "Új sor hozzáadásának megkezdése",
+			deleteRowLabel: "Sor törlése",
+			deleteRowTooltip: "Sor törlése",
+			igTextEditorException: "A karakterláncokat tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igTextEditor alkalmazást.",
+			igNumericEditorException: "A numerikus értékeket tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igNumericEditor alkalmazást.",
+			igCheckboxEditorException: "A jelölőnégyzeteket tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igCheckboxEditor alkalmazást.",
+			igCurrencyEditorException: "A pénznem formátumú numerikus értékeket tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igCurrencyEditor alkalmazást.",
+			igPercentEditorException: "A százalékos formátumú numerikus értékeket tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igPercentEditor alkalmazást.",
+			igDateEditorException: "A dátumokat tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igDateEditor alkalmazást.",
+			igDatePickerException: "A dátumokat tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igDatePicker alkalmazást.",
+			igTimePickerException: "A dátumokat tartalmazó oszlopok jelenleg nem frissíthetők a rácsban. Először be kell tölteni az ui.igTimePicker alkalmazást.",
+			igComboException: "A rácsban jelenleg nem használhatók legördülő listák. Először be kell tölteni az ui.igCombo alkalmazást.",
+			igRatingException: "Az igRating jelenleg nem használható szerkesztőként a rácsban. Először be kell tölteni az ui.igRating alkalmazást.",
+			igValidatorException: "A validáció jelenleg nem támogatott az igGridUpdating alkalmazásban definiált opciókkal. Először be kell tölteni az ui.igValidator alkalmazást.",
+			noPrimaryKeyException: "Ahhoz, hogy a frissítési műveletek elérhetőek legyenek egy sor törlése után, az alkalmazásnak meg kell határoznia a primaryKey értékét az igGrid rácsban.",
+			hiddenColumnValidationException: "Nem lehet szerkeszteni egy olyan sort, amelynek olyan rejtett oszlopa van, amelyen engedélyezve van a validáció.",
+			dataDirtyException: "A rácshoz függőben lévő tranzakciók tartoznak, amelyek befolyásolhatják az adatok megjelenítését. A kivétel elkerülése érdekében az alkalmazás engedélyezheti az igGrid autoCommit opcióját, vagy fel kell dolgoznia az igGridUpdating alkalmazás dataDirty eseményét, és hamis értéket kell visszaadnia. Az esemény feldolgozása közben az alkalmazás is meghívhatja a commit() metódust az igGrid-ben.",
+			recordOrPropertyNotFoundException: "A megadott rekord vagy tulajdonság nem található. Ellenőrizze a keresés feltételeit, és szükség esetén módosítsa azokat.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'Ha az editMode: "row" értékre van beállítva, akkor a frissítéshez más konfiguráció szükséges. A columnVirtualization opciót ki kell kapcsolni.',
-			rowEditDialogCaptionLabel: 'Soradatok szerkesztése',
+			rowEditDialogCaptionLabel: "Soradatok szerkesztése",
 			excelNavigationNotSupportedWithCurrentEditMode: "Az Excelben történő navigációhoz más konfiguráció szükséges. Az editMode értékét 'cell' vagy 'row' értékre kell állítani",
 			columnNotFound: "A megadott oszlopkulcs nem található a látható oszlopok gyűjteményében, vagy a megadott index kívül esik a tartományon.",
 			rowOrColumnSpecifiedOutOfView: "A megadott sor vagy oszlop szerkesztése jelenleg nem lehetséges. Láthatónak kell lennie az aktuális oldalon és virtualizációs keretben.",
 			editingInProgress: "Egy sor vagy cella éppen szerkesztés alatt áll. Egy újabb frissítési eljárás nem indítható el az aktuális szerkesztés befejezése előtt.",
-			undefinedCellValue: 'A cellaérték nem lehet nem definiált.',
-			addChildTooltip: 'Gyermeksor hozzáadása',
+			undefinedCellValue: "A cellaérték nem lehet nem definiált.",
+			addChildTooltip: "Gyermeksor hozzáadása",
 			multiRowGridNotSupportedWithCurrentEditMode: "Ha a rácson a többsoros elrendezés engedélyezve van, akkor csak a párbeszédpaneles szerkesztési mód támogatott.",
 			virtualizationNotSupportedWithoutAutoCommit: " A frissítés és a virtualizáció nem engedélyezhető, amíg az autoCommit hamis értékre van állítva. Állítsa a rács autoCommit beállítását true értékre."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.hu.ColumnMoving = {
 			optionChangeNotSupported: "A(z) {optionName} inicializálás után nem szerkeszthető. Az értékét az inicializálás során kell beállítani.",
-			movingDialogButtonApplyText: 'Alkalmaz',
-			movingDialogButtonCancelText: 'Mégse',
-			movingDialogCaptionButtonDesc: 'Mozgatás lefelé',
-			movingDialogCaptionButtonAsc: 'Mozgatás felfelé',
-			movingDialogCaptionText: 'Oszlopok mozgatása',
-			movingDialogDisplayText: 'Oszlopok mozgatása',
+			movingDialogButtonApplyText: "Alkalmaz",
+			movingDialogButtonCancelText: "Mégse",
+			movingDialogCaptionButtonDesc: "Mozgatás lefelé",
+			movingDialogCaptionButtonAsc: "Mozgatás felfelé",
+			movingDialogCaptionText: "Oszlopok mozgatása",
+			movingDialogDisplayText: "Oszlopok mozgatása",
 			movingDialogDropTooltipText: "Mozgatás ide",
-			movingDialogCloseButtonTitle: 'Mozgó párbeszédpanel bezárása',
-			dropDownMoveLeftText: 'Mozgatás balra',
-			dropDownMoveRightText: 'Mozgatás jobbra',
-			dropDownMoveFirstText: 'Első mozgatása',
-			dropDownMoveLastText: 'Utolsó mozgatása',
-			featureChooserNotReferenced: 'Hiányzik a Feature Chooser-re mutató hivatkozás. Vegyen bele az infragistics.ui.grid.featurechooser.js fájlt a projektjébe, vagy használja a kombinált parancsfájlok egyikét.',
-			movingToolTipMove: 'Mozgatás',
-			featureChooserSubmenuText: 'Mozgatás ide',
+			movingDialogCloseButtonTitle: "Mozgó párbeszédpanel bezárása",
+			dropDownMoveLeftText: "Mozgatás balra",
+			dropDownMoveRightText: "Mozgatás jobbra",
+			dropDownMoveFirstText: "Első mozgatása",
+			dropDownMoveLastText: "Utolsó mozgatása",
+			featureChooserNotReferenced: "Hiányzik a Feature Chooser-re mutató hivatkozás. Vegyen bele az infragistics.ui.grid.featurechooser.js fájlt a projektjébe, vagy használja a kombinált parancsfájlok egyikét.",
+			movingToolTipMove: "Mozgatás",
+			featureChooserSubmenuText: "Mozgatás ide",
 			columnVirtualizationEnabled: "Az oszlopok mozgatásához más virtualizációs beállítás szükséges. Használja a rowVirtualization funkciót, és állítsa a virtualizationMode értékét a 'continuous' értékre."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.hu.ColumnFixing = {
 			optionChangeNotSupported: "A(z) {optionName} inicializálás után nem szerkeszthető. Az értékét az inicializálás során kell beállítani.",
-			headerFixButtonText: 'Oszlop rögzítése',
-			headerUnfixButtonText: 'Oszlop rögzítésének feloldása',
-			featureChooserTextFixedColumn: 'Oszlop rögzítése',
-			featureChooserTextUnfixedColumn: 'Oszlop rögzítésének feloldása',
-			groupByNotSupported: 'Az oszlopok rögzítéséhez más konfiguráció szükséges. A csoportosítás funkciót ki kell kapcsolni.',
-			virtualizationNotSupported: 'Az oszlopok rögzítéséhez más virtualizációs beállítás szükséges. Használja a rowVirtualization opciót.',
-			columnVirtualizationNotSupported: 'Az oszlopok rögzítéséhez más virtualizációs beállítás szükséges. Kapcsolja ki a columnVirtualization opciót.',
-			columnMovingNotSupported: 'Az oszlopok rögzítéséhez más konfiguráció szükséges. Az oszlopok mozgatását ki kell kapcsolni.',
-			hidingNotSupported: 'Az oszlopok rögzítéséhez más konfiguráció szükséges. Az elrejtés funkciót ki kell kapcsolni.',
-			hierarchicalGridNotSupported: 'Az igHierarchicalGrid nem támogatja az oszlopok rögzítését. Az oszlopok rögzítését ki kell kapcsolni.',
-			responsiveNotSupported: 'Az oszlopok rögzítéséhez más konfiguráció szükséges. Az adaptív funkciót ki kell kapcsolni.',
-			noGridWidthNotSupported: 'Az oszlopok rögzítéséhez más konfiguráció szükséges. A rács szélességét százalékban vagy pixelben kell megadni.',
-			gridHeightInPercentageNotSupported: 'Az oszlopok rögzítéséhez más konfiguráció szükséges. A rács magasságát pixelben kell megadni.',
+			headerFixButtonText: "Oszlop rögzítése",
+			headerUnfixButtonText: "Oszlop rögzítésének feloldása",
+			featureChooserTextFixedColumn: "Oszlop rögzítése",
+			featureChooserTextUnfixedColumn: "Oszlop rögzítésének feloldása",
+			groupByNotSupported: "Az oszlopok rögzítéséhez más konfiguráció szükséges. A csoportosítás funkciót ki kell kapcsolni.",
+			virtualizationNotSupported: "Az oszlopok rögzítéséhez más virtualizációs beállítás szükséges. Használja a rowVirtualization opciót.",
+			columnVirtualizationNotSupported: "Az oszlopok rögzítéséhez más virtualizációs beállítás szükséges. Kapcsolja ki a columnVirtualization opciót.",
+			columnMovingNotSupported: "Az oszlopok rögzítéséhez más konfiguráció szükséges. Az oszlopok mozgatását ki kell kapcsolni.",
+			hidingNotSupported: "Az oszlopok rögzítéséhez más konfiguráció szükséges. Az elrejtés funkciót ki kell kapcsolni.",
+			hierarchicalGridNotSupported: "Az igHierarchicalGrid nem támogatja az oszlopok rögzítését. Az oszlopok rögzítését ki kell kapcsolni.",
+			responsiveNotSupported: "Az oszlopok rögzítéséhez más konfiguráció szükséges. Az adaptív funkciót ki kell kapcsolni.",
+			noGridWidthNotSupported: "Az oszlopok rögzítéséhez más konfiguráció szükséges. A rács szélességét százalékban vagy pixelben kell megadni.",
+			gridHeightInPercentageNotSupported: "Az oszlopok rögzítéséhez más konfiguráció szükséges. A rács magasságát pixelben kell megadni.",
 			defaultColumnWidthInPercentageNotSupported: "Az oszlopok rögzítéséhez más konfiguráció szükséges. Az alapértelmezett oszlopszélességet pixelben kell megadni.",
-			columnsWidthShouldBeSetInPixels: 'Az oszlopok rögzítéséhez más oszlopszélesség-beállítás szükséges. A(z) {key} kulcshoz tartozó oszlop szélességét pixelben kell megadni.',
-			unboundColumnsNotSupported: 'Az oszlopok rögzítéséhez más konfiguráció szükséges. A nem kötött oszlopok használatát ki kell kapcsolni.',
+			columnsWidthShouldBeSetInPixels: "Az oszlopok rögzítéséhez más oszlopszélesség-beállítás szükséges. A(z) {key} kulcshoz tartozó oszlop szélességét pixelben kell megadni.",
+			unboundColumnsNotSupported: "Az oszlopok rögzítéséhez más konfiguráció szükséges. A nem kötött oszlopok használatát ki kell kapcsolni.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Az Excelben történő navigációhoz más konfiguráció szükséges. Az editMode értékét 'cell' vagy 'row' értékre kell állítani.",
-			initialFixingNotApplied: 'A kezdeti javítást nem lehetett alkalmazni a következő kulcsú oszlophoz: {0}. Ok: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Helytelen érték az opciórács szélességének. Ha vannak rögzített oszlopok, akkor a rögzítetlen oszlop(ok) látható területe szélességének nagyobbnak vagy egyenlőnek kell lennie, mint a minimalVisibleAreaWidth értéke.',
-			noneError: 'A rács beállítása sikeres!',
-			notValidIdentifierError: 'A megadott oszlopkulcs érvénytelen. Adjon meg egy olyan oszlopkulcsot, amely megegyezik a meghatározott rácsoszlopok egyikének kulcsával.',
-			fixingRefusedError: 'Ennek az oszlopnak a rögzítése jelenleg nem támogatott. Oldja fel egy másik látható oszlop rögzítését, vagy először használja a showColumn() metódust bármely rejtett, nem rögzített oszlopon.',
-			fixingRefusedMinVisibleAreaWidthError: 'Ez az oszlop nem rögzíthető. A szélessége meghaladja az oszlop rögzítéséhez rendelkezésre álló helyet a rácsban.',
-			alreadyHiddenError: 'Az oszlop rögzítése/feloldása jelenleg nem lehetséges. Az oszlopon először a showColumn() metódust kell használni.',
-			alreadyUnfixedError: 'Ez az oszlop már nincs rögzítve.',
-			alreadyFixedError: 'Ez az oszlop már rögzítve van.',
-			unfixingRefusedError: 'Az oszlop rögzítésének feloldása jelenleg nem lehetséges. Először a showColumn() metódust kell alkalmazni minden olyan oszlopra, amely rejtett és rögzített.',
-			targetNotFoundError: 'A(z) {key} kulcshoz tartozó céloszlop nem található. Ellenőrizze a kereséshez használt kulcsot, és szükség esetén módosítsa.'
+			initialFixingNotApplied: "A kezdeti javítást nem lehetett alkalmazni a következő kulcsú oszlophoz: {0}. Ok: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Helytelen érték az opciórács szélességének. Ha vannak rögzített oszlopok, akkor a rögzítetlen oszlop(ok) látható területe szélességének nagyobbnak vagy egyenlőnek kell lennie, mint a minimalVisibleAreaWidth értéke.",
+			noneError: "A rács beállítása sikeres!",
+			notValidIdentifierError: "A megadott oszlopkulcs érvénytelen. Adjon meg egy olyan oszlopkulcsot, amely megegyezik a meghatározott rácsoszlopok egyikének kulcsával.",
+			fixingRefusedError: "Ennek az oszlopnak a rögzítése jelenleg nem támogatott. Oldja fel egy másik látható oszlop rögzítését, vagy először használja a showColumn() metódust bármely rejtett, nem rögzített oszlopon.",
+			fixingRefusedMinVisibleAreaWidthError: "Ez az oszlop nem rögzíthető. A szélessége meghaladja az oszlop rögzítéséhez rendelkezésre álló helyet a rácsban.",
+			alreadyHiddenError: "Az oszlop rögzítése/feloldása jelenleg nem lehetséges. Az oszlopon először a showColumn() metódust kell használni.",
+			alreadyUnfixedError: "Ez az oszlop már nincs rögzítve.",
+			alreadyFixedError: "Ez az oszlop már rögzítve van.",
+			unfixingRefusedError: "Az oszlop rögzítésének feloldása jelenleg nem lehetséges. Először a showColumn() metódust kell alkalmazni minden olyan oszlopra, amely rejtett és rögzített.",
+			targetNotFoundError: "A(z) {key} kulcshoz tartozó céloszlop nem található. Ellenőrizze a kereséshez használt kulcsot, és szükség esetén módosítsa."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.hu.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "A(z) {optionName} inicializálás után nem szerkeszthető. Az értékét az inicializálás során kell beállítani.",
-			loadMoreDataButtonText: 'Több adat betöltése',
-			appendRowsOnDemandRequiresHeight: 'A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. Meg kell adni a rács magasságát.',
-			groupByNotSupported: 'A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. A csoportosítást ki kell kapcsolni.',
-			pagingNotSupported: 'A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. A lapozást ki kell kapcsolni.',
-			cellMergingNotSupported: 'A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. A cellaegyesítést ki kell kapcsolni.',
-			virtualizationNotSupported: 'A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. A virtualizációt ki kell kapcsolni.'
+			loadMoreDataButtonText: "Több adat betöltése",
+			appendRowsOnDemandRequiresHeight: "A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. Meg kell adni a rács magasságát.",
+			groupByNotSupported: "A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. A csoportosítást ki kell kapcsolni.",
+			pagingNotSupported: "A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. A lapozást ki kell kapcsolni.",
+			cellMergingNotSupported: "A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. A cellaegyesítést ki kell kapcsolni.",
+			virtualizationNotSupported: "A sorok igény szerinti hozzáfűzéséhez más konfiguráció szükséges. A virtualizációt ki kell kapcsolni."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.hu.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "A(z) {optionName} inicializálás után nem szerkeszthető. Az értékét az inicializálás során kell beállítani.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'A többoszlopos fejlécek használatához más konfiguráció szükséges. A columnVirtualization opciót ki kell kapcsolni.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "A többoszlopos fejlécek használatához más konfiguráció szükséges. A columnVirtualization opciót ki kell kapcsolni.",
 			cannotExpandMultiColumnHeader: "A többoszlopos fejléc mérete meghaladja a rögzített terület maximálisan megengedett szélességét, ezért nem bontható ki",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Legalább egy oszlopnak látszania kell egy többoszlopos fejléc kibontásához vagy összecsukásához.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Legalább egy oszlopnak látszania kell egy többoszlopos fejléc kibontásához vagy összecsukásához.",
 			collapsedColumnIconTooltip: "Kibontás",
 			expandedColumnIconTooltip: "Összecsukás"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.hu.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.hu.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.hu.GridGroupBy;

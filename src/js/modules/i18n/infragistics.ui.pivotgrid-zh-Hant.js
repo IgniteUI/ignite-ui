@@ -7,21 +7,19 @@
 *
 */
 
-/*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.PivotGrid = $.ig.PivotGrid || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hant'] = $.ig.locale['zh-Hant'] || {};
+	$.ig.locale[ "zh-Hant" ] = $.ig.locale[ "zh-Hant" ] || {};
 
-    $.ig.locale['zh-Hant'].PivotGrid = {
+    $.ig.locale[ "zh-Hant" ].PivotGrid = {
 		filtersHeader: "將篩選器欄位拖放至此處",
 		measuresHeader: "將資料項目拖放至此處",
 		rowsHeader: "將行欄位拖放到此處",
@@ -31,8 +29,8 @@
 		disabledRowsHeader: "行欄位",
 		disabledColumnsHeader: "列欄位",
 		noSuchAxis: "無此軸"
-     }
- 
-    $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale['zh-Hant'].PivotGrid;
-	return $.ig.locale['zh-Hant'].PivotGrid;
+     };
+
+    $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale[ "zh-Hant" ].PivotGrid;
+	return $.ig.locale[ "zh-Hant" ].PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

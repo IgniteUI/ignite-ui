@@ -8,7 +8,7 @@ import {
     responsiveHost, useHostWidthModes,
 } from './responsive.js';
 
-const $ = await loadIgnite({ modules: ['igGridResponsive'] });
+await loadIgnite({ modules: ['igGridResponsive'] });
 useHostWidthModes();
 
 /**

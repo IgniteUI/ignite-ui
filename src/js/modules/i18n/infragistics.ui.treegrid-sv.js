@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.sv = $.ig.locale.sv || {};
@@ -33,8 +31,7 @@
 
 	$.ig.TreeGridColumnFixing = $.ig.TreeGridColumnFixing || {};
 	$.ig.locale.sv.TreeGridColumnFixing = $.extend({}, $.ig.locale.sv.ColumnFixing);
-	
-	
+
 	$.ig.TreeGridMultiColumnHeaders = $.ig.TreeGridMultiColumnHeaders || {};
 	$.ig.locale.sv.TreeGridMultiColumnHeaders = $.extend({}, $.ig.locale.sv.GridMultiColumnHeaders);
 
@@ -50,7 +47,7 @@
 	});
 
 	$.ig.TreeGridPaging = $.ig.TreeGridPaging || {};
-	$.ig.locale.sv.TreeGridPaging =$.extend({}, $.ig.locale.sv.GridPaging, {
+	$.ig.locale.sv.TreeGridPaging = $.extend({}, $.ig.locale.sv.GridPaging, {
 		contextRowLoadingText: "Läser in...",
 		contextRowRootText: "Rot",
 		columnFixingWithContextRowNotSupported: "Kolumnfixering kräver en annan contextRowMode-inställning. contextRowMode bör ställas in på 'none' för att möjliggöra kolumnfixering."

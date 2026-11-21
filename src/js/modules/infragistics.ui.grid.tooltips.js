@@ -26,8 +26,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igGridTooltips widget.
 		The widget is pluggable to the element where the grid is instantiated and the actual igGrid object doesn't know about this.

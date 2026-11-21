@@ -34,8 +34,7 @@
 		// Browser globals
 		return factory(jQuery);
 }
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	$.widget("ui.igGridColumnMoving", $.ui.igWidget, {
 		/* parentWidgetName="igGrid"*/
@@ -2446,7 +2445,7 @@
 			return false;
 		},
 		_moveColumnOverwrite: function (column, target, after, inDom, callback) {
-			var mp, fixing, isgh, i, hcPreserve;
+			var mp, fixing, i, hcPreserve;
 			this._oldColsSave = this.grid._oldCols ?
 				$.extend(true, [], this.grid._oldCols) : null;
 			this._colsSave = this.grid.options.columns ?
@@ -2463,7 +2462,6 @@
 					this.grid.options.columns = this._colsSave;
 				}
 				fixing = this.grid.element.data("igGridColumnFixing");
-				isgh = !!this.grid._getMultiHeaderColumnById(mp.column);
 				this.grid._columnMovingResets();
 				if (mp.columnFixed) {
 					fixing._unfixColumnInternal(mp.column, mp.target, mp.after);

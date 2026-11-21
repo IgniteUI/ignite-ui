@@ -15,7 +15,6 @@
  *	infragistics.ui.grid.framework.js
  */
 
-/*jshint -W106 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -28,8 +27,7 @@
 		// Browser globals
 		factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	var _aNull = function (val) { return val === null || val === undefined; };
 	$.widget("ui.igTreeGrid", $.ui.igGrid, {
@@ -724,7 +722,7 @@
 			opts.treeDS.enableRemoteLoadOnDemand = o.enableRemoteLoadOnDemand;
 			opts.treeDS.dataSourceUrl = o.dataSourceUrl;
 			/* M.K. 2/13/2015 Fix for bug 189157: When only DataSourceUrl is set via the MVC wrapper Load On Demand requests are incorrect */
-			if (o.dataSourceUrl === null && typeof(ds) === "string") {
+			if (o.dataSourceUrl === null && typeof (ds) === "string") {
 				opts.treeDS.dataSourceUrl = ds;
 			}
 
@@ -1105,14 +1103,12 @@
 			}
 			html += " class=\"" + cssClass + "\" data-row-idx=\"" + rowIndex +
 				"\" aria-level=\"" + dataBoundDepth + "\"";
-			/*jshint -W106*/
+
 			if (!_aNull(key)) {
-				/*jscs:disable*/
 				html += " data-id=\"" + this._kval_from_key(key, data) +
 					"\" id=\"" + id + "_" + this._kval_from_key(key, data) + "\"";
 			} else if (!_aNull(data.ig_pk)) {
 				html += " data-id=\"" + data.ig_pk + "\" id=\"" + id + "_" + data.ig_pk + "\"";
-				/*jscs:enable*/
 			}
 
 			if (rowData.parentCollapsed && dataBoundDepth > 0) {
@@ -1417,7 +1413,8 @@
 						fixedRow: eArgs.fixedRow
 					},
 					eArgs.dataRecord,
-					expand ]);
+					expand
+]);
 			}
 			/* M.H. 8 Sep 2015 Fix for bug 206038: Headers and cells become misaligned when expanding a tree grid row causes a scrollbar to show
 			when virtualization is enabled vertical scrollbar is always rendered,

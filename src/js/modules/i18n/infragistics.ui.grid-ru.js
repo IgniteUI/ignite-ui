@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ru = $.ig.locale.ru || {};
@@ -53,7 +51,7 @@
 		multiRowLayoutHidingNotSupported: "В многострочной компоновке не поддерживаются скрытые столбцы. Пожалуйста, удалите скрытые столбцы из определений столбцов.",
 		scrollableGridAreaNotVisible: "Области фиксированных верхнего и нижнего колонтитулов превышают доступную высоту сетки. Прокручиваемая область невидима. Установите большую высоту сетки.",
 		featureNotSupportedWithMRL: "В многострочной компоновке не поддерживается функция {featureName}. Пожалуйста, удалите эту функцию из списка функций.",
-		editorTypeCannotBeDetermined: 'При обновлении отсутствует достаточно информации для правильного определения типа редактора, который должен использоваться для столбца: '
+		editorTypeCannotBeDetermined: "При обновлении отсутствует достаточно информации для правильного определения типа редактора, который должен использоваться для столбца: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +145,11 @@
 			tooltipTemplate: "Отфильтровано по ${condition}",
 			dropDownButtonLabel: "Переключить раскрывающийся список фильтрации",
 			advancedFilterButtonLabel: "Открыть диалоговое окно расширенного фильтра",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Спрятать фильтр",
 			featureChooserTextHide: "Показать фильтр",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Усиленный фильтр",
 			virtualizationSimpleFilteringNotAllowed: "Когда горизонтальная виртуализация включена, упрощенный режим фильтрации (фильтровочный ряд) не поддерживается. Установите 'усиленный' режим и/или не устанавливайте advancedModeEditorsVisible",
@@ -175,15 +175,15 @@
 			modalDialogCaptionButtonAsc: "Нажмите для сортировки по убыванию",
 			modalDialogCaptionButtonUngroup: "Нажмите для разгруппировки",
 			modalDialogGroupByButtonText: "Добавить",
-			modalDialogCaptionText: 'Добавить к группировке',
-			modalDialogDropDownLabel: 'Показ:',
-			modalDialogClearAllButtonLabel: 'очистить все',
-			modalDialogRootLevelHierarchicalGrid: 'первый уровень',
+			modalDialogCaptionText: "Добавить к группировке",
+			modalDialogDropDownLabel: "Показ:",
+			modalDialogClearAllButtonLabel: "очистить все",
+			modalDialogRootLevelHierarchicalGrid: "первый уровень",
 			modalDialogDropDownButtonCaption: "Нажмите чтобы показать/спрятать",
-			modalDialogButtonApplyText: 'Готово',
-			modalDialogButtonCancelText: 'Отмена',
-			fixedVirualizationNotSupported: 'Функция GroupBy не работает с фиксированной виртуализацией.',
-			summaryRowTitle: 'Группирование строки итогов',
+			modalDialogButtonApplyText: "Готово",
+			modalDialogButtonCancelText: "Отмена",
+			fixedVirualizationNotSupported: "Функция GroupBy не работает с фиксированной виртуализацией.",
+			summaryRowTitle: "Группирование строки итогов",
 			summaryIconTitle: "Сводка для {0}: {1}"
 	};
 
@@ -203,8 +203,8 @@
 			columnChooserShowText: "Показ",
 			columnChooserHideText: "Скрыть",
 			columnChooserResetButtonLabel: "сброс",
-			columnChooserButtonApplyText: 'Готово',
-			columnChooserButtonCancelText: 'Отмена'
+			columnChooserButtonApplyText: "Готово",
+			columnChooserButtonCancelText: "Отмена"
 	};
 
 		$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +221,7 @@
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			pageSizeDropDownLabel: "Показать ",
 			pageSizeDropDownTrailingLabel: "записей",
+
 			//pageSizeDropDownTemplate: "Show ${dropdown} records",
 			nextPageLabelText: "след",
 			prevPageLabelText: "пред",
@@ -228,6 +229,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Стр",
 			currentPageDropDownTrailingLabel: "из ${count}",
+
 			//currentPageDropDownTemplate: "Стр ${dropdown} из ${count}",
 			currentPageDropDownTooltip: "Выберите номер страницы",
 			pageSizeDropDownTooltip: "Выберите количество записей на страницу",
@@ -244,8 +246,8 @@
     $.ig.GridSelection = $.ig.GridSelection || {};
 
    $.ig.locale.ru.GridSelection = {
-	   		optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-        	persistenceImpossible: "Сохранение состояния селекции при обновлении возможно только при установки опции primaryKey в igGrid. Чтобы избежать этой ошибки, пожалуйста, установите первичный ключ или отключите сохранение состояния."
+			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
+			persistenceImpossible: "Сохранение состояния селекции при обновлении возможно только при установки опции primaryKey в igGrid. Чтобы избежать этой ошибки, пожалуйста, установите первичный ключ или отключите сохранение состояния."
     };
 
 	$.ig.GridRowSelectors = $.ig.GridRowSelectors || {};
@@ -265,22 +267,23 @@
 
 	$.ig.locale.ru.GridSorting = {
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-			sortedColumnTooltip: 'отсортировано ${direction}',
-			unsortedColumnTooltip: 'нажмите для сортировки колонки',
-			ascending: 'по возрастанию',
-			descending: 'по убыванию',
-			modalDialogSortByButtonText: 'сортировать',
+			sortedColumnTooltip: "отсортировано ${direction}",
+			unsortedColumnTooltip: "нажмите для сортировки колонки",
+			ascending: "по возрастанию",
+			descending: "по убыванию",
+			modalDialogSortByButtonText: "сортировать",
 			modalDialogResetButton: "сброс",
 			modalDialogCaptionButtonDesc: "Нажмите для сортировки по убыванию",
 			modalDialogCaptionButtonAsc: "Нажмите для сортировки по возрастанию",
 			modalDialogCaptionButtonUnsort: "Нажмите для очистки сортировки",
 			featureChooserText: "Порядок данных",
 			modalDialogCaptionText: "Сортировать по нескольким",
-			modalDialogButtonApplyText: 'Готово',
-			modalDialogButtonCancelText: 'Отмена',
-			sortingHiddenColumnNotSupport: 'Сортировка скрытых колонок не поддерживается',
-			featureChooserSortAsc: 'Порядок А-Я',
-			featureChooserSortDesc: 'Порядок Я-А'
+			modalDialogButtonApplyText: "Готово",
+			modalDialogButtonCancelText: "Отмена",
+			sortingHiddenColumnNotSupport: "Сортировка скрытых колонок не поддерживается",
+			featureChooserSortAsc: "Порядок А-Я",
+			featureChooserSortDesc: "Порядок Я-А"
+
 			//modalDialogButtonSlideCaption: "Нажмите для показа/скрытия отсортированных колонок"
 	};
 
@@ -290,17 +293,18 @@
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
 			featureChooserText: "Скрыть сводки",
 			featureChooserTextHide: "Показать сводки",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Отмена',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Показать/скрыть сводки',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Отмена",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Показать/скрыть сводки",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Кол',
-			defaultSummaryRowDisplayLabelMin: 'Мин',
-			defaultSummaryRowDisplayLabelMax: 'Макс',
-			defaultSummaryRowDisplayLabelSum: 'Сумма',
-			defaultSummaryRowDisplayLabelAvg: 'Сред',
-			defaultSummaryRowDisplayLabelCustom: 'Вычисление',
+			defaultSummaryRowDisplayLabelCount: "Кол",
+			defaultSummaryRowDisplayLabelMin: "Мин",
+			defaultSummaryRowDisplayLabelMax: "Макс",
+			defaultSummaryRowDisplayLabelSum: "Сумма",
+			defaultSummaryRowDisplayLabelAvg: "Сред",
+			defaultSummaryRowDisplayLabelCustom: "Вычисление",
 			calculateSummaryColumnKeyNotSpecified: "Установите идентификатор поля (column key) для вычисления сводки",
 			featureChooserNotReferenced: "Скрипт модуля выбора опций отсутствует. Чтобы избежать этой ошибки, добавьте ссылку на файл ig.ui.grid.featurechooser.js, используйте загрузчик или ссылку на комбинированный скрипт."
 	};
@@ -309,37 +313,37 @@
 
 	$.ig.locale.ru.GridUpdating = {
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-			doneLabel: 'Готово',
-			doneTooltip: 'Завершить редактирование и обновить',
-			cancelLabel: 'Отмена',
-			cancelTooltip: 'Завершить редактирование и не обновлять',
-			addRowLabel: 'Добавить новую запись',
-			addRowTooltip: 'Нажмите для редактирования новой записи',
-			deleteRowLabel: 'Удалить запись',
-			deleteRowTooltip: 'Удалить запись',
-			igTextEditorException: 'В настоящее время невозможно обновить строковые столбцы в сетке. Следует сначала загрузить ui.igTextEditor.',
-			igNumericEditorException: 'В настоящее время невозможно обновить числовые столбцы в сетке. Следует сначала загрузить ui.igNumericEditor.',
-			igCheckboxEditorException: 'В настоящее время невозможно обновить столбцы кнопок с независимой фиксацией в сетке. Следует сначала загрузить ui.igCheckboxEditor.',
-			igCurrencyEditorException: 'В настоящее время невозможно обновить числовые столбцы в формате денежных единиц в сетке. Следует сначала загрузить ui.igCurrencyEditor.',
-			igPercentEditorException: 'В настоящее время невозможно обновить числовые столбцы в процентном формате в сетке. Следует сначала загрузить ui.igPercentEditor.',
-			igDateEditorException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igDateEditor.',
-			igDatePickerException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igDatePicker.',
-			igTimePickerException: 'В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igTimePicker.',
-			igComboException: 'Использование редактора спискового типа в ui.igGrid возможно только при наличии ui.igCombo',
-			igRatingException: 'Использование редактора рейтингового типа в ui.igGrid возможно только при наличии ui.igRating',
-			igValidatorException: 'Опции валидности в igGridUpdating доступны только при наличии ui.igValidator',
+			doneLabel: "Готово",
+			doneTooltip: "Завершить редактирование и обновить",
+			cancelLabel: "Отмена",
+			cancelTooltip: "Завершить редактирование и не обновлять",
+			addRowLabel: "Добавить новую запись",
+			addRowTooltip: "Нажмите для редактирования новой записи",
+			deleteRowLabel: "Удалить запись",
+			deleteRowTooltip: "Удалить запись",
+			igTextEditorException: "В настоящее время невозможно обновить строковые столбцы в сетке. Следует сначала загрузить ui.igTextEditor.",
+			igNumericEditorException: "В настоящее время невозможно обновить числовые столбцы в сетке. Следует сначала загрузить ui.igNumericEditor.",
+			igCheckboxEditorException: "В настоящее время невозможно обновить столбцы кнопок с независимой фиксацией в сетке. Следует сначала загрузить ui.igCheckboxEditor.",
+			igCurrencyEditorException: "В настоящее время невозможно обновить числовые столбцы в формате денежных единиц в сетке. Следует сначала загрузить ui.igCurrencyEditor.",
+			igPercentEditorException: "В настоящее время невозможно обновить числовые столбцы в процентном формате в сетке. Следует сначала загрузить ui.igPercentEditor.",
+			igDateEditorException: "В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igDateEditor.",
+			igDatePickerException: "В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igDatePicker.",
+			igTimePickerException: "В настоящее время невозможно обновить столбцы с датами в сетке. Следует сначала загрузить ui.igTimePicker.",
+			igComboException: "Использование редактора спискового типа в ui.igGrid возможно только при наличии ui.igCombo",
+			igRatingException: "Использование редактора рейтингового типа в ui.igGrid возможно только при наличии ui.igRating",
+			igValidatorException: "Опции валидности в igGridUpdating доступны только при наличии ui.igValidator",
 			noPrimaryKeyException: 'Обновление после удаления возможно только если установлено "primaryKey" в опциях igGrid.',
-			hiddenColumnValidationException: 'Невозможно редактировать запись со скрытой колонкой и валидацией.',
+			hiddenColumnValidationException: "Невозможно редактировать запись со скрытой колонкой и валидацией.",
 			dataDirtyException: 'Таблица содержит несохраненные данные. Чтобы избежать сообщения об ошибке, установите опцию "autoCommit" в igGrid или обработайте событие "dataDirty" из igGridUpdating и возвратите false из обработчика. Обработчик также может вызвать "commit()" из igGrid.',
-			recordOrPropertyNotFoundException: 'Не удалось найти указанную запись или свойство. Проверьте критерии поиска и, при необходимости, выполните их настройку.',
+			recordOrPropertyNotFoundException: "Не удалось найти указанную запись или свойство. Проверьте критерии поиска и, при необходимости, выполните их настройку.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'Обновление с помощью editMode: "row" требует другой конфигурации. columnVirtualization должен быть отключен.',
-			rowEditDialogCaptionLabel: 'Редактировать запись',
+			rowEditDialogCaptionLabel: "Редактировать запись",
 			excelNavigationNotSupportedWithCurrentEditMode: 'Требуется другая конфигурация ExcelNavigation. Для editMode следует задать значение "cell" или "row".',
 			columnNotFound: "Указанный ключ столбца не найден в видимом наборе столбцов или же указанный индекс находился за пределами допустимого диапазона.",
 			rowOrColumnSpecifiedOutOfView: "В настоящее время невозможно редактирование выбранной строки или столбца. Они должны быть видны на текущей странице и в блоке виртуализации.",
 			editingInProgress: "Строка или ячейка в настоящее время редактируется. Нельзя запускать новую процедуру обновления данных, пока не завершено текущее редактирование.",
-			undefinedCellValue: 'В качестве значения ячейки нельзя установить неопределенное значение.',
-			addChildTooltip: 'Добавьте дочернюю строку',
+			undefinedCellValue: "В качестве значения ячейки нельзя установить неопределенное значение.",
+			addChildTooltip: "Добавьте дочернюю строку",
 			multiRowGridNotSupportedWithCurrentEditMode: "Если для сетки включен макет с несколькими строками, поддерживается только режим редактирования диалога.",
 			virtualizationNotSupportedWithoutAutoCommit: "Пока деактивирована опция autoCommit, включение обновления и виртуализации не поддерживается. Активируйте опцию сетки autoCommit."
 	};
@@ -355,21 +359,21 @@
 
     $.ig.locale.ru.ColumnMoving = {
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-            movingDialogButtonApplyText: 'Готово',
-            movingDialogButtonCancelText: 'Отмена',
-            movingDialogCaptionButtonDesc: 'Переместить вверх',
-            movingDialogCaptionButtonAsc: 'Переместить вниз',
-            movingDialogCaptionText: 'Переместить колонки',
-            movingDialogDisplayText: 'Переместить колонки',
+            movingDialogButtonApplyText: "Готово",
+            movingDialogButtonCancelText: "Отмена",
+            movingDialogCaptionButtonDesc: "Переместить вверх",
+            movingDialogCaptionButtonAsc: "Переместить вниз",
+            movingDialogCaptionText: "Переместить колонки",
+            movingDialogDisplayText: "Переместить колонки",
             movingDialogDropTooltipText: "Переместить сюда",
-            movingDialogCloseButtonTitle: 'Закройте диалоговое окно перемещения',
-            dropDownMoveLeftText: 'Переместить влево',
-            dropDownMoveRightText: 'Переместить вправо',
-            dropDownMoveFirstText: 'Переместить в начало',
-            dropDownMoveLastText: 'Переместить в конец',
+            movingDialogCloseButtonTitle: "Закройте диалоговое окно перемещения",
+            dropDownMoveLeftText: "Переместить влево",
+            dropDownMoveRightText: "Переместить вправо",
+            dropDownMoveFirstText: "Переместить в начало",
+            dropDownMoveLastText: "Переместить в конец",
             featureChooserNotReferenced: "Скрипт модуля выбора опций отсутствует. Чтобы избежать этой ошибки, добавьте ссылку на файл ig.ui.grid.featurechooser.js, используйте загрузчик или ссылку на комбинированный скрипт.",
-            movingToolTipMove: 'Переместить',
-            featureChooserSubmenuText: 'Двигать',
+            movingToolTipMove: "Переместить",
+            featureChooserSubmenuText: "Двигать",
             columnVirtualizationEnabled: "Для перемещения столбца требуется другая установка виртуализации. Используйте опцию rowVirtualization или установите для параметра virtualizationMode значение 'continuous'."
     };
 
@@ -377,64 +381,64 @@
 
     $.ig.locale.ru.ColumnFixing = {
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-            headerFixButtonText: 'Нажмите для закрепления этой колонки',
-            headerUnfixButtonText: 'Нажмите для открепления этой колонки',
-            featureChooserTextFixedColumn: 'Закрепить колонку',
-            featureChooserTextUnfixedColumn: 'Открепить колонку',
-            groupByNotSupported: 'igGridGroupBy не поддерживается вместе с ColumnFixing',
-            virtualizationNotSupported: 'Функция сетки – виртуализация позволяет выполнять виртуализацию как строк, так и столбцов. С опцией ColumnFixing виртуализация столбцов не поддерживается. Активируйте опцию rowVirtualization сетки',
-            columnVirtualizationNotSupported: 'С опцией ColumnFixing виртуализация столбцов не поддерживается',
-            columnMovingNotSupported: 'igGridColumnMoving не поддерживается вместе с ColumnFixing',
-            hidingNotSupported: 'igGridHiding не поддерживается вместе с ColumnFixing',
-            hierarchicalGridNotSupported: 'igHierarchicalGrid не поддерживается вместе с ColumnFixing',
-            responsiveNotSupported: 'igGridResponsive не поддерживается вместе с ColumnFixing',
-            noGridWidthNotSupported: 'Для фиксации столбцов требуется другая конфигурация. Ширину сетки следует устанавливать или в процентах, или в пикселах.',
-            gridHeightInPercentageNotSupported: 'Для фиксации столбцов требуется другая конфигурация. Высоту сетки следует устанавливать в пикселах.',
+            headerFixButtonText: "Нажмите для закрепления этой колонки",
+            headerUnfixButtonText: "Нажмите для открепления этой колонки",
+            featureChooserTextFixedColumn: "Закрепить колонку",
+            featureChooserTextUnfixedColumn: "Открепить колонку",
+            groupByNotSupported: "igGridGroupBy не поддерживается вместе с ColumnFixing",
+            virtualizationNotSupported: "Функция сетки – виртуализация позволяет выполнять виртуализацию как строк, так и столбцов. С опцией ColumnFixing виртуализация столбцов не поддерживается. Активируйте опцию rowVirtualization сетки",
+            columnVirtualizationNotSupported: "С опцией ColumnFixing виртуализация столбцов не поддерживается",
+            columnMovingNotSupported: "igGridColumnMoving не поддерживается вместе с ColumnFixing",
+            hidingNotSupported: "igGridHiding не поддерживается вместе с ColumnFixing",
+            hierarchicalGridNotSupported: "igHierarchicalGrid не поддерживается вместе с ColumnFixing",
+            responsiveNotSupported: "igGridResponsive не поддерживается вместе с ColumnFixing",
+            noGridWidthNotSupported: "Для фиксации столбцов требуется другая конфигурация. Ширину сетки следует устанавливать или в процентах, или в пикселах.",
+            gridHeightInPercentageNotSupported: "Для фиксации столбцов требуется другая конфигурация. Высоту сетки следует устанавливать в пикселах.",
             defaultColumnWidthInPercentageNotSupported: "При использовании опции ColumnFixing ширина столбца в процентах по умолчанию не поддерживается",
-            columnsWidthShouldBeSetInPixels: 'Для ColumnFixing требуются задать другую ширину столбца. Ширину столбца с ключом {key} следует задать в пикселях.',
-            unboundColumnsNotSupported: 'Опция ColumnFixing не поддерживается с несвязанными столбцами',
+            columnsWidthShouldBeSetInPixels: "Для ColumnFixing требуются задать другую ширину столбца. Ширину столбца с ключом {key} следует задать в пикселях.",
+            unboundColumnsNotSupported: "Опция ColumnFixing не поддерживается с несвязанными столбцами",
             excelNavigationNotSupportedWithCurrentEditMode: "Режим навигации Excel поддерживается только для режимов редактирования ячейки и редактирования строки. Для предотвращения этой ошибки отключите опцию excelNavigationMode либо установите с помощью параметра editMode режим редактирования ячейки или строки.",
-            initialFixingNotApplied: 'Исходная фиксация не может быть применена к столбцу с ключом: {0}. Причина: {1}', // {0} is placeholder for columnKey, {1} error message
-            setOptionGridWidthException: 'Неверное значение для ширины сетки. При наличии зафиксированных столбцов ширина видимой области незафиксированного(-ых) столбца(-ов) должна превышать или равняться значению minimalVisibleAreaWidth.',
-			noneError: 'Ошибки отсутствуют',
-			notValidIdentifierError: 'Столбец с указанным идентификатором отсутствует',
-			fixingRefusedError: 'Фиксация невозможна, поскольку имеется ТОЛЬКО один видимый незафиксированный столбец',
-			fixingRefusedMinVisibleAreaWidthError: 'Фиксация столбца недопустима вследствие минимальной ширины видимой области для незафиксированных столбцов',
-			alreadyHiddenError: 'Попытка зафиксировать / отменить фиксацию скрытого столбца',
-			alreadyUnfixedError: 'Попытка отменить фиксацию незафиксированного столбца',
-			alreadyFixedError: 'Попытка зафиксировать ранее зафиксированный столбец',
-			unfixingRefusedError: 'Отмена фиксации невозможна, поскольку имеется только один видимый зафиксированный столбец и, по крайней мере, один скрытый зафиксированный столбец.',
-			targetNotFoundError: 'Не удалось найти целевой столбец с ключом {key}. Проверьте ключ, который вы использовали для поиска и, при необходимости, выполните правку.'
+            initialFixingNotApplied: "Исходная фиксация не может быть применена к столбцу с ключом: {0}. Причина: {1}", // {0} is placeholder for columnKey, {1} error message
+            setOptionGridWidthException: "Неверное значение для ширины сетки. При наличии зафиксированных столбцов ширина видимой области незафиксированного(-ых) столбца(-ов) должна превышать или равняться значению minimalVisibleAreaWidth.",
+			noneError: "Ошибки отсутствуют",
+			notValidIdentifierError: "Столбец с указанным идентификатором отсутствует",
+			fixingRefusedError: "Фиксация невозможна, поскольку имеется ТОЛЬКО один видимый незафиксированный столбец",
+			fixingRefusedMinVisibleAreaWidthError: "Фиксация столбца недопустима вследствие минимальной ширины видимой области для незафиксированных столбцов",
+			alreadyHiddenError: "Попытка зафиксировать / отменить фиксацию скрытого столбца",
+			alreadyUnfixedError: "Попытка отменить фиксацию незафиксированного столбца",
+			alreadyFixedError: "Попытка зафиксировать ранее зафиксированный столбец",
+			unfixingRefusedError: "Отмена фиксации невозможна, поскольку имеется только один видимый зафиксированный столбец и, по крайней мере, один скрытый зафиксированный столбец.",
+			targetNotFoundError: "Не удалось найти целевой столбец с ключом {key}. Проверьте ключ, который вы использовали для поиска и, при необходимости, выполните правку."
     };
 
     $.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
     $.ig.locale.ru.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-    		loadMoreDataButtonText: 'Загрузить больше данных',
-    		appendRowsOnDemandRequiresHeight: 'Требуется установить высоту для использования AppendRowsOnDemand',
-    		groupByNotSupported: 'igGridGroupBy не поддерживается вместе с AppendRowsOnDemand',
-    		pagingNotSupported: 'igGridPaging не поддерживается вместе с AppendRowsOnDemand',
-    		cellMergingNotSupported: 'igGridCellMerging не поддерживается вместе с AppendRowsOnDemand',
-    		virtualizationNotSupported: 'Виртуализация не поддерживается вместе с AppendRowsOnDemand'
+			loadMoreDataButtonText: "Загрузить больше данных",
+			appendRowsOnDemandRequiresHeight: "Требуется установить высоту для использования AppendRowsOnDemand",
+			groupByNotSupported: "igGridGroupBy не поддерживается вместе с AppendRowsOnDemand",
+			pagingNotSupported: "igGridPaging не поддерживается вместе с AppendRowsOnDemand",
+			cellMergingNotSupported: "igGridCellMerging не поддерживается вместе с AppendRowsOnDemand",
+			virtualizationNotSupported: "Виртуализация не поддерживается вместе с AppendRowsOnDemand"
     };
 
     $.ig.igGridResponsive = $.ig.igGridResponsive || {};
 
     $.ig.locale.ru.igGridResponsive = {
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-    	    fixedVirualizationNotSupported: 'Опция igGridResponsive не поддерживается с фиксированной виртуализацией'
+			fixedVirualizationNotSupported: "Опция igGridResponsive не поддерживается с фиксированной виртуализацией"
     };
 
     $.ig.igGridMultiColumnHeaders = $.ig.igGridMultiColumnHeaders || {};
 
     $.ig.locale.ru.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "Нельзя редактировать {optionName} после инициализации. Это значение следует задать в процессе инициализации.",
-    	    multiColumnHeadersNotSupportedWithColumnVirtualization: 'Заголовки для нескольких столбцов не поддерживаются с опцией columnVirtualization',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Заголовки для нескольких столбцов не поддерживаются с опцией columnVirtualization",
 			cannotExpandMultiColumnHeader: "Multi-Column header exceeds the maximum allowed fixed area width and therefore cannot be expanded",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'При растягивании или сжатии заголовка для нескольких столбцов у вас должен отображаться хотя бы один столбец.',
-    	    collapsedColumnIconTooltip: "Растянуть",
-    	    expandedColumnIconTooltip: "Сжать"
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "При растягивании или сжатии заголовка для нескольких столбцов у вас должен отображаться хотя бы один столбец.",
+			collapsedColumnIconTooltip: "Растянуть",
+			expandedColumnIconTooltip: "Сжать"
     };
 
     $.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.ru.Grid;

@@ -7,15 +7,13 @@
 *
 */
 
-/*global define */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.PivotGrid = $.ig.PivotGrid || {};
 	$.ig.locale = $.ig.locale || {};
@@ -31,8 +29,8 @@
                 disabledRowsHeader: "Поля для рядов",
                 disabledColumnsHeader: "Поля для колонок",
                 noSuchAxis: "Ось не существует"
-     }
- 
+     };
+
     $.ig.PivotGrid.locale = $.ig.PivotGrid.locale || $.ig.locale.ru.PivotGrid;
 	return $.ig.locale.ru.PivotGrid;
 }));// REMOVE_FROM_COMBINED_FILES

@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nb = $.ig.locale.nb || {};
@@ -39,6 +37,7 @@
 			virtualizationRequiresHeight: "Virtualisering krever at høyden på rutenettet er angitt. Det bør oppgis en verdi for rutenetthøyden.",
 			colVirtualizationDenied: "columnVirtualization krever en annen virtualizationMode-innstilling.vVirtualizationMode bør settes til 'fixed'.",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns er deaktivert og ingen kolonner er definert for rutenettet. Enten aktiver autoGenerateColumns eller spesifiser kolonnene manuelt.",
+
 			//templatingEnabledButNoTemplate: "Aktivering av jQueryTemplating fungerer bare når en mal er definert. Malen bør angis gjennom alternativet rowTemplate.",
 			expandTooltip: "Utvid rad",
 			collapseTooltip: "Skjul rad",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "Multi-Row Layout støtter ikke skjulte kolonner. Fjern skjulte kolonner fra kolonnedefinisjonene.",
 			scrollableGridAreaNotVisible: "Faste topp- og bunntekstområder er større enn tilgjengelig rutehøyde. Det rullbare området er ikke synlig. Angi en større rutehøyde.",
 			featureNotSupportedWithMRL: "{featureName} støttes ikke med Layout med flere rader. Fjern funksjonen fra funksjonslisten.",
-			editorTypeCannotBeDetermined: 'Oppdateringen hadde ikke nok informasjon til å fastslå hvilken type redaktør som skal brukes for kolonnen: '
+			editorTypeCannotBeDetermined: "Oppdateringen hadde ikke nok informasjon til å fastslå hvilken type redaktør som skal brukes for kolonnen: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "${condition}-filteret er brukt",
 			dropDownButtonLabel: "Veksle mellom rullegardinmenyen for filtrering",
 			advancedFilterButtonLabel: "Åpne avansert filtreringsdialogboks",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Skjul filter",
 			featureChooserTextHide: "Vis filter",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Avansert filter",
 			virtualizationSimpleFilteringNotAllowed: "Kolonnevirtualisering krever en annen type filtrering. Sett filtreringsmodus til 'advanced' eller deaktiver advancedModeEditorsVisible",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Sorter synkende",
 			modalDialogCaptionButtonUngroup: "Opphev gruppering",
 			modalDialogGroupByButtonText: "Gruppe av",
-			modalDialogCaptionText: 'Legg til i gruppe etter',
-			modalDialogDropDownLabel: 'Viser:',
-			modalDialogClearAllButtonLabel: 'Rydd alt',
-			modalDialogRootLevelHierarchicalGrid: 'Rot',
+			modalDialogCaptionText: "Legg til i gruppe etter",
+			modalDialogDropDownLabel: "Viser:",
+			modalDialogClearAllButtonLabel: "Rydd alt",
+			modalDialogRootLevelHierarchicalGrid: "Rot",
 			modalDialogDropDownButtonCaption: "Vis skjul",
-			modalDialogButtonApplyText: 'Søke om',
-			modalDialogButtonCancelText: 'Avbryt',
+			modalDialogButtonApplyText: "Søke om",
+			modalDialogButtonCancelText: "Avbryt",
 			fixedVirualizationNotSupported: "Group By krever en annen virtualiseringsinnstilling. VirtualizationMode bør settes til 'continuous'.",
-			summaryRowTitle: 'Gruppering av sammendragsrekke',
+			summaryRowTitle: "Gruppering av sammendragsrekke",
 			summaryIconTitle: "Sammendrag for {0}: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Skjulte kolonner",
 			columnHideText: "Gjemme seg",
 			columnChooserCaptionLabel: "Spaltevelger",
+
 			//columnChooserCheckboxesHeader: "Utsikt",
 			//columnChooserColumnsHeader: "Kolonne",
 			columnChooserCloseButtonTooltip: "Lukk",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Forestilling",
 			columnChooserHideText: "Gjemme seg",
 			columnChooserResetButtonLabel: "Nullstille",
-			columnChooserButtonApplyText: 'Søke om',
-			columnChooserButtonCancelText: 'Avbryt'
+			columnChooserButtonApplyText: "Søke om",
+			columnChooserButtonCancelText: "Avbryt"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "{optionName} kan ikke redigeres etter initialisering. Verdien bør settes under initialisering.",
 			pageSizeDropDownLabel: "Forestilling ",
 			pageSizeDropDownTrailingLabel: "poster",
+
 			//pageSizeDropDownTemplate: "Vis ${dropdown} poster",
 			nextPageLabelText: "Neste",
 			prevPageLabelText: "Forrige",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Side",
 			currentPageDropDownTrailingLabel: "av ${count}",
+
 			//currentPageDropDownTemplate: "Side ${dropdown} av ${count}",
 			currentPageDropDownTooltip: "Velg sideindeks",
 			pageSizeDropDownTooltip: "Velg antall poster per side",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.nb.GridSorting = {
 			optionChangeNotSupported: "{optionName} kan ikke redigeres etter initialisering. Verdien bør settes under initialisering.",
-			sortedColumnTooltip: 'Sortert ${direction}',
-			unsortedColumnTooltip: 'Sorter kolonne',
-			ascending: 'stigende',
-			descending: 'synkende',
-			modalDialogSortByButtonText: 'Sorter etter',
+			sortedColumnTooltip: "Sortert ${direction}",
+			unsortedColumnTooltip: "Sorter kolonne",
+			ascending: "stigende",
+			descending: "synkende",
+			modalDialogSortByButtonText: "Sorter etter",
 			modalDialogResetButton: "Nullstille",
 			modalDialogCaptionButtonDesc: "Klikk for å sortere synkende",
 			modalDialogCaptionButtonAsc: "Klikk for å sortere stigende",
 			modalDialogCaptionButtonUnsort: "Klikk for å fjerne sorteringen",
 			featureChooserText: "Sorter på flere",
 			modalDialogCaptionText: "Sorter på flere",
-			modalDialogButtonApplyText: 'Søke om',
-			modalDialogButtonCancelText: 'Avbryt',
-			sortingHiddenColumnNotSupport: 'Den angitte kolonnen kunne ikke sorteres fordi den er skjult. Bruk metoden showColumn() før du prøver å sortere den.',
-			featureChooserSortAsc: 'Sorter stigende',
-			featureChooserSortDesc: 'Sorter synkende'
+			modalDialogButtonApplyText: "Søke om",
+			modalDialogButtonCancelText: "Avbryt",
+			sortingHiddenColumnNotSupport: "Den angitte kolonnen kunne ikke sorteres fordi den er skjult. Bruk metoden showColumn() før du prøver å sortere den.",
+			featureChooserSortAsc: "Sorter stigende",
+			featureChooserSortDesc: "Sorter synkende"
+
 			//modalDialogButtonSlideCaption: "Klikk for å vise/skjule sorterte kolonner"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "{optionName} kan ikke redigeres etter initialisering. Verdien bør settes under initialisering.",
 			featureChooserText: "Skjul sammendrag",
 			featureChooserTextHide: "Vis sammendrag",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Avbryt',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Vis/skjul sammendrag',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Avbryt",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Vis/skjul sammendrag",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Telle',
-			defaultSummaryRowDisplayLabelMin: 'Min',
-			defaultSummaryRowDisplayLabelMax: 'Maks',
-			defaultSummaryRowDisplayLabelSum: 'Sum',
-			defaultSummaryRowDisplayLabelAvg: 'Gj.sn',
-			defaultSummaryRowDisplayLabelCustom: 'Tilpasset',
+			defaultSummaryRowDisplayLabelCount: "Telle",
+			defaultSummaryRowDisplayLabelMin: "Min",
+			defaultSummaryRowDisplayLabelMax: "Maks",
+			defaultSummaryRowDisplayLabelSum: "Sum",
+			defaultSummaryRowDisplayLabelAvg: "Gj.sn",
+			defaultSummaryRowDisplayLabelCustom: "Tilpasset",
 			calculateSummaryColumnKeyNotSpecified: "Kolonnenøkkel mangler. Enkolonnenøkkel bør spesifiseres for å beregne sammendrag.",
 			featureChooserNotReferenced: "En referanse til Feature Chooser mangler. Inkluder infragistics.ui.grid.featurechooser.js i prosjektet ditt, eller bruk en av de kombinerte skriptfilene."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.nb.GridUpdating = {
 			optionChangeNotSupported: "{optionName} kan ikke redigeres etter initialisering. Verdien bør settes under initialisering.",
-			doneLabel: 'Ferdig',
-			doneTooltip: 'Slutt å redigere og oppdatere',
-			cancelLabel: 'Avbryt',
-			cancelTooltip: 'Slutt å redigere uten å oppdatere',
-			addRowLabel: 'Legg til ny rad',
-			addRowTooltip: 'Begynn å legge til en ny rad',
-			deleteRowLabel: 'Slett rad',
-			deleteRowTooltip: 'Slett rad',
-			igTextEditorException: 'Det er foreløpig ikke mulig å oppdatere strengkolonner i rutenettet. ui.igTextEditor bør lastes først.',
-			igNumericEditorException: 'Det er foreløpig ikke mulig å oppdatere numeriske kolonner i rutenettet. ui.igNumericEditor bør lastes først.',
-			igCheckboxEditorException: 'Det er foreløpig ikke mulig å oppdatere avmerkingsbokskolonner i rutenettet. ui.igCheckboxEditor bør lastes først.',
-			igCurrencyEditorException: 'Det er foreløpig ikke mulig å oppdatere numeriske kolonner med valutaformat i rutenettet. ui.igCurrencyEditor bør lastes først.',
-			igPercentEditorException: 'Det er foreløpig ikke mulig å oppdatere numeriske kolonner med prosentformat i rutenettet. ui.igPercentEditor bør lastes først.',
-			igDateEditorException: 'Det er foreløpig ikke mulig å oppdatere datokolonner i rutenettet. ui.igDateEditor bør lastes først.',
-			igDatePickerException: 'Det er foreløpig ikke mulig å oppdatere datokolonner i rutenettet. ui.igDatePicker bør lastes først.',
-			igTimePickerException: 'Det er foreløpig ikke mulig å oppdatere datokolonner i rutenettet. ui.igTimePicker bør lastes først.',
-			igComboException: 'Det er for øyeblikket ikke mulig å bruke en kombinasjon i rutenettet. ui.igCombo bør lastes først.',
-			igRatingException: 'Det er foreløpig ikke mulig å bruke igRating som redaktør i rutenettet. ui.igRating bør lastes inn først.',
-			igValidatorException: 'Det er foreløpig ikke mulig å støtte validering med alternativene definert i igGridUpdating. ui.igValidator skal lastes inn først.',
-			noPrimaryKeyException: 'For å støtte oppdateringsoperasjoner etter at en rad ble slettet, bør programmet definere primaryKey i alternativer for igGrid.',
-			hiddenColumnValidationException: 'Kan ikke redigere rad som har en skjult kolonne med aktivert validering.',
-			dataDirtyException: 'Rutenettet har ventende transaksjoner som kan påvirke gjengivelse av data. For å forhindre unntak kan programmet aktivere autoCommit-alternativet til igGrid, eller det bør behandle dataDirty-hendelsen med igGridUpdating og returnere false. Mens du behandler denne hendelsen, kan programmet også commit() data i igGrid.',
-			recordOrPropertyNotFoundException: 'Den angitte posten eller eiendommen ble ikke funnet. Kontroller kriteriene for søket og juster dem om nødvendig.',
+			doneLabel: "Ferdig",
+			doneTooltip: "Slutt å redigere og oppdatere",
+			cancelLabel: "Avbryt",
+			cancelTooltip: "Slutt å redigere uten å oppdatere",
+			addRowLabel: "Legg til ny rad",
+			addRowTooltip: "Begynn å legge til en ny rad",
+			deleteRowLabel: "Slett rad",
+			deleteRowTooltip: "Slett rad",
+			igTextEditorException: "Det er foreløpig ikke mulig å oppdatere strengkolonner i rutenettet. ui.igTextEditor bør lastes først.",
+			igNumericEditorException: "Det er foreløpig ikke mulig å oppdatere numeriske kolonner i rutenettet. ui.igNumericEditor bør lastes først.",
+			igCheckboxEditorException: "Det er foreløpig ikke mulig å oppdatere avmerkingsbokskolonner i rutenettet. ui.igCheckboxEditor bør lastes først.",
+			igCurrencyEditorException: "Det er foreløpig ikke mulig å oppdatere numeriske kolonner med valutaformat i rutenettet. ui.igCurrencyEditor bør lastes først.",
+			igPercentEditorException: "Det er foreløpig ikke mulig å oppdatere numeriske kolonner med prosentformat i rutenettet. ui.igPercentEditor bør lastes først.",
+			igDateEditorException: "Det er foreløpig ikke mulig å oppdatere datokolonner i rutenettet. ui.igDateEditor bør lastes først.",
+			igDatePickerException: "Det er foreløpig ikke mulig å oppdatere datokolonner i rutenettet. ui.igDatePicker bør lastes først.",
+			igTimePickerException: "Det er foreløpig ikke mulig å oppdatere datokolonner i rutenettet. ui.igTimePicker bør lastes først.",
+			igComboException: "Det er for øyeblikket ikke mulig å bruke en kombinasjon i rutenettet. ui.igCombo bør lastes først.",
+			igRatingException: "Det er foreløpig ikke mulig å bruke igRating som redaktør i rutenettet. ui.igRating bør lastes inn først.",
+			igValidatorException: "Det er foreløpig ikke mulig å støtte validering med alternativene definert i igGridUpdating. ui.igValidator skal lastes inn først.",
+			noPrimaryKeyException: "For å støtte oppdateringsoperasjoner etter at en rad ble slettet, bør programmet definere primaryKey i alternativer for igGrid.",
+			hiddenColumnValidationException: "Kan ikke redigere rad som har en skjult kolonne med aktivert validering.",
+			dataDirtyException: "Rutenettet har ventende transaksjoner som kan påvirke gjengivelse av data. For å forhindre unntak kan programmet aktivere autoCommit-alternativet til igGrid, eller det bør behandle dataDirty-hendelsen med igGridUpdating og returnere false. Mens du behandler denne hendelsen, kan programmet også commit() data i igGrid.",
+			recordOrPropertyNotFoundException: "Den angitte posten eller eiendommen ble ikke funnet. Kontroller kriteriene for søket og juster dem om nødvendig.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'Oppdatering med editMode: "rad" krever en annen konfigurasjon. columnVirtualization bør deaktiveres.',
-			rowEditDialogCaptionLabel: 'Rediger raddata',
+			rowEditDialogCaptionLabel: "Rediger raddata",
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Navigasjon krever en annen konfigurasjon. editMode bør settes til 'cell' eller 'row'.",
 			columnNotFound: "Den angitte kolonnenøkkelen ble ikke funnet i samlingen for de synlige kolonnene, eller den angitte indeksen var utenfor området.",
 			rowOrColumnSpecifiedOutOfView: "Det er foreløpig ikke mulig å redigere den angitte raden eller kolonnen. Den skal være synlig på gjeldende side og virtualiseringsramme.",
 			editingInProgress: "En rad eller celle redigeres for tiden. En annen oppdateringsprosedyre kan ikke starte før den nåværende redigeringen er fullført.",
-			undefinedCellValue: 'Udefinert kan ikke angis som en celleverdi.',
-			addChildTooltip: 'Legg til en barnerad',
+			undefinedCellValue: "Udefinert kan ikke angis som en celleverdi.",
+			addChildTooltip: "Legg til en barnerad",
 			multiRowGridNotSupportedWithCurrentEditMode: "Når rutenettet har Multi-Row Layout aktivert, støttes bare redigeringsmodus for dialog.",
 			virtualizationNotSupportedWithoutAutoCommit: " Aktivering av oppdatering og virtualisering mens autoCommit er satt til falsk, støttes ikke. Angi alternativet AutoCommit i rutenettet til true."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.nb.ColumnMoving = {
 			optionChangeNotSupported: "{optionName} kan ikke redigeres etter initialisering. Verdien bør settes under initialisering.",
-			movingDialogButtonApplyText: 'Søke om',
-			movingDialogButtonCancelText: 'Avbryt',
-			movingDialogCaptionButtonDesc: 'Flytt ned',
-			movingDialogCaptionButtonAsc: 'Flytte opp',
-			movingDialogCaptionText: 'Flytt kolonner',
-			movingDialogDisplayText: 'Flytt kolonner',
+			movingDialogButtonApplyText: "Søke om",
+			movingDialogButtonCancelText: "Avbryt",
+			movingDialogCaptionButtonDesc: "Flytt ned",
+			movingDialogCaptionButtonAsc: "Flytte opp",
+			movingDialogCaptionText: "Flytt kolonner",
+			movingDialogDisplayText: "Flytt kolonner",
 			movingDialogDropTooltipText: "Flytt her",
-			movingDialogCloseButtonTitle: 'Lukk bevegelig dialog',
-			dropDownMoveLeftText: 'Gå til venstre',
-			dropDownMoveRightText: 'Flytt til høyre',
-			dropDownMoveFirstText: 'Flytt først',
-			dropDownMoveLastText: 'Flytt sist',
-			featureChooserNotReferenced: 'En referanse til Feature Chooser mangler. Inkluder infragistics.ui.grid.featurechooser.js i prosjektet ditt, eller bruk en av de kombinerte skriptfilene.',
-			movingToolTipMove: 'Bevege',
-			featureChooserSubmenuText: 'Flytte til',
+			movingDialogCloseButtonTitle: "Lukk bevegelig dialog",
+			dropDownMoveLeftText: "Gå til venstre",
+			dropDownMoveRightText: "Flytt til høyre",
+			dropDownMoveFirstText: "Flytt først",
+			dropDownMoveLastText: "Flytt sist",
+			featureChooserNotReferenced: "En referanse til Feature Chooser mangler. Inkluder infragistics.ui.grid.featurechooser.js i prosjektet ditt, eller bruk en av de kombinerte skriptfilene.",
+			movingToolTipMove: "Bevege",
+			featureChooserSubmenuText: "Flytte til",
 			columnVirtualizationEnabled: "Kolonnebevegelse krever en annen virtualiseringsinnstilling. Bruk rowVirtualization eller sett virtualizationMode til 'continuous'."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.nb.ColumnFixing = {
 			optionChangeNotSupported: "{optionName} kan ikke redigeres etter initialisering. Verdien bør settes under initialisering.",
-			headerFixButtonText: 'Rett opp denne kolonnen',
-			headerUnfixButtonText: 'Fjern fikseringen av denne kolonnen',
-			featureChooserTextFixedColumn: 'Fikser kolonne',
-			featureChooserTextUnfixedColumn: 'Unfikser kolonne',
-			groupByNotSupported: 'Kolonnefiksering krever en annen konfigurasjon. Group By-funksjonaliteten bør deaktiveres.',
-			virtualizationNotSupported: 'Kolonnefiksering krever en annen virtualiseringsinnstilling. rowVirtualization bør brukes i stedet.',
-			columnVirtualizationNotSupported: 'Kolonnefiksering krever en annen virtualiseringsinnstilling. columnVirtualization bør deaktiveres.',
-			columnMovingNotSupported: 'Kolonnefiksering krever en annen konfigurasjon. Kolonne-flytting bør deaktiveres.',
-			hidingNotSupported: 'Kolonnefiksering krever en annen konfigurasjon. Skjul-funksjonaliteten bør deaktiveres.',
-			hierarchicalGridNotSupported: 'igHierarchicalGrid støtter ikke kolonnefiksering. Kolonnefiksering bør deaktiveres.',
-			responsiveNotSupported: 'Kolonnefiksering krever en annen konfigurasjon. Responsiv funksjonalitet bør deaktiveres.',
-			noGridWidthNotSupported: 'Kolonnefiksering krever en annen konfigurasjon. Rutenettbredden bør angis enten som prosent eller som tall i piksler.',
-			gridHeightInPercentageNotSupported: 'Kolonnefiksering krever en annen konfigurasjon. Rutenetthøyden skal angis i piksler.',
+			headerFixButtonText: "Rett opp denne kolonnen",
+			headerUnfixButtonText: "Fjern fikseringen av denne kolonnen",
+			featureChooserTextFixedColumn: "Fikser kolonne",
+			featureChooserTextUnfixedColumn: "Unfikser kolonne",
+			groupByNotSupported: "Kolonnefiksering krever en annen konfigurasjon. Group By-funksjonaliteten bør deaktiveres.",
+			virtualizationNotSupported: "Kolonnefiksering krever en annen virtualiseringsinnstilling. rowVirtualization bør brukes i stedet.",
+			columnVirtualizationNotSupported: "Kolonnefiksering krever en annen virtualiseringsinnstilling. columnVirtualization bør deaktiveres.",
+			columnMovingNotSupported: "Kolonnefiksering krever en annen konfigurasjon. Kolonne-flytting bør deaktiveres.",
+			hidingNotSupported: "Kolonnefiksering krever en annen konfigurasjon. Skjul-funksjonaliteten bør deaktiveres.",
+			hierarchicalGridNotSupported: "igHierarchicalGrid støtter ikke kolonnefiksering. Kolonnefiksering bør deaktiveres.",
+			responsiveNotSupported: "Kolonnefiksering krever en annen konfigurasjon. Responsiv funksjonalitet bør deaktiveres.",
+			noGridWidthNotSupported: "Kolonnefiksering krever en annen konfigurasjon. Rutenettbredden bør angis enten som prosent eller som tall i piksler.",
+			gridHeightInPercentageNotSupported: "Kolonnefiksering krever en annen konfigurasjon. Rutenetthøyden skal angis i piksler.",
 			defaultColumnWidthInPercentageNotSupported: "Kolonnevirtualisering krever en annen rutenettbredde-konfigurasjon. Standard kolonnebredde bør angis som et tall i piksler.",
-			columnsWidthShouldBeSetInPixels: 'Kolonnefiksering krever en annen kolonnebreddeinnstilling. Bredden på kolonnen med nøkkelen {nøkkel} bør angis i piksler.',
-			unboundColumnsNotSupported: 'Kolonnefiksering krever en annen konfigurasjon. Ubundne kolonner bør deaktiveres.',
+			columnsWidthShouldBeSetInPixels: "Kolonnefiksering krever en annen kolonnebreddeinnstilling. Bredden på kolonnen med nøkkelen {nøkkel} bør angis i piksler.",
+			unboundColumnsNotSupported: "Kolonnefiksering krever en annen konfigurasjon. Ubundne kolonner bør deaktiveres.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Excel Navigasjon krever en annen konfigurasjon. editMode bør settes til 'cell' eller 'row'.",
-			initialFixingNotApplied: 'Første fikse kunne ikke brukes for kolonne med nøkkelen: {0}. Årsak: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Feil verdi for alternativnettbredde. Når det er faste kolonner, må bredden på det synlige området til de ikke-fikserte kolonnene være større enn eller lik verdien til minimalVisibleAreaWidth.',
-			noneError: 'Nettkonfigurasjonen din er vellykket!',
-			notValidIdentifierError: 'Den angitte kolonnenøkkelen er ikke gyldig. Oppgi en kolonnenøkkel som samsvarer med nøkkelen til en av de definerte rutenettkolonnene.',
-			fixingRefusedError: 'Å fikse denne kolonnen støttes foreløpig ikke. Fjern fikseringen av en annen synlig kolonne, eller bruk showColumn()-metoden på en skjult ufikset kolonne først.',
-			fixingRefusedMinVisibleAreaWidthError: 'Denne kolonnen kan ikke fikses. Bredden overstiger den tilgjengelige plassen for å fikse en kolonne i rutenettet.',
-			alreadyHiddenError: 'Å fikse/fjerne denne kolonnen er for øyeblikket ikke mulig. ShowColumn()-metoden skal brukes i kolonnen først.',
-			alreadyUnfixedError: 'Denne kolonnen er allerede ikke fikset.',
-			alreadyFixedError: 'Denne kolonnen er allerede fikset.',
-			unfixingRefusedError: 'Å fjerne denne kolonnen er for øyeblikket ikke mulig. ShowColumn()-metoden bør brukes på en hvilken som helst skjult fast kolonne.',
-			targetNotFoundError: 'Målkolonnen med nøkkelen {key} ble ikke funnet. Kontroller nøkkelen som ble brukt for søket, og juster den om nødvendig.'
+			initialFixingNotApplied: "Første fikse kunne ikke brukes for kolonne med nøkkelen: {0}. Årsak: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Feil verdi for alternativnettbredde. Når det er faste kolonner, må bredden på det synlige området til de ikke-fikserte kolonnene være større enn eller lik verdien til minimalVisibleAreaWidth.",
+			noneError: "Nettkonfigurasjonen din er vellykket!",
+			notValidIdentifierError: "Den angitte kolonnenøkkelen er ikke gyldig. Oppgi en kolonnenøkkel som samsvarer med nøkkelen til en av de definerte rutenettkolonnene.",
+			fixingRefusedError: "Å fikse denne kolonnen støttes foreløpig ikke. Fjern fikseringen av en annen synlig kolonne, eller bruk showColumn()-metoden på en skjult ufikset kolonne først.",
+			fixingRefusedMinVisibleAreaWidthError: "Denne kolonnen kan ikke fikses. Bredden overstiger den tilgjengelige plassen for å fikse en kolonne i rutenettet.",
+			alreadyHiddenError: "Å fikse/fjerne denne kolonnen er for øyeblikket ikke mulig. ShowColumn()-metoden skal brukes i kolonnen først.",
+			alreadyUnfixedError: "Denne kolonnen er allerede ikke fikset.",
+			alreadyFixedError: "Denne kolonnen er allerede fikset.",
+			unfixingRefusedError: "Å fjerne denne kolonnen er for øyeblikket ikke mulig. ShowColumn()-metoden bør brukes på en hvilken som helst skjult fast kolonne.",
+			targetNotFoundError: "Målkolonnen med nøkkelen {key} ble ikke funnet. Kontroller nøkkelen som ble brukt for søket, og juster den om nødvendig."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.nb.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "{optionName} kan ikke redigeres etter initialisering. Verdien bør settes under initialisering.",
-			loadMoreDataButtonText: 'Last inn mer data',
-			appendRowsOnDemandRequiresHeight: 'Append Rows On Demand krever en annen konfigurasjon. Rutenetthøyden skal angis.',
-			groupByNotSupported: 'Append Rows On Demand krever en annen konfigurasjon. Gruppe etter bør deaktiveres.',
-			pagingNotSupported: 'Append Rows On Demand krever en annen konfigurasjon. Paging skal deaktiveres.',
-			cellMergingNotSupported: 'Append Rows On Demand krever en annen konfigurasjon. Cellesammenslåing bør deaktiveres.',
-			virtualizationNotSupported: 'Append Rows On Demand krever en annen konfigurasjon. Virtualisering bør deaktiveres.'
+			loadMoreDataButtonText: "Last inn mer data",
+			appendRowsOnDemandRequiresHeight: "Append Rows On Demand krever en annen konfigurasjon. Rutenetthøyden skal angis.",
+			groupByNotSupported: "Append Rows On Demand krever en annen konfigurasjon. Gruppe etter bør deaktiveres.",
+			pagingNotSupported: "Append Rows On Demand krever en annen konfigurasjon. Paging skal deaktiveres.",
+			cellMergingNotSupported: "Append Rows On Demand krever en annen konfigurasjon. Cellesammenslåing bør deaktiveres.",
+			virtualizationNotSupported: "Append Rows On Demand krever en annen konfigurasjon. Virtualisering bør deaktiveres."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.nb.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} kan ikke redigeres etter initialisering. Verdien bør settes under initialisering.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Overskrifter med flere kolonner krever en annen konfigurasjon. columnVirtualization bør deaktiveres.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Overskrifter med flere kolonner krever en annen konfigurasjon. columnVirtualization bør deaktiveres.",
 			cannotExpandMultiColumnHeader: "Fler-kolonne-overskrift overskrider maksimal tillatt bredde på fast område og kan derfor ikke utvides",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Du bør ha minst én kolonne vist når du utvider eller skjuler en overskrift med flere kolonner.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Du bør ha minst én kolonne vist når du utvider eller skjuler en overskrift med flere kolonner.",
 			collapsedColumnIconTooltip: "Utvide",
 			expandedColumnIconTooltip: "Kollapse"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.nb.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.nb.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.nb.GridGroupBy;

@@ -16,7 +16,7 @@
  *	infragistics.ui.grid.framework.js
  */
 
-/*jshint -W106*/
+/* eslint-disable camelcase */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -44,8 +44,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	"use strict";
 	$.widget("ui.igHierarchicalGrid", $.ui.igWidget, {
 		// check the parent path. the path has the following format PrimaryKeyID/ChildKeyID1/childKeyID2[band_name]. for example an empty key gives the root grid
@@ -2731,7 +2730,8 @@
 			this.options.features = [];
 			this.options.columnLayouts = [];
 			if (options.dataSource &&
-					($.ig.util.getType(options.dataSource) === "array" || $.ig.util.getType(options.dataSource) === "object")) {
+					($.ig.util.getType(options.dataSource) === "array" ||
+					$.ig.util.getType(options.dataSource) === "object")) {
 				this.tmpDataSource = options.dataSource;
 				options.dataSource = null;
 				/* later we would need to restore the data source to the original external options object */
@@ -2817,7 +2817,8 @@
 		/* auto generation of layouts */
 		_generateLayouts: function () {
 			var rec, i, ds = this.options.dataSource;
-			if (($.ig.util.getType(ds) !== "array" && $.ig.util.getType(ds) !== "object") || ds.length === 0) {
+			if (($.ig.util.getType(ds) !== "array" && $.ig.util.getType(ds) !== "object") ||
+				ds.length === 0) {
 				return;
 			}
 			if ($.ig.util.getType(ds) === "object" && this.options.responseDataKey) {
@@ -2836,7 +2837,8 @@
 						$.ig.util.getType(record[ name ][ options.responseDataKey ]) === "array"))) {
 					rec = record[ name ];
 					if (options.responseDataKey && $.ig.util.getType(rec) === "object") {
-						if (rec[ options.responseDataKey ] && $.ig.util.getType(rec[ options.responseDataKey ]) === "array") {
+						if (rec[ options.responseDataKey ] &&
+						$.ig.util.getType(rec[ options.responseDataKey ]) === "array") {
 							rec = rec[ options.responseDataKey ];
 							hasRespKey = true;
 						} else {
@@ -3273,7 +3275,7 @@
 			if (!suppressEvents) {
 				// M.H. 23 Sep 2014 Fix for bug #181404: An error is thrown in the samples browser when a row is expanded in the hierarchical grid:Member not found.
 				if (event.originalEvent &&
-						typeof event.originalEvent.cancelBubble === "unknown") {
+						typeof event.originalEvent.cancelBubble === "unknown") { // eslint-disable-line valid-typeof -- old IE, COM objects
 					event.originalEvent = {};
 				}
 				event.stopImmediatePropagation();
@@ -3398,7 +3400,8 @@
 						opts[ i ].dataSource = childds;
 						/* L.A. 15 January 2013 - Fixing bug #130730 */
 						/* When the dataSource of the HGrid is URL the remote features in child layouts do not use the correct Url for their requests. */
-						if ($.ig.util.getType(ds) === "string" && this.options.rest !== true && !opts[ i ].dataSourceUrl) {
+						if ($.ig.util.getType(ds) === "string" && this.options.rest !== true &&
+							!opts[ i ].dataSourceUrl) {
 							opts[ i ].dataSourceUrl = ds;
 						}
 						if (opts[ i ].dataSourceUrl && $.ig.util.getType(opts[ i ].dataSourceUrl) === "string") {
@@ -3472,18 +3475,14 @@
 							tmpkey = tmpgrid.dataSource.schema().schema.searchField;
 							if (tmpkey !== null) {
 								for (pki = 0; pki < opts[ i ].dataSource[ tmpkey ].length; pki++) {
-									/* jscs:disable */
 									opts[ i ].dataSource[ tmpkey ][ pki ].ig_pk =
 										tmpgrid.dataSource.data()[ pki ].ig_pk;
-									/* jscs:enable */
 								}
 							} else {
 								for (pki = 0; pki < opts[ i ].dataSource.length; pki++) {
 									if (opts[ i ].dataSource[ pki ]) {
-										/* jscs:disable */
 										opts[ i ].dataSource[ pki ].ig_pk =
 											tmpgrid.dataSource.data()[ pki ].ig_pk;
-										/* jscs:enable */
 									}
 								}
 							}
@@ -3569,7 +3568,9 @@
 				if (sp) {
 					// fire children populating
 					noCancel = this._trigger(this.events.childrenPopulating, null, {
-						owner: this, parentrow: parentrow, id: rowid
+						owner: this,
+parentrow: parentrow,
+id: rowid
 					});
 					if (noCancel) {
 						// create the grids
@@ -3583,7 +3584,8 @@
 							h =  $.proxy(this._childRendered, this);
 							this._eventQueue[ "id" + id ].push({
 								grid: childgrids[ i ],
-								handler: h, parentrow: parentrow,
+								handler: h,
+parentrow: parentrow,
 								id: rowid
 							});
 							childgrids[ i ].on("iggridrendered", h);
@@ -3613,7 +3615,7 @@
 								this.events.childGridCreating,
 								eArgs, childgrids[ i ][ 0 ]
 								);
-							noCancelChild = childgrids[ i ].attr("data-create") !== "false" && noCancelChild !== false ;
+							noCancelChild = childgrids[ i ].attr("data-create") !== "false" && noCancelChild !== false;
 							if (noCancelChild) {
 								childgrids[ i ].igGrid(opts[ i ]);
 								childgrids[ i ].attr("data-path", keyspath + keyspathvar);
@@ -3632,7 +3634,7 @@
 				}
 				/* render separators only for created child grids, before _expand: without animations it
 				measures the expanded row at once, and the virtual scrollbar must include the separators (#134) */
-				for (i = 1; i < createdChildGrids.length ; i++) {
+				for (i = 1; i < createdChildGrids.length; i++) {
 					tmpgrid = createdChildGrids[ i ].data("igGrid");
 					if (tmpgrid) {
 						$("<div></div>")
@@ -4065,9 +4067,7 @@
 			/* render row ID, check if the grid has a primary key defined. It is also mandatory to check if the grid has any parents, and append existing "paths" */
 			if (this.options.foreignKey) {
 				// handle composite keys; they are always separated by comma in the value of foreignKey
-				/* jscs:disable */
 				dstr += " data-id-fk='" + this._kval_from_key(this.options.foreignKey, data) + "'";
-				/* jscs:enable */
 			} else {
 				if (this.options.primaryKey === null || this.options.primaryKey === undefined) {
 					// generate a primary key and put it in the data source in another column called ig_pk
@@ -4080,9 +4080,7 @@
 				} else {
 					// generate record foreign key ID
 					// handle composite keys
-					/* jscs:disable */
 					dstr += " data-id-fk='" + this._kval_from_key(this.options.primaryKey, data) + "'";
-					/* jscs:enable */
 				}
 			}
 			if (this.options.primaryKey === null || this.options.primaryKey === undefined) {
@@ -4094,9 +4092,7 @@
 				dstr += " data-id='" + val + "'";
 			} else {
 				// generate record ID
-				/* jscs:disable */
 				dstr += " data-id='" + this._kval_from_key(this.options.primaryKey, data) + "'";
-				/* jscs:enable */
 			}
 			/*if (ar) { */
 			dstr += " role='row' aria-expanded='false' tabindex='" + this.options.tabIndex + "'>";
@@ -4164,7 +4160,7 @@
 					"title='" + hg._getLocaleValue("expandTooltip") + "'></span></span>";
 			}
 			dstr += "<td tabindex='0' class='ui-iggrid-expandcolumn" + grid._addCellStyle(data, -1)
-				.replace(/class=\"/, "").replace(/\"/, "") +
+				.replace(/class="/, "").replace(/"/, "") +
 				"' data-parent='" + hasChildren + "'>" + markup + "</td>";
 			noVisibleColumns = true;
 			$(this.options.columns).each(function (colIndex) {
@@ -4228,18 +4224,12 @@
 			ds = ds || [  ];
 			var i, len = ds.length;
 			for (i = 0; i < len; i++) {
-				/*jshint -W106*/
-				/*jscs:disable*/
 				ds[ i ].ig_pk = ds[ i ].ig_pk || $.ig.util.getCheckSumForObject(ds[ i ]);
-				/*jscs:enable*/
-				/*jshint +W106*/
 			}
 		},
 		_getVal: function (rec) {
-			/* jscs:disable */
 			rec.ig_pk = rec.ig_pk || $.ig.util.getCheckSumForObject(rec);
 			return rec.ig_pk;
-			/* jscs:enable */
 		},
 		_hierarchicalRenderColgroup: function (flatRenderColgroup, hierarchicalGrid, table,
 				isHeader, isFooter, autofitLastColumn) {

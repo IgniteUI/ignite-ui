@@ -7,15 +7,13 @@
 *
 */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
@@ -39,12 +37,13 @@
 			virtualizationRequiresHeight: "Virtualizarea necesită setarea înălțimii grilei. Ar trebui furnizată o valoare pentru înălțimea grilei.",
 			colVirtualizationDenied: "columnVirtualization necesită o altă setare VirtualizationMode. VirtualizationMode trebuie setat la 'fixed'.",
 			noColumnsButAutoGenerateTrue: "autoGenerateColumns este dezactivat și nu sunt definite coloane pentru grilă. Fie activați autoGenerateColumns, fie specificați manual coloanele.",
+
 			//templatingEnabledButNoTemplate: "Activarea jQueryTemplating funcționează numai atunci când este definit un șablon. Șablonul trebuie setat prin opțiunea rowTemplate.",
 			expandTooltip: "Extindeți rândul",
 			collapseTooltip: "Restrânge rândul",
 			movingNotAllowedOrIncompatible: "Coloana specificată nu a putut fi mutată. Verificați dacă o astfel de coloană există și poziția sa finală nu ar rupe aspectul coloanei.",
 			allColumnsHiddenOnInitialization: "Toate coloanele nu pot fi ascunse în timpul inițializării. Cel puțin o coloană trebuie configurată ca vizibilă.",
-			virtualizationNotSupportedWithAutoSizeCols: "Virtualizarea necesită o configurație de lățime a coloanei diferită de cea "*". Lățimea coloanei trebuie setată ca număr în pixeli.",
+			virtualizationNotSupportedWithAutoSizeCols: "Virtualizarea necesită o configurație de lățime a coloanei diferită de cea " * ". Lățimea coloanei trebuie setată ca număr în pixeli.",
 			columnVirtualizationNotSupportedWithPercentageWidth: "Virtualizarea coloanei necesită o configurație diferită a lățimii grilei. Lățimea coloanei trebuie setată ca număr în pixeli.",
 			mixedWidthsNotSupported: "Toate coloanele trebuie să aibă lățimea setată în același mod. Setați toate lățimile coloanelor fie ca procente, fie ca număr în pixeli.",
 			multiRowLayoutColumnError: "Coloana cu cheia: {key1} nu a putut fi adăugată la aspectul cu mai multe rânduri, deoarece locul său în aspect a fost deja luat de coloana cu cheia: {key2}.",
@@ -53,7 +52,7 @@
 			multiRowLayoutHidingNotSupported: "Aspectul pe mai multe rânduri nu acceptă coloanele ascunse. Eliminați coloanele ascunse din definițiile coloanelor.",
 			scrollableGridAreaNotVisible: "Zonele fixate de antet și subsol sunt mai mari decât înălțimea disponibilă a grilei. Zona defilabilă nu este vizibilă. Vă rugăm să setați o înălțime mai mare a grilei.",
 			featureNotSupportedWithMRL: "{featureName} nu este acceptat cu aspectul cu mai multe rânduri. Vă rugăm să eliminați caracteristica din lista de caracteristici.",
-			editorTypeCannotBeDetermined: 'Actualizarea nu a avut suficiente informații pentru a determina corect tipul de editor pe care să îl utilizați pentru coloană: '
+			editorTypeCannotBeDetermined: "Actualizarea nu a avut suficiente informații pentru a determina corect tipul de editor pe care să îl utilizați pentru coloană: "
 	};
 
 	$.ig.HierarchicalGrid = $.ig.HierarchicalGrid || {};
@@ -147,9 +146,11 @@
 			tooltipTemplate: "S-a aplicat filtrul ${condition}",
 			dropDownButtonLabel: "Comutați meniul derulant de filtrare",
 			advancedFilterButtonLabel: "Deschideți dialogul de filtrare avansată",
+
 			// M.H. 13 Oct. 2011 Fix for bug #91007
 			featureChooserText: "Ascunde filtrul",
 			featureChooserTextHide: "Afișați filtrul",
+
 			// M.H. 17 Oct. 2011 Fix for bug #91007
 			featureChooserTextAdvancedFilter: "Filtru avansat",
 			virtualizationSimpleFilteringNotAllowed: "Virtualizarea coloanei necesită un alt tip de filtrare. Setați modul de filtrare la 'advanced' sau dezactivați AdvancedModeEditorsVisible",
@@ -175,15 +176,15 @@
 			modalDialogCaptionButtonAsc: "Sortează descrescător",
 			modalDialogCaptionButtonUngroup: "Anulează grupare",
 			modalDialogGroupByButtonText: "A se grupa cu",
-			modalDialogCaptionText: 'Adăugați la Grupare după',
-			modalDialogDropDownLabel: 'Se afișează:',
-			modalDialogClearAllButtonLabel: 'Curata tot',
-			modalDialogRootLevelHierarchicalGrid: 'Rădăcină',
+			modalDialogCaptionText: "Adăugați la Grupare după",
+			modalDialogDropDownLabel: "Se afișează:",
+			modalDialogClearAllButtonLabel: "Curata tot",
+			modalDialogRootLevelHierarchicalGrid: "Rădăcină",
 			modalDialogDropDownButtonCaption: "Arată/Ascunde",
-			modalDialogButtonApplyText: 'Aplica',
-			modalDialogButtonCancelText: 'Anulare',
+			modalDialogButtonApplyText: "Aplica",
+			modalDialogButtonCancelText: "Anulare",
 			fixedVirualizationNotSupported: "Group By necesită o altă setare de virtualizare. VirtualizationMode trebuie setat la 'continuous'.",
-			summaryRowTitle: 'Rând rezumat grupare',
+			summaryRowTitle: "Rând rezumat grupare",
 			summaryIconTitle: "Rezumat pentru {0}: {1}"
 	};
 
@@ -195,6 +196,7 @@
 			hiddenColumnIndicatorTooltipText: "Coloane ascunse",
 			columnHideText: "Ascunde",
 			columnChooserCaptionLabel: "Alegeți coloana",
+
 			//columnChooserCheckboxesHeader: "Vedere",
 			//columnChooserColumnsHeader: "Coloană",
 			columnChooserCloseButtonTooltip: "Închide",
@@ -203,8 +205,8 @@
 			columnChooserShowText: "Spectacol",
 			columnChooserHideText: "Ascunde",
 			columnChooserResetButtonLabel: "Resetați",
-			columnChooserButtonApplyText: 'Aplica',
-			columnChooserButtonCancelText: 'Anulare'
+			columnChooserButtonApplyText: "Aplica",
+			columnChooserButtonCancelText: "Anulare"
 	};
 
 	$.ig.GridResizing = $.ig.GridResizing || {};
@@ -221,6 +223,7 @@
 			optionChangeNotSupported: "{optionName} nu poate fi editat după inițializare. Valoarea acestuia trebuie setată în timpul inițializării.",
 			pageSizeDropDownLabel: "Spectacol ",
 			pageSizeDropDownTrailingLabel: "înregistrări",
+
 			//pageSizeDropDownTemplate: "Afișați înregistrări ${dropdown}",
 			nextPageLabelText: "Următorul",
 			prevPageLabelText: "Anterior",
@@ -228,6 +231,7 @@
 			lastPageLabelText: "",
 			currentPageDropDownLeadingLabel: "Pag",
 			currentPageDropDownTrailingLabel: "din ${count}",
+
 			//currentPageDropDownTemplate: "Pag ${dropdown} din ${count}",
 			currentPageDropDownTooltip: "Alegeți indexul paginii",
 			pageSizeDropDownTooltip: "Alegeți numărul de înregistrări pe pagină",
@@ -265,22 +269,23 @@
 
 	$.ig.locale.ro.GridSorting = {
 			optionChangeNotSupported: "{optionName} nu poate fi editat după inițializare. Valoarea acestuia trebuie setată în timpul inițializării.",
-			sortedColumnTooltip: 'S-a sortat ${direction}',
-			unsortedColumnTooltip: 'Sortează coloana',
-			ascending: 'ascendent',
-			descending: 'descendentă',
-			modalDialogSortByButtonText: 'Sortează după',
+			sortedColumnTooltip: "S-a sortat ${direction}",
+			unsortedColumnTooltip: "Sortează coloana",
+			ascending: "ascendent",
+			descending: "descendentă",
+			modalDialogSortByButtonText: "Sortează după",
 			modalDialogResetButton: "Resetați",
 			modalDialogCaptionButtonDesc: "Faceți clic pentru a sorta descendent",
 			modalDialogCaptionButtonAsc: "Faceți clic pentru a sorta ascendent",
 			modalDialogCaptionButtonUnsort: "Faceți clic pentru a elimina sortarea",
 			featureChooserText: "Sortează pe Multiple",
 			modalDialogCaptionText: "Sortează pe Multiple",
-			modalDialogButtonApplyText: 'Aplica',
-			modalDialogButtonCancelText: 'Anulare',
-			sortingHiddenColumnNotSupport: 'Coloana specificată nu a putut fi sortată deoarece este ascunsă. Utilizați metoda showColumn() pe ea înainte de a încerca să o sortați.',
-			featureChooserSortAsc: 'Sortare ascendentă',
-			featureChooserSortDesc: 'Sortează descrescător'
+			modalDialogButtonApplyText: "Aplica",
+			modalDialogButtonCancelText: "Anulare",
+			sortingHiddenColumnNotSupport: "Coloana specificată nu a putut fi sortată deoarece este ascunsă. Utilizați metoda showColumn() pe ea înainte de a încerca să o sortați.",
+			featureChooserSortAsc: "Sortare ascendentă",
+			featureChooserSortDesc: "Sortează descrescător"
+
 			//modalDialogButtonSlideCaption: "Faceți clic pentru a afișa/ascunde coloanele sortate"
 	};
 
@@ -290,17 +295,18 @@
 			optionChangeNotSupported: "{optionName} nu poate fi editat după inițializare. Valoarea acestuia trebuie setată în timpul inițializării.",
 			featureChooserText: "Ascundeți rezumate",
 			featureChooserTextHide: "Afișați rezumate",
-			dialogButtonOKText: 'OK',
-			dialogButtonCancelText: 'Anulare',
-			emptyCellText: '',
-			summariesHeaderButtonTooltip: 'Afișați/ascundeți rezumate',
+			dialogButtonOKText: "OK",
+			dialogButtonCancelText: "Anulare",
+			emptyCellText: "",
+			summariesHeaderButtonTooltip: "Afișați/ascundeți rezumate",
+
 			// M.H. 13 Oct. 2011 Fix for bug 91008
-			defaultSummaryRowDisplayLabelCount: 'Numără',
-			defaultSummaryRowDisplayLabelMin: 'Min',
-			defaultSummaryRowDisplayLabelMax: 'Max',
-			defaultSummaryRowDisplayLabelSum: 'Sumă',
-			defaultSummaryRowDisplayLabelAvg: 'Media',
-			defaultSummaryRowDisplayLabelCustom: 'Personalizat',
+			defaultSummaryRowDisplayLabelCount: "Numără",
+			defaultSummaryRowDisplayLabelMin: "Min",
+			defaultSummaryRowDisplayLabelMax: "Max",
+			defaultSummaryRowDisplayLabelSum: "Sumă",
+			defaultSummaryRowDisplayLabelAvg: "Media",
+			defaultSummaryRowDisplayLabelCustom: "Personalizat",
 			calculateSummaryColumnKeyNotSpecified: "Cheia coloanei lipsește. Trebuie specificată o cheie de coloană pentru a calcula rezumate.",
 			featureChooserNotReferenced: "O referință la Selectorul de funcții lipsește. Includeți infragistics.ui.grid.featurechooser.js în proiectul dvs. sau utilizați unul dintre fișierele script combinate."
 	};
@@ -309,37 +315,37 @@
 
 	$.ig.locale.ro.GridUpdating = {
 			optionChangeNotSupported: "{optionName} nu poate fi editat după inițializare. Valoarea acestuia trebuie setată în timpul inițializării.",
-			doneLabel: 'Terminat',
-			doneTooltip: 'Opriți editarea și actualizarea',
-			cancelLabel: 'Anulare',
-			cancelTooltip: 'Opriți editarea fără actualizare',
-			addRowLabel: 'Adăugați un rând nou',
-			addRowTooltip: 'Începeți să adăugați un rând nou',
-			deleteRowLabel: 'Ștergeți rândul',
-			deleteRowTooltip: 'Ștergeți rândul',
-			igTextEditorException: 'În prezent nu este posibilă actualizarea coloanelor șirului în grilă. ui.igTextEditor trebuie încărcat mai întâi.',
-			igNumericEditorException: 'În prezent nu este posibilă actualizarea coloanelor numerice din grilă. ui.igNumericEditor trebuie încărcat mai întâi.',
-			igCheckboxEditorException: 'În prezent nu este posibilă actualizarea coloanelor casetei de selectare din grilă. ui.igCheckboxEditor trebuie încărcat mai întâi.',
-			igCurrencyEditorException: 'În prezent nu este posibilă actualizarea coloanelor numerice cu formatul monedei în grilă. ui.igCurrencyEditor trebuie încărcat mai întâi.',
-			igPercentEditorException: 'În prezent, nu este posibilă actualizarea coloanelor numerice cu format procentual în grilă. ui.igPercentEditor trebuie încărcat mai întâi.',
-			igDateEditorException: 'În prezent nu este posibilă actualizarea coloanelor de date din grilă. ui.igDateEditor trebuie încărcat mai întâi.',
-			igDatePickerException: 'În prezent, nu este posibilă actualizarea coloanelor de date din grilă. ui.igDatePicker trebuie încărcat mai întâi.',
-			igTimePickerException: 'În prezent, nu este posibilă actualizarea coloanelor de date din grilă. ui.igTimePicker trebuie încărcat mai întâi.',
-			igComboException: 'În prezent, nu este posibil să utilizați un combo în grilă. ui.igCombo trebuie încărcat mai întâi.',
-			igRatingException: 'În prezent, nu este posibil să utilizați igRating ca editor în grilă. ui.igRating ar trebui să fie încărcat mai întâi.',
-			igValidatorException: 'În prezent nu este posibilă acceptarea validării cu opțiunile definite în igGridUpdating. ui.igValidator trebuie încărcat mai întâi.',
-			noPrimaryKeyException: 'Pentru a sprijini operațiunile de actualizare după ce a fost șters un rând, aplicația ar trebui să definească primaryKey în opțiunile igGrid.',
-			hiddenColumnValidationException: 'Nu se poate edita rândul care are o coloană ascunsă cu validarea activată.',
-			dataDirtyException: 'Grid are tranzacții în așteptare care pot afecta redarea datelor. Pentru a preveni excepția, aplicația poate activa opțiunea autoCommit a igGrid sau ar trebui să proceseze dataDirty eveniment de igGridUpdating și să returneze false. În timpul procesării acelui eveniment, aplicația poate face și commit () date în igGrid.',
-			recordOrPropertyNotFoundException: 'Înregistrarea sau proprietatea specificată nu a fost găsită. Verificați criteriile pentru căutarea dvs. și ajustați-le, dacă este necesar.',
+			doneLabel: "Terminat",
+			doneTooltip: "Opriți editarea și actualizarea",
+			cancelLabel: "Anulare",
+			cancelTooltip: "Opriți editarea fără actualizare",
+			addRowLabel: "Adăugați un rând nou",
+			addRowTooltip: "Începeți să adăugați un rând nou",
+			deleteRowLabel: "Ștergeți rândul",
+			deleteRowTooltip: "Ștergeți rândul",
+			igTextEditorException: "În prezent nu este posibilă actualizarea coloanelor șirului în grilă. ui.igTextEditor trebuie încărcat mai întâi.",
+			igNumericEditorException: "În prezent nu este posibilă actualizarea coloanelor numerice din grilă. ui.igNumericEditor trebuie încărcat mai întâi.",
+			igCheckboxEditorException: "În prezent nu este posibilă actualizarea coloanelor casetei de selectare din grilă. ui.igCheckboxEditor trebuie încărcat mai întâi.",
+			igCurrencyEditorException: "În prezent nu este posibilă actualizarea coloanelor numerice cu formatul monedei în grilă. ui.igCurrencyEditor trebuie încărcat mai întâi.",
+			igPercentEditorException: "În prezent, nu este posibilă actualizarea coloanelor numerice cu format procentual în grilă. ui.igPercentEditor trebuie încărcat mai întâi.",
+			igDateEditorException: "În prezent nu este posibilă actualizarea coloanelor de date din grilă. ui.igDateEditor trebuie încărcat mai întâi.",
+			igDatePickerException: "În prezent, nu este posibilă actualizarea coloanelor de date din grilă. ui.igDatePicker trebuie încărcat mai întâi.",
+			igTimePickerException: "În prezent, nu este posibilă actualizarea coloanelor de date din grilă. ui.igTimePicker trebuie încărcat mai întâi.",
+			igComboException: "În prezent, nu este posibil să utilizați un combo în grilă. ui.igCombo trebuie încărcat mai întâi.",
+			igRatingException: "În prezent, nu este posibil să utilizați igRating ca editor în grilă. ui.igRating ar trebui să fie încărcat mai întâi.",
+			igValidatorException: "În prezent nu este posibilă acceptarea validării cu opțiunile definite în igGridUpdating. ui.igValidator trebuie încărcat mai întâi.",
+			noPrimaryKeyException: "Pentru a sprijini operațiunile de actualizare după ce a fost șters un rând, aplicația ar trebui să definească primaryKey în opțiunile igGrid.",
+			hiddenColumnValidationException: "Nu se poate edita rândul care are o coloană ascunsă cu validarea activată.",
+			dataDirtyException: "Grid are tranzacții în așteptare care pot afecta redarea datelor. Pentru a preveni excepția, aplicația poate activa opțiunea autoCommit a igGrid sau ar trebui să proceseze dataDirty eveniment de igGridUpdating și să returneze false. În timpul procesării acelui eveniment, aplicația poate face și commit () date în igGrid.",
+			recordOrPropertyNotFoundException: "Înregistrarea sau proprietatea specificată nu a fost găsită. Verificați criteriile pentru căutarea dvs. și ajustați-le, dacă este necesar.",
 			rowUpdatingNotSupportedWithColumnVirtualization: 'Actualizarea cu editMode: "row" necesită o configurație diferită. columnVirtualization ar trebui să fie dezactivată.',
-			rowEditDialogCaptionLabel: 'Editați datele rândului',
+			rowEditDialogCaptionLabel: "Editați datele rândului",
 			excelNavigationNotSupportedWithCurrentEditMode: "Navigarea Excel necesită o configurație diferită. editMode trebuie setat la 'cell' sau 'row'",
 			columnNotFound: "Cheia de coloană specificată nu a fost găsită în colecția coloanelor vizibile sau indexul specificat a fost în afara intervalului.",
 			rowOrColumnSpecifiedOutOfView: "Editarea rândului sau coloanei specificate nu este în prezent posibilă. Ar trebui să fie vizibilă în pagina curentă și în cadrul de virtualizare.",
 			editingInProgress: "Un rând sau o celulă este în curs de editare. O altă procedură de actualizare nu poate începe înainte de finalizarea editării curente.",
-			undefinedCellValue: 'Nedefinit nu poate fi setat ca valoare de celulă.',
-			addChildTooltip: 'Adăugați un rând copil',
+			undefinedCellValue: "Nedefinit nu poate fi setat ca valoare de celulă.",
+			addChildTooltip: "Adăugați un rând copil",
 			multiRowGridNotSupportedWithCurrentEditMode: "Când grila are aspectul Multi-Row activat, este acceptat doar modul de editare a dialogului.",
 			virtualizationNotSupportedWithoutAutoCommit: " Activarea actualizării și virtualizării în timp ce autoCommit este setat la fals nu este acceptată. Vă rugăm să setați opțiunea AutoCommit a grilei la adevărat."
 	};
@@ -352,71 +358,71 @@
 	};
 
 	$.ig.ColumnMoving = $.ig.ColumnMoving || {};
-	
+
 	$.ig.locale.ro.ColumnMoving = {
 			optionChangeNotSupported: "{optionName} nu poate fi editat după inițializare. Valoarea acestuia trebuie setată în timpul inițializării.",
-			movingDialogButtonApplyText: 'Aplica',
-			movingDialogButtonCancelText: 'Anulare',
-			movingDialogCaptionButtonDesc: 'Mutați în jos',
-			movingDialogCaptionButtonAsc: 'Mutați în sus',
-			movingDialogCaptionText: 'Mutați coloane',
-			movingDialogDisplayText: 'Mutați coloane',
+			movingDialogButtonApplyText: "Aplica",
+			movingDialogButtonCancelText: "Anulare",
+			movingDialogCaptionButtonDesc: "Mutați în jos",
+			movingDialogCaptionButtonAsc: "Mutați în sus",
+			movingDialogCaptionText: "Mutați coloane",
+			movingDialogDisplayText: "Mutați coloane",
 			movingDialogDropTooltipText: "Mutați-vă aici",
-			movingDialogCloseButtonTitle: 'Închideți dialogul în mișcare',
-			dropDownMoveLeftText: 'Mută la stânga',
-			dropDownMoveRightText: 'Mută la dreapta',
-			dropDownMoveFirstText: 'Mută primul',
-			dropDownMoveLastText: 'Mută ultimul',
-			featureChooserNotReferenced: 'O referință la Selectorul de funcții lipsește. Includeți infragistics.ui.grid.featurechooser.js în proiectul dvs. sau utilizați unul dintre fișierele script combinate.',
-			movingToolTipMove: 'Mută',
-			featureChooserSubmenuText: 'Mutați în',
+			movingDialogCloseButtonTitle: "Închideți dialogul în mișcare",
+			dropDownMoveLeftText: "Mută la stânga",
+			dropDownMoveRightText: "Mută la dreapta",
+			dropDownMoveFirstText: "Mută primul",
+			dropDownMoveLastText: "Mută ultimul",
+			featureChooserNotReferenced: "O referință la Selectorul de funcții lipsește. Includeți infragistics.ui.grid.featurechooser.js în proiectul dvs. sau utilizați unul dintre fișierele script combinate.",
+			movingToolTipMove: "Mută",
+			featureChooserSubmenuText: "Mutați în",
 			columnVirtualizationEnabled: "Mutarea coloanei necesită o setare de virtualizare diferită. Utilizați rândulVirtualizare sau setați modul de virtualizare la 'continuous'."
 	};
 
 	$.ig.ColumnFixing = $.ig.ColumnFixing || {};
-	
+
 	$.ig.locale.ro.ColumnFixing = {
 			optionChangeNotSupported: "{optionName} nu poate fi editat după inițializare. Valoarea acestuia trebuie setată în timpul inițializării.",
-			headerFixButtonText: 'Fixați această coloană',
-			headerUnfixButtonText: 'Desfaceți această coloană',
-			featureChooserTextFixedColumn: 'Fixați coloana',
-			featureChooserTextUnfixedColumn: 'Desfaceți coloana',
-			groupByNotSupported: 'Fixarea coloanei necesită o configurație diferită. Funcționalitatea Grupare după ar trebui să fie dezactivată.',
-			virtualizationNotSupported: 'Fixarea coloanei necesită o setare de virtualizare diferită. rândVirtualizare ar trebui folosită în schimb.',
-			columnVirtualizationNotSupported: 'Fixarea coloanei necesită o setare de virtualizare diferită. columnVirtualization ar trebui să fie dezactivată.',
-			columnMovingNotSupported: 'Fixarea coloanei necesită o configurație diferită. Mutarea coloanei ar trebui să fie dezactivată.',
-			hidingNotSupported: 'Fixarea coloanei necesită o configurație diferită. Funcționalitatea Ascundere ar trebui să fie dezactivată.',
-			hierarchicalGridNotSupported: 'igHierarchicalGrid nu acceptă Fixarea coloanei. Fixarea coloanei ar trebui să fie dezactivată.',
-			responsiveNotSupported: 'Fixarea coloanei necesită o configurație diferită. Funcționalitatea Responsive ar trebui să fie dezactivată.',
-			noGridWidthNotSupported: 'Fixarea coloanei necesită o configurație diferită. Lățimea grilei trebuie setată fie ca procente, fie ca număr în pixeli.',
-			gridHeightInPercentageNotSupported: 'Fixarea coloanei necesită o configurație diferită. Înălțimea grilei trebuie setată în pixeli.',
+			headerFixButtonText: "Fixați această coloană",
+			headerUnfixButtonText: "Desfaceți această coloană",
+			featureChooserTextFixedColumn: "Fixați coloana",
+			featureChooserTextUnfixedColumn: "Desfaceți coloana",
+			groupByNotSupported: "Fixarea coloanei necesită o configurație diferită. Funcționalitatea Grupare după ar trebui să fie dezactivată.",
+			virtualizationNotSupported: "Fixarea coloanei necesită o setare de virtualizare diferită. rândVirtualizare ar trebui folosită în schimb.",
+			columnVirtualizationNotSupported: "Fixarea coloanei necesită o setare de virtualizare diferită. columnVirtualization ar trebui să fie dezactivată.",
+			columnMovingNotSupported: "Fixarea coloanei necesită o configurație diferită. Mutarea coloanei ar trebui să fie dezactivată.",
+			hidingNotSupported: "Fixarea coloanei necesită o configurație diferită. Funcționalitatea Ascundere ar trebui să fie dezactivată.",
+			hierarchicalGridNotSupported: "igHierarchicalGrid nu acceptă Fixarea coloanei. Fixarea coloanei ar trebui să fie dezactivată.",
+			responsiveNotSupported: "Fixarea coloanei necesită o configurație diferită. Funcționalitatea Responsive ar trebui să fie dezactivată.",
+			noGridWidthNotSupported: "Fixarea coloanei necesită o configurație diferită. Lățimea grilei trebuie setată fie ca procente, fie ca număr în pixeli.",
+			gridHeightInPercentageNotSupported: "Fixarea coloanei necesită o configurație diferită. Înălțimea grilei trebuie setată în pixeli.",
 			defaultColumnWidthInPercentageNotSupported: "Fixarea coloanei necesită o configurație diferită. Lățimea implicită a coloanei trebuie setată ca număr în pixeli.",
-			columnsWidthShouldBeSetInPixels: 'Fixarea coloanei necesită o setare diferită a lățimii coloanei. Lățimea coloanei cu cheia {key} trebuie setată în pixeli.',
-			unboundColumnsNotSupported: 'Fixarea coloanei necesită o configurație diferită. Coloanele nelegate ar trebui să fie dezactivate.',
+			columnsWidthShouldBeSetInPixels: "Fixarea coloanei necesită o setare diferită a lățimii coloanei. Lățimea coloanei cu cheia {key} trebuie setată în pixeli.",
+			unboundColumnsNotSupported: "Fixarea coloanei necesită o configurație diferită. Coloanele nelegate ar trebui să fie dezactivate.",
 			excelNavigationNotSupportedWithCurrentEditMode: "Navigarea Excel necesită o configurație diferită. editMode trebuie setat la 'cell' sau 'row'.",
-			initialFixingNotApplied: 'Fixarea inițială nu a putut fi aplicată pentru coloana cu cheia: {0}. Motiv: {1}', // {0} is placeholder for columnKey, {1} error message
-			setOptionGridWidthException: 'Valoare incorectă pentru lățimea grilei opțiunii. Când există coloane fixe, lățimea zonei vizibile a coloanelor necorespunzătoare ar trebui să fie mai mare sau egală cu valoarea minimalVisibleAreaWidth.',
-			noneError: 'Configurarea grilei dvs. este reușită!',
-			notValidIdentifierError: 'Cheia de coloană specificată nu este validă. Furnizați o cheie de coloană care se potrivește cu una dintre coloanele de grilă definite.',
-			fixingRefusedError: 'Fixarea acestei coloane nu este acceptată în prezent. Desfaceți o altă coloană vizibilă sau utilizați mai întâi metoda showColumn() pe orice coloană ascunsă neafișată.',
-			fixingRefusedMinVisibleAreaWidthError: 'Această coloană nu poate fi fixată. Lățimea acestuia depășește spațiul disponibil pentru fixarea unei coloane în grilă.',
-			alreadyHiddenError: 'Fixarea/Desfacerea acestei coloane nu este momentan posibilă. Mai întâi trebuie utilizată metoda showColumn() pe coloană.',
-			alreadyUnfixedError: 'Această coloană este deja desfăcută.',
-			alreadyFixedError: 'Această coloană este deja fixată.',
-			unfixingRefusedError: 'Desfacerea acestei coloane nu este în prezent posibilă. Metoda showColumn() ar trebui folosită mai întâi pe orice coloană fixă ascunsă.',
-			targetNotFoundError: 'Coloana țintă cu cheia {key} nu a putut fi găsită. Verificați cheia utilizată pentru căutare și reglați-o dacă este necesar.'
+			initialFixingNotApplied: "Fixarea inițială nu a putut fi aplicată pentru coloana cu cheia: {0}. Motiv: {1}", // {0} is placeholder for columnKey, {1} error message
+			setOptionGridWidthException: "Valoare incorectă pentru lățimea grilei opțiunii. Când există coloane fixe, lățimea zonei vizibile a coloanelor necorespunzătoare ar trebui să fie mai mare sau egală cu valoarea minimalVisibleAreaWidth.",
+			noneError: "Configurarea grilei dvs. este reușită!",
+			notValidIdentifierError: "Cheia de coloană specificată nu este validă. Furnizați o cheie de coloană care se potrivește cu una dintre coloanele de grilă definite.",
+			fixingRefusedError: "Fixarea acestei coloane nu este acceptată în prezent. Desfaceți o altă coloană vizibilă sau utilizați mai întâi metoda showColumn() pe orice coloană ascunsă neafișată.",
+			fixingRefusedMinVisibleAreaWidthError: "Această coloană nu poate fi fixată. Lățimea acestuia depășește spațiul disponibil pentru fixarea unei coloane în grilă.",
+			alreadyHiddenError: "Fixarea/Desfacerea acestei coloane nu este momentan posibilă. Mai întâi trebuie utilizată metoda showColumn() pe coloană.",
+			alreadyUnfixedError: "Această coloană este deja desfăcută.",
+			alreadyFixedError: "Această coloană este deja fixată.",
+			unfixingRefusedError: "Desfacerea acestei coloane nu este în prezent posibilă. Metoda showColumn() ar trebui folosită mai întâi pe orice coloană fixă ascunsă.",
+			targetNotFoundError: "Coloana țintă cu cheia {key} nu a putut fi găsită. Verificați cheia utilizată pentru căutare și reglați-o dacă este necesar."
 	};
 
 	$.ig.GridAppendRowsOnDemand = $.ig.GridAppendRowsOnDemand || {};
 
 	$.ig.locale.ro.GridAppendRowsOnDemand = {
 			optionChangeNotSupported: "{optionName} nu poate fi editat după inițializare. Valoarea acestuia trebuie setată în timpul inițializării.",
-			loadMoreDataButtonText: 'Încărcați mai multe date',
-			appendRowsOnDemandRequiresHeight: 'Adăugați rânduri la cerere necesită o configurație diferită. Înălțimea grilei trebuie setată.',
-			groupByNotSupported: 'Adăugați rânduri la cerere necesită o configurație diferită. Grupare după ar trebui să fie dezactivat.',
-			pagingNotSupported: 'Adăugați rânduri la cerere necesită o configurație diferită. Paginarea trebuie dezactivată.',
-			cellMergingNotSupported: 'Adăugați rânduri la cerere necesită o configurație diferită. Fuziunea de celule ar trebui să fie dezactivată.',
-			virtualizationNotSupported: 'Adăugați rânduri la cerere necesită o configurație diferită. Virtualizarea ar trebui să fie dezactivată.'
+			loadMoreDataButtonText: "Încărcați mai multe date",
+			appendRowsOnDemandRequiresHeight: "Adăugați rânduri la cerere necesită o configurație diferită. Înălțimea grilei trebuie setată.",
+			groupByNotSupported: "Adăugați rânduri la cerere necesită o configurație diferită. Grupare după ar trebui să fie dezactivat.",
+			pagingNotSupported: "Adăugați rânduri la cerere necesită o configurație diferită. Paginarea trebuie dezactivată.",
+			cellMergingNotSupported: "Adăugați rânduri la cerere necesită o configurație diferită. Fuziunea de celule ar trebui să fie dezactivată.",
+			virtualizationNotSupported: "Adăugați rânduri la cerere necesită o configurație diferită. Virtualizarea ar trebui să fie dezactivată."
 	};
 
 	$.ig.igGridResponsive = $.ig.igGridResponsive || {};
@@ -430,14 +436,13 @@
 
 	$.ig.locale.ro.igGridMultiColumnHeaders = {
 			optionChangeNotSupported: "{optionName} nu poate fi editat după inițializare. Valoarea acestuia trebuie setată în timpul inițializării.",
-			multiColumnHeadersNotSupportedWithColumnVirtualization: 'Anteturile cu mai multe coloane necesită o configurație diferită. columnVirtualization ar trebui să fie dezactivată.',
+			multiColumnHeadersNotSupportedWithColumnVirtualization: "Anteturile cu mai multe coloane necesită o configurație diferită. columnVirtualization ar trebui să fie dezactivată.",
 			cannotExpandMultiColumnHeader: "Antetul cu mai multe coloane depășește lățimea maximă permisă a zonei fixe și, prin urmare, nu poate fi extins",
-			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: 'Ar trebui să aveți cel puțin o coloană afișată atunci când extindeți sau restrângeți un antet cu mai multe coloane.',
+			atLeastOneColumnShouldBeShownWhenCollapseOrExpand: "Ar trebui să aveți cel puțin o coloană afișată atunci când extindeți sau restrângeți un antet cu mai multe coloane.",
 			collapsedColumnIconTooltip: "Extinde",
 			expandedColumnIconTooltip: "Restrânge"
 	};
-	
-	
+
 	$.ig.Grid.locale = $.ig.Grid.locale || $.ig.locale.ro.Grid;
 	$.ig.GridFiltering.locale = $.ig.GridFiltering.locale || $.ig.locale.ro.GridFiltering;
 	$.ig.GridGroupBy.locale = $.ig.GridGroupBy.locale || $.ig.locale.ro.GridGroupBy;
