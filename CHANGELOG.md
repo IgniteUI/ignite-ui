@@ -97,6 +97,9 @@ adds an entry under "Unreleased" in the same pull request.
   template that `rowEditDialogOptions.editorsTemplateSelector` or `dialogTemplateSelector` points to
   starts with white space, as the examples in the API documentation do. Opening the dialog threw
   `Syntax error, unrecognized expression`, so rows could not be edited. (#177)
+- igGridSorting: in multiple sorting mode, Apply in the sorting dialog keeps a local filter when it
+  removes the last sort. It showed every record again, also those the filter hides, while the filter
+  stayed applied. (#189)
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
   paging of all levels failed with an `ArgumentNullException` as well. (#58)
