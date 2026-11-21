@@ -82,6 +82,10 @@ adds an entry under "Unreleased" in the same pull request.
   again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
   igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
   (#133)
+- igGridUpdating: with `templatingEngine: "jsRender"` and jQuery 1.9, the row edit dialog opens when the
+  template that `rowEditDialogOptions.editorsTemplateSelector` or `dialogTemplateSelector` points to
+  starts with white space, as the examples in the API documentation do. Opening the dialog threw
+  `Syntax error, unrecognized expression`, so rows could not be edited. (#177)
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
   paging of all levels failed with an `ArgumentNullException` as well. (#58)
