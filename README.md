@@ -7,9 +7,9 @@ The open-source controls are **not** in this repo. They live in the public
 [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui) repository and are consumed here as a dependency.
 
 > **Status:** the code was migrated from Azure DevOps on 2026-11-17. The product build in
-> `packages/igniteui` works in the new layout; the builds of `packages/mvc` and the apps have not been
-> re-wired yet, so treat the build instructions inside those folders as historical. See the
-> [issues](https://github.com/IgniteUI/igniteui-jquery/issues).
+> `packages/igniteui` and the builds of the wrappers in `packages/mvc` work in the new layout; the builds of
+> the apps have not been re-wired yet, so treat the build instructions inside those folders as historical.
+> See the [issues](https://github.com/IgniteUI/igniteui-jquery/issues).
 
 ## Layout
 
@@ -45,6 +45,17 @@ npm run build
 
 The build is plain Node scripts with no task runner. Details, prerequisites and the output layout are
 in [`packages/igniteui/README.md`](packages/igniteui/README.md).
+
+## Building the wrappers
+
+```bash
+node packages/mvc/build/build.mjs              # MVC 4/5 (Windows, Visual Studio, nuget.exe) and ASP.NET Core
+node packages/mvc/build/pack.mjs --version 0.0.1
+```
+
+`--only aspnetcore` builds only the ASP.NET Core wrapper, which needs just the .NET 10 SDK on any OS. The
+packages go to `packages/mvc/bin/nupkg/licensed` and `trial`. They are not strong-named: only release builds
+have the key.
 
 ## Branches
 

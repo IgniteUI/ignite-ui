@@ -3,12 +3,12 @@
 // hidden, nor a hidden fixed column unfixed; and hiding or showing columns keeps the width of the
 // fixed columns, the order in which columns are fixed, the heights of the parts and the horizontal
 // scroll position.
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { click, clickExactly, createGrid, loadIgnite, recordEvents, waitForEvent } from '#harness';
+import { createGrid, loadIgnite, recordEvents } from '#harness';
 import {
     clickFeatureChooserItem, colWidths, expectPartsAligned, expectPartsSameHeight, expectSplitLayout, fixColumn,
-    fixedPart, hideColumn, horizontalScrollbar, unfixColumn,
+    fixedPart, headerCell, hideColumn, horizontalScrollbar, showFromIndicator, unfixColumn,
 } from './fixed-layout.js';
 import { columnKeysExcept, columns, records } from './records.js';
 import { shownColumnKeys } from '../multicolumnheaders/headers.js';
@@ -34,11 +34,6 @@ function hiddenKeys($grid) {
     return $grid.igGrid('option', 'columns').filter((column) => column.hidden).map(({ key }) => key);
 }
 
-/** The header cell of a column, in either part. */
-function headerCell($grid, key) {
-    return $grid.igGrid('container').find(`th[id='${$grid.attr('id')}_${key}']`);
-}
-
 /**
  * The hidden-column indicators igGridHiding draws at the edge of a header next to hidden columns,
  * in both parts: the side (`left`, `right`) of each header that has one, by column key.
@@ -48,36 +43,6 @@ function indicators($grid) {
     return Object.fromEntries($grid.igGrid('container').find('th[id]').get()
         .map((th) => [th.id.slice(prefix.length), $(th).children('div[data-hiddencolindicator]').attr('data-hiddencolindicator')])
         .filter(([, side]) => side));
-}
-
-/** The drop-down of hidden columns that is open, if any. */
-function openDropDown($grid) {
-    return $(`div[data-hiding-inddropdown='${$grid.attr('id')}']`).filter(':visible');
-}
-
-/**
- * Clicks the hidden-column indicator on the `side` of a column's header, then the hidden column
- * `headerText` in the drop-down that opens, and resolves once that column is shown.
- */
-async function showFromIndicator($grid, key, side, headerText) {
-    const th = headerCell($grid, key)[0];
-    const strip = th.querySelector(`div[data-hiddencolindicator=${side}] > span`);
-    const thBox = th.getBoundingClientRect();
-    const stripBox = strip.getBoundingClientRect();
-    // The indicator is a strip much taller than the header, which clips it, so the click goes to
-    // the middle of the part inside the header. Every strip has the same title and no text, so
-    // only a test id finds this one.
-    await clickExactly(strip, { position: { x: stripBox.width / 2, y: thBox.top + thBox.height / 2 - stripBox.top } });
-    await vi.waitFor(() => {
-        const $dropDown = openDropDown($grid);
-        if ($dropDown.length !== 1 || $dropDown.data('isAnimating')) {
-            throw new Error(`The hidden-column drop-down of ${key} did not open.`);
-        }
-    }, { timeout: 3000 });
-    const shown = waitForEvent($grid, 'iggridhidingcolumnshown');
-    await click(openDropDown($grid).find('li.ui-iggrid-hiding-dropdown-ddlistitemicons')
-        .filter((_, li) => li.textContent === headerText));
-    await shown;
 }
 
 describe('igGridColumnFixing with igGridHiding', () => {

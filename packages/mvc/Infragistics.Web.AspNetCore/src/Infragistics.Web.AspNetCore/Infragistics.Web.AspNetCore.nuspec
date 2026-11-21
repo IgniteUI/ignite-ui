@@ -33,17 +33,17 @@
 		</dependencies>
 	</metadata>
 	<files>
-		<file src="bin\release\net5.0\**\Infragistics.Web.AspNetCore.*" target="lib\net5.0"  exclude="**\*.pdb;**\*.json"/>
-		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net5.0\ja" />
-		<file src="bin\release\net6.0\**\Infragistics.Web.AspNetCore.*" target="lib\net6.0"  exclude="**\*.pdb;**\*.json"/>
-		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net6.0\ja" />
-		<file src="bin\release\net7.0\**\Infragistics.Web.AspNetCore.*" target="lib\net7.0"  exclude="**\*.pdb;**\*.json"/>
-		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net7.0\ja" />
-		<file src="bin\release\net8.0\**\Infragistics.Web.AspNetCore.*" target="lib\net8.0"  exclude="**\*.pdb;**\*.json"/>
-		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net8.0\ja" />
-		<file src="bin\release\net9.0\**\Infragistics.Web.AspNetCore.*" target="lib\net9.0"  exclude="**\*.pdb;**\*.json"/>
-		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net9.0\ja" />
-		<file src="bin\release\net10.0\**\Infragistics.Web.AspNetCore.*" target="lib\net10.0"  exclude="**\*.pdb;**\*.json"/>
-		<file src="..\..\..\ignite-ui-api\MVC\jp\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net10.0\ja" />
+		<file src="bin\Release\net5.0\**\Infragistics.Web.AspNetCore.*" target="lib\net5.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net5.0\ja" />
+		<file src="bin\Release\net6.0\**\Infragistics.Web.AspNetCore.*" target="lib\net6.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net6.0\ja" />
+		<file src="bin\Release\net7.0\**\Infragistics.Web.AspNetCore.*" target="lib\net7.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net7.0\ja" />
+		<file src="bin\Release\net8.0\**\Infragistics.Web.AspNetCore.*" target="lib\net8.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net8.0\ja" />
+		<file src="bin\Release\net9.0\**\Infragistics.Web.AspNetCore.*" target="lib\net9.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net9.0\ja" />
+		<file src="bin\Release\net10.0\**\Infragistics.Web.AspNetCore.*" target="lib\net10.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net10.0\ja" />
 	</files>
 </package>
