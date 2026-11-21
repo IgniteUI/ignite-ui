@@ -70,6 +70,10 @@ adds an entry under "Unreleased" in the same pull request.
   `isGroupBy: true`) is created instead of throwing `Cannot read properties of undefined (reading
   'show')`. With local grouping it starts ungrouped, as `dataBind` leaves such a grid, because the
   values of unbound columns are computed after the data is grouped. (#145)
+- igGridSelection: in cell mode, Left on the first cell of a row and Right on the last cell move the
+  active cell to the previous or next row also when the cell was made active without a click, for
+  example with `selectCell`. The first such key press threw `Cannot read properties of undefined` and
+  the active cell did not move. (#180)
 - igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
   the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
   with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)

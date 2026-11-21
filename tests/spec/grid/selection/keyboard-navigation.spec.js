@@ -130,8 +130,8 @@ describe('igGridSelection keyboard navigation', () => {
             expect(scrollPosition($grid)).toEqual({ top: 0, left: 0 });
         });
 
-        // Known bug SELECTION-WRAP-NO-HISTORY, #180 (Tests/README.md): the first Left or Right that
-        // wraps around after a cell was selected through the API, without a click, throws.
+        // #180: the first Left or Right that wrapped around after a cell was selected through the API,
+        // without a click, threw: the selection history a click starts was missing.
         it('goes from a first cell selected with selectCell to the last cell of the last row with Left', async () => {
             const $grid = await smallGrid();
             $grid.igGridSelection('selectCell', 0, 0);
@@ -145,6 +145,19 @@ describe('igGridSelection keyboard navigation', () => {
             expect(scrollPosition($grid).top).toBeCloseTo(scrollRange($grid).top, 0);
             expect(scrollPosition($grid).left).toBeCloseTo(scrollRange($grid).left, 0);
             expect(inView($grid, cellOf($grid, 59, 'SafetyStockLevel'))).toBe('in view');
+        });
+
+        // #180, the other direction.
+        it('goes from a last cell selected with selectCell to the first cell of the next row with Right', async () => {
+            const $grid = await smallGrid();
+            const last = $grid.igGrid('option', 'columns').length - 1;
+            $grid.igGridSelection('selectCell', 3, last);
+
+            const errors = await errorsDuring(() => press('{ArrowRight}'));
+
+            expect(errors).toEqual([]);
+            expect(shownSelection($grid)).toEqual(['row 4 › ProductID']);
+            expect(shownActive($grid)).toEqual(['row 4 › ProductID']);
         });
     });
 
