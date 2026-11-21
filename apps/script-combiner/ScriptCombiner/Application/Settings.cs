@@ -36,7 +36,7 @@ namespace Infragistics.ScriptCombiner.Application
         /// <summary>
         /// Local runs: the samples browser's app folder in this repository, relative to the content root. The app then
         /// serves the samples browser's all.js, all.css and images itself under /_samples-browser
-        /// (<see cref="SamplesBrowserAssets"/>); SamplesBrowserRoot "~/_samples-browser" uses them. Read once at startup.
+        /// (Infragistics.IgniteUI.IgChrome.SamplesBrowserAssets); SamplesBrowserRoot "~/_samples-browser" uses them. Read once at startup.
         /// </summary>
         public string SamplesBrowserAssets { get; set; }
 

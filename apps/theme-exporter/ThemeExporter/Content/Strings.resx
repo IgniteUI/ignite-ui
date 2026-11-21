@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -333,5 +333,38 @@
   </data>
   <data name="YetiThemeTitle" xml:space="preserve">
     <value>Yeti</value>
+  </data>
+  <data name="SiteName" xml:space="preserve">
+    <value>Ignite UI for jQuery</value>
+  </data>
+  <data name="ProductBarTitle" xml:space="preserve">
+    <value>Bootstrap Theme Generator</value>
+  </data>
+  <data name="Samples" xml:space="preserve">
+    <value>Samples</value>
+  </data>
+  <data name="CustomBuild" xml:space="preserve">
+    <value>Custom Build</value>
+  </data>
+  <data name="HelpTopics" xml:space="preserve">
+    <value>Help Topics</value>
+  </data>
+  <data name="ApiReference" xml:space="preserve">
+    <value>API Reference</value>
+  </data>
+  <data name="DownloadTrial" xml:space="preserve">
+    <value>Download Trial</value>
+  </data>
+  <data name="RefusedVariables" xml:space="preserve">
+    <value>These variables can't be used: {0}</value>
+  </data>
+  <data name="CompileFailed" xml:space="preserve">
+    <value>The theme could not be compiled with these variables: {0}</value>
+  </data>
+  <data name="FileTooLarge" xml:space="preserve">
+    <value>The file is too large: a variables file can be {0} KB at most.</value>
+  </data>
+  <data name="NoFile" xml:space="preserve">
+    <value>Choose a .less file to upload.</value>
   </data>
 </root>

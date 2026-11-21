@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/shared/">
+    <Project Path="../shared/IgChrome/Infragistics.IgniteUI.IgChrome.csproj" />
+  </Folder>
+  <Project Path="ThemeExporter/Infragistics.ThemeExporter.csproj" />
+  <Project Path="ThemeExporter.Tests/Infragistics.ThemeExporter.Tests.csproj" />
+</Solution>

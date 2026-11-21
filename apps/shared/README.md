@@ -28,15 +28,22 @@ render it. An app:
 
 Nothing is loaded from the marketing site at runtime except Google Fonts.
 
-The samples browser and the script combiner do this with the `Infragistics.IgniteUI.IgChrome` library in
-`IgChrome/` (net10.0):
+All three apps do this with the `Infragistics.IgniteUI.IgChrome` library in `IgChrome/` (net10.0):
 
 - `IgChromeService` finds the snapshot and checks it;
 - `UseIgChromeAssets` serves its assets;
 - the apps' layouts render its parts.
 
 The samples browser's README ("The header and footer") says how the snapshot is found and which one is shown. Each
-app's publish copies the snapshot into the published folder. The theme exporter is to use the same snapshot (#38).
+app's publish copies the snapshot into the published folder.
+
+The library also holds two more things the apps share:
+
+- **`HostRequestCultureProvider`:** in local runs, picks the language from the host name (`ja.localhost`), since
+  each language is its own deployment.
+- **`SamplesBrowserAssets`:** in local runs of the script combiner and the theme exporter, serves the samples
+  browser's `all.js`, `all.css` and images from its files in this repository, so no deployed samples browser is
+  needed.
 
 ## Updating the snapshot
 

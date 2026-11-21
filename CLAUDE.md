@@ -12,10 +12,11 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   `npm run lint`. Its tests are moving from
   QUnit pages to Vitest specs run in headless Chromium: `npm test`. Only `grid/paging` is migrated;
   the rest of `Tests/Dev` has no runner until it is migrated.
-- `apps/samples-browser` and `apps/script-combiner` are ASP.NET Core apps on .NET 10 (see their READMEs). The
-  script combiner fetches the product versions it combines from the package feeds at runtime; nothing of the
-  product is committed for it. `apps/theme-exporter` still references shared files through
-  `..\modules\samples-browser\…`, another former submodule. Those files are now in `apps/samples-browser`.
+- `apps/samples-browser`, `apps/script-combiner` and `apps/theme-exporter` are ASP.NET Core apps on .NET 10 (see
+  their READMEs), sharing the ig-chrome library in `apps/shared`. The script combiner fetches the product versions
+  it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
+  the npm package `@infragistics/ignite-ui-full` (npm ci, the licensed feed). Nothing of the product is committed
+  for any of them.
 - GitHub workflows: `igniteui-ci.yml` lints, builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
@@ -24,15 +25,16 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
-  synthetic product on fake feeds and need no secrets. CodeQL scans JavaScript and
+  synthetic product on fake feeds and need no secrets. `theme-exporter-ci.yml` does the same for
+  `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) updates the npm
   dependencies of `packages/igniteui` and of the build scripts in `packages/mvc`, the NuGet dependencies of
   the ASP.NET Core wrapper and of the MVC 5 tests, and the workflows' actions. Its pull requests get no
   Actions secrets, so the workflows that need the private feed fail on them or, like `release.yml`, skip
-  them. The theme exporter has no build workflow yet; its old pipeline was a classic Azure
-  DevOps definition on on-premises agents.
+  them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
+  on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
   for most of the .NET code. Bower is gone: the
   unmigrated QUnit pages in `Tests/Dev` still point into `bower_components`, but nothing runs them,
@@ -143,12 +145,11 @@ same pull request.
   version. Nothing in the repository is edited for a release; keep the version placeholders in the sources.
 - **No old build files.** The TFS and classic Azure DevOps build files, the `.nuget` restore folders and the
   Octopus packaging were removed (#4). Do not bring them back: projects restore with `nuget restore` or
-  `msbuild -restore`, and automation is the Node scripts and workflows. The per-environment `Web.*.config`
-  files in `apps/theme-exporter/Build` stay until deployment workflows (#33) replace them. The ASP.NET Core apps
-  take per-environment values from `appsettings.<Environment>.json` and environment variables instead.
+  `msbuild -restore`, and automation is the Node scripts and workflows. The ASP.NET Core apps take
+  per-environment values from `appsettings.<Environment>.json` and environment variables.
 - **App secrets.** The ASP.NET Core apps leave their secrets empty in `appsettings.json`. Developers set them with
   `dotnet user-secrets`, deployments with environment variables, and a deploy job takes them from repository
-  secrets. The script combiner's are listed in its README.
+  secrets. The script combiner's are listed in its README; the theme exporter has none.
 - **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed
   `.npmrc` only maps the scope to the feed. Developers sign in with their own account; workflows write
   a temporary npm configuration with a token from the repository's secrets. Dependabot does not update

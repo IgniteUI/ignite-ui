@@ -1,15 +1,14 @@
 {
   "name": "@infragistics/ignite-ui-theme-exporter",
-  "version": "22.2.1",
+  "version": "25.1.0",
+  "private": true,
+  "description": "The product files of the theme exporter: the Bootstrap 3 theme LESS it compiles and the scripts and styles its preview runs. The app reads them from node_modules (see Program.cs); nothing is copied.",
   "repository": {
-    "url": "http://tfs3.infragistics.local:8080/tfs/Engineering/NetAdvantage/_git/ignite-ui-samples-browser"
+    "type": "git",
+    "url": "https://github.com/IgniteUI/igniteui-jquery.git",
+    "directory": "apps/theme-exporter"
   },
   "dependencies": {
-    "@infragistics/ignite-ui-full": "22.2.2",
-    "@types/ignite-ui": "20.1.1",
-    "npm": "^5.3.0"
-  },
-  "scripts": {
-    "postinstall": "powershell.exe -File CopyFiles.ps1"
+    "@infragistics/ignite-ui-full": "25.1.3"
   }
 }

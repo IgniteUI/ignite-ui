@@ -273,27 +273,3 @@ app.Run();
 
 /// <summary>The entry point (top-level statements above); public for the tests' WebApplicationFactory.</summary>
 public partial class Program { }
-
-namespace IgniteUI.SamplesBrowser
-{
-    /// <summary>
-    /// Local testing: picks the culture of a request from its host name. "Localization:Hosts" maps host names to
-    /// cultures ({ "ja.localhost": "ja" }); other hosts get Localization:Culture.
-    /// </summary>
-    public sealed class HostRequestCultureProvider : RequestCultureProvider
-    {
-        private readonly Dictionary<string, string> _cultureByHost;
-
-        public HostRequestCultureProvider(IDictionary<string, string> cultureByHost)
-        {
-            _cultureByHost = new Dictionary<string, string>(cultureByHost, StringComparer.OrdinalIgnoreCase);
-        }
-
-        public override Task<ProviderCultureResult> DetermineProviderCultureResult(HttpContext httpContext)
-        {
-            if (_cultureByHost.TryGetValue(httpContext.Request.Host.Host, out string culture))
-                return Task.FromResult(new ProviderCultureResult(culture));
-            return NullProviderCultureResult;
-        }
-    }
-}
