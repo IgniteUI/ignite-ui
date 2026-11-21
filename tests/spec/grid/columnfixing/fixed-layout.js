@@ -60,9 +60,14 @@ export function scrollbarWidth() {
 
 /**
  * The horizontal scrollbar under the unfixed part: `container` is the bar the user sees, `inner` the
- * element inside it whose width is the width the bar scrolls through.
+ * element inside it whose width is the width the bar scrolls through. With continuous row
+ * virtualization the bar is a scroll container of its own (`<grid id>_horizontalScrollContainer`).
  */
 export function horizontalScrollbar($grid) {
+    const $virtual = $grid.igGrid('container').find(`#${$grid.attr('id')}_horizontalScrollContainer`);
+    if ($virtual.length) {
+        return { container: $virtual, inner: $virtual.children('div') };
+    }
     return {
         container: $grid.igGrid('container').find(`#${$grid.attr('id')}_hscroller_container`),
         inner: $grid.igGrid('container').find(`#${$grid.attr('id')}_hscroller_inner`),
@@ -215,7 +220,8 @@ export async function showFromIndicator($grid, key, side, headerText) {
  *   column for the vertical scrollbar);
  * - each part's body shows the records of the data view, with the values of its columns (a grid
  *   with row virtualization renders only the records around the rows in view: its rows are compared
- *   with as many records from the top of the data view as it renders, so check it scrolled to the top);
+ *   with as many records as it renders from the record at index `firstRecord` of the data view, 0
+ *   unless it is given, so check a scrolled grid with the index of the first record it should render);
  * - each row of each part's footer (the summary rows of igGridSummaries) has a cell for each of the
  *   part's visible columns, and a cell in front of them for each non-data column of the part;
  * - the two parts line up (see `expectPartsAligned`);
@@ -225,7 +231,7 @@ export async function showFromIndicator($grid, key, side, headerText) {
  *   other part has none, and `hasFixedDataSkippedColumns` agrees. A grid whose non-data columns are
  *   fixed has a fixed part even when no column is fixed.
  */
-export function expectSplitLayout($grid, { fixed, unfixed, nonData, headerRows = 1, headers = true, widths = true }) {
+export function expectSplitLayout($grid, { fixed, unfixed, nonData, headerRows = 1, headers = true, widths = true, firstRecord = 0 }) {
     const grid = $grid.data('igGrid');
     const columns = grid.options.columns;
     const fixedKeys = fixed.map((key) => `${key} (fixed)`);
@@ -236,7 +242,7 @@ export function expectSplitLayout($grid, { fixed, unfixed, nonData, headerRows =
 
     const dataView = grid.dataSource.dataView();
     const records = grid.options.rowVirtualization || grid.options.virtualization
-        ? dataView.slice(0, $grid.children('tbody').children('tr').length)
+        ? dataView.slice(firstRecord, firstRecord + $grid.children('tbody').children('tr').length)
         : dataView;
     const shown = (keys) => keys.map((key) => columns.find((column) => column.key === key)).filter((column) => !column.hidden);
     // The widths of the non-data columns, in whichever part they are.
