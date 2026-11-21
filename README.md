@@ -59,7 +59,8 @@ have the key.
 
 ## Releases
 
-A release is started by publishing a GitHub release whose tag is the version, for example `25.2.3`. See
+A release is started by publishing a GitHub release whose tag is the version, for example `25.2.3`.
+`.github/workflows/release.yml` then builds, signs and packs the npm and NuGet packages and the archives. See
 [`docs/release-process.md`](docs/release-process.md).
 
 ## Branches
