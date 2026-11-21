@@ -139,7 +139,9 @@ describe('igGridSelection with virtualization', () => {
     // Bug 230725: after the data source changed in a grid scrolled down, a clicked row reported a
     // wrong index.
     it('reports the index and id of a clicked row after the data source of a scrolled grid changed (continuous virtualization)', async () => {
-        const records = Array.from({ length: 25 }, (_, Key) => ({ Key, Value: `Value${Key}` }));
+        // Enough records that the rows rendered after scrolling down start well after the first one
+        // whatever the row height (with 25, as on the old page, they can still start at the first).
+        const records = Array.from({ length: 100 }, (_, Key) => ({ Key, Value: `Value${Key}` }));
         const $grid = await createGrid({
             width: '500px',
             height: '200px',
@@ -154,7 +156,7 @@ describe('igGridSelection with virtualization', () => {
             features: [{ name: 'Selection', multipleSelection: true, persist: false }],
         });
         $grid.igGrid('virtualScrollTo', 1000);
-        await expect.poll(() => cellOf($grid, 0, 'Key').text()).not.toBe('0');
+        await expect.poll(() => Number(cellOf($grid, 0, 'Key').text())).toBeGreaterThan(10);
 
         $grid.igGrid('option', 'dataSource', records.slice(0, 3));
         await expect.poll(() => $grid.children('tbody').children('tr').map((_, row) => window.jQuery(row).children('td').first().text()).get())
