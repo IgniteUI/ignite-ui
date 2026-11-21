@@ -14,7 +14,7 @@
 // group rows count. With fixed columns a row has a part in the fixed table and one in the grid's own
 // table, at the same index, and both are read. Written for the grid specs; the tree grid renders the
 // same marks.
-import { clickExactly, dragAndDrop } from '#harness';
+import { clickExactly, dragAndDrop, press } from '#harness';
 
 const jq = () => window.jQuery;
 
@@ -187,4 +187,47 @@ export function clickCell(cell, { ctrl = false, shift = false, ...options } = {}
  */
 export function dragSelect(from, to, { steps = 10 } = {}) {
     return dragAndDrop(from, to, { steps });
+}
+
+/** The name of the element that has the focus when it is a row or cell of the grid's body, else its tag and id. */
+function focusedName($grid) {
+    const element = document.activeElement;
+    if (element && jq()(element).is('tr, td') && jq()(element).closest('table').is(bodyTables($grid))) {
+        return nameOf(element);
+    }
+    return element ? `<${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}>` : 'nothing';
+}
+
+/**
+ * The cell the user is on in cell mode with single selection, by name: the one cell that shows as
+ * active and as selected, has the focus, and is the one igGridSelection reports as active and as
+ * selected. When these disagree, what each of them is.
+ */
+export function currentCell($grid) {
+    const marks = {
+        active: shownActive($grid).join(', '),
+        selected: shownSelection($grid).join(', '),
+        focus: focusedName($grid),
+        activeCell: reportedActive($grid),
+        selectedCell: reportedSelection($grid).join(', '),
+    };
+    const names = new Set(Object.values(marks));
+    if (names.size === 1 && marks.active && !marks.active.includes(',')) {
+        return marks.active;
+    }
+    return Object.entries(marks).map(([mark, name]) => `${mark}: ${name || 'none'}`).join('; ');
+}
+
+/**
+ * Clicks `start` and then presses each of `keys` (`'ArrowLeft'`, …) in turn. Resolves with the
+ * `currentCell` after the click and after each key.
+ */
+export async function pressFrom($grid, start, keys) {
+    await clickCell(start);
+    const cells = [currentCell($grid)];
+    for (const key of keys) {
+        await press(`{${key}}`);
+        cells.push(currentCell($grid));
+    }
+    return cells;
 }
