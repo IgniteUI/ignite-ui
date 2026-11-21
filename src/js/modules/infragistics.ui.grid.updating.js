@@ -5740,15 +5740,17 @@
 			var opts = this.options.rowEditDialogOptions, colgroup, tmpl;
 			this._clearEditorsFromContainer(content);
 			content.empty();
+			/* #177: jsRender's output keeps the white space around a template (for example the line break
+			after a <script> tag), and jQuery 1.9 reads a string that does not start with "<" as a selector */
 			if (opts.dialogTemplateSelector) {
 				tmpl = $(opts.dialogTemplateSelector);
 				content.append($(this._jsr ?
-					tmpl.render(values) :
+					$.ig.util.trim(tmpl.render(values)) :
 					$.ig.tmpl(tmpl.html().fullTrim(), values)));
 			} else if (opts.dialogTemplate) {
 				tmpl = opts.dialogTemplate;
 				content.append($(this._jsr ?
-					$.render[ this.grid.id() + "_rowEditDialogTemplate" ](values) :
+					$.ig.util.trim($.render[ this.grid.id() + "_rowEditDialogTemplate" ](values)) :
 					$.ig.tmpl(tmpl, values)));
 			} else {
 				content.html(this._defaultDialogTemplate);
@@ -5767,16 +5769,17 @@
 				cols = $.grep(cols, function (col) { return !col.readOnly; });
 			}
 			/* we need to render the template */
+			/* #177: trim jsRender's output, see _renderDialogContent */
 			if (opts.editorsTemplateSelector) {
 				tmpl = $(opts.editorsTemplateSelector);
 				tmplParent.append($(this._jsr ?
-					tmpl.render(cols) :
+					$.ig.util.trim(tmpl.render(cols)) :
 					$.ig.tmpl(tmpl.html().fullTrim(),
 					cols)));
 			} else if (opts.editorsTemplate) {
 				tmpl = opts.editorsTemplate;
 				tmplParent.append($(this._jsr ?
-					$.render[ this.grid.id() + "_rowEditDialogEditorsTemplate" ](cols) :
+					$.ig.util.trim($.render[ this.grid.id() + "_rowEditDialogEditorsTemplate" ](cols)) :
 					$.ig.tmpl(tmpl, cols)));
 			} else {
 				for (i = 0; i < cols.length; i++) {

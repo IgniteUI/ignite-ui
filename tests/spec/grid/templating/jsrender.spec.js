@@ -264,11 +264,10 @@ describe('igGridUpdating row edit dialog templates with jsRender', () => {
         expect(dialogEditors($grid)).toEqual(EDITORS_FROM_TEMPLATE);
     });
 
-    // Known bug JSRENDER-SELECTOR-WHITESPACE, #177 (Tests/README.md): on jQuery 1.9 opening the dialog
-    // throws "Syntax error, unrecognized expression: <tr …". The template in the <script> starts with
-    // white space, as the old page's did; igGridUpdating passes jsRender's output to $() without
-    // trimming it (it trims for igTemplating), and jQuery 1.9 takes a string that does not start with
-    // "<" for a selector.
+    // #177: on jQuery 1.9 opening the dialog threw "Syntax error, unrecognized expression: <tr …". The
+    // template in the <script> starts with white space, as the old page's did, and igGridUpdating passed
+    // jsRender's output to $() untrimmed; jQuery 1.9 takes a string that does not start with "<" for a
+    // selector.
     it('renders a row from the template editorsTemplateSelector points to for every column, with an editor on its input', async () => {
         const id = uniqueId('editorsTemplate');
         $('<script type="text/x-jsrender"></script>').attr('id', id).text(`
