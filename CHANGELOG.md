@@ -100,6 +100,10 @@ adds an entry under "Unreleased" in the same pull request.
 - igGridSorting: in multiple sorting mode, Apply in the sorting dialog keeps a local filter when it
   removes the last sort. It showed every record again, also those the filter hides, while the filter
   stayed applied. (#189)
+- igGridTooltips: `destroy` removes the feature's mouse handlers from the grid's rows and stops its
+  pending show and hide timers. Destroying the feature while the grid stayed kept it in memory, its
+  tooltip events kept firing when cells were hovered, and with `style: "popover"` moving to another
+  cell threw `cannot call methods on igPopover prior to initialization`. (#210)
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
   paging of all levels failed with an `ArgumentNullException` as well. (#58)

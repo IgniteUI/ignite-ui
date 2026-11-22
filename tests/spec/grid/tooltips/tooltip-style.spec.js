@@ -176,9 +176,9 @@ describe('igGridTooltips with the tooltip style', () => {
         expect(ruler(), 'ruler').toHaveLength(0);
     });
 
-    // Known bug TOOLTIPS-DESTROY-LEAK, #210 (Tests/README.md): destroy unbinds the mouse handlers
-    // from the grid's <table>, but igGridTooltips binds them on its <tbody>, and it does not clear its
-    // timers. The handlers keep the destroyed feature in memory, and its events keep firing.
+    // #210: igGridTooltips binds its mouse handlers on the grid's <tbody>, and destroy has to unbind
+    // them there and clear its timers. Left behind, the handlers kept the destroyed feature in memory,
+    // and its events kept firing.
     it('leaves no handlers on the rows and fires no events once it is destroyed', async () => {
         const $grid = await productsGrid({ visibility: 'always', showDelay: 200, hideDelay: 200 });
         await hoverCell($grid, cellOf($grid, 1, 'UnitsInStock'));

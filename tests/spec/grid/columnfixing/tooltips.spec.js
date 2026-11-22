@@ -76,8 +76,7 @@ describe('igGridColumnFixing with igGridTooltips', () => {
             await expectTooltipNextTo($grid, cellOf($grid, 1, 'ProductDescription'), 'beer1');
         });
 
-        // Known bug TOOLTIPS-DESTROY-LEAK, #210 (Tests/README.md): destroy leaves igGridTooltips'
-        // mouse handlers on the <tbody> of both parts.
+        // #210: destroy unbinds igGridTooltips' mouse handlers from the <tbody> of both parts.
         it('leaves no handlers on the rows of either part once it is destroyed', async () => {
             const $grid = await unitsInStockFixed();
             await hoverCell($grid, cellOf($grid, 2, 'UnitsInStock'));
