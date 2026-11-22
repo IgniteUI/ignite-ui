@@ -21,9 +21,9 @@ describe('igGridFiltering filter method', () => {
         expect(filterButton($grid, 'ProductID').attr('title')).toBe('Equals filter applied');
     });
 
-    // Known bug FILTERING-NO-HEADER, #250 (Tests/README.md): without a header there is no filter row
-    // and so no filter editors, but in simple mode _setEditorsWidth still asks every visible column's
-    // editor provider for its editor, and rendering throws. 18.1 rendered the grid.
+    // #250: without a header there is no filter row and so no filter editors. In simple mode,
+    // _setEditorsWidth asked every visible column's editor provider for its editor, and rendering
+    // threw. A regression since 18.2.
     it('renders a grid without a header in simple mode and filters it through the API', async () => {
         const $grid = await filteringGrid({ showHeader: false, filtering: { mode: 'simple' } });
 

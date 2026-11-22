@@ -3927,7 +3927,8 @@ expressions: exprs
 					editorProvider = this._editorProviders[ i ];
 				}
 
-				if (editorProvider.getEditor) {
+				/* A grid without a header (showHeader false) has no filter row and no editor providers. */
+				if (editorProvider && editorProvider.getEditor) {
 					this._setEditorOption(editorProvider.getEditor(), "width", cellWidth);
 					this._setEditorInputWidth(editorProvider);
 				}
