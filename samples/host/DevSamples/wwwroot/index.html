@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Ignite UI dev samples</title>
+    <link rel="stylesheet" href="host.css">
+    <script src="host.js" type="module"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <header class="brand">
+            <a href="#" class="brand-link"><strong>Ignite UI</strong> dev samples</a>
+        </header>
+        <div class="search">
+            <input type="search" id="filter" placeholder="Search samples" aria-label="Search samples" aria-keyshortcuts="/" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+        </div>
+        <div id="problems" class="problems" role="status" hidden></div>
+        <nav id="tree" class="tree" aria-label="Samples"></nav>
+        <p id="no-match" class="no-match" hidden>No sample matches.</p>
+        <footer class="settings">
+            <label>jQuery <select id="jquery"></select></label>
+            <label>Locale <select id="locale"></select></label>
+        </footer>
+    </aside>
+    <main>
+        <header id="toolbar" class="toolbar" hidden>
+            <div class="where">
+                <div id="crumbs" class="crumbs"></div>
+                <code id="path" class="path"></code>
+            </div>
+            <div class="actions">
+                <button type="button" id="reload" title="Reload the sample (R)">Reload</button>
+                <a id="open" target="_blank" rel="noopener" title="Open the sample in its own tab, for the browser's developer tools">New tab</a>
+                <a id="edit" title="Open the file in Visual Studio Code">Edit</a>
+            </div>
+        </header>
+        <section id="home" class="home">
+            <h1>Ignite UI for jQuery dev samples</h1>
+            <p class="lead">
+                Every sample runs the product straight from its sources. Edit a module in
+                <code>packages/igniteui/Source/ClientUI</code> (or your clone of the open-source controls), refresh,
+                and the sample runs your change.
+            </p>
+            <div id="stats" class="stats"></div>
+            <div class="columns">
+                <section>
+                    <h2>Recently opened</h2>
+                    <ul id="recent" class="recent"></ul>
+                    <p id="no-recent" class="muted">Samples you open show up here.</p>
+                </section>
+                <section>
+                    <h2>Sources</h2>
+                    <ol id="sources" class="sources"></ol>
+                    <h2>Tips</h2>
+                    <ul class="tips">
+                        <li>Press <kbd>/</kbd> to search and <kbd>Enter</kbd> to open the first match.</li>
+                        <li><em>New tab</em> gives the sample the whole window and its own developer tools.</li>
+                        <li>Add <code>?jquery=4</code> or <code>?locale=ja</code> to a sample's address to share it with those settings.</li>
+                        <li><code>dotnet watch</code> rebuilds the wrapper samples when you change their C# or Razor files.</li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+        <iframe id="viewer" title="Sample" hidden></iframe>
+    </main>
+</body>
+</html>

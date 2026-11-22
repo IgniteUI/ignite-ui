@@ -1,0 +1,436 @@
+:root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --bg-side: #f6f7f9;
+    --bg-raised: #ffffff;
+    --bg-hover: #e9ecf1;
+    --bg-active: #dde8fb;
+    --fg: #1f2328;
+    --muted: #5d6670;
+    --line: #d8dee4;
+    --accent: #0a5fc4;
+    --warn-bg: #fff4d6;
+    --warn-fg: #6b4a00;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Browsers without light-dark(): the dark tokens by media query. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0d1117;
+        --bg-side: #12171e;
+        --bg-raised: #161b22;
+        --bg-hover: #1f2630;
+        --bg-active: #1c2f4d;
+        --fg: #e6edf3;
+        --muted: #9198a1;
+        --line: #30363d;
+        --accent: #6cb6ff;
+        --warn-bg: #3a2c00;
+        --warn-fg: #f5d77a;
+    }
+}
+
+@supports (color: light-dark(white, black)) {
+    :root {
+        --bg: light-dark(#ffffff, #0d1117);
+        --bg-side: light-dark(#f6f7f9, #12171e);
+        --bg-raised: light-dark(#ffffff, #161b22);
+        --bg-hover: light-dark(#e9ecf1, #1f2630);
+        --bg-active: light-dark(#dde8fb, #1c2f4d);
+        --fg: light-dark(#1f2328, #e6edf3);
+        --muted: light-dark(#5d6670, #9198a1);
+        --line: light-dark(#d8dee4, #30363d);
+        --accent: light-dark(#0a5fc4, #6cb6ff);
+        --warn-bg: light-dark(#fff4d6, #3a2c00);
+        --warn-fg: light-dark(#6b4a00, #f5d77a);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* The display rules below would otherwise win over the hidden attribute. */
+[hidden] {
+    display: none !important;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: grid;
+    grid-template-columns: minmax(16rem, 20rem) 1fr;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+a {
+    color: var(--accent);
+}
+
+code, kbd {
+    font: 0.9em ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+kbd {
+    padding: 0 0.35em;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--bg-raised);
+}
+
+/* --- Sidebar ------------------------------------------------------------------------------------------- */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--bg-side);
+    border-inline-end: 1px solid var(--line);
+}
+
+.brand {
+    padding: 0.9rem 1rem 0.5rem;
+}
+
+.brand-link {
+    color: inherit;
+    font-size: 1.05rem;
+    text-decoration: none;
+}
+
+.search {
+    position: relative;
+    padding: 0 0.75rem 0.6rem;
+}
+
+.search input {
+    width: 100%;
+    padding: 0.45rem 2rem 0.45rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-raised);
+    color: inherit;
+    font: inherit;
+}
+
+.search input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+}
+
+.search kbd {
+    position: absolute;
+    inset-inline-end: 1.3rem;
+    top: 0.45rem;
+    color: var(--muted);
+}
+
+.search input:focus + kbd,
+.search input:not(:placeholder-shown) + kbd {
+    display: none;
+}
+
+.problems {
+    margin: 0 0.75rem 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+}
+
+.problems p {
+    margin: 0.2rem 0;
+}
+
+.tree {
+    flex: 1;
+    overflow: auto;
+    padding: 0 0.4rem 1rem;
+}
+
+.tree h2 {
+    margin: 1rem 0.6rem 0.25rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tree summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+}
+
+.tree summary::-webkit-details-marker {
+    display: none;
+}
+
+/* The flex summary loses the built-in marker: a chevron instead. */
+.tree summary::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+    transition: transform 0.15s;
+}
+
+.tree details[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tree summary::before {
+        transition: none;
+    }
+}
+
+.tree summary:hover {
+    background: var(--bg-hover);
+}
+
+.tree .count {
+    margin-inline-start: auto;
+    color: var(--muted);
+    font-size: 0.8em;
+    font-weight: normal;
+}
+
+.tree h3 {
+    margin: 0.5rem 0 0.1rem 1.4rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.tree ul {
+    margin: 0 0 0.3rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tree a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.18rem 0.6rem 0.18rem 1.4rem;
+    border-radius: 6px;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.tree a:hover {
+    background: var(--bg-hover);
+}
+
+.tree a[aria-current="page"] {
+    background: var(--bg-active);
+    box-shadow: inset 3px 0 0 var(--accent);
+    font-weight: 600;
+}
+
+.tree a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.badge {
+    padding: 0 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.no-match {
+    margin: 0 1rem;
+    color: var(--muted);
+}
+
+.settings {
+    display: flex;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border-block-start: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.settings select {
+    margin-inline-start: 0.25rem;
+    font: inherit;
+}
+
+/* --- Main ---------------------------------------------------------------------------------------------- */
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border-block-end: 1px solid var(--line);
+}
+
+.where {
+    flex: 1;
+    min-width: 0;
+}
+
+.crumbs {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crumbs span + span::before {
+    content: "›";
+    margin: 0 0.4rem;
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.path {
+    display: block;
+    overflow: hidden;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.actions button, .actions a {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-raised);
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.actions button:hover, .actions a:hover {
+    background: var(--bg-hover);
+}
+
+iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    /* The samples are written for a light page: keep them as they look on their own, whatever the host's scheme. */
+    color-scheme: light;
+    background: #ffffff;
+}
+
+.home {
+    overflow: auto;
+    padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+
+.home h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.6rem;
+}
+
+.lead {
+    max-width: 48rem;
+    color: var(--muted);
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.stat {
+    min-width: 8rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-raised);
+}
+
+.stat strong {
+    display: block;
+    font-size: 1.4rem;
+}
+
+.stat span {
+    color: var(--muted);
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 2rem;
+    max-width: 64rem;
+}
+
+.home h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+}
+
+.recent, .tips, .sources {
+    margin: 0 0 1.5rem;
+    padding-inline-start: 1.2rem;
+}
+
+.recent li, .tips li, .sources li {
+    margin: 0.25rem 0;
+    overflow-wrap: anywhere;
+}
+
+.sources .missing {
+    color: var(--warn-fg);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+@media (max-width: 48rem) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(14rem, 45vh) 1fr;
+    }
+
+    .sidebar {
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--line);
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+}

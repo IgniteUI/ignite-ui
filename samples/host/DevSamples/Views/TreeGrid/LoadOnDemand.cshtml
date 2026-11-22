@@ -1,0 +1,28 @@
+@model CustomersViewModel
+@{
+    ViewData["Title"] = "Tree grid: load on demand with sorting and filtering";
+}
+
+@(Html.Infragistics().TreeGrid(Model.Customers.AsQueryable())
+    .AutoGenerateColumns(false)
+    .Columns(column =>
+    {
+        column.For(x => x.ID).HeaderText("ID");
+        column.For(x => x.Name).HeaderText("Name");
+        column.For(x => x.Tel).HeaderText("Tel");
+        column.For(x => x.Adress).HeaderText("Adress");
+    })
+    .InitialExpandDepth(-1)
+    .Features(features =>
+    {
+        features.Sorting();
+        features.Filtering();
+    })
+    .Height("300px")
+    .EnableRemoteLoadOnDemand(true)
+    .DataSourceUrl(Url.Action("data-on-demand"))
+    .ChildDataKey("MyCustomers")
+    .DataBind()
+    .PrimaryKey("ID")
+    .Render()
+)
