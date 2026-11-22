@@ -138,6 +138,27 @@ describe('igGrid in other languages', () => {
             expect($overlay.text()).toBe(`${t('selectedRecordsText').replace('${checked}', pageSize)} ${selectAll}`);
             expect($overlay.find('a[data-rs-select-all]').text()).toBe(selectAll);
         });
+
+        // #237: the Bulgarian deselectedRecordsText had the placeholder ${checked}, where
+        // igGridRowSelectors puts the number of deselected records in ${unchecked}.
+        it.each(LANGUAGES)('offers to deselect the records of every page in $name, with the number of records deselected', async ({ language }) => {
+            const $grid = await productsGrid({
+                language,
+                features: [{ name: 'Paging' }, { name: 'Selection', multipleSelection: true }, { name: 'RowSelectors', enableCheckBoxes: true }],
+            });
+            const t = texts(language, 'GridRowSelectors');
+            const pageSize = $grid.igGridPaging('option', 'pageSize');
+            const headerCheckbox = () => $grid.igGrid('headersTable').find("th.ui-iggrid-rowselector-header span[data-role='checkbox']");
+
+            await clickExactly(headerCheckbox());
+            await clickExactly($(`#${id($grid)}_select_all_overlay`).find('a[data-rs-select-all]'));
+            await clickExactly(headerCheckbox());
+
+            const $overlay = $(`#${id($grid)}_deselect_all_overlay`);
+            const deselectAll = t('deselectAllText').replace('${totalRecordsCount}', PRODUCT_COUNT);
+            expect($overlay.text()).toBe(`${t('deselectedRecordsText').replace('${unchecked}', pageSize)} ${deselectAll}`);
+            expect($overlay.text(), 'placeholders left in the text').not.toContain('${');
+        });
     });
 
     describe('igGridSorting', () => {
@@ -253,6 +274,21 @@ describe('igGrid in other languages', () => {
             expect(chooser.resetButton().text()).toBe(t('columnChooserResetButtonLabel'));
             expect(chooser.applyButton().text()).toBe(t('columnChooserButtonApplyText'));
             expect(chooser.cancelButton().text()).toBe(t('columnChooserButtonCancelText'));
+        });
+
+        // #237: the Japanese resources had columnChooserShowText and columnChooserHideText swapped, so
+        // the button that hides a column read 表示 (show) and the one that shows it 非表示 (hide).
+        it('labels the column chooser button that hides a column 非表示 and the one that shows it 表示 in Japanese', async () => {
+            const $grid = await hidingAndMovingGrid('ja');
+            const chooser = columnChooser($grid);
+            await openFeatureChooser($grid, 'ProductDescription');
+            const opened = columnChooserOpened($grid);
+            await click(featureChooserItem($grid, 'ProductDescription', 'ColumnChooser'));
+            await opened;
+
+            expect(chooser.toggle('ProductID').text(), 'the button of a shown column').toBe('非表示');
+            await click(chooser.toggle('ProductID'));
+            expect(chooser.toggle('ProductID').text(), 'the button of a column to be hidden').toBe('表示');
         });
 
         it.each(LANGUAGES)('shows Move To in the feature chooser and the moving dialog in $name', async ({ language }) => {
