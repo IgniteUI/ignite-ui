@@ -68,10 +68,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `FILTERING-NO-HEADER` | igGridFiltering: a grid with `showHeader: false` and filtering in simple mode throws `Cannot read properties of undefined (reading 'getEditor')` when it renders (a regression since 18.2) | `grid/filtering/api.spec.js` › *renders a grid without a header in simple mode and filters it through the API* | all | #250 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
