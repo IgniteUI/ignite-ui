@@ -64,11 +64,10 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-The tests that are red for a known product bug:
+No test is red for a known product bug at the moment. When one is, list it here:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `EXCEL-JSON-DATES` | igGridExcelExporter: a date an igHierarchicalGrid holds as a `"/Date(…)/"` string, as the MVC wrapper sends it, is exported as the text `NaN` (since the fix for bug 260932 in 2019) | `gridexcelexporter/hierarchical-grid.spec.js` › *exports dates the data holds as /Date(…)/ strings as Excel dates* | all | #231 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
