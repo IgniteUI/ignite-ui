@@ -1,10 +1,11 @@
-// igGrid's rollback of one transaction with igGridUpdating: rolling back a record added with addRow
+// igGrid's rollback with igGridUpdating. Of one transaction: rolling back a record added with addRow
 // removes its row, rolling back updateRow or the cells changed with setCellValue restores the
 // record's cells, and only the record rolled back changes; the other changed records keep their
-// modified style.
+// modified style. Of every transaction: rollback without an id clears the transaction log and keeps
+// the records as they were, and with updateUI renders them again.
 import { describe, expect, it } from 'vitest';
 import { loadIgnite, renderedRecordIds, rowTexts } from '#harness';
-import { productsGrid } from './data.js';
+import { products, productsGrid } from './data.js';
 import { cell } from './updating.js';
 
 await loadIgnite({ modules: ['igGridUpdating'] });
@@ -89,5 +90,37 @@ describe('igGridUpdating rollback of one transaction', () => {
         expect(rowTexts($grid.igGrid('rowById', 3))).toEqual(before[3]);
         expect(isModified($grid, 3)).toBe(false);
         expect(cellsPending($grid)).toEqual([]);
+    });
+});
+
+describe('igGridUpdating rollback of every transaction', () => {
+    it.each(['row', 'cell'])('clears every transaction and keeps the records with rollback(), in %s mode', async (editMode) => {
+        const $grid = await productsGrid({ editMode });
+        $grid.igGridUpdating('setCellValue', 1, 'Units', 101);
+        $grid.igGridUpdating('updateRow', 2, { Units: 200 });
+        $grid.igGridUpdating('addRow', { ID: 6, Units: 213, Description: 'Orange', Date: null, Price: 0.6 });
+        $grid.igGridUpdating('deleteRow', 3);
+        expect(pending($grid)).toEqual([['cell', 1], ['row', 2], ['newrow', 6], ['deleterow', 3]]);
+
+        $grid.igGrid('rollback');
+
+        expect(pending($grid)).toEqual([]);
+        expect($grid.igGrid('allTransactions')).toEqual([]);
+        expect($grid.igGrid('option', 'dataSource')).toEqual(products());
+    });
+
+    it('renders the records again when rollback is called with updateUI and no id', async () => {
+        const $grid = await productsGrid();
+        const before = rowTexts($grid.igGrid('rowById', 1));
+        $grid.igGridUpdating('setCellValue', 1, 'Units', 101);
+        $grid.igGridUpdating('addRow', { ID: 6, Units: 213, Description: 'Orange', Date: null, Price: 0.6 });
+        $grid.igGridUpdating('deleteRow', 3);
+
+        $grid.igGrid('rollback', null, true);
+
+        expect(pending($grid)).toEqual([]);
+        expect(renderedRecordIds($grid)).toEqual(['1', '2', '3', '4', '5']);
+        expect(rowTexts($grid.igGrid('rowById', 1))).toEqual(before);
+        expect([isModified($grid, 1), $grid.igGrid('rowById', 3).hasClass('ui-iggrid-deletedrecord')]).toEqual([false, false]);
     });
 });
