@@ -49,13 +49,17 @@ For what each line is expected to report today, see [Known product bugs](#known-
 ## Known product bugs
 
 The code base is old, and bugs that customers have not reported are fixed sparingly to limit the risk
-of regressions. So only two kinds of defect get a test that fails until they are fixed:
+of regressions. So only three kinds of defect get a test that fails until they are fixed:
 
 - a **critical** defect: an exception in normal use, wrong or lost data, a security problem, or a core
   feature that does not work;
 - a **regression**, however small: behaviour that used to work and broke, for example something that
   works on jQuery 3.x and 1.9.1 but not on jQuery 4 because jQuery 4 changed behaviour (such as
   `.attr(name, false)` now removing the attribute). Regressions are always logged.
+- a **memory leak**, however small: event handlers, elements, timers or data that a widget or feature
+  leaves behind when it is destroyed, which keep it in memory (for example handlers bound to an
+  element that `destroy` does not unbind). Leaks are always logged, and they are fixed where they are
+  found.
 
 Such a test never gets `it.fails`, `it.skip`, `it.todo` or an exclusion. A red run then points at work
 that is still open, and the test turns green by itself when the fix lands. Each such test carries the
@@ -64,11 +68,10 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-The tests that are red for a known product bug:
+No test is red for a known product bug at the moment. When one is, list it here:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `EXCEL-JSON-DATES` | igGridExcelExporter: a date an igHierarchicalGrid holds as a `"/Date(…)/"` string, as the MVC wrapper sends it, is exported as the text `NaN` (since the fix for bug 260932 in 2019) | `gridexcelexporter/hierarchical-grid.spec.js` › *exports dates the data holds as /Date(…)/ strings as Excel dates* | all | #231 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -198,9 +201,9 @@ pages.
    `odataPage` applies the `$skip`/`$top` that remote paging sends; `jsonp` wraps JSONP responses.
    Assert on the requests the product made when that is the behaviour (remote paging asks for one page).
 9. **Do not change product code to make a test pass.** If an old assertion was wrong, write the correct
-   one and note it. If the product is wrong, decide whether the defect is critical or a regression (see
-   [Known product bugs](#known-product-bugs)):
-   - **Critical, or a regression:** keep the correct assertion and let the test **fail**. Log the
+   one and note it. If the product is wrong, decide whether the defect is critical, a regression or a
+   memory leak (see [Known product bugs](#known-product-bugs)):
+   - **Critical, a regression or a leak:** keep the correct assertion and let the test **fail**. Log the
      defect as an issue of type Bug under #35, add it to [Known product bugs](#known-product-bugs) with
      a key, and put the key (and the issue number) in the test's name or a comment directly above it.
      No `it.fails`, `it.skip` or exclusions. A defect that hangs the page gets a test of a symptom that

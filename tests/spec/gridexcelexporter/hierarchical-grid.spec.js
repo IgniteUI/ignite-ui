@@ -132,9 +132,8 @@ describe('igGridExcelExporter: an igHierarchicalGrid', () => {
         }));
     });
 
-    // Known bug EXCEL-JSON-DATES, #231 (Tests/README.md): since the fix for bug 260932 (ISO 8601
-    // strings), a date the data holds as a "/Date(…)/" string, as the MVC wrapper sends it, is
-    // exported as the text "NaN". The fix for bug 238473 had made such dates of child layouts dates.
+    // #231: a date the data holds as a "/Date(…)/" string, as the MVC wrapper sends it, is exported as
+    // a date (bug 238473); from the fix for bug 260932 (ISO 8601 strings) on it was exported as "NaN".
     it('exports dates the data holds as /Date(…)/ strings as Excel dates', async () => {
         const created = (id) => 1448357320508 + id * 86400000;
         const $grid = await createHierarchicalGrid({

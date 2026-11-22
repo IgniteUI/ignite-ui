@@ -96,13 +96,23 @@ adds an entry under "Unreleased" in the same pull request.
   again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
   igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
   (#133)
+- igGridExcelExporter: dates an igHierarchicalGrid holds as `"/Date(…)/"` strings, as the ASP.NET MVC wrapper
+  sends them, are exported as dates again instead of the text `NaN`. (#231)
 - igGridUpdating: with `templatingEngine: "jsRender"` and jQuery 1.9, the row edit dialog opens when the
   template that `rowEditDialogOptions.editorsTemplateSelector` or `dialogTemplateSelector` points to
   starts with white space, as the examples in the API documentation do. Opening the dialog threw
   `Syntax error, unrecognized expression`, so rows could not be edited. (#177)
+- igGridUpdating: `destroy` removes the feature's handlers that start editing from the grid's container,
+  and leaves the click handlers others bound there. Destroying the feature while the grid stayed kept it
+  in memory, F2 or Enter in a cell then threw `Cannot read properties of undefined (reading
+  'errorShowing')`, and every click handler on the container, also the application's, was removed. (#218)
 - igGridSorting: in multiple sorting mode, Apply in the sorting dialog keeps a local filter when it
   removes the last sort. It showed every record again, also those the filter hides, while the filter
   stayed applied. (#189)
+- igGridTooltips: `destroy` removes the feature's mouse handlers from the grid's rows and stops its
+  pending show and hide timers. Destroying the feature while the grid stayed kept it in memory, its
+  tooltip events kept firing when cells were hovered, and with `style: "popover"` moving to another
+  cell threw `cannot call methods on igPopover prior to initialization`. (#210)
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
   paging of all levels failed with an `ArgumentNullException` as well. (#58)

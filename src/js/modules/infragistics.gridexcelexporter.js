@@ -1078,7 +1078,7 @@ xlRow: xlRow
 		},
 
 		_exportCell: function (xlRow, gridColumn, columnIndex, cellValue, isHeader, rowId, indent) {
-			var noCancel,
+			var noCancel, jsonDate,
 				args = {};
 
 			// for hierarchical grid only args.CellValue will be available
@@ -1088,7 +1088,9 @@ xlRow: xlRow
 			    if (!isHeader && gridColumn.dataType === "date" &&
 					$.ig.util.getType(cellValue) === "string") {
 					// H.P. February 5th 2019 fix bug #260932 - IgGridExcelExporter does not properly parse ISo 8601 date string
-					cellValue = new Date(Date.parse(cellValue));
+					// #231: Date.parse cannot read the "/Date(milliseconds)/" strings of the MVC wrapper (bug 238473)
+					jsonDate = /^\/Date\((-?\d+)/.exec(cellValue);
+					cellValue = jsonDate ? new Date(parseInt(jsonDate[ 1 ], 10)) : new Date(Date.parse(cellValue));
 			    }
 				args = {
 					columnKey: gridColumn.key,

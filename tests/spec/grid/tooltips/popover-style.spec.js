@@ -3,9 +3,9 @@
 // long text), and what it removes when it is destroyed. Also igPopover on its own, as the old page
 // checked it.
 import { describe, expect, it } from 'vitest';
-import { createGrid, fixture, hover, loadIgnite, track, uniqueId, waitForEvent } from '#harness';
+import { createGrid, delay, fixture, hover, hoverExactly, loadIgnite, track, uniqueId, waitForEvent } from '#harness';
 import { LONG_WORD, categorizedColumns, categorizedProducts, longWords, productColumns, products } from './data.js';
-import { cellOf, expectPopoverBelow, hoverCell, tooltipOf } from './tooltips.js';
+import { TOOLTIP_EVENTS, cellOf, expectPopoverBelow, hoverCell, tooltipHandlers, tooltipOf } from './tooltips.js';
 
 const $ = await loadIgnite({ modules: ['igGridTooltips'] });
 
@@ -112,6 +112,32 @@ describe('igGridTooltips with the popover style', () => {
         expect(popover(), 'popover').toHaveLength(0);
         expect(frame(), 'frame').toHaveLength(0);
         expect(ruler(), 'ruler').toHaveLength(0);
+    });
+
+    // #210: destroy unbinds the mouse handlers from the grid's <tbody> and clears its timers. Left
+    // behind, they kept the destroyed feature in memory and called its removed igPopover, which threw;
+    // the test cancels tooltipShowing and tooltipHiding so that a regression stops before that and
+    // fails on the events instead of an uncaught error.
+    it('leaves no handlers on the rows and fires no events once it is destroyed', async () => {
+        const $grid = await productsGrid({ showDelay: 200, hideDelay: 200 });
+        await hoverCell($grid, cellOf($grid, 1, 'ProductDescription'));
+        // Moving on to another cell starts the timers that hide this popover and show the next one
+        // (a cell of the same row: the popover covers the row below).
+        await hoverExactly(cellOf($grid, 1, 'UnitsInStock'));
+
+        $grid.igGridTooltips('destroy');
+        const fired = [];
+        const cancel = (event) => {
+            fired.push(event.type);
+            return false;
+        };
+        $grid.on(TOOLTIP_EVENTS.join(' '), cancel);
+        await hoverExactly(cellOf($grid, 0, 'ProductID'));
+        await delay(400);
+        $grid.off(TOOLTIP_EVENTS.join(' '), cancel);
+
+        expect(tooltipHandlers($grid.children('tbody')[0]), 'handlers on the <tbody>').toEqual([]);
+        expect(fired, 'events after destroy').toEqual([]);
     });
 });
 

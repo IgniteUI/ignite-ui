@@ -1,6 +1,7 @@
 // igGridRowSelectors with row virtualization: row selectors and numbers for the rendered rows,
 // checkboxes that show the selection of the rows rendered on scrolling, the header checkbox with
-// paging, and the number of rows rendered when the row selectors are added to wide rows.
+// paging, and the number of rows rendered when the row selectors are added to wide rows. A grid with
+// column virtualization refuses row selectors.
 import { describe, expect, it } from 'vitest';
 import { createGrid, dataRows, loadIgnite } from '#harness';
 import { productColumns, products } from './data.js';
@@ -138,5 +139,25 @@ describe('igGridRowSelectors with row virtualization', () => {
         expect(rowNumbers($grid)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
         expect(dataRows($grid).last()[0].getBoundingClientRect().bottom)
             .toBeGreaterThan($grid.igGrid('container')[0].getBoundingClientRect().bottom);
+    });
+});
+
+describe('igGridRowSelectors with column virtualization', () => {
+    // Row selectors do not work with column virtualization, so the grid refuses them when it is
+    // created instead of rendering. igGridSelection is on, as row selectors require it by default:
+    // without it the grid is refused for that first.
+    it('throws when the grid is created', async () => {
+        const message = $.ig.GridRowSelectors.locale.columnVirtualizationEnabled;
+        expect(message, 'the localized message').toMatch(/virtualization/);
+
+        await expect(createGrid({
+            autoGenerateColumns: false,
+            width: '400px',
+            height: '400px',
+            columnVirtualization: true,
+            columns: productColumns(),
+            dataSource: products(20),
+            features: [{ name: 'RowSelectors' }, { name: 'Selection' }],
+        })).rejects.toThrow(new Error(message));
     });
 });
