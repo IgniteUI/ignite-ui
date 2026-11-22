@@ -93,16 +93,29 @@ function widgetIndex() {
 
 const dependencyCache = new Map();
 
-/** Reads the dependency list of a module's AMD wrapper: `define([ "./a", "jquery" ], factory)`. */
+/** The `define([…])` dependency lists in the first `size` bytes of a file, in order. */
+function defineLists(file, size) {
+    const fd = fs.openSync(path.join(ROOT, file), 'r');
+    const head = Buffer.alloc(size);
+    const length = fs.readSync(fd, head, 0, head.length, 0);
+    fs.closeSync(fd);
+    return [...head.toString('utf8', 0, length).matchAll(/define\s*\(\s*\[([\s\S]*?)\]/g)]
+        .map((match) => [...match[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]));
+}
+
+/**
+ * Reads the dependency list of a module's AMD wrapper: `define([ "./a", "jquery" ], factory)`.
+ * Some files of the xplatform package (infragistics.excel_core, infragistics.documents.core_core)
+ * start with their locale strings in a wrapper of their own, `define([], factory)`, which can be
+ * tens of kilobytes long; the module's own wrapper, with its dependencies, comes after it.
+ */
 function amdDependencies(key) {
     if (!dependencyCache.has(key)) {
         const { file } = scriptIndex().get(key);
-        const fd = fs.openSync(path.join(ROOT, file), 'r');
-        const head = Buffer.alloc(8192);
-        const length = fs.readSync(fd, head, 0, head.length, 0);
-        fs.closeSync(fd);
-        const match = head.toString('utf8', 0, length).match(/define\s*\(\s*\[([\s\S]*?)\]/);
-        const names = match ? [...match[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]) : [];
+        let [names = []] = defineLists(file, 8192);
+        if (names.length === 0) {
+            names = defineLists(file, 256 * 1024).find((list) => list.length > 0) ?? [];
+        }
         dependencyCache.set(key, names);
     }
     return dependencyCache.get(key);
