@@ -1,14 +1,15 @@
-// igGridUpdating's editors: a typed date is the date the record gets when the edit ends, the calendar
-// of a date picker closes when Enter moves editing to the next record and shows over a jQuery UI
-// dialog the grid is in; checkbox editors fit their cells and Enter moves them on; the true/false
-// drop-down of a bool column works with the keyboard; igCombo editors set the objects a column with a
-// mapper shows; and an editor of the column settings still works after the columns are set again.
+// igGridUpdating's editors: a typed date is the date the record gets when the edit ends, a null date
+// stays null in the values of editRowEnding, the calendar of a date picker closes when Enter moves
+// editing to the next record and shows over a jQuery UI dialog the grid is in; checkbox editors fit
+// their cells and Enter moves them on; the true/false drop-down of a bool column works with the
+// keyboard; igCombo editors set the objects a column with a mapper shows; and an editor of the column
+// settings still works after the columns are set again.
 import { describe, expect, it } from 'vitest';
-import { clickExactly, createGrid, fixture, loadIgnite, press, track } from '#harness';
+import { clickExactly, createGrid, fixture, loadIgnite, press, recordEvents, track } from '#harness';
 import { editorCheckbox, isEditorChecked } from '../checkboxes/checkboxes.js';
 import { categoriesGrid, categorizedProducts, productColumns, products, productsGrid } from './data.js';
 import {
-    cell, chooseInCombo, comboItems, editingCells, editorInput, editorOf, editorValue, endEditWith, keyOf, replaceText, startEdit,
+    cell, chooseInCombo, comboItems, editingCells, editorInput, editorOf, editorValue, endEditWith, keyOf, replaceText, startEdit, updatingEvent,
 } from './updating.js';
 
 const $ = await loadIgnite({ modules: ['igGridUpdating', 'igGridSelection', 'igCombo'] });
@@ -57,6 +58,27 @@ describe('igGridUpdating editors', () => {
         expect(value).toBeInstanceOf(Date);
         expect(value.toDateString()).toBe(new Date(2000, 2, 11).toDateString());
         expect(cell($grid, 1, 'Date').text()).toBe('3/11/2000');
+    });
+
+    // Bug 212377: the date editor gave an empty string for a null date when the edit ended.
+    it.each([
+        ['endEdit is called', ($grid) => {
+            $grid.igGridUpdating('startEdit', 4, 'Units');
+            $grid.igGridUpdating('endEdit', true, true);
+        }],
+        ['Enter is pressed', async ($grid) => {
+            await startEdit($grid, 4, 'Units');
+            await press('{Enter}');
+        }],
+    ])('keeps a null date null in the values of editRowEnding when %s', async (_, edit) => {
+        const $grid = await productsGrid({}, { autoCommit: true });
+        const fired = recordEvents($grid, [updatingEvent('editRowEnding')]);
+
+        await edit($grid);
+
+        expect(fired.map(({ ui }) => [ui.rowID, ui.values.Date])).toEqual([[4, null]]);
+        expect($grid.igGrid('findRecordByKey', 4).Date).toBeNull();
+        expect(cell($grid, 4, 'Date').text().trim()).toBe('');
     });
 
     // Bug 220506: the calendar of a date picker stayed open when editing moved to another cell.
