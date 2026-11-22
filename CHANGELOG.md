@@ -49,6 +49,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
 - igGridFiltering: with the Japanese resources, the aria-label of each filter editor names its column
   instead of reading `${columName}`. (#131)
+- igGridHiding, igGridRowSelectors: with the Japanese resources, the column chooser labels the button that
+  hides a column 非表示 and the one that shows it 表示; the two were swapped. With the Bulgarian resources,
+  the deselect-all overlay shows the number of deselected records instead of the text `${checked}`. (#237)
 - igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
   page until the grid is bound again, also when the grid was given a data source instance. As
   documented, it now rebinds the grid: `dataBinding` and `dataBound` fire, and remote data is
