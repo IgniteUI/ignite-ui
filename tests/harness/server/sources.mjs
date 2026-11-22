@@ -39,9 +39,12 @@ const VENDOR = {
 /**
  * Third-party libraries the product works with but does not depend on, which a test can ask for
  * with `libraries`: the templating engines it supports next to its own (`templatingEngine: "jsRender"`).
+ * A module whose AMD wrapper names one of them (the Knockout extensions ask for "knockout") loads it
+ * without being asked.
  */
 export const LIBRARIES = {
     jsrender: 'node_modules/jsrender/jsrender.js',
+    knockout: 'node_modules/knockout/build/output/knockout-latest.debug.js',
 };
 
 let index;
@@ -148,6 +151,9 @@ function resolveDependency(fromKey, name) {
     if (VENDOR[name]) {
         return { vendor: VENDOR[name] };
     }
+    if (LIBRARIES[name]) {
+        return { library: name };
+    }
     if (!name.startsWith('.')) {
         return { external: name };
     }
@@ -205,6 +211,7 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
     const ordered = [];
     const seen = new Set();
     const vendors = new Set();
+    const neededLibraries = new Set(libraries);
     const visiting = [];
 
     const visit = (key) => {
@@ -219,6 +226,8 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
             const dep = resolveDependency(key, name);
             if (dep.vendor) {
                 vendors.add(dep.vendor);
+            } else if (dep.library) {
+                neededLibraries.add(dep.library);
             } else if (dep.external) {
                 throw new Error(`js/${key}.js depends on "${dep.external}", which the test harness does not provide yet.`);
             } else {
@@ -242,8 +251,9 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
     if (vendors.has('jquery-ui')) {
         scripts.push(lib.jqueryUi);
     }
-    // Libraries extend the jQuery that is already there ($.templates, $.render).
-    scripts.push(...libraries.map((name) => LIBRARIES[name]));
+    // Libraries extend the jQuery that is already there ($.templates, $.render), or pick it up
+    // when they load (Knockout).
+    scripts.push(...[...neededLibraries].map((name) => LIBRARIES[name]));
 
     // Localization resources go first, the way the combined files carry them.
     const localeKeys = ordered.map((key) => localeKey(key, locale)).filter(Boolean);

@@ -51,6 +51,14 @@ describe('test harness', () => {
         await expect(loadIgnite({ modules: ['igGrid'], libraries: ['handlebars'] })).rejects.toThrow('Unknown library "handlebars"');
     });
 
+    it('loads a library a module names in its AMD wrapper without being asked', async () => {
+        // The Knockout extensions depend on "knockout".
+        expect(window.ko).toBeUndefined();
+        await loadIgnite({ modules: ['extensions/infragistics.datasource.knockoutjs'] });
+        expect(window.ko.observable('Knockout')()).toBe('Knockout');
+        expect($.ig.KnockoutDataSource).toBeTypeOf('function');
+    });
+
     it('rejects a widget no module defines', async () => {
         await expect(loadIgnite({ modules: ['igNoSuchWidget'] })).rejects.toThrow('No module defines the widget "igNoSuchWidget"');
     });
