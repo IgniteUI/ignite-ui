@@ -59,7 +59,9 @@ export function currencyText(name, value) {
     whole = whole.replace(/\B(?=(\d{3})+$)/g, settings.currencyGroupSeparator);
     const number = fraction ? whole + settings.currencyDecimalSeparator + fraction : whole;
     const pattern = value < 0 ? settings.currencyNegativePattern : settings.currencyPositivePattern;
-    return pattern.replace('-', settings.negativeSign).replace('n', number).replace('$', settings.currencySymbol);
+    // One pass over the pattern's placeholders, so that a value put in for one is not read as another.
+    const values = { '-': settings.negativeSign, n: number, $: settings.currencySymbol };
+    return pattern.replace(/[-n$]/g, (placeholder) => values[placeholder]);
 }
 
 const pad = (number) => String(number).padStart(2, '0');
