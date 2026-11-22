@@ -93,6 +93,8 @@ adds an entry under "Unreleased" in the same pull request.
   again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
   igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
   (#133)
+- igGridExcelExporter: dates an igHierarchicalGrid holds as `"/Date(…)/"` strings, as the ASP.NET MVC wrapper
+  sends them, are exported as dates again instead of the text `NaN`. (#231)
 - igGridUpdating: with `templatingEngine: "jsRender"` and jQuery 1.9, the row edit dialog opens when the
   template that `rowEditDialogOptions.editorsTemplateSelector` or `dialogTemplateSelector` points to
   starts with white space, as the examples in the API documentation do. Opening the dialog threw
