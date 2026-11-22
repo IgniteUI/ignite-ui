@@ -136,6 +136,16 @@ export function expansionColumnCell($row) {
     return $row.children('td[data-skip]').first();
 }
 
+/**
+ * For each rendered row, in order, the keys of the columns whose cells hold its expander container:
+ * the first shown data column, unless the expander has a column of its own.
+ */
+export function expanderCellKeys($grid) {
+    const prefix = `${tableOf($grid).attr('id')}_`;
+    return rows($grid).get().map((tr) => jq()(tr).children('td').has('span[data-expandcell-indicator]')
+        .map((_, td) => td.getAttribute('aria-describedby').slice(prefix.length)).get());
+}
+
 /** The data cells of a row, without the cell of the expander column. */
 export function dataCells($row) {
     return $row.children('td:not([data-skip])');
