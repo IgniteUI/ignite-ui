@@ -13,14 +13,7 @@
 		hiding, resizing, summaries, paging, sorting, filtering, groupby, rowselectors, selection, updating, tooltips;
 
 	function getParameterByName(name) {
-		name = name.replace(/[\[\]]/g, "\\$&");
-		var regexS = "[\\?&]" + name + "=([^&#]*)";
-		var regex = new RegExp(regexS);
-		var results = regex.exec(window.location.href);
-		if(results == null)
-			return "";
-		else
-			return decodeURIComponent(results[1].replace(/\+/g, " "));
+		return new URLSearchParams(window.location.search).get(name) || "";
 	}
 	
 	function getParameterValue(name) {
