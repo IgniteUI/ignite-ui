@@ -1,15 +1,16 @@
 // igGridUpdating's "Add new row": the row of editors a click on it shows, adding the record typed
 // there (with Enter, with Done, and with startAddRowEdit and endEdit), addRow (a null a formatter
 // shows, a record without a primary key), a combo editor on a column with a mapper, read-only columns
-// changed at runtime, hidden columns, and where an added record shows with paging and filtering.
+// changed at runtime, hidden columns (also a hidden primary key, with the added record edited
+// afterwards), and where an added record shows with paging and filtering.
 import { describe, expect, it } from 'vitest';
 import { clickExactly, createGrid, loadIgnite, press, recordEvents, renderedRecordIds, rowTexts, waitForEvent } from '#harness';
 import { callHidingMethod } from '../hiding/hiding.js';
 import { pager } from '../paging/pager.js';
-import { categories, categorizedProducts, productColumns, productsGrid, stockItems } from './data.js';
+import { categoriesGrid, categorizedProducts, productColumns, productsGrid, stockItems } from './data.js';
 import {
     addRow, addRowButton, cancelButton, cell, chooseInCombo, comboItems, doneButton, editingCells, editorValue, keyOf, newRowCell,
-    newRowEditor, updatingEvent,
+    newRowEditor, startEdit, updatingEvent,
 } from './updating.js';
 
 await loadIgnite({ modules: ['igGridUpdating', 'igGridPaging', 'igGridFiltering', 'igGridHiding', 'igCombo'] });
@@ -40,36 +41,6 @@ const spinButtons = ($cell) => $cell.find('.ui-igedit-spinupperimage, .ui-igedit
 
 /** The type and record of each pending transaction. */
 const pending = ($grid) => $grid.igGrid('pendingTransactions').map(({ type, rowId, row }) => ({ type, rowId, row }));
-
-/**
- * A grid of `categorizedProducts()` whose Category column shows what `mapper` returns for a record
- * and is edited with an igCombo of `categories()` (`combo` holds more of its options).
- */
-function categoriesGrid(mapper, combo, { updating = {}, data = categorizedProducts(), ...options } = {}) {
-    return createGrid({
-        primaryKey: 'ID',
-        width: '800px',
-        height: '400px',
-        autoGenerateColumns: false,
-        columns: [
-            { headerText: 'ID', key: 'ID', dataType: 'number', width: '100px' },
-            { headerText: 'Name', key: 'Name', dataType: 'string', width: '150px' },
-            { headerText: 'Description', key: 'Description', dataType: 'string', width: '250px' },
-            { headerText: 'Category', key: 'Category', dataType: 'object', width: '250px', mapper },
-        ],
-        dataSource: data,
-        features: [{
-            name: 'Updating',
-            columnSettings: [{
-                columnKey: 'Category',
-                editorType: 'combo',
-                editorOptions: { dataSource: categories(), textKey: 'Name', valueKey: 'ID', ...combo },
-            }],
-            ...updating,
-        }],
-        ...options,
-    });
-}
 
 describe('igGridUpdating adding records', () => {
     describe('the "Add new row" row', () => {
@@ -213,6 +184,39 @@ describe('igGridUpdating adding records', () => {
             expect(ui.values).toMatchObject({ ID: 6, Description: 'Added' });
             expect(renderedRecordIds($grid)).toEqual(['1', '2', '3', '4', '5', '6']);
             expect(rowTexts($grid.igGrid('rowById', 6)).slice(0, 2)).toEqual(['6', 'Added']);
+        });
+
+        // Bug 178106: a record added to a grid whose primary key, a string, was hidden could not be
+        // edited.
+        it('edits a record added to a grid whose primary key column is hidden, with the values the record got', async () => {
+            const $grid = await createGrid({
+                autoGenerateColumns: false,
+                primaryKey: 'ID',
+                width: '480px',
+                height: '300px',
+                columns: [
+                    { headerText: 'ID', key: 'ID', width: '80px', dataType: 'string', hidden: true },
+                    { headerText: 'Units', key: 'Units', width: '80px', dataType: 'number' },
+                    { headerText: 'Description', key: 'Description', width: '150px', dataType: 'string' },
+                ],
+                dataSource: [],
+                features: [{
+                    name: 'Updating',
+                    columnSettings: [{ columnKey: 'Units', defaultValue: 123 }, { columnKey: 'Description', defaultValue: '123' }],
+                }],
+            });
+
+            const added = await addRow($grid, {});
+
+            expect(added.values).toEqual({ ID: '1', Units: 123, Description: '123' });
+
+            await startEdit($grid, '1', 'Units');
+
+            expect($grid.igGridUpdating('isEditing')).toBe(true);
+            expect(editingCells($grid).closest('tr').attr('data-id')).toBe('1');
+            expect(editedKeys($grid)).toEqual(['Units', 'Description']);
+            expect(editorValue($grid, 'Units')).toBe(123);
+            expect(editorValue($grid, 'Description')).toBe('123');
         });
     });
 

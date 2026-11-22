@@ -15,8 +15,9 @@
 // - The delete button `<id>_updating_deletehover` over the hovered record.
 // - The "Add new row" row (`thead > tr[data-add-row]`) and, while a record is added, the row of
 //   editors (`thead > tr[data-new-row]`), both in the headers table.
-// - An igCombo editor (`editorType: 'combo'`) is created on a `span.ui-igcombo-wrapper` in the cell,
-//   with its drop-down button `.ui-igcombo-button`; the drop-down list is appended to `<body>`.
+// - An igCombo editor (`editorType: 'combo'`) is created on a `span.ui-igcombo-wrapper` in the cell
+//   (in the row edit dialog, on the input inside that wrapper), with its drop-down button
+//   `.ui-igcombo-button` in the wrapper; the drop-down list is appended to `<body>`.
 // - In dialog mode, the row edit dialog `<id>_updating_dialog_container` (an igGridModalDialog, or the
 //   widget `dialogWidget` names), created on first use in the grid's container. Its content
 //   `<id>_updating_dialog_container_content` holds a table with a row per column and editors on
@@ -119,11 +120,12 @@ export function comboItems($grid, key) {
  * Chooses items in the igCombo editor of column `key` the way a user does: clicks its drop-down
  * button, clicks the items with the given texts and resolves once the drop-down has closed. With
  * single selection the click on an item closes the drop-down; with multiple selection each click
- * adds an item, and a second click on the button closes it.
+ * adds an item, and a second click on the button closes it. Works in the cells and in the row edit
+ * dialog.
  */
 export async function chooseInCombo($grid, key, texts) {
     const $combo = editorOf($grid, key);
-    const $button = $combo.find('.ui-igcombo-button');
+    const $button = $combo.closest('.ui-igcombo-wrapper').find('.ui-igcombo-button');
     const opened = waitForEvent($combo, 'igcombodropdownopened');
     await clickExactly($button);
     await opened;

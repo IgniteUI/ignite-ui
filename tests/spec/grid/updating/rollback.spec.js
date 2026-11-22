@@ -1,6 +1,7 @@
 // igGrid's rollback of one transaction with igGridUpdating: rolling back a record added with addRow
-// removes its row, rolling back updateRow restores the record's cells, and only the transaction
-// rolled back changes; the other changed records keep their modified style.
+// removes its row, rolling back updateRow or the cells changed with setCellValue restores the
+// record's cells, and only the record rolled back changes; the other changed records keep their
+// modified style.
 import { describe, expect, it } from 'vitest';
 import { loadIgnite, renderedRecordIds, rowTexts } from '#harness';
 import { productsGrid } from './data.js';
@@ -10,6 +11,9 @@ await loadIgnite({ modules: ['igGridUpdating'] });
 
 /** The type and record id of each pending transaction. */
 const pending = ($grid) => $grid.igGrid('pendingTransactions').map(({ type, rowId }) => [type, rowId]);
+
+/** The type, record, column and value of each pending transaction. */
+const cellsPending = ($grid) => $grid.igGrid('pendingTransactions').map(({ type, rowId, col, value }) => ({ type, rowId, col, value }));
 
 /** Whether the row of record `id` has the style of a changed record that is not committed. */
 const isModified = ($grid, id) => $grid.igGrid('rowById', id).hasClass('ui-iggrid-modifiedrecord');
@@ -56,5 +60,34 @@ describe('igGridUpdating rollback of one transaction', () => {
         expect(rowTexts($grid.igGrid('rowById', 3))).toEqual(before[3]);
         expect(isModified($grid, 3)).toBe(false);
         expect(pending($grid)).toEqual([]);
+    });
+
+    it('undoes every changed cell of a record when rollback is called with its id, and keeps the other changed record', async () => {
+        const $grid = await productsGrid({ editMode: 'cell' });
+        const before = { 2: rowTexts($grid.igGrid('rowById', 2)), 3: rowTexts($grid.igGrid('rowById', 3)) };
+        $grid.igGridUpdating('setCellValue', 2, 'Units', 999);
+        $grid.igGridUpdating('setCellValue', 2, 'Description', 'DESC');
+        $grid.igGridUpdating('setCellValue', 3, 'Description', 'DESC');
+        expect(cellsPending($grid)).toEqual([
+            { type: 'cell', rowId: 2, col: 'Units', value: 999 },
+            { type: 'cell', rowId: 2, col: 'Description', value: 'DESC' },
+            { type: 'cell', rowId: 3, col: 'Description', value: 'DESC' },
+        ]);
+        expect(cell($grid, 2, 'Units').text()).toBe('999');
+        expect(isModified($grid, 2)).toBe(true);
+
+        $grid.igGrid('rollback', 2, true);
+
+        expect(rowTexts($grid.igGrid('rowById', 2))).toEqual(before[2]);
+        expect(isModified($grid, 2)).toBe(false);
+        expect(cellsPending($grid)).toEqual([{ type: 'cell', rowId: 3, col: 'Description', value: 'DESC' }]);
+        expect(cell($grid, 3, 'Description').text()).toBe('DESC');
+        expect(isModified($grid, 3)).toBe(true);
+
+        $grid.igGrid('rollback', 3, true);
+
+        expect(rowTexts($grid.igGrid('rowById', 3))).toEqual(before[3]);
+        expect(isModified($grid, 3)).toBe(false);
+        expect(cellsPending($grid)).toEqual([]);
     });
 });
