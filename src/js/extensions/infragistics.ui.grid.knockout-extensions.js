@@ -159,7 +159,10 @@
 				iggridrendered: this._gridRenderedHandler,
 				iggriddatarendered: handler,
 				iggridvirtualrecordsrender: handler,
-				iggridcolumnscollectionmodified: handler
+				iggridcolumnscollectionmodified: handler,
+				/* #245: every handler _bridgeGrid binds */
+				iggridcolumnfixingcolumnfixed: handler,
+				igcontroldestroyed: this._gridDestroyedHandler
 				/* iggriduisoftdirty: handler,
 				iggridfilteringdatafiltered: handler,
 				iggridpagingpageindexchanged: handler */
@@ -486,16 +489,25 @@
 				iggriddatarendered: handler,
 				iggridvirtualrecordsrender: handler,
 				iggridcolumnscollectionmodified: handler,
-				iggridcolumnfixingcolumnfixed: handler
+				iggridcolumnfixingcolumnfixed: handler,
+				igcontroldestroyed: this._gridDestroyedHandler
 				/*iggriduisoftdirty: handler,
 				iggridfilteringdatafiltered: handler,
 				iggridpagingpageindexchanged: handler */
 			});
 		},
+		_gridDestroyed: function (evt) {
+			/* #245: the bridge goes with its grid. The event bubbles up from the grids of child layouts,
+			which have bridges of their own. */
+			if (evt.target === this.element[ 0 ]) {
+				this.destroy();
+			}
+		},
 		_createHandlers: function () {
 			this._rebindCellsHandler = $.proxy(this._rebindCells, this);
 			this._gridRenderingHandler = $.proxy(this._gridRendering, this);
 			this._gridRenderedHandler = $.proxy(this._gridRendered, this);
+			this._gridDestroyedHandler = $.proxy(this._gridDestroyed, this);
 		}
 	});
 }));// REMOVE_FROM_COMBINED_FILES
