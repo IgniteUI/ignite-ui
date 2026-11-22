@@ -28,6 +28,16 @@ export function productColumns() {
     ];
 }
 
+/** The records of `products()` with Discontinued, a bool shown as a checkbox: the even IDs are discontinued. */
+export function discontinuedProducts() {
+    return products().map((record) => ({ ...record, Discontinued: record.ID % 2 === 0 }));
+}
+
+/** The columns of `discontinuedProducts()`: those of `productColumns()` and Discontinued, 640px in all. */
+export function discontinuedColumns() {
+    return [...productColumns(), { headerText: 'Discontinued', key: 'Discontinued', width: '120px', dataType: 'bool', format: 'checkbox' }];
+}
+
 /**
  * A 600px × 300px grid of `products()` with igGridUpdating (`updating` holds its options) and the
  * other `features`: all records show, without scrollbars.
@@ -89,6 +99,37 @@ export function categorizedProducts() {
 /** The categories of `categorizedProducts()`, for a combo editor of the Category column. */
 export function categories() {
     return [{ ID: 0, Name: 'Food' }, { ID: 1, Name: 'Beverages' }, { ID: 2, Name: 'Electronics' }];
+}
+
+/**
+ * An 800px × 400px grid of `categorizedProducts()` (or `data`) whose Category column shows what
+ * `mapper` returns for a record and is edited with an igCombo of `categories()` (`combo` holds more of
+ * its options, `updating` more of igGridUpdating's).
+ */
+export function categoriesGrid(mapper, combo, { updating = {}, data = categorizedProducts(), ...options } = {}) {
+    return createGrid({
+        primaryKey: 'ID',
+        width: '800px',
+        height: '400px',
+        autoGenerateColumns: false,
+        columns: [
+            { headerText: 'ID', key: 'ID', dataType: 'number', width: '100px' },
+            { headerText: 'Name', key: 'Name', dataType: 'string', width: '150px' },
+            { headerText: 'Description', key: 'Description', dataType: 'string', width: '250px' },
+            { headerText: 'Category', key: 'Category', dataType: 'object', width: '250px', mapper },
+        ],
+        dataSource: data,
+        features: [{
+            name: 'Updating',
+            columnSettings: [{
+                columnKey: 'Category',
+                editorType: 'combo',
+                editorOptions: { dataSource: categories(), textKey: 'Name', valueKey: 'ID', ...combo },
+            }],
+            ...updating,
+        }],
+        ...options,
+    });
 }
 
 /** Seventeen stock items, IDs 0 to 16; the even ones are in stock. */

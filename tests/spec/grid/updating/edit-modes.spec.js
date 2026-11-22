@@ -1,13 +1,15 @@
 // igGridUpdating's row and cell edit modes through the user interface: a click starts editing, the
 // editable cells get editors (with spin buttons where configured) and row mode shows Done and Cancel,
 // Escape reverts and ends the edit, the editors stay with their cells when the page scrolls, and
-// changing the edit mode ends the edit and destroys the editors.
+// changing the edit mode ends the edit and destroys the editors. Deleting the text of an editor
+// enables Done.
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { createGrid, fixture, loadIgnite, press } from '#harness';
 import { products, productsGrid } from './data.js';
 import {
-    cancelButton, cell, doneButton, editingCells, editorInput, editorOf, editorValue, endEditWith, keyOf, replaceText, startEdit,
+    cancelButton, cell, doneButton, editingCells, editorInput, editorOf, editorValue, endEditWith, isDisabled, keyOf, replaceText,
+    startEdit,
 } from './updating.js';
 
 const $ = await loadIgnite({ modules: ['igGridUpdating'] });
@@ -109,9 +111,62 @@ describe('igGridUpdating edit modes', () => {
             expect($grid.igGrid('pendingTransactions')).toEqual([]);
             expect($grid.data('igGrid').dataSource.findRecordByKey(3).Price).toBe(3.14159);
         });
+
+        // Bug 204060: Done stayed disabled when the whole text of an editor was deleted.
+        it.each([
+            ['with Backspace', ($grid) => replaceText($grid, 'Description', '')],
+            ['with setCellValue', ($grid) => $grid.igGridUpdating('setCellValue', 2, 'Description', '')],
+        ])('enables Done when the text of an editor is deleted %s', async (_, clear) => {
+            const $grid = await productsGrid({}, { autoCommit: true });
+            await startEdit($grid, 2, 'Description');
+            expect(isDisabled(doneButton($grid))).toBe(true);
+            expect(doneButton($grid).attr('tabindex')).toBe('-1');
+
+            await clear($grid);
+
+            expect(editorInput($grid, 'Description').val()).toBe('');
+            expect(isDisabled(doneButton($grid))).toBe(false);
+            expect(Number(doneButton($grid).attr('tabindex'))).toBeGreaterThan(-1);
+        });
     });
 
     describe('cell', () => {
+        it('starts editing a single cell on a click, with spin buttons where configured and no Done or Cancel, and keeps its editor once Escape ends the edit', async () => {
+            const $grid = await productsGrid({ editMode: 'cell', columnSettings: columnSettings() });
+            expect($grid.igGridUpdating('isEditing')).toBe(false);
+            expect(editingCells($grid)).toHaveLength(0);
+
+            await startEdit($grid, 2, 'ID');
+
+            expect($grid.igGridUpdating('isEditing')).toBe(true);
+            expect(editedKeys($grid)).toEqual(['ID']);
+            const $editor = cell($grid, 2, 'ID').children('.ui-igedit.ui-iggrid-editor');
+            expect($editor).toHaveLength(1);
+            expect($editor[0]).toBeVisible();
+            expect($editor[0].getBoundingClientRect().width).toBeGreaterThan(10);
+            expect($grid.find('.ui-igedit')).toHaveLength(1);
+            expect(spinButtons(cell($grid, 2, 'ID'))).toHaveLength(2);
+            expect(spinButtons(cell($grid, 2, 'ID'))[0]).toBeVisible();
+            expect(document.activeElement).toBe(editorInput($grid, 'ID')[0]);
+            expect(doneButton($grid)).toHaveLength(0);
+            expect(cancelButton($grid)).toHaveLength(0);
+            const editor = editorOf($grid, 'ID')[0];
+
+            const ui = await endEditWith($grid, '{Escape}');
+
+            expect(ui).toMatchObject({ rowID: 2, columnKey: 'ID', update: false });
+            expect($grid.igGridUpdating('isEditing')).toBe(false);
+            expect(editingCells($grid)).toHaveLength(0);
+            expect($grid.find('.ui-igedit')).toHaveLength(0);
+            expect(editorOf($grid, 'ID')[0]).toBe(editor);
+            expect(editor).not.toBeVisible();
+
+            await startEdit($grid, 3, 'Price');
+
+            expect(editedKeys($grid)).toEqual(['Price']);
+            expect(spinButtons(cell($grid, 3, 'Price'))).toHaveLength(2);
+        });
+
         // Bug 161879: in a container that scrolls, the editors of a grid without width and height did
         // not move with the grid.
         it('keeps the editor on its cell when the container of a grid without width and height scrolls', async () => {
