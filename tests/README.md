@@ -141,7 +141,9 @@ the spec needs into its page, as classic scripts in dependency order, and return
 - `regional` — extra regional settings to load, for example `['ja']`.
 - `libraries` — third-party libraries the product works with but does not depend on, loaded right
   after jQuery: `['jsrender']` for `templatingEngine: "jsRender"`. They are npm packages listed in
-  `LIBRARIES` in `harness/server/sources.mjs`.
+  `LIBRARIES` in `harness/server/sources.mjs`. A module that names one of them in its AMD wrapper
+  loads it without being asked: the Knockout extensions in `js/extensions` bring Knockout, the
+  global `ko` (see `spec/knockout/knockout.js`).
 - `theme` — a folder under `css/themes` (`infragistics` by default) or `false`. The structure style
   sheet of every loaded control is added automatically (`infragistics.ui.grid.*` →
   `structure/modules/infragistics.ui.grid.css`).
@@ -256,5 +258,7 @@ pages.
   `getScrollHeight()` instead of writing them as numbers. A horizontal scrollbar takes height from the
   rows (fewer rows fit with virtualization), and a grid's last column reaches under the vertical
   scrollbar, padded by its width.
-- **AMD dependencies the harness does not provide yet** (`knockout`) fail with a clear message; add the
-  npm package and map it in `harness/server/sources.mjs` when migrating `Dev/knockout`.
+- **AMD dependencies the harness does not provide** fail with a clear message. A third-party library
+  the product names there goes into `LIBRARIES` in `harness/server/sources.mjs`, as a dev dependency
+  (Knockout is there). Libraries a page only uses itself, such as `knockout.mapping` in
+  `Dev/knockout/grid/hierarchical`, need an entry too, and the spec asks for them with `libraries`.

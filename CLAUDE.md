@@ -100,7 +100,8 @@ same pull request.
 - **Localization** lives in `Source/ClientUI/js/modules/i18n` (one file per control and language).
 - **Tests.** `packages/igniteui` uses Vitest in browser mode (Playwright, Chromium) against the sources,
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
-  the jQuery line. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
+  the jQuery line; the libraries the product works with (jsRender, Knockout) are dev dependencies the
+  harness loads. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
   `Tests/README.md` has the conventions and the step-by-step guide for migrating the old QUnit pages in
   `Tests/Dev` (one page per pull request, tracked in the checklist of #10; every old test case must have
   a new test that checks it, or a written reason why it was dropped, while the assertion count need not
