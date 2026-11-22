@@ -65,6 +65,26 @@ export function cellOf($grid, row, key) {
         .children('td:not([data-skip], .ui-iggrid-expandcolumn)').eq(index);
 }
 
+/** The events of igGridTooltips. */
+export const TOOLTIP_EVENTS = [
+    'iggridtooltipstooltipshowing',
+    'iggridtooltipstooltipshown',
+    'iggridtooltipstooltiphiding',
+    'iggridtooltipstooltiphidden',
+];
+
+/**
+ * The jQuery handlers bound on an element in igGridTooltips' event namespace ("tooltip"), as
+ * `type.namespace`. igGridTooltips binds its mouse handlers on the `<tbody>` of the grid (and of its
+ * fixed part).
+ */
+export function tooltipHandlers(element) {
+    const events = jq()._data(element, 'events') || {};
+    return Object.values(events).flat()
+        .filter(({ namespace }) => namespace.split('.').includes('tooltip'))
+        .map(({ type, namespace }) => `${type}.${namespace}`);
+}
+
 /** Whether the tooltip of `$grid` (the root grid of a hierarchical grid) shows, in either style. */
 function tooltipVisible($grid) {
     const parts = tooltipOf($grid);

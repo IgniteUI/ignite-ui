@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { createGrid, loadIgnite } from '#harness';
-import { expectPopoverBelow, expectTooltipNextTo, hoverCell, partInView } from '../tooltips/tooltips.js';
+import { expectPopoverBelow, expectTooltipNextTo, hoverCell, partInView, tooltipHandlers } from '../tooltips/tooltips.js';
 import { cellOf, expectSplitLayout, fixColumn, hideColumn } from './fixed-layout.js';
 import { columnKeysExcept, columns, records, rootColumns } from './records.js';
 
@@ -74,6 +74,19 @@ describe('igGridColumnFixing with igGridTooltips', () => {
             const unfixedCell = await hoverCell($grid, cellOf($grid, 1, 'ProductDescription'));
             expect(unfixedCell.columnKey).toBe('ProductDescription');
             await expectTooltipNextTo($grid, cellOf($grid, 1, 'ProductDescription'), 'beer1');
+        });
+
+        // #210: destroy unbinds igGridTooltips' mouse handlers from the <tbody> of both parts.
+        it('leaves no handlers on the rows of either part once it is destroyed', async () => {
+            const $grid = await unitsInStockFixed();
+            await hoverCell($grid, cellOf($grid, 2, 'UnitsInStock'));
+            await hoverCell($grid, cellOf($grid, 1, 'ProductDescription'));
+
+            $grid.igGridTooltips('destroy');
+
+            expect(tooltipHandlers($grid.children('tbody')[0]), 'handlers on the <tbody> of the unfixed part').toEqual([]);
+            expect(tooltipHandlers($grid.igGrid('fixedTable').children('tbody')[0]), 'handlers on the <tbody> of the fixed part')
+                .toEqual([]);
         });
     });
 
