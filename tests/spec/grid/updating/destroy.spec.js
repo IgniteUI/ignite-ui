@@ -31,9 +31,9 @@ function updatingHandlers($grid) {
 }
 
 describe('igGridUpdating destroy', () => {
-    // Known bug UPDATING-DESTROY-LEAK, #218 (Tests/README.md): destroy leaves the handlers that
-    // start editing (namespace "triggers") on the grid's container. They keep the destroyed feature
-    // in memory, and F2 or Enter in a cell throws in them.
+    // #218: destroy unbinds the handlers that start editing (namespace "triggers") from the grid's
+    // container. Left behind, they kept the destroyed feature in memory, and F2 or Enter in a cell
+    // threw in them.
     it.each([
         ['row', {}],
         ['cell', { editMode: 'cell' }],
@@ -46,15 +46,15 @@ describe('igGridUpdating destroy', () => {
         expect(updatingHandlers($grid), 'handlers after destroy').toEqual([]);
     });
 
-    // Known bug UPDATING-DESTROY-LEAK, #218 (Tests/README.md): destroy removes every click handler
-    // on the grid's container, also those of the application.
+    // #218: destroy removed every click handler on the grid's container, also those of the
+    // application.
     it('keeps a click handler the application bound on the grid\'s container', async () => {
         const $grid = await grid();
         const clicks = [];
         $grid.igGrid('container').on('click', () => clicks.push('application'));
 
         $grid.igGridUpdating('destroy');
-        // A header cell: the handlers destroy leaves behind (see above) listen to the cells of the rows.
+        // A header cell, away from the cells igGridUpdating listened to.
         await clickExactly($grid.igGrid('headersTable').find('th').eq(1));
 
         expect(clicks).toEqual(['application']);
