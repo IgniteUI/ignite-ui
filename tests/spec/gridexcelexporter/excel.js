@@ -16,23 +16,6 @@ const SAVE_TIMEOUT = 5000;
 /** The module name of igGridExcelExporter, for `loadIgnite`. */
 export const EXPORTER = 'infragistics.gridexcelexporter';
 
-let defaultFeatureOptions;
-
-/**
- * The exporter copies its settings shallowly, so every export writes the features of its grid
- * into the same `gridFeatureOptions` object on the prototype, and the next export of another grid
- * starts from them (noticed while migrating, not logged). Every export in a test starts from the
- * defaults instead, as the first export on a page does, so the tests do not depend on their order.
- */
-function resetFeatureOptions() {
-    const options = jq().ig.GridExcelExporter.prototype.settings.gridFeatureOptions;
-    defaultFeatureOptions ??= { ...options };
-    for (const key of Object.keys(options)) {
-        delete options[key];
-    }
-    Object.assign(options, defaultFeatureOptions);
-}
-
 /** Reads an .xlsx Blob with the Excel engine. */
 export async function readWorkbook(blob) {
     const data = new Uint8Array(await blob.arrayBuffer());
@@ -45,7 +28,6 @@ export async function readWorkbook(blob) {
  * worksheet read back from it. The `success` and `error` callbacks are still called.
  */
 export async function exportGrid($grid, settings = {}, callbacks = {}) {
-    resetFeatureOptions();
     const previous = window.saveAs;
     let file;
     let timer;
@@ -81,7 +63,6 @@ export async function exportGrid($grid, settings = {}, callbacks = {}) {
  * whether the workbook was saved. (The save is replaced by a spy that does nothing.)
  */
 export async function exportCancelled($grid, settings = {}, callbacks = {}) {
-    resetFeatureOptions();
     const save = vi.spyOn(jq().ig.excel.Workbook.prototype, 'save').mockImplementation(() => {});
     let ended = false;
     let saved;

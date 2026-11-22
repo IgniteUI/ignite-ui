@@ -211,6 +211,29 @@ describe('igGridExcelExporter: an igGrid with features', () => {
         });
     });
 
+    // #235: every export wrote the gridFeatureOptions of its grid's features ("applied") into the
+    // defaults that later exports start from.
+    it('starts every export from the default gridFeatureOptions, whatever grids were exported before', async () => {
+        const columns = () => [
+            { headerText: 'Product ID', key: 'ProductID', width: '110px', dataType: 'number' },
+            { headerText: 'Product Description', key: 'ProductDescription', width: '160px', dataType: 'string', hidden: true },
+        ];
+        // Without igGridHiding, hiding is "none" by default and the hidden column is exported visible.
+        const $plain = await createGrid({ autoGenerateColumns: false, dataSource: products(), columns: columns() });
+        const $withHiding = await createGrid({
+            autoGenerateColumns: false, dataSource: products(), columns: columns(), features: [{ name: 'Hiding' }],
+        });
+
+        const before = await exportGrid($plain);
+        const withHiding = await exportGrid($withHiding);
+        const after = await exportGrid($plain);
+
+        expect(isColumnHidden(before.worksheet, 1), 'first export').toBe(false);
+        expect(isColumnHidden(withHiding.worksheet, 1), 'export of the grid with igGridHiding').toBe(true);
+        expect(isColumnHidden(after.worksheet, 1), 'the same export after it').toBe(false);
+        expect($.ig.GridExcelExporter.prototype.settings.gridFeatureOptions.hiding, 'default').toBe('none');
+    });
+
     it('freezes the fixed column, which comes first at its width, and exports a column hidden through igGridHiding hidden', async () => {
         const $grid = await createGrid({
             autoGenerateColumns: true, dataSource: products(), defaultColumnWidth: '150px', width: '790px',

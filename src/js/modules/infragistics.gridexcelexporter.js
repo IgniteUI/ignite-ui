@@ -373,7 +373,9 @@
 			worksheetName: "Sheet1"
 		},
 		init: function () {
-			this.settings = $.extend({}, this.settings);
+			// #235: a deep copy, so that _enableFeaturesAsInGrid writes into this exporter's gridFeatureOptions,
+			// not into the defaults every later export starts from
+			this.settings = $.extend(true, {}, this.settings);
 			this.callbacks = $.extend({}, this.callbacks);
 		},
 	    /* Accepts parameters: */
