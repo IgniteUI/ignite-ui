@@ -1,6 +1,7 @@
 // Resizing columns of a grid with continuous virtualization, where the grid sizes its rows, header
 // and horizontal scrollbar to the columns itself: the column gets exactly the width asked for, the
-// other columns keep theirs, and the horizontal scrollbar scrolls through the new width.
+// other columns keep theirs, and the horizontal scrollbar scrolls through the new width. A grid with
+// fixed virtualization refuses igGridResizing.
 //
 // The grid makes room for its vertical scrollbar, which takes `scrollbarWidth()` pixels: the last
 // column of a virtual grid is that much narrower than its width option.
@@ -146,5 +147,25 @@ describe('igGridResizing with continuous virtualization', () => {
         // The last column is narrower by the vertical scrollbar.
         expect($grid.outerWidth(), 'rows').toBe(rowSelectorWidth + 200 + 400 + 200 + 200 - scrollbarWidth());
         expect(horizontalScrollbar($grid).inner.outerWidth(), 'scroll width').toBe($grid.outerWidth());
+    });
+});
+
+describe('igGridResizing with fixed virtualization', () => {
+    // Bug 187174: column resizing does not work with fixed virtualization, so the grid refuses it
+    // when it is created instead of rendering.
+    it('throws when the grid is created', async () => {
+        const message = $.ig.GridResizing.locale.resizingAndFixedVirtualizationNotSupported;
+        expect(message, 'the localized message').toMatch(/virtualization/);
+
+        await expect(createGrid({
+            autoGenerateColumns: false,
+            width: '600px',
+            height: '500px',
+            virtualization: true,
+            virtualizationMode: 'fixed',
+            columns: columns(100, 200, 150),
+            dataSource: products(),
+            features: [{ name: 'Resizing' }],
+        })).rejects.toThrow(new Error(message));
     });
 });
