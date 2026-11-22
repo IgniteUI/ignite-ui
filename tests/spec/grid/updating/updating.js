@@ -28,11 +28,31 @@
 //   and `…_container_footer_buttoncancel`, the caption the close button `<id>_updating_dialog_closeButton`.
 //   It fades in and out (`rowEditDialogOptions.animationDuration`, 200ms).
 // - The messages of the editors: igNotifier popovers (`div.ui-ignotify`) in the grid's container.
+//
+// `cell`, `editingCells`, `startEdit`, `editorOf`, `editorInput`, `editorValue`, `addRowButton`,
+// `newRowCell`, `newRowEditor` and `newRows` work for an igTreeGrid with igTreeGridUpdating as well
+// (see `gridOf` and `updatingWidget`).
 import { clickExactly, dblClickExactly, fixture, hoverExactly, press, waitForEvent } from '#harness';
 
 const jq = () => window.jQuery;
 
 const TIMEOUT = 5000;
+
+/**
+ * The igGrid instance of `$grid`. An igTreeGrid keeps its instance under the name igGrid too, but the
+ * `$grid.igGrid(...)` bridge does not find it there, so the helpers call the instance's methods.
+ */
+function gridOf($grid) {
+    return $grid.data('igGrid');
+}
+
+/**
+ * The updating widget of the grid: igTreeGridUpdating on an igTreeGrid, igGridUpdating otherwise.
+ * The `$grid.igGridUpdating(...)` bridge does not find the widget of an igTreeGrid.
+ */
+function updatingWidget($grid) {
+    return $grid.data('igTreeGridUpdating') ? 'igTreeGridUpdating' : 'igGridUpdating';
+}
 
 /** The type of an igGridUpdating event as jQuery triggers it: `updatingEvent('editRowEnded')`. */
 export function updatingEvent(name) {
@@ -41,7 +61,7 @@ export function updatingEvent(name) {
 
 /** The `<td>` of record `id` in column `key`. */
 export function cell($grid, id, key) {
-    return jq()($grid.igGrid('cellById', id, key));
+    return jq()(gridOf($grid).cellById(id, key));
 }
 
 /** The column key of a grid cell, from its `aria-describedby` (`<grid id>_<key>`). */
@@ -51,7 +71,7 @@ export function keyOf($grid, td) {
 
 /** The cells that are being edited, in the body and in the add-new-row row. */
 export function editingCells($grid) {
-    return $grid.igGrid('container').find('td.ui-iggrid-editingcell');
+    return gridOf($grid).container().find('td.ui-iggrid-editingcell');
 }
 
 /**
@@ -67,7 +87,7 @@ export async function startEdit($grid, id, key, { trigger = 'click' } = {}) {
         return;
     }
     await clickExactly(cell($grid, id, key));
-    if (trigger === 'click' && $grid.data('igGridSelection') && !$grid.igGridUpdating('isEditing')) {
+    if (trigger === 'click' && $grid.data('igGridSelection') && !$grid[updatingWidget($grid)]('isEditing')) {
         await clickExactly(cell($grid, id, key));
     }
     if (trigger !== 'click') {
@@ -77,7 +97,7 @@ export async function startEdit($grid, id, key, { trigger = 'click' } = {}) {
 
 /** The element igGridUpdating created the editor of column `key` on, or null before it exists. */
 export function editorOf($grid, key) {
-    return $grid.igGridUpdating('editorForKey', key);
+    return $grid[updatingWidget($grid)]('editorForKey', key);
 }
 
 /** The input of the editor of column `key`, where the user types. */
@@ -195,7 +215,7 @@ export async function deleteRow($grid, id) {
 
 /** The "Add new row" button: the labelled cell of the add-new-row row above the records. */
 export function addRowButton($grid) {
-    return $grid.igGrid('headersTable').find("thead > tr[data-add-row='true'] > td.ui-iggrid-addrow");
+    return gridOf($grid).headersTable().find("thead > tr[data-add-row='true'] > td.ui-iggrid-addrow");
 }
 
 /**
@@ -203,7 +223,7 @@ export function addRowButton($grid) {
  * `aria-readonly` follows the column's `readOnly` setting; a read-only cell gets no editor.
  */
 export function newRowCell($grid, key) {
-    return $grid.igGrid('headersTable').find("thead > tr[data-new-row='true']")
+    return gridOf($grid).headersTable().find("thead > tr[data-new-row='true']")
         .children(`td[aria-describedby='${$grid.attr('id')}_${key}']`);
 }
 
@@ -217,7 +237,7 @@ export function newRowEditor($grid, key) {
  * one for each row of a multi-row layout.
  */
 export function newRows($grid) {
-    return $grid.igGrid('headersTable').find("thead > tr[data-new-row='true']");
+    return gridOf($grid).headersTable().find("thead > tr[data-new-row='true']");
 }
 
 /**

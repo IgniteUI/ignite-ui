@@ -1,7 +1,8 @@
 // igTreeGridHiding: hiding and showing the columns of a tree grid with the hidden-column indicators
 // and their drop-down, the hiding icon, the column chooser, the feature chooser and the API, also
 // with multi-column headers and after a column is resized. A tree grid shows the expanders in its
-// first shown column, so hiding or showing the first column moves them.
+// first shown column, indented by the level of their row, so hiding or showing the first column
+// moves them.
 import { describe, expect, it } from 'vitest';
 import { click, clickExactly, loadIgnite, recordEvents, waitForEvent } from '#harness';
 import {
@@ -9,8 +10,10 @@ import {
     featureChooserItem, headerCell, headerTexts, hideWithIcon, hidingEvent, indicatorKeys, openDropDown,
     openFeatureChooser, openIndicatorDropDown, showColumnChooser, showFromDropDown, visibleHeaderKeys,
 } from '../grid/hiding/hiding.js';
-import { TASK_IDS_IN_TREE_ORDER, taskColumns } from './data.js';
-import { cell, expander, expanderCellKeys, row, tasksTreeGrid } from './treegrid.js';
+import { childIdsOf, employeeIdsInTreeOrder, employeeLevel, TASK_IDS_IN_TREE_ORDER, taskColumns } from './data.js';
+import {
+    cell, dataCells, employeesTreeGrid, expander, expanderCellKeys, expanderContainer, renderedIds, row, tasksTreeGrid,
+} from './treegrid.js';
 
 await loadIgnite({
     modules: ['igTreeGridHiding', 'igTreeGridResizing', 'igTreeGridFiltering', 'igTreeGridSorting', 'igGridMultiColumnHeaders'],
@@ -62,6 +65,19 @@ describe('igTreeGridHiding hidden-column indicators', () => {
         expect(indicatorKeys($grid, 'left')).toEqual(['start']);
         expect(indicatorKeys($grid, 'right')).toEqual([]);
         expectExpandersIn($grid, 'start');
+    });
+
+    it('renders every row without the cells of the first column hidden from the start, with the expanders in the next column, indented by the level of their row', async () => {
+        const $grid = await employeesTreeGrid({ features: [{ name: 'Hiding', columnSettings: [{ columnKey: 'employeeID', hidden: true }] }] });
+        const ids = employeeIdsInTreeOrder();
+        const indentation = $grid.igTreeGrid('option', 'indentation');
+
+        expect(renderedIds($grid)).toEqual(ids);
+        expect(ids.map((id) => dataCells(row($grid, id)).length), 'cells of the rows').toEqual(ids.map(() => 3));
+        expect(expanderCellKeys($grid)).toEqual(ids.map(() => ['firstName']));
+        expect(ids.map((id) => expanderContainer(row($grid, id)).css('padding-left'))).toEqual(ids.map((id) => `${employeeLevel(id) * indentation}px`));
+        expect(ids.map((id) => expander(cell($grid, row($grid, id), 'firstName')).length), 'expanders')
+            .toEqual(ids.map((id) => (childIdsOf(id).length ? 1 : 0)));
     });
 
     it('lists the hidden columns that can be shown in the drop-down of an indicator', async () => {
