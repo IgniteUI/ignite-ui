@@ -147,3 +147,25 @@ export function tasksOptions() {
         columns: taskColumns(),
     };
 }
+
+// manyEmployees(): the old pages' generated data (generateBigData(50) in Tests/Dev/treegrid/common.js),
+// flat and self-referencing like employees(), for row virtualization: the root 1, its 48 reports 2 to
+// 49, and 50 reports under each of those, 50 * i to 50 * i + 49 under report i (100 to 2499): 2449
+// records, three levels deep.
+
+/** The generated employees, in the order the tree grid shows them when every row is expanded. */
+export function manyEmployees() {
+    const records = [{ employeeID: 1, PID: -1, firstName: 'Andrew', lastName: 'Fuller', reportsTo: '-' }];
+    for (let i = 2; i < 50; i++) {
+        records.push({ employeeID: i, PID: 1, firstName: `Andrew${i}`, lastName: `Fuller${i}`, reportsTo: '1' });
+        for (let j = 0; j < 50; j++) {
+            records.push({ employeeID: 50 * i + j, PID: i, firstName: `Andrew${i}`, lastName: `Fuller${i}`, reportsTo: String(i) });
+        }
+    }
+    return records;
+}
+
+/** The options of a tree grid of the generated employees (`manyEmployees`). */
+export function manyEmployeesOptions() {
+    return { ...employeesOptions(), dataSource: manyEmployees() };
+}
