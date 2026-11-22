@@ -5,28 +5,37 @@
 //
 // This file knows that markup. It fixes, unfixes, hides and shows columns the way a user does, and
 // checks both parts against the column options and the data view, so the column fixing specs (one
-// per feature combined with column fixing) read as behaviour.
+// per feature combined with column fixing) read as behaviour. Fixing, unfixing and the checks work
+// for an igTreeGrid with igTreeGridColumnFixing as well (see `gridOf`).
 import { expect, vi } from 'vitest';
 import { click, clickExactly, waitForEvent } from '#harness';
 
 /** How far apart (px) the matching rows and tables of the two parts may be. */
 const TOLERANCE = 1;
 
+/**
+ * The igGrid instance of `$grid`. An igTreeGrid keeps its instance under the name igGrid too, but the
+ * `$grid.igGrid(...)` bridge does not find it there, so the helpers call the instance's methods.
+ */
+function gridOf($grid) {
+    return $grid.data('igGrid');
+}
+
 /** The header, body and footer tables of the fixed part (empty jQuery objects when nothing is fixed). */
 export function fixedPart($grid) {
     return {
-        header: $grid.igGrid('fixedHeadersTable'),
-        body: $grid.igGrid('fixedBodyContainer').children('table'),
-        footer: $grid.igGrid('fixedFootersTable'),
+        header: gridOf($grid).fixedHeadersTable(),
+        body: gridOf($grid).fixedBodyContainer().children('table'),
+        footer: gridOf($grid).fixedFootersTable(),
     };
 }
 
 /** The header, body and footer tables of the unfixed part. Without fixed headers the header is the body table. */
 export function unfixedPart($grid) {
     return {
-        header: $grid.igGrid('headersTable'),
+        header: gridOf($grid).headersTable(),
         body: $grid,
-        footer: $grid.igGrid('footersTable'),
+        footer: gridOf($grid).footersTable(),
     };
 }
 
@@ -64,13 +73,13 @@ export function scrollbarWidth() {
  * virtualization the bar is a scroll container of its own (`<grid id>_horizontalScrollContainer`).
  */
 export function horizontalScrollbar($grid) {
-    const $virtual = $grid.igGrid('container').find(`#${$grid.attr('id')}_horizontalScrollContainer`);
+    const $virtual = gridOf($grid).container().find(`#${$grid.attr('id')}_horizontalScrollContainer`);
     if ($virtual.length) {
         return { container: $virtual, inner: $virtual.children('div') };
     }
     return {
-        container: $grid.igGrid('container').find(`#${$grid.attr('id')}_hscroller_container`),
-        inner: $grid.igGrid('container').find(`#${$grid.attr('id')}_hscroller_inner`),
+        container: gridOf($grid).container().find(`#${$grid.attr('id')}_hscroller_container`),
+        inner: gridOf($grid).container().find(`#${$grid.attr('id')}_hscroller_inner`),
     };
 }
 
@@ -85,8 +94,8 @@ export function colWidths($table) {
  * horizontal scrollbar and its footer, whichever the grid has.
  */
 export function expectPartsSameHeight($grid) {
-    const $fixed = $grid.igGrid('fixedContainer');
-    const $unfixed = $grid.igGrid('container').children(':visible').not($fixed).not(`#${$grid.attr('id')}_caption`);
+    const $fixed = gridOf($grid).fixedContainer();
+    const $unfixed = gridOf($grid).container().children(':visible').not($fixed).not(`#${$grid.attr('id')}_caption`);
     const box = ($elements) => {
         const rects = $elements.map((_, element) => element.getBoundingClientRect()).get();
         return {
@@ -133,7 +142,7 @@ async function toggleFixing($grid, key, fix) {
 
 /** Whether the column, or the top-level multi-column header with this key or identifier, is fixed. */
 function isFixed($grid, key) {
-    const column = $grid.igGrid('option', 'columns').find((col) => col.key === key)
+    const column = gridOf($grid).options.columns.find((col) => col.key === key)
         ?? $grid.igGridMultiColumnHeaders('getMultiColumnHeaders').find(({ identifier }) => identifier === key);
     return !!column.fixed;
 }
@@ -165,15 +174,15 @@ export async function hideColumn($grid, key) {
         await clickFeatureChooserItem($grid, key, 'Hiding');
     } else {
         // Every hide button has the same title and text, so only a test id finds this one.
-        await clickExactly($grid.igGrid('container').find(`th[id='${id}_${key}'] a[data-hiding-indicator]`));
+        await clickExactly(gridOf($grid).container().find(`th[id='${id}_${key}'] a[data-hiding-indicator]`));
     }
     await hidden;
-    expect($grid.igGrid('option', 'columns').find((column) => column.key === key).hidden, `${key} hidden`).toBe(true);
+    expect(gridOf($grid).options.columns.find((column) => column.key === key).hidden, `${key} hidden`).toBe(true);
 }
 
 /** The header cell of a column, in either part. */
 export function headerCell($grid, key) {
-    return $grid.igGrid('container').find(`th[id='${$grid.attr('id')}_${key}']`);
+    return gridOf($grid).container().find(`th[id='${$grid.attr('id')}_${key}']`);
 }
 
 /**
@@ -221,7 +230,9 @@ export async function showFromIndicator($grid, key, side, headerText) {
  * - each part's body shows the records of the data view, with the values of its columns (a grid
  *   with row virtualization renders only the records around the rows in view: its rows are compared
  *   with as many records as it renders from the record at index `firstRecord` of the data view, 0
- *   unless it is given, so check a scrolled grid with the index of the first record it should render);
+ *   unless it is given, so check a scrolled grid with the index of the first record it should render;
+ *   a tree grid keeps the rows under a collapsed row rendered but hidden, so its shown rows are
+ *   compared with its flat data view, which holds the records of the rows it shows);
  * - each row of each part's footer (the summary rows of igGridSummaries) has a cell for each of the
  *   part's visible columns, and a cell in front of them for each non-data column of the part;
  * - the two parts line up (see `expectPartsAligned`);
@@ -240,7 +251,8 @@ export function expectSplitLayout($grid, { fixed, unfixed, nonData, headerRows =
     expect(!!grid.hasFixedColumns(), 'hasFixedColumns').toBe(fixed.length > 0 || nonData === 'fixed');
     expect(!!grid.hasFixedDataSkippedColumns(), 'hasFixedDataSkippedColumns').toBe(nonData === 'fixed');
 
-    const dataView = grid.dataSource.dataView();
+    const tree = $grid.data('igTreeGrid') !== undefined;
+    const dataView = tree ? grid.dataSource.flatDataView() : grid.dataSource.dataView();
     const records = grid.options.rowVirtualization || grid.options.virtualization
         ? dataView.slice(firstRecord, firstRecord + $grid.children('tbody').children('tr').length)
         : dataView;
@@ -249,7 +261,7 @@ export function expectSplitLayout($grid, { fixed, unfixed, nonData, headerRows =
     const nonDataWidths = fixedPart($grid).body.add($grid).children('colgroup').children('col[data-skip]')
         .map((_, col) => col.style.width).get();
     const expectPart = (side, part, keys) => {
-        const actual = describePart(part);
+        const actual = describePart(part, tree);
         // How many footer rows a part has is checked by `expectPartsAligned`: as many as the other part.
         const expected = expectedPart(shown(keys), records, headerRows, side === nonData ? nonDataWidths : [], actual.footerRows.length);
         for (const description of [actual, expected]) {
@@ -274,8 +286,8 @@ export function expectSplitLayout($grid, { fixed, unfixed, nonData, headerRows =
     }
 }
 
-/** What a part shows, in the shape `expectedPart` builds. */
-function describePart(part) {
+/** What a part shows, in the shape `expectedPart` builds; only the rows that are shown with `shownRows`. */
+function describePart(part, shownRows) {
     const $ = window.jQuery;
     const map = ($elements, fn) => $elements.map((_, element) => [fn($(element))]).get();
     return {
@@ -284,7 +296,7 @@ function describePart(part) {
         nonDataColumns: mapValues(part, ($table) => $table.children('colgroup').children('col[data-skip]').length),
         colWidths: mapValues(part, ($table) => map($table.children('colgroup').children('col'), ($col) => $col[0].style.width)),
         tableWidths: mapValues(part, ($table) => $table[0].style.width),
-        rows: map(part.body.children('tbody').children('tr'), ($row) => map($row.children('td'), ($td) => plain($td.text()))),
+        rows: map(part.body.children('tbody').children(shownRows ? 'tr:visible' : 'tr'), ($row) => map($row.children('td'), ($td) => plain($td.text()))),
         footerRows: map(part.footer.children('tfoot').children('tr'), ($row) => map($row.children('th, td'), cellKey)),
     };
 }
@@ -350,9 +362,9 @@ export function expectPartsAligned($grid) {
 
     // With continuous virtualization the rows do not scroll in a scroll container (the grid renders
     // the rows in view instead), and the row positions above are what has to match.
-    const $rows = $grid.igGrid('scrollContainer');
+    const $rows = gridOf($grid).scrollContainer();
     if ($rows.length) {
-        expect($grid.igGrid('fixedBodyContainer').scrollTop(), 'scrollTop of the fixed rows').toBe($rows.scrollTop());
+        expect(gridOf($grid).fixedBodyContainer().scrollTop(), 'scrollTop of the fixed rows').toBe($rows.scrollTop());
     }
 }
 
