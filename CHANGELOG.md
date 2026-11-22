@@ -90,6 +90,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igGridHiding: no longer throws `fHCells.push is not a function` with jQuery 4 in a grid with
   multi-column headers and fixed columns, which broke fixing, unfixing, hiding, showing and moving
   columns there. (#97)
+- igGridExcelExporter: every export starts from the default `gridFeatureOptions`. An export turned on the
+  options of its grid's features (for example `hiding: "applied"`) for every later export on the page, so
+  the same grid could export differently depending on which grids were exported before it. (#235)
 - igGridMultiColumnHeaders, igGridRowSelectors, knockout extensions: work with jQuery 4, whose
   `.attr(name, false)` removes the attribute instead of setting it to "false". With jQuery 4 the
   collapse button of a multi-column header kept the "Expand" tooltip after its group was expanded
