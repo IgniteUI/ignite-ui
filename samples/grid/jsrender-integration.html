@@ -4,11 +4,11 @@
 	<meta charset="UTF-8" />
 	<title>Infragistics jQuery Client Grid - JSRender Integration</title>
 	
-	<script type="text/javascript" src="http://code.jquery.com/jquery-1.7.2.js"></script>
-	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.18/jquery-ui.js"></script>
-	<script type="text/javascript" src="http://cdn.jsdelivr.net/jsrender/1.0pre35/jsrender.js"></script>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/lib/jsrender/jsrender.js"></script>
 	
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
 	
 	<style type="text/css">
 		body {
@@ -30,8 +30,8 @@
 		var rowTmpl = ""; window.dateAfter = new Date(2001, 1, 1, 0, 0, 0, 0); 
 	
 		$.ig.loader({
-			scriptPath: '../../../Source/ClientUI/js/',
-			cssPath: '../../../Source/ClientUI/css/',
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
 			resources: 'igGrid.Filtering.RowSelectors.Selection',
 			ready: function () {
 				var columnObj = [
@@ -89,7 +89,7 @@
 								"{{>" + this.key + "}}" + 
 								"</span></td>";
 						} else {
-							tmpl += "<td><span style='color:{{if #view.hlp('toDate')(DateAdded) > #view.hlp('toDate')('2001-01-01T00:00:00.000')}}blue{{else}}red{{/if}};'>" +
+							tmpl += "<td><span style='color:{{if ~toDate(DateAdded) > ~toDate('2001-01-01T00:00:00.000')}}blue{{else}}red{{/if}};'>" +
 								"{{>" + this.key + "}}" + 
 								"</span></td>";
 						}

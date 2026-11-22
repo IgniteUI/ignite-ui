@@ -3,17 +3,17 @@
 <head>
 	<meta charset="UTF-8" />
 	<title>Infragistics jQuery Client Grid - Basic example </title>
-	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
-	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
 
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
 
-	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<link type="text/css" href="../shared/samples.css" rel="stylesheet" />
 	<script type="text/javascript">
 
 		$.ig.loader({
-			scriptPath: '../../../Source/ClientUI/js/',
-			cssPath: '../../../Source/ClientUI/css/',
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
 			resources: 'igGrid',
 			ready: function () {
 
@@ -30,7 +30,7 @@
 					{ headerText: "Population", dataKey: "Population", width: "100px", dataType: "integer" },
 					{ headerText: "LifeExpectancy", dataKey: "LifeExpectancy", width: "100px", dataType: "integer" },
 				],
-					dataSource: '/Samples/demos.dev/server/server.php',
+					dataSource: '/api/world/countries',
 					responseDataKey: 'records',
 					scroll: 'auto',
 					width: '400px',
@@ -50,7 +50,7 @@
 					{ headerText: "Population", dataKey: "Population", width: "100px", dataType: "integer" },
 					{ headerText: "LifeExpectancy", dataKey: "LifeExpectancy", width: "100px", dataType: "integer" },
 				],
-					dataSource: '/Samples/demos.dev/server/server.php',
+					dataSource: '/api/world/countries',
 					responseDataKey: 'records',
 					scroll: 'auto',
 					height: '300px'

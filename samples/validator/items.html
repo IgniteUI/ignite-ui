@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title></title>
+
+	<link type="text/css" href="/lib/jquery-ui/themes/base/base.css" rel="stylesheet" />
+	<link href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<style type="text/css">
+	td { vertical-align:top; border:1px solid #d0d0d0; }
+	.title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+	.fonts { font-family:Verdana; font-size: 13px; }
+	.options { border:1px solid #808080; background:#f0f0f0; }
+	</style>
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+
+	<script type="text/javascript">
+	$(function ()
+	{
+		// initialize showAllErrorsOnSubmit (in case of browser-back after redirect)
+		$.ui.igValidator.defaults.showAllErrorsOnSubmit = getShowAllErrorsOnSubmit();
+		// create validators
+		$('#select1').igValidator(
+		{
+			required: true
+		});
+		$('#select2').igValidator(
+		{
+			required: true
+		});
+		$('#select3').igValidator(
+		{
+			minLength: 2,
+			maxLength: 3
+		});
+		// NOTES:
+		// Any of radio1..2 can be use as base element.
+		// However, radio2 is located below other radios with name "radios1".
+		// So, error message will be aligned to it and appear below other radios.
+		$('#radio2').igValidator(
+		{
+			required: true
+		});
+		// NOTES:
+		// Any of radio3..6 can be use as base element.
+		// However, radio3 is located on left side from other radios with name "radios2".
+		// So, error message will be aligned to its left edge.
+		$('#radio3').igValidator(
+		{
+			required: true
+		});
+		$('#checkbox1').igValidator(
+		{
+			required: true
+		});
+		// NOTES:
+		// Any of checkbox2..6 can be use as base element.
+		// However, checkbox4 is located below other checkboxes with name "checks1".
+		// So, error message will be aligned to it and appear below other checkboxes.
+		$('#checkbox4').igValidator(
+		{
+			maxLength: 2,
+			checkboxesName: true
+		});
+		// modify options
+		$('.validatorOptions').click(function ()
+		{
+			var options =
+			{
+				onchange: $('#onchangeFlag').attr('checked'),
+				onsubmit: $('#onsubmitFlag').attr('checked'),
+				formSubmit: $('#formSubmitFlag').attr('checked'),
+				showIcon: $('#showIcon').attr('checked')
+			};
+			setValidationOptions('#select1', options);
+			setValidationOptions('#select2', options);
+			setValidationOptions('#select3', options);
+			setValidationOptions('#radio2', options);
+			setValidationOptions('#radio3', options);
+			setValidationOptions('#checkbox1', options);
+			setValidationOptions('#checkbox4', options);
+		});
+		$('#alignment').change(function ()
+		{
+			var i = 0, align = $(this).val();
+			$('body').css('padding-left', align === 'left' ? '280px' : '');
+			$('#select1').igValidator('option', 'alignment', align);
+			$('#select2').igValidator('option', 'alignment', align);
+			$('#select3').igValidator('option', 'alignment', align);
+			$('#radio2').igValidator('option', 'alignment', align);
+			$('#radio3').igValidator('option', 'alignment', align);
+			$('#checkbox1').igValidator('option', 'alignment', align);
+			$('#checkbox4').igValidator('option', 'alignment', align);
+		});
+		$('#customElement').change(function ()
+		{
+			var id = $(this).val(), elem = $('#customAlignElement');
+			$('#select1').igValidator('option', 'element', ('select1' === id) ? elem : null);
+			$('#select2').igValidator('option', 'element', ('select2' === id) ? elem : null);
+			$('#select3').igValidator('option', 'element', ('select3' === id) ? elem : null);
+			$('#radio2').igValidator('option', 'element', ('radio2' === id) ? elem : null);
+			$('#radio3').igValidator('option', 'element', ('radio3' === id) ? elem : null);
+			$('#checkbox1').igValidator('option', 'element', ('checkbox1' === id) ? elem : null);
+			$('#checkbox4').igValidator('option', 'element', ('checkbox4' === id) ? elem : null);
+		});
+		$('#showAllErrorsOnSubmit').click(function ()
+		{
+			$.ui.igValidator.defaults.showAllErrorsOnSubmit = getShowAllErrorsOnSubmit();
+		});
+		$('#formSubmit').click(function ()
+		{
+			var form = $('#validationForm')[0];
+			form.submit();
+		});
+	});
+	function setValidationOptions(id, options)
+	{
+		var elem = $(id);
+		elem.igValidator('option', 'onchange', options.onchange);
+		elem.igValidator('option', 'onblur', options.onchange);
+		elem.igValidator('option', 'onsubmit', options.onsubmit);
+		elem.igValidator('option', 'formSubmit', options.formSubmit);
+		elem.igValidator('option', 'showIcon', options.showIcon);
+	}
+	function getRequired()
+	{
+		return $('#required').attr('checked');
+	}
+	function getShowAllErrorsOnSubmit()
+	{
+		return $('#showAllErrorsOnSubmit').attr('checked');
+	}
+	</script>
+</head>
+<body>
+	<form id="validationForm" method="post" action="">
+	<div class="title">igValidator with SELECT and INPUT-checkbox/radio</div>
+	<table cellpadding="10" cellspacing="0" style="border-collapse:collapse;margin-top:20px;">
+		<tr>
+			<td style="width:210px; white-space:nowrap;" class="fonts">
+				<span class="fonts">Required</span>
+				<br />
+				<select title="This is 'select1'" id="select1">
+					<option>-select item-</option>
+					<option>one</option>
+					<option>two</option>
+					<option>three</option>
+					<option>four</option>
+					<option>five</option>
+					<option>six</option>
+					<option>seven</option>
+				</select>
+				<br />
+				<br />
+				<input title="This is 'checkbox1'" id="checkbox1" type="checkbox" />
+				<label title="This is 'checkbox1'" for="checkbox1">stand alone checkbox1</label>
+				<br />
+				<br />
+				<input title="This is 'radio1' with name 'radious1'" name="radios1" id="radio1" type="radio" />
+				<label title="This is 'radio1' with name 'radious1'" for="radio1">radio1</label>
+				<br />
+				<input title="This is 'radio2' with name 'radious1'" name="radios1" id="radio2" type="radio" />
+				<label title="This is 'radio2' with name 'radious1'" for="radio2">radio2</label>
+				<br />
+				<br />
+				<input title="This is 'radio3' with name 'radious2'" name="radios2" id="radio3" type="radio" />
+				<label title="This is 'radio3' with name 'radious2'" for="radio3">A</label>
+				<input title="This is 'radio4' with name 'radious2'" name="radios2" id="radio4" type="radio" />
+				<label title="This is 'radio4' with name 'radious2'" for="radio4">B</label>
+				<input title="This is 'radio5' with name 'radious2'" name="radios2" id="radio5" type="radio" />
+				<label title="This is 'radio5' with name 'radious2'" for="radio5">C</label>
+				<input title="This is 'radio6' with name 'radious2'" name="radios2" id="radio6" type="radio" />
+				<label title="This is 'radio6' with name 'radious2'" for="radio6">D</label>
+				<br />
+				<br />
+				<span class="fonts" style="display:inline-block;width:100px;">Required</span>
+				<span class="fonts" style="display:inline-block;">Range: 2-3</span>
+				<br />
+				<select title="This is 'select2'" id="select2" style="width:80px;margin-right:20px;" multiple="multiple">
+					<option>one</option>
+					<option>two</option>
+					<option>three</option>
+					<option>four</option>
+				</select>
+				<select title="This is 'select3'" id="select3" style="width:80px;" multiple="multiple">
+					<option>one</option>
+					<option>two</option>
+					<option>three</option>
+					<option>four</option>
+				</select>
+				<br />
+				<br />
+				<span class="fonts">Select no more than 2<br />(INPUTs with same 'name')</span>
+				<br />
+				<input title="This is 'checkbox2' with name 'checks1'" name="checks1" id="checkbox2" type="checkbox" />
+				<label title="This is 'checkbox2' with name 'checks1'" for="checkbox2">checkbox2</label>
+				<input title="This is 'checkbox5' with name 'checks1'" name="checks1" id="checkbox5" type="checkbox" style="margin-left:5px;" />
+				<label title="This is 'checkbox5' with name 'checks1'" for="checkbox5">checkbox5</label>
+				<br />
+				<input title="This is 'checkbox3' with name 'checks1'" name="checks1" id="checkbox3" type="checkbox" />
+				<label title="This is 'checkbox3' with name 'checks1'" for="checkbox3">checkbox3</label>
+				<input title="This is 'checkbox6' with name 'checks1'" name="checks1" id="checkbox6" type="checkbox" style="margin-left:5px;" />
+				<label title="This is 'checkbox6' with name 'checks1'" for="checkbox6">checkbox6</label>
+				<br />
+				<input title="This is 'checkbox4' with name 'checks1'" name="checks1" id="checkbox4" type="checkbox" />
+				<label title="This is 'checkbox4' with name 'checks1'" for="checkbox4">checkbox4</label>
+				<br />
+				<br />
+				<span title="This is element which is used to set the 'options.element' of igValidator" id="customAlignElement" style="background:#f0e0e0">Element to align-error</span>
+			</td>
+			<td class="fonts">
+				Options for all validators:
+				<table class="options" style="margin-top:5px;border-collapse:collapse;" cellspacing="0" cellpadding="4">
+					<tr>
+						<td>Custom error message</td>
+						<td><input id="errorMessage" style="width:80px;" /></td>
+					</tr>
+					<tr>
+						<td><label for="onchangeFlag">Validate onchange</label></td>
+						<td><input class="validatorOptions" id="onchangeFlag" checked="checked" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="onsubmitFlag">Validate onsubmit</label></td>
+						<td><input class="validatorOptions" id="onsubmitFlag" checked="checked" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="formSubmitFlag">Validate on form.submit()</label></td>
+						<td><input class="validatorOptions" id="formSubmitFlag" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="showIcon">Show error icon</label></td>
+						<td><input class="validatorOptions" id="showIcon" checked="checked" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="animationShow">Show animation in milliseconds</label></td>
+						<td><input id="animationShow" style="width:40px" value="300" type="text" /></td>
+					</tr>
+					<tr>
+						<td><label for="animationHide">Hide animation in milliseconds</label></td>
+						<td><input id="animationHide" style="width:40px" value="300" type="text" /></td>
+					</tr>
+					<tr>
+						<td>Error label alignment</td>
+						<td>
+							<select id="alignment">
+								<option selected="selected">bottom</option>
+								<option>left</option>
+								<option>right</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td><label for="customElement">Use <span style="background:#e8e0e0">Element to align-error</span> for</label></td>
+						<td>
+							<select id="customElement">
+								<option selected="selected">-none-</option>
+								<option>select1</option>
+								<option>select2</option>
+								<option>select3</option>
+								<option>radio2</option>
+								<option>radio3</option>
+								<option>checkbox1</option>
+								<option>checkbox4</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td title="That option affects all validators and it can not be set for individual one"><label for="showAllErrorsOnSubmit" style="font-weight:bold;">Show all errors on submit</label></td>
+						<td title="That option affects all validators and it can not be set for individual one"><input id="showAllErrorsOnSubmit" type="checkbox" checked="checked" /></td>
+					</tr>
+				</table>
+				<input type="submit" value="Submit Button" style="margin-top:10px;margin-right:10px;"/>
+				<input type="button" id="formSubmit" value="Submit by form.submit()" />
+			</td>
+		</tr>
+	</table>
+	</form>
+</body>
+</html>

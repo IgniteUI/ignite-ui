@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+    
+<head>
+	<meta charset="UTF-8" />
+	<title>Ignite UI for jQuery Tile Manager - databinding</title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<script type="text/javascript" src="candidates.js"></script>
+<style type="text/css">
+    
+		body {
+			margin: 0;
+			padding: 0;
+		}
+
+		#header {
+			width: 100%;
+			height: 100%;
+			text-align: center;
+			border-bottom: 1px solid #BBB;
+			box-shadow: 0px 4px 4px #f2f2f2;
+		}
+		
+		#navigation {
+			width: 250px;
+			height: 100%;
+			float: left;
+			border-right: 1px solid #BBB;
+			background: #f2f2f2;
+		}
+		
+		img {
+			width: 150px;
+			float: left;
+			margin-right: 10px;
+		}
+
+		h1 {
+			font-size: 3em;
+			font-family: 'segoe ui', 'arial', 'myriad pro', 'sans-serif';
+			font-weight:normal;
+			color: #333;
+		}
+
+		section {
+			background: #fbfbfb;
+		}
+
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var height = $(window).height() - $('#header').outerHeight(true) - 10;
+			$('#navigation').height(height).igTree({
+				singleBranchExpand: true,
+				hotTracking: false,
+				dataSource: [
+					{text: 'Main'},
+					{text: 'Candidates', expanded: true, children: dataSource},
+					{text: 'Departments'}
+				],
+				bindings: {
+					textKey: 'text',
+					expandedKey: 'expanded',
+					childDataProperty: 'children',
+					bindings: {
+						textKey: 'name'
+					}
+				},
+				rendered: function (event, ui) {
+					var candidates = ui.owner.nodeByPath('1');
+					ui.owner.select(candidates);
+				},
+				selectionChanged: function (event, ui) {
+					var path = ui.newNodes[0].path.split('_');
+					if (path.length === 2) {
+						$('#dashboard').children(':eq(' + path[1] + ')').find('.ig-tile-expand-button').click();
+					}
+				}
+			});
+			$('#dashboard').height(height)
+				.width($(window).width() - $('#navigation').outerWidth(true) - 20)
+				.igTileManager({
+					columnWidth: 300,
+					columnHeight: 300,
+					marginLeft: 10,
+					marginTop: 10,
+					dataSource: dataSource,
+					minimizedState: '<h3>${name}</h3><img src="${picture}" title="${name}" alt="error" />',
+					maximizedState: '<h3>${name}</h3><img src="${picture}" title="${name}" alt="error" /><p>${text}</p>' +
+					'<div style="clear: both">Skills:</div>' +
+					'<ul>{{each ${skills} }}<li>${skills.description}</li>{{/each}}</ul>' +
+					'<div>LinkedIn: <a href="${linkedin}" target="_blank">http://www.linkedin.com/profile</a></div>',
+					tileFocusing: function (event, ui) {
+						$('#navigation').igTree('select', $('#navigation').igTree('nodeByPath', '1_' + ui.index));
+					},
+					tilesCollapsing: function (event, ui) {
+						$('#navigation').igTree('select', $('#navigation').igTree('nodeByPath', '1'));
+					}
+				});
+		});
+	</script>
+</head>
+
+<body>
+	<header>
+		<div id="header"><h1>Internal Hiring Suite</h1></div>
+	</header>
+	<nav><div id="navigation"></div></nav>
+	<section id="dashboard" style="position: relative;overflow:auto;float: left">
+	</section>
+</body>
+
+</html>

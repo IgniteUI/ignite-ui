@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	<title>Ignite UI for jQuery Tile Manager - basic markup sample</title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<style type="text/css">
+		h1 {
+			color: blue;
+		}
+		
+		div p {
+			color: red;
+		}
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$('#dashboard').igTileManager({
+				width: 850,
+				height: 500,
+				//columnWidth: '25%',
+				columnHeight: 200,
+				minimizedState: 'h1',
+				maximizedState: 'div',
+				//rearrangeItems: false
+            });
+			
+			$('.changeConfig').click(function() {
+				$('#dashboard').igTileManager('option', 'height', 1200);
+			});
+			
+            $(window).on('resize', function () {
+				var height = $(window).height();
+				
+				$('#dashboard').height(height);
+            });
+			
+		});
+	</script>
+	<style>
+		.changeConfig {
+			width: 70px;
+			position: relative;
+			left: 50%;
+			margin-left: -35px;
+		}
+	</style>
+</head>
+<body class="gradient">
+	<!-- <input type='button' value='click me' class='changeConfig' /> -->
+	<div id="dashboard" style="width:75%;height:600px;position:relative;top:0px;left:50%;margin-left: -37.5%">
+		<div class='tile'>
+			<h1>Minimized 1</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>
+		<div>
+			<h1>Minimized 2</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>
+		<div>
+			<h1>Minimized 3</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>		
+		<div class='tile'>
+			<h1>Minimized 4</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>
+		<div>
+			<h1>Minimized 5</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>
+		<div>
+			<h1>Minimized 6</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>
+		<div>
+			<h1>Minimized 7</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>
+		<div>
+			<h1>Minimized 8</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>
+		<div>
+			<h1>Minimized 9</h1>
+			<div><p>Maximized Content</p></div>
+			<h2>testtest</h2>
+		</div>
+	</div>
+</body>
+</html>

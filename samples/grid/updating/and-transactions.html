@@ -1,0 +1,176 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Updating, batch updating, API & Transactions (commit & rollback) </title>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../../shared/samples.css" rel="stylesheet" />
+	
+	<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+	</style>
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igGrid.Paging.Updating',
+			ready: function () {
+
+				var addRowOnServer = function (event, args) {
+					return false;
+				};
+
+				$("#grid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					primaryKey: "Code",
+					caption: "Updating and transactions",
+					columns: [
+					{ headerText: "Country Code", key: "Code", width: "100px", dataType: "string" },
+					{ headerText: "Country Name", key: "Name", width: "80px", dataType: "string" },
+					{ headerText: "Continent", key: "Continent", width: "150px", dataType: "string" },
+					{ headerText: "Region", key: "Region", width: "100px", dataType: "string" },
+					{ headerText: "Head of State", key: "HeadOfState", width: "100px", dataType: "string" },
+					{ headerText: "GNP", key: "GNP", width: "100px", dataType: "number" },
+					{ headerText: "Population", key: "Population", width: "100px", dataType: "number" },
+					{ headerText: "LifeExpectancy", key: "LifeExpectancy", width: "100px", dataType: "number" },
+				],
+					dataSource: '/api/world/countries',
+					rowTemplate: "<tr><td>${Code}</td><td>${Name}</td><td>${Continent}</td><td>${Region}</td><td><b>President</b>: ${HeadOfState}</td><td>${GNP}</td><td>${Population}</td><td>${LifeExpectancy}</td></tr>",
+					scrollbars: true,
+					height: '400px',
+					//width: '400px',
+					responseDataKey: 'records',
+					tabIndex: 1,
+					rowAdding: addRowOnServer,
+					features: [
+					{
+						name: 'Paging',
+						pageSizeUrlKey: 'psize',
+						pageIndexUrlKey: 'page',
+						pageIndexChanging: function (event, ui) { },
+						pageSizeDropDownLocation: 'above',
+						recordCountKey: 'totalCount',
+						pageSize: 100
+					},
+					{
+						name: 'Updating',
+						columnSettings: [
+								{ columnKey: "0", validation: true, options: { required: true} },
+								{ columnKey: "1", readOnly: true },
+								{ columnKey: "3", validation: true, options: { required: true} }
+							]
+					}
+				]
+				});
+
+				$('#getCellText').bind({
+					click: function () {
+						alert($('#grid1').igGrid('getCellText', 5, "HeadOfState"));
+					}
+				});
+
+				$('#getCellValue').bind({
+					click: function () {
+						alert($('#grid1').igGrid('getCellValue', 5, "HeadOfState"));
+					}
+				});
+
+				$('#getCellTextKey').bind({
+					click: function () {
+						alert($('#grid1').igGrid('getCellText', "AFG", "HeadOfState"));
+					}
+				});
+
+				$('#getCellValueKey').bind({
+					click: function () {
+						alert($('#grid1').igGrid('getCellValue', "AFG", "HeadOfState"));
+					}
+				});
+
+				$('#printLog').bind({
+					click: function () {
+						alert($('#grid1').data('igGrid').dataSource.transactionsAsString());
+					}
+				});
+
+				$('#setCellValue').bind({
+					click: function () {
+						$('#grid1').igGrid('setCellValue', 'BGR', 'HeadOfState', 'Djamaika', null, false);
+						//$('#grid1').igGrid('commit');
+					}
+				});
+				$('#updateRow').bind({
+					click: function () {
+						$('#grid1').igGrid('updateRow', 'BGR', { 'Name': 'Absurdistan', 'HeadOfState': 'Some President' }, null, false);
+						//$('#grid1').igGrid('commit');
+					}
+				});
+
+				$('#commitAll').bind({
+					click: function () {
+						$('#grid1').igGrid('commit');
+					}
+				});
+
+				$('#rollbackAll').bind({
+					click: function () {
+						$('#grid1').igGrid('rollback', 'BGR', true);
+					}
+				});
+
+				$('#checkDS').bind({
+					click: function () {
+						var ds = $('#grid1').data('igGrid').dataSource;
+						debugger;
+					}
+				});
+
+				$('#addRow').bind({
+					click: function () {
+						$('#grid1').igGrid('addRow', { 'Code': 'ABC', 'Name': 'Absurdistan', 'HeadOfState': 'Some President' }, false);
+						$('#grid1').igGrid('commit');
+					}
+				});
+
+				$('#deleteRow').bind({
+					click: function () {
+						$('#grid1').igGrid('deleteRow', "AFG", false);
+						$('#grid1').igGrid('commit');
+					}
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+<input id="getCellText" type="button" value="getCellText (5, HeadOfState)"/>
+<input id="getCellValue" type="button" value="getCellValue (5, HeadOfState)"/>
+
+<input id="getCellTextKey" type="button" value="getCellText (AFG, HeadOfState)"/>
+<input id="getCellValueKey" type="button" value="getCellValue (AFG, HeadOfState)"/>
+<p><input id="printLog" type="button" value="Print accumulated transaction log"/></p>
+
+<p><input id="setCellValue" type="button" value="setCellValue (BGR, HeadOfState) - by primary key"/></p>
+<p><input id="updateRow" type="button" value="updateRow (BGR) - by primary key"/></p>
+
+<p><input id="commitAll" type="button" value="Commit Transactions to data source"/></p>
+<p><input id="rollbackAll" type="button" value="Rollback Transactions to data source"/></p>
+<p><input id="checkDS" type="button" value="check data source"/></p>
+
+<p><input id="addRow" type="button" value="Add new row"/></p>
+<p><input id="deleteRow" type="button" value="Delete Row with key=AFG"/></p>
+
+<br> Remote Paging:
+<br> <table id="grid1"></table>
+
+</body>
+</html>
+

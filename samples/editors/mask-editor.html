@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+
+
+	<script type="text/javascript" src="/ig/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	
+	
+	
+	<style>
+	.a {
+		float:right;
+		width: 50px;
+		background-color:#ff3030;
+		height: 50px;
+		}
+	.b {
+		height: 50px;
+		width: auto;
+		background-color: #3030ff;
+	} 
+	</style>
+	
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var listData = []
+			for (var i = 1; i < 30; i ++ ) {
+				listData.push("item" + i);
+			}
+
+			$("#listEditor").igTextEditor({
+					buttonType: "dropdown,spin,clear",
+					width: 400,
+					//mode: "disabled",
+					placeHolder: "Please Enter Text",
+					listItems: ["item1", "item2"]
+				});
+			$('#divEditor').igMaskEditor({
+				width: "380",
+				//buttonType: "dropdown",
+				//listItems: listData,
+				//mode: "disabled",
+				inputName: "firstName",
+				selectionOnFocus: "selectAll",
+				placeHolder: "Enter Val",
+				inputMask: 'NMK\\AOIU\\CY0FC9\\A&:C\\A\\L\\a\\9C',
+				//value: '',
+
+			});
+			$('#rawTextEditor').igMaskEditor({
+				width: "380",
+				//buttonType: "dropdown",
+				//listItems: listData,
+				//mode: "disabled",
+				dataMode: "rawText",
+				inputName: "firstName",
+				selectionOnFocus: "atStart",
+				placeHolder: "Enter Val",
+				emptyChar: "%",
+				inputMask: 'NMK\\AOIU\\CY0FC9\\A&:C\\A\\L\\a\\9C',
+				value: '',
+
+			});
+			$('#rawTextWithRequiredPromptsEditor').igMaskEditor({
+				width: "380",
+				//buttonType: "dropdown",
+				//listItems: listData,
+				//mode: "disabled",
+				dataMode: "rawTextWithRequiredPrompts",
+				inputName: "firstName",
+				selectionOnFocus: "atEnd",
+				placeHolder: "Enter Val",
+				inputMask: 'NMK\\AOIU\\CY0FC9\\A&:C\\A\\L\\a\\9C',
+				value: '',
+
+			});
+			$('#rawTextWithAllPromptsEditor').igMaskEditor({
+				width: "380",
+				//buttonType: "dropdown",
+				//listItems: listData,
+				//mode: "disabled",
+				dataMode: "rawTextWithAllPrompts",
+				inputName: "rawTextWithAllPrompts",
+				selectionOnFocus: "browserDefault",
+				placeHolder: "Enter Val",
+				inputMask: 'NMK\\AOIU\\CY0FC9\\A&:C\\A\\L\\a\\9C',
+				value: '',
+
+			});
+			$('#rawTextWithLiteralsEditor').igMaskEditor({
+				width: "380",
+				//buttonType: "dropdown",
+				//listItems: listData,
+				//mode: "disabled",
+				dataMode: "rawTextWithLiterals",
+				inputName: "rawTextWithLiterals",
+				selectionOnFocus: "selectAll",
+				placeHolder: "Enter Val",
+				inputMask: 'NMK\\AOIU\\CY0FC9\\A&:C\\A\\L\\a\\9C',
+				value: '',
+
+			});
+			$('#rawTextWithRequiredPromptsAndLiteralsEditor').igMaskEditor({
+				width: "380",
+				//buttonType: "dropdown",
+				//listItems: listData,
+				//mode: "disabled",
+				dataMode: "rawTextWithRequiredPromptsAndLiterals",
+				inputName: "firstName",
+				selectionOnFocus: "selectAll",
+				placeHolder: "Enter Val",
+				inputMask: 'NMK\\AOIU\\CY0FC9\\A&:C\\A\\L\\a\\9C',
+				value: '',
+
+			});
+			
+			
+			//List should not be rendered.
+			$('#maskeditorList').igMaskEditor({
+				width: "380",
+				buttonType: "dropdown,spin,clear",
+				listItems: listData,
+				
+				dataMode: "rawTextWithRequiredPromptsAndLiterals",
+				inputName: "firstName",
+				selectionOnFocus: "selectAll",
+				placeHolder: "Enter Val",
+				inputMask: 'NMK\\AOIU\\CY0FC9\\A&:C\\A\\L\\a\\9C',
+				value: '',
+
+			});
+			
+			//ToLower
+			$('#maskeditorToLower').igMaskEditor({
+				width: "380",
+				buttonType: "dropdown,spin,clear",
+				listItems: listData,
+				//mode: "disabled",
+				dataMode: "rawTextWithRequiredPromptsAndLiterals",
+				inputName: "firstName",
+				selectionOnFocus: "selectAll",
+				placeHolder: "Enter Val",
+				//inputMask: '\\C<><>C<CCC',
+				inputMask: 'C<CC\\<C\\zC\\>CCCCC<CCC>CCCCC>CC',
+				value: 'ABCDEFGHIJKLM',
+
+			});
+			
+			//toUpper 
+			$('#userMask1').igMaskEditor({
+				width: "380",
+				
+				
+				//mode: "disabled",
+				dataMode: "rawTextWithRequiredPromptsAndLiterals",
+				inputName: "user1",
+				selectionOnFocus: "selectAll",
+				placeHolder: "(555) 777-7777",
+				inputMask: '(999) 999-9999',
+				value: '',
+
+			});
+			$('#userMask2').igMaskEditor({
+				width: "380",
+				buttonType: "clear",
+				dataMode: "rawTextWithRequiredPromptsAndLiterals",
+				inputName: "user2",
+				selectionOnFocus: "selectAll",
+				placeHolder: "(555) 777-7777",
+				inputMask: '(999) 999-9999',
+				value: '',
+
+			});
+			$('#requiredMaskEditor').igMaskEditor({
+				width: "380",
+				buttonType: "clear",
+				dataMode: "rawTextWithRequiredPromptsAndLiterals",
+				inputName: "user2",
+				selectionOnFocus: "selectAll",
+				placeHolder: "(555) 777-7777",
+				inputMask: '(009) 999-9999',
+				value: '',
+				validatorOptions: {
+					required: true
+				}
+
+			});
+			$('#requiredMaskEditor1').igMaskEditor({
+				width: "380",
+				buttonType: "clear",
+				dataMode: "rawTextWithRequiredPromptsAndLiterals",
+				inputName: "user4",
+				selectionOnFocus: "selectAll",
+				inputMask: 'CCCCCC',
+				value: '',
+				validatorOptions: {
+					required: true
+				}
+
+			});
+			$('#maskeditorToUpper').igTextEditor({
+				listItems: listData, 
+				buttonType: "spin,clear,dropdown", 
+				readOnly: true,
+				//dropDownOnReadOnly: true
+			});
+			
+			
+			rawTextWithRequiredPromptsAndLiteralsEditor
+			$("#getValues").click(function () {
+				var result = ""; 
+				result += "allTextEidtor: ";
+				result += $('#divEditor').igMaskEditor("value");
+				result += "<br />";
+				
+				result += "rawTextEditor: ";
+				result += $('#rawTextEditor').igMaskEditor("value");
+				result += "<br />";
+				
+				result += "rawTextWithRequiredPromptsEditor: ";
+				result += $('#rawTextWithRequiredPromptsEditor').igMaskEditor("value");
+				result += "<br />";
+				
+				result += "rawTextWithAllPromptsEditor: ";
+				result += $('#rawTextWithAllPromptsEditor').igMaskEditor("value");
+				result += "<br />";
+				
+				result += "rawTextWithLiteralsEditor: ";
+				result += $('#rawTextWithLiteralsEditor').igMaskEditor("value");
+				result += "<br />";
+				
+				result += "rawTextWithRequiredPromptsAndLiteralsEditor: ";
+				result += $('#rawTextWithRequiredPromptsAndLiteralsEditor').igMaskEditor("value");
+				result += "<br />";
+				
+				$("#valuesContainer").empty();
+				$("#valuesContainer").append(result);
+			});
+			$("form").submit(function (event) {
+				//console.log($(this).serialize());
+				//event.stopPropagation();
+				//event.preventDefault();
+				//return;
+			});
+		});
+	</script>
+</head>
+<body>
+	<form  id="registerSubmit" method="post">
+	<span>Required mask editor: <br /> allText</span>
+	<br />
+	<div id="requiredMaskEditor">
+	</div>
+		<br />
+		<br />
+		<input type="text" id="requiredMaskEditor1" />
+		
+		<br />
+		<input type="text" />
+		<br />
+	<span>Div Editor Mask: NMK\\AOIU\\CY0TGFC9\\A&:C\\A\\L\\a\\9C<br/> allText</span>
+	<br />
+	<div id="divEditor">
+	</div>
+	<br	/>
+	<span>Mask: NMK\\AOIU\\CY0TGFC9\\A&:C\\A\\L\\a\\9C <br/> rawText</span>
+	<br />
+	<div id="rawTextEditor" ></div>
+	<br />
+	<br	/>
+	<span>Mask: NMK\\AOIU\\CY0TGFC9\\A&:C\\A\\L\\a\\9C <br/> rawTextWithRequiredPrompts</span>
+	<br />
+	<div id="rawTextWithRequiredPromptsEditor" ></div>
+	<br />
+	
+	<br	/>
+	<span>Mask: NMK\\AOIU\\CY0TGFC9\\A&:C\\A\\L\\a\\9C <br/> rawTextWithAllPrompts</span>
+	<br />
+	<div id="rawTextWithAllPromptsEditor" ></div>
+	<br />
+	
+	<br	/>
+	<span>Mask: NMK\\AOIU\\CY0TGFC9\\A&:C\\A\\L\\a\\9C <br/> rawTextWithLiterals</span>
+	<br />
+	<div id="rawTextWithLiteralsEditor" ></div>
+	<br />
+		<br	/>
+	<span>Mask: NMK\\AOIU\\CY0TGFC9\\A&:C\\A\\L\\a\\9C <br/> rawTextWithRequiredPromptsAndLiterals</span>
+	<br />
+	<div id="rawTextWithRequiredPromptsAndLiteralsEditor" ></div>
+	<br />
+	<input type="button" value="GetValues" id="getValues" />
+	
+	<br/>
+	<span>Values:</span>
+	<br/>
+	<div id="valuesContainer"></div>
+	<br />
+	<br />
+	<br />
+	<br />
+	
+	<!--
+	<input id="readonlyManipulator" type="checkbox" value="ReadOnly" /><label>ReadOnly</label>
+	<input id="disabledManipulator" type="checkbox" value="Disabled" /><label>disabled</label>-->
+	<input type='submit' value="Submit" /> 
+	</form>
+	<br />
+	<br />
+	<span>(555) 777-7777</span>
+	<br />
+	<div id='userMask1'>
+	</div>
+	<br />
+	<br />
+	<span>(555) 777-7777</span>
+	<br />
+	<div id='userMask2'>
+	</div>
+	<br />
+	<br /><br />
+	<span>Toupper</span>
+	<br />
+	<div id='maskeditorToUpper'>
+	</div>
+	<br />
+	<br />
+	<br /><br />
+	<br />
+	<br />
+	<span>List Orientation- Bottom</span>
+	<br />
+	<div id='textEditorListOrientationBottom'>
+	</div>
+	<br />
+	<br />
+	<br />
+	<br /><br />
+	<br />
+	<br />
+	<span>List Orientation- Top</span>
+	<br />
+	<div id='textEditorListOrientationTop'>
+	</div>
+	<br />
+	<br />
+	<br />
+	<br /><br />
+	<br />
+
+	<br />
+	<span>List Orientation- Auto</span>
+	<br />
+	<input type="text"  id='textEditorListOrientationAuto1' />
+	
+	<br />
+	<br />
+	<span>maxLength 6</span>
+	<br />
+	<br /><br />
+	<input type="text" id="maxLengthEditor" />
+	<br />
+	<br />
+	<br />
+</body>
+</html>

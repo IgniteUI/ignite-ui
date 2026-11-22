@@ -4,18 +4,18 @@
     <title>Area Series</title>
     <meta http-equiv="X-UA-Compatible" content="IE=9" >
 
-    <link href="ui-lightness/jquery-ui-1.8.14.custom.css" rel="stylesheet" type="text/css" />
+    <link href="/lib/jquery-ui/themes/base/jquery-ui.css" rel="stylesheet" type="text/css" />
 
-	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
-	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
 	
-	<script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
 	
     <script type="text/javascript">
     	$.ig.loader({
-    		scriptPath: 'http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/',
-    		cssPath: 'http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/css/',
-    		resources: 'igDataChart.Scatter',
+    		scriptPath: '/ig/js/',
+    		cssPath: '/ig/css/',
+    		resources: 'igDataChart.Scatter,igChartLegend',
     		ready: function () {
 
     			var tooltip = $("#tooltip");

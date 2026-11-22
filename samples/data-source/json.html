@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Data Source - binding to various types of JSON data </title> 
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<link href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	<script src="/ig/js/infragistics.core.js"></script>
+	<link type="text/css" href="../shared/samples.css" rel="stylesheet" />
+
+	<script type="text/javascript">
+
+		// generate some test JSON data
+		(function ($) {
+		
+			//var ds1 = $.fn.igDataSource({type:$.fn.igDataSource.TYPE_LOCAL, dataSource:["apples", "broccoli", "cherries"]});
+			var ds = new $.ig.DataSource();
+			//var parser = new IgTypeParser();
+			
+			var schema = new $.ig.DataSchema({});
+			
+		}(jQuery));
+	</script>
+</head>
+<body>
+
+<div id="div1"></div>
+
+<table id="table1"></table>
+
+
+</body>
+
+</html>

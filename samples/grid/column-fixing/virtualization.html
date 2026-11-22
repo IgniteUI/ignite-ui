@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Column Fixing</title>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<!--CSS Debug-->
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css"
+		rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	<link type="text/css" href="/lib/jquery-ui/themes/base/datepicker.css"
+		rel="stylesheet" />
+	<!--EN Localization-->
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<!--/EN Localization-->
+	<!--JS Debug-->
+    
+	<script type="text/javascript">
+		function generateDataSource() {
+			var namedData = [], unitsInStock, j = 0;
+			for (var i = 0; i < 100; i++) {
+				unitsInStock = 'unitsInStock (' + i + ')' + j;
+				if (i % 3 === 0) {
+					j++;
+				}
+				namedData.push(
+					{
+						"ProductID": i,
+						"UnitsInStock": unitsInStock,
+						"ProductDescription": "beer" + i + ((i % 2 === 0) ? "<br /> a" : ""),
+						"ProductDescription2": "test" + i + ((i % 3 === 0) ? "<br /> b" : ""),
+						"UnitPrice": "$ " + i,
+						"Office": "IG Bulgaria " + i,
+						"Seller": "Krisi" + i,
+						"Country": "BG" + i,
+						"City": "Sofia" + i,
+						"Address": "kv. Vitosha" + i,
+						"Manager": "Didka" + i,
+						"Floor": i,
+						"Salary": i,
+						"Gender": "Male" + i,
+						"Language": "Bulgarian " + i,
+						"EmployeeManager": "Ivan" + i,
+						"Department": "Engeneering " + i,
+						"Team": "ASP.NET/jQuery QE" + i,
+						"FeatureCrew": "jQ Grid" + i,
+						"Position": "QE" + i,
+						"PositionLevel": "Intern" + i,
+						"BirthDate": new Date(1110677202000) + i,
+						"IsActive": (i % 2 === 0)
+					}
+				);
+			}
+			return namedData;
+		}
+		$(function () {
+			var startDate, startDateUnfixing
+				dataSource = generateDataSource();
+			//return;
+            var cols = [
+                { headerText: "Units in Stock", key: "UnitsInStock", dataType: "string", width: "320px" },
+                { headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+                { headerText: "ProductID", key: "ProductID", dataType: "number", width: "120px" },
+                { headerText: "Country", key: "Country", dataType: "string", width: "150px" },
+                { headerText: "City", key: "City", dataType: "string", width: "150px" }
+            ];
+            
+            $("#grid1").igGrid({
+            	width: "700px",
+            	height: "600px",
+            	avgRowHeight: 40,
+            	autoCommit: true,
+            	primaryKey: "ProductID",
+            	rowVirtualization: true,
+            	virtualizationMode: "fixed",
+            	columns: cols,
+            	autoGenerateColumns: false,
+            	dataSource: dataSource,
+            	features: [
+					{
+						name: 'ColumnFixing',
+						//fixingDirection: 'right',
+						columnFixing: function (ev, data) {
+							startDate = new Date().getTime();
+						},
+						columnFixed: function (ev, data) {
+							$('#info').text(new Date().getTime() - startDate + ' (column fixing)');
+						},
+						columnUnfixing: function (ev, data) {
+							startDateUnfixing = new Date().getTime();
+						},
+						columnUnfixed: function (ev, data) {
+							$('#info').text(new Date().getTime() - startDateUnfixing + ' (column UNfixing)');
+						}
+					},
+                    {
+                    	//name: "ColumnMoving"
+                    },
+                    {
+                    	//name: "CellMerging",
+                    	mode: 'visual',
+                    	initialState: "merged"
+                    },
+					{
+						name: 'Filtering',
+						type: 'local'
+						//,mode: "advanced"
+					},
+                    {
+                    	name: 'Resizing',
+                    	//deferredResizing: true, 
+                    	columnSettings: [
+                            { headerText: "Country Code", columnKey: "Code", allowResizing: false },
+                            { headerText: "Country Name", columnKey: "Name", allowResizing: false },
+                            { headerText: "Country Name", columnKey: "Continent", allowResizing: false }
+                    	]
+                    },
+                    {
+                    	name: "Tooltips",
+
+                    	visibility: "always",
+                    	showDelay: 10,
+                    	hideDelay: 50
+                    },
+                    {
+                    	name: 'Updating'
+                    },
+                    {
+                    	name: 'Sorting'
+                    },
+                    {
+                    	name: 'Hiding'
+                    },
+                    {
+                    	name: 'Selection',
+                    	mouseDragSelect: true,
+                    	multipleSelection: true,
+                    	mode: 'cell'
+                    },
+                    {
+                    	//name: 'ColumnMoving'
+                    },
+                    {
+                    	//name: 'Summaries',
+                    	compactRenderingMode: true
+                    },
+                    {
+                    	//name: 'MultiColumnHeaders'
+                    },
+                     {
+                     	//name: 'Paging',
+                     	enabled: true,
+                     	recordCountKey: 'totalCount',
+                     	pageSizeUrlKey: 'psize',
+                     	pageIndexUrlKey: 'page',
+                     	//type: "remote",
+                     	pageSizeList: [5, 10, 25, 50, 75, 100, 200, 500],
+                     	pageSize: 5
+                     }
+            	]
+            });
+            
+		});
+
+	</script>
+</head>
+<body>
+	<style>
+		.ui-iggrid-fixcolumn-headerbuttoncontainer
+		{
+			float: left;
+		}
+		.ui-iggrid-fixedcontainer-left {
+			border-right: solid 2px red !important;
+		}
+		.ui-iggrid-fixedcontainer-right {
+			border-left: solid 2px red !important;
+		}
+	</style>
+
+    <h1>Column Fixing with row virtualization - fixed</h1>
+	<table id="grid1">
+	</table>
+</body>
+</html>

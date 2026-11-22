@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Basic example </title> 
+	<link type="text/css" href="/lib/jquery-ui/themes/base/base.css" rel="stylesheet" />
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+
+
+
+	<script type="text/javascript">
+		var i = -1, gridData = [], state = ['NJ', 'NY', 'CA'], city = ['Trenton', 'Newark', 'Monroe', 'Cranberry', 'Albany', 'Buffalo', 'Rome', 'New York', 'Los Angeles', 'San Diego', 'San Jose'];
+		while (i++ < 20) {
+			gridData[i] = {
+				ID: i,
+				State: state[i * 11 % 3],
+				City: city[(i * 11 % 3) * 4 + i % 4],
+				Title: 't' + i % 5 + ', ' + 't' + (i * 11 + 1) % 5,
+				Price: (i === 3) ? null : Math.pow((6 - i % 4), 7) * 1.25 + i
+			};
+		}
+		var stateDS = [
+			{ val: 0, txt: 'NJ' },
+			{ val: 0, txt: 'NY' },
+			{ val: 0, txt: 'CA' }
+		];
+		var cityDS = {
+			NJ: [
+				{ val: 0, txt: city[0] },
+				{ val: 1, txt: city[1] },
+				{ val: 2, txt: city[2] },
+				{ val: 3, txt: city[3] }
+			],
+			NY: [
+				{ val: 0, txt: city[4] },
+				{ val: 1, txt: city[5] },
+				{ val: 3, txt: city[6] },
+				{ val: 3, txt: city[7] }
+			],
+			CA: [
+				{ val: 1, txt: city[8] },
+				{ val: 2, txt: city[9] },
+				{ val: 3, txt: city[10] }
+			]
+		};
+		$(function() {
+			$('#grid1').igGrid({
+				virtualization: false,
+				autoGenerateColumns: false,
+				width: 480,
+				primaryKey: 'ID',
+				columns: [ {
+						headerText: 'ID', key: 'ID', width: '100px', dataType: 'number'
+					}, {
+					    headerText: 'City', key: 'City', width: '120px'
+					}, {
+					    headerText: 'State', key: 'State', width: '70px'
+					}, {
+					    headerText: 'Title', key: 'Title', width: '120px'
+					}, {
+					    headerText: 'Price', key: 'Price', width: '150px', dataType: 'number', format: 'currency'
+					}
+				],
+				dataSource: gridData,
+				height: '300px',
+				tabIndex: 1,
+				autoCommit: true,
+				features: [{
+					columnSettings: [{
+						columnKey: 'State',
+						editorType: 'combo',
+						editorOptions: {
+							mode: 'dropdown',
+							id: 'comboStateID',
+							valueKey: 'txt',
+							textKey: 'txt',
+							dataSource: stateDS
+						}
+					}, {
+						columnKey: 'City',
+						editorType: 'combo',
+						editorOptions: {
+							mode: 'dropdown',
+							valueKey: 'txt',
+							textKey: 'txt',
+							parentCombo: 'comboStateID',
+							cascadingDataSources: cityDS
+						}
+					}],
+					name: 'Updating'
+				}]
+			});
+		});
+var _once, _bugE;
+function _bug(v) {
+	if (!_bugE) {
+		_bugE = document.createElement('DIV');
+		document.body.insertBefore(_bugE, document.body.firstChild);
+		var s = _bugE.style;
+		s.position = 'absolute';
+		s.background = 'yellow';
+		s.zIndex = 10000;
+		s.left = s.top = '0px';
+		s.border = '1px dotted red';
+		s.fontSize = '12px';
+		s.fontFamily = 'courier';
+		s.left = '500px';
+		s.top = '0px';
+	}
+	_bugE.innerHTML += v + '<br />';
+}
+	</script>
+</head>
+
+<body>
+	<table id="grid1"></table>
+</body>
+</html>

@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+</head>
+<body>
+	<select id="combo">
+	  <optgroup>
+		<option value="volvo">Volvo</option>
+		<option value="saab">Saab</option>
+	  </optgroup>
+	  <optgroup label="German Cars">
+		<option value="mercedes">Mercedes</option>
+		<option value="audi">Audi</option>
+	  </optgroup>
+		<option value="mercedes">Mercedes2</option>
+		<option value="audi">Audi2</option>
+	</select>
+</body>
+<script type="text/javascript">
+	$('#combo').igCombo({
+		width: 200
+	});
+</script>
+</html>

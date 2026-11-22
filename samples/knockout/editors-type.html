@@ -1,0 +1,491 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>KO Editors Sample</title>
+	<!-- 	<script type="text/javascript" src="http://code.jquery.com/jquery-1.7.1.min.js"></script> -->
+	    <script src="/lib/jquery/jquery.js" type="text/javascript"></script>   
+	<script src="/lib/jquery-ui/jquery-ui.js"></script>  
+    <!-- <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.16/jquery-ui.min.js"></script> -->
+
+    <link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+    <link type="text/css" href="/lib/jquery-ui/themes/base/datepicker.css" rel="stylesheet" />
+ 
+	<!--EN Localization-->	
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	
+
+	<!--/EN Localization-->
+	
+	<!--JS Debug-->
+    
+    
+    
+	
+
+
+	<script type='text/javascript' src='external/knockout-latest.debug.js'></script>
+	<script type="text/javascript" src="external/knockout.mapping-latest.debug.js"></script> 
+	<script type="text/javascript" src="external/date.format.js"></script> 
+
+	
+	<script type="text/javascript" src="/ig/js/extensions/infragistics.ui.editors.knockout-extensions.js"></script>
+	
+  <style type="text/css">
+  body {
+   font-size: 12px;
+  }
+ </style>
+ <script type="text/javascript">
+		
+     $(document).ready(function () {
+		function viewModel() {
+			nonObservable = "Non Observable Value";
+			nonObservableNumber = 120;
+			nonObservableMaskValue = "22gg4r";
+			this.maskValue1 = ko.observable(8536);
+			this.maskValue2 = ko.observable("8a6d");
+			this.number = ko.observable(25);
+			this.number2 = ko.observable(388);			
+			this.currencyNumber = ko.observable(75);
+			this.currencyNumber2 = ko.observable(257);
+			this.percentNumber = ko.observable(23);
+			this.percentNumber2 = ko.observable(53);
+			this.value1 = ko.observable("default value 1");
+			this.value2 = ko.observable("default value 2");
+			this.textValue1 = ko.observable("text value 1");
+			this.textValue2 = ko.observable("text value 2");
+			this.textMultiLineValue1 = ko.observable("Multi\n Line");
+			this.dateValue1 = ko.observable(dateFormat(new Date(), "mm/dd/yyyy"));
+			this.dateValue2 = ko.observable(new Date("12/12/2012"));
+			this.dateValue3 = ko.observable(dateFormat(new Date(), "mm/dd/yyyy"));
+			this.dateValue4 = ko.observable(new Date("22/12/2012"));
+			setDefaultNumber = function() {
+				this.number(27);  
+				this.number2(275);  
+			}
+			setDefaultText = function () {
+				this.textValue1("text value 1");
+				this.textValue2("text value 2");
+				this.textMultiLineValue1("Multi\n Line");
+			}
+			setDefaultValue = function () {
+				this.value1("default value 1");
+				this.value2("default value 2");
+			}
+			setDefaultDatePickerValues = function() {
+				this.dateValue1(dateFormat(new Date(), "mm/dd/yyyy"));
+				this.dateValue2(new Date("12/12/2012"));
+			}
+			setDefaultDateEditorValues = function() {
+				this.dateValue3(dateFormat(new Date(), "mm/dd/yyyy"));
+				this.dateValue4(new Date("12/22/2012"));
+			}
+			setDefaultCurrencytEditorValues = function () {
+				this.currencyNumber(45);
+				this.currencyNumber2(317);				
+			}
+			setDefaultPercentEditorValues = function () {
+				this.percentNumber(25);
+				this.percentNumber2(78);				
+			}	
+			setDefaultMaskEditorValues = function () {
+				this.maskValue1(2575);
+				this.maskValue2("7d8g");				
+			}
+		};
+		try {
+			model = new viewModel();
+			ko.applyBindings(model);
+		} catch(e) {
+			alert(e.message);
+		}
+		$("#darjavenDatePicker").datepicker();
+		$("#darjavenDatePicker2").datepicker();
+
+		
+		$("#darjavenDatePicker21").datepicker();
+		$("#darjavenDatePicker22").datepicker();
+		$("#PickMe").datepicker
+
+     });
+</script>
+<style type="text/css">
+	.controlDiv {
+		width: 230px;
+		float: left;
+	}
+</style>
+</head>
+<body>
+<div>
+<div class="controlDiv">
+<h2>DateEditor</h2>
+	<input id="PickMe" type="text" />
+	<label><b>default updateMode</b></label>
+	<br />
+	<label>Bound to dateValue1 (type date)</label>
+	<br />
+	<input id="editor5" 
+		data-bind="igEditor: {
+			value: dateValue1,
+			width: '160px',
+			type: 'date'
+		}">
+	</input>
+	<br />
+	<input data-bind="value: dateValue1"></input>
+	<br />
+
+	<span data-bind="text: dateValue1"></span>
+	<br />
+	
+	<label>Bound to dateValue2 (type date)</label>
+	<input id="editor1" 
+		data-bind="igEditor: {
+			value: dateValue2,
+			type: 2,
+			width: '150px'
+		}">
+	</input>
+	<br />
+	<br />
+	<input data-bind="value: dateValue2"></input>
+	<br />
+	<span data-bind="text: dateValue2"></span>
+	<br />
+	<!-- <input id="editor3" 
+		data-bind="igEditor: {
+			value: value2,
+			width: '160px'
+		}">
+	</input>
+	<br />
+	
+	<br />
+	<input id="editor3" 
+		data-bind="igEditor: {
+			value: value2,
+			width: '160px'
+		}">
+	</input>
+	<br />
+		<input id="editor45" 
+			data-bind="igEditor: {
+				value: value2,
+				width: '160px',
+				listItems : [
+					'red',
+					'blue',
+					'yellow'
+				],
+				button: 'dropdown'
+			}">
+	</input>
+	<br />
+	<br />
+	<br />
+	<br />
+	<label><b>Immediate updateMode</b></label>
+	<br />
+	<input id="editor4" 
+		data-bind="igEditor: {
+			value: value1,
+			width: '160px',
+			updateMode: 'immediate'
+		}">
+	</input>
+	<br />
+	<input id="editor223" 
+		data-bind="igEditor: {
+			value: value1,
+			width: '160px',
+			updateMode: 'immediate'
+		}">
+	<br />
+	<span data-bind="text: value1"></span>
+	<br />
+	<label><b>List Items</b></label>
+	<br />
+		<input id="editor45" 
+			data-bind="igEditor: {
+				value: value1,
+				width: '160px',
+				updateMode: 'immediate',
+				listItems : [
+					'red',
+					'blue',
+					'yellow'
+				],
+				button: 'dropdown'
+			}">
+	</input>
+	<br />
+	<br />
+	<label><b>Non Observable</b></label>
+	<br />
+	<input id="editor5" 
+		data-bind="igEditor: {
+			value: nonObservable,
+			width: '160px'
+		}">
+	</input>
+
+	<br />
+		<input  type="button" value="Res et Editors Values" data-bind="click: setDefaultValue"></input>-->
+</div>
+<div class="controlDiv">
+<h2>Date Picker</h2>
+
+<label><b>dateValue3</b></label>
+<br />
+<input id="sdfasdfasfsa" 
+	data-bind="igEditor: {
+		value: dateValue3,
+		type: 'datepicker',
+		width: '160px'
+	}">
+</input>
+<br />
+<input data-bind="value: dateValue3"></input>
+<br />
+
+<span data-bind="text: dateValue3"></span>
+<br />
+<input id="editoradswfrgbsdfg1" 
+	data-bind="igEditor: {
+		value: dateValue4,
+		type: 3,
+		width: '150px'
+	}">
+</input>
+<br />
+<br />
+<input data-bind="value: dateValue4"></input>
+<br />
+<span data-bind="text: dateValue4"></span>
+<br />
+<!-- <input id="editor3" 
+	data-bind="igTextEditor: {
+		value: textValue2,
+		width: '160px'
+	}">
+</input>
+<br />
+<span data-bind="text: textValue2"></span>
+<br />
+<br />
+<input id="editor4" 
+	data-bind="igTextEditor: {
+		value: textValue2,
+		listItems : [
+			'red',
+			'blue',
+			'yellow'
+		],
+		button: 'dropdown',
+		width: '160px',
+		updateMode: 'onChange'
+	}">
+</input>
+<br />
+<input id="editor3" 
+	data-bind="igTextEditor: {
+		value: textValue2,
+		width: '160px'
+	}">
+</input>
+<br />
+<br />
+<label><b>MultiLine</b></label>
+<br />
+<textarea id="editor333" rows="4" data-bind="value: textMultiLineValue1"> </textarea>
+<br />
+<textarea id="editor3" rows="4"
+	data-bind="igTextEditor: {
+		value: textMultiLineValue1,
+		width: '160px',
+		textMode : 'multiline'
+	}">
+</textarea>
+<br />
+<span data-bind="text: textMultiLineValue1"></span>
+<br />
+<br />
+<label><b>Immediate updateMode</b></label>
+<br />
+<input id="editor4" 
+	data-bind="igTextEditor: {
+		value: textValue1,
+		width: '160px',
+		updateMode: 'immediate'
+	}">
+</input>
+<br />
+<input id="editor4" 
+	data-bind="igTextEditor: {
+		value: textValue1,
+		listItems : [
+			'red',
+			'blue',
+			'yellow'
+		],
+		button: 'dropdown',
+		width: '160px',
+		updateMode: 'immediate'
+	}">
+</input>
+
+<br />
+	<input  type="button" value="Reset TextEditor Values" data-bind="click: setDefaultText"></input> -->
+</div>
+
+<div class="controlDiv">
+<h2>Percent Editor</h2>
+	
+	<br />
+	<label>Percent Editor</label>
+	<br />
+	<input id="dfgasd"
+		data-bind="igEditor: {
+			value: percentNumber,
+			displayFactor: 1,
+			type: 'percent',
+			width: '160px'
+		}">
+	</input>
+	<br />
+	<input type="text" data-bind="value: percentNumber" style="width: 160px;"></input>
+	<br />
+	<span data-bind="text: percentNumber" ></span>
+	<br/>
+	
+	
+	<input id="esdfsdfaghsfghdgfjdadfv" 
+		data-bind="igEditor: {
+			value: percentNumber2,
+			displayFactor: 1,
+			type: 6,
+			width: '160px'
+		}">
+	</input>
+	
+	<div id="divInputDateEditor" data-bind="text: percentNumber2" style="width: 160px;"></div>
+	<span data-bind="text: percentNumber2" ></span>
+	
+
+</div>
+
+<div class="controlDiv">
+<h2>Numeric Editors</h2>
+
+	<br />
+	<br />
+	<input id="edisdfasdfa" 
+		data-bind="igEditor: {
+			value: number,
+			type: 'numeric',
+			width: '160px'
+		}">
+	</input>
+	
+	<br />
+	
+	<br />
+	<input data-bind="value: number"></input>
+	<br />
+	<span data-bind="text: number"></span>
+	
+	<br />
+	<input id="s3562a" 
+		data-bind="igEditor: {
+			value: number2,
+			type: 4,
+			width: '150px'
+		}">
+	</input>
+	<br />
+	<br />
+	<input data-bind="value: number2"></input>
+	<br />
+	<span data-bind="text: number2"></span>
+	<br />
+	
+</div>
+<div style="clear: both"></div>
+<br />
+
+<div>	
+<div class="controlDiv">
+<h2>Currency Editors</h2>
+
+	<input id="e32asdfa4" 
+		data-bind="igEditor: {
+			value: currencyNumber,
+			type: 'currency',
+			width: '160px'
+		}">
+	</input>
+	
+
+	<br />
+	<input data-bind="value: currencyNumber"></input>
+	<br />
+	
+	
+	<br />
+	<input id="sdfasasdfgbhdhnrsgv" 
+		data-bind="igEditor: {
+			value: currencyNumber2,
+			width: '150px',
+			type: 5
+		}">
+	</input>
+	<br />
+	<br />
+	<input data-bind="value: currencyNumber2"></input>
+
+	<br />
+	<span data-bind="text: currencyNumber2"></span>
+
+	</div>
+
+<div class="controlDiv">
+<h2>Mask Editors</h2>
+
+
+	<br />
+	<input id="gddfgsdfgsdfgsdfgd"
+		data-bind="igEditor: {
+			value: maskValue1,
+			inputMask: 'CCCC',
+			type: 'mask',
+			width: '160px'
+		}">
+	</input>
+	
+ 	<br />
+	<span data-bind="text: maskValue1"></span>
+	<br />
+	<input data-bind="value: maskValue1"></input>
+	<br />
+
+	<br />
+ 	<input id="bsdfsngmmuinz" 
+		data-bind="igEditor: {
+			value: maskValue2,
+			width: '150px',
+			inputMask: '9&9&',
+			type: 1
+		}">
+	</input> 
+	<br />
+	<br />
+	<input data-bind="value: maskValue2"></input>
+ 	<br />
+	<span data-bind="text: maskValue2"></span>
+
+	
+</div>
+</html>

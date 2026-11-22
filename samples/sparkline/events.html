@@ -3,9 +3,9 @@
 <head>
 	<title>Area Series</title>
 	<meta http-equiv="X-UA-Compatible" content="IE=9" >
-	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
-	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
 
 	<script type="text/javascript">
 	var counter = 0, data = [
@@ -32,8 +32,8 @@
 		events.val(old + txt);
 	}
   	$.ig.loader({
-  		scriptPath: "../../../Source/ClientUI/js/",
-  		cssPath: "../../../Source/ClientUI/css/",
+  		scriptPath: "/ig/js/",
+  		cssPath: "/ig/css/",
   		resources: "igSparkline",
   		ready: function () {
 			$("#chart").igSparkline({

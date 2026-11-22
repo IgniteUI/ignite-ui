@@ -3,127 +3,86 @@
 <head>
     <title>igScheduler Test</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
 
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.toolbarbutton.css" rel="stylesheet" />
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.splitbutton.css" rel="stylesheet" />
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.colorpicker.css" rel="stylesheet" />
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
-    <link type="text/css" href="https://rawgit.com/IgniteUI/ignite-ui/master/src/css/structure/modules/infragistics.ui.scroll.css" rel="stylesheet" />
 
-    <link type="text/css" href="../../../dist/RELEASE/debug/css/structure/modules/infragistics.ui.scheduler.css" rel="stylesheet" />
 
     <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
     <!--<script src="http://code.jquery.com/jquery-1.9.1.js"></script>-->
     <!--<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>-->
-    <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/modernizr/modernizr-2.8.3.js"></script>
-    <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.3.js"></script>
-    <script type="text/javascript" src="http://code.jquery.com/ui/1.11.1/jquery-ui.js"></script>
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
+    <script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<script src="/ig/js/infragistics.scheduler-bundled.js"></script>
 
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.datasource.js"></script>
 
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-en.js"></script>
-    <!-- <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-bg.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-es.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-de.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-ja.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-fr.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.popover-ru.js"></script> -->
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
+    <!-- <script src="/ig/js/modules/i18n/infragistics.ui.popover-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-ru.js"></script> -->
 
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
-    <!-- <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-bg.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-es.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-de.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-ja.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-fr.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.notifier-ru.js"></script>
-	 --><script src="../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
+    <!-- <script src="/ig/js/modules/i18n/infragistics.ui.notifier-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-ru.js"></script>
+	 -->
 
-	<script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-en.js"></script>
-<!--     <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-bg.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-es.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-de.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-ja.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-fr.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.validator-ru.js"></script> -->
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.ui.validator.js"></script>
+<!--     <script src="/ig/js/modules/i18n/infragistics.ui.validator-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-ru.js"></script> -->
 
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.combo-en.js"></script>
-    <!-- <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.combo-bg.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.combo-es.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.combo-de.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.combo-ja.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.combo-fr.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.combo-ru.js"></script> -->
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.ui.combo.js"></script>
+    <!-- <script src="/ig/js/modules/i18n/infragistics.ui.combo-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-ru.js"></script> -->
 
-   <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-en.js"></script>
-<!--    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-bg.js"></script>
-   <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-es.js"></script>
-   <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-de.js"></script>
-   <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-ja.js"></script>
-   <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-fr.js"></script>
-   <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.editors-ru.js"></script> -->
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
+<!--    <script src="/ig/js/modules/i18n/infragistics.ui.editors-bg.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-es.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-de.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-ja.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-fr.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-ru.js"></script> -->
 
-	<script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-en.js"></script>
-    <!-- <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-bg.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-es.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-de.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-ja.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-fr.js"></script>
-    <script src="../../../modules/igniteui/src/js/modules/i18n/infragistics.ui.scroll-ru.js"></script> -->
-	<script src="../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
+    <!-- <script src="/ig/js/modules/i18n/infragistics.ui.scroll-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-ru.js"></script> -->
 
     <!-- ext -->
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ext_core.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ext_text.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ext_collections.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ext_io.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ext_ui.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ext_collectionsExtended.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ext_threading.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ext_web.js"></script>
     <!-- xml -->
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.xml.js"></script>
     <!-- dv -->
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.dv_core.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.dv_jquerydom.js"></script>
-	<script src="../../../dist/RELEASE/debug/js/modules/infragistics.dv_interactivity.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.dv_visualdata.js"></script>
 
     <!-- scheduler -->
-    <!-- <script src="../../../dist/RELEASE/debug/js/modules/i18n/infragistics.scheduler.core-en.js"></script> -->
-    <script src="../../../dist/RELEASE/debug/js/modules/i18n/infragistics.scheduler.core-ja.js"></script>
+    <!-- <script src="/ig/js/modules/i18n/infragistics.scheduler.core-en.js"></script> -->
+    <script src="/ig/js/modules/i18n/infragistics.scheduler.core-ja.js"></script>
 
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.scheduler.core.js"></script>
-    <script src="../../../dist/RELEASE/debug/js/modules/infragistics.ui.scheduler.core.js"></script>
 
-	<script src="../../../dist/RELEASE/debug/js/modules/infragistics.ui.scheduler.js"></script>
 
-	<!-- <script src="../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-en.js"></script> -->
-	<script src="../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-ja.js"></script>
+	<!-- <script src="/ig/js/modules/i18n/regional/infragistics.ui.regional-en.js"></script> -->
+	<script src="/ig/js/modules/i18n/regional/infragistics.ui.regional-ja.js"></script>
 
-	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-ja.js"></script>
-	<!-- <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-en.js"></script> -->
-	<!-- <script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-bg.js"></script>
-	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-es.js"></script>
-	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-de.js"></script>
-	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-ja.js"></script>
-	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-fr.js"></script>
-	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.scheduler-ru.js"></script> -->
-    <script src="../../../Source/ClientUI/js/modules/infragistics.ui.scheduler.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-ja.js"></script>
+	<!-- <script src="/ig/js/modules/i18n/infragistics.ui.scheduler-en.js"></script> -->
+	<!-- <script src="/ig/js/modules/i18n/infragistics.ui.scheduler-bg.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-es.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-de.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-ja.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-fr.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-ru.js"></script> -->
 
 
     <style type="text/css">

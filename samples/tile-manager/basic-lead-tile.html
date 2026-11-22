@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	<title>Ignite UI for jQuery Tile Manager - basic markup sample</title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<style>
+		#dashboard {
+			overflow:hidden;
+			width:1000px;
+			height:600px;
+			position: absolute;
+			margin-left: -500px;
+			left: 50%;
+			margin-top: 50px;
+		}
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$('#dashboard').igTileManager({
+				items: [
+					{ rowindex: 0, colindex: 0, rowspan: 1, colspan: 1 },
+					{ rowindex: 0, colindex: 1, rowspan: 1, colspan: 1 },
+					{ rowindex: 0, colindex: 2, rowspan: 1, colspan: 1 },
+					{ rowindex: 0, colindex: 3, rowspan: 1, colspan: 1 },
+					{ rowindex: 1, colindex: 0, rowspan: 1, colspan: 1 },
+					{ rowindex: 1, colindex: 3, rowspan: 1, colspan: 1 },
+					{ rowindex: 1, colindex: 1, rowspan: 2, colspan: 2 },
+					{ rowindex: 2, colindex: 0, rowspan: 1, colspan: 1 },
+					{ rowindex: 2, colindex: 3, rowspan: 1, colspan: 1 },
+					{ rowindex: 3, colindex: 0, rowspan: 1, colspan: 1 },
+					{ rowindex: 3, colindex: 1, rowspan: 1, colspan: 1 },
+					{ rowindex: 3, colindex: 2, rowspan: 1, colspan: 1 },
+					{ rowindex: 3, colindex: 3, rowspan: 1, colspan: 1 }
+				],
+				maximizedTileIndex: 6,
+				minimizedState: 'h1'
+            });
+		});
+	</script>
+</head>
+<body class="gradient">
+	<div id="dashboard">
+		<div>
+			<h1>Tile 1</h1>
+			<div><p>Tile 1 detailed content. Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 2</h1>
+			<div><p>Tile 2 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 3</h1>
+			<div><p>Tile 3 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 4</h1>
+			<div><p>Tile 4 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 5</h1>
+			<div><p>Tile 5 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 6</h1>
+			<div><p>Tile 6 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 7</h1>
+			<div><p>Tile 7 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 8</h1>
+			<div><p>Tile 8 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 9</h1>
+			<div><p>Tile 9 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 10</h1>
+			<div><p>Tile 10 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 11</h1>
+			<div><p>Tile 11 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 12</h1>
+			<div><p>Tile 12 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+		<div>
+			<h1>Tile 13</h1>
+			<div><p>Tile 13 detailed content. </br> Put detailed information here.</p></div>
+		</div>
+	</div>
+</body>
+</html>

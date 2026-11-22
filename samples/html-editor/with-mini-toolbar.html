@@ -1,0 +1,236 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>HTML Editor Demo</title>
+    <link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+    <script src="/ig/js/infragistics.core.js"></script>
+    <script src="/ig/js/infragistics.lob.js"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            var $iframe,
+                $htmlEditor = $("#testEditor"),
+                $toolbarHolder = $("#toolbarHolder"),
+                $textToolbar = $('#text'),
+                $formattingToolbar = $('#formatting');
+
+
+            $toolbarHolder.hide();
+
+            $htmlEditor.igHtmlEditor();
+
+            $textToolbar.igToolbar({
+                "name": "textToolbar",
+                "displayName": "Text Manipulation Toolbar",
+                "isExpanded": true,
+                "collapseButtonIcon": "ui-igbutton-collapse",
+                "expandButtonIcon": "ui-igbutton-expand",
+                "items": [{
+                    "name": "Bold",
+                    "type": "button",
+                    "scope": null,
+                    "props": {
+                        "allowToggling": {
+                            "value": true
+                        },
+                        "isBold": {
+                            "value": false,
+                            "action": "_isSelectedAction"
+                        },
+                        "boldButtonTooltip": {
+                            "value": "Bold",
+                            "action": "_tooltipAction"
+                        },
+                        "boldButtonIcon": {
+                            "value": "ui-igbutton-bold",
+                            "action": "_buttonIconAction"
+                        }
+                    }
+                }, {
+                    "name": "Italic",
+                    "type": "button",
+                    "props": {
+                        "isItalic": {
+                            "value": false,
+                            "action": "_isSelectedAction"
+                        },
+                        "italicButtonTooltip": {
+                            "value": "Italic",
+                            "action": "_tooltipAction"
+                        },
+                        "italicButtonIcon": {
+                            "value": "ui-igbutton-italic",
+                            "action": "_buttonIconAction"
+                        }
+                    }
+                }, {
+                    "name": "Underline",
+                    "type": "button",
+                    "props": {
+                        "isUnderline": {
+                            "value": false,
+                            "action": "_isSelectedAction"
+                        },
+                        "underlineButtonTooltip": {
+                            "value": "Underline",
+                            "action": "_tooltipAction"
+                        },
+                        "underlineButtonIcon": {
+                            "value": "ui-igbutton-underline",
+                            "action": "_buttonIconAction"
+                        }
+                    }
+                }]
+            });
+
+            $formattingToolbar.igToolbar({
+                name: "formattingToolbar",
+                displayName: "Formatting Toolbar",
+                isExpanded: true,
+                collapseButtonIcon: "ui-igbutton-collapse",
+                expandButtonIcon: "ui-igbutton-expand",
+                items: [{
+                    name: "textColor",
+                    type: "splitButtonColor",
+                    handler: "_fontColorPlg",
+                    props: {
+                        items: {
+                            value: [
+                                {
+                                    name: "textColor",
+                                    label: "Font Color",
+                                    icon: "ui-igbutton-forecolor"
+                                }
+                            ]
+                        },
+                        defaultItemName: {
+                            value: "textColor"
+                        },
+                        selectedTextColor: {
+                            value: "red",
+                            action: "_spltButtonColorAction"
+                        }
+                    }
+                }, {
+                    name: "backgroundTextColor",
+                    type: "splitButtonColor",
+                    handler: "_fontBackgroundColorPlg",
+                    props: {
+                        items: {
+                            value: [
+                                {
+                                    name: "backgroundTextColor",
+                                    label: "Backgound Color",
+                                    icon: "ui-igbutton-backcolor"
+                                }
+                            ]
+                        },
+                        defaultItemName: {
+                            value: "backgroundTextColor"
+                        },
+                        selectedTextBackgroundColor: {
+                            value: "",
+                            action: "_spltButtonColorAction"
+                        }
+                    }
+                }]
+            });
+
+            function getSelectionCoords() {
+                var sel = window.frames[0].document.selection, range;
+                var x = 0, y = 0;
+                if (sel) {
+                    if (sel.type != "Control") {
+                        range = sel.createRange();
+                        range.collapse(true);
+                        x = range.boundingLeft;
+                        y = range.boundingTop;
+                    }
+                } else if (window.frames[0].document.getSelection) {
+                    sel = window.frames[0].document.getSelection();
+                    if (sel.rangeCount) {
+                        range = sel.getRangeAt(0).cloneRange();
+                        if (range.getClientRects) {
+                            range.collapse(true);
+                            var rect = range.getClientRects()[0];
+                            x = rect.left;
+                            y = rect.top;
+                        }
+                    }
+                }
+                return { x: x, y: y + 150};
+            }
+
+            $iframe = $('#testEditor_editor');
+
+            $iframe.contents().find("body").on("mouseup", function (ev) {
+                var userSelection = window.frames[0].document.getSelection();
+
+                var coord = getSelectionCoords();
+
+                if (userSelection.toString() !== "") {
+                    $toolbarHolder.parent().css({ position: 'relative' });
+                    $toolbarHolder.css({
+                        top: coord.y,
+                        left: coord.x,
+                        position: 'absolute'
+                    });
+                    $toolbarHolder.fadeIn();
+                } else {
+                    $toolbarHolder.hide();
+                }
+            });
+
+            $(document).on("igtoolbarbuttonclick", function (ev) {
+                var command = $(ev.target).attr("id").replace($textToolbar.attr("id") + "_item_", "");
+                $htmlEditor.igHtmlEditor("executeAction", command.toLowerCase());
+            });
+
+            $(document).on("ightmleditoractionexecuting", function (ev, ui) {
+                var $button = $textToolbar.find("div[id*='" + ui.actionName + "']");
+
+                if ($button.igToolbarButton) {
+                    $textToolbar.find("div[id*='" + ui.actionName + "']").igToolbarButton("toggle");
+                }
+            });
+
+            $(document).on("igcolorpickersplitbuttoncolorselected", "#" + $formattingToolbar.attr("id") + "_item_textColor", function (ev, ui) {
+                $htmlEditor.find("div[id*='_item_textColor']").first().igColorPickerSplitButton("setColor", ui.value);
+                $htmlEditor.igHtmlEditor("executeAction", "forecolor", ui.value);
+            });
+
+            $(document).on("igcolorpickersplitbuttoncolorselected", "#" + $formattingToolbar.attr("id") + "_item_backgroundTextColor", function (ev, ui) {
+                $htmlEditor.find("div[id*='_item_backgroundTextColor']").first().igColorPickerSplitButton("setColor", ui.value);
+                $htmlEditor.igHtmlEditor("executeAction", "backcolor", ui.value);
+            });
+        });
+    </script>
+    <style type="text/css">
+
+
+        #text_collapseButton,
+        #formatting_collapseButton {
+            display: none;
+        }
+
+    </style>
+
+
+</head>
+<body>
+    <div>
+        <div id="testEditor"></div>
+        <div id="toolbarHolder">
+            <div id="text"></div>
+             <div id="formatting"></div>
+        </div> 
+    </div>
+</body>
+</html>
+

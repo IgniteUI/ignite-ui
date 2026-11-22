@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	
+	
+	<script type="text/javascript" src="/ig/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	
+	<style>
+		.cont {
+			width: 30px;
+			border: 1px double green;
+			padding: 20px;
+			margin: 20px;
+		}
+	</style>
+
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var listData = []
+			for (var i = 1; i < 20; i ++ ) {
+				listData.push("item" + i);
+			}
+
+			$('#checkDiv').igCheckboxEditor();
+
+			$('#checkInput').igCheckboxEditor({
+				checked: true, // checked state
+				//inputName: "chk2", // The name of the input that is used when the form is submited
+				//value: "dCar", // The value of the input that is used, when the form is submited. 
+				// If value is not set, then the value is true or false, depending if the checkbox is checked.
+
+				//readOnly: true, // In Read-only mode you can focus and submit values
+				//disabled: true, // In disabled you cannot do anything, also you cannot submit the value
+				//tabIndex: 2, // Put editor in the sequence of the focusable elements, when using TAB. 
+
+				// Styling the checkbox
+				//size: "verysmall", // Choose between 'verysmall', 'small', 'normal' and 'large'
+				//width: 30, // Width and height overwirtes the 'size' option. 
+				//height: 60, // The icon will always be positioned at the center of the DIV, when the widht and hight are changed.
+				//iconClass: "ui-icon-plus", // Change the checkboxIcon. Use custom class to put your own image or use the classes from jQuery http://api.jqueryui.com/theming/icons/
+				// It's recomended when using 'width' and 'height' to put your own custom class with custom image that will fit the sizes that you have set.
+
+				// Events.
+				keydown: function (evt, ui) {
+					console.log("keydown");
+					//return false;
+				},
+				keyup: function (evt, ui) {
+					console.log("key up");
+					//return false;
+				},
+				mousedown: function (evt, ui) {
+					console.log("mousedown");
+					//return false;
+				},
+				mouseup: function (evt, ui) {
+					console.log("mouseup");
+					//return false;
+				},
+				hover: function () {
+					console.log("hover");
+				},
+				blur: function () {
+					console.log("blur");
+				},
+				focus: function () {
+					console.log("focus");
+				},
+				rendered: function (evt, ui) {
+					console.log("rendered");
+				},
+				valueChanging: function (evt, ui) {
+					console.log("Old value: |" + ui.oldValue + "| new value: |" + ui.newValue + "|");
+					console.log("Old state: |" + ui.oldState + "| new state: |" + ui.newState + "|");
+					//return false;
+				},
+				valueChanged: function (evt, ui) {
+					//console.log("New value: " + ui.newValue);
+					//console.log("New state: " + ui.newState);
+				}
+			});
+			
+			$('#toggle').on('click', function () {
+				$('#checkInput').igCheckboxEditor("toggle");
+			});
+			$('#value').on('click', function () {
+				$("#valueHere").html( $('#checkInput').igCheckboxEditor("value") );
+			});
+		});
+	</script>
+</head>
+<body>
+	<form id="test">
+		<div id="checkDiv" name="nameDiv" value="true" checked></div>
+
+		<div class="cont">
+			<input type="text" id="checkInput" name="name1" />
+		</div>
+
+		<input type="button" value="$('#checkInput').igCheckboxEditor('value')" id="value" /> <span id="valueHere"></span><br /><br />
+		<input type="button" value="$('#checkInput').igCheckboxEditor('toggle')" id="toggle" /><br /><br />
+		<input type="submit" /><br /><br />
+	</form>
+
+
+
+	
+	
+	
+	
+
+	
+	
+	
+</body>
+</html>
