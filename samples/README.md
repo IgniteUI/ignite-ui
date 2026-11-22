@@ -69,6 +69,9 @@ A page loads jQuery, jQuery UI and the product from the host's URLs, never from 
 </script>
 ```
 
+Link the default theme, `themes/infragistics`, as above: the navigation's *Theme* replaces it. A page that links
+another theme keeps it.
+
 A library the host does not serve comes from a CDN over HTTPS with an `integrity` hash, so that a page loads only the
 file it was written for.
 
@@ -111,8 +114,11 @@ The modules are served as the build's `debug` folder has them, without the local
 merge into each module; the loader loads the locale files itself, and `infragistics.core.js` carries them.
 
 The navigation's *Locale* picks what the `ja` build differs in: `infragistics.core.js` carries the Japanese texts and
-regional settings, and the loader defaults to Japanese. The choice and the jQuery line are kept in cookies. `?jquery=4`
-or `?locale=ja` on any URL sets them too, so a link to a sample can carry them.
+regional settings, and the loader defaults to Japanese. Its *Theme* picks one of the themes the product ships: the
+default theme's URL, `css/themes/infragistics/infragistics.theme.css`, which the pages and the loader link, redirects to
+the picked theme's style sheet, so that the theme's images resolve against its own folder. The choices and the jQuery
+line are kept in cookies. `?jquery=4`, `?locale=ja` or `?theme=metro` (`?theme=bootstrap3/yeti`, a folder of
+`css/themes`) on any URL sets them too, so a link to a sample can carry them.
 
 ### Working on an open-source control
 
@@ -137,6 +143,7 @@ or set it in the environment (`DevSamples__OpenSource`) or in an `appsettings.De
   service on the internet, and `BrowserTests.KnownProductBugs` the ones that fail because of a defect of the product;
   those must keep failing, so the list is taken care of when the defect is fixed.
 - The product's files come from the sources in the build's order, the combined files list the build's modules, the
-  jQuery lines switch, `/api/world` pages, sorts and filters, and the wrapper samples render and answer their grids.
+  jQuery lines and themes switch, `/api/world` pages, sorts and filters, and the wrapper samples render and answer their
+  grids.
 
 A sample that cannot be brought back to working with a reasonable effort is removed rather than kept broken.

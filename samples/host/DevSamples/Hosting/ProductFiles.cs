@@ -16,11 +16,14 @@ namespace IgniteUI.DevSamples.Hosting;
 /// The modules are served as the build's debug folder has them, without the locale text the en and ja outputs merge
 /// into each module, so the loader is too: it loads the locale files itself. With the locale set to ja, the loader
 /// defaults to Japanese and its regional settings, as the ja output does (two lines changed in place, so the line
-/// numbers stay those of the source).
+/// numbers stay those of the source). With another theme picked, the default theme's URL redirects to it.
 /// Everything is read from disk per request, with <c>Cache-Control: no-cache</c>, so an edit shows on the next refresh.
 /// </summary>
 public static partial class ProductFiles
 {
+    /// <summary>The theme the pages link, under /ig.</summary>
+    private const string DefaultTheme = "/css/themes/infragistics/infragistics.theme.css";
+
     public static void MapProductFiles(this IApplicationBuilder app, ProductSources sources, BundleManifest bundles)
     {
         app.Map("/ig", ig =>
@@ -34,10 +37,19 @@ public static partial class ProductFiles
     private static async Task ServeGenerated(HttpContext context, RequestDelegate next, ProductSources sources, BundleManifest bundles)
     {
         string path = context.Request.Path.Value ?? "";
-        string locale = HostSettings.Get(context).Locale;
+        var settings = HostSettings.Get(context);
+        string locale = settings.Locale;
         string? body = null;
         string type = "text/javascript; charset=utf-8";
 
+        if (settings.Theme != HostSettings.Default.Theme && path.Equals(DefaultTheme, StringComparison.OrdinalIgnoreCase))
+        {
+            // The picked theme for the one the pages (and the loader) link. A redirect rather than the file under this
+            // URL: the themes' style sheets point to their images by relative URLs.
+            context.Response.Headers.CacheControl = "no-store";
+            context.Response.Redirect($"{context.Request.PathBase}/css/themes/{settings.Theme}/infragistics.theme.css");
+            return;
+        }
         if (path.Equals("/js/infragistics.loader.js", StringComparison.OrdinalIgnoreCase))
         {
             // English: the file as it is.

@@ -112,11 +112,12 @@ same pull request.
 - **Dev samples.** Pages live in `samples/<control>/` or `samples/<control>/<feature>/`, named in lower case with
   hyphens; the navigation builds itself from the names. A page loads the product from `/ig/js/…` and `/ig/css/…` and
   jQuery, jQuery UI and jsRender from `/lib/…`, the URLs `samples/host` serves; any other library from a CDN over HTTPS
-  with an `integrity` hash, never from a copy in the tree. Remote data comes from `/api/world`. The host's tests fail on
-  a reference that does not resolve and on a sample that throws in the browser; a sample that cannot be fixed with
-  reasonable effort is removed, not kept broken. A product defect a sample shows goes into
-  `BrowserTests.KnownProductBugs` (and is logged if it is a regression). A wrapper sample is a controller action with
-  `[Sample]` and its view in `samples/host/DevSamples`.
+  with an `integrity` hash, never from a copy in the tree. A page links the default theme
+  (`/ig/css/themes/infragistics/infragistics.theme.css`), which the navigation's theme switch replaces, unless it needs
+  another one. Remote data comes from `/api/world`. The host's tests fail on a reference that does not resolve and on a
+  sample that throws in the browser; a sample that cannot be fixed with reasonable effort is removed, not kept broken. A
+  product defect a sample shows goes into `BrowserTests.KnownProductBugs` (and is logged if it is a regression). A
+  wrapper sample is a controller action with `[Sample]` and its view in `samples/host/DevSamples`.
 - **Tests.** `packages/igniteui` uses Vitest in browser mode (Playwright, Chromium) against the sources,
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
   the jQuery line; the libraries the product works with (jsRender, Knockout) are dev dependencies the

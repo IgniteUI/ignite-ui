@@ -1,5 +1,5 @@
 // The dev samples host's navigation: lists the samples (/_host/catalog), shows the one in the URL's hash
-// (#/samples/grid/paging/basic.html) in the frame, and changes the jQuery line and locale the host serves by.
+// (#/samples/grid/paging/basic.html) in the frame, and changes the jQuery line, locale and theme the host serves by.
 'use strict';
 
 const tree = document.getElementById('tree');
@@ -23,6 +23,10 @@ function fillSelect(select, setting, values, selected) {
     select.replaceChildren(...values.map((value) => element('option', { value, textContent: value, selected: value === selected })));
     select.addEventListener('change', async () => {
         await fetch(`/_host/settings?${new URLSearchParams({ [setting]: select.value })}`);
+        const shown = document.querySelector(`.stat[data-setting="${setting}"] strong`);
+        if (shown) {
+            shown.textContent = select.value;
+        }
         if (!viewer.hidden) {
             viewer.contentWindow.location.reload();
         }
@@ -58,12 +62,19 @@ function renderTree(categories) {
 function renderHome(catalog) {
     const total = [...samples.values()].length;
     const controls = catalog.categories.reduce((n, c) => n + c.groups.length, 0);
-    const stat = (value, text) => element('div', { className: 'stat' }, element('strong', { textContent: value }), element('span', { textContent: text }));
+    const stat = (value, text, setting) => {
+        const node = element('div', { className: 'stat' }, element('strong', { textContent: value }), element('span', { textContent: text }));
+        if (setting) {
+            node.dataset.setting = setting;
+        }
+        return node;
+    };
     document.getElementById('stats').replaceChildren(
         stat(total, 'samples'),
         stat(controls, 'controls'),
-        stat(catalog.settings.jQuery, 'jQuery line'),
-        stat(catalog.settings.locale, 'locale'));
+        stat(catalog.settings.jQuery, 'jQuery line', 'jquery'),
+        stat(catalog.settings.locale, 'locale', 'locale'),
+        stat(catalog.settings.theme, 'theme', 'theme'));
     document.getElementById('sources').replaceChildren(...catalog.sources.map((source) => element('li', { className: source.exists ? '' : 'missing' },
         element('strong', { textContent: `${source.name}: ` }), element('code', { textContent: source.path }), source.exists ? '' : ` (missing) ${source.hint}`)));
     const missing = catalog.sources.filter((source) => !source.exists);
@@ -205,6 +216,7 @@ window.addEventListener('hashchange', show);
 const catalog = await fetch('/_host/catalog').then((response) => response.json());
 fillSelect(document.getElementById('jquery'), 'jquery', catalog.settings.jQueryLines, catalog.settings.jQuery);
 fillSelect(document.getElementById('locale'), 'locale', catalog.settings.locales, catalog.settings.locale);
+fillSelect(document.getElementById('theme'), 'theme', catalog.settings.themes, catalog.settings.theme);
 renderTree(catalog.categories);
 renderHome(catalog);
 show();

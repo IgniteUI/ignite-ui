@@ -42,14 +42,22 @@ app.MapGet("/_host/catalog", (HttpContext context, SampleCatalog catalog) =>
     return Results.Json(new
     {
         categories = catalog.Build(),
-        settings = new { settings.JQuery, settings.Locale, JQueryLines = HostSettings.JQueryLines.Keys, HostSettings.Locales },
+        settings = new
+        {
+            settings.JQuery,
+            settings.Locale,
+            settings.Theme,
+            JQueryLines = HostSettings.JQueryLines.Keys,
+            HostSettings.Locales,
+            HostSettings.Themes,
+        },
         sources = sources.Layers,
     });
 });
 
 app.MapWorldApi(sources);
 
-// The toolbar's settings: HostSettings.Apply has stored the query string's jquery and locale as cookies.
+// The toolbar's settings: HostSettings.Apply has stored the query string's jquery, locale and theme as cookies.
 app.MapGet("/_host/settings", () => Results.NoContent());
 
 app.MapControllerRoute("aspnetcore", "aspnetcore/{controller}/{action=Index}/{id?}");

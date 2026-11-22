@@ -151,11 +151,58 @@ public sealed class HostTests
     [TestMethod]
     public async Task TheToolbarsSettingsAreStoredAsHttpOnlyCookies()
     {
-        using var response = await client.GetAsync("/_host/settings?jquery=1.9&locale=ja");
+        using var response = await client.GetAsync("/_host/settings?jquery=1.9&locale=ja&theme=metro");
         Assert.AreEqual(HttpStatusCode.NoContent, response.StatusCode);
         var cookies = response.Headers.GetValues("Set-Cookie").ToList();
         Assert.IsTrue(cookies.Any(c => c.StartsWith(HostSettings.JQueryCookie + "=1.9;", StringComparison.Ordinal) && c.Contains("httponly", StringComparison.OrdinalIgnoreCase)));
         Assert.IsTrue(cookies.Any(c => c.StartsWith(HostSettings.LocaleCookie + "=ja;", StringComparison.Ordinal)));
+        Assert.IsTrue(cookies.Any(c => c.StartsWith(HostSettings.ThemeCookie + "=metro;", StringComparison.Ordinal)));
+    }
+
+    [TestMethod]
+    [DataRow("?theme=metro", null, "metro")]
+    [DataRow("", "metro", "metro")]
+    [DataRow("?theme=infragistics", "metro", null)]
+    [DataRow("", null, null)]
+    [DataRow("?theme=nonsense", null, null)]
+    public async Task TheDefaultThemeIsThePickedOne(string query, string? cookie, string? picked)
+    {
+        using var noRedirects = factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false, AllowAutoRedirect = false });
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/ig/css/themes/infragistics/infragistics.theme.css" + query);
+        if (cookie is not null)
+        {
+            request.Headers.Add("Cookie", $"{HostSettings.ThemeCookie}={cookie}");
+        }
+        using var response = await noRedirects.SendAsync(request);
+        if (picked is null)
+        {
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            return;
+        }
+        // Redirected, so that the theme's relative image URLs resolve against its own folder.
+        Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
+        Assert.AreEqual($"/ig/css/themes/{picked}/infragistics.theme.css", response.Headers.Location?.OriginalString);
+        Assert.AreEqual("no-store", response.Headers.CacheControl?.ToString());
+    }
+
+    [TestMethod]
+    public async Task APageThatLinksAnotherThemeKeepsIt()
+    {
+        string oss = sources.Layers.Single(l => l.Name == "open source").Path;
+        await AssertServedFrom("/ig/css/themes/bootstrap3/yeti/infragistics.theme.css?theme=metro",
+            Path.Combine(oss, "css", "themes", "bootstrap3", "yeti", "infragistics.theme.css"));
+    }
+
+    [TestMethod]
+    public async Task ThePickedThemeIsKeptInTheCookie()
+    {
+        using var noRedirects = factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false, AllowAutoRedirect = false });
+        using var set = await noRedirects.GetAsync("/_host/settings?theme=bootstrap3/yeti");
+        string cookie = set.Headers.GetValues("Set-Cookie").Single(c => c.StartsWith(HostSettings.ThemeCookie + "=", StringComparison.Ordinal)).Split(';')[0];
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/ig/css/themes/infragistics/infragistics.theme.css");
+        request.Headers.Add("Cookie", cookie);
+        using var response = await noRedirects.SendAsync(request);
+        Assert.AreEqual("/ig/css/themes/bootstrap3/yeti/infragistics.theme.css", response.Headers.Location?.OriginalString);
     }
 
     [TestMethod]

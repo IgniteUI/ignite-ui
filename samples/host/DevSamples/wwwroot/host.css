@@ -266,7 +266,8 @@ kbd {
 
 .settings {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
     padding: 0.6rem 1rem;
     border-block-start: 1px solid var(--line);
     color: var(--muted);

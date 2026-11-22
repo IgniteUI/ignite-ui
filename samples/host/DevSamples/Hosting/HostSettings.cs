@@ -5,14 +5,15 @@ namespace IgniteUI.DevSamples.Hosting;
 public sealed record JQueryLine(string JQuery, string JQueryUi);
 
 /// <summary>
-/// What a viewer picked in the host's toolbar: the jQuery line /lib serves and the product's locale. Kept in cookies,
-/// so every request of a page agrees, and set with <c>?jquery=4</c> or <c>?locale=ja</c> on any URL, so a link to a
-/// sample can carry them (the toolbar calls /_host/settings).
+/// What a viewer picked in the host's toolbar: the jQuery line /lib serves, the product's locale and its theme. Kept in
+/// cookies, so every request of a page agrees, and set with <c>?jquery=4</c>, <c>?locale=ja</c> or <c>?theme=metro</c>
+/// on any URL, so a link to a sample can carry them (the toolbar calls /_host/settings).
 /// </summary>
-public sealed record HostSettings(string JQuery, string Locale)
+public sealed record HostSettings(string JQuery, string Locale, string Theme)
 {
     public const string JQueryCookie = "devsamples-jquery";
     public const string LocaleCookie = "devsamples-locale";
+    public const string ThemeCookie = "devsamples-theme";
 
     /// <summary>
     /// The lines the tests run against (packages/igniteui/Tests/harness/server/jquery.mjs), from the npm aliases of
@@ -30,7 +31,17 @@ public sealed record HostSettings(string JQuery, string Locale)
     /// and in what infragistics.core.js carries.</summary>
     public static readonly IReadOnlyList<string> Locales = ["en", "ja"];
 
-    public static readonly HostSettings Default = new("3", "en");
+    /// <summary>
+    /// The themes the product ships, as folders of css/themes. The default is the one the pages link; the host serves
+    /// the picked one in its place (<see cref="ProductFiles"/>).
+    /// </summary>
+    public static readonly IReadOnlyList<string> Themes =
+    [
+        "infragistics", "infragistics2012", "ios", "metro",
+        "bootstrap3/default", "bootstrap3/flatly", "bootstrap3/superhero", "bootstrap3/yeti", "bootstrap4/default",
+    ];
+
+    public static readonly HostSettings Default = new("3", "en", "infragistics");
 
     private static readonly object Key = new();
 
@@ -41,7 +52,8 @@ public sealed record HostSettings(string JQuery, string Locale)
     {
         string jquery = Pick(context, "jquery", JQueryCookie, JQueryLines.Keys, Default.JQuery);
         string locale = Pick(context, "locale", LocaleCookie, Locales, Default.Locale);
-        context.Items[Key] = new HostSettings(jquery, locale);
+        string theme = Pick(context, "theme", ThemeCookie, Themes, Default.Theme);
+        context.Items[Key] = new HostSettings(jquery, locale, theme);
         return next(context);
     }
 
