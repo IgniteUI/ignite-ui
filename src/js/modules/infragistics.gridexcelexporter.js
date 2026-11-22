@@ -720,7 +720,9 @@ xlRow: xlRow
 				this._exportedProps = [];
 			}
 
-			if (wasRowExportingCancelled) {
+			// #236: child rows move the table's end as they are written (_shouldResizeTableRegion);
+			// the top-level records after the last child row belong to the table too
+			if (wasRowExportingCancelled || this._shouldResizeTableRegion) {
 				this._recalculateTableEnd();
 				this._shouldResizeTableRegion = true;
 			}
