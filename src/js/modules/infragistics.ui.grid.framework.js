@@ -9162,7 +9162,10 @@ colSpan: 1
 			}
 			$table = column.fixed ? $("#" + this.id() + "_fixed") : this.element;
 			hasTemplate = column.template && column.template.length > 0;
-			$tds = this._getCellsByColKey($table.find("tbody"), key);
+			/* #229: only the data rows, in the order of the records; the cells of group summary rows
+			describe the same column and would shift every record after them */
+			$tds = this._getCellsByColKey($table.children("tbody")
+				.children("tr:not([data-container],[data-grouprow],[data-summaryrow])"), key);
 			$tds.slice(0, data.length)
 				.each(function (index) {
 				var record = data[ index ], html;

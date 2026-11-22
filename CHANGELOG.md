@@ -79,6 +79,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igGridGroupBy: with local grouping, `dataBind` on a grid grouped by an unbound column ungroups it as
   before and now shows the column's values; every cell of the column was empty until the next
   `dataBind`. With several unbound columns grouped, all of them are ungrouped. (#149)
+- igGrid: changing the `regional` option of a grid grouped with igGridGroupBy and `groupSummaries` formats
+  each record's values in its own row. From the first group summary row on, the formatted columns showed
+  other records' values, and the group summary rows lost their summaries. (#229)
 - igGridGroupBy: a grid set to group an unbound column from the start (`columnSettings` with
   `isGroupBy: true`) is created instead of throwing `Cannot read properties of undefined (reading
   'show')`. With local grouping it starts ungrouped, as `dataBind` leaves such a grid, because the
