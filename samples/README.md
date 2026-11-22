@@ -132,9 +132,10 @@ or set it in the environment (`DevSamples__OpenSource`) or in an `appsettings.De
 
 - Every `src` and `href` of every page resolves, and no page points into the layout of the old repository.
 - Every sample, the wrapper samples included, loads in headless Chromium on jQuery 3 without an uncaught error or a
-  failed request to the host. The browser is offline. `BrowserTests.NeedsTheNetwork` lists the samples left out because
-  they need a service on the internet, and `BrowserTests.KnownProductBugs` the ones that fail because of a defect of
-  the product; those must keep failing, so the list is taken care of when the defect is fixed.
+  failed request to the host. The browser reaches only the host and the CDNs whose files the pages pin with integrity
+  hashes (`BrowserTests.PinnedCdns`). `BrowserTests.NeedsTheNetwork` lists the samples left out because they need a
+  service on the internet, and `BrowserTests.KnownProductBugs` the ones that fail because of a defect of the product;
+  those must keep failing, so the list is taken care of when the defect is fixed.
 - The product's files come from the sources in the build's order, the combined files list the build's modules, the
   jQuery lines switch, `/api/world` pages, sorts and filters, and the wrapper samples render and answer their grids.
 

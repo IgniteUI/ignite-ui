@@ -9,12 +9,16 @@ namespace IgniteUI.DevSamples.Tests;
 
 /// <summary>
 /// Every sample in headless Chromium, on the default jQuery line: it must load without an uncaught error and without a
-/// request to the host that fails. The browser stays offline (requests to other hosts are refused), so the result does
-/// not depend on services on the internet. The first run downloads Chromium for Playwright.
+/// request to the host that fails. The browser reaches only the host and the CDNs of the libraries the pages pin with
+/// integrity hashes (requests to other hosts are refused), so the result does not depend on services on the internet
+/// that can change. The first run downloads Chromium for Playwright.
 /// </summary>
 [TestClass]
 public sealed class BrowserTests
 {
+    /// <summary>The CDNs the pages load third-party libraries from, each file pinned with an integrity hash.</summary>
+    private static readonly string[] PinnedCdns = ["https://cdnjs.cloudflare.com/", "https://cdn.jsdelivr.net/", "https://ajax.aspnetcdn.com/"];
+
     /// <summary>Samples that need a service on the internet, left out.</summary>
     private static readonly Dictionary<string, string> NeedsTheNetwork = new()
     {
@@ -22,11 +26,6 @@ public sealed class BrowserTests
         ["/samples/combo/header-footer-templates.html"] = "data from igniteui.com/api",
         ["/samples/combo/remote-filtering.html"] = "data from igniteui.com/api",
         ["/samples/combo/virtualization.html"] = "data from igniteui.com/api",
-        ["/samples/data-source/filter-with-mapper.html"] = "jQuery Templates from a CDN",
-        ["/samples/data-source/filtering.html"] = "jQuery Templates from a CDN",
-        ["/samples/data-source/remote-operations.html"] = "jQuery Templates from a CDN",
-        ["/samples/data-source/sorting.html"] = "jQuery Templates from a CDN",
-        ["/samples/zoombar/chartjs.html"] = "Chart.js, Moment.js and Hammer.js from a CDN",
     };
 
     /// <summary>
@@ -79,7 +78,9 @@ public sealed class BrowserTests
         Assert.IsTrue(samples.Count > 150, $"Only {samples.Count} samples listed.");
 
         await using var context = await browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
-        await context.RouteAsync(url => !url.StartsWith(baseUrl, StringComparison.Ordinal), route => route.AbortAsync());
+        await context.RouteAsync(
+            url => !url.StartsWith(baseUrl, StringComparison.Ordinal) && !PinnedCdns.Any(cdn => url.StartsWith(cdn, StringComparison.Ordinal)),
+            route => route.AbortAsync());
 
         var problems = new ConcurrentDictionary<string, string>();
         using var slots = new SemaphoreSlim(4);
