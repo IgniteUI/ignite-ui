@@ -13,7 +13,7 @@ import { loadIgnite } from '#harness';
 import { cellKeys, columnKeys, expectOrder, headerKeys, headerRows, keysOf, moveColumn } from '../grid/columnmoving/moving.js';
 import { sortedBy, sortMarks } from '../grid/sorting/sorting.js';
 import { TASK_IDS_IN_TREE_ORDER, taskColumns, tasks } from './data.js';
-import { dataCells, row, rows, tasksTreeGrid } from './treegrid.js';
+import { dataCells, renderedIds, row, rows, tasksTreeGrid } from './treegrid.js';
 
 const $ = await loadIgnite({
     modules: ['igTreeGridColumnMoving', 'igTreeGridColumnFixing', 'igTreeGridSorting', 'igTreeGridUpdating', 'igGridMultiColumnHeaders'],
@@ -241,13 +241,17 @@ describe('igTreeGridColumnMoving with row virtualization', () => {
     // Bug 245991.
     it.each(WAYS)('still renders only the rows in view after the first column is moved, with the expanders in the new first column, %s', async (_, inDom) => {
         const $grid = await grid({ rowVirtualization: true, virtualizationMode: 'continuous', height: '100px', width: '600px' });
-        const rendered = rows($grid).length;
-        expect(rendered, 'rows rendered').toBeLessThan(TASK_IDS_IN_TREE_ORDER.length);
+        // The first rows, as many as fit in view. How many that is depends on the font: on Linux the
+        // grid renders one row more before the move than after it, on Windows as many.
+        const firstRows = () => TASK_IDS_IN_TREE_ORDER.slice(0, rows($grid).length);
+        expect(rows($grid).length, 'rows rendered').toBeLessThan(TASK_IDS_IN_TREE_ORDER.length);
+        expect(renderedIds($grid)).toEqual(firstRows());
 
         await moveColumn($grid, 'id', 'tasks', true, inDom);
 
         await expectOrder($grid, TASKS_FIRST);
-        expect(rows($grid), 'rows rendered').toHaveLength(rendered);
+        expect(rows($grid).length, 'rows rendered').toBeLessThan(TASK_IDS_IN_TREE_ORDER.length);
+        expect(renderedIds($grid)).toEqual(firstRows());
         expectExpandersIn($grid, 'tasks');
     });
 });
