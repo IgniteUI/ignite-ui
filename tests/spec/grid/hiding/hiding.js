@@ -2,10 +2,32 @@
 // igGridHiding draws at the edge of a header next to hidden columns and the drop-down each of them
 // opens, the hiding icon («) it puts in a header when it is the only feature there, the column
 // chooser dialog and the column's feature chooser. Keeping the markup knowledge here lets the specs
-// read as behaviour.
+// read as behaviour. The helpers work for an igTreeGrid with igTreeGridHiding as well (see `gridOf`
+// and `hidingEvent`).
 import { expect, vi } from 'vitest';
 import { click, clickExactly, createGrid, waitForEvent } from '#harness';
 import { productColumns, products } from './data.js';
+
+/**
+ * The igGrid instance of `$grid`. An igTreeGrid keeps its instance under the name igGrid too, but the
+ * `$grid.igGrid(...)` bridge does not find it there, so the helpers call the instance's methods.
+ */
+function gridOf($grid) {
+    return $grid.data('igGrid');
+}
+
+/** The hiding widget of the grid: igTreeGridHiding on an igTreeGrid, igGridHiding otherwise. */
+function hidingWidget($grid) {
+    return $grid.data('igTreeGridHiding') ? 'igTreeGridHiding' : 'igGridHiding';
+}
+
+/**
+ * The full name of a hiding event (`columnHidden`) as the grid's hiding widget fires it:
+ * `iggridhidingcolumnhidden`, or `igtreegridhidingcolumnhidden` on an igTreeGrid.
+ */
+export function hidingEvent($grid, name) {
+    return `${hidingWidget($grid)}${name}`.toLowerCase();
+}
 
 /**
  * The grid most tests of the old page used: the eight product columns, 50px each, in a 400px by
@@ -38,7 +60,7 @@ export function productsGrid({ features = [], ...options } = {}) {
 
 /** The header cells of the first header row: the column headers of a grid without multi-column headers. */
 function headerCells($grid) {
-    return $grid.igGrid('headersTable').children('thead').children('tr').not('[data-skip=true]').first()
+    return gridOf($grid).headersTable().children('thead').children('tr').not('[data-skip=true]').first()
         .children('th').not('[data-skip=true]');
 }
 
@@ -60,13 +82,13 @@ export function indicatorKeys($grid, side) {
  */
 export function visibleHeaderKeys($grid) {
     const prefix = `${$grid.attr('id')}_`;
-    return $grid.igGrid('headersTable').children('thead').children('tr').children('th[id]').filter(':visible')
+    return gridOf($grid).headersTable().children('thead').children('tr').children('th[id]').filter(':visible')
         .map((_, th) => th.id.slice(prefix.length)).get();
 }
 
 /** The header cell of a column (or multi-column header). */
 export function headerCell($grid, key) {
-    return $grid.igGrid('container').find(`th[id='${$grid.attr('id')}_${key}']`);
+    return gridOf($grid).container().find(`th[id='${$grid.attr('id')}_${key}']`);
 }
 
 /** The number of cells in the first data row. */
@@ -76,7 +98,7 @@ export function cellCount($grid) {
 
 /** The keys of the columns the grid's `columns` option marks hidden. */
 export function hiddenKeys($grid) {
-    return $grid.igGrid('option', 'columns').filter((column) => column.hidden).map(({ key }) => key);
+    return gridOf($grid).options.columns.filter((column) => column.hidden).map(({ key }) => key);
 }
 
 // The hidden-column indicators and their drop-downs.
@@ -114,7 +136,7 @@ export async function openIndicatorDropDown($grid, key, side = 'left') {
 
 /** Clicks a hidden column in the open drop-down to show it again; resolves once it is shown. */
 export async function showFromDropDown($grid, headerText) {
-    const shown = waitForEvent($grid, 'iggridhidingcolumnshown');
+    const shown = waitForEvent($grid, hidingEvent($grid, 'columnShown'));
     const item = openDropDown($grid).find('li.ui-iggrid-hiding-dropdown-ddlistitemicons')
         .filter((_, li) => li.textContent === headerText);
     await click(item);
@@ -123,7 +145,7 @@ export async function showFromDropDown($grid, headerText) {
 
 /** Clicks the hiding icon («) in a column's header; resolves once the column is hidden. */
 export async function hideWithIcon($grid, key) {
-    const hidden = waitForEvent($grid, 'iggridhidingcolumnhidden');
+    const hidden = waitForEvent($grid, hidingEvent($grid, 'columnHidden'));
     // Every icon has the same text, so only a test id finds this one.
     await clickExactly(headerCell($grid, key).find('a[data-hiding-indicator=true] > span'));
     await hidden;
@@ -164,7 +186,7 @@ export function toggleTexts($grid) {
  */
 export function columnChooserOpened($grid) {
     const $dialog = columnChooser($grid).dialog();
-    const widget = $grid.igGridHiding('option', 'dialogWidget');
+    const widget = $grid[hidingWidget($grid)]('option', 'dialogWidget');
     const prefix = $dialog[widget]('instance').widgetEventPrefix;
     return waitForEvent($dialog, `${prefix}modalDialogOpened`.toLowerCase());
 }
@@ -172,13 +194,13 @@ export function columnChooserOpened($grid) {
 /** Opens the column chooser with `showColumnChooser`; resolves once it has opened. */
 export async function showColumnChooser($grid) {
     const opened = columnChooserOpened($grid);
-    $grid.igGridHiding('showColumnChooser');
+    $grid[hidingWidget($grid)]('showColumnChooser');
     await opened;
 }
 
 /** Clicks the button and resolves once the column chooser has closed. */
 export async function closeColumnChooserWith($grid, $button) {
-    const closed = waitForEvent($grid, 'iggridhidingcolumnchooserclosed');
+    const closed = waitForEvent($grid, hidingEvent($grid, 'columnChooserClosed'));
     await click($button);
     await closed;
 }
@@ -187,7 +209,7 @@ export async function closeColumnChooserWith($grid, $button) {
 
 /** Opens a column's feature chooser with its gear button; resolves once it is shown. */
 export async function openFeatureChooser($grid, key) {
-    const shown = waitForEvent($grid.igGrid('container'), 'iggridfeaturechooserpopovershown');
+    const shown = waitForEvent(gridOf($grid).container(), 'iggridfeaturechooserpopovershown');
     await click(window.jQuery(`#${$grid.attr('id')}_featureChooser_headerButton_${key}`));
     await shown;
 }
