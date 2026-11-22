@@ -79,6 +79,25 @@ describe('igGridExcelExporter: an igTreeGrid', () => {
         expect(tableSummary(worksheet)).toEqual({ name: 'Table1', style: 'TableStyleMedium1', range: `A1:F${rows.length + 1}` });
     });
 
+    // #236: the table ended at the last child row, so the top-level records without children after
+    // it were outside the table.
+    it('ends the table at the last row when the last top-level records have no children', async () => {
+        const $grid = await createTreeGrid({
+            dataSource: [
+                { id: 1, name: 'one', kids: [{ id: 11, name: 'one-one' }, { id: 12, name: 'one-two' }] },
+                { id: 2, name: 'two' },
+                { id: 3, name: 'three' },
+            ],
+            autoGenerateColumns: false, primaryKey: 'id', childDataKey: 'kids',
+            columns: [{ headerText: 'id', key: 'id', dataType: 'number' }, { headerText: 'name', key: 'name', dataType: 'string' }],
+        });
+
+        const { worksheet } = await exportGrid($grid);
+
+        expect(sheetValues(worksheet)).toEqual([['id', 'name'], [1, 'one'], [11, 'one-one'], [12, 'one-two'], [2, 'two'], [3, 'three']]);
+        expect(tableSummary(worksheet).range).toBe('A1:B6');
+    });
+
     // Bug 227968: exporting a tree grid with a hidden column threw. The widths of the columns are
     // measured in the grid, where the error was, unless hiding is "none".
     it('exports a tree grid with a hidden column, hidden, with hiding: applied, and its date strings as dates', async () => {

@@ -73,6 +73,9 @@ adds an entry under "Unreleased" in the same pull request.
   list contains the key of a multi-column header followed by other keys. The keys after the header were
   ignored, and when the header came later in the list than it has columns, the call never returned and
   the page stopped responding. (#127)
+- igGridExcelExporter: the Excel table of an exported igTreeGrid covers every record also when the last
+  top-level records have no child records. It ended at the last child row, leaving those records out of
+  the table's filtering, sorting and styling. (#236)
 - igGridGroupBy: with local grouping, `dataBind` on a grid grouped by an unbound column ungroups it as
   before and now shows the column's values; every cell of the column was empty until the next
   `dataBind`. With several unbound columns grouped, all of them are ungrouped. (#149)
