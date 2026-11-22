@@ -15,6 +15,8 @@
 // - The delete button `<id>_updating_deletehover` over the hovered record.
 // - The "Add new row" row (`thead > tr[data-add-row]`) and, while a record is added, the row of
 //   editors (`thead > tr[data-new-row]`), both in the headers table.
+// - An igCombo editor (`editorType: 'combo'`) is created on a `span.ui-igcombo-wrapper` in the cell,
+//   with its drop-down button `.ui-igcombo-button`; the drop-down list is appended to `<body>`.
 // - In dialog mode, the row edit dialog `<id>_updating_dialog_container` (an igGridModalDialog, or the
 //   widget `dialogWidget` names), created on first use in the grid's container. Its content
 //   `<id>_updating_dialog_container_content` holds a table with a row per column and editors on
@@ -108,6 +110,33 @@ export async function replaceText($grid, key, text) {
     }
 }
 
+/** The items (`li.ui-igcombo-listitem`) of the drop-down of the igCombo editor of column `key`. */
+export function comboItems($grid, key) {
+    return editorOf($grid, key).igCombo('dropDown').find('li.ui-igcombo-listitem');
+}
+
+/**
+ * Chooses items in the igCombo editor of column `key` the way a user does: clicks its drop-down
+ * button, clicks the items with the given texts and resolves once the drop-down has closed. With
+ * single selection the click on an item closes the drop-down; with multiple selection each click
+ * adds an item, and a second click on the button closes it.
+ */
+export async function chooseInCombo($grid, key, texts) {
+    const $combo = editorOf($grid, key);
+    const $button = $combo.find('.ui-igcombo-button');
+    const opened = waitForEvent($combo, 'igcombodropdownopened');
+    await clickExactly($button);
+    await opened;
+    const closed = waitForEvent($combo, 'igcombodropdownclosed');
+    for (const text of texts) {
+        await clickExactly(comboItems($grid, key).filter((_, li) => li.textContent.trim() === text));
+    }
+    if (!$combo.igCombo('option', 'closeDropDownOnSelect')) {
+        await clickExactly($button);
+    }
+    await closed;
+}
+
 /** The Done button of row edit mode. */
 export function doneButton($grid) {
     return jq()(`#${$grid.attr('id')}_updating_done`);
@@ -164,10 +193,18 @@ export function addRowButton($grid) {
     return $grid.igGrid('headersTable').find("thead > tr[data-add-row='true'] > td.ui-iggrid-addrow");
 }
 
+/**
+ * The cell of column `key` in the row igGridUpdating shows while a record is being added. Its
+ * `aria-readonly` follows the column's `readOnly` setting; a read-only cell gets no editor.
+ */
+export function newRowCell($grid, key) {
+    return $grid.igGrid('headersTable').find("thead > tr[data-new-row='true']")
+        .children(`td[aria-describedby='${$grid.attr('id')}_${key}']`);
+}
+
 /** The input of a column's editor in the row igGridUpdating shows while a record is being added. */
 export function newRowEditor($grid, key) {
-    return $grid.igGrid('headersTable').find("thead > tr[data-new-row='true']")
-        .children(`td[aria-describedby='${$grid.attr('id')}_${key}']`).find('input.ui-igedit-input');
+    return newRowCell($grid, key).find('input.ui-igedit-input');
 }
 
 /**

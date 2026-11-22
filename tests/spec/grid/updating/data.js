@@ -75,3 +75,43 @@ export function releaseColumns() {
 export function statuses() {
     return [1, 2, 3, 4, 5].map((status) => ({ Status: status, Text: `Status ${status}` }));
 }
+
+/** Four products (IDs 1 to 4) whose Category is an object; a column with a mapper shows its Name. */
+export function categorizedProducts() {
+    return [
+        { ID: 1, Name: 'Bread', Description: 'Whole grain bread', Category: { ID: 0, Name: 'Food' } },
+        { ID: 2, Name: 'Milk', Description: 'Low fat milk', Category: { ID: 1, Name: 'Beverages' } },
+        { ID: 3, Name: 'Vint Soda', Description: 'Americana Variety - Mix of 6 flavors', Category: { ID: 1, Name: 'Beverages' } },
+        { ID: 4, Name: 'DVD Player', Description: '1080P Upconversion DVD Player', Category: { ID: 2, Name: 'Electronics' } },
+    ];
+}
+
+/** The categories of `categorizedProducts()`, for a combo editor of the Category column. */
+export function categories() {
+    return [{ ID: 0, Name: 'Food' }, { ID: 1, Name: 'Beverages' }, { ID: 2, Name: 'Electronics' }];
+}
+
+/** Seventeen stock items, IDs 0 to 16; the even ones are in stock. */
+export function stockItems() {
+    return Array.from({ length: 17 }, (_, id) => ({ ID: id, Name: `Item ${id}`, InStock: id % 2 === 0 }));
+}
+
+/**
+ * Three products with their suppliers, as the response of a service (`responseDataKey: 'Products'`):
+ * product 0 has one supplier, product 4 two and product 5 none. Each supplier names its product in
+ * ProductID, the foreign key of the Suppliers layout.
+ */
+export function productsWithSuppliers() {
+    return {
+        Products: [
+            { ProductID: 0, UnitsInStock: 762, ProductDescription: 'mvoaivcjcww', Suppliers: [{ SupplierID: 1, ProductID: 0, Capacity: 942 }] },
+            {
+                ProductID: 4,
+                UnitsInStock: 339,
+                ProductDescription: 'i',
+                Suppliers: [{ SupplierID: 1, ProductID: 4, Capacity: 464 }, { SupplierID: 2, ProductID: 4, Capacity: 480 }],
+            },
+            { ProductID: 5, UnitsInStock: 533, ProductDescription: 'amesbiqv', Suppliers: [] },
+        ],
+    };
+}
