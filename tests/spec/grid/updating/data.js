@@ -156,3 +156,157 @@ export function productsWithSuppliers() {
         ],
     };
 }
+
+/**
+ * Five products for the multi-row layout specs, IDs 1 to 5, all in stock. Dates are ISO strings
+ * without an offset, read as local times.
+ */
+export function layoutProducts() {
+    return [
+        { ProductID: 1, UnitsInStock: 385, ProductDescription: 'hcupquwaf oh', UnitPrice: 358.74353459046387, DateAdded: '2004-06-20T20:18:20.469', InStock: true },
+        { ProductID: 2, UnitsInStock: 602, ProductDescription: 'eliyoqfqfei', UnitPrice: 140.2894189303226, DateAdded: '2000-02-21T16:56:16.331', InStock: true },
+        { ProductID: 3, UnitsInStock: 608, ProductDescription: 'vduejuievck', UnitPrice: 567.43131092164253, DateAdded: '2002-04-21T09:06:07.142', InStock: true },
+        { ProductID: 4, UnitsInStock: 402, ProductDescription: 'kdargy', UnitPrice: 785.99307722691128, DateAdded: '2001-03-27T03:57:27.373', InStock: true },
+        { ProductID: 5, UnitsInStock: 338, ProductDescription: 'wdilltsp', UnitPrice: 157.42114473014192, DateAdded: '2006-02-28T21:22:04.059', InStock: true },
+    ];
+}
+
+const layoutColumn = (headerText, key, dataType, layout) => ({ headerText, key, dataType, ...layout });
+
+/**
+ * Three multi-row layouts of `layoutProducts()`: each record takes `rows` `<tr>`s, and its cells span
+ * `breadth` columns of the layout. `columns()` returns fresh column definitions (UnitPrice formatted
+ * `#.##`), `readOnly` names the columns igGridUpdating does not edit, `options` holds the other grid
+ * options and `cells` what each `<tr>` of a record holds, as `layoutOf` (updating.js) reads it.
+ */
+export const multiRowLayouts = [
+    {
+        name: 'two rows',
+        rows: 2,
+        breadth: 4,
+        // Tab order: ProductDescription, DateAdded, then the others.
+        columns: () => [
+            layoutColumn('ID', 'ProductID', 'number', { rowIndex: 0, columnIndex: 0, navigationIndex: 4 }),
+            layoutColumn('Units in Stock', 'UnitsInStock', 'number', { rowIndex: 1, columnIndex: 0 }),
+            layoutColumn('Product Description', 'ProductDescription', 'string', { rowIndex: 1, columnIndex: 1, colSpan: 2, navigationIndex: 0 }),
+            layoutColumn('Unit Price', 'UnitPrice', 'number', { format: '#.##', rowIndex: 0, columnIndex: 1 }),
+            layoutColumn('Date Added', 'DateAdded', 'date', { rowIndex: 0, columnIndex: 2, navigationIndex: 1 }),
+            layoutColumn('In Stock', 'InStock', 'bool', { rowIndex: 0, columnIndex: 3, rowSpan: 2 }),
+        ],
+        readOnly: ['ProductID'],
+        options: { height: '250px' },
+        cells: [
+            ['ProductID read-only', 'UnitPrice', 'DateAdded', 'InStock rowspan=2'],
+            ['UnitsInStock', 'ProductDescription colspan=2'],
+        ],
+    },
+    {
+        name: 'three rows',
+        rows: 3,
+        breadth: 4,
+        columns: () => [
+            layoutColumn('ID', 'ProductID', 'number', { rowIndex: 0, columnIndex: 0, navigationIndex: 5 }),
+            layoutColumn('Units in Stock', 'UnitsInStock', 'number', { rowIndex: 1, columnIndex: 0, colSpan: 2, navigationIndex: 4 }),
+            layoutColumn('Product Description', 'ProductDescription', 'string', { rowIndex: 2, columnIndex: 0, colSpan: 3, navigationIndex: 3 }),
+            layoutColumn('Unit Price', 'UnitPrice', 'number', { format: '#.##', rowIndex: 0, columnIndex: 1, colSpan: 3, navigationIndex: 2 }),
+            layoutColumn('Date Added', 'DateAdded', 'date', { rowIndex: 1, columnIndex: 2, colSpan: 2, navigationIndex: 1 }),
+            layoutColumn('In Stock', 'InStock', 'bool', { rowIndex: 2, columnIndex: 3, navigationIndex: 0 }),
+        ],
+        readOnly: ['DateAdded', 'ProductDescription'],
+        options: { height: '250px' },
+        cells: [
+            ['ProductID', 'UnitPrice colspan=3'],
+            ['UnitsInStock colspan=2', 'DateAdded colspan=2 read-only'],
+            ['ProductDescription colspan=3 read-only', 'InStock'],
+        ],
+    },
+    {
+        name: 'five rows, with checkboxes',
+        rows: 5,
+        breadth: 2,
+        columns: () => [
+            layoutColumn('ID', 'ProductID', 'number', { rowIndex: 0, columnIndex: 0, navigationIndex: 2 }),
+            layoutColumn('Units in Stock', 'UnitsInStock', 'number', { rowIndex: 1, columnIndex: 0, navigationIndex: 4 }),
+            layoutColumn('Product Description', 'ProductDescription', 'string', { rowIndex: 2, columnIndex: 0, navigationIndex: 0 }),
+            layoutColumn('Unit Price', 'UnitPrice', 'number', { format: '#.##', rowIndex: 3, columnIndex: 0 }),
+            layoutColumn('Date Added', 'DateAdded', 'date', { rowIndex: 4, columnIndex: 0 }),
+            layoutColumn('In Stock', 'InStock', 'bool', { rowIndex: 0, columnIndex: 1, rowSpan: 5 }),
+        ],
+        readOnly: [],
+        options: { height: '500px', renderCheckboxes: true },
+        cells: [
+            ['ProductID', 'InStock rowspan=5'],
+            ['UnitsInStock'],
+            ['ProductDescription'],
+            ['UnitPrice'],
+            ['DateAdded'],
+        ],
+    },
+];
+
+/**
+ * A 700px wide grid of `layoutProducts()` in one of `multiRowLayouts`, with autoCommit and
+ * igGridUpdating (`updating` holds its options; dialog edit mode unless it says otherwise) and the
+ * layout's read-only columns.
+ */
+export function multiRowGrid(layout, updating = {}, options = {}) {
+    return createGrid({
+        autoGenerateColumns: false,
+        primaryKey: 'ProductID',
+        autoCommit: true,
+        width: '700px',
+        columns: layout.columns(),
+        dataSource: layoutProducts(),
+        ...layout.options,
+        ...options,
+        features: [{
+            name: 'Updating',
+            editMode: 'dialog',
+            columnSettings: layout.readOnly.map((columnKey) => ({ columnKey, readOnly: true })),
+            ...updating,
+        }],
+    });
+}
+
+/**
+ * `count` companies with their address, sales and assets, "Company 1" to "Company <count>": the name
+ * is the primary key of the grids of `companyColumns()`.
+ */
+export function companies(count) {
+    return Array.from({ length: count }, (_, index) => ({
+        company: `Company ${index + 1}`,
+        address: `${index + 1} Main Street`,
+        city: `City ${index + 1}`,
+        country: ['BG', 'JP', 'US'][index % 3],
+        sales_lifetimeSales: 20000000 + index * 100000,
+        sales_quarterlySales: 200000 + index * 1000,
+        sales_yearlySales: 1000000 + index * 10000,
+        sales_marketPotential: 2000000000 + index * 1000000,
+        assets_cash: 300000 + index * 1000,
+        assets_accRec: 60000 + index * 100,
+        assets_books: 10000 + index * 10,
+    }));
+}
+
+/**
+ * The columns of `companies()` in a multi-row layout of three rows and seven columns, some of them
+ * with a width:
+ * - row 0: company ×2 | sales_lifetimeSales ×2 (two rows high) | sales_marketPotential (three rows high) | assets_cash | assets_accRec
+ * - row 1: country | city | assets_books ×2 (two rows high)
+ * - row 2: address ×2 | sales_quarterlySales | sales_yearlySales
+ */
+export function companyColumns() {
+    return [
+        { headerText: 'company', key: 'company', dataType: 'string', rowIndex: 0, columnIndex: 0, colSpan: 2, navigationIndex: 0 },
+        { headerText: 'sales_lifetimeSales', key: 'sales_lifetimeSales', dataType: 'number', rowIndex: 0, columnIndex: 2, colSpan: 2, rowSpan: 2, navigationIndex: 4 },
+        { headerText: 'sales_marketPotential', key: 'sales_marketPotential', dataType: 'number', rowIndex: 0, columnIndex: 4, rowSpan: 3, width: '100px', navigationIndex: 7 },
+        { headerText: 'assets_cash', key: 'assets_cash', dataType: 'number', rowIndex: 0, columnIndex: 5, width: '100px', navigationIndex: 8 },
+        { headerText: 'assets_accRec', key: 'assets_accRec', dataType: 'number', rowIndex: 0, columnIndex: 6, width: '200px', navigationIndex: 9 },
+        { headerText: 'country', key: 'country', dataType: 'string', rowIndex: 1, columnIndex: 0, width: '100px', navigationIndex: 1 },
+        { headerText: 'city', key: 'city', dataType: 'string', rowIndex: 1, columnIndex: 1, width: '100px', navigationIndex: 2 },
+        { headerText: 'assets_books', key: 'assets_books', dataType: 'number', rowIndex: 1, columnIndex: 5, colSpan: 2, rowSpan: 2, navigationIndex: 10 },
+        { headerText: 'address', key: 'address', dataType: 'string', rowIndex: 2, columnIndex: 0, colSpan: 2, navigationIndex: 3 },
+        { headerText: 'sales_quarterlySales', key: 'sales_quarterlySales', dataType: 'number', rowIndex: 2, columnIndex: 2, width: '100px', navigationIndex: 5 },
+        { headerText: 'sales_yearlySales', key: 'sales_yearlySales', dataType: 'number', rowIndex: 2, columnIndex: 3, width: '100px', navigationIndex: -1 },
+    ];
+}

@@ -14,7 +14,10 @@
 //   `ui-state-disabled`.
 // - The delete button `<id>_updating_deletehover` over the hovered record.
 // - The "Add new row" row (`thead > tr[data-add-row]`) and, while a record is added, the row of
-//   editors (`thead > tr[data-new-row]`), both in the headers table.
+//   editors (`thead > tr[data-new-row]`), both in the headers table. With a multi-row layout (columns
+//   with `rowIndex`, `columnIndex`, `rowSpan`, `colSpan`), the "Add new row" cell spans every column of
+//   the layout, and a record and the row of editors take a `<tr>` for each row of the layout (all of
+//   a record's with its `data-id`).
 // - An igCombo editor (`editorType: 'combo'`) is created on a `span.ui-igcombo-wrapper` in the cell
 //   (in the row edit dialog, on the input inside that wrapper), with its drop-down button
 //   `.ui-igcombo-button` in the wrapper; the drop-down list is appended to `<body>`.
@@ -207,6 +210,47 @@ export function newRowCell($grid, key) {
 /** The input of a column's editor in the row igGridUpdating shows while a record is being added. */
 export function newRowEditor($grid, key) {
     return newRowCell($grid, key).find('input.ui-igedit-input');
+}
+
+/**
+ * The `<tr>`s of the row igGridUpdating shows while a record is being added (hidden while none is):
+ * one for each row of a multi-row layout.
+ */
+export function newRows($grid) {
+    return $grid.igGrid('headersTable').find("thead > tr[data-new-row='true']");
+}
+
+/**
+ * What each `<tr>` of `$rows` holds (the `<tr>`s of a record or of the row for adding records in a
+ * multi-row layout): for each `<tr>`, its cells in order, each as its column key followed by
+ * `colspan=<n>` and `rowspan=<n>` when they are more than 1, and `read-only` when its `aria-readonly`
+ * is "true" (any other value than "true" and "false" is listed as `aria-readonly=<value>`):
+ * `[['ProductID read-only', 'UnitPrice', 'InStock rowspan=2'], ['UnitsInStock colspan=2']]`.
+ */
+export function layoutOf($grid, $rows) {
+    return $rows.toArray().map((tr) => [...tr.children].map((td) => {
+        const readOnly = td.getAttribute('aria-readonly');
+        return [
+            keyOf($grid, td),
+            td.colSpan > 1 && `colspan=${td.colSpan}`,
+            td.rowSpan > 1 && `rowspan=${td.rowSpan}`,
+            readOnly === 'true' ? 'read-only' : readOnly !== 'false' && `aria-readonly=${readOnly}`,
+        ].filter(Boolean).join(' ');
+    }));
+}
+
+/**
+ * What the cells of `$rows` (all `<tr>`s of a record in a multi-row layout) show, by column key: the
+ * text, trimmed (`''` for an empty cell), or for a checkbox the grid rendered (`renderCheckboxes`)
+ * `'[x]'` when it is checked and `'[ ]'` when it is not.
+ */
+export function shownValues($grid, $rows) {
+    const values = {};
+    $rows.children('td').each((_, td) => {
+        const $checkbox = jq()(td).children('span.ui-igcheckbox-container').find('span.ui-icon-check');
+        values[keyOf($grid, td)] = $checkbox.length ? ($checkbox.hasClass('ui-igcheckbox-small-off') ? '[ ]' : '[x]') : td.textContent.trim();
+    });
+    return values;
 }
 
 /**
