@@ -17,6 +17,10 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
   the npm package `@infragistics/ignite-ui-full` (npm ci, the licensed feed). Nothing of the product is committed
   for any of them.
+- `apps/page-designer` (designer.igniteui.com) is a static, client-side app, imported on 2026-11-22 with its
+  history. The component packages it loads (`ig-pkg-*`, formerly submodules) are inlined under `modules/`. It
+  does not build yet: its Grunt, Bower, Kudu and MSBuild files are historical and go in #25. Its product bundles
+  were dropped from the history, so it has no product until its build takes one from npm.
 - GitHub workflows: `igniteui-ci.yml` lints, builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
@@ -38,7 +42,8 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
   for most of the .NET code. Bower is gone: the
   unmigrated QUnit pages in `Tests/Dev` still point into `bower_components`, but nothing runs them,
-  and each goes when it is migrated. Do not add Bower back.
+  and each goes when it is migrated. `apps/page-designer` keeps its `bower.json` until #25 replaces it.
+  Do not add Bower back.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
 around it. When you change how something is built or tested, update this file and the README in the

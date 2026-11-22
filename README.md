@@ -20,6 +20,7 @@ The open-source controls are **not** in this repo. They live in the public
 | [`apps/samples-browser`](apps/samples-browser) | The samples browser site (ASP.NET Core on .NET 10, English and Japanese) | Website |
 | [`apps/script-combiner`](apps/script-combiner) | The "download a custom build" page (ASP.NET Core on .NET 10, English and Japanese), which combines scripts on demand from the published packages | Website |
 | [`apps/theme-exporter`](apps/theme-exporter) | The Bootstrap theme generator (ASP.NET Core on .NET 10, English and Japanese), which compiles Ignite UI themes from Bootstrap 3 variables | Website |
+| [`apps/page-designer`](apps/page-designer) | The Page Designer at designer.igniteui.com: a static, client-side drag-and-drop page designer, with the component packages it loads in `modules/`. It does not build from here yet (#25) | Website |
 | [`apps/shared`](apps/shared) | What the igniteui.com apps share: the Infragistics header and footer (ig-chrome snapshot), the library that renders it, and its sync script | Part of the apps |
 | [`samples`](samples) | Old developer demo pages, kept for reference | Not shipped |
 
@@ -83,6 +84,12 @@ It was rewritten on the way in, so commit hashes differ from Azure DevOps:
 - files were moved under the folders above and submodule links were removed;
 - content that is no longer used (old test suites, project templates, bug samples, large binaries) was left out;
 - credentials found in old build files were redacted.
+
+The Page Designer came in later, on 2026-11-22, from the Azure DevOps repository `Page Designer` (in the
+project of the same name), in the same way. Its three submodules, the archived GitHub repositories
+`IgniteUI/ig-pkg-bootstrap`, `ig-pkg-html` and `ig-pkg-igniteui`, were inlined with their history under
+`apps/page-designer/modules`. The product bundles (`infragistics.*.js`) that these repositories had
+committed were dropped from every commit.
 
 Azure DevOps remains the read-only archive. `Merged PR <number>` in old commit messages refers to pull
 requests there.
