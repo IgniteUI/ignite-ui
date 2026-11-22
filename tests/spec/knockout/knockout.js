@@ -17,11 +17,12 @@ export const KNOCKOUT_GRID_MODULES = [
 const RENDER_TIMEOUT = 5000;
 
 /**
- * Loads the igGrid Knockout extension and `modules` (the grid features a spec needs) with Knockout.
+ * Loads the igGrid Knockout extension and `modules` (the grid features a spec needs) with Knockout,
+ * and `libraries` (`['knockout.mapping']` for the mapping plugin, `ko.mapping`).
  * Returns the page's jQuery and Knockout.
  */
-export async function loadKnockoutGrid(modules = []) {
-    const $ = await loadIgnite({ modules: [...KNOCKOUT_GRID_MODULES, ...modules] });
+export async function loadKnockoutGrid(modules = [], { libraries = [] } = {}) {
+    const $ = await loadIgnite({ modules: [...KNOCKOUT_GRID_MODULES, ...modules], libraries });
     return { $, ko: window.ko };
 }
 
@@ -35,18 +36,21 @@ export async function loadKnockoutGrid(modules = []) {
  * - an object of grid options whose `dataSource` is an observable array of the model, which the
  *   binding reads from the binding context (`data-bind="igGrid: $igGrid"`).
  *
+ * `widget: 'igHierarchicalGrid'` binds an igHierarchicalGrid with its own binding handler instead
+ * (`data-bind="igHierarchicalGrid: …"`); the table is then its root grid.
+ *
  * The data-bind attribute matters: the binding of the cells of fixed columns finds the grid by it.
  */
-export async function bindGrid(model, binding, { id = uniqueId('grid'), parent = fixture() } = {}) {
+export async function bindGrid(model, binding, { id = uniqueId('grid'), parent = fixture(), widget = 'igGrid' } = {}) {
     const $ = window.jQuery;
     const { ko } = window;
     const text = typeof binding === 'string' ? binding : '$igGrid';
-    const $grid = $('<table></table>').attr({ id, 'data-bind': `igGrid: ${text}` }).appendTo(parent);
-    track($grid, 'igGrid');
+    const $grid = $('<table></table>').attr({ id, 'data-bind': `${widget}: ${text}` }).appendTo(parent);
+    track($grid, widget);
     let timer;
     const rendered = new Promise((resolve, reject) => {
         $grid.one('iggridrendered', () => resolve());
-        timer = setTimeout(() => reject(new Error(`igGrid #${id} did not render within ${RENDER_TIMEOUT} ms.`)), RENDER_TIMEOUT);
+        timer = setTimeout(() => reject(new Error(`${widget} #${id} did not render within ${RENDER_TIMEOUT} ms.`)), RENDER_TIMEOUT);
     });
     try {
         ko.applyBindings(model, $grid[0], (context) => {
@@ -81,12 +85,14 @@ export function cellText($grid, id, key) {
 /**
  * What the grid shows for each record it renders, in order: the texts of the record's cells by
  * column key, from every row that shows it (in the fixed and the unfixed part, each row of a
- * multi-row layout, each row of igGridResponsive's vertical rendering). Group rows are left out.
+ * multi-row layout, each row of igGridResponsive's vertical rendering). Group rows are left out, and
+ * so are the rows of the child grids of an igHierarchicalGrid, which have containers of their own.
  */
 export function shownRecords($grid) {
     const prefix = `${$grid.attr('id')}_`;
     const records = new Map();
-    $grid.igGrid('container').find('tbody > tr[data-id]').not('[data-grouprow]').each((_, tr) => {
+    const container = $grid.igGrid('container')[0];
+    window.jQuery(container).find('tbody > tr[data-id]').not('[data-grouprow]').filter((_, tr) => tr.closest('.ui-iggrid') === container).each((_, tr) => {
         const id = tr.getAttribute('data-id');
         const texts = records.get(id) ?? {};
         records.set(id, texts);
