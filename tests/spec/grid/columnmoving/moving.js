@@ -1,7 +1,8 @@
 // What the igGridColumnMoving specs look at and act on: the order of the header and data cells, the
 // moveColumn API, the "Move To" submenu igGridColumnMoving adds to the feature chooser, and the
 // drop-down of the moving indicator it renders instead when it would be the only item there.
-// Keeping the markup knowledge here lets the specs read as behaviour.
+// Keeping the markup knowledge here lets the specs read as behaviour. The order of the cells, the
+// columns and moveColumn work for an igTreeGrid with igTreeGridColumnMoving as well (see `gridOf`).
 import { expect, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { click, createGrid, waitForEvent } from '#harness';
@@ -24,6 +25,14 @@ export function productsGrid({ moving = {}, features = [], ...options } = {}) {
     });
 }
 
+/**
+ * The igGrid instance of `$grid`. An igTreeGrid keeps its instance under the name igGrid too, but the
+ * `$grid.igGrid(...)` bridge does not find it there, so the helpers call the instance's methods.
+ */
+function gridOf($grid) {
+    return $grid.data('igGrid');
+}
+
 /** The key of a column header cell, or the id of a multi-column header; '' for other header cells. */
 function headerKey(th, $grid) {
     const mchId = th.getAttribute('data-mch-id');
@@ -34,7 +43,7 @@ function headerKey(th, $grid) {
 }
 
 function headersTable($grid, fixed) {
-    return fixed ? $grid.igGrid('fixedHeadersTable') : $grid.igGrid('headersTable');
+    return fixed ? gridOf($grid).fixedHeadersTable() : gridOf($grid).headersTable();
 }
 
 /**
@@ -63,7 +72,7 @@ export function keysOf($cells, $grid) {
 
 /** The keys of the columns the cells of the first data row belong to, in order. */
 export function cellKeys($grid, { fixed = false } = {}) {
-    const $table = fixed ? $grid.igGrid('fixedTable') : $grid;
+    const $table = fixed ? gridOf($grid).fixedTable() : $grid;
     return keysOf($table.children('tbody').children('tr').first().children('td'), $grid);
 }
 
@@ -87,21 +96,22 @@ export async function expectOrder($grid, keys) {
 
 /** The keys of the grid's `columns` option, in order. */
 export function columnKeys($grid) {
-    return $grid.igGrid('option', 'columns').map(({ key }) => key);
+    return gridOf($grid).options.columns.map(({ key }) => key);
 }
 
 /** The header cell of a column (or multi-column header). */
 export function headerCell($grid, key) {
-    return $grid.igGrid('container').find(`th[id='${$grid.attr('id')}_${key}'], th[data-mch-id='${key}']`);
+    return gridOf($grid).container().find(`th[id='${$grid.attr('id')}_${key}'], th[data-mch-id='${key}']`);
 }
 
 /**
- * Calls igGridColumnMoving's `moveColumn` and resolves with the columns its callback receives, once
- * the move is done (with `inDom`, the grid moves the cells after a timeout).
+ * Calls igGridColumnMoving's (or igTreeGridColumnMoving's) `moveColumn` and resolves with the columns
+ * its callback receives, once the move is done (with `inDom`, the grid moves the cells after a timeout).
  */
 export function moveColumn($grid, column, target, after, inDom) {
+    const widget = $grid.data('igTreeGridColumnMoving') ? 'igTreeGridColumnMoving' : 'igGridColumnMoving';
     return new Promise((resolve) => {
-        $grid.igGridColumnMoving('moveColumn', column, target, after, inDom, resolve);
+        $grid[widget]('moveColumn', column, target, after, inDom, resolve);
     });
 }
 
