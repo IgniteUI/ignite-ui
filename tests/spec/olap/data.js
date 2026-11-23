@@ -1,6 +1,7 @@
-// Flat data for the OLAP specs, from the old pages' metadata.js and carData.js. Every export is a
-// function that returns fresh objects: igOlapFlatDataSource writes into the options it is given (it
-// replaces their `dataSource` with a $.ig.DataSource), so no two data sources share them.
+// Data for the OLAP specs: flat data from the old pages' metadata.js and carData.js, and the catalogs
+// of the fake XMLA server (`adventureWorks`). Every export is a function that returns fresh objects:
+// igOlapFlatDataSource writes into the options it is given (it replaces their `dataSource` with a
+// $.ig.DataSource), so no two data sources share them.
 
 /** Two people, the items of the test cube. */
 export function people() {
