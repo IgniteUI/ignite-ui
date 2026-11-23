@@ -289,12 +289,14 @@ function discover(rowsets, { requestType, restrictions }) {
  * the tuples of the columns and rows axes as arrays of member unique names (measures included), and
  * the cells, row after row (null for an empty cell; see `executeResponse`). Each result also has a
  * slicer axis with the members of the statement's WHERE clause, or the cube's default measure.
- * `answer`, when given, answers a request before the server does: it gets the request as
- * `parseRequest` reads it and returns a response or nothing.
+ * `answer`, when given, answers a request before the server does: it gets the request as the
+ * server records it and the Request itself, and returns a response or nothing.
  *
- * Returns the server: `requests` lists every request as `parseRequest` reads it, `unexpected` the
- * ones it could not answer, `discovers()` the Discover requests as `'TYPE restriction=value …'` and
- * `statements()` the statements of the Execute requests.
+ * Returns the server: `requests` lists every request as `parseRequest` reads it, with the
+ * `credentials` mode of the Request (`include` when the XHR was sent with credentials) and its
+ * `headers` (names in lower case); `unexpected` lists the ones it could not answer, `discovers()`
+ * the Discover requests as `'TYPE restriction=value …'` and `statements()` the statements of the
+ * Execute requests.
  */
 export async function xmlaServer({ catalogs = adventureWorks(), execute = {}, answer, url = '/xmla' } = {}) {
     const { rowsets, members } = schema(catalogs);
@@ -342,9 +344,10 @@ export async function xmlaServer({ catalogs = adventureWorks(), execute = {}, an
         });
     };
     await fakeRemote(http.post(url, async ({ request }) => {
-        const xmla = parseRequest(await request.text());
+        const asked = parseRequest(await request.text());
+        const xmla = { ...asked, credentials: request.credentials, headers: Object.fromEntries(request.headers) };
         server.requests.push(xmla);
-        const answered = answer?.(xmla);
+        const answered = answer?.(xmla, request);
         if (answered) {
             return answered;
         }
@@ -353,7 +356,7 @@ export async function xmlaServer({ catalogs = adventureWorks(), execute = {}, an
         } catch (error) {
             // A fault, not an HTTP error: the data source fails with its text.
             server.unexpected.push(xmla);
-            return xmlResponse(soapFault(`The fake XMLA server cannot answer ${JSON.stringify(xmla)}: ${error.message}`));
+            return xmlResponse(soapFault(`The fake XMLA server cannot answer ${JSON.stringify(asked)}: ${error.message}`));
         }
     }));
     return server;
