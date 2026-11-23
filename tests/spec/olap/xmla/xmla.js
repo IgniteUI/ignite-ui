@@ -258,6 +258,18 @@ function schema(catalogs) {
                     });
                 }
             }
+            // A KPI's status and trend are the calculated measures `<name> Status` and `<name> Trend` a
+            // server makes for it, its value and goal the measures it names or `<name> Value` and
+            // `<name> Goal`. It has no weight.
+            for (const kpi of cube.kpis ?? []) {
+                const measure = (name) => bracket('Measures', name);
+                rowsets.MDSCHEMA_KPIS.push({
+                    ...inCube, MEASUREGROUP_NAME: kpi.measureGroup, KPI_NAME: kpi.name, KPI_CAPTION: kpi.name, KPI_DISPLAY_FOLDER: kpi.folder,
+                    KPI_VALUE: measure(kpi.value ?? `${kpi.name} Value`), KPI_GOAL: measure(kpi.goal ?? `${kpi.name} Goal`),
+                    KPI_STATUS: measure(`${kpi.name} Status`), KPI_TREND: measure(`${kpi.name} Trend`),
+                    KPI_STATUS_GRAPHIC: kpi.status, KPI_TREND_GRAPHIC: kpi.trend, KPI_WEIGHT: '',
+                });
+            }
         }
     }
     return { rowsets, members };
