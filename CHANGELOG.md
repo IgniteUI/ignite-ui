@@ -178,6 +178,9 @@ adds an entry under "Unreleased" in the same pull request.
   descriptions of `GridUpdating.SaveChangesSuccessHandler`, `SaveChangesErrorHandler`, `WrapAround` and
   `RowEditDialogOptions`, `ComboModel.Disabled`, `GroupByColumnSettingWrapper.CompareFunc` and
   `SchedulerViewModeSettingsWrapper.View`, whose comments were malformed. (#74)
+- igScheduler: `destroy` removes the scheduler and its dialogs also after an occurrence of a recurring
+  appointment was opened. It threw `Cannot read properties of undefined (reading 'igButton')` and stopped
+  halfway, leaving the widget, its dialogs and their event handlers in the page. (#294)
 
 ### Security
 

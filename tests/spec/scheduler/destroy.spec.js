@@ -108,9 +108,7 @@ describe('igScheduler destroy', () => {
         expect(await destroy($scheduler, before)).toEqual(destroyed($scheduler, before));
     });
 
-    // Last in the file: until the fix, destroy stops halfway and leaves a modal dialog in the page.
-    // Known bug SCHEDULER-DESTROY-OCCURRENCE, #294 (Tests/README.md): once the dialog that asks to edit
-    // an occurrence or the series has been opened, destroy throws on a misspelled name of its button.
+    // #294: destroy threw on a misspelled name of a button of this dialog and stopped halfway.
     it('restores its element and leaves nothing behind, with the dialog that asks to edit an occurrence or the series open', async () => {
         const { $scheduler, before } = await schedulerWithContent([{
             id: 'daily', subject: 'Daily meeting', start: date('2017-04-17 10:00'), end: date('2017-04-17 11:00'), recurrence: 'FREQ=DAILY;COUNT=3',

@@ -2761,7 +2761,7 @@
 					.addClass(this.css.editAppointmentDialogActions);
 
 			$editDialogConfirmation.appendTo($editDialogContainer);
-			this._options.$editAppointmentDialogoccurrenceButton = $("<input type='button' />")
+			this._options.$editAppointmentDialogOccurrenceButton = $("<input type='button' />")
 				.addClass(this.css.editAppointmentDialogOccurrenceButton)
 				.appendTo($editDialogActions)
 				.igButton({
