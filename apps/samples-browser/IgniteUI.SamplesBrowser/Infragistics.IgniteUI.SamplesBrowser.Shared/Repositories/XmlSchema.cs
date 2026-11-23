@@ -80,6 +80,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         public readonly string ApiLink = "ApiLink";
         public readonly string IsOSS = "IsOSS";
         public readonly string OSSSampleUrl = "OSSSampleUrl";
+        /// <summary>&lt;JsFiddle Exclude="true" Reason="…" /&gt;: a sample that cannot run in jsFiddle, and why.</summary>
+        public readonly string JsFiddle = "JsFiddle";
     }
 
     public class XmlAttributes
@@ -98,6 +100,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 		public readonly string ShortDescription = "ShortDescription";
         public readonly string ID = "ID";
         public readonly string Location = "Location";
+        public readonly string Exclude = "Exclude";
         public readonly string Class = "Class";
     }
 

@@ -671,6 +671,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 code.Css = GetCss(this._htmlDocument);
             }
 
+            code.CanOpenInJsFiddle = CanOpenInJsFiddle(sample);
+
             if (sample.IsAspNetMvc)
             {
                 code.Controller = ReplaceLocalizedStrings(ProcessControllerCodeSource());
@@ -695,6 +697,181 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 return ReplaceLocalizedStrings(fileContents);
             }
             return null;
+        }
+
+        /// <summary>
+        /// True for a sample that can run in jsFiddle: an HTML sample (not an ASP.NET one, which needs the server) that
+        /// its metadata does not exclude with &lt;JsFiddle Exclude="true" Reason="…" /&gt;.
+        /// </summary>
+        public bool CanOpenInJsFiddle(Sample sample)
+        {
+            return sample != null && !sample.IsAspNetMvc && !sample.IsExcludedFromJsFiddle
+                && File.Exists(FileSystem.HtmlSourcePath(sample.SamplePathResolved, sample.ControlPathResolved));
+        }
+
+        /// <summary>
+        /// The sample as jsFiddle's fields, from its HTML file in the page's language, or null when it cannot run there
+        /// (<see cref="CanOpenInJsFiddle"/>). Laid out as the MVC 5 site's jsFiddle export did:
+        /// - HTML: the head's style sheets, style blocks and scripts as tags, in their order (jsFiddle does not load its
+        ///   external resources in order), then the body's markup, with templates (scripts of other types) and style
+        ///   blocks where they are. The style blocks stay after the theme's style sheets, so that they override them as on
+        ///   the site; jsFiddle's CSS panel goes before the HTML panel, so it is left empty.
+        /// - JavaScript: the inline scripts, unchanged and in order, at the bottom of the body (wrap "b"), so they run as
+        ///   they do in the sample, with the functions they declare still global.
+        /// A TypeScript sample's compiled script goes into the JavaScript panel in place of its script tag.
+        /// URLs are absolute: data files through the js-data route, with the paths in them absolute too, and the site's
+        /// own files from the public site of the page's language (<see cref="IAppUrlHelper.PublicSiteBaseUrl"/>); jQuery
+        /// and the product from the CDN, as in the code viewer's full page, except the files the CDN does not have. The
+        /// CDN has the English build only, so a Japanese sample also loads the CDN's Japanese resources and switches the
+        /// widgets to Japanese.
+        /// </summary>
+        public JsFiddleCode GetJsFiddleCode(Sample sample)
+        {
+            if (!CanOpenInJsFiddle(sample))
+                return null;
+            this.Sample = sample;
+            string source = ProcessRawSource();
+            if (source == null)
+                return null;
+            source = ReplaceLocalizedStrings(source);
+            HtmlDocument doc = GetHtmlDocument(source);
+            HtmlNode head = doc.DocumentNode.Descendants("head").FirstOrDefault();
+            HtmlNode body = doc.DocumentNode.Descendants("body").FirstOrDefault();
+            if (body == null)
+                return null;
+
+            var resources = new List<string>();
+            var templates = new List<string>();
+            var scripts = new List<string>();
+
+            if (head != null)
+            {
+                foreach (HtmlNode node in head.Descendants().ToList())
+                {
+                    if (node.Name == "link" && IsStyleSheet(node))
+                        resources.Add(node.OuterHtml);
+                    else if (node.Name == "style")
+                        resources.Add("<style>\r\n" + CleanCode(node.InnerHtml) + "\r\n</style>");
+                    else if (node.Name == "script")
+                    {
+                        string compiled = CompiledTypeScript(node);
+                        if (compiled != null)
+                            scripts.Add(compiled);
+                        else if (node.Attributes["src"] != null)
+                            resources.Add(node.OuterHtml);
+                        else if (IsJavaScript(node))
+                            scripts.Add(node.InnerHtml);
+                        else
+                            templates.Add(node.OuterHtml);
+                    }
+                }
+            }
+
+            // The body's style blocks stay in the markup.
+            foreach (HtmlNode node in body.Descendants().Where(n => n.Name == "script").ToList())
+            {
+                string compiled = CompiledTypeScript(node);
+                if (compiled != null)
+                {
+                    scripts.Add(compiled);
+                    node.Remove();
+                }
+                else if (node.Attributes["src"] == null && IsJavaScript(node))
+                {
+                    scripts.Add(node.InnerHtml);
+                    node.Remove();
+                }
+            }
+
+            if (string.Equals(sample.Control.Culture, "ja", StringComparison.OrdinalIgnoreCase))
+            {
+                // The CDN has the English build: its Japanese resources and regional settings, and the switch to them.
+                resources.Add(string.Format("<script src=\"{0}js/i18n/infragistics-ja.js\"></script>", Config.IgCdnRoot));
+                resources.Add(string.Format("<script src=\"{0}js/modules/i18n/regional/infragistics.ui.regional-ja.js\"></script>", Config.IgCdnRoot));
+                // A sample that loads the product with infragistics.loader.js has no $.ig.util yet when the switch runs:
+                // its loader loads the Japanese resources and regional settings, and switches once they are loaded, before
+                // the sample creates its widgets (preinit comes before ready).
+                for (int i = 0; i < scripts.Count; i++)
+                    scripts[i] = Regex.Replace(scripts[i], @"\$\.ig\.loader\(\{(?<space>\s*)", match =>
+                    {
+                        string space = match.Groups["space"].Value.Length > 0 ? match.Groups["space"].Value : " ";
+                        return "$.ig.loader({" + space + "locale: \"ja\"," + space + "regional: \"ja\","
+                            + space + "preinit: function () { $.ig.util.changeGlobalLanguage(\"ja\"); }," + space;
+                    });
+                scripts.Insert(0, "// Ignite UI in Japanese: the CDN's build is English, with its Japanese resources loaded above.\r\n"
+                    + "if ($.ig && $.ig.util && $.ig.util.changeGlobalLanguage) { $.ig.util.changeGlobalLanguage(\"ja\"); }");
+            }
+
+            var html = new StringBuilder();
+            html.Append(string.Join("\r\n", resources));
+            if (templates.Count > 0)
+                html.Append("\r\n\r\n").Append(string.Join("\r\n", templates));
+            // jsFiddle has its own body element: the sample's body style as a rule (the dock manager's height).
+            string bodyStyle = body.GetAttributeValue("style", "").Trim();
+            if (bodyStyle.Length > 0)
+                html.Append("\r\n\r\n<style>\r\nbody { ").Append(bodyStyle).Append(" }\r\n</style>");
+            html.Append("\r\n\r\n").Append(CleanCode(body.InnerHtml));
+
+            return new JsFiddleCode
+            {
+                // An overview's Title is "Overview" once its page has been shown (ViewModelFactory.CreateSampleViewModel).
+                Title = sample.IsOverview ? sample.Control.Name : sample.Title,
+                // jsFiddle's description is plain text; a sample's description can have markup.
+                Description = sample.Description != null ? HtmlEntity.DeEntitize(Regex.Replace(sample.Description, "<[^>]+>", "")).Trim() : null,
+                Html = WithoutVoidEndTags(ToJsFiddleUrls(html.ToString().Trim())),
+                Css = "",
+                JavaScript = ToJsFiddleUrls(string.Join("\r\n\r\n", scripts.Select(s => CleanCode(s)).Where(s => s.Length > 0))),
+            };
+        }
+
+        private static bool IsStyleSheet(HtmlNode link)
+        {
+            return link.Attributes["rel"] != null && string.Equals(link.Attributes["rel"].Value, "stylesheet", StringComparison.OrdinalIgnoreCase);
+        }
+
+        // A script element of JavaScript; other types are templates (text/x-jquery-tmpl, text/template, …).
+        private static bool IsJavaScript(HtmlNode script)
+        {
+            string type = script.Attributes["type"] != null ? script.Attributes["type"].Value.Trim().ToLowerInvariant() : "";
+            return type == "" || type == "text/javascript" || type == "application/javascript";
+        }
+
+        // The compiled script of a TypeScript sample (src="../../TypeScriptSamples/{control}/typescript.js"), or null.
+        private string CompiledTypeScript(HtmlNode script)
+        {
+            string src = script.Attributes["src"] != null ? script.Attributes["src"].Value : null;
+            Match match = src != null ? Regex.Match(src, @"TypeScriptSamples/(?<name>[\w-]+)/typescript\.js$") : Match.Empty;
+            if (!match.Success)
+                return null;
+            string compiled = GetFileContents(string.Format("{0}/{1}/typescript.js", FileSystem.JsDirectory, match.Groups["name"].Value));
+            return compiled != null ? ReplaceLocalizedStrings(compiled) : null;
+        }
+
+        // Absolute URLs for a fiddle: data files through the js-data route, the site's files from the public site of the
+        // page's language, jQuery and the product from the CDN, except the product files the CDN does not have. A fiddle
+        // is a public page, so it uses the public URLs whichever instance made it: a local or staging site is not
+        // reachable from jsFiddle, and the request's URL could have the wrong scheme behind a proxy. The data files'
+        // own paths (images) come as absolute URLs too (urls=absolute), as the fiddle runs on jsFiddle's host.
+        private string ToJsFiddleUrls(string code)
+        {
+            if (string.IsNullOrEmpty(code))
+                return code;
+            string baseUrl = PathHelper.PublicSiteBaseUrl(Sample.Control.Culture);
+            code = Regex.Replace(code, string.Format(@"\.\./\.\./{0}/(?<file>[\w.-]+)\.js", Regex.Escape(FileSystem.DataFileDirectoryName)),
+                match => string.Format("{0}{1}/{2}?urls=absolute", baseUrl, Config.DataFileRoutePath, match.Groups["file"].Value), RegexOptions.IgnoreCase);
+            code = code.Replace("../../igniteui/js/extensions/", baseUrl + "igniteui/js/extensions/")
+                .Replace("../../igniteui/dockmanager/", baseUrl + "igniteui/dockmanager/");
+            if ((this.Sample.ControlPathResolved == "map" || this.Sample.ControlPathResolved == "popover") && !string.IsNullOrEmpty(this.Config.BingMapsKey))
+                code = ReplaceMapHelperUrl(code);
+            code = CodeFormatter.ReplaceDependenciessWithCdn(code, baseUrl);
+            // A sample runs at /{control}/{sample}, so "../images/…" is the site's /images/… too.
+            return Regex.Replace(code, @"(?<=[""'(])\.\./(?=\w)", baseUrl);
+        }
+
+        // HtmlAgilityPack writes elements that have no content, such as links, with an end tag (see FixHtmlDocument).
+        private static string WithoutVoidEndTags(string html)
+        {
+            return Regex.Replace(html, @"></(link|input|img|br|hr|meta|source|col|area|param|wbr)>", " />", RegexOptions.IgnoreCase);
         }
 
 		#endregion

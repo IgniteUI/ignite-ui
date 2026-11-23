@@ -6,6 +6,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string ViewsDirectory { get; }
         string ControllersDirectory { get; }
         string ModelsDirectory { get; }
+        /// <summary>The site's js folder, where the build writes the compiled TypeScript samples ({control}/typescript.js).</summary>
+        string JsDirectory { get; }
         string HtmlSourcePath(string p1, string p2);
         string TypeScriptSourcePath(string samplePath, string componentPath);
         string AngularSourcePath(string samplePath, string componentPath);

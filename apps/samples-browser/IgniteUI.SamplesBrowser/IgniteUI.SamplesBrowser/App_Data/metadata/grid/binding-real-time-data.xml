@@ -18,6 +18,7 @@
       <HelpTopic Title="igGrid を JavaScript 配列および JSON 配列にバインディング (igGrid)" TopicName="iggrid-binding-to-javascript-array-and-json-array"/>
     </HelpTopics>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="It connects to the site's SignalR hub, which takes connections from the site's own pages only." />
   <ServerRuntime>File</ServerRuntime>
   <Status>New</Status>
   <ApiLinks>

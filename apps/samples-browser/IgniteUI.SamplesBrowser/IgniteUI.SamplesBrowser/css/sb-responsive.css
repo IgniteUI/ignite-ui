@@ -1553,6 +1553,26 @@ so that the content is unclickable while menu is shown
 	overflow : auto;
 }
 
+/* --- JsFiddle: the code viewer's "Show in jsFiddle" (Views/Shared/_CodeViewer.cshtml) --- */
+#JSFiddle a
+{
+	background  : url(../images/JSFiddle-img.png) no-repeat 10px center #09f;
+	color       : #fff;
+	border      : none;
+	padding     : 0 10px 0 50px;
+	position    : relative;
+	float       : right;
+	line-height : 40px;
+	font-size   : 16px;
+}
+
+#JSFiddle a:hover
+{
+	text-decoration : none;
+	background      : url(../images/JSFiddle-img.png) no-repeat 10px center #0083db;
+}
+/* --- End JsFiddle --- */
+
 .learning-section ul
 {
 	list-style : none;

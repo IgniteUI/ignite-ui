@@ -17,6 +17,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string ReplaceRelativeUrls(string content, string root = null);
         string SamplesBrowserContent(string relativeUrl, UrlScheme scheme = UrlScheme.Default);
         string GetBaseUrl();
+        string PublicSiteBaseUrl(string language);
         string ToCanonical(string lang = "");
     }
 }

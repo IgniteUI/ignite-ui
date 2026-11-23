@@ -138,6 +138,24 @@ namespace IgniteUI.SamplesBrowser.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// ~/{control}/{sample}/jsfiddle, the code viewer's "Show in jsFiddle": a page whose form posts the sample to
+        /// jsFiddle, built from the sample's HTML on request (SampleSourceCodeRepository.GetJsFiddleCode). Not found for
+        /// ASP.NET samples and for samples whose metadata excludes them.
+        /// </summary>
+        public ActionResult JsFiddle(string samplePath, string controlPath)
+        {
+            Control control = this.ControlRepository.GetControl(controlPath);
+            if (control == null)
+                return NotFound();
+            Sample sample = ViewModelFactory.GetSampleFromTOC(this.TableOfContentsRepository, samplePath, control.PathID, MemoryCache.Default)
+                ?? this.SampleRepository.GetSample(samplePath, control);
+            JsFiddleCode code = sample != null ? this.SampleSourceCodeRepository.GetJsFiddleCode(sample) : null;
+            if (code == null)
+                return NotFound();
+            return View("JsFiddle", code);
+        }
+
         public ActionResult Control(string controlPath)
         {
             Control control = this.ControlRepository.GetControl(controlPath);
@@ -146,7 +164,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
             return RedirectToAction("Sample", new { controlPath = controlPath, samplePath="overview" });
         }
 
-        public ActionResult Data(string fileName)
+        // urls=absolute: the file's paths as absolute URLs of the public site, for a fiddle, which loads the file from
+        // there and runs on jsFiddle's host (SampleSourceCodeRepository.GetJsFiddleCode).
+        public ActionResult Data(string fileName, string urls = null)
         {
             fileName = FileNameOf(fileName);
             if (fileName == null)
@@ -156,7 +176,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
             if (!System.IO.File.Exists(file))
                 return NotFound();
             JavaScriptSourceBuilder jsBuilder = new JavaScriptSourceBuilder(this.Config, PathHelper);
-            return JavaScript(jsBuilder.ReplaceResourceUrls(file));
+            string baseUrl = urls == "absolute" ? PathHelper.PublicSiteBaseUrl(Resources.Culture) : null;
+            return JavaScript(jsBuilder.ReplaceResourceUrls(file, baseUrl));
         }
 
         public ActionResult Js(string fileName)

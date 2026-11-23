@@ -60,13 +60,38 @@ it from its content root (the project folder); only the folders above that hold 
   the code viewer. For an ASP.NET sample (`<ServerRuntime>ASPNETMVC</ServerRuntime>` in its metadata) it
   requests `/aspnet/{controller}/{action}` from itself and does the same with the result; the code viewer
   shows the view, the controller and the model from disk.
+- **Show In JsFiddle.** The code viewer of an HTML sample links to `/{control}/{sample}/jsfiddle`
+  (`HomeController.JsFiddle`, `Views/Shared/JsFiddle.cshtml`), a page that posts the sample to jsFiddle's API
+  (`https://jsfiddle.net/api/post/library/pure/`), which opens it as a new fiddle. Nothing is copied to a repository
+  or built for it. `SampleSourceCodeRepository.GetJsFiddleCode` splits the sample, in the page's language and with
+  its `$$(key)` strings, into jsFiddle's panels:
+  - HTML: the head's style sheets, style blocks and scripts, as tags and in their order, then the body's markup with
+    its style blocks. The style blocks stay after the theme's style sheets, so they override it as on the site
+    (jsFiddle's CSS panel would come before the style sheets, so it is left empty). A body `style` becomes a
+    `body { … }` rule, as jsFiddle has its own body (the dock manager sets its height there);
+  - JavaScript: the inline scripts, run at the bottom of the body as in the sample (a TypeScript sample's compiled
+    script goes here too).
+
+  jQuery and the product come from the CDN (`IgCdnRoot`), as in the code viewer's full page. The data files
+  (through `/js-data/`), the AngularJS directives, the dock manager and the site's other files come from the public
+  site of the page's language (`CanonicalUrlEn`, `CanonicalUrlJa`), whichever instance made the fiddle: jsFiddle
+  cannot reach a local or staging site, and a saved fiddle keeps pointing at the public one. A data file or image
+  that is new or changed shows in fiddles once the public site has it. The data files are requested with
+  `?urls=absolute`, which gives the paths in them (images) as absolute URLs of the public site instead of paths from
+  the site's root, which would point at jsFiddle. The app sends `Access-Control-Allow-Origin: *` on every answer, so
+  the fiddle can load them. The CDN has the English build only, so a Japanese fiddle also loads the CDN's Japanese
+  resources and calls `$.ig.util.changeGlobalLanguage("ja")`; a sample that loads the product with
+  `infragistics.loader.js` gets `locale: "ja"`, `regional: "ja"` and that call in its loader's `preinit` instead.
+  ASP.NET samples have no button, and neither do the HTML samples whose metadata excludes them (see "Adding a
+  sample").
 - **jQuery and jQuery UI.** `js/jquery.min.js` and `js/jquery-ui.min.js` (jQuery 3.8.0, jQuery UI 1.14.2) are in
   every page through `/js/all.js`, with the site's own scripts, and the samples' source refers to them. The code
-  viewer's full page uses the same versions from code.jquery.com (`jQueryCDNUrl`, `jQueryUICDNUrl`).
-  `npm run update:jquery` (`tools/update-jquery.mjs`) downloads the newest jQuery 3.x and jQuery UI 1.x from those
-  URLs and updates the settings; `-- --jquery <version>` or `-- --jquery-ui <version>` picks another version or major
-  line. A test checks that the files and the settings name the same versions. The script combiner and the theme
-  exporter load the same `/js/all.js`. jQuery 4 removes `.bind`, `.delegate` and `$.isArray`, which samples still use.
+  viewer's full page and the jsFiddle export use the same versions from code.jquery.com (`jQueryCDNUrl`,
+  `jQueryUICDNUrl`). `npm run update:jquery` (`tools/update-jquery.mjs`) downloads the newest jQuery 3.x and jQuery
+  UI 1.x from those URLs and updates the settings; `-- --jquery <version>` or `-- --jquery-ui <version>` picks another
+  version or major line. A test checks that the files and the settings name the same versions. The script combiner
+  and the theme exporter load the same `/js/all.js`. jQuery 4 removes `.bind`, `.delegate` and `$.isArray`, which
+  samples still use.
 - **Client files.** `/igniteui/…` is served from `node_modules/@infragistics/ignite-ui-full/en` or `/ja`,
   depending on the request's language. `SamplesBrowser:IgniteUIClientFiles` can point at another copy, for
   example `../../../../packages/igniteui/dist/RELEASE` for the product built from this repository.
@@ -265,6 +290,18 @@ The Infragistics header and footer come from the ig-chrome snapshot that the ign
 with a controller action and a view (`Controllers/{Control}Controller.cs`, `[ActionName("data-binding")]`,
 `Views/{Control}/data-binding.cshtml`).
 
+An HTML sample gets the code viewer's "Show In JsFiddle" button. If it cannot run in jsFiddle, exclude it in its
+metadata, before `<ServerRuntime>`, and say why:
+
+```xml
+<JsFiddle Exclude="true" Reason="history.js changes the page's URL, which jsFiddle's result frame does not allow." />
+```
+
+A sample cannot run there when it needs the page's own server through a relative URL (igUpload's upload URL, the
+SignalR hub, SystemJS module paths) or when jsFiddle's frame or layout breaks it. A test checks that every exclusion
+has a reason. Samples that fail the same way on the site, such as those of an unreachable remote service, are not
+excluded.
+
 ### Localized strings
 
 Strings shared by a control's samples are in its `component.xml`, per language:
@@ -335,8 +372,10 @@ dotnet test Infragistics.IgniteUI.SamplesBrowser.slnx
 
 `IgniteUI.SamplesBrowser.Tests` has unit tests of the app's own code (the OData query options of the data
 service) and tests of the running app in memory (`WebApplicationFactory`, English and Japanese): the data service
-(JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, and the samples'
-`$$(key)` strings (code viewer, `js/`, controller answers, the Excel export). Pages of ASP.NET samples are not
+(JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, the samples'
+`$$(key)` strings (code viewer, `js/`, controller answers, the Excel export) and the jsFiddle page (its fields,
+URLs, Japanese resources and exclusions). Whether the fiddles run is checked by hand on jsFiddle; a fiddle made
+from a local site loads the data and the site's files from the public site. Pages of ASP.NET samples are not
 covered there: the app requests them from itself over HTTP, which needs a real server.
 A test of what only a real server checks runs the app on Kestrel instead (`UseKestrel(0)` and `StartServer()` on the
 factory, on a free local port): Kestrel refuses a write to an answer without a body, such as the 304 for a script
@@ -368,9 +407,10 @@ Decided for #54, with the code, settings and pages that only served them:
 
 - **The local-install zip** (LocalInstallController and the `IsLocalInstall` mode of the source processing) and
   its launcher, `Infragistics4.Guidance.Web.Start`.
-- **BuildHelper and the jsFiddle export:** the console tool that localized, copied and zipped the samples for
-  the jsFiddle GitHub repository, and the code viewer's "Show in jsFiddle" button. Its localization step, which
-  the site's build ran too, is done by the app (see "Localized strings").
+- **BuildHelper and the jsFiddle GitHub repository:** the console tool that localized, copied and zipped the
+  samples for the jsFiddle GitHub repository. Its localization step, which the site's build ran too, is done by the
+  app (see "Localized strings"). The code viewer's "Show In JsFiddle" button is back (#78), without the repository:
+  the app posts the sample to jsFiddle (see "How it works").
 - **The ADOMD pivot grid sample** (`pivot-grid/remote-adomd-provider`, which needed AdomdClient.dll); its URL
   redirects to `pivot-grid/remote-xmla-provider`.
 - **`IgniteUI.Help`**, the old help site project.

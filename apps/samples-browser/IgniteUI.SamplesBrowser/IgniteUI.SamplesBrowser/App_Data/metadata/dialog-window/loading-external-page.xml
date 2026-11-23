@@ -20,6 +20,7 @@
       <HelpTopic Title="外部ページ" TopicName="igdialog-external-page" />
     </HelpTopics>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="The dialog frames www.infragistics.com (jp.infragistics.com in Japanese), which allows framing only from its own and the igniteui.com sites, so in jsFiddle the frame is refused." />
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <IsOSS>True</IsOSS>

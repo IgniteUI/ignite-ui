@@ -36,6 +36,7 @@
       <HelpTopic Title="行編集テンプレートの構成" TopicName="iggrid-updating-roweditdialog-configuring"/>
     </HelpTopics>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="Its image editor uploads with igUpload, whose upload URL is relative to the page: from jsFiddle the images would go to jsFiddle." />
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <MinSampleSize>PhoneLandscape</MinSampleSize>

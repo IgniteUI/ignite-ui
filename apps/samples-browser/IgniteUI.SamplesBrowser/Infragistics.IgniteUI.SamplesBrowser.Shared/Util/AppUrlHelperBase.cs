@@ -275,6 +275,18 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
             return string.IsNullOrEmpty(pathBase) ? "/" : pathBase.TrimEnd('/') + "/";
         }
 
+        /// <summary>
+        /// The public site of a language (CanonicalUrlEn or CanonicalUrlJa) with the application path and a trailing
+        /// slash, for URLs that are used outside this site, such as in a fiddle; the request's site without the setting.
+        /// </summary>
+        public string PublicSiteBaseUrl(string language)
+        {
+            string site = string.Equals(language, "ja", StringComparison.OrdinalIgnoreCase) ? Config.CanonicalUrlJa : Config.CanonicalUrlEn;
+            return string.IsNullOrEmpty(site)
+                ? Config.GetApplicationRootUrl().TrimEnd('/') + "/"
+                : site.TrimEnd('/') + GetBaseUrl();
+        }
+
         public string ToCanonical(string lang = "")
         {
             var request = Config.GetHttpContext().Request;

@@ -267,6 +267,8 @@ app.MapControllerRoute("AllCss", "css/all.css", new { controller = "Home", actio
 app.MapControllerRoute("Error", "Error/{code:int}", new { controller = "Error", action = "Status" });
 app.MapControllerRoute("Sample", "{controlPath}/{samplePath}", new { controller = "Home", action = "Sample" });
 app.MapControllerRoute("ASPNET", "aspnet/{controller}/{action}", new { controller = "Home", action = "Index" });
+// The code viewer's "Show in jsFiddle": a page that posts the sample to jsFiddle (HomeController.JsFiddle).
+app.MapControllerRoute("JsFiddle", "{controlPath}/{samplePath}/jsfiddle", new { controller = "Home", action = "JsFiddle" });
 app.MapControllerRoute("NotFound", "{*url}", new { controller = "Error", action = "NotFound" });
 
 app.Run();

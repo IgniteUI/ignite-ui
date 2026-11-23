@@ -10,6 +10,7 @@
     <Description>注: サンプルのため、アップロードしたファイルは 1 MB 未満にする必要があります。ただし、コントロールはサーバー/クライアントにサポートされるファイル サイズ (2GB 以下) と使用できます。このページにアップロードしたファイルは弊社のサーバーには保持されません。</Description>
 <ShortDescription>このサンプルは、JavaScript でファイル アップロードをインスタンス化する方法を紹介します。</ShortDescription>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="igUpload sends the files to its upload URL, which is relative to the page: from jsFiddle they would go to jsFiddle." />
   <ServerRuntime>Hosted</ServerRuntime>
   <Status></Status>
   <IsOSS>True</IsOSS>

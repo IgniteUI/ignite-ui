@@ -14,6 +14,7 @@
       このサンプルは、データ グリッド コントロールを history.js との使用を紹介します。プレーヤーのリストをフィルター、並べ替え、サイズ変更し、新しいビューを作成し、生成されたブラウザー URL を使用してリストを送信します。
     </Description>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="history.js changes the page's URL, which jsFiddle's result frame does not allow." />
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <MinSampleSize>Desktop</MinSampleSize>
