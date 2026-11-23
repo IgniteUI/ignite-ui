@@ -84,3 +84,58 @@ const CAR_SALES = [
 export function carSales() {
     return CAR_SALES.map(([Seller, Brand, Model, Units, Interest]) => ({ Seller, Vehicle: { Brand, Model }, Units, Interest }));
 }
+
+/** Three sales of the old sorting page: name1 sold 100 in the US, name2 11 in BG, name3 230 in FR. */
+export function regionSales() {
+    return [
+        { name: 'name1', value: 100, region: 'US' },
+        { name: 'name2', value: 11, region: 'BG' },
+        { name: 'name3', value: 230, region: 'FR' },
+    ];
+}
+
+/**
+ * The metadata of the sales cube of the old sorting page: SampleCube with the measure Value (the
+ * sum of the sales' values); the dimension Name with the hierarchy Name (All Names, then the names);
+ * and the dimension Region with the hierarchies Region (All Regions, then the regions) and Regions,
+ * which has a single level, the regions.
+ */
+export function salesCube() {
+    return {
+        cube: {
+            name: 'SampleCube',
+            caption: 'Sample Data',
+            measuresDimension: {
+                measures: [{ caption: 'Value', name: 'Value', aggregator: (items) => items.reduce((sum, item) => sum + item.value, 0) }],
+            },
+            dimensions: [
+                {
+                    caption: 'Name', name: 'Name',
+                    hierarchies: [{
+                        caption: 'Name', name: 'Name',
+                        levels: [
+                            { name: 'AllNames', caption: 'All Names', memberProvider: () => 'All Names' },
+                            { name: 'Name', caption: 'Name', memberProvider: (item) => item.name },
+                        ],
+                    }],
+                },
+                {
+                    caption: 'Region', name: 'Region',
+                    hierarchies: [
+                        {
+                            caption: 'Region', name: 'Region',
+                            levels: [
+                                { name: 'AllRegions', caption: 'All Regions', memberProvider: () => 'All Regions' },
+                                { name: 'Region', caption: 'Region', memberProvider: (item) => item.region },
+                            ],
+                        },
+                        {
+                            caption: 'Regions', name: 'Regions',
+                            levels: [{ name: 'Regions', caption: 'Regions', memberProvider: (item) => item.region }],
+                        },
+                    ],
+                },
+            ],
+        },
+    };
+}
