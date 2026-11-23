@@ -156,8 +156,8 @@
 							popoverTimeout = 0;
 						}, 2000);
 						// finally reset the buttonset
-						$("#buttonset input").removeAttr("checked");
-						$("#buttonset").buttonset("refresh");
+						$("#buttonset input").prop("checked", false);
+						$("#buttonset").controlgroup("refresh");
 					}
 				}
 			});
