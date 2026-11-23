@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	
+	<script src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	
+	<style>
+		form {
+			border: 1px solid black;
+			position: relative;
+			padding-top: 50px;
+			padding-bottom: 50px;
+		}
+		
+		.name {
+			display:block;
+			width: 200px;
+			position: relative;
+			left: 50%;
+			margin-left: -100px;
+			height: 32px;
+			font-size: 16px;
+			margin-bottom: 20px;
+			box-sizing: border-box;
+		}
+		
+		#combo {
+			display:block;
+			width: 200px;
+			position: relative;
+			left: 50%;
+			margin-left: -100px;
+			margin-bottom: 20px;
+		}
+		
+		.submit {
+			display:block;
+			position: relative;
+			left: 50%;
+			margin-left: -100px;
+			height: 28px;
+			font-size: 18px;
+		}
+		
+		h3 {
+			display:block;
+			position: relative;
+			left: 50%;
+			width: 200px;
+			margin-left: -100px;
+		}
+		
+		.date {
+			display:block;
+			position: relative;
+			left: 50%;
+			margin-left: -100px;
+			margin-bottom: 20px;
+		}
+	</style>
+</head>
+<body>
+<form>
+	<h3>Enter on your own risk:</h3>
+	<input class='name' name='name' placeholder='name'></input>
+	<div id='combo' name='country'></div>
+	<div class='date'>
+		<div id='days' name='day'></div>
+		<div id='months' name='month'></div>
+		<div id='years' name='year'></div>
+	</div>
+
+	<input class='submit' type='submit' value='Enter'>
+</form>
+</body>
+<script type="text/javascript">
+	var countries = [{ ID: 1, Name: "Bulgaria" },
+		{ ID: 2, Name: "Brazil" },
+		{ ID: 3, Name: "USA" },
+		{ ID: 4, Name: "UK" },
+		{ ID: 5, Name: "Japan" },
+		{ ID: 6, Name: "Germany" },
+		{ ID: 7, Name: "Spain" },
+		{ ID: 8, Name: "France" },
+		{ ID: 9, Name: "Italy" }];
+		
+	var days = [{ ID: 1, Name: "1" },
+		{ ID: 2, Name: "2" },
+		{ ID: 3, Name: "3" },
+		{ ID: 4, Name: "4" },
+		{ ID: 5, Name: "5" },
+		{ ID: 6, Name: "6" },
+		{ ID: 7, Name: "7" },
+		{ ID: 8, Name: "8" },
+		{ ID: 9, Name: "9" },
+		{ ID: 10, Name: "10" },
+		{ ID: 11, Name: "11" },
+		{ ID: 12, Name: "12" },
+		{ ID: 13, Name: "13" },
+		{ ID: 14, Name: "14" },
+		{ ID: 15, Name: "15" },
+		{ ID: 16, Name: "16" },
+		{ ID: 17, Name: "17" },
+		{ ID: 18, Name: "18" },
+		{ ID: 19, Name: "19" },
+		{ ID: 20, Name: "20" },
+		{ ID: 21, Name: "21" },
+		{ ID: 22, Name: "22" },
+		{ ID: 23, Name: "23" },
+		{ ID: 24, Name: "24" },
+		{ ID: 25, Name: "25" },
+		{ ID: 26, Name: "26" },
+		{ ID: 27, Name: "27" },
+		{ ID: 28, Name: "28" },
+		{ ID: 29, Name: "29" },
+		{ ID: 30, Name: "30" },
+		{ ID: 31, Name: "31" }];
+		
+	var months = [{ ID: 1, Name: "January" },
+		{ ID: 2, Name: "February" },
+		{ ID: 3, Name: "March" },
+		{ ID: 4, Name: "April" },
+		{ ID: 5, Name: "May" },
+		{ ID: 6, Name: "June" },
+		{ ID: 7, Name: "July" },
+		{ ID: 8, Name: "August" },
+		{ ID: 9, Name: "September" },
+		{ ID: 10, Name: "October" },
+		{ ID: 11, Name: "November" },
+		{ ID: 12, Name: "December" }];
+
+	var years = [];
+	
+	for (var i = 0; i < 116; i++) {
+		years.push({
+			ID: i,
+			Name: (1900 + i) + ""
+		})
+	}
+
+	
+	$('#combo').igCombo({
+		dataSource: countries,
+		textKey: 'Name',
+		valueKey: 'ID',
+		width: 200,
+		autoComplete: true,
+		autoSelectFirstMatch: false,
+		allowCustomValues: true,
+		placeHolder: 'country'
+	});
+	
+	$('#days').igCombo({
+		dataSource: days,
+		textKey: 'Name',
+		valueKey: 'ID',
+		width: 80,
+		autoSelectFirstMatch: false,
+		autoComplete: true,
+		allowCustomValues: true,
+		placeHolder: 'dd'
+	});
+	
+	$('#months').igCombo({
+		dataSource: months,
+		textKey: 'Name',
+		valueKey: 'ID',
+		width: 150,
+		autoComplete: true,
+		placeHolder: 'mm',
+		autoSelectFirstMatch: false,
+		filteringType: 'none'
+	});
+	
+	$('#years').igCombo({
+		dataSource: years,
+		textKey: 'Name',
+		valueKey: 'ID',
+		width: 100,
+		autoSelectFirstMatch: false,
+		autoComplete: true,
+		allowCustomValues: true,
+		placeHolder: 'yy',
+		format: 'time'
+	});
+</script>
+</html>

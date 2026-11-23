@@ -21,6 +21,10 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   history. The component packages it loads (`ig-pkg-*`, formerly submodules) are inlined under `modules/`. It
   does not build yet: its Grunt, Bower, Kudu and MSBuild files are historical and go in #25. Its product bundles
   were dropped from the history, so it has no product until its build takes one from npm.
+- `samples/host` is an ASP.NET Core app on .NET 10 that serves the dev sample pages in `samples` with the product
+  loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
+  samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
+  `samples/host`) need the same, and load every sample in headless Chromium.
 - GitHub workflows: `igniteui-ci.yml` lints, builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
@@ -30,7 +34,9 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
   synthetic product on fake feeds and need no secrets. `theme-exporter-ci.yml` does the same for
-  `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes. CodeQL scans JavaScript and
+  `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes.
+  `dev-samples-ci.yml` builds and tests `samples/host` on Ubuntu when `samples`, `packages/mvc` or the sources of
+  `packages/igniteui` change. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) updates the npm
@@ -103,6 +109,15 @@ same pull request.
   `define([...])` wrappers and use jQuery UI's widget factory, key codes and some interactions
   (draggable, droppable, resizable).
 - **Localization** lives in `Source/ClientUI/js/modules/i18n` (one file per control and language).
+- **Dev samples.** Pages live in `samples/<control>/` or `samples/<control>/<feature>/`, named in lower case with
+  hyphens; the navigation builds itself from the names. A page loads the product from `/ig/js/…` and `/ig/css/…` and
+  jQuery, jQuery UI and jsRender from `/lib/…`, the URLs `samples/host` serves; any other library from a CDN over HTTPS
+  with an `integrity` hash, never from a copy in the tree. A page links the default theme
+  (`/ig/css/themes/infragistics/infragistics.theme.css`), which the navigation's theme switch replaces, unless it needs
+  another one. Remote data comes from `/api/world`. The host's tests fail on a reference that does not resolve and on a
+  sample that throws in the browser; a sample that cannot be fixed with reasonable effort is removed, not kept broken. A
+  product defect a sample shows goes into `BrowserTests.KnownProductBugs` (and is logged if it is a regression). A
+  wrapper sample is a controller action with `[Sample]` and its view in `samples/host/DevSamples`.
 - **Tests.** `packages/igniteui` uses Vitest in browser mode (Playwright, Chromium) against the sources,
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
   the jQuery line; the libraries the product works with (jsRender, Knockout) and the Knockout mapping

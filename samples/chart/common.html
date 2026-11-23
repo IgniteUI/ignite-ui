@@ -5,20 +5,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=9" >
 
 
-    <link href="ui-lightness/jquery-ui-1.8.14.custom.css" rel="stylesheet" type="text/css" />
-	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
-	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
-	<script type="text/javascript" src="scripts/modernizr-1.7.min.js"></script>
+    <link href="/lib/jquery-ui/themes/base/jquery-ui.css" rel="stylesheet" type="text/css" />
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
 	
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
 	
     <script type="text/javascript">
 		var ds = null, ds1 = null;
 		var ui = ds || ds1;
         $.ig.loader({
-    		scriptPath: '../../../Source/ClientUI/js/',
-    		cssPath: '../../../Source/ClientUI/css/',
-    		resources: 'igDataChart.Category,igPieChart',
+    		scriptPath: '/ig/js/',
+    		cssPath: '/ig/css/',
+    		resources: 'igDataChart.Category,igPieChart,igChartLegend,igOverviewPlusDetailPane',
     		ready: function () {
 
             var currData1, currData2, doGeneration;
@@ -73,7 +72,7 @@
                 height: '500px',
                 valueMemberPath: 'Budget',
                 labelMemberPath: 'Label',
-				explodedSlices: '0 1',
+				explodedSlices: [0, 1],
                 radiusFactor: .8,
 				showTooltip: true,
 				tooltipTemplate: "<span>Value: ${item.Budget}</span>",
@@ -104,12 +103,12 @@
               }
 			return data;
 		}
-				$("#Button1").live('click', function () {
+				$("#Button1").on('click', function () {
 			$("#chart1").igDataChart("option", "series", [{ name: "series1", remove: true}]);
 			//$("#chart2").igDataChart("option", "explodedSlices", '2');
 			
 		});
-						$("#Button2").live('click', function () {
+						$("#Button2").on('click', function () {
 			//$("#chart1").igDataChart("option", "series", [{ name: "series1", remove: true}]);
 			
 						var	pdata = [ { "Budget": 25, "Label": "Sales" }, { "Budget": 60, "Label": "IT" }, { "Budget": 40, "Label": "Marketing" }, { "Budget": 60, "Label": "Development" }, { "Budget": 20, "Label": "Support"}];

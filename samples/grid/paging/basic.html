@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Basic example </title>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../../shared/samples.css" rel="stylesheet" />
+	<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+	</style>
+	
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igGrid.Paging',
+			ready: function () {
+
+				$("#grid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: [
+				{ headerText: "Country Code", key: "Code", width: "100px", dataType: "string" },
+				{ headerText: "Country Name", key: "Name", width: "80px", dataType: "string" },
+				{ headerText: "Continent", key: "Continent", width: "150px", dataType: "string" },
+				{ headerText: "Region", key: "Region", width: "100px", dataType: "string" },
+				{ headerText: "Head of State", key: "HeadOfState", width: "100px", dataType: "string" },
+				{ headerText: "GNP", key: "GNP", width: "100px", dataType: "number" },
+				{ headerText: "Population", key: "Population", width: "100px", dataType: "number" },
+				{ headerText: "LifeExpectancy", key: "LifeExpectancy", width: "100px", dataType: "number" },
+			],
+					dataSource: '/api/world/countries',
+					scrollbars: true,
+					height: '400px',
+					//width: '400px',
+					responseDataKey: 'records',
+					tabIndex: 1,
+					features: [
+				{
+					name: 'Paging',
+					pageSizeUrlKey: 'psize',
+					pageIndexUrlKey: 'page',
+					pageIndexChanging: function (event, ui) { },
+					pageSizeDropDownLocation: 'above',
+					recordCountKey: 'totalCount',
+					pageSize: 100
+				}
+			]
+				});
+
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: [
+				{ headerText: "Country Code", key: "Code", width: "100px", dataType: "string" },
+				{ headerText: "Country Name", key: "Name", width: "80px", dataType: "string" },
+				{ headerText: "Continent", key: "Continent", width: "150px", dataType: "string" },
+				{ headerText: "Region", key: "Region", width: "100px", dataType: "string" },
+				{ headerText: "Head of State", key: "HeadOfState", width: "100px", dataType: "string" },
+				{ headerText: "GNP", key: "GNP", width: "100px", dataType: "number" },
+				{ headerText: "Population", key: "Population", width: "100px", dataType: "number" },
+				{ headerText: "LifeExpectancy", key: "LifeExpectancy", width: "100px", dataType: "number" },
+			],
+					dataSource: '/api/world/countries',
+					scrollbars: true,
+					height: '400px',
+					responseDataKey: 'records',
+					features: [
+				{
+					name: 'Paging',
+					recordCountKey: 'totalCount',
+					pageSizeDropDownLocation: 'inpager',
+					type: "local",
+					enabled: true,
+					pageSize: 25
+				}
+			]
+				});
+
+				$("#grid3").igGrid({
+					virtualization: false,
+					columns: [
+				{ headerText: "ID", key: "ID", width: "100px", dataType: "number" },
+				{ headerText: "Name", key: "Name", width: "150px", dataType: "string" },
+				{ headerText: "District", key: "District", width: "100px", dataType: "string" },
+				{ headerText: "Population", key: "Population", width: "150px", dataType: "number" }
+			],
+					autoGenerateColumns: false,
+					dataSource: '/api/world/cities',
+					scrollbars: true,
+					height: '400px',
+					responseDataKey: 'records',
+					features: [
+				{
+					name: 'Paging',
+					enabled: true,
+					recordCountKey: 'totalCount',
+					pageSizeUrlKey: 'psize',
+					pageIndexUrlKey: 'page',
+					type: "remote",
+					pageSizeList: [20, 25, 50, 75, 100, 200, 500],
+					pageSize: 25
+				}
+			]
+				});
+
+				$("#destroy").bind({
+					click: function () {
+						$("#grid1").igGridPaging('destroy');
+					}
+				});
+
+				$("#setoption").bind({
+					click: function () {
+						$("#grid1").igGridPaging('option', 'pageSize', 10);
+					}
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+<input id="destroy" type="button" value="Destroy Paging for Grid 1"/>
+<input id="setoption" type="button" value="Change Page Size Grid 1"/>
+<br> Remote Paging:
+<br> <table id="grid1"></table>
+<br>
+<br> Local Paging:
+<br> <table id="grid2"></table>
+Paging 4100 records: 
+<br> <table id="grid3"></table>
+
+</body>
+</html>
+

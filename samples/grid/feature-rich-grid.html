@@ -4,68 +4,28 @@
 	<meta charset="UTF-8" />
 	<title>Infragistics jQuery Grid - Dynamically change locale and regional settings</title>
 	
-	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.js"></script>
-	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.1/jquery-ui.js"></script>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
 
 	<!--CSS Debug-->
-	<link type="text/css" href="../../../modules/igniteui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" /> 
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" /> 
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
-	<link type="text/css" href="../../../modules/igniteui/src/css/structure/jquery.ui.datepicker.css" rel="stylesheet" />
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	<link type="text/css" href="/lib/jquery-ui/themes/base/datepicker.css" rel="stylesheet" />
 	<!--//CSS Debug-->
 
 	<!--Localization-->
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-de.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-bg.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.grid-de.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.grid-bg.js"></script>
 	<!--/Localization-->
 
 	<!-- Regional -->
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
 	<!-- //Regional -->
 	<!--JS Debug-->
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.jquery.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.util.jquerydeferred.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.widget.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.dataSource.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.shared.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.editors.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.popover.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.notifier.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.validator.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.combo.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.scroll.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.splitter.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.ui.tree.js"></script>
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/modules/infragistics.templating.js"></script>
 
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.cellmerging.js"></script>
 
 	<script type="text/javascript">
 		var sourceData = {

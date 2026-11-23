@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title></title><!--
+	<link type="text/css" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.11/themes/base/jquery-ui.css" rel="stylesheet" />
+-->
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+
+	<style type="text/css">
+		.headerImage { margin-top: 3px; margin-right: 2px; }
+		.myCss .ui-igdialog-headertext { color: #801010; font-style:italic; }
+		.myCss .ui-igdialog-content { border: 3px inset #d0d0ff; margin-top: 2px; margin-bottom: 1px; font-size: 14px; }
+		.myCss .ui-igdialog-footer { background: cyan; color: Red; }
+		.myCss .ui-igdialog { border:#d0ffd0 outset 5px; }
+	</style>
+	<script type="text/javascript">
+	$(function() {
+
+		$('#showDialog1').click(function(){$('#dialog1').igDialog('open');});
+		$('#showDialog2').click(function()
+		{
+			$('#dialog2').igDialog('open');
+		});
+		$('#act').click(function()
+		{
+			$('#dialog2').igDialog('option', 'position', [100, 300]);
+//			$('#dialog2').igDialog('option', 'position', { my: 'center', at: 'center', of: window, offset: '0 0' });
+		});
+		$('#createBut').click(function () {
+			$('#dialog1').igDialog({
+//				resizable: false,
+//				opened: false,
+				height: 140,
+				openAnimation: 'fade',
+				closeAnimation: 'fade',
+				showMinimizeButton: true,
+				showMaximizeButton: true,
+				showPinButton: true,
+//				openAnimation: 'blind',
+//				closeAnimation: 'explode',
+				showFooter: true,
+				footerText: 'Footer',
+				imageClass: 'ui-icon ui-icon-info headerImage',
+				headerText: 'Dialog1 Long Caption 1234 4567 78'
+			});
+			$('#dialog2').igDialog({
+//				height: 140,
+//				resizable: false,
+//				draggable: false,
+				showMinimizeButton: true,
+				showMaximizeButton: true,
+				showPinButton: true,
+//				container: '#container',
+//				position: [10, 150],
+//				position: {
+//			my: "left top",
+//			at: "left top",
+//			collision: "fit",
+//			of: document.getElementById('dialog1'),
+//			using: function (pos) {
+//				var top = $(this).css(pos).offset().top;
+//				if (top < 0) {
+//					$(this).css("top", pos.top - top);
+//				}
+//			}
+//		},
+				theme: 'myCss',
+				headerText: 'Dialog2 + theme'
+			});
+		});
+		$('#destroyBut').click(function () {
+			$('#dialog1').igDialog('destroy');
+			$('#dialog2').igDialog('destroy');
+		});
+	});
+	</script>
+</head>
+<body>
+<div style="position:absolute;left:200px;top:400px;border:2px solid blue;width:200px;">
+	before
+	<div>
+	<div id="dialog1" class="custom-class" title="Title of DIV" style="background-color:orange;">
+		<p><span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>Content for Dialog1</p>
+	</div>
+	</div>
+	after
+</div>
+
+<div style="padding:20px;">
+	<form style="border:1px dotted red;">
+	<input name="ok1" id="ok2" />
+		<input id="createBut" type="button" value="Create Dialogs" style="font-family:Verdana;font-size:20px;font-weight:bold;" />
+		<input id="destroyBut" type="button" value="Destroy" />
+		<br />
+		before<div id="dialog2" class="custom-class" style="background-color:orange;">
+			<p><span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>Content for Dialog2</p>
+			<div style="height:100px;width:200px;background:red;"><span>span</span></div>
+			<input id="act" type='button' value="act" />
+			<input type='submit' value="submit" />
+		</div>after
+		<input id="showDialog1" value="show1" type="button" /><input id="showDialog2" value="show2" type="button" /><br />
+		<textarea>textarea</textarea>
+	</form>
+</div>
+<div id="container" style="position:absolute;width:500px;height:500px;top:300px;left:300px;background:yellow;"></div>
+</body>
+</html>
