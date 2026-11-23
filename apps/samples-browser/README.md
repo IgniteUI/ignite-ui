@@ -71,11 +71,13 @@ it from its content root (the project folder); only the folders above that hold 
   - CSS: the style blocks.
 
   jQuery and the product come from the CDN (`IgCdnRoot`), as in the code viewer's full page. The data files
-  (through `/js-data/`), the AngularJS directives, the dock manager and the site's other files come from the site,
-  by absolute URLs built from the request. The app sends `Access-Control-Allow-Origin: *` on every answer, so the
-  fiddle can load them. The CDN has the English build only, so a Japanese fiddle also loads the CDN's Japanese
-  resources and calls `$.ig.util.changeGlobalLanguage("ja")`. ASP.NET samples have no button, and neither do the HTML
-  samples whose metadata excludes them (see "Adding a sample").
+  (through `/js-data/`), the AngularJS directives, the dock manager and the site's other files come from the public
+  site of the page's language (`CanonicalUrlEn`, `CanonicalUrlJa`), whichever instance made the fiddle: jsFiddle
+  cannot reach a local or staging site, and a saved fiddle keeps pointing at the public one. A data file or image
+  that is new or changed shows in fiddles once the public site has it. The app sends `Access-Control-Allow-Origin: *`
+  on every answer, so the fiddle can load them. The CDN has the English build only, so a Japanese fiddle also loads
+  the CDN's Japanese resources and calls `$.ig.util.changeGlobalLanguage("ja")`. ASP.NET samples have no button, and
+  neither do the HTML samples whose metadata excludes them (see "Adding a sample").
 - **Client files.** `/igniteui/…` is served from `node_modules/@infragistics/ignite-ui-full/en` or `/ja`,
   depending on the request's language. `SamplesBrowser:IgniteUIClientFiles` can point at another copy, for
   example `../../../../packages/igniteui/dist/RELEASE` for the product built from this repository.
@@ -333,8 +335,7 @@ product page). For the server:
 - **Behind a reverse proxy** (TLS ending there, as with the nginx in front of www.igniteui.com): pass WebSocket
   upgrades through for `/realtimedata`, and set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` only if the app can be
   reached through the proxy alone, so that the URLs the app builds from the request (image links of the data
-  service, links in the code viewer, the site's URLs in a fiddle) use the original scheme. jsFiddle is served over
-  https, so a fiddle cannot load the site's files over http.
+  service, links in the code viewer) use the original scheme.
 - **The server must reach its own public URL:** an ASP.NET sample page is built by requesting
   `/aspnet/{controller}/{action}` from the URL of the incoming request, as the MVC 5 site did.
 - **One instance per language**, or sticky sessions: a visitor's edits are kept in that process's memory, as
@@ -359,8 +360,8 @@ dotnet test Infragistics.IgniteUI.SamplesBrowser.slnx
 service) and tests of the running app in memory (`WebApplicationFactory`, English and Japanese): the data service
 (JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, the samples'
 `$$(key)` strings (code viewer, `js/`, controller answers, the Excel export) and the jsFiddle page (its fields,
-URLs, Japanese resources and exclusions). Whether the fiddles run is checked by hand on jsFiddle: a fiddle made
-from a local site needs a browser that lets a public https page load from `http://localhost`. Pages of ASP.NET samples are not
+URLs, Japanese resources and exclusions). Whether the fiddles run is checked by hand on jsFiddle; a fiddle made
+from a local site loads the data and the site's files from the public site. Pages of ASP.NET samples are not
 covered there: the app requests them from itself over HTTP, which needs a real server.
 `WrapperTests` checks the samples' server side through the wrapper source, the fixes of #57 (see "Known issues in the
 ASP.NET Core wrappers"); it is left out of a build against the published package. The wrapper's own tests are in

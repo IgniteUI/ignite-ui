@@ -718,9 +718,9 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         ///   they do in the sample, with the functions they declare still global;
         /// - CSS: the style blocks.
         /// A TypeScript sample's compiled script goes into the JavaScript panel in place of its script tag.
-        /// URLs are absolute: data files through the js-data route and the site's own files from this site, as for the
-        /// running sample; jQuery and the product from the CDN, as in the code viewer's full page, except the files the
-        /// CDN does not have. The CDN has the English build only, so a Japanese sample also loads the CDN's Japanese
+        /// URLs are absolute: data files through the js-data route and the site's own files from the public site of the
+        /// page's language (<see cref="JsFiddleSiteUrl"/>); jQuery and the product from the CDN, as in the code viewer's
+        /// full page, except the files the CDN does not have. The CDN has the English build only, so a Japanese sample also loads the CDN's Japanese
         /// resources and switches the widgets to Japanese.
         /// </summary>
         public JsFiddleCode GetJsFiddleCode(Sample sample)
@@ -836,14 +836,27 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return compiled != null ? ReplaceLocalizedStrings(compiled) : null;
         }
 
-        // Absolute URLs for a fiddle: data files through the js-data route, the site's files from this site, jQuery and
-        // the product from the CDN, except the product files the CDN does not have. The site's URL comes from the request
-        // (behind a proxy that ends TLS, the site must see the original scheme: ASPNETCORE_FORWARDEDHEADERS_ENABLED).
+        /// <summary>
+        /// The site a fiddle loads the data files and the site's other files from: the public site of the page's
+        /// language (CanonicalUrlEn or CanonicalUrlJa), with a trailing slash. A fiddle is a public page, so it uses the
+        /// public URLs whichever instance made it: a local or staging site is not reachable from jsFiddle, and the
+        /// request's URL could have the wrong scheme behind a proxy. Without the setting, the request's site.
+        /// </summary>
+        private string JsFiddleSiteUrl()
+        {
+            string site = string.Equals(Sample.Control.Culture, "ja", StringComparison.OrdinalIgnoreCase) ? Config.CanonicalUrlJa : Config.CanonicalUrlEn;
+            return string.IsNullOrEmpty(site)
+                ? Config.GetApplicationRootUrl().TrimEnd('/') + "/"
+                : site.TrimEnd('/') + PathHelper.GetBaseUrl();
+        }
+
+        // Absolute URLs for a fiddle: data files through the js-data route, the site's files from the public site,
+        // jQuery and the product from the CDN, except the product files the CDN does not have.
         private string ToJsFiddleUrls(string code)
         {
             if (string.IsNullOrEmpty(code))
                 return code;
-            string baseUrl = Config.GetApplicationRootUrl().TrimEnd('/') + "/";
+            string baseUrl = JsFiddleSiteUrl();
             code = Regex.Replace(code, string.Format(@"\.\./\.\./{0}/(?<file>[\w.-]+)\.js", Regex.Escape(FileSystem.DataFileDirectoryName)),
                 match => string.Format("{0}{1}/{2}", baseUrl, Config.DataFileRoutePath, match.Groups["file"].Value), RegexOptions.IgnoreCase);
             code = code.Replace("../../igniteui/js/extensions/", baseUrl + "igniteui/js/extensions/")

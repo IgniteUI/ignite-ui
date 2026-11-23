@@ -79,13 +79,13 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             Assert.AreEqual("b", Field(page, "wrap"));
             Assert.AreEqual("html 5", Field(page, "dtd"));
 
-            // The product and jQuery from the CDN, the data from this site, the markup, and no relative URLs.
+            // The product and jQuery from the CDN, the data from the public site, the markup, and no relative URLs.
             string html = Field(page, "html");
             StringAssert.Contains(html, "<link href=\"" + Cdn + "css/themes/infragistics/infragistics.theme.css\" rel=\"stylesheet\" />");
             StringAssert.Contains(html, "<script src=\"" + Cdn + "js/infragistics.lob.js\"></script>");
             StringAssert.Contains(html, "<script src=\"https://code.jquery.com/jquery-1.11.3.min.js\"></script>");
             StringAssert.Contains(html, "<table id=\"grid\"></table>");
-            StringAssert.Contains(html, "<script src=\"http://localhost/js-data/adventureworks.min\"></script>");
+            StringAssert.Contains(html, "<script src=\"https://www.igniteui.com/js-data/adventureworks.min\"></script>");
             Assert.IsFalse(html.Contains("../"));
             Assert.IsFalse(html.Contains("</link>"));
             Assert.IsFalse(html.Contains("infragistics-ja.js"));
@@ -95,7 +95,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             StringAssert.Contains(js, "$(\"#grid\").igGrid({");
             Assert.IsFalse(js.Contains("changeGlobalLanguage"));
 
-            // The data route the fiddle loads from answers other sites.
+            // The data route the fiddle loads from answers other sites (here this instance, there the public one).
             HttpResponseMessage data = await client.GetAsync("/js-data/adventureworks.min");
             Assert.AreEqual(HttpStatusCode.OK, data.StatusCode);
             Assert.AreEqual("*", data.Headers.GetValues("Access-Control-Allow-Origin").Single());
@@ -135,10 +135,16 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         public async Task SiteFilesGetAbsoluteUrls()
         {
             using HttpClient client = Client(_english);
+            // From the public site, whichever instance made the fiddle: this one is http://localhost.
             // "../images/…" in the sample, the site's /images/… where the sample runs (/{control}/{sample}).
-            StringAssert.Contains(Field(await client.GetStringAsync("/editors/with-igeditors/jsfiddle"), "html"), "<img src=\"http://localhost/images/shoe.jpg\" />");
+            StringAssert.Contains(Field(await client.GetStringAsync("/editors/with-igeditors/jsfiddle"), "html"), "<img src=\"https://www.igniteui.com/images/shoe.jpg\" />");
             // Files the CDN does not have: igniteui-angularjs.
-            StringAssert.Contains(Field(await client.GetStringAsync("/combo/angular/jsfiddle"), "html"), "\"http://localhost/igniteui/js/extensions/igniteui-angularjs.js\"");
+            StringAssert.Contains(Field(await client.GetStringAsync("/combo/angular/jsfiddle"), "html"), "\"https://www.igniteui.com/igniteui/js/extensions/igniteui-angularjs.js\"");
+
+            // A Japanese fiddle loads them from the Japanese site.
+            using HttpClient ja = Client(_japanese);
+            StringAssert.Contains(Field(await ja.GetStringAsync("/editors/with-igeditors/jsfiddle"), "html"), "<img src=\"https://jp.igniteui.com/images/shoe.jpg\" />");
+            Assert.IsFalse(Field(await ja.GetStringAsync("/grid/paging/jsfiddle"), "html").Contains("localhost"));
         }
 
         [TestMethod]
