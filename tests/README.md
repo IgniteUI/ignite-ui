@@ -68,10 +68,12 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `SCHEDULER-DIALOG-CLASS` | igScheduler: with jQuery UI 1.14 the appointment dialog misses its class `ui-igscheduler-appointment-dialog` (set with the `dialogClass` option, which jQuery UI 1.14 ignores), so its styles do not apply | `scheduler/editing.spec.js` › *gives the appointment dialog its class, whose styles make it 500px wide* | 3, 4 | #293 |
+| `SCHEDULER-DESTROY-OCCURRENCE` | igScheduler: once an occurrence of a recurring appointment was opened, `destroy` throws (a misspelled name of a button of the dialog that asks to edit the occurrence or the series) and stops halfway, leaving the widget, igSchedulerCore and the dialogs in the page | `scheduler/destroy.spec.js` › *restores its element and leaves nothing behind, with the dialog that asks to edit an occurrence or the series open* | all | #294 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
