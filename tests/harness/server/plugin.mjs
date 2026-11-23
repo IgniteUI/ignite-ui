@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { JQUERY_LINES } from './jquery.mjs';
+import { serveProductFolder } from './product-folder.mjs';
 import { LIBRARIES, ROOT, SOURCES, resolve } from './sources.mjs';
 
 const CONTENT_TYPES = {
@@ -61,6 +62,7 @@ export function igniteTestServer() {
             configureServer(server) {
                 // Registered directly (not in a returned hook), so it runs before Vite's own
                 // transform middleware.
+                server.middlewares.use(serveProductFolder);
                 server.middlewares.use(serveRaw);
             },
         },
