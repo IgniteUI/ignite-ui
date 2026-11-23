@@ -157,6 +157,18 @@ pipeline, so non-strict code runs as shipped and V8 coverage maps back to the fi
 Each spec file runs in its own iframe, so what one file loads does not leak into another. Tests in
 one file share the loaded scripts but not the DOM.
 
+### The product as a folder: `/product`
+
+The Infragistics loader (`$.ig.loader`) builds its URLs from the `js/` and `css/` folders of the
+shipped package (`scriptPath`, `cssPath`). For such code the test server shows the sources as one
+folder, `/product/js/` and `/product/css/` ([`harness/server/product-folder.mjs`](harness/server/product-folder.mjs)).
+A request there is redirected to the file `loadIgnite` would load for it, from the three sources with
+the same precedence and names matched without regard to case; `css/` is the open-source one, and a
+file in none of the sources is a 404. Coverage keeps the `/product` URLs, so what runs from there does
+not count towards the coverage of `Source/ClientUI`. The loader specs (`spec/loader/loader.js`) start
+from a page with only jQuery, jQuery UI and the loader, because the loader skips files that are
+already on the page.
+
 ### Helpers (`#harness`)
 
 | Helper | Use |

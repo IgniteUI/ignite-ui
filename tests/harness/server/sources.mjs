@@ -61,7 +61,7 @@ let index;
  * names do not always agree on case (`./infragistics.datasource` is `infragistics.dataSource.js`).
  * Built once per test server: restart watch mode after adding a module file.
  */
-function scriptIndex() {
+export function scriptIndex() {
     if (!index) {
         index = new Map();
         for (const source of SOURCES) {
