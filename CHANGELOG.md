@@ -181,6 +181,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igScheduler: `destroy` removes the scheduler and its dialogs also after an occurrence of a recurring
   appointment was opened. It threw `Cannot read properties of undefined (reading 'igButton')` and stopped
   halfway, leaving the widget, its dialogs and their event handlers in the page. (#294)
+- igScheduler: with jQuery UI 1.14 the appointment dialog gets its class `ui-igscheduler-appointment-dialog`
+  again, so the theme's styles for it apply. jQuery UI 1.14 ignores the `dialogClass` option the dialog was
+  given it with. (#293)
 
 ### Security
 
