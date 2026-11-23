@@ -4,7 +4,8 @@
 // number (`span.ui-iggrid-rowselector-row-number`) and the checkbox (`span[name='chk']`), the header
 // cell `th.ui-iggrid-rowselector-header` with the header checkbox (`span[name='hchk']`, only with
 // multiple selection), and a `<col data-role="rs">` in each colgroup. Written for the grid specs; the
-// tree grid's row selectors render the same markup.
+// tree grid's row selectors render the same markup, and the helpers work on an igTreeGrid created on
+// a `<table>` too (see `gridOf`).
 //
 // A checkbox is `<span name="chk" data-chk="on|off" data-role="checkbox"><span class="ui-icon
 // ui-icon-check ui-igcheckbox-normal-on|off"></span></span>`: the icon has `ui-icon-check` whether
@@ -13,14 +14,22 @@ import { clickExactly } from '#harness';
 
 const jq = () => window.jQuery;
 
+/**
+ * The igGrid instance of `$grid`. An igTreeGrid keeps its instance under the name igGrid too, but the
+ * `$grid.igGrid(...)` bridge does not find it there, so the helpers call the instance's methods.
+ */
+function gridOf($grid) {
+    return $grid.data('igGrid');
+}
+
 /** The header tables of a grid: the one with the column headers and, with fixed columns, the fixed one. */
 function headerTables($grid) {
-    return $grid.igGrid('headersTable').add($grid.igGrid('fixedHeadersTable'));
+    return gridOf($grid).headersTable().add(gridOf($grid).fixedHeadersTable());
 }
 
 /** The tables with the data rows: the grid's own and, with fixed columns, the fixed one. */
 function bodyTables($grid) {
-    return $grid.add($grid.igGrid('fixedTable'));
+    return $grid.add(gridOf($grid).fixedTable());
 }
 
 /** The row selectors' header cell (`th.ui-iggrid-rowselector-header`) of the header row. */
@@ -129,5 +138,5 @@ export function clickRowSelector(row, options = {}) {
 
 /** The overlay that offers to select (`'select'`) or deselect (`'deselect'`) the records of every page. */
 export function pagingOverlay($grid, kind) {
-    return $grid.igGrid('container').find(`#${$grid.attr('id')}_${kind}_all_overlay`);
+    return gridOf($grid).container().find(`#${$grid.attr('id')}_${kind}_all_overlay`);
 }
