@@ -6,9 +6,28 @@
 // (`td[aria-describedby="<grid id>_<key>"]`) that holds an igEditor on `span[data-filter-editor]` and,
 // unless `renderFilterButton` is false, the filter button `#<grid id>_dd_<key>_button`. The grid has a
 // single condition drop-down, `#<grid id>_filtering_dd`, that it fills for the column it opens for.
+//
+// The helpers work for an igTreeGrid with igTreeGridFiltering as well (see `gridOf` and
+// `filteringEvent`); for a tree grid created on a `<div>`, pass the `<table>` it renders into.
 import { clickExactly, type, waitForEvent } from '#harness';
 
 const jq = () => window.jQuery;
+
+/**
+ * The igGrid instance of `$grid`. An igTreeGrid keeps its instance under the name igGrid too, but the
+ * `$grid.igGrid(...)` bridge does not find it there, so the helpers call the instance's methods.
+ */
+function gridOf($grid) {
+    return $grid.data('igGrid');
+}
+
+/**
+ * The full name of a filtering event (`dataFiltered`) as the grid's filtering widget fires it:
+ * `igtreegridfiltering…` on an igTreeGrid, `iggridfiltering…` otherwise.
+ */
+export function filteringEvent($grid, name) {
+    return `${$grid.data('igTreeGridFiltering') ? 'igTreeGridFiltering' : 'igGridFiltering'}${name}`.toLowerCase();
+}
 
 /**
  * The `filterDropDownAnimationDuration` of the specs' grids, shorter than the default 500ms. It has
@@ -21,7 +40,7 @@ export const DROP_DOWN_ANIMATION = 100;
 
 /** The filter row (`<tr>`) of the grid's header. */
 export function filterRow($grid) {
-    return $grid.igGrid('container').find('tr.ui-iggrid-filterrow');
+    return gridOf($grid).container().find('tr.ui-iggrid-filterrow');
 }
 
 /** The column's cell in the filter row. */
@@ -86,7 +105,7 @@ export function conditionDropDownShown($grid) {
 
 /** Clicks the column's filter button and resolves once the condition drop-down has opened. */
 export async function openConditions($grid, key) {
-    const opened = waitForEvent($grid, 'iggridfilteringdropdownopened');
+    const opened = waitForEvent($grid, filteringEvent($grid, 'dropDownOpened'));
     await clickExactly(filterButton($grid, key));
     await opened;
 }
@@ -100,7 +119,7 @@ export async function clickCondition($grid, text) {
     if (!item.length) {
         throw new Error(`The drop-down has no "${text}": ${conditionTexts($grid).join(', ')}`);
     }
-    const closed = waitForEvent($grid, 'iggridfilteringdropdownclosed');
+    const closed = waitForEvent($grid, filteringEvent($grid, 'dropDownClosed'));
     await clickExactly(item);
     await closed;
 }
@@ -113,14 +132,14 @@ export async function chooseCondition($grid, key, text) {
 
 /** Types into the column's filter editor and resolves once the grid has filtered. */
 export async function typeFilter($grid, key, text) {
-    const filtered = waitForEvent($grid, 'iggridfilteringdatafiltered');
+    const filtered = waitForEvent($grid, filteringEvent($grid, 'dataFiltered'));
     await type(filterInput($grid, key), text);
     await filtered;
 }
 
 /** The "… matching records" summary in the grid's footer. */
 export function filterSummary($grid) {
-    return $grid.igGrid('container').find('span.ui-iggrid-results');
+    return gridOf($grid).container().find('span.ui-iggrid-results');
 }
 
 /** The filtering expressions the grid's data source holds. */
