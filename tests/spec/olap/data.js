@@ -1,6 +1,6 @@
-// Flat data for the OLAP specs, from the old pages' metadata.js. Every export is a function that
-// returns fresh objects: igOlapFlatDataSource writes into the options it is given (it replaces their
-// `dataSource` with a $.ig.DataSource), so no two data sources share them.
+// Flat data for the OLAP specs, from the old pages' metadata.js and carData.js. Every export is a
+// function that returns fresh objects: igOlapFlatDataSource writes into the options it is given (it
+// replaces their `dataSource` with a $.ig.DataSource), so no two data sources share them.
 
 /** Two people, the items of the test cube. */
 export function people() {
@@ -52,4 +52,35 @@ export function testCube() {
             ],
         },
     };
+}
+
+const CAR_SALES = [
+    ['AlanS', 'Vw', 'Polo', 50, 265.5],
+    ['AlanS', 'Vw', 'Bora', 20, null],
+    ['AlanS', 'Vw', 'Bora', 30, null],
+    ['EdwardE', 'Mercedes', 'C200', 40, null],
+    ['JennyC', 'Hyundai', 'Sonata', 20, 450.5],
+    ['JennyC', 'Renault', 'Laguna', 35, 805.5],
+    ['JennyC', 'Hyundai', 'Elantra', 25, null],
+    ['JohnD', 'Vw', 'Polo', 40, 80],
+    ['JohnD', 'Vw', 'Polo', 15, 75.5],
+    ['JohnD', 'Opel', 'Vectra', 25, 4250],
+    ['LidiaP', 'Ford', 'Fiesta', 40, null],
+    ['LidiaP', 'Ferrari', 'Enzo', 50, null],
+    ['LidiaP', 'Ferrari', 'Enzo', 40, 720.55],
+    ['MaryJ', 'Opel', 'Vectra', 25, 505.15],
+    ['MaryJ', 'Opel', 'Vectra', 70, null],
+    ['MaryJ', 'Opel', 'Corsa', 35, null],
+    ['PeterB', 'Renault', 'Laguna', 80, null],
+    ['PeterB', 'Renault', 'Laguna', 45, 505.15],
+    ['PeterB', 'Renault', 'Laguna', 15, null],
+    ['PeterB', 'Renault', 'Laguna', 10, null],
+];
+
+/**
+ * 20 car sales of the old carData.js, with the fields the tests use: the Seller, the Vehicle sold
+ * ({ Brand, Model }), the Units and the Interest, which is null for 11 of them.
+ */
+export function carSales() {
+    return CAR_SALES.map(([Seller, Brand, Model, Units, Interest]) => ({ Seller, Vehicle: { Brand, Model }, Units, Interest }));
 }
