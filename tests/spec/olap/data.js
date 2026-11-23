@@ -139,3 +139,84 @@ export function salesCube() {
         },
     };
 }
+
+/**
+ * The catalogs of the fake XMLA server (xmla/xmla.js): a small part of Microsoft's Adventure Works
+ * sample, which the old XMLA pages recorded, trimmed to what the specs check. The catalog Adventure
+ * Works DW Standard Edition has the cubes Adventure Works and Mined Customers (which is empty).
+ *
+ * Adventure Works has five dimensions. A hierarchy lists its levels from the (All) level down and its
+ * members as a tree: the All member, then each member with its children, which are an object of
+ * members with children or an array of names. Each measure group names its dimensions and lists its
+ * measures; the first measure, Reseller Sales Amount, is the cube's default measure. There are no
+ * KPIs.
+ */
+export function adventureWorks() {
+    return [{
+        name: 'Adventure Works DW Standard Edition',
+        cubes: [
+            {
+                name: 'Adventure Works',
+                dimensions: [
+                    {
+                        name: 'Date', type: 1,
+                        hierarchies: [
+                            {
+                                name: 'Calendar', levels: ['(All)', 'Calendar Year', 'Calendar Semester'],
+                                members: { 'All Periods': { 'CY 2002': ['H1 CY 2002', 'H2 CY 2002'], 'CY 2003': ['H1 CY 2003', 'H2 CY 2003'] } },
+                            },
+                            {
+                                name: 'Calendar Year', levels: ['(All)', 'Calendar Year'],
+                                members: { 'All Periods': ['CY 2002', 'CY 2003'] },
+                            },
+                        ],
+                    },
+                    {
+                        name: 'Geography', type: 3,
+                        hierarchies: [{ name: 'City', levels: ['(All)', 'City'], members: { 'All Geographies': ['Paris', 'Seattle'] } }],
+                    },
+                    {
+                        name: 'Product', type: 3,
+                        hierarchies: [{
+                            name: 'Product Categories', levels: ['(All)', 'Category', 'Subcategory'],
+                            members: { 'All Products': { Accessories: ['Fenders', 'Helmets'], Bikes: ['Mountain Bikes', 'Road Bikes'], Clothing: ['Caps'] } },
+                        }],
+                    },
+                    {
+                        name: 'Promotion', type: 3,
+                        hierarchies: [{
+                            name: 'Promotion Category', levels: ['(All)', 'Promotion Category'],
+                            members: { 'All Promotions': ['Customer', 'No Discount', 'Reseller'] },
+                        }],
+                    },
+                    {
+                        name: 'Sales Territory', type: 3,
+                        hierarchies: [{
+                            name: 'Sales Territory', levels: ['(All)', 'Group'],
+                            members: { 'All Sales Territories': ['Europe', 'North America', 'Pacific'] },
+                        }],
+                    },
+                ],
+                measureGroups: [
+                    {
+                        name: 'Reseller Sales', dimensions: ['Date', 'Geography', 'Product', 'Promotion', 'Sales Territory'],
+                        measures: ['Reseller Sales Amount', 'Discount Amount'],
+                    },
+                    {
+                        name: 'Internet Sales', dimensions: ['Date', 'Product', 'Promotion', 'Sales Territory'],
+                        measures: ['Internet Sales Amount', 'Internet Order Count', 'Internet Order Quantity'],
+                    },
+                    {
+                        name: 'Internet Customers', dimensions: ['Date', 'Geography', 'Product'],
+                        measures: ['Customer Count'],
+                    },
+                    {
+                        name: 'Sales Targets', dimensions: ['Date', 'Sales Territory'],
+                        measures: ['Sales Amount Quota'],
+                    },
+                ],
+            },
+            { name: 'Mined Customers', dimensions: [], measureGroups: [] },
+        ],
+    }];
+}
