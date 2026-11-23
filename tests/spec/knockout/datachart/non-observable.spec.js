@@ -4,9 +4,10 @@
 // an observable of an item the charts hold reaches them at the item's index in the charts.
 import { describe, expect, it } from 'vitest';
 import {
-    bindCharts, chartBlockedByXplatformDefect, DataItem, expectChartsToHold, initialItems, loadKnockoutChart, recordNotifications,
+    bindCharts, DataItem, expectChartsToHold, initialItems, loadKnockoutChart, recordNotifications,
     takeNotifications,
 } from './chart.js';
+import { chartBlockedByXplatformDefect } from '../../chart/chart.js';
 
 await loadKnockoutChart();
 

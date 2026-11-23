@@ -5,9 +5,10 @@
 // changes before, so the chart holds the items and their values in the order of the array.
 import { describe, expect, it } from 'vitest';
 import {
-    bindCharts, chartBlockedByXplatformDefect, DataItem, expectChartsToHold, initialItems, labels, loadKnockoutChart, recordNotifications,
+    bindCharts, DataItem, expectChartsToHold, initialItems, labels, loadKnockoutChart, recordNotifications,
     takeNotifications,
 } from './chart.js';
+import { chartBlockedByXplatformDefect } from '../../chart/chart.js';
 
 const { ko } = await loadKnockoutChart();
 
