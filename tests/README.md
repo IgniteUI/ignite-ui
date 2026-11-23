@@ -143,7 +143,8 @@ the spec needs into its page, as classic scripts in dependency order, and return
   after jQuery: `['jsrender']` for `templatingEngine: "jsRender"`. They are npm packages listed in
   `LIBRARIES` in `harness/server/sources.mjs`. A module that names one of them in its AMD wrapper
   loads it without being asked: the Knockout extensions in `js/extensions` bring Knockout, the
-  global `ko` (see `spec/knockout/knockout.js`).
+  global `ko` (see `spec/knockout/knockout.js`). `['knockout.mapping']` adds the Knockout mapping
+  plugin (`ko.mapping`), which pages use to build view models from JSON, after Knockout.
 - `theme` — a folder under `css/themes` (`infragistics` by default) or `false`. The structure style
   sheet of every loaded control is added automatically (`infragistics.ui.grid.*` →
   `structure/modules/infragistics.ui.grid.css`).
@@ -260,5 +261,6 @@ pages.
   scrollbar, padded by its width.
 - **AMD dependencies the harness does not provide** fail with a clear message. A third-party library
   the product names there goes into `LIBRARIES` in `harness/server/sources.mjs`, as a dev dependency
-  (Knockout is there). Libraries a page only uses itself, such as `knockout.mapping` in
-  `Dev/knockout/grid/hierarchical`, need an entry too, and the spec asks for them with `libraries`.
+  (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
+  (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
+  is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.

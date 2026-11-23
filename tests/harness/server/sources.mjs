@@ -38,13 +38,19 @@ const VENDOR = {
 
 /**
  * Third-party libraries the product works with but does not depend on, which a test can ask for
- * with `libraries`: the templating engines it supports next to its own (`templatingEngine: "jsRender"`).
- * A module whose AMD wrapper names one of them (the Knockout extensions ask for "knockout") loads it
- * without being asked.
+ * with `libraries`: the templating engines it supports next to its own (`templatingEngine: "jsRender"`),
+ * and Knockout with its mapping plugin, which pages use to build view models. A module whose AMD
+ * wrapper names one of them (the Knockout extensions ask for "knockout") loads it without being asked.
  */
 export const LIBRARIES = {
     jsrender: 'node_modules/jsrender/jsrender.js',
     knockout: 'node_modules/knockout/build/output/knockout-latest.debug.js',
+    'knockout.mapping': 'node_modules/knockout.mapping/knockout.mapping.js',
+};
+
+/** The library each plugin in LIBRARIES extends, which loads with it, before it. */
+const PLUGIN_OF = {
+    'knockout.mapping': 'knockout',
 };
 
 let index;
@@ -211,7 +217,7 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
     const ordered = [];
     const seen = new Set();
     const vendors = new Set();
-    const neededLibraries = new Set(libraries);
+    const neededLibraries = new Set(libraries.flatMap((name) => (PLUGIN_OF[name] ? [PLUGIN_OF[name], name] : [name])));
     const visiting = [];
 
     const visit = (key) => {
@@ -252,7 +258,7 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
         scripts.push(lib.jqueryUi);
     }
     // Libraries extend the jQuery that is already there ($.templates, $.render), or pick it up
-    // when they load (Knockout).
+    // when they load (Knockout); the Knockout mapping plugin extends the `ko` of Knockout.
     scripts.push(...[...neededLibraries].map((name) => LIBRARIES[name]));
 
     // Localization resources go first, the way the combined files carry them.
