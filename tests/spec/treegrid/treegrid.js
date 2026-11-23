@@ -221,3 +221,24 @@ export function callRowMethod($grid, method, rowOrId) {
         $grid.igTreeGrid(method, rowOrId, (_grid, rowsArg, record, expanded) => resolve({ rows: rowsArg, record, expanded }));
     });
 }
+
+/**
+ * The context row igTreeGridPaging renders in the header (`tr[data-treegrid-contextrow]`) with
+ * `contextRowMode` breadcrumb or parent; empty when there is none.
+ */
+export function contextRow($grid) {
+    return treeGridOf($grid).headersTable().children('thead').children('tr[data-treegrid-contextrow]');
+}
+
+/** The element of the context row that shows the breadcrumb, or the root text (`[data-treegrid-contextrow-content]`). */
+export function contextRowContent($grid) {
+    return contextRow($grid).find('[data-treegrid-contextrow-content]');
+}
+
+/**
+ * Resolves the next time igTreeGridPaging has rendered the context row: it does so after a timeout
+ * once the rows of a page are rendered. Start waiting before acting.
+ */
+export function contextRowRendered($grid) {
+    return waitForEvent($grid, 'igtreegridpagingcontextrowrendered');
+}
