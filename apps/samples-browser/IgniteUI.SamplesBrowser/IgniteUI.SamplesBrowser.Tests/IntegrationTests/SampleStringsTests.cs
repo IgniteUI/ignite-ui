@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -57,6 +58,28 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             StringAssert.Contains(en, "API Viewer");
             Assert.IsFalse(en.Contains("$$("));
             StringAssert.Contains(await Get(_japanese, "/js/apiviewer.js"), "API ビューアー");
+        }
+
+        [TestMethod]
+        public async Task SharedScriptsAnswerABrowserThatHasThem()
+        {
+            // A browser that has a script asks whether it changed, and the answer is 304 without a body. Kestrel
+            // refuses any write to such an answer, even an empty one (the in-memory server of the other tests does
+            // not): the request failed in the server after the 304 had started, with an error in the log.
+            using var factory = new SamplesBrowserFactory("en");
+            factory.UseKestrel(0);
+            factory.StartServer();
+            using HttpClient client = factory.CreateClient();
+
+            HttpResponseMessage first = await client.GetAsync("/js/apiviewer.js");
+            Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
+            Assert.IsNotNull(first.Headers.ETag);
+
+            var again = new HttpRequestMessage(HttpMethod.Get, "/js/apiviewer.js");
+            again.Headers.IfNoneMatch.Add(first.Headers.ETag);
+            HttpResponseMessage second = await client.SendAsync(again);
+            Assert.AreEqual(HttpStatusCode.NotModified, second.StatusCode);
+            Assert.AreEqual("", string.Join("\n", factory.Errors));
         }
 
         [TestMethod]

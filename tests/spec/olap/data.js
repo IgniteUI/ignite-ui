@@ -150,7 +150,7 @@ export function salesCube() {
  * members as a tree: the All member, then each member with its children, which are an object of
  * members with children or an array of names. Each measure group names its dimensions and lists its
  * measures; the first measure, Reseller Sales Amount, is the cube's default measure. There are no
- * KPIs.
+ * KPIs (see `adventureWorksWithKpis`).
  */
 export function adventureWorks() {
     return [{
@@ -220,4 +220,27 @@ export function adventureWorks() {
             { name: 'Mined Customers', dimensions: [], measureGroups: [] },
         ],
     }];
+}
+
+/**
+ * `adventureWorks()` with KPIs in the Adventure Works cube: five KPIs of Microsoft's sample, in their
+ * display folders, and the measure group Sales Summary, whose measure Gross Profit Margin is the value
+ * of the KPI Product Gross Profit Margin. A KPI names its value and goal measures (by default the
+ * calculated measures `<name> Value` and `<name> Goal` a server makes for it, which are not measures
+ * of the cube) and the graphics of its status and trend.
+ */
+export function adventureWorksWithKpis() {
+    const catalogs = adventureWorks();
+    const [cube] = catalogs[0].cubes;
+    cube.measureGroups.push({ name: 'Sales Summary', dimensions: ['Date', 'Product', 'Sales Territory'], measures: ['Sales Amount', 'Gross Profit Margin'] });
+    const margins = 'Financial Perspective\\Maintain Overall Margins';
+    const revenue = 'Financial Perspective\\Grow Revenue';
+    cube.kpis = [
+        { name: 'Product Gross Profit Margin', measureGroup: 'Sales Summary', folder: margins, value: 'Gross Profit Margin', status: 'Cylinder', trend: 'Status Arrow - Ascending' },
+        { name: 'Net Income', measureGroup: 'Sales Summary', folder: margins, status: 'Road Signs', trend: 'Status Arrow - Ascending' },
+        { name: 'Channel Revenue', measureGroup: 'Reseller Sales', folder: revenue, value: 'Reseller Sales Amount', goal: 'Sales Amount Quota', status: 'Cylinder', trend: 'Standard Arrow' },
+        { name: 'Internet Revenue', measureGroup: 'Internet Sales', folder: revenue, value: 'Internet Sales Amount', status: 'Cylinder', trend: 'Standard Arrow' },
+        { name: 'Growth in Customer Base', measureGroup: 'Internet Sales', folder: 'Customer Perspective\\Expand Customer Base', status: 'Road Signs', trend: 'Standard Arrow' },
+    ];
+    return catalogs;
 }
