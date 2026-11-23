@@ -124,16 +124,18 @@ export function appearanceOf(shape) {
 
 /**
  * Where a category series with a marker for each of `values` should put them, scaled to the
- * viewport like `visualData`: evenly from the left edge to the right edge, and at the height of each
- * value on the numeric axis `yAxis` (at the range the chart chose for it), from the bottom, or from
- * the top when the axis is inverted.
+ * viewport like `visualData`: evenly from the left edge to the right edge (or, `centered`, in the
+ * middle of each category, as column series do), and at the height of each value on the numeric axis
+ * `yAxis` (at the range the chart chose for it), from the bottom, or from the top when the axis is
+ * inverted.
  */
-export function categoryPositions($chart, values, { yAxis = 'yAxis', inverted = false } = {}) {
+export function categoryPositions($chart, values, { yAxis = 'yAxis', inverted = false, centered = false } = {}) {
     const minimum = $chart.igDataChart('getActualMinimumValue', yAxis);
     const maximum = $chart.igDataChart('getActualMaximumValue', yAxis);
     return values.map((value, index) => {
         const fromBottom = (value - minimum) / (maximum - minimum);
-        return { x: index / (values.length - 1), y: inverted ? fromBottom : 1 - fromBottom };
+        const x = centered ? (index + 0.5) / values.length : index / (values.length - 1);
+        return { x, y: inverted ? fromBottom : 1 - fromBottom };
     });
 }
 
