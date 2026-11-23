@@ -1,11 +1,16 @@
-// igTreeGrid with its features, as far as the igTreeGrid page tested them: filtering and sorting
-// limited to some levels of the hierarchy, and the tooltip of a child row added with igTreeGridUpdating.
-// The feature pages (treegrid/filtering, treegrid/sorting, …) test the features themselves.
+// igTreeGrid with its features, as far as the igTreeGrid page and the basic integration page tested
+// them: filtering and sorting limited to some levels of the hierarchy, the tooltip of a child row added
+// with igTreeGridUpdating, and keyboard navigation with igTreeGridSelection at the end of a tree grid
+// with row virtualization. The feature pages (treegrid/filtering, treegrid/sorting, …) test the
+// features themselves.
 import { describe, expect, it } from 'vitest';
-import { hoverExactly, loadIgnite, recordEvents } from '#harness';
+import { clickExactly, hoverExactly, loadIgnite, nextFrame, press, recordEvents } from '#harness';
+import { employeeIdsInTreeOrder } from './data.js';
 import { cell, employeesTreeGrid, expander, levelOf, row, rows, shownIds, shownTexts } from './treegrid.js';
 
-const $ = await loadIgnite({ modules: ['igTreeGridFiltering', 'igTreeGridSorting', 'igTreeGridTooltips', 'igTreeGridUpdating'] });
+const $ = await loadIgnite({
+    modules: ['igTreeGridFiltering', 'igTreeGridSorting', 'igTreeGridTooltips', 'igTreeGridUpdating', 'igTreeGridSelection'],
+});
 
 /**
  * Moves the pointer over a cell and resolves with the text igTreeGridTooltips shows for it, once its
@@ -89,5 +94,37 @@ describe('igTreeGrid with igTreeGridTooltips and igTreeGridUpdating', () => {
         expect(shownIds($grid)).toEqual([0, 4, 5, 6, 7, 22, 1, 2, 11, 12, 13, 3, 14, 15]);
         expect(await hoverForTooltip($grid, cell($grid, row($grid, 22), 'firstName'))).toBe('Tsanna');
         expect(await hoverForTooltip($grid, cell($grid, row($grid, 1), 'firstName'))).toBe('Jonathan');
+    });
+});
+
+describe('igTreeGrid with igTreeGridSelection and row virtualization', () => {
+    // Bug 248548: Down on the last row went round to the first row, which scrolled the grid back to
+    // the top, and the last row lost the focus.
+    it('keeps the selected cell of the last row, in view and focused, when Down is pressed on it with continuous virtualization', async () => {
+        const $grid = await employeesTreeGrid({
+            height: '400px', virtualization: true, virtualizationMode: 'continuous', features: [{ name: 'Selection', mode: 'cell' }],
+        });
+        const scrollbar = document.getElementById(`${$grid.attr('id')}_scrollContainer`);
+        const lastId = employeeIdsInTreeOrder().at(-1);
+        $grid.igTreeGrid('virtualScrollTo', lastId);
+        await expect.poll(() => scrollbar.scrollTop, 'scrolled to the end').toBe(scrollbar.scrollHeight - scrollbar.clientHeight);
+        await nextFrame();
+        expect(scrollbar.scrollTop, 'scrolled down').toBeGreaterThan(0);
+        const $cell = cell($grid, row($grid, lastId), 'lastName');
+        // Cell texts are not unique, so only a test id finds the cell.
+        await clickExactly($cell);
+        const selected = () => {
+            const { id, index } = $grid.data('igTreeGridSelection').selectedCell() ?? {};
+            return { id, index };
+        };
+        expect(selected()).toEqual({ id: lastId, index: 2 });
+        const scrollTop = scrollbar.scrollTop;
+
+        await press('{ArrowDown}');
+        await nextFrame();
+
+        expect(selected()).toEqual({ id: lastId, index: 2 });
+        expect(scrollbar.scrollTop, 'scroll position').toBe(scrollTop);
+        expect(document.activeElement, 'focused element').toBe($cell[0]);
     });
 });

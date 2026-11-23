@@ -10,10 +10,31 @@
 //   `_popover_contentInner`) is appended to <body>;
 // - in both styles `<grid id>_tooltips_ruler`, a hidden element it measures cell texts with.
 // The child grids of an igHierarchicalGrid use the elements of the root grid.
+//
+// `tooltipOf`, `hoverCell`, `hoverCellWithoutTooltip` and the checks of where the tooltip shows work
+// for an igTreeGrid with igTreeGridTooltips as well (see `tooltipsWidget`).
 import { expect } from 'vitest';
 import { delay, fixture, hoverExactly, recordEvents } from '#harness';
 
 const jq = () => window.jQuery;
+
+/**
+ * The tooltips widget of the grid: igTreeGridTooltips on an igTreeGrid, igGridTooltips otherwise.
+ * The `$grid.igGridTooltips(...)` bridge does not find the widget of an igTreeGrid.
+ */
+function tooltipsWidget($grid) {
+    return $grid.data('igTreeGridTooltips') ? 'igTreeGridTooltips' : 'igGridTooltips';
+}
+
+/** The options of the grid's tooltips widget. */
+function tooltipOptions($grid) {
+    return $grid[tooltipsWidget($grid)]('option');
+}
+
+/** The full name of a tooltips event (`tooltipShown`) as the grid's tooltips widget fires it. */
+export function tooltipEvent($grid, name) {
+    return `${tooltipsWidget($grid)}${name}`.toLowerCase();
+}
 
 /** How far (px) a tooltip may be from where it should be. */
 export const TOLERANCE = 1;
@@ -88,7 +109,7 @@ export function tooltipHandlers(element) {
 /** Whether the tooltip of `$grid` (the root grid of a hierarchical grid) shows, in either style. */
 function tooltipVisible($grid) {
     const parts = tooltipOf($grid);
-    const $shown = $grid.igGridTooltips('option', 'style') === 'popover' ? parts.popover() : parts.tooltip();
+    const $shown = tooltipOptions($grid).style === 'popover' ? parts.popover() : parts.tooltip();
     return $shown.is(':visible');
 }
 
@@ -99,7 +120,7 @@ function tooltipVisible($grid) {
  * to it).
  */
 export async function hoverCell($grid, $cell, options) {
-    const shown = recordEvents($grid, ['iggridtooltipstooltipshown']);
+    const shown = recordEvents($grid, [tooltipEvent($grid, 'tooltipShown')]);
     const forCell = () => shown.find(({ ui }) => ui.element === $cell[0]);
     // Cell texts repeat ("2" in two columns), so only a test id finds the cell.
     await hoverExactly($cell, options);
@@ -113,11 +134,11 @@ export async function hoverCell($grid, $cell, options) {
  * shows no tooltip for it: tooltipShowing does not fire for the cell, and no tooltip shows.
  */
 export async function hoverCellWithoutTooltip($grid, $cell, options) {
-    const showing = recordEvents($grid, ['iggridtooltipstooltipshowing']);
+    const showing = recordEvents($grid, [tooltipEvent($grid, 'tooltipShowing')]);
     await hoverExactly($cell, options);
     // igGridTooltips shows a tooltip showDelay ms after the pointer reaches a cell, and hides the
     // previous one hideDelay ms after it leaves it: wait past both timers.
-    const { showDelay, hideDelay } = $grid.igGridTooltips('option');
+    const { showDelay, hideDelay } = tooltipOptions($grid);
     await delay(Math.max(showDelay, hideDelay) + 100);
     showing.stop();
     expect(showing.filter(({ ui }) => ui.element === $cell[0]), 'tooltipShowing for the hovered cell').toHaveLength(0);
@@ -145,7 +166,7 @@ export async function expectTooltipNextTo($grid, $cell, text) {
     expect(pointer.y, 'pointer within the cell').toBeGreaterThanOrEqual(cell.top);
     expect(pointer.y, 'pointer within the cell').toBeLessThanOrEqual(cell.bottom);
     const box = tooltip()[0].getBoundingClientRect();
-    const { cursorLeftOffset, cursorTopOffset } = $grid.igGridTooltips('option');
+    const { cursorLeftOffset, cursorTopOffset } = tooltipOptions($grid);
     expect(Math.abs(box.left - (pointer.x + cursorLeftOffset)), 'left of the tooltip from the pointer + cursorLeftOffset')
         .toBeLessThanOrEqual(TOLERANCE);
     expect(Math.abs(box.top - (pointer.y + cursorTopOffset)), 'top of the tooltip from the pointer + cursorTopOffset')

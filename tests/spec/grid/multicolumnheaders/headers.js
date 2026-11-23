@@ -5,19 +5,28 @@
 // reads headers by visibility.
 //
 // The specs of other features combined with multi-column headers can use these too. With fixed
-// columns the headers are in two tables; the helpers that list cells look at both.
+// columns the headers are in two tables; the helpers that list cells look at both. The helpers that
+// read headers work for an igTreeGrid with igTreeGridMultiColumnHeaders as well (see `gridOf`).
 import { clickExactly } from '#harness';
 
 const GROUP_METHOD_TIMEOUT = 5000;
 
+/**
+ * The igGrid instance of `$grid`. An igTreeGrid keeps its instance under the name igGrid too, but the
+ * `$grid.igGrid(...)` bridge does not find it there, so the helpers call the instance's methods.
+ */
+function gridOf($grid) {
+    return $grid.data('igGrid');
+}
+
 /** The header tables: the fixed part's (when columns are fixed) and the grid's own. */
 function headerTables($grid) {
-    return $grid.igGrid('fixedHeadersTable').add($grid.igGrid('headersTable'));
+    return gridOf($grid).fixedHeadersTable().add(gridOf($grid).headersTable());
 }
 
 /** The header rows of the grid's own header table (not the fixed part's), from top to bottom. */
 export function headerRows($grid) {
-    return $grid.igGrid('headersTable').children('thead').children('tr[data-mch-level]');
+    return gridOf($grid).headersTable().children('thead').children('tr[data-mch-level]');
 }
 
 /** The texts of the header cells that are shown, per header row from top to bottom. */
@@ -28,7 +37,7 @@ export function shownHeaderTextsByRow($grid) {
 
 /** The header cell of a column, or of a multi-column header that has a key: `<th id="<grid id>_<key>">`. */
 export function columnHeader($grid, key) {
-    return $grid.igGrid('container').find(`th[id='${$grid.attr('id')}_${key}']`);
+    return gridOf($grid).container().find(`th[id='${$grid.attr('id')}_${key}']`);
 }
 
 /** The cell of a multi-column header, by its key (or the identifier the grid generated for it). */
