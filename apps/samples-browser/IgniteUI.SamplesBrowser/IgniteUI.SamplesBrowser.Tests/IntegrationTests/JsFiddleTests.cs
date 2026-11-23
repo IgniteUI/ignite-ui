@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -83,7 +84,10 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             string html = Field(page, "html");
             StringAssert.Contains(html, "<link href=\"" + Cdn + "css/themes/infragistics/infragistics.theme.css\" rel=\"stylesheet\" />");
             StringAssert.Contains(html, "<script src=\"" + Cdn + "js/infragistics.lob.js\"></script>");
-            StringAssert.Contains(html, "<script src=\"https://code.jquery.com/jquery-1.11.3.min.js\"></script>");
+            // The jQuery of the settings, which tools/update-jquery.mjs keeps in step with js/jquery.min.js.
+            string jquery = _english.Services.GetRequiredService<IConfiguration>()["SamplesBrowser:jQueryCDNUrl"];
+            StringAssert.StartsWith(jquery, "https://code.jquery.com/jquery-");
+            StringAssert.Contains(html, "<script src=\"" + jquery + "\"></script>");
             StringAssert.Contains(html, "<table id=\"grid\"></table>");
             StringAssert.Contains(html, "<script src=\"https://www.igniteui.com/js-data/adventureworks.min\"></script>");
             Assert.IsFalse(html.Contains("../"));

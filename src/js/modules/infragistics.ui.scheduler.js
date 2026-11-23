@@ -2184,8 +2184,9 @@
 					position: this._getDialogPosition(),
 					resizable: false,
 					closeText: this._getLocaleValue("dialogCloseButtonText"),
-					dialogClass: this.css.appointmentDialog,
 					create: function () {
+						// not with the dialogClass option, which jQuery UI 1.14 ignores
+						$appointmentDialogForm.dialog("widget").addClass(self.css.appointmentDialog);
 						$appointmentDialogForm.append($subjectLocationContainer);
 						self._renderAppointmentDialogSubject($subjectLocationContainer);
 						self._renderAppointmentDialogLocation($subjectLocationContainer);
@@ -2761,7 +2762,7 @@
 					.addClass(this.css.editAppointmentDialogActions);
 
 			$editDialogConfirmation.appendTo($editDialogContainer);
-			this._options.$editAppointmentDialogoccurrenceButton = $("<input type='button' />")
+			this._options.$editAppointmentDialogOccurrenceButton = $("<input type='button' />")
 				.addClass(this.css.editAppointmentDialogOccurrenceButton)
 				.appendTo($editDialogActions)
 				.igButton({

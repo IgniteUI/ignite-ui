@@ -17,9 +17,8 @@
 // tasks(): one project plan with 14 tasks under it in `products`, three levels deep (task 0 → 1-7,
 // task 5 → 8-10, task 6 → 11-14).
 //
-// The values are those of the old QUnit pages (Tests/Dev/treegrid/common.js), which the other
-// treegrid pages still use while they wait for migration: `reportsTo` is a text column that does not
-// always match `PID`.
+// The values are those of the old QUnit pages (Tests/Dev/treegrid/common.js, deleted with the last of
+// them): `reportsTo` is a text column that does not always match `PID`.
 
 const EMPLOYEES = [
     [0, -1, 'Andrew', 'Fuller', '-'],

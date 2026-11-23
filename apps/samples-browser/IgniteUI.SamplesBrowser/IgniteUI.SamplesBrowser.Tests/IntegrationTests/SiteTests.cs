@@ -1,6 +1,9 @@
 using System.Net;
 using System.Net.Http;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
@@ -41,6 +44,25 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
 
             using HttpClient ja = Client(_japanese);
             StringAssert.Contains(await ja.GetStringAsync("/grid/paging"), "<title>ページング サンプル - グリッド コントロールの ページング");
+        }
+
+        [TestMethod]
+        public async Task JQueryFilesAndCdnUrlsAreTheSameVersions()
+        {
+            // js/jquery.min.js and js/jquery-ui.min.js, which every page loads through /js/all.js, and the CDN URLs of the
+            // code viewer's full page. tools/update-jquery.mjs updates them together.
+            using HttpClient client = Client(_english);
+            IConfiguration configuration = _english.Services.GetRequiredService<IConfiguration>();
+            string jquery = Regex.Match((await client.GetStringAsync("/js/jquery.min.js")).TrimStart('﻿'), @"^/\*! jQuery v(\d+\.\d+\.\d+) ").Groups[1].Value;
+            string jqueryUi = Regex.Match((await client.GetStringAsync("/js/jquery-ui.min.js")).TrimStart('﻿'), @"^/\*! jQuery UI - v(\d+\.\d+\.\d+) ").Groups[1].Value;
+            Assert.AreNotEqual("", jquery);
+            Assert.AreNotEqual("", jqueryUi);
+            Assert.AreEqual("https://code.jquery.com/jquery-" + jquery + ".min.js", configuration["SamplesBrowser:jQueryCDNUrl"]);
+            Assert.AreEqual("https://code.jquery.com/ui/" + jqueryUi + "/jquery-ui.min.js", configuration["SamplesBrowser:jQueryUICDNUrl"]);
+
+            string all = await client.GetStringAsync("/js/all.js");
+            StringAssert.Contains(all, "/*! jQuery v" + jquery + " ");
+            StringAssert.Contains(all, "/*! jQuery UI - v" + jqueryUi + " ");
         }
 
         [TestMethod]

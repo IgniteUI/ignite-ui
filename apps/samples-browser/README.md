@@ -78,6 +78,14 @@ it from its content root (the project folder); only the folders above that hold 
   on every answer, so the fiddle can load them. The CDN has the English build only, so a Japanese fiddle also loads
   the CDN's Japanese resources and calls `$.ig.util.changeGlobalLanguage("ja")`. ASP.NET samples have no button, and
   neither do the HTML samples whose metadata excludes them (see "Adding a sample").
+- **jQuery and jQuery UI.** `js/jquery.min.js` and `js/jquery-ui.min.js` (jQuery 3.8.0, jQuery UI 1.14.2) are in
+  every page through `/js/all.js`, with the site's own scripts, and the samples' source refers to them. The code
+  viewer's full page and the jsFiddle export use the same versions from code.jquery.com (`jQueryCDNUrl`,
+  `jQueryUICDNUrl`). `npm run update:jquery` (`tools/update-jquery.mjs`) downloads the newest jQuery 3.x and jQuery
+  UI 1.x from those URLs and updates the settings; `-- --jquery <version>` or `-- --jquery-ui <version>` picks another
+  version or major line. A test checks that the files and the settings name the same versions. The script combiner
+  and the theme exporter load the same `/js/all.js`. jQuery 4 removes `.bind`, `.delegate` and `$.isArray`, which
+  samples still use.
 - **Client files.** `/igniteui/…` is served from `node_modules/@infragistics/ignite-ui-full/en` or `/ja`,
   depending on the request's language. `SamplesBrowser:IgniteUIClientFiles` can point at another copy, for
   example `../../../../packages/igniteui/dist/RELEASE` for the product built from this repository.

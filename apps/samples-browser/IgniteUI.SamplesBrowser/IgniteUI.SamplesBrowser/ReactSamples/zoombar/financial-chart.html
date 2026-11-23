@@ -100,7 +100,8 @@
 						</div>
 				},
 				componentDidMount: function () {
-					$("#buttonset").buttonset()
+					$("#buttonset input").checkboxradio({ icon: false });
+					$("#buttonset").controlgroup()
 					.click(function (evt) {
 						onClick(evt.target.id);
 					}).mouseup(function(evt) {
@@ -236,8 +237,8 @@
 									popoverTimeout = 0;
 								}, 2000);
 								// finally reset the buttonset
-								$("#buttonset input").removeAttr("checked");
-								$("#buttonset").buttonset("refresh");
+								$("#buttonset input").prop("checked", false);
+								$("#buttonset").controlgroup("refresh");
 							}
 						}}/>
 						<IgButtonset id="buttonset"></IgButtonset>

@@ -87,7 +87,7 @@
                 open: function (event, ui) {
                     $("#tooltip").tooltip("option", "content", getTip(tipIndex++));
                 },
-                tooltipClass: "tooltipStyle"
+                classes: { "ui-tooltip": "ui-corner-all tooltipStyle" }
             });
 
             setTimeout(function () {

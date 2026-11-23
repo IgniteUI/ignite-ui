@@ -241,8 +241,11 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
             HttpResponseMessage js = await anonymous.GetAsync("/download/_samples-browser/js/all.js");
             Assert.AreEqual("application/javascript", js.Content.Headers.ContentType.MediaType);
             string script = await js.Content.ReadAsStringAsync();
-            StringAssert.Contains(script, "jQuery v1.11.3");
-            Assert.IsTrue(script.IndexOf("jQuery v1.11.3", StringComparison.Ordinal) < script.IndexOf("jQuery UI", StringComparison.Ordinal), "jQuery before jQuery UI");
+            // The samples browser's jQuery and jQuery UI, whatever their versions (its npm run update:jquery changes them).
+            int jquery = script.IndexOf("/*! jQuery v", StringComparison.Ordinal);
+            int jqueryUi = script.IndexOf("/*! jQuery UI - v", StringComparison.Ordinal);
+            Assert.IsTrue(jquery >= 0, "jQuery");
+            Assert.IsTrue(jqueryUi > jquery, "jQuery UI, after jQuery");
 
             HttpResponseMessage css = await anonymous.GetAsync("/download/_samples-browser/css/all.css");
             Assert.AreEqual("text/css", css.Content.Headers.ContentType.MediaType);

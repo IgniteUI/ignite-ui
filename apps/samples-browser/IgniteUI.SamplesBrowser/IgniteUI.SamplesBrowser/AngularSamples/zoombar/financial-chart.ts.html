@@ -42,7 +42,8 @@ export class AppComponent implements ngAfterViewInit{
 		this.$chart = jQuery("#chart");
 		this.$zoombar = jQuery(this.zoombar.nativeElement);
 		
-		jQuery(this.buttonset.nativeElement).buttonset()
+		jQuery(this.buttonset.nativeElement).find("input").checkboxradio({ icon: false });
+		jQuery(this.buttonset.nativeElement).controlgroup()
 			.click(function (evt) {
 				self.onClick(evt.target.id);
 			}).mouseup(function (evt) {
@@ -113,8 +114,8 @@ export class AppComponent implements ngAfterViewInit{
 				self.popoverTimeout = 0;
 			}, 2000);
 			// finally reset the buttonset
-			jQuery("#buttonset input").removeAttr("checked");
-			jQuery("#buttonset").buttonset("refresh");
+			jQuery("#buttonset input").prop("checked", false);
+			jQuery("#buttonset").controlgroup("refresh");
 		}
 	}
 	constructor() {
