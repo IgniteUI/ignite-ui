@@ -1,13 +1,13 @@
 // OLAP data sources in a test: loading them, creating one and waiting for its promises, and reading
 // what they and the table view of a result hold as plain arrays.
 //
-// igOlapFlatDataSource ($.ig.OlapFlatDataSource), the table view ($.ig.OlapTableView) and the
-// classes around them come from the xplatform package (infragistics.olap.js,
-// infragistics.olapflatdatasource.js). They have no UI: the specs check the data source's metadata,
-// axes and results, and the table view's headers and cells. `initialize()` and `update()` return
-// jQuery promises; `initialized` and `updated` turn them into native ones that reject with an Error
-// that carries the data source's message, so a test that awaits them fails when the data source
-// fails.
+// igOlapFlatDataSource ($.ig.OlapFlatDataSource), igOlapXmlaDataSource ($.ig.OlapXmlaDataSource),
+// the table view ($.ig.OlapTableView) and the classes around them come from the xplatform package
+// (infragistics.olap.js, infragistics.olapflatdatasource.js, infragistics.olapxmladatasource.js).
+// They have no UI: the specs check the data source's metadata, axes and results, and the table
+// view's headers and cells. `initialize()` and `update()` return jQuery promises; `initialized` and
+// `updated` turn them into native ones that reject with an Error that carries the data source's
+// message, so a test that awaits them fails when the data source fails.
 import { loadIgnite } from '#harness';
 
 const jq = () => window.jQuery;
@@ -24,13 +24,44 @@ export function loadFlatDataSource() {
     return loadIgnite({ modules: FLAT_DATA_SOURCE, theme: false });
 }
 
-/** The Error a data source's promise rejects with: the product's exceptions have a `message()` method. */
+/**
+ * The modules of igOlapXmlaDataSource. It sends its requests with $.ig.util.ajax (the open-source
+ * infragistics.util.jquery), which its AMD wrapper does not name; the combined files carry it in
+ * infragistics.core.js.
+ */
+export const XMLA_DATA_SOURCE = ['infragistics.util.jquery', 'infragistics.olapxmladatasource'];
+
+/** Loads igOlapXmlaDataSource with its dependencies. Returns the page's jQuery. */
+export function loadXmlaDataSource() {
+    return loadIgnite({ modules: XMLA_DATA_SOURCE, theme: false });
+}
+
+/**
+ * The text of an exception of the product: its `message()`, or for the FaultException of an XMLA
+ * fault, which has none, the fault string the server sent (its `reason()`).
+ */
+function exceptionText(exception) {
+    const message = typeof exception.message === 'function' ? exception.message() : null;
+    return message ?? (typeof exception.reason === 'function' ? String(exception.reason()) : String(exception));
+}
+
+/**
+ * The Error a data source's promise rejects with: the text of the product's exception and of the
+ * exceptions it wraps (the XMLA data source wraps a server's fault in "Exception occurred during
+ * task execution"), each once.
+ */
 function toError(reason) {
     if (reason instanceof Error) {
         return reason;
     }
-    const message = typeof reason?.message === 'function' ? reason.message() : String(reason);
-    return new Error(message, { cause: reason });
+    const texts = [];
+    for (let exception = reason; exception; exception = exception.innerException?.()) {
+        const text = exceptionText(exception);
+        if (texts.at(-1) !== text) {
+            texts.push(text);
+        }
+    }
+    return new Error(texts.length ? texts.join(': ') : String(reason), { cause: reason });
 }
 
 /** A jQuery promise as a native one, which rejects with an Error (see `toError`). */
@@ -57,6 +88,13 @@ export async function flatDataSource(options) {
     return dataSource;
 }
 
+/** Creates an igOlapXmlaDataSource with `options` and resolves with it once it is initialized. */
+export async function xmlaDataSource(options) {
+    const dataSource = new (jq().ig.OlapXmlaDataSource)(options);
+    await initialized(dataSource);
+    return dataSource;
+}
+
 /**
  * The items of a collection of the product as an array: an array (what `rowAxis()` and the other
  * axes return), or a collection with `count()` and `item(index)` (a result's axes, tuples and cells).
@@ -79,6 +117,11 @@ export function uniqueNames(collection) {
  */
 export function axisTuples(result, axisIndex) {
     return items(result.axes().item(axisIndex).tuples()).map((tuple) => uniqueNames(tuple.members()));
+}
+
+/** The names of the axes of a result, in order: `Axis0`, `Axis1` and, from an XMLA server, `SlicerAxis`. */
+export function axisNames(result) {
+    return items(result.axes()).map((axis) => axis.name());
 }
 
 /** The tuples of an axis of a result, in order, each as the captions of its members. */
