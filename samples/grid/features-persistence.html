@@ -3,11 +3,10 @@
 <head>
 	<meta charset="UTF-8" />
 	<title>Infragistics jQuery Grid - Feature Persistence </title>
-	<script type="text/javascript" src="http://code.jquery.com/jquery-1.6.1.js"></script>
-	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.13/jquery-ui.js"></script>
-	<script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
 
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
 
 	<style type="text/css">
 		body {
@@ -46,8 +45,8 @@
 		namedData[9] = { "ProductID": "100", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date() };
 
 		$.ig.loader({
-			scriptPath: '../../../Source/ClientUI/js/',
-			cssPath: '../../../Source/ClientUI/css/',
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
 			resources: 'igDialog,igGrid.*',
 			ready: function () {
 				var persist = true;

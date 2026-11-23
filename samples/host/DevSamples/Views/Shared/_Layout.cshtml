@@ -1,0 +1,23 @@
+@*
+    The page around every wrapper sample. It loads the product the way an application usually does, with the combined
+    files, which the host serves from the sources module by module (see Hosting/ProductFiles.cs), and the viewer's
+    jQuery line. A sample adds what else it needs in the "head" section.
+*@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <link href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+    <script src="/lib/jquery/jquery.js"></script>
+    <script src="/lib/jquery-ui/jquery-ui.js"></script>
+    <script src="/ig/js/infragistics.core.js"></script>
+    <script src="/ig/js/infragistics.lob.js"></script>
+    @await RenderSectionAsync("head", required: false)
+</head>
+<body>
+    <h3>@ViewData["Title"]</h3>
+    @RenderBody()
+</body>
+</html>

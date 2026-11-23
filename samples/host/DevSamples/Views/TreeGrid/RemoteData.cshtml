@@ -1,0 +1,24 @@
+@model CustomersViewModel
+@{
+    ViewData["Title"] = "Tree grid: remote data with sorting";
+}
+
+@(Html.Infragistics().TreeGrid(Model.Customers.AsQueryable())
+    .AutoGenerateColumns(false)
+    .Columns(column =>
+    {
+        column.For(x => x.ID).HeaderText("ID");
+        column.For(x => x.Name).HeaderText("Name");
+        column.For(x => x.Tel).HeaderText("Tel");
+        column.For(x => x.Adress).HeaderText("Adress");
+    })
+    .DataSourceUrl(Url.Action("RemoteDataSource"))
+    .InitialExpandDepth(-1)
+    .Features(features =>
+    {
+        features.Sorting();
+    })
+    .ChildDataKey("MyCustomers")
+    .DataBind()
+    .Render()
+)

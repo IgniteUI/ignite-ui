@@ -1,0 +1,22 @@
+@model CustomersViewModel
+@{
+    ViewData["Title"] = "Grid: remote paging";
+}
+
+@(Html.Infragistics().Grid(Model.Customers.AsQueryable())
+    .AutoGenerateColumns(false)
+    .Columns(column =>
+    {
+        column.For(x => x.ID).HeaderText("ID");
+        column.For(x => x.Name).HeaderText("Name");
+        column.For(x => x.Tel).HeaderText("Tel");
+        column.For(x => x.Adress).HeaderText("Adress");
+    })
+    .DataSourceUrl(Url.Action("RemotePagingData"))
+    .Features(features =>
+    {
+        features.Paging().Type(OpType.Remote);
+    })
+    .DataBind()
+    .Render()
+)

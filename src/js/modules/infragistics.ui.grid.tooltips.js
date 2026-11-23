@@ -501,7 +501,14 @@
 					$(".selector").%%WidgetName%%("destroy");
 				```
 			*/
+			/* #210: a show or hide still pending would run on the removed tooltip, and the mouse
+			handlers are bound on the tbody of the grid and of its fixed part (fixedTable returns the
+			grid's table when no column is fixed), which .off on the grid's table does not reach */
+			clearTimeout(this.timeoutShowing);
+			clearTimeout(this.timeoutHiding);
 			this.grid.element.off(".tooltip");
+			this._unregisterMouseEvents(this.grid.element.children("tbody")
+				.add(this.grid.fixedTable().children("tbody")));
 			if (this.tooltip && this._registered) {
 				if (this.tooltip.data("users") === 1) {
 					this.tooltip.remove();
@@ -701,25 +708,28 @@
 				this._registerMouseEvents(tbody);
 			}
 		},
-		_registerMouseEvents: function (tbody) {
-			// S.S. August 9, 2011, Bug #83695, #83697, Binding is done on tbody instead of the whole table.
-			// This prevents tooltips to be displayed for filter rows and fixes some issues with column headers.
-			var binding;
+		_mouseEventsBinding: function () {
 			if (window.navigator.msPointerEnabled || window.navigator.pointerEnabled) {
-				binding = {
+				return {
 					"MSPointerLeave.tooltip": this._gridMouseLeaveHandler,
 					"pointerleave.tooltip": this._gridMouseLeaveHandler,
 					"MSPointerMove.tooltip": this._gridMouseMoveHandler,
 					"pointermove.tooltip": this._gridMouseMoveHandler
 				};
-				tbody.off(binding).on(binding);
-			} else {
-				binding = {
-					"mouseleave.tooltip": this._gridMouseLeaveHandler,
-					"mousemove.tooltip": this._gridMouseMoveHandler
-				};
-				tbody.off(binding).on(binding);
 			}
+			return {
+				"mouseleave.tooltip": this._gridMouseLeaveHandler,
+				"mousemove.tooltip": this._gridMouseMoveHandler
+			};
+		},
+		_registerMouseEvents: function (tbody) {
+			// S.S. August 9, 2011, Bug #83695, #83697, Binding is done on tbody instead of the whole table.
+			// This prevents tooltips to be displayed for filter rows and fixes some issues with column headers.
+			var binding = this._mouseEventsBinding();
+			tbody.off(binding).on(binding);
+		},
+		_unregisterMouseEvents: function (tbody) {
+			tbody.off(this._mouseEventsBinding());
 		},
 		_gridMouseLeave: function () {
 			clearTimeout(this.timeoutShowing);

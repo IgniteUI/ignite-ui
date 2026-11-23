@@ -8,7 +8,7 @@
 # - The MVC 2-5 projects in packages/mvc. MVC 4 and MVC 5 reference, in packages.Infragistics.Web.Mvc4.config
 #   and Mvc5.config, the lowest ASP.NET MVC, Razor, Web Pages and Json.NET versions their customers need; raising
 #   them would raise the customers' minimum. MVC 2, MVC 3 and the Mobile projects are not built.
-# - samples/: legacy test and sample pages.
+# - samples/: legacy test and sample pages, and their host (samples/host), whose only packages are its tests'.
 # - Anything from the licensed feed (packages.infragistics.com, the @infragistics scope). Dependabot has
 #   no credentials for it.
 

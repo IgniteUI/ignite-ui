@@ -17,6 +17,14 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
   the npm package `@infragistics/ignite-ui-full` (npm ci, the licensed feed). Nothing of the product is committed
   for any of them.
+- `apps/page-designer` (designer.igniteui.com) is a static, client-side app, imported on 2026-11-22 with its
+  history. The component packages it loads (`ig-pkg-*`, formerly submodules) are inlined under `modules/`. It
+  does not build yet: its Grunt, Bower, Kudu and MSBuild files are historical and go in #25. Its product bundles
+  were dropped from the history, so it has no product until its build takes one from npm.
+- `samples/host` is an ASP.NET Core app on .NET 10 that serves the dev sample pages in `samples` with the product
+  loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
+  samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
+  `samples/host`) need the same, and load every sample in headless Chromium.
 - GitHub workflows: `igniteui-ci.yml` lints, builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
@@ -26,7 +34,9 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
   synthetic product on fake feeds and need no secrets. `theme-exporter-ci.yml` does the same for
-  `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes. CodeQL scans JavaScript and
+  `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes.
+  `dev-samples-ci.yml` builds and tests `samples/host` on Ubuntu when `samples`, `packages/mvc` or the sources of
+  `packages/igniteui` change. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) updates the npm
@@ -38,7 +48,8 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
   for most of the .NET code. Bower is gone: the
   unmigrated QUnit pages in `Tests/Dev` still point into `bower_components`, but nothing runs them,
-  and each goes when it is migrated. Do not add Bower back.
+  and each goes when it is migrated. `apps/page-designer` keeps its `bower.json` until #25 replaces it.
+  Do not add Bower back.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
 around it. When you change how something is built or tested, update this file and the README in the
@@ -98,17 +109,28 @@ same pull request.
   `define([...])` wrappers and use jQuery UI's widget factory, key codes and some interactions
   (draggable, droppable, resizable).
 - **Localization** lives in `Source/ClientUI/js/modules/i18n` (one file per control and language).
+- **Dev samples.** Pages live in `samples/<control>/` or `samples/<control>/<feature>/`, named in lower case with
+  hyphens; the navigation builds itself from the names. A page loads the product from `/ig/js/…` and `/ig/css/…` and
+  jQuery, jQuery UI and jsRender from `/lib/…`, the URLs `samples/host` serves; any other library from a CDN over HTTPS
+  with an `integrity` hash, never from a copy in the tree. A page links the default theme
+  (`/ig/css/themes/infragistics/infragistics.theme.css`), which the navigation's theme switch replaces, unless it needs
+  another one. Remote data comes from `/api/world`. The host's tests fail on a reference that does not resolve and on a
+  sample that throws in the browser; a sample that cannot be fixed with reasonable effort is removed, not kept broken. A
+  product defect a sample shows goes into `BrowserTests.KnownProductBugs` (and is logged if it is a regression). A
+  wrapper sample is a controller action with `[Sample]` and its view in `samples/host/DevSamples`.
 - **Tests.** `packages/igniteui` uses Vitest in browser mode (Playwright, Chromium) against the sources,
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
-  the jQuery line. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
+  the jQuery line; the libraries the product works with (jsRender, Knockout) and the Knockout mapping
+  plugin some pages build their view models with are dev dependencies the harness loads. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
   `Tests/README.md` has the conventions and the step-by-step guide for migrating the old QUnit pages in
   `Tests/Dev` (one page per pull request, tracked in the checklist of #10; every old test case must have
   a new test that checks it, or a written reason why it was dropped, while the assertion count need not
   match; never change product code to make a test pass). Only a critical product
-  defect or a regression (behaviour that used to work, for example on jQuery 3 but not on jQuery 4)
+  defect, a regression (behaviour that used to work, for example on jQuery 3 but not on jQuery 4)
+  or a memory leak (handlers, elements or timers a widget leaves behind when it is destroyed)
   gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
   logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`;
-  regressions are always logged, however small. Bugs customers have not reported are fixed sparingly,
+  regressions and leaks are always logged, however small. Bugs customers have not reported are fixed sparingly,
   to limit regressions: any other defect is not logged and gets no failing test; the pull request
   lists it instead. The
   `config/<control>/*.json` files are Grunt leftovers. CI measures coverage of `Source/ClientUI` on the

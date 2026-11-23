@@ -49,6 +49,12 @@ adds an entry under "Unreleased" in the same pull request.
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
 - igGridFiltering: with the Japanese resources, the aria-label of each filter editor names its column
   instead of reading `${columName}`. (#131)
+- igGridFiltering: a grid with `showHeader: false` and filtering in simple mode renders again. Since 18.2 it
+  threw `Cannot read properties of undefined (reading 'getEditor')`; filtering it through the `filter` method
+  works as well. (#250)
+- igGridHiding, igGridRowSelectors: with the Japanese resources, the column chooser labels the button that
+  hides a column 非表示 and the one that shows it 表示; the two were swapped. With the Bulgarian resources,
+  the deselect-all overlay shows the number of deselected records instead of the text `${checked}`. (#237)
 - igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
   page until the grid is bound again, also when the grid was given a data source instance. As
   documented, it now rebinds the grid: `dataBinding` and `dataBound` fire, and remote data is
@@ -70,9 +76,15 @@ adds an entry under "Unreleased" in the same pull request.
   list contains the key of a multi-column header followed by other keys. The keys after the header were
   ignored, and when the header came later in the list than it has columns, the call never returned and
   the page stopped responding. (#127)
+- igGridExcelExporter: the Excel table of an exported igTreeGrid covers every record also when the last
+  top-level records have no child records. It ended at the last child row, leaving those records out of
+  the table's filtering, sorting and styling. (#236)
 - igGridGroupBy: with local grouping, `dataBind` on a grid grouped by an unbound column ungroups it as
   before and now shows the column's values; every cell of the column was empty until the next
   `dataBind`. With several unbound columns grouped, all of them are ungrouped. (#149)
+- igGrid: changing the `regional` option of a grid grouped with igGridGroupBy and `groupSummaries` formats
+  each record's values in its own row. From the first group summary row on, the formatted columns showed
+  other records' values, and the group summary rows lost their summaries. (#229)
 - igGridGroupBy: a grid set to group an unbound column from the start (`columnSettings` with
   `isGroupBy: true`) is created instead of throwing `Cannot read properties of undefined (reading
   'show')`. With local grouping it starts ungrouped, as `dataBind` leaves such a grid, because the
@@ -81,25 +93,44 @@ adds an entry under "Unreleased" in the same pull request.
   active cell to the previous or next row also when the cell was made active without a click, for
   example with `selectCell`. The first such key press threw `Cannot read properties of undefined` and
   the active cell did not move. (#180)
+- igGrid Knockout extension: the bridge the `igGrid` binding adds to the grid's table is destroyed with the grid
+  and leaves none of its event handlers behind. `igGrid("destroy")` left it on the table with all its
+  handlers, and its own `destroy` left one of them, which kept it in memory. (#245)
 - igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
   the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
   with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
+- igGridColumnMoving: loaded through an AMD loader, the module also loads `infragistics.templating.advanced`,
+  which its moving dialog needs. Without it the dialog showed its template's markup and its Move up and Move
+  down buttons threw. Pages that load the combined files or the scripts with script tags are not affected. (#238)
 - igGridHiding: no longer throws `fHCells.push is not a function` with jQuery 4 in a grid with
   multi-column headers and fixed columns, which broke fixing, unfixing, hiding, showing and moving
   columns there. (#97)
+- igGridExcelExporter: every export starts from the default `gridFeatureOptions`. An export turned on the
+  options of its grid's features (for example `hiding: "applied"`) for every later export on the page, so
+  the same grid could export differently depending on which grids were exported before it. (#235)
 - igGridMultiColumnHeaders, igGridRowSelectors, knockout extensions: work with jQuery 4, whose
   `.attr(name, false)` removes the attribute instead of setting it to "false". With jQuery 4 the
   collapse button of a multi-column header kept the "Expand" tooltip after its group was expanded
   again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
   igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
   (#133)
+- igGridExcelExporter: dates an igHierarchicalGrid holds as `"/Date(…)/"` strings, as the ASP.NET MVC wrapper
+  sends them, are exported as dates again instead of the text `NaN`. (#231)
 - igGridUpdating: with `templatingEngine: "jsRender"` and jQuery 1.9, the row edit dialog opens when the
   template that `rowEditDialogOptions.editorsTemplateSelector` or `dialogTemplateSelector` points to
   starts with white space, as the examples in the API documentation do. Opening the dialog threw
   `Syntax error, unrecognized expression`, so rows could not be edited. (#177)
+- igGridUpdating: `destroy` removes the feature's handlers that start editing from the grid's container,
+  and leaves the click handlers others bound there. Destroying the feature while the grid stayed kept it
+  in memory, F2 or Enter in a cell then threw `Cannot read properties of undefined (reading
+  'errorShowing')`, and every click handler on the container, also the application's, was removed. (#218)
 - igGridSorting: in multiple sorting mode, Apply in the sorting dialog keeps a local filter when it
   removes the last sort. It showed every record again, also those the filter hides, while the filter
   stayed applied. (#189)
+- igGridTooltips: `destroy` removes the feature's mouse handlers from the grid's rows and stops its
+  pending show and hide timers. Destroying the feature while the grid stayed kept it in memory, its
+  tooltip events kept firing when cells were hovered, and with `style: "popover"` moving to another
+  cell threw `cannot call methods on igPopover prior to initialization`. (#210)
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
   paging of all levels failed with an `ArgumentNullException` as well. (#58)

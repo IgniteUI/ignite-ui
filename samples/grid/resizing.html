@@ -2,18 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 
-	<script type="text/javascript" src="http://code.jquery.com/jquery-1.6.1.js"></script>
-	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.13/jquery-ui.js"></script>
-    <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
 	
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
 	
 	<script type="text/javascript">
 	var adventureWorks;
 
 	$.ig.loader({
-		scriptPath: '../../../Source/ClientUI/js/',
-		cssPath: '../../../Source/ClientUI/css/',
+		scriptPath: '/ig/js/',
+		cssPath: '/ig/css/',
 		resources: 'igGrid.Paging.Sorting.Summaries.Hiding.Resizing',
 		ready: function () {
 			$("#grid1").igGrid({

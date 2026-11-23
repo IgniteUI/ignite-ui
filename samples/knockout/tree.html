@@ -1,0 +1,148 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Infragistics jQuery Tree Test</title>
+    <script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	<script type='text/javascript' src="https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-debug.js" integrity="sha384-ZhVAvFbq3+TqnkvR5D4QDRKpEPYFHiwxkWgBbaxeB/Ab3gFmzDepK2K95M8hfYZY" crossorigin="anonymous"></script>
+	<script type="text/javascript" src="/ig/js/extensions/infragistics.ui.tree.knockout-extensions.js"></script>
+
+	<style type="text/css">
+    .float-left {
+		float: left;
+	}
+	.clear {
+		clear: both;
+	}
+	.color-red {
+		color: #ff3030;
+	}
+    </style>
+	<script type="text/html" id="data-template">
+		<li>
+			<input data-bind="value: name" />
+			<input data-bind="value: id" />
+		</li>
+	</script>
+
+    <script type="text/javascript">
+		var itemsModel, hierarchicalData;
+
+		function Item(id, name, children) {
+			this.id = ko.observable(id);
+			this.name = ko.observable(name);
+			this.children = children;
+		};
+		
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igTree',
+			ready: function () {
+				$('#addButton').click( function () {
+					var item = new Item(10, "New Observable", hierarchicalData);
+					$('#tree1').igTree('addNode', item);
+				});
+				$('#addButton1').click( function () {
+					var item = new Item(10, "View Model Data", hierarchicalData);
+					itemsModel.data.push(item);
+				});
+				$('#removeButton').click( function () {
+					$('#tree1').igTree('removeAt', $('#Path').val());
+				});
+				$('#removeSelected').click(function () {
+					var selected = $('#tree1').igTree('selectedNode');
+					if (selected.path !== null) {
+						$('#tree1').igTree('removeAt', selected.path);
+					} else {
+						alert('Select a node from the tree first');
+					}
+				});
+				hierarchicalData = ko.observableArray([
+					new Item(1, "One child"),
+					new Item(2, "Two child"),
+					new Item(3, "Three child"),
+					new Item(4, "Four child"),
+					new Item(5, "Five child"),
+					new Item(6, "Six child")
+				]);
+				
+				function ItemsViewModel() {
+					var self = this;
+					// add some items manually
+					this.data = ko.observableArray([
+						new Item(1, "One description", hierarchicalData),
+						new Item(2, "Two description"),
+						new Item(3, "Three description"),
+						new Item(4, "Four description"),
+						new Item(5, "Five description"),
+						new Item(6, "Six description", hierarchicalData)
+					]);
+					
+					this.hierarchicalData = hierarchicalData;
+				}
+				itemsModel = new ItemsViewModel();
+				ko.applyBindings(itemsModel);
+			}
+		});
+			
+    </script>
+</head>
+
+<body>
+	<div>
+		<label for="Path">Node path (by default 2nd root node 0-indexed):</label>
+		<input id="Path" type='text' value="1" />
+		<input id='addButton' type='button' value='Append Node to Tree1' />
+		<input id="addButton1" type="button" value="Append Item to ItemsModel" />
+		<input id="removeButton" type="button" value="Remove at path" title="Make sure the path is filled in the textbox on the left" />
+		<input id="removeSelected" type="button" value="Remove selected node from the first tree" />
+	</div>
+	<div>
+		<p>After adding/deleting a node from either of the tree or the model, the change should be reflected without any differences in all elements on the page. All non-top level tree nodes are bound to the same observable, thus changing one changes all of them.</p>
+	</div>
+	<h2>The two trees are both bound to ItemsModel</h2>
+	<div id="tree1" class="float-left" data-bind="igTree: {
+		dataSource: data,
+		width: '300px',
+		bindings: {
+			textKey: 'name',
+			valueKey: 'id',
+			childDataProperty: 'children'
+		}
+	}"></div>
+	<div id="tree2" class="float-left" data-bind="igTree: {
+		dataSource: data,
+		width: '300px',
+		bindings: {
+			textKey: 'name',
+			childDataProperty: 'children'
+		}
+	}"></div>
+	<div id="tree3" class="float-left" data-bind="igTree: {
+		dataSource: data,
+		width: '300px',
+		bindings: {
+			textKey: 'name',
+			valueKey: 'id',
+			childDataProperty: 'children',
+			nodeContentTemplate: 'Name: ${name}',
+			bindings: {
+				textKey: 'name',
+				valueKey: 'id',
+				nodeContentTemplate: 'Child: ${name}'
+			}
+		}
+	}"></div>
+	<div class="clear">
+		<h2>KO Template bound to ItemsModel</h2>
+		<h4>Change any of the values below and all will be reflected in the trees above. The left field is the <b>TextKey</b> which you would immediately see a change in the tree. The right fields are <b>ValueKeys</b> so in order to see the change you have to request an attribute from the tree.</h4>
+		<ul data-bind="template: { name: 'data-template', foreach: data }" style="list-style: none"></ul>
+		<h2>KO Template for child nodes (not top level). To see a change expand a tree branch.</h2>
+		<ul data-bind="template: { name: 'data-template', foreach: hierarchicalData }" style="list-style: none"></ul>
+	</div>
+</body>
+</html>

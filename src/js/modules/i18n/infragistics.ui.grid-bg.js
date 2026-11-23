@@ -256,7 +256,7 @@
 		selectionNotLoaded: "igGridSelection не е бил инициализиран. Селектирането трябва да бъде включено за мрежата.",
 		columnVirtualizationEnabled: 'RowSelectors изисква различна настройка на виртуализацията. Използвайте rowVirtualization и настройте virtualizationMode на "continuous".',
 		selectedRecordsText: "Вие избрахте ${checked} записи.",
-		deselectedRecordsText: "Вие отмаркирахте ${checked} записи.",
+		deselectedRecordsText: "Вие отмаркирахте ${unchecked} записи.",
 		selectAllText: "Избор на всички ${totalRecordsCount} записи",
 		deselectAllText: "Отмаркиране на всички ${totalRecordsCount} записи",
 		requireSelectionWithCheckboxes: "Необходима е селекция когато квадратчетата за отметка са включени."

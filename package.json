@@ -41,6 +41,8 @@
     "jquery-ui-1.13": "npm:jquery-ui@~1.13.3",
     "jquery-ui-1.14": "npm:jquery-ui@^1.14.2",
     "jsrender": "^1.2.0",
+    "knockout": "^3.5.3",
+    "knockout.mapping": "2.4.3",
     "msw": "^3.0.7",
     "playwright": "^1.65.1",
     "terser": "^5.51.2",

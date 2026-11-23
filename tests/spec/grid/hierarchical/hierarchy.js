@@ -18,10 +18,11 @@ const RENDER_TIMEOUT = 5000;
  * rendered, which for remote data is after the response. Returns the `<table>`.
  *
  * `on` binds event handlers to the `<table>` before the widget is created, for events that fire
- * while it renders (`{ igchildgridcreating: handler }`).
+ * while it renders (`{ igchildgridcreating: handler }`). `tag: 'div'` creates the grid on a `<div>`
+ * instead; the root grid's `<table>` is then `<id>_table` inside it.
  */
-export async function createHierarchicalGrid(options, { id = uniqueId('hgrid'), parent = fixture(), on = {} } = {}) {
-    const $grid = jq()('<table></table>').attr('id', id).appendTo(parent).on(on);
+export async function createHierarchicalGrid(options, { id = uniqueId('hgrid'), parent = fixture(), on = {}, tag = 'table' } = {}) {
+    const $grid = jq()(`<${tag}></${tag}>`).attr('id', id).appendTo(parent).on(on);
     track($grid, 'igHierarchicalGrid');
     let timer;
     const rendered = new Promise((resolve, reject) => {

@@ -49,13 +49,17 @@ For what each line is expected to report today, see [Known product bugs](#known-
 ## Known product bugs
 
 The code base is old, and bugs that customers have not reported are fixed sparingly to limit the risk
-of regressions. So only two kinds of defect get a test that fails until they are fixed:
+of regressions. So only three kinds of defect get a test that fails until they are fixed:
 
 - a **critical** defect: an exception in normal use, wrong or lost data, a security problem, or a core
   feature that does not work;
 - a **regression**, however small: behaviour that used to work and broke, for example something that
   works on jQuery 3.x and 1.9.1 but not on jQuery 4 because jQuery 4 changed behaviour (such as
   `.attr(name, false)` now removing the attribute). Regressions are always logged.
+- a **memory leak**, however small: event handlers, elements, timers or data that a widget or feature
+  leaves behind when it is destroyed, which keep it in memory (for example handlers bound to an
+  element that `destroy` does not unbind). Leaks are always logged, and they are fixed where they are
+  found.
 
 Such a test never gets `it.fails`, `it.skip`, `it.todo` or an exclusion. A red run then points at work
 that is still open, and the test turns green by itself when the fix lands. Each such test carries the
@@ -137,7 +141,10 @@ the spec needs into its page, as classic scripts in dependency order, and return
 - `regional` — extra regional settings to load, for example `['ja']`.
 - `libraries` — third-party libraries the product works with but does not depend on, loaded right
   after jQuery: `['jsrender']` for `templatingEngine: "jsRender"`. They are npm packages listed in
-  `LIBRARIES` in `harness/server/sources.mjs`.
+  `LIBRARIES` in `harness/server/sources.mjs`. A module that names one of them in its AMD wrapper
+  loads it without being asked: the Knockout extensions in `js/extensions` bring Knockout, the
+  global `ko` (see `spec/knockout/knockout.js`). `['knockout.mapping']` adds the Knockout mapping
+  plugin (`ko.mapping`), which pages use to build view models from JSON, after Knockout.
 - `theme` — a folder under `css/themes` (`infragistics` by default) or `false`. The structure style
   sheet of every loaded control is added automatically (`infragistics.ui.grid.*` →
   `structure/modules/infragistics.ui.grid.css`).
@@ -149,6 +156,18 @@ pipeline, so non-strict code runs as shipped and V8 coverage maps back to the fi
 
 Each spec file runs in its own iframe, so what one file loads does not leak into another. Tests in
 one file share the loaded scripts but not the DOM.
+
+### The product as a folder: `/product`
+
+The Infragistics loader (`$.ig.loader`) builds its URLs from the `js/` and `css/` folders of the
+shipped package (`scriptPath`, `cssPath`). For such code the test server shows the sources as one
+folder, `/product/js/` and `/product/css/` ([`harness/server/product-folder.mjs`](harness/server/product-folder.mjs)).
+A request there is redirected to the file `loadIgnite` would load for it, from the three sources with
+the same precedence and names matched without regard to case; `css/` is the open-source one, and a
+file in none of the sources is a 404. Coverage keeps the `/product` URLs, so what runs from there does
+not count towards the coverage of `Source/ClientUI`. The loader specs (`spec/loader/loader.js`) start
+from a page with only jQuery, jQuery UI and the loader, because the loader skips files that are
+already on the page.
 
 ### Helpers (`#harness`)
 
@@ -197,9 +216,9 @@ pages.
    `odataPage` applies the `$skip`/`$top` that remote paging sends; `jsonp` wraps JSONP responses.
    Assert on the requests the product made when that is the behaviour (remote paging asks for one page).
 9. **Do not change product code to make a test pass.** If an old assertion was wrong, write the correct
-   one and note it. If the product is wrong, decide whether the defect is critical or a regression (see
-   [Known product bugs](#known-product-bugs)):
-   - **Critical, or a regression:** keep the correct assertion and let the test **fail**. Log the
+   one and note it. If the product is wrong, decide whether the defect is critical, a regression or a
+   memory leak (see [Known product bugs](#known-product-bugs)):
+   - **Critical, a regression or a leak:** keep the correct assertion and let the test **fail**. Log the
      defect as an issue of type Bug under #35, add it to [Known product bugs](#known-product-bugs) with
      a key, and put the key (and the issue number) in the test's name or a comment directly above it.
      No `it.fails`, `it.skip` or exclusions. A defect that hangs the page gets a test of a symptom that
@@ -252,5 +271,8 @@ pages.
   `getScrollHeight()` instead of writing them as numbers. A horizontal scrollbar takes height from the
   rows (fewer rows fit with virtualization), and a grid's last column reaches under the vertical
   scrollbar, padded by its width.
-- **AMD dependencies the harness does not provide yet** (`knockout`) fail with a clear message; add the
-  npm package and map it in `harness/server/sources.mjs` when migrating `Dev/knockout`.
+- **AMD dependencies the harness does not provide** fail with a clear message. A third-party library
+  the product names there goes into `LIBRARIES` in `harness/server/sources.mjs`, as a dev dependency
+  (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
+  (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
+  is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.

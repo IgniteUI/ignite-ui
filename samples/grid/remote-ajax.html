@@ -3,18 +3,17 @@
 <head>
 	<meta charset="UTF-8" />
 	<title>Infragistics jQuery Client Grid - Basic example </title>
-	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
-	<script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
-	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
 
-	<script type="text/javascript" src="../../../modules/igniteui/src/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
 
-	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<link type="text/css" href="../shared/samples.css" rel="stylesheet" />
 	<script type="text/javascript">
 
 		$.ig.loader({
-			scriptPath: '../../../Source/ClientUI/js/',
-			cssPath: '../../../Source/ClientUI/css/',
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
 			resources: 'igGrid.Paging.Sorting',
 			ready: function () {
 		
@@ -31,7 +30,7 @@
 						{ headerText: "Population", key: "Population", width: "100px", dataType: "number" },
 						{ headerText: "LifeExpectancy", key: "LifeExpectancy", width: "150px", dataType: "number" }
 					],
-					dataSource: '/Samples/demos.dev/server/server.php', //if called directly this will result in the json returned directly from the PHP code 
+					dataSource: '/api/world/countries', //if called directly this will result in the json returned directly from the PHP code 
 					responseDataKey: 'records',
 					height: 400,
 					features: [
@@ -62,7 +61,7 @@
 						{ headerText: "District", key: "District", width: "100px", dataType: "string" },
 						{ headerText: "Population", key: "Population", width: "150px", dataType: "number" }
 					],
-					dataSource: '/Samples/demos.dev/server/cities.php',
+					dataSource: '/api/world/cities',
 					//dataSource: namedData,
 					//jQueryTemplating: false,
 					//rowTemplate: "<tr><td> ${ID} </td> <td>${District}</td> <td>${Population} </td> <td> <input type=\"checkbox\" value=\"${Name}\"/> </td></tr>",

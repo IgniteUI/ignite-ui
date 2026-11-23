@@ -1,0 +1,73 @@
+# Builds the dev samples host (samples/host), with the ASP.NET Core wrapper it builds from source, and runs its tests
+# on Ubuntu, a case-sensitive file system like the ones the host must cope with. The tests serve every sample page's
+# references from packages/igniteui and run every sample in headless Chromium, so they need its npm packages, the
+# private ones included.
+name: dev samples CI
+
+on:
+  pull_request:
+    paths:
+      - 'samples/**'
+      - 'packages/mvc/**'
+      - 'packages/igniteui/Source/**'
+      - 'packages/igniteui/build/bundles.mjs'
+      - 'packages/igniteui/package-lock.json'
+      - '.github/workflows/dev-samples-ci.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'samples/**'
+      - 'packages/mvc/**'
+      - 'packages/igniteui/Source/**'
+      - 'packages/igniteui/build/bundles.mjs'
+      - 'packages/igniteui/package-lock.json'
+      - '.github/workflows/dev-samples-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: samples/host
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      # Node.js also runs at test time: the host reads the bundle lists from packages/igniteui/build/bundles.mjs.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.x'
+          cache: npm
+          cache-dependency-path: packages/igniteui/package-lock.json
+      # The committed .npmrc only maps the @infragistics scope to the feed. The token goes into a
+      # temporary npm configuration outside the workspace.
+      - name: Authenticate to the private npm feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      # The open-source controls, the xplatform package and the jQuery lines the host serves.
+      - name: npm ci
+        working-directory: packages/igniteui
+        run: npm ci
+      - run: dotnet restore DevSamples.slnx
+      - run: dotnet build DevSamples.slnx --no-restore
+      # The browser tests load every sample in Chromium; the Playwright release of the test project, with the system
+      # packages Chromium needs on Ubuntu.
+      - name: Install Chromium for Playwright
+        run: pwsh DevSamples.Tests/bin/Debug/net10.0/playwright.ps1 install --with-deps chromium
+      - run: dotnet test DevSamples.slnx --no-build

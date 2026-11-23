@@ -373,7 +373,9 @@
 			worksheetName: "Sheet1"
 		},
 		init: function () {
-			this.settings = $.extend({}, this.settings);
+			// #235: a deep copy, so that _enableFeaturesAsInGrid writes into this exporter's gridFeatureOptions,
+			// not into the defaults every later export starts from
+			this.settings = $.extend(true, {}, this.settings);
 			this.callbacks = $.extend({}, this.callbacks);
 		},
 	    /* Accepts parameters: */
@@ -720,7 +722,9 @@ xlRow: xlRow
 				this._exportedProps = [];
 			}
 
-			if (wasRowExportingCancelled) {
+			// #236: child rows move the table's end as they are written (_shouldResizeTableRegion);
+			// the top-level records after the last child row belong to the table too
+			if (wasRowExportingCancelled || this._shouldResizeTableRegion) {
 				this._recalculateTableEnd();
 				this._shouldResizeTableRegion = true;
 			}
@@ -1076,7 +1080,7 @@ xlRow: xlRow
 		},
 
 		_exportCell: function (xlRow, gridColumn, columnIndex, cellValue, isHeader, rowId, indent) {
-			var noCancel,
+			var noCancel, jsonDate,
 				args = {};
 
 			// for hierarchical grid only args.CellValue will be available
@@ -1086,7 +1090,9 @@ xlRow: xlRow
 			    if (!isHeader && gridColumn.dataType === "date" &&
 					$.ig.util.getType(cellValue) === "string") {
 					// H.P. February 5th 2019 fix bug #260932 - IgGridExcelExporter does not properly parse ISo 8601 date string
-					cellValue = new Date(Date.parse(cellValue));
+					// #231: Date.parse cannot read the "/Date(milliseconds)/" strings of the MVC wrapper (bug 238473)
+					jsonDate = /^\/Date\((-?\d+)/.exec(cellValue);
+					cellValue = jsonDate ? new Date(parseInt(jsonDate[ 1 ], 10)) : new Date(Date.parse(cellValue));
 			    }
 				args = {
 					columnKey: gridColumn.key,

@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Selection and Updating </title> 
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../../shared/samples.css" rel="stylesheet" />
+	<style type="text/css">
+	.ui-iggrid-buttonhover{background:red !important;}
+	</style>
+	<script type="text/javascript">
+
+		// generate some test JSON data
+		var autoData = new Array();
+		var namedData = new Array();
+		var primariKeyData = new Array();
+		var customLocale1 = {
+			done: 'Update',
+			doneTitle: 'Do update',
+			cancel: 'Stop and Cancel',
+			cancelTitle: 'Stop editing and do not update',
+			addRow: 'Click to Add New Row',
+			addRowTitle: 'Click to start adding new row'
+		};
+		var customLocale2 = {
+			done: 'OK',
+			doneTitle: '',
+			cancel: 'Throw away',
+			cancelTitle: '',
+			addRow: 'Can add new row'
+		};
+
+		autoData[0] = ["1", "100", "Laptop", "$1000"];
+		autoData[1] = ["2", "15", "Hamburger", "$10"];
+		autoData[2] = ["3", "4356", "Beer", "$345"];
+		autoData[3] = ["4", "32", "mobile phone", "$555"];
+		autoData[4] = ["5", "65", "trainers", "$10,100"];
+		autoData[5] = ["6", "25", "coffee cup", "$5"];
+		autoData[6] = ["7", "98", "BMW 323 CI", "$70,000"];
+		autoData[7] = ["8", "998", "mouse", "$25"];
+		autoData[8] = ["9", "43", "keyboard", "$100"];
+		autoData[9] = ["10", "69", "fish", "$88"];
+
+		namedData[0] = { "ProductID": 1, "UnitsInStock": 100, "ProductDescription": "Laptop", "UnitPrice": "$1000", "DateCol": "1/1/3333" };
+		namedData[1] = { "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger" };
+		namedData[2] = { "ProductID": 3, "UnitsInStock": 4.356, "ProductDescription": "Beer", "UnitPrice": "$1000" };
+		namedData[3] = { "ProductID": 4, "UnitsInStock": null, "ProductDescription": null, "UnitPrice": null };
+		namedData[4] = { "ProductID": 5, "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$1000", "DateCol": "1/1/2222" };
+		namedData[5] = { "ProductID": 6, "UnitsInStock": null, "ProductDescription": "coffee cup", "UnitPrice": "$1000" };
+		namedData[6] = { "ProductID": 7, "UnitsInStock": "", "ProductDescription": "", "UnitPrice": "$1000" };
+		namedData[7] = { "ProductID": 8, "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$1000" };
+		namedData[8] = { "ProductID": 9, "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000", "DateCol": "3/3/2011" };
+		namedData[9] = { "ProductID": 10, "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000" };
+		namedData[10] = { "ProductID": 11, "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000" };
+		namedData[11] = { "ProductID": 12, "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000" };
+		namedData[12] = { "ProductID": 13, "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000" };
+		namedData[13] = { "ProductID": 14, "UnitsInStock": 13, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[14] = { "ProductID": 15, "UnitsInStock": 14, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[15] = { "ProductID": 16, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[16] = { "ProductID": 17, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[17] = { "ProductID": 18, "UnitsInStock": 16, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[18] = { "ProductID": 19, "UnitsInStock": 17, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[19] = { "ProductID": 20, "UnitsInStock": 18, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[20] = { "ProductID": 21, "UnitsInStock": 19, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[21] = { "ProductID": 22, "UnitsInStock": 20, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[22] = { "ProductID": 22, "UnitsInStock": 21, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[23] = { "ProductID": 24, "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$1000" };
+
+		primariKeyData[0] = { "KeyCol": "key1", "ProductID": 1, "UnitsInStock": 100, "ProductDescription": "Laptop", "UnitPrice": "$1000", "DateCol": new Date(2006, 6, 6) };
+		primariKeyData[1] = { "KeyCol": "key2", "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		primariKeyData[2] = { "KeyCol": "key3", "ProductID": 3, "UnitsInStock": 25, "ProductDescription": "Descr3", "UnitPrice": "$10" };
+		primariKeyData[3] = { "KeyCol": "key4", "ProductID": 4, "UnitsInStock": 35, "ProductDescription": "Descr4", "UnitPrice": "$20", "DateCol": new Date(2000, 10, 10) };
+		primariKeyData[4] = { "KeyCol": "key5", "ProductID": 5, "UnitsInStock": 45, "ProductDescription": "Descr5", "UnitPrice": "$30", "DateCol": "1/1/2222" };
+		primariKeyData[5] = { "KeyCol": "key6", "ProductID": 6, "UnitsInStock": 55, "ProductDescription": "Descr6", "UnitPrice": "$40" };
+		primariKeyData[6] = { "KeyCol": "key7", "ProductID": 7, "UnitsInStock": 65, "ProductDescription": "Descr7", "UnitPrice": "$50" };
+		primariKeyData[7] = { "KeyCol": "key8", "ProductID": 8, "UnitsInStock": 75, "ProductDescription": "Descr8", "UnitPrice": "$60" };
+
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igGrid.Selection.Updating',
+			ready: function () {
+				// Create a couple of igGrids 
+				$("#grid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: true,
+					jQueryTemplating: false,
+					primaryKey: "1",
+					//width: 400,
+					dataSource: autoData,
+					//				tabIndex: 1,
+					features: [{
+						name: 'Selection',
+						mode: 'row',
+						multipleSelection: true,
+						mouseDragSelect: true
+					}, {
+						name: 'Updating',
+						enableAddRow: false,
+						editMode: 'cell',
+						columnSettings: [{
+							columnKey: "0"
+						}, {
+							columnKey: "1"
+						}, {
+							columnKey: "3"
+						}]
+					}]
+				});
+
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					primaryKey: "ProductID",
+					tabIndex: 2,
+					columns: [
+					{ headerText: "Product ID", key: "ProductID", width: "80px", dataType: "number" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number", format: 'double' },
+					{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+					{ headerText: "Date", key: "DateCol", width: "80px", dataType: "date" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: "70px", dataType: "integer" }
+					],
+					dataSource: namedData,
+					scrollbars: true,
+					validation: true,
+					width: '400px',
+					height: '300px',
+					features: [{
+						name: 'Selection',
+						mode: 'cell',
+						multipleSelection: true,
+						mouseDragSelect: true
+					}, {
+						name: 'Updating',
+						startEditTriggers: 'enter dblclick',
+						editMode: 'cell',
+						columnSettings: [{
+							columnKey: "ProductID",
+							editorType: 'numeric',
+							defaultValue: 12
+						}, {
+							columnKey: "ProductDescription"
+						}, {
+							columnKey: "DateCol",
+							editorType: 'datepicker'
+						}, {
+							columnKey: "UnitPrice",
+							editorType: 'currency'
+						}]
+					}]
+				});
+				$("#grid3").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					primaryKey: "ProductID",
+					tabIndex: 3,
+					columns: [
+					{ headerText: "KeyC", key: "KeyCol", width: "80px" },
+					{ headerText: "Product ID", key: "ProductID", width: "80px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", width: "50px", dataType: "string" },
+					{ headerText: "Date", key: "DateCol", width: "200px", dataType: "date" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: "80px" }
+					],
+					dataSource: primariKeyData,
+					scrollbars: true,
+					validation: true,
+					width: '550px',
+					height: '250px',
+					features: [{
+						name: 'Selection',
+						mode: 'row',
+						multipleSelection: true,
+						mouseDragSelect: true
+					}, {
+						name: 'Updating',
+						enableAddRow: false,
+						columnSettings: [{
+							columnKey: "KeyCol",
+							readOnly: true
+						}, {
+							columnKey: "ProductID",
+							editorType: 'numeric',
+							validation: true,
+							editorOptions: { button: 'spin', maxValue: 99, required: true }
+						}, {
+							columnKey: "ProductDescription",
+							readOnly: true
+						}, {
+							columnKey: "DateCol",
+							editorType: 'datepicker',
+							validation: true,
+							editorOptions: { required: true }
+						}, {
+							columnKey: "UnitPrice",
+							validation: true,
+							editorOptions: { button: 'spin', required: true }
+						}]
+					}]
+				});
+				$('#editMode').change(function () {
+					var editMode = $(this).val();
+					$('#grid1').igGridUpdating('option', 'editMode', editMode);
+					$('#grid2').igGridUpdating('option', 'editMode', editMode);
+					$('#grid3').igGridUpdating('option', 'editMode', editMode);
+				});
+				$('#startEditTriggers').change(function () {
+					var startEditTriggers = $(this).val();
+					$('#grid1').igGridUpdating('option', 'startEditTriggers', startEditTriggers);
+					$('#grid2').igGridUpdating('option', 'startEditTriggers', startEditTriggers);
+					$('#grid3').igGridUpdating('option', 'startEditTriggers', startEditTriggers);
+				});
+				$('#addRowTriggerKeys').change(function () {
+					var addRowTriggerKeys = $(this).val();
+					$('#grid1').igGridUpdating('option', 'addRowTriggerKeys', addRowTriggerKeys);
+					$('#grid2').igGridUpdating('option', 'addRowTriggerKeys', addRowTriggerKeys);
+					$('#grid3').igGridUpdating('option', 'addRowTriggerKeys', addRowTriggerKeys);
+				});
+				$('#localeChange').change(function () {
+					var locale = $(this).val();
+					if (locale === 'custom1') {
+						locale = customLocale1;
+					} else if (locale === 'custom2') {
+						locale = customLocale2;
+					} else {
+						locale = null;
+					}
+					$('#grid2').igGridUpdating('option', 'locale', locale);
+				});
+				$('#enableAddRow').bind({
+					click: function (e) {
+						$('#grid1').igGridUpdating('option', 'enableAddRow', $('#enableAddRow').attr('checked') === "checked");
+						$('#grid2').igGridUpdating('option', 'enableAddRow', $('#enableAddRow').attr('checked') === "checked");
+						$('#grid3').igGridUpdating('option', 'enableAddRow', $('#enableAddRow').attr('checked') === "checked");
+					}
+				});
+				$('#horizontalMoveOnEnter').bind({
+					click: function (e) {
+						$('#grid1').igGridUpdating('option', 'horizontalMoveOnEnter', $('#horizontalMoveOnEnter').attr('checked') === "checked");
+						$('#grid2').igGridUpdating('option', 'horizontalMoveOnEnter', $('#horizontalMoveOnEnter').attr('checked') === "checked");
+						$('#grid3').igGridUpdating('option', 'horizontalMoveOnEnter', $('#horizontalMoveOnEnter').attr('checked') === "checked");
+					}
+				});
+				$('#excelNavigationMode').bind({
+					click: function (e) {
+						$('#grid1').igGridUpdating('option', 'excelNavigationMode', $('#excelNavigationMode').attr('checked') === "checked");
+						$('#grid2').igGridUpdating('option', 'excelNavigationMode', $('#excelNavigationMode').attr('checked') === "checked");
+						$('#grid3').igGridUpdating('option', 'excelNavigationMode', $('#excelNavigationMode').attr('checked') === "checked");
+					}
+				});				
+				$('#checkShow').bind({
+					click: function (e) {
+						$('#showEvts').attr('innerHTML', '');
+					}
+				});
+			}
+		});
+		function showEvnts (txt, evt) {
+			var div = $('#showEvts');
+			if ($('#checkShow').attr('checked')) {
+				evt = evt ? evt.originalEvent : null;
+				evt = evt ? evt.type : 'none';
+				div.attr('innerHTML', div.attr('innerHTML') + txt + ':' + evt + '<br />');
+			}
+		}
+	</script>
+</head>
+<body>
+
+<select id="editMode">
+	<option selected="selected">row</option>
+	<option>cell</option>
+	<option>rowEditTemplate</option>
+	<option>none</option>
+</select><label for="editMode">editMode</label>
+<br />
+<select id="startEditTriggers">
+	<option selected="selected">click</option>
+	<option>dblclick</option>
+	<option>F2</option>
+	<option>Enter</option>
+	<option>F2,enter</option>
+	<option>dblclick,enter</option>
+	<option>click,F2</option>
+	<option>none</option>
+</select><label for="startEditTriggers">startEditTriggers</label>
+<br />
+<select id="localeChange">
+	<option selected="selected">defaults</option>
+	<option>custom1</option>
+	<option>custom2</option>
+</select><label for="localeChange">localeChange</label>
+<br />
+<input type="checkbox" id="enableAddRow" checked="checked" /><label for="enableAddRow">enableAddRow</label>
+<input type="checkbox" id="horizontalMoveOnEnter" /><label for="horizontalMoveOnEnter">horizontalMoveOnEnter</label>
+<input type="checkbox" id="excelNavigationMode" /><label for="excelNavigationMode">excelNavigationMode</label>
+<table id="grid2"></table>
+<table id="grid3"></table>
+<br />
+You cannot use rowEditTemplate with this grid, because it's data is an array and does not have primary key
+<table id="grid1"></table>
+<input type="checkbox" id="checkShow" style="background:yellow;position:absolute;left:400px;top:10px;" /><span style="position:absolute;left:420px;top:10px;">show events</span>
+<div id="showEvts" style="background:yellow;position:absolute;left:400px;top:30px;"></div>
+</body>
+</html>
+
+

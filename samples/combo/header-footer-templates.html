@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Organization XYZ</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.4/css/bootstrap.min.css" integrity="sha384-604wwakM23pEysLJAhja8Lm42IIwYrJ0dEAqzFsj9pJ/P5buiujjywArgPCi8eoz" crossorigin="anonymous">
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.4/css/bootstrap-theme.min.css" integrity="sha384-U9JlWZqb23BhFxuLL7ddo8DBUDwoXK4R/CuSSN0heXlzeWjJDZARUTs5YCZPFC+A" crossorigin="anonymous">
+
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	
+	<script src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+
+	<style type="text/css">
+        #comboHeaderTemplate
+        {
+            font-weight: bold;
+            background-color: gray;
+            color: white;
+            padding: 5px;
+        }
+
+        #comboHeaderTemplate button, #comboFooterTemplate button {
+        	margin: 5px;
+        }
+
+        #comboFooterTemplate
+        {
+            background-color: gray;
+        }
+
+        .empImage
+        {
+            float: left;
+            width: 64px;
+            padding-top: 3px;
+        }
+        .empInfo
+        {
+            float: left;
+            padding-left: 5px;
+            width: 240px;
+        }
+        .empName
+        {
+            font-weight: bold;
+        }
+        .comboItemContainer
+        {
+            width: 325px;
+            white-space: normal;
+            height: 70px;
+        }
+        .text {
+        	color: white;
+        	display: inline-block;
+        }
+    </style>
+</head>
+<body>
+	<nav id="myNavbar" class="navbar navbar-default navbar-inverse navbar-fixed-top" role="navigation">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="#">Organization XYZ</a>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div class="jumbotron">
+        <h1>Sales Department Page</h1>
+        <p>Explore the members within the organization.</p>
+		<div name="person" id='combo'></div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-sm-12">
+            <footer>
+                <p>© Copyright 2015</p>
+            </footer>
+        </div>
+    </div>
+</div>
+	
+</body>
+<script type="text/javascript">
+	$('#combo').igCombo({
+		dataSource: "http://igniteui.com/api/employees?callback=?",
+        textKey: "Name",
+        valueKey: 'ID',
+		responseDataKey: "d.results",
+        itemTemplate: "<div class='comboItemContainer'><div class='empImage'><a href='http://www.infragistics.com' target='_blank'><img src='${ImageUrl}' width='64px' /></a></div><div class='empInfo'><span class='empName'>${Name}</span><p>${BirthDate}</p><div>${Address}</div></div></div>",
+		headerTemplate: '<div id="comboHeaderTemplate"><button type="button" class="btn btn-default" id="sales"><span class="glyphicon glyphicon-user" aria-hidden="true"></span> Sales Rep.</button><button type="button" id="vice-president" class="btn btn-default"><span class="glyphicon glyphicon-user" aria-hidden="true"></span> Vice Pr.</button><button type="button" id="all" class="btn btn-default"><span class="glyphicon glyphicon-user" aria-hidden="true"></span> All</button></div>',
+		footerTemplate: '<div id="comboFooterTemplate"><div class="text-right"><div class="text">Members Count: <span class="badge">{3}</span></div></div></div>',
+		visibleItemsCount: 3,
+		width: "325px",
+		closeDropDownOnBlur: false
+	});
+
+    $("#sales").click(function () {
+        $('#combo').igCombo('option', 'dataSource', "http://igniteui.com/api/employees?$filter=Title eq 'Sales%20Representative'&callback=?");
+        $('#combo').igCombo('dataBind');
+        return false;
+    });
+
+    $("#vice-president").click(function () {
+        $('#combo').igCombo('option', 'dataSource', "http://igniteui.com/api/employees?$filter=Title eq 'Vice President, Sales'&callback=?");
+        $('#combo').igCombo('dataBind');
+        return false;
+    });
+
+    $("#all").click(function () {
+        $('#combo').igCombo('option', 'dataSource', "http://igniteui.com/api/employees?callback=?");
+        $('#combo').igCombo('dataBind');
+        return false;
+    });
+</script>
+</html>

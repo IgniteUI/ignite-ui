@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DevSamples/IgniteUI.DevSamples.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="DevSamples.Tests/IgniteUI.DevSamples.Tests.csproj" />
+  </Folder>
+</Solution>

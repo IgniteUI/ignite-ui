@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+</head>
+<body>
+	<div id='combo'></div>
+</body>
+<script type="text/javascript">
+	var xmlDoc = '<People>' +
+		'<Person ID="1" Name="Gustavo Achong" />' +
+		'<Person ID="2" Name="Catherine Abel" />' +
+		'<Person ID="3" Name="Kim Abercrombie" />' +
+	'</People>';
+	
+	var xmlSchema = new $.ig.DataSchema("xml",
+		{ 
+			//searchField serves as the base node(s) for the XPaths
+			searchField: "//Person", 
+			fields: [
+				{ name: "ID", xpath: "./@ID" },
+				{ name: "Name", xpath: "./@Name" }
+			]
+		}
+	);
+	
+	var ds = new $.ig.DataSource({
+		type: "xml",
+		dataSource: xmlDoc,
+		schema: xmlSchema 
+	});
+
+	$('#combo').igCombo({
+		width: 200,
+		dataSource: ds,
+		textKey: 'Name',
+		valueKey: 'ID'
+	});
+</script>
+</html>

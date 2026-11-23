@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The dev samples host: serves the pages in samples/ with the product loaded straight from its sources, so an
+    edit to a module shows on the next refresh, and hosts the ASP.NET Core wrapper samples (Controllers, Views).
+    Run it with `dotnet watch` (or `dotnet run`) from this folder; see samples/README.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>IgniteUI.DevSamples</RootNamespace>
+    <AssemblyName>IgniteUI.DevSamples</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- `dotnet run` from anywhere: the content root is this folder, and the paths in appsettings.json are relative to it. -->
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+  </PropertyGroup>
+
+  <!-- The ASP.NET Core wrappers, built from packages/mvc, so a wrapper sample runs the wrapper of the same commit. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\packages\mvc\Infragistics.Web.AspNetCore\src\Infragistics.Web.AspNetCore\Infragistics.Web.AspNetCore.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="IgniteUI.DevSamples.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -2,9 +2,11 @@
 // (the visibility option and the column settings), the values it shows, and what it removes when
 // it is destroyed.
 import { describe, expect, it } from 'vitest';
-import { createGrid, fixture, loadIgnite } from '#harness';
+import { createGrid, delay, fixture, hoverExactly, loadIgnite, recordEvents } from '#harness';
 import { LONG_WORD, ages, longWords, productColumns, products } from './data.js';
-import { cellOf, expectTooltipNextTo, hoverCell, hoverCellWithoutTooltip, tooltipOf } from './tooltips.js';
+import {
+    TOOLTIP_EVENTS, cellOf, expectTooltipNextTo, hoverCell, hoverCellWithoutTooltip, tooltipHandlers, tooltipOf,
+} from './tooltips.js';
 
 const $ = await loadIgnite({ modules: ['igGridTooltips', 'igGridPaging'] });
 
@@ -172,5 +174,24 @@ describe('igGridTooltips with the tooltip style', () => {
         expect(tooltip(), 'tooltip').toHaveLength(0);
         expect(content(), 'content element').toHaveLength(0);
         expect(ruler(), 'ruler').toHaveLength(0);
+    });
+
+    // #210: igGridTooltips binds its mouse handlers on the grid's <tbody>, and destroy has to unbind
+    // them there and clear its timers. Left behind, the handlers kept the destroyed feature in memory,
+    // and its events kept firing.
+    it('leaves no handlers on the rows and fires no events once it is destroyed', async () => {
+        const $grid = await productsGrid({ visibility: 'always', showDelay: 200, hideDelay: 200 });
+        await hoverCell($grid, cellOf($grid, 1, 'UnitsInStock'));
+        // Moving on to another cell starts the timers that hide this tooltip and show the next one.
+        await hoverExactly(cellOf($grid, 2, 'UnitsInStock'));
+
+        $grid.igGridTooltips('destroy');
+        const fired = recordEvents($grid, TOOLTIP_EVENTS);
+        await hoverExactly(cellOf($grid, 3, 'UnitsInStock'));
+        await delay(400);
+        fired.stop();
+
+        expect(tooltipHandlers($grid.children('tbody')[0]), 'handlers on the <tbody>').toEqual([]);
+        expect(fired.map(({ type }) => type), 'events after destroy').toEqual([]);
     });
 });

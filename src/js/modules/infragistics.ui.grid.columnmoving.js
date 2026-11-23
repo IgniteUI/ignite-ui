@@ -25,9 +25,11 @@
 	if (typeof define === "function" && define.amd) {
 
 		// AMD. Register as an anonymous module.
+		// #238: the item template of the moving dialog uses {{if}}, which takes infragistics.templating.advanced
 		define( [
 			"./infragistics.ui.grid.featurechooser",
-			"./infragistics.ui.tree"
+			"./infragistics.ui.tree",
+			"./infragistics.templating.advanced"
 		], factory );
 	} else {
 

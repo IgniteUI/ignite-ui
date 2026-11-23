@@ -38,10 +38,19 @@ const VENDOR = {
 
 /**
  * Third-party libraries the product works with but does not depend on, which a test can ask for
- * with `libraries`: the templating engines it supports next to its own (`templatingEngine: "jsRender"`).
+ * with `libraries`: the templating engines it supports next to its own (`templatingEngine: "jsRender"`),
+ * and Knockout with its mapping plugin, which pages use to build view models. A module whose AMD
+ * wrapper names one of them (the Knockout extensions ask for "knockout") loads it without being asked.
  */
 export const LIBRARIES = {
     jsrender: 'node_modules/jsrender/jsrender.js',
+    knockout: 'node_modules/knockout/build/output/knockout-latest.debug.js',
+    'knockout.mapping': 'node_modules/knockout.mapping/knockout.mapping.js',
+};
+
+/** The library each plugin in LIBRARIES extends, which loads with it, before it. */
+const PLUGIN_OF = {
+    'knockout.mapping': 'knockout',
 };
 
 let index;
@@ -52,7 +61,7 @@ let index;
  * names do not always agree on case (`./infragistics.datasource` is `infragistics.dataSource.js`).
  * Built once per test server: restart watch mode after adding a module file.
  */
-function scriptIndex() {
+export function scriptIndex() {
     if (!index) {
         index = new Map();
         for (const source of SOURCES) {
@@ -93,16 +102,29 @@ function widgetIndex() {
 
 const dependencyCache = new Map();
 
-/** Reads the dependency list of a module's AMD wrapper: `define([ "./a", "jquery" ], factory)`. */
+/** The `define([…])` dependency lists in the first `size` bytes of a file, in order. */
+function defineLists(file, size) {
+    const fd = fs.openSync(path.join(ROOT, file), 'r');
+    const head = Buffer.alloc(size);
+    const length = fs.readSync(fd, head, 0, head.length, 0);
+    fs.closeSync(fd);
+    return [...head.toString('utf8', 0, length).matchAll(/define\s*\(\s*\[([\s\S]*?)\]/g)]
+        .map((match) => [...match[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]));
+}
+
+/**
+ * Reads the dependency list of a module's AMD wrapper: `define([ "./a", "jquery" ], factory)`.
+ * Some files of the xplatform package (infragistics.excel_core, infragistics.documents.core_core)
+ * start with their locale strings in a wrapper of their own, `define([], factory)`, which can be
+ * tens of kilobytes long; the module's own wrapper, with its dependencies, comes after it.
+ */
 function amdDependencies(key) {
     if (!dependencyCache.has(key)) {
         const { file } = scriptIndex().get(key);
-        const fd = fs.openSync(path.join(ROOT, file), 'r');
-        const head = Buffer.alloc(8192);
-        const length = fs.readSync(fd, head, 0, head.length, 0);
-        fs.closeSync(fd);
-        const match = head.toString('utf8', 0, length).match(/define\s*\(\s*\[([\s\S]*?)\]/);
-        const names = match ? [...match[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]) : [];
+        let [names = []] = defineLists(file, 8192);
+        if (names.length === 0) {
+            names = defineLists(file, 256 * 1024).find((list) => list.length > 0) ?? [];
+        }
         dependencyCache.set(key, names);
     }
     return dependencyCache.get(key);
@@ -134,6 +156,9 @@ function resolveDependency(fromKey, name) {
     }
     if (VENDOR[name]) {
         return { vendor: VENDOR[name] };
+    }
+    if (LIBRARIES[name]) {
+        return { library: name };
     }
     if (!name.startsWith('.')) {
         return { external: name };
@@ -192,6 +217,7 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
     const ordered = [];
     const seen = new Set();
     const vendors = new Set();
+    const neededLibraries = new Set(libraries.flatMap((name) => (PLUGIN_OF[name] ? [PLUGIN_OF[name], name] : [name])));
     const visiting = [];
 
     const visit = (key) => {
@@ -206,6 +232,8 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
             const dep = resolveDependency(key, name);
             if (dep.vendor) {
                 vendors.add(dep.vendor);
+            } else if (dep.library) {
+                neededLibraries.add(dep.library);
             } else if (dep.external) {
                 throw new Error(`js/${key}.js depends on "${dep.external}", which the test harness does not provide yet.`);
             } else {
@@ -229,8 +257,9 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
     if (vendors.has('jquery-ui')) {
         scripts.push(lib.jqueryUi);
     }
-    // Libraries extend the jQuery that is already there ($.templates, $.render).
-    scripts.push(...libraries.map((name) => LIBRARIES[name]));
+    // Libraries extend the jQuery that is already there ($.templates, $.render), or pick it up
+    // when they load (Knockout); the Knockout mapping plugin extends the `ko` of Knockout.
+    scripts.push(...[...neededLibraries].map((name) => LIBRARIES[name]));
 
     // Localization resources go first, the way the combined files carry them.
     const localeKeys = ordered.map((key) => localeKey(key, locale)).filter(Boolean);

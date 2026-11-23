@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Infragistics jQuery igHierarchicalGrid XML Binding</title>
+    <script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+    <script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+    
+    <script type="text/javascript">
+        function loadXMLDoc(dname) {
+            if (window.XMLHttpRequest) {
+                xhttp = new XMLHttpRequest();
+            }
+            else {
+                xhttp = new ActiveXObject("Microsoft.XMLHTTP");
+            }
+            xhttp.open("GET", dname, false);
+            xhttp.send();
+            return xhttp.responseText;
+        }
+        
+        function loadXMLDocLocal(filename) {
+			var request = new XMLHttpRequest();
+			request.open("GET", filename, false);
+			request.send();
+			return request.responseXML;
+		}
+
+        $.ig.loader({
+            scriptPath: '/ig/js/',
+            cssPath: '/ig/css/',
+            resources: 'igHierarchicalGrid',
+            ready: function () {
+
+                data = loadXMLDocLocal('../../tree/data/TreeSampleData.xml');
+                /*
+                USING $.ig.HierarchicalDataSource IS NOT WORKING
+                var hds = new $.ig.HierarchicalDataSource({
+                dataSource: data,
+                type: "xml",
+                schema: xmlSchema,
+                defaultChildrenDataProperty: "Folder",
+                localSchemaTransform: true
+                });
+                */
+
+                var xmlSchema = new $.ig.DataSchema("xml", {
+                    fields: [
+                            { name: "Text", xpath: "@Text" },
+                            { name: "Value", xpath: "@Value" },
+                            { name: "ImageUrl", xpath: "@ImageUrl" },
+                            { name: "Folder", xpath: "Folder" }
+                    ],
+                    searchField: "Folders",
+                    childDataProperty: "Folder"
+                });
+
+                var ds = new $.ig.XmlDataSource({
+                    dataSource: data,
+                    schema: xmlSchema
+                });
+
+                ds.dataBind();
+                $("#grid1").igHierarchicalGrid({
+                    dataSource: ds.data(),
+                    columns: [
+                        { headerText: "Text", key: "Text" },
+                        { headerText: "Value", key: "Value" },
+                        { headerText: "ImageUrl", key: "ImageUrl" }
+                    ],
+                    columnLayouts: [{
+                        key: "Folder",
+                        autoGenerateColumns: false,
+                        columns: [
+                            { headerText: "Text", key: "Text" },
+                            { headerText: "Value", key: "Value" },
+                            { headerText: "ImageUrl", key: "ImageUrl" }
+                        ],
+                        columnLayouts: [{
+                            key: "Folder",
+                            autoGenerateColumns: false,
+                            columns: [
+                                { headerText: "Text", key: "Text" },
+                                { headerText: "Value", key: "Value" },
+                                { headerText: "ImageUrl", key: "ImageUrl" }
+                            ],
+                            columnLayouts: [{
+                                key: "Folder",
+                                autoGenerateColumns: false,
+                                columns: [
+                                    { headerText: "Text", key: "Text" },
+                                    { headerText: "Value", key: "Value" },
+                                    { headerText: "ImageUrl", key: "ImageUrl" }
+                                ]
+                            }]
+                        }]
+                    }]
+                });
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <table id="grid1"></table>
+</body>
+</html>
