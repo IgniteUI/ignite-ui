@@ -25,29 +25,6 @@ export async function loadKnockoutChart() {
 }
 
 /**
- * Whether igDataChart cannot be created on this page's jQuery because of a known defect of the
- * xplatform package: on jQuery 4, its chart widget (`infragistics.dvcommonwidget.js`, 25.1.86) calls
- * `$.type`, which jQuery 4 removed, while it creates the chart, and creating it throws
- * "$.type is not a function". The defect is in the cross-platform build and is reported to its team,
- * not logged here; while it lasts, the specs skip their tests on jQuery 4 (the job lists them as
- * skipped), and they run again by themselves once the package no longer throws. Any other error
- * while the chart is created is not covered and fails the tests.
- */
-export function chartBlockedByXplatformDefect() {
-    const $ = window.jQuery;
-    const $probe = $('<div></div>').appendTo(fixture());
-    try {
-        $probe.igDataChart({ width: '100px', height: '100px' });
-        $probe.igDataChart('destroy');
-        return false;
-    } catch (error) {
-        return error instanceof TypeError && error.message.includes('$.type is not a function');
-    } finally {
-        $probe.remove();
-    }
-}
-
-/**
  * An item of the old pages: a constructor (not an object literal, which the binding handler would
  * copy along with the options) whose `label` (the category) and `value` (the series value) are
  * observables, or plain values where `plain` names them.

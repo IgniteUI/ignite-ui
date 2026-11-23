@@ -9,9 +9,10 @@
 // cross-platform team), so those steps are left out.
 import { describe, expect, it } from 'vitest';
 import {
-    bindCharts, chartBlockedByXplatformDefect, DataItem, expectChartsToHold, initialItems, labels, loadKnockoutChart, recordNotifications,
+    bindCharts, DataItem, expectChartsToHold, initialItems, labels, loadKnockoutChart, recordNotifications,
     takeNotifications,
 } from './chart.js';
+import { chartBlockedByXplatformDefect } from '../../chart/chart.js';
 
 const { ko } = await loadKnockoutChart();
 
