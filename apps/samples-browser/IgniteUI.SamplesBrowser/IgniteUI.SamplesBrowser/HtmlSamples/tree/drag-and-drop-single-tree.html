@@ -210,7 +210,7 @@
 
             $("#trash").droppable({
                 tolerance: "pointer",
-                activeClass: "ui-state-highlight",
+                classes: { "ui-droppable-active": "ui-state-highlight" },
                 accept: function (element) {
                     var path = $(element).attr("data-path");
 
