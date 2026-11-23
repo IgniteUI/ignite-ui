@@ -293,6 +293,32 @@ function discover(rowsets, { requestType, restrictions }) {
     return rows;
 }
 
+/** The default measure of a cube of the rowsets, as a list for the slicer axis; none without measures. */
+function defaultMeasure(rowsets, cube) {
+    const measures = rowsets.MDSCHEMA_HIERARCHIES.find((row) => row.CUBE_NAME === cube && row.HIERARCHY_UNIQUE_NAME === '[Measures]');
+    return measures ? [measures.DEFAULT_MEMBER] : [];
+}
+
+/**
+ * The Execute response of a result `{ columns, rows, cells }` (see `xmlaServer`) of the members of a
+ * schema, with a slicer axis with the members `slicer`.
+ */
+function resultResponse(members, { columns, rows, cells = [] }, slicer) {
+    const member = (uniqueName) => {
+        const found = uniqueName.startsWith('[Measures].') ? measureMember(uniqueName) : members.get(uniqueName);
+        if (!found) {
+            throw new Error(`no member ${uniqueName}`);
+        }
+        return found;
+    };
+    const axes = [columns, rows].filter(Boolean).map((tuples, index) => ({ name: `Axis${index}`, tuples }));
+    axes.push({ name: 'SlicerAxis', tuples: [slicer] });
+    return executeResponse({
+        axes: axes.map(({ name, tuples }) => ({ name, tuples: tuples.map((tuple) => tuple.map(member)) })),
+        cells: cells.flat(),
+    });
+}
+
 /**
  * Serves igOlapXmlaDataSource at `url` (`/xmla`) for the catalogs `catalogs` (by default
  * `adventureWorks()`), until the end of the test.
@@ -323,22 +349,10 @@ export async function xmlaServer({ catalogs = adventureWorks(), execute = {}, an
             return this.requests.filter((request) => request.method === 'Execute').map((request) => request.statement);
         },
     };
-    const member = (uniqueName) => {
-        const found = uniqueName.startsWith('[Measures].') ? measureMember(uniqueName) : members.get(uniqueName);
-        if (!found) {
-            throw new Error(`no member ${uniqueName}`);
-        }
-        return found;
-    };
     // The members of the WHERE clause, or the default measure of the cube, as a server sends them.
     const slicer = (statement) => {
         const where = /\nWHERE \((.*)\)$/.exec(statement);
-        if (where) {
-            return where[1].split(/,\s*/);
-        }
-        const cube = /FROM \[([^\]]+)\]/.exec(statement)?.[1];
-        const measures = rowsets.MDSCHEMA_HIERARCHIES.find((row) => row.CUBE_NAME === cube && row.HIERARCHY_UNIQUE_NAME === '[Measures]');
-        return measures ? [measures.DEFAULT_MEMBER] : [];
+        return where ? where[1].split(/,\s*/) : defaultMeasure(rowsets, /FROM \[([^\]]+)\]/.exec(statement)?.[1]);
     };
     const respond = (request) => {
         if (request.method === 'Discover') {
@@ -348,12 +362,7 @@ export async function xmlaServer({ catalogs = adventureWorks(), execute = {}, an
         if (!result) {
             throw new Error('no result for this request');
         }
-        const axes = [result.columns, result.rows].filter(Boolean).map((tuples, index) => ({ name: `Axis${index}`, tuples }));
-        axes.push({ name: 'SlicerAxis', tuples: [slicer(request.statement)] });
-        return executeResponse({
-            axes: axes.map(({ name, tuples }) => ({ name, tuples: tuples.map((tuple) => tuple.map(member)) })),
-            cells: (result.cells ?? []).flat(),
-        });
+        return resultResponse(members, result, slicer(request.statement));
     };
     await fakeRemote(http.post(url, async ({ request }) => {
         const asked = parseRequest(await request.text());
@@ -372,6 +381,23 @@ export async function xmlaServer({ catalogs = adventureWorks(), execute = {}, an
         }
     }));
     return server;
+}
+
+/**
+ * A result ($.ig.OlapResult) of the members of `catalogs` (by default `adventureWorks()`) as
+ * igOlapXmlaDataSource reads one from a server: `{ columns, rows, cells }`, as `xmlaServer` takes a
+ * result, is written as an Execute response with the default measure of `cube` on the slicer axis,
+ * and read with the data source's serializer ($.ig.ResultXmlTypeSerializer). For the specs of
+ * $.ig.OlapResultView and $.ig.OlapTableView, which take a result without a server.
+ */
+export function xmlaResult(result, { catalogs = adventureWorks(), cube = CUBE } = {}) {
+    const $ = window.jQuery;
+    const { rowsets, members } = schema(catalogs);
+    const name = (localName, namespace) => $.ig.XName.prototype.get(localName, namespace);
+    const root = $.ig.XDocument.prototype.parse(resultResponse(members, result, defaultMeasure(rowsets, cube)))
+        .element(name('Envelope', SOAP)).element(name('Body', SOAP)).element(name('ExecuteResponse', XMLA))
+        .element(name('return', XMLA)).element(name('root', MDDATASET));
+    return new $.ig.ResultXmlTypeSerializer().deserialize(root);
 }
 
 /** A set of members as igOlapXmlaDataSource writes it in a statement: `{a,\nb}`. */
