@@ -1,11 +1,13 @@
 // OLAP data sources in a test: loading them, creating one and waiting for its promises, and reading
-// what they hold as plain arrays.
+// what they and the table view of a result hold as plain arrays.
 //
-// igOlapFlatDataSource ($.ig.OlapFlatDataSource) and the classes around it come from the xplatform
-// package (infragistics.olap.js, infragistics.olapflatdatasource.js). They have no UI: the specs
-// check the data source's metadata, axes and results. `initialize()` and `update()` return jQuery
-// promises; `initialized` and `updated` turn them into native ones that reject with an Error that
-// carries the data source's message, so a test that awaits them fails when the data source fails.
+// igOlapFlatDataSource ($.ig.OlapFlatDataSource), the table view ($.ig.OlapTableView) and the
+// classes around them come from the xplatform package (infragistics.olap.js,
+// infragistics.olapflatdatasource.js). They have no UI: the specs check the data source's metadata,
+// axes and results, and the table view's headers and cells. `initialize()` and `update()` return
+// jQuery promises; `initialized` and `updated` turn them into native ones that reject with an Error
+// that carries the data source's message, so a test that awaits them fails when the data source
+// fails.
 import { loadIgnite } from '#harness';
 
 const jq = () => window.jQuery;
@@ -101,6 +103,61 @@ export function resultGrid(result) {
     const grid = Array.from({ length: tupleCount(1) }, () => Array(columns).fill(null));
     for (const { ordinal, value } of resultCells(result)) {
         grid[Math.floor(ordinal / columns)][ordinal % columns] = value;
+    }
+    return grid;
+}
+
+/**
+ * Whether the table view cannot sort by the values of a column on this page's jQuery because of a
+ * known defect of the xplatform package: on jQuery 4, `$.ig.OlapTableView` reads every sort
+ * direction `columnSortDirections` is given with `tupleSortDirectionFromJavascriptObject`
+ * (infragistics.olap.js, 25.1.86), which calls `$.isFunction`, which jQuery 4 removed, and throws
+ * "$.isFunction is not a function". The defect is in the cross-platform build and is reported to its
+ * team, not logged here; while it lasts, the specs skip the tests that sort by a column on jQuery 4
+ * (the job lists them as skipped), and they run again by themselves once the package no longer
+ * throws. Any other error is not covered and fails the tests.
+ */
+export function columnSortBlockedByXplatformDefect() {
+    try {
+        jq().ig.OlapTableView.prototype.tupleSortDirectionFromJavascriptObject({ tupleIndex: 0, sortDirection: 'ascending' });
+        return false;
+    } catch (error) {
+        return error instanceof TypeError && error.message.includes('$.isFunction is not a function');
+    }
+}
+
+/** `row 2` for one row, `rows 0-2` for three. */
+function cellRange(name, index, span) {
+    return span > 1 ? `${name}s ${index}-${index + span - 1}` : `${name} ${index}`;
+}
+
+/**
+ * The header cells of a table view ($.ig.OlapTableView `rowHeaders()` or `columnHeaders()`), in
+ * order, each as its caption and the rows and columns of the header area it takes:
+ * `'All Names (rows 0-2, column 0)'`. Null when the table view has no such headers.
+ */
+export function tableHeaders(headers) {
+    if (headers === null) {
+        return null;
+    }
+    return items(headers).map((header) => `${header.caption()} (${cellRange('row', header.rowIndex(), header.rowSpan())}, ${cellRange('column', header.columnIndex(), header.columnSpan())})`);
+}
+
+/** The number of rows (`rowIndex`) or columns (`columnIndex`) a table view's headers take, 1 without headers. */
+function extent(headers, index, span) {
+    return headers === null ? 1 : Math.max(...items(headers).map((header) => header[index]() + header[span]()));
+}
+
+/**
+ * The values of a table view's cells as a table, in the order the table view shows them: a row for
+ * each row of the row headers, with a value for each column of the column headers. A cell's
+ * `cellOrdinal` is its place in that table (`row * columns + column`); places without a cell are null.
+ */
+export function tableGrid(view) {
+    const columns = extent(view.columnHeaders(), 'columnIndex', 'columnSpan');
+    const grid = Array.from({ length: extent(view.rowHeaders(), 'rowIndex', 'rowSpan') }, () => Array(columns).fill(null));
+    for (const cell of items(view.resultCells())) {
+        grid[Math.floor(cell.cellOrdinal() / columns)][cell.cellOrdinal() % columns] = cell.value();
     }
     return grid;
 }
