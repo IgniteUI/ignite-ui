@@ -338,6 +338,10 @@ service) and tests of the running app in memory (`WebApplicationFactory`, Englis
 (JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, and the samples'
 `$$(key)` strings (code viewer, `js/`, controller answers, the Excel export). Pages of ASP.NET samples are not
 covered there: the app requests them from itself over HTTP, which needs a real server.
+A test of what only a real server checks runs the app on Kestrel instead (`UseKestrel(0)` and `StartServer()` on the
+factory, on a free local port): Kestrel refuses a write to an answer without a body, such as the 304 for a script
+the browser already has, and the in-memory server does not. `SamplesBrowserFactory.Errors` holds the errors the app
+logged, for a request that fails in the server after its answer has started.
 `WrapperTests` checks the samples' server side through the wrapper source, the fixes of #57 (see "Known issues in the
 ASP.NET Core wrappers"); it is left out of a build against the published package. The wrapper's own tests are in
 `packages/mvc/Infragistics.Web.AspNetCore/test`.

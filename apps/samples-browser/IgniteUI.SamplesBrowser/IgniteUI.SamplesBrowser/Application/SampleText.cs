@@ -65,7 +65,10 @@ namespace IgniteUI.SamplesBrowser.Application
                         }
                     }
                 }
-                await original.WriteAsync(answer);
+                // An answer without a body (304 for a script the browser has, 204) must not be written to at all:
+                // Kestrel refuses even an empty write to it.
+                if (answer.Length > 0)
+                    await original.WriteAsync(answer);
             });
         }
 
