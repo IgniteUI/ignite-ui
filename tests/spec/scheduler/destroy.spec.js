@@ -19,7 +19,7 @@ const CONTENT = '<span id="initDom"> This is the initial DOM of the scheduler el
 /**
  * igScheduler's own handlers outside its element: `click` on the document (it hides its popovers)
  * and `resize` on the window. Handlers with a namespace belong to other widgets (`resize.popover` is
- * igPopover's).
+ * igPopover's, which its destroy leaves behind: https://github.com/IgniteUI/ignite-ui/issues/2308).
  */
 function pageHandlers() {
     const count = (target, type) => ($._data(target, 'events')?.[type] ?? []).filter((handler) => !handler.namespace).length;

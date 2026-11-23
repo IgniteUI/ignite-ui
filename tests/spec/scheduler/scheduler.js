@@ -428,8 +428,9 @@ export async function openAppointmentPopover($scheduler, appointment) {
  * sibling; removing the container destroys the validator's igNotifier on it, which removes its popover,
  * that very sibling. igScheduler's `destroy` destroys the editors of its appointment dialog before the
  * validator, so it throws once the dialog was opened. The defect is in the open-source repository and
- * is reported there, not logged here. While it lasts, the specs that open the appointment dialog skip
- * themselves on jQuery 1.9 (the job lists them as skipped), and they run again by themselves once
+ * is reported there (https://github.com/IgniteUI/ignite-ui/issues/2309), not logged here. While it
+ * lasts, the specs that open the appointment dialog skip themselves on jQuery 1.9 (the job lists them
+ * as skipped), and they run again by themselves once
  * destroying such an editor no longer throws. Any other error fails the tests.
  */
 export function dialogBlockedByOssDefect() {
@@ -452,9 +453,8 @@ export function dialogBlockedByOssDefect() {
 }
 
 /**
- * The appointment dialog (its jQuery UI `.ui-dialog`), by its form: igScheduler gives the dialog its
- * class `ui-igscheduler-appointment-dialog` with the `dialogClass` option, which jQuery UI 1.14
- * ignores (see Tests/README.md, Known product bugs).
+ * The appointment dialog (its jQuery UI `.ui-dialog`), found by its form rather than by its class
+ * `ui-igscheduler-appointment-dialog`, which a test checks (#293).
  */
 export function appointmentDialog() {
     return jq()('.ui-dialog').has('.ui-igscheduler-appointment-dialog-form');
