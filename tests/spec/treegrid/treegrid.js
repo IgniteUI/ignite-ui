@@ -151,6 +151,11 @@ export function dataCells($row) {
     return $row.children('td:not([data-skip])');
 }
 
+/** The texts of the data cells of a row, in order. */
+export function cellTexts($row) {
+    return dataCells($row).map((_, td) => jq()(td).text()).get();
+}
+
 /** The data cell of column `key` in a row: the cell that names the column's header. */
 export function cell($grid, $row, key) {
     return $row.children(`td[aria-describedby='${tableOf($grid).attr('id')}_${key}']`);

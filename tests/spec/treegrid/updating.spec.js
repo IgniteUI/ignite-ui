@@ -1,16 +1,18 @@
 // igTreeGridUpdating: editing the records of a tree grid. Editing a row (also of hierarchical data,
-// also in cell mode) shows its values in the editors and leaves the expanders and the indentation as
-// they were; updateRow, addRow, setCellValue and deleteRow change the rows, also with autoCommit. A
-// row whose child records are all deleted loses its expander, also from the expander column, while a
-// parent row with other child records keeps it. Adding a row with the "Add new row" button starts
-// with a primary key no record has.
+// also in cell mode, also a date cell whose value is null) shows its values in the editors, with Done
+// and Cancel, and leaves the expanders and the indentation as they were; Cancel ends the edit.
+// editorForCell and editorForKey return the editors of the edited row. updateRow, addRow,
+// setCellValue and deleteRow change the rows, also with autoCommit. A row whose child records are all
+// deleted loses its expander, also from the expander column, while a parent row with other child
+// records keeps it; a deleted record and the records under it leave the flat data. Adding a row with
+// the "Add new row" button starts with a primary key no record has.
 import { describe, expect, it } from 'vitest';
 import { clickExactly, loadIgnite } from '#harness';
-import { addRowButton, editorValue } from '../grid/updating/updating.js';
-import { descendantIdsOf, employeeIdsInTreeOrder, employees, TASK_IDS_IN_TREE_ORDER, tasks } from './data.js';
+import { addRowButton, cancelButton, doneButton, editingCells, editorValue, keyOf } from '../grid/updating/updating.js';
+import { descendantIdsOf, employeeIdsInTreeOrder, employees, TASK_IDS_IN_TREE_ORDER, taskColumns, tasks } from './data.js';
 import {
-    cell, clickExpander, dataCells, employeesTreeGrid, expander, expanderContainer, expansionColumnCell, expectCollapsed, expectExpanded,
-    levelOf, renderedIds, row, rows, shownIds, tasksTreeGrid,
+    cell, cellTexts, clickExpander, dataCells, employeesTreeGrid, expander, expanderContainer, expansionColumnCell, expectCollapsed,
+    expectExpanded, levelOf, renderedIds, row, rows, shownIds, tasksTreeGrid, treeGridOf,
 } from './treegrid.js';
 
 const $ = await loadIgnite({ modules: ['igTreeGridUpdating'] });
@@ -26,9 +28,6 @@ function taskRecord(id) {
 
 /** The record ids of the employees but those in `ids`, in the order the tree grid shows them. */
 const employeesBut = (ids) => employeeIdsInTreeOrder().filter((id) => !ids.includes(id));
-
-/** The texts of the data cells of a row, in order. */
-const cellTexts = ($row) => dataCells($row).map((_, td) => $(td).text()).get();
 
 /** The igTreeGridUpdating instance of a tree grid, for the methods that return a value. */
 const updating = ($grid) => $grid.data('igTreeGridUpdating');
@@ -109,6 +108,61 @@ describe('igTreeGridUpdating editing rows', () => {
 
         expect(cell($grid, row($grid, 0), 'firstName').text()).toBe('Snowman');
         expect(cellTexts(row($grid, 0))).toEqual(['0', 'Snowman', 'Fuller', '-']);
+    });
+
+    it('shows editors in the cells of a row and Done and Cancel on startEdit, and removes the editors and hides the buttons when Cancel is clicked', async () => {
+        const $grid = await tasksTreeGrid({ width: '800px', features: [{ name: 'Updating', editMode: 'row' }] });
+        const keys = ['id', 'tasks', 'start', 'finish', 'duration', 'progress'];
+        const editors = () => treeGridOf($grid).container().find('input.ui-igedit-input');
+        expect(updating($grid).isEditing(), 'editing at the start').toBe(false);
+        expect(editingCells($grid), 'edited cells at the start').toHaveLength(0);
+
+        expect(updating($grid).startEdit(1, 0), 'startEdit').toBe(true);
+
+        expect(updating($grid).isEditing(), 'editing').toBe(true);
+        expect(editingCells($grid).map((_, td) => `${$(td).closest('tr').attr('data-id')} ${keyOf($grid, td)}`).get())
+            .toEqual(keys.map((key) => `1 ${key}`));
+        expect(editors(), 'editors').toHaveLength(keys.length);
+        expect(doneButton($grid).is(':visible'), 'Done').toBe(true);
+        expect(cancelButton($grid).is(':visible'), 'Cancel').toBe(true);
+
+        await clickExactly(cancelButton($grid));
+
+        expect(updating($grid).isEditing(), 'editing').toBe(false);
+        expect(editingCells($grid), 'edited cells').toHaveLength(0);
+        expect(editors(), 'editors').toHaveLength(0);
+        expect(doneButton($grid).is(':visible'), 'Done').toBe(false);
+        expect(cancelButton($grid).is(':visible'), 'Cancel').toBe(false);
+        expect(cellTexts(row($grid, 1))).toEqual(keys.map((key) => String(taskRecord(1)[key])));
+    });
+
+    it('returns the editor of a cell of the edited row from editorForCell, the one editorForKey returns for its column', async () => {
+        const $grid = await tasksTreeGrid({ autoCommit: true, features: [{ name: 'Updating' }] });
+        const td = $grid.igTreeGrid('cellById', 3, 'tasks');
+        updating($grid).startEdit(3, 0);
+
+        const $editor = $grid.igTreeGridUpdating('editorForCell', td);
+
+        expect($editor, 'editor').toHaveLength(1);
+        expect($editor[0]).toBe($grid.igTreeGridUpdating('editorForKey', 'tasks')[0]);
+        expect($editor.igTextEditor('value')).toBe('Create a demo application');
+    });
+
+    // Bug 230987.
+    it('starts editing a date cell whose value is null in cell mode, with an empty editor', async () => {
+        const data = tasks();
+        data[0].finish = null;
+        const $grid = await tasksTreeGrid({
+            dataSource: data,
+            columns: taskColumns().map((column) => (column.key === 'finish' ? { ...column, dataType: 'date' } : column)),
+            features: [{ name: 'Updating', editMode: 'cell' }],
+        });
+
+        expect(() => updating($grid).startEdit(0, 3)).not.toThrow();
+
+        expect(updating($grid).isEditing(), 'editing').toBe(true);
+        expect(editingCells($grid).map((_, td) => keyOf($grid, td)).get()).toEqual(['finish']);
+        expect(editorValue($grid, 'finish')).toBeNull();
     });
 });
 
@@ -218,6 +272,18 @@ describe('igTreeGridUpdating deleting rows', () => {
         expect(renderedIds($grid)).toEqual(employeesBut([8, 9, 10]));
         expect(cellTexts(row($grid, 4))).toEqual(['4', 'Bob', 'Cangaroo', 'nobody']);
         expect(levelOf(row($grid, 4))).toBe(1);
+        expect(expanderContainer(row($grid, 4)).css('padding-left'), 'indentation of row 4').toBe('30px');
         expect(expander(row($grid, 4)), 'expander of row 4').toHaveLength(0);
+    });
+
+    // Bug 220126: the records under a deleted record stayed in the data.
+    it('removes the record of a row deleted with autoCommit and the records under it from the flat data the tree grid is bound to', async () => {
+        const $grid = await employeesTreeGrid({ autoCommit: true, features: [{ name: 'Updating' }] });
+
+        $grid.igTreeGridUpdating('deleteRow', 4);
+
+        expect($grid.igTreeGrid('option', 'dataSource').map(({ employeeID }) => employeeID))
+            .toEqual(employees().map(({ employeeID }) => employeeID).filter((id) => ![4, 8, 9, 10].includes(id)));
+        expect(treeGridOf($grid).dataSource.findRecordByKey(8), 'record 8').toBeNull();
     });
 });
