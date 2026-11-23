@@ -79,7 +79,28 @@ export function axisTuples(result, axisIndex) {
     return items(result.axes().item(axisIndex).tuples()).map((tuple) => uniqueNames(tuple.members()));
 }
 
+/** The tuples of an axis of a result, in order, each as the captions of its members. */
+export function axisCaptions(result, axisIndex) {
+    return items(result.axes().item(axisIndex).tuples()).map((tuple) => items(tuple.members()).map((member) => member.caption()));
+}
+
 /** The cells of a result, in order, as `{ ordinal, value }`. */
 export function resultCells(result) {
     return items(result.cells()).map((cell) => ({ ordinal: cell.cellOrdinal(), value: cell.properties().item('Value') }));
+}
+
+/**
+ * The values of a result as a table: a row for each tuple of axis 1 (the rows), with a value for each
+ * tuple of axis 0 (the columns), in the order of the axes. A result holds only the cells that have a
+ * value, each at the ordinal `row * columns + column`; the others are null. A result with one axis
+ * is one row.
+ */
+export function resultGrid(result) {
+    const tupleCount = (index) => (index < result.axes().count() ? result.axes().item(index).tuples().count() : 1);
+    const columns = tupleCount(0);
+    const grid = Array.from({ length: tupleCount(1) }, () => Array(columns).fill(null));
+    for (const { ordinal, value } of resultCells(result)) {
+        grid[Math.floor(ordinal / columns)][ordinal % columns] = value;
+    }
+    return grid;
 }
