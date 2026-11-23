@@ -21,12 +21,15 @@ namespace IgniteUI.DevSamples.Hosting;
 /// </summary>
 public static partial class ProductFiles
 {
-    /// <summary>The theme the pages link, under /ig.</summary>
+    /// <summary>Where the product is served.</summary>
+    private const string Root = "/ig";
+
+    /// <summary>The theme the pages link, under <see cref="Root"/>.</summary>
     private const string DefaultTheme = "/css/themes/infragistics/infragistics.theme.css";
 
     public static void MapProductFiles(this IApplicationBuilder app, ProductSources sources, BundleManifest bundles)
     {
-        app.Map("/ig", ig =>
+        app.Map(Root, ig =>
         {
             ig.Use((context, next) => ServeGenerated(context, next, sources, bundles));
             ig.UseStaticFiles(StaticFiles.NoCache("/js", sources.Scripts));
@@ -47,7 +50,9 @@ public static partial class ProductFiles
             // The picked theme for the one the pages (and the loader) link. A redirect rather than the file under this
             // URL: the themes' style sheets point to their images by relative URLs.
             context.Response.Headers.CacheControl = "no-store";
-            context.Response.Redirect($"{context.Request.PathBase}/css/themes/{settings.Theme}/infragistics.theme.css");
+            // Settings.Theme is one of HostSettings.Themes, and the path starts with the constant root rather than the
+            // request's PathBase, so the redirect stays on this host.
+            context.Response.Redirect($"{Root}/css/themes/{settings.Theme}/infragistics.theme.css");
             return;
         }
         if (path.Equals("/js/infragistics.loader.js", StringComparison.OrdinalIgnoreCase))
@@ -62,13 +67,13 @@ public static partial class ProductFiles
         }
         else if (LocaleBundle().Match(path) is { Success: true } localeMatch)
         {
-            body = WriteScripts(context, path, LocaleFiles(sources, localeMatch.Groups[1].Value));
+            body = WriteScripts(path, LocaleFiles(sources, localeMatch.Groups[1].Value));
         }
         // Before the files on disk: the xplatform package carries old combined copies (Debug/js/infragistics.core.js, …)
         // that the build never uses.
         else if (path.StartsWith("/js/", StringComparison.OrdinalIgnoreCase) && path.EndsWith(".js", StringComparison.OrdinalIgnoreCase) && !path[4..].Contains('/'))
         {
-            body = Bundle(context, path, path[4..], locale, sources, bundles);
+            body = Bundle(path, path[4..], locale, sources, bundles);
         }
 
         if (body is null)
@@ -118,7 +123,7 @@ public static partial class ProductFiles
             .Select(f => $"modules/i18n/{f.Name}")
             .ToList();
 
-    private static string? Bundle(HttpContext context, string path, string name, string locale, ProductSources sources, BundleManifest bundles)
+    private static string? Bundle(string path, string name, string locale, ProductSources sources, BundleManifest bundles)
     {
         IReadOnlyList<string>? files;
         try
@@ -137,12 +142,12 @@ public static partial class ProductFiles
         var flat = files.SelectMany(file => LocaleBundle().Match("/js/" + file) is { Success: true } match
             ? LocaleFiles(sources, match.Groups[1].Value)
             : [file]);
-        return WriteScripts(context, path, flat);
+        return WriteScripts(path, flat);
     }
 
-    private static string WriteScripts(HttpContext context, string path, IEnumerable<string> files)
+    private static string WriteScripts(string path, IEnumerable<string> files)
     {
-        string root = context.Request.PathBase + "/js/";
+        string root = Root + "/js/";
         string[] urls = files.Select(file => root + file).ToArray();
         string name = path[4..];
         return $$"""
