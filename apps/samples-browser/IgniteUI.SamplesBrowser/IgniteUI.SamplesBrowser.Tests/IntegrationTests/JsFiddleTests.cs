@@ -216,6 +216,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             // Excluded in their metadata.
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/grid/history/jsfiddle")).StatusCode);
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/file-upload/basic-usage/jsfiddle")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/dialog-window/loading-external-page/jsfiddle")).StatusCode);
             // An ASP.NET sample.
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/tree-grid/updating/jsfiddle")).StatusCode);
             // Unknown and moved samples.

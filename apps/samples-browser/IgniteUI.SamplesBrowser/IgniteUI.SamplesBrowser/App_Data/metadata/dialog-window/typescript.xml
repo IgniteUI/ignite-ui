@@ -12,6 +12,7 @@
       このサンプルでは、TypeScript を使用してアイコンおよび外部コンテンツを含むモーダル ダイアログ ウィンドウを作成する方法を紹介します。
     </Description>
   </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="The dialog frames www.infragistics.com (jp.infragistics.com in Japanese), which allows framing only from its own and the igniteui.com sites, so in jsFiddle the frame is refused." />
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <IsOSS>True</IsOSS>
