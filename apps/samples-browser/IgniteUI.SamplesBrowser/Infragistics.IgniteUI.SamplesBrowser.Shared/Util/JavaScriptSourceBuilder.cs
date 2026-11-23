@@ -11,14 +11,11 @@ namespace IgniteUI.SamplesBrowser.Application.Model
         public IConfig Config { get; private set; }
         public IAppUrlHelper PathHelper { get; private set; }
 
-        public string ReplaceResourceUrls(string jsFileName)
+        // A data file's "../../" paths (images, mostly) from the site's root, or from baseUrl when one is given.
+        public string ReplaceResourceUrls(string jsFileName, string baseUrl = null)
         {
             string source = GetSource(jsFileName);
-            //string samplesBrowserServerURL = this.Config.GetApplicationRootUrl();
-            //if (!samplesBrowserServerURL.EndsWith("/"))
-            //    samplesBrowserServerURL += "/";
-            //source = source.Replace("../../", samplesBrowserServerURL);
-            return source.Replace("../../", this.PathHelper.GetBaseUrl());
+            return source.Replace("../../", baseUrl ?? this.PathHelper.GetBaseUrl());
         }
 
         public string ProcessJavaScriptFile(string jsFile, IDictionary<string, string> localizedSampleStrings)

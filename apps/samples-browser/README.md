@@ -65,19 +65,25 @@ it from its content root (the project folder); only the folders above that hold 
   (`https://jsfiddle.net/api/post/library/pure/`), which opens it as a new fiddle. Nothing is copied to a repository
   or built for it. `SampleSourceCodeRepository.GetJsFiddleCode` splits the sample, in the page's language and with
   its `$$(key)` strings, into jsFiddle's panels:
-  - HTML: the head's style sheets and scripts, as tags, then the body's markup;
+  - HTML: the head's style sheets, style blocks and scripts, as tags and in their order, then the body's markup with
+    its style blocks. The style blocks stay after the theme's style sheets, so they override it as on the site
+    (jsFiddle's CSS panel would come before the style sheets, so it is left empty). A body `style` becomes a
+    `body { … }` rule, as jsFiddle has its own body (the dock manager sets its height there);
   - JavaScript: the inline scripts, run at the bottom of the body as in the sample (a TypeScript sample's compiled
-    script goes here too);
-  - CSS: the style blocks.
+    script goes here too).
 
   jQuery and the product come from the CDN (`IgCdnRoot`), as in the code viewer's full page. The data files
   (through `/js-data/`), the AngularJS directives, the dock manager and the site's other files come from the public
   site of the page's language (`CanonicalUrlEn`, `CanonicalUrlJa`), whichever instance made the fiddle: jsFiddle
   cannot reach a local or staging site, and a saved fiddle keeps pointing at the public one. A data file or image
-  that is new or changed shows in fiddles once the public site has it. The app sends `Access-Control-Allow-Origin: *`
-  on every answer, so the fiddle can load them. The CDN has the English build only, so a Japanese fiddle also loads
-  the CDN's Japanese resources and calls `$.ig.util.changeGlobalLanguage("ja")`. ASP.NET samples have no button, and
-  neither do the HTML samples whose metadata excludes them (see "Adding a sample").
+  that is new or changed shows in fiddles once the public site has it. The data files are requested with
+  `?urls=absolute`, which gives the paths in them (images) as absolute URLs of the public site instead of paths from
+  the site's root, which would point at jsFiddle. The app sends `Access-Control-Allow-Origin: *` on every answer, so
+  the fiddle can load them. The CDN has the English build only, so a Japanese fiddle also loads the CDN's Japanese
+  resources and calls `$.ig.util.changeGlobalLanguage("ja")`; a sample that loads the product with
+  `infragistics.loader.js` gets `locale: "ja"`, `regional: "ja"` and that call in its loader's `preinit` instead.
+  ASP.NET samples have no button, and neither do the HTML samples whose metadata excludes them (see "Adding a
+  sample").
 - **jQuery and jQuery UI.** `js/jquery.min.js` and `js/jquery-ui.min.js` (jQuery 3.8.0, jQuery UI 1.14.2) are in
   every page through `/js/all.js`, with the site's own scripts, and the samples' source refers to them. The code
   viewer's full page and the jsFiddle export use the same versions from code.jquery.com (`jQueryCDNUrl`,

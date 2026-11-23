@@ -19,8 +19,10 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
     [TestClass]
     public class JsFiddleTests
     {
-        private const string Cdn = "https://cdn-na.infragistics.com/igniteui/2025.1/latest/";
         private static SamplesBrowserFactory _english, _japanese;
+
+        // The product's CDN root of the settings (IGCdnRoot), which moves with each volume.
+        private static string Cdn => _english.Services.GetRequiredService<IConfiguration>()["SamplesBrowser:IGCdnRoot"];
 
         [ClassInitialize]
         public static void Start(TestContext context)
@@ -58,7 +60,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             using HttpClient client = Client(_english);
             string paging = await client.GetStringAsync("/grid/paging");
             StringAssert.Contains(paging, "<div id=\"JSFiddle\">");
-            StringAssert.Contains(paging, "<a href=\"/grid/paging/jsfiddle\" target=\"_blank\" rel=\"noopener\">Show In JsFiddle</a>");
+            StringAssert.Contains(paging, "<a href=\"/grid/paging/jsfiddle\" target=\"_blank\" rel=\"nofollow noopener\">Show In JsFiddle</a>");
 
             // Excluded in its metadata.
             Assert.IsFalse((await client.GetStringAsync("/grid/history")).Contains("id=\"JSFiddle\""));
@@ -89,7 +91,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             StringAssert.StartsWith(jquery, "https://code.jquery.com/jquery-");
             StringAssert.Contains(html, "<script src=\"" + jquery + "\"></script>");
             StringAssert.Contains(html, "<table id=\"grid\"></table>");
-            StringAssert.Contains(html, "<script src=\"https://www.igniteui.com/js-data/adventureworks.min\"></script>");
+            StringAssert.Contains(html, "<script src=\"https://www.igniteui.com/js-data/adventureworks.min?urls=absolute\"></script>");
             Assert.IsFalse(html.Contains("../"));
             Assert.IsFalse(html.Contains("</link>"));
             Assert.IsFalse(html.Contains("infragistics-ja.js"));
@@ -98,6 +100,8 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             StringAssert.StartsWith(js, "$(function () {");
             StringAssert.Contains(js, "$(\"#grid\").igGrid({");
             Assert.IsFalse(js.Contains("changeGlobalLanguage"));
+            // jsFiddle's CSS panel goes before the HTML panel's style sheets: the samples' styles stay in the HTML panel.
+            Assert.AreEqual("", Field(page, "css"));
 
             // The data route the fiddle loads from answers other sites (here this instance, there the public one).
             HttpResponseMessage data = await client.GetAsync("/js-data/adventureworks.min");
@@ -122,6 +126,60 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             StringAssert.Contains(js.Split('\n')[1], "$.ig.util.changeGlobalLanguage(\"ja\");");
             StringAssert.Contains(js, "headerText: \"製品 ID\"");
             Assert.IsFalse(js.Contains("$$("));
+        }
+
+        [TestMethod]
+        public async Task DataFilesGiveFiddlesAbsoluteUrls()
+        {
+            // The site's pages get the data's paths from the site's root; a fiddle, on jsFiddle's host, absolute ones.
+            using HttpClient client = Client(_english);
+            StringAssert.Contains(await client.GetStringAsync("/js-data/nw-employees"), "\"ImageUrl\": \"/images/samples/nw/employees/1.png\"");
+            StringAssert.Contains(await client.GetStringAsync("/js-data/nw-employees?urls=absolute"), "\"ImageUrl\": \"https://www.igniteui.com/images/samples/nw/employees/1.png\"");
+            StringAssert.Contains(Field(await client.GetStringAsync("/grid/jsrender-integration/jsfiddle"), "html"), "https://www.igniteui.com/js-data/nw-employees?urls=absolute");
+
+            using HttpClient ja = Client(_japanese);
+            StringAssert.Contains(await ja.GetStringAsync("/js-data/nw-employees?urls=absolute"), "\"ImageUrl\": \"https://jp.igniteui.com/images/samples/nw/employees/1.png\"");
+        }
+
+        [TestMethod]
+        public async Task StylesFollowTheThemeAsOnTheSite()
+        {
+            using HttpClient client = Client(_english);
+            // The sample's style block overrides the theme's rating styles: it comes after the theme's style sheet.
+            string page = await client.GetStringAsync("/rating/custom-styles/jsfiddle");
+            string html = Field(page, "html");
+            int theme = html.IndexOf("infragistics.theme.css");
+            Assert.IsTrue(theme > 0);
+            Assert.IsTrue(html.IndexOf("<style>") > theme);
+            Assert.AreEqual("", Field(page, "css"));
+
+            // jsFiddle has its own body: the dock manager's body height comes as a rule, before the markup.
+            html = Field(await client.GetStringAsync("/dock-manager/dock-manager/jsfiddle"), "html");
+            int rule = html.IndexOf("body { height: 600px; }");
+            Assert.IsTrue(rule > 0);
+            Assert.IsTrue(html.IndexOf("<igc-dockmanager") > rule);
+        }
+
+        [TestMethod]
+        public async Task JapaneseLoaderSampleLoadsTheJapaneseResources()
+        {
+            // With infragistics.loader.js alone, the switch at the top of the script runs before $.ig.util exists.
+            using HttpClient ja = Client(_japanese);
+            string js = Field(await ja.GetStringAsync("/loader/basic-usage/jsfiddle"), "js");
+            StringAssert.Contains(js, "$.ig.loader({");
+            Assert.IsTrue(Regex.IsMatch(js, @"\$\.ig\.loader\(\{\s*locale: ""ja"",\s*regional: ""ja"",\s*preinit: function \(\) \{ \$\.ig\.util\.changeGlobalLanguage\(""ja""\); \},\s*scriptPath: """));
+
+            using HttpClient client = Client(_english);
+            Assert.IsFalse(Field(await client.GetStringAsync("/loader/basic-usage/jsfiddle"), "js").Contains("locale: \"ja\""));
+        }
+
+        [TestMethod]
+        public async Task OverviewFiddleHasTheControlsName()
+        {
+            using HttpClient client = Client(_english);
+            // The overview page renames its (cached) sample "Overview"; the fiddle's title does not depend on it.
+            await client.GetStringAsync("/grid/overview");
+            Assert.AreEqual("Data Grid", Field(await client.GetStringAsync("/grid/overview/jsfiddle"), "title"));
         }
 
         [TestMethod]

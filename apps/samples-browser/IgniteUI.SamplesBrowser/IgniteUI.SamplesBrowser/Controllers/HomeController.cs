@@ -164,7 +164,9 @@ namespace IgniteUI.SamplesBrowser.Controllers
             return RedirectToAction("Sample", new { controlPath = controlPath, samplePath="overview" });
         }
 
-        public ActionResult Data(string fileName)
+        // urls=absolute: the file's paths as absolute URLs of the public site, for a fiddle, which loads the file from
+        // there and runs on jsFiddle's host (SampleSourceCodeRepository.GetJsFiddleCode).
+        public ActionResult Data(string fileName, string urls = null)
         {
             fileName = FileNameOf(fileName);
             if (fileName == null)
@@ -174,7 +176,8 @@ namespace IgniteUI.SamplesBrowser.Controllers
             if (!System.IO.File.Exists(file))
                 return NotFound();
             JavaScriptSourceBuilder jsBuilder = new JavaScriptSourceBuilder(this.Config, PathHelper);
-            return JavaScript(jsBuilder.ReplaceResourceUrls(file));
+            string baseUrl = urls == "absolute" ? PathHelper.PublicSiteBaseUrl(Resources.Culture) : null;
+            return JavaScript(jsBuilder.ReplaceResourceUrls(file, baseUrl));
         }
 
         public ActionResult Js(string fileName)

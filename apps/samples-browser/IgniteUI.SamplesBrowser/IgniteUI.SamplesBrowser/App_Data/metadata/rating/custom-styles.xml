@@ -16,7 +16,6 @@
       <HelpTopic Title="igRating スタイルとテーマの設定" TopicName="igrating-styling-and-theming"/>
     </HelpTopics>
   </LocalizedContent>
-  <JsFiddle Exclude="true" Reason="jsFiddle puts the sample's styles before the theme's style sheets, which then override the custom styles." />
   <ServerRuntime>File</ServerRuntime>
   <Status></Status>
   <IsOSS>True</IsOSS>

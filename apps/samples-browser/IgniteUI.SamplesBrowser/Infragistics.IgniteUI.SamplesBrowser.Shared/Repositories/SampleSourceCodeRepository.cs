@@ -712,16 +712,18 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
         /// <summary>
         /// The sample as jsFiddle's fields, from its HTML file in the page's language, or null when it cannot run there
         /// (<see cref="CanOpenInJsFiddle"/>). Laid out as the MVC 5 site's jsFiddle export did:
-        /// - HTML: the head's style sheets and scripts as tags (jsFiddle does not load its external resources in order),
-        ///   then the body's markup, with templates (scripts of other types) where they are;
+        /// - HTML: the head's style sheets, style blocks and scripts as tags, in their order (jsFiddle does not load its
+        ///   external resources in order), then the body's markup, with templates (scripts of other types) and style
+        ///   blocks where they are. The style blocks stay after the theme's style sheets, so that they override them as on
+        ///   the site; jsFiddle's CSS panel goes before the HTML panel, so it is left empty.
         /// - JavaScript: the inline scripts, unchanged and in order, at the bottom of the body (wrap "b"), so they run as
-        ///   they do in the sample, with the functions they declare still global;
-        /// - CSS: the style blocks.
+        ///   they do in the sample, with the functions they declare still global.
         /// A TypeScript sample's compiled script goes into the JavaScript panel in place of its script tag.
-        /// URLs are absolute: data files through the js-data route and the site's own files from the public site of the
-        /// page's language (<see cref="JsFiddleSiteUrl"/>); jQuery and the product from the CDN, as in the code viewer's
-        /// full page, except the files the CDN does not have. The CDN has the English build only, so a Japanese sample also loads the CDN's Japanese
-        /// resources and switches the widgets to Japanese.
+        /// URLs are absolute: data files through the js-data route, with the paths in them absolute too, and the site's
+        /// own files from the public site of the page's language (<see cref="IAppUrlHelper.PublicSiteBaseUrl"/>); jQuery
+        /// and the product from the CDN, as in the code viewer's full page, except the files the CDN does not have. The
+        /// CDN has the English build only, so a Japanese sample also loads the CDN's Japanese resources and switches the
+        /// widgets to Japanese.
         /// </summary>
         public JsFiddleCode GetJsFiddleCode(Sample sample)
         {
@@ -740,7 +742,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
             var resources = new List<string>();
             var templates = new List<string>();
-            var styles = new List<string>();
             var scripts = new List<string>();
 
             if (head != null)
@@ -750,7 +751,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                     if (node.Name == "link" && IsStyleSheet(node))
                         resources.Add(node.OuterHtml);
                     else if (node.Name == "style")
-                        styles.Add(node.InnerHtml);
+                        resources.Add("<style>\r\n" + CleanCode(node.InnerHtml) + "\r\n</style>");
                     else if (node.Name == "script")
                     {
                         string compiled = CompiledTypeScript(node);
@@ -766,14 +767,9 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 }
             }
 
-            foreach (HtmlNode node in body.Descendants().Where(n => n.Name == "style" || n.Name == "script").ToList())
+            // The body's style blocks stay in the markup.
+            foreach (HtmlNode node in body.Descendants().Where(n => n.Name == "script").ToList())
             {
-                if (node.Name == "style")
-                {
-                    styles.Add(node.InnerHtml);
-                    node.Remove();
-                    continue;
-                }
                 string compiled = CompiledTypeScript(node);
                 if (compiled != null)
                 {
@@ -792,6 +788,16 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
                 // The CDN has the English build: its Japanese resources and regional settings, and the switch to them.
                 resources.Add(string.Format("<script src=\"{0}js/i18n/infragistics-ja.js\"></script>", Config.IgCdnRoot));
                 resources.Add(string.Format("<script src=\"{0}js/modules/i18n/regional/infragistics.ui.regional-ja.js\"></script>", Config.IgCdnRoot));
+                // A sample that loads the product with infragistics.loader.js has no $.ig.util yet when the switch runs:
+                // its loader loads the Japanese resources and regional settings, and switches once they are loaded, before
+                // the sample creates its widgets (preinit comes before ready).
+                for (int i = 0; i < scripts.Count; i++)
+                    scripts[i] = Regex.Replace(scripts[i], @"\$\.ig\.loader\(\{(?<space>\s*)", match =>
+                    {
+                        string space = match.Groups["space"].Value.Length > 0 ? match.Groups["space"].Value : " ";
+                        return "$.ig.loader({" + space + "locale: \"ja\"," + space + "regional: \"ja\","
+                            + space + "preinit: function () { $.ig.util.changeGlobalLanguage(\"ja\"); }," + space;
+                    });
                 scripts.Insert(0, "// Ignite UI in Japanese: the CDN's build is English, with its Japanese resources loaded above.\r\n"
                     + "if ($.ig && $.ig.util && $.ig.util.changeGlobalLanguage) { $.ig.util.changeGlobalLanguage(\"ja\"); }");
             }
@@ -800,15 +806,20 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             html.Append(string.Join("\r\n", resources));
             if (templates.Count > 0)
                 html.Append("\r\n\r\n").Append(string.Join("\r\n", templates));
+            // jsFiddle has its own body element: the sample's body style as a rule (the dock manager's height).
+            string bodyStyle = body.GetAttributeValue("style", "").Trim();
+            if (bodyStyle.Length > 0)
+                html.Append("\r\n\r\n<style>\r\nbody { ").Append(bodyStyle).Append(" }\r\n</style>");
             html.Append("\r\n\r\n").Append(CleanCode(body.InnerHtml));
 
             return new JsFiddleCode
             {
-                Title = sample.Title,
+                // An overview's Title is "Overview" once its page has been shown (ViewModelFactory.CreateSampleViewModel).
+                Title = sample.IsOverview ? sample.Control.Name : sample.Title,
                 // jsFiddle's description is plain text; a sample's description can have markup.
                 Description = sample.Description != null ? HtmlEntity.DeEntitize(Regex.Replace(sample.Description, "<[^>]+>", "")).Trim() : null,
                 Html = WithoutVoidEndTags(ToJsFiddleUrls(html.ToString().Trim())),
-                Css = ToJsFiddleUrls(string.Join("\r\n\r\n", styles.Select(s => CleanCode(s)).Where(s => s.Length > 0))),
+                Css = "",
                 JavaScript = ToJsFiddleUrls(string.Join("\r\n\r\n", scripts.Select(s => CleanCode(s)).Where(s => s.Length > 0))),
             };
         }
@@ -836,29 +847,18 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             return compiled != null ? ReplaceLocalizedStrings(compiled) : null;
         }
 
-        /// <summary>
-        /// The site a fiddle loads the data files and the site's other files from: the public site of the page's
-        /// language (CanonicalUrlEn or CanonicalUrlJa), with a trailing slash. A fiddle is a public page, so it uses the
-        /// public URLs whichever instance made it: a local or staging site is not reachable from jsFiddle, and the
-        /// request's URL could have the wrong scheme behind a proxy. Without the setting, the request's site.
-        /// </summary>
-        private string JsFiddleSiteUrl()
-        {
-            string site = string.Equals(Sample.Control.Culture, "ja", StringComparison.OrdinalIgnoreCase) ? Config.CanonicalUrlJa : Config.CanonicalUrlEn;
-            return string.IsNullOrEmpty(site)
-                ? Config.GetApplicationRootUrl().TrimEnd('/') + "/"
-                : site.TrimEnd('/') + PathHelper.GetBaseUrl();
-        }
-
-        // Absolute URLs for a fiddle: data files through the js-data route, the site's files from the public site,
-        // jQuery and the product from the CDN, except the product files the CDN does not have.
+        // Absolute URLs for a fiddle: data files through the js-data route, the site's files from the public site of the
+        // page's language, jQuery and the product from the CDN, except the product files the CDN does not have. A fiddle
+        // is a public page, so it uses the public URLs whichever instance made it: a local or staging site is not
+        // reachable from jsFiddle, and the request's URL could have the wrong scheme behind a proxy. The data files'
+        // own paths (images) come as absolute URLs too (urls=absolute), as the fiddle runs on jsFiddle's host.
         private string ToJsFiddleUrls(string code)
         {
             if (string.IsNullOrEmpty(code))
                 return code;
-            string baseUrl = JsFiddleSiteUrl();
+            string baseUrl = PathHelper.PublicSiteBaseUrl(Sample.Control.Culture);
             code = Regex.Replace(code, string.Format(@"\.\./\.\./{0}/(?<file>[\w.-]+)\.js", Regex.Escape(FileSystem.DataFileDirectoryName)),
-                match => string.Format("{0}{1}/{2}", baseUrl, Config.DataFileRoutePath, match.Groups["file"].Value), RegexOptions.IgnoreCase);
+                match => string.Format("{0}{1}/{2}?urls=absolute", baseUrl, Config.DataFileRoutePath, match.Groups["file"].Value), RegexOptions.IgnoreCase);
             code = code.Replace("../../igniteui/js/extensions/", baseUrl + "igniteui/js/extensions/")
                 .Replace("../../igniteui/dockmanager/", baseUrl + "igniteui/dockmanager/");
             if ((this.Sample.ControlPathResolved == "map" || this.Sample.ControlPathResolved == "popover") && !string.IsNullOrEmpty(this.Config.BingMapsKey))
