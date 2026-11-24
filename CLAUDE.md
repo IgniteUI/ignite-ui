@@ -8,10 +8,8 @@ the repo is and how it is laid out.
 This monorepo was assembled from several Azure DevOps repositories on 2026-11-17. The code is here, but
 **most builds are not wired to the new layout yet**. Concretely:
 
-- `packages/igniteui` builds: `npm ci && npm run build` (see its README), and lints with ESLint:
-  `npm run lint`. Its tests are moving from
-  QUnit pages to Vitest specs run in headless Chromium: `npm test`. Only `grid/paging` is migrated;
-  the rest of `Tests/Dev` has no runner until it is migrated.
+- `packages/igniteui` builds: `npm ci && npm run build` (see its README), lints with ESLint:
+  `npm run lint`, and runs its tests, Vitest specs in headless Chromium, with `npm test`.
 - `apps/samples-browser`, `apps/script-combiner` and `apps/theme-exporter` are ASP.NET Core apps on .NET 10 (see
   their READMEs), sharing the ig-chrome library in `apps/shared`. The script combiner fetches the product versions
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
@@ -46,10 +44,8 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
-  for most of the .NET code. Bower is gone: the
-  unmigrated QUnit pages in `Tests/Dev` still point into `bower_components`, but nothing runs them,
-  and each goes when it is migrated. `apps/page-designer` keeps its `bower.json` until #25 replaces it.
-  Do not add Bower back.
+  for most of the .NET code. Bower is gone: `apps/page-designer` keeps its `bower.json` until #25
+  replaces it. Do not add Bower back.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
 around it. When you change how something is built or tested, update this file and the README in the
@@ -122,20 +118,17 @@ same pull request.
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
   the jQuery line; the libraries the product works with (jsRender, Knockout) and the Knockout mapping
   plugin some pages build their view models with are dev dependencies the harness loads. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
-  `Tests/README.md` has the conventions and the step-by-step guide for migrating the old QUnit pages in
-  `Tests/Dev` (one page per pull request, tracked in the checklist of #10; every old test case must have
-  a new test that checks it, or a written reason why it was dropped, while the assertion count need not
-  match; never change product code to make a test pass). Only a critical product
+  `Tests/README.md` has the conventions, the pitfalls found so far and the guide for porting QUnit tests
+  (every old test case must have a new test that checks it, or a written reason why it was dropped, while
+  the assertion count need not match). Never change product code to make a test pass. Only a critical product
   defect, a regression (behaviour that used to work, for example on jQuery 3 but not on jQuery 4)
   or a memory leak (handlers, elements or timers a widget leaves behind when it is destroyed)
   gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
   logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`;
   regressions and leaks are always logged, however small. Bugs customers have not reported are fixed sparingly,
   to limit regressions: any other defect is not logged and gets no failing test; the pull request
-  lists it instead. The
-  `config/<control>/*.json` files are Grunt leftovers. CI measures coverage of `Source/ClientUI` on the
-  jQuery 3 line and posts it on every pull request; it is reported, not enforced, until all suites are
-  migrated. Do not add coverage thresholds.
+  lists it instead. CI measures coverage of `Source/ClientUI` on the jQuery 3 line and posts it on every pull
+  request; it is reported, not enforced. Do not add coverage thresholds.
   In `packages/mvc`, the ASP.NET Core wrapper has xUnit tests (#18):
   `dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests` (net10.0, no
   private feed needed). They cover the defects fixed so far, not the whole wrapper. The samples browser's tests

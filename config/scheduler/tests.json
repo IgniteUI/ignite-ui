@@ -1,5 +1,0 @@
-{
-	"config": [
-		"<%= config.devTestsDir %>/scheduler/**/*test*.htm*"
-	]
-}

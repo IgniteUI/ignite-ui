@@ -2,10 +2,3 @@
 # coverage, test-results and bower_components, are in the root .gitignore.
 
 npm-shrinkwrap.json
-
-# Output of the old Grunt and QUnit test runs
-tests/coverageReport
-tests/coverageReportJSON
-instrumentedFiles/
-Tests/err
-Tests/qunitReport.*

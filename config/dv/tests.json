@@ -1,7 +1,0 @@
-{
-	"config": [
-		"<%= config.devTestsDir %>/chart/**/*test*.htm*",
-		"<%= config.devTestsDir %>/gauge/**/*test*.htm*",
-		"<%= config.devTestsDir %>/knockout/dataChart/**/*test*.htm*"
-	]
-}

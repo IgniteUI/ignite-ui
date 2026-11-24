@@ -105,7 +105,7 @@ jobs:
       - name: Run the tests
         run: npm run ${{ matrix.coverage && 'test:coverage' || 'test' }} -- --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/junit.xml
       # Coverage of Source/ClientUI as a pull request comment (totals and the files the pull request
-      # changes) and in the job summary. Reported, not enforced: most suites are still to be migrated.
+      # changes) and in the job summary. Reported, not enforced.
       - name: Report coverage
         if: ${{ !cancelled() && matrix.coverage }}
         uses: davelosert/vitest-coverage-report-action@74c2d9210b4fc44c84d8213f61d7ec99837b7aa0 # v2.13.2

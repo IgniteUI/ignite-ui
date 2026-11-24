@@ -108,7 +108,7 @@ const modernCode = {
 
 export default [
     {
-        ignores: ['dist/', 'coverage/', 'test-results/', 'Source/bin/', 'Source/obj/', 'Tests/Dev/'],
+        ignores: ['dist/', 'coverage/', 'test-results/', 'Source/bin/', 'Source/obj/'],
     },
     {
         linterOptions: {

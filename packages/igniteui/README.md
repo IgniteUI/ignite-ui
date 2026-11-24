@@ -117,8 +117,5 @@ moment, so `npm test` passes on every jQuery line. The table in
 red test is a regression.
 
 The specs are in [`Tests/spec`](Tests/spec) and the shared helpers in [`Tests/harness`](Tests/harness).
-[`Tests/README.md`](Tests/README.md) explains how a spec loads the product, the helpers, and how to
-migrate the next control.
-
-Only `grid/paging` has been migrated so far. The other QUnit pages in [`Tests/Dev`](Tests/Dev) were run
-through Grunt, which has been removed, and have no runner until they are migrated.
+[`Tests/README.md`](Tests/README.md) explains how a spec loads the product, the helpers, and the
+pitfalls found so far.
