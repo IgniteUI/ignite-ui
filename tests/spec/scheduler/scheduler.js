@@ -74,8 +74,9 @@ let lastLayout = -Infinity;
 /**
  * Waits until igSchedulerCore has not laid out a view for QUIET_TIME, counted from now at the
  * earliest. igSchedulerCore lays out its views on timers that its `destroy` does not cancel, and such
- * a timer throws when it runs after `destroy` (a defect of the xplatform package). Runs after every
- * test, and before a test destroys a scheduler itself.
+ * a timer throws when it runs after `destroy` (a defect of the xplatform package,
+ * Infragistics-Developer-Tools/dev-tools#4240). Runs after every test, and before a test destroys a
+ * scheduler itself.
  */
 export async function settle() {
     const start = performance.now();

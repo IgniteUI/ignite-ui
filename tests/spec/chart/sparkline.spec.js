@@ -11,8 +11,11 @@ import { describe, expect, it } from 'vitest';
 import { hoverExactly, loadIgnite, mount } from '#harness';
 import { itemsOf } from './chart.js';
 
-// igBaseChart binds its data through `$.ig.DataSource`, which the AMD lists of igSparkline and
-// igBaseChart do not name: load it too, as the old page did.
+// igBaseChart binds its data through `$.ig.DataSource`, which its AMD list does not name.
+// igSparkline's list does (`./infragistics.datasource.js`), and the harness loads it from there; but
+// every id in that list ends in `.js`, which an AMD loader takes for a path relative to the page, so
+// igSparkline does not load through one (Infragistics-Developer-Tools/dev-tools#4246). Named here
+// too, as the old page did.
 await loadIgnite({ modules: ['infragistics.datasource', 'igSparkline'] });
 
 /**

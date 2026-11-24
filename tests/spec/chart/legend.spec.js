@@ -138,7 +138,7 @@ describe.skipIf(chartBlockedByXplatformDefect())('igChartLegend of an igDataChar
         expect($legend.data('igChartLegend')).toBeUndefined();
         expect($legend.attr('class') ?? '').toBe('');
         // Not its height: the legend restores the height to the width it was given (100px), a defect
-        // of the xplatform package (Noticed, not logged in the pull request).
+        // of the xplatform package (Infragistics-Developer-Tools/dev-tools#4243).
         expect($legend[0].style.width).toBe('');
         expect($legend.children()).toHaveLength(0);
     });
