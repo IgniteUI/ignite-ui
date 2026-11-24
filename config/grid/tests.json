@@ -1,6 +1,0 @@
-{
-	"config": [
-		"<%= config.devTestsDir %>/grid/**/*test*.htm*",
-		"<%= config.devTestsDir %>/knockout/grid/**/*test*.htm*"
-	]
-}

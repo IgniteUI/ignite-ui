@@ -2,10 +2,9 @@
 #
 # Describes the style each area already uses so that editors keep to it. It is not a target to
 # reformat existing code to. Where an area mixes styles nothing is set, and editors detect the
-# indentation per file: packages/mvc/Infragistics.Web.Mvc, the other C# in apps/, the old QUnit pages
-# in packages/igniteui/Tests/Dev and samples/. Line endings come from .gitattributes. Charset and
-# trailing whitespace are only set for the newer code: the older code mixes them, and an editor would
-# otherwise rewrite lines nobody touched.
+# indentation per file: packages/mvc/Infragistics.Web.Mvc, the other C# in apps/, and samples/. Line
+# endings come from .gitattributes. Charset and trailing whitespace are only set for the newer code:
+# the older code mixes them, and an editor would otherwise rewrite lines nobody touched.
 root = true
 
 [*.{sln,bat,cmd}]

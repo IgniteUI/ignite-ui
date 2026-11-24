@@ -1,5 +1,0 @@
-{
-	"config": [
-		"<%= config.devTestsDir %>/olap/**/*test*.htm*"
-	]
-}

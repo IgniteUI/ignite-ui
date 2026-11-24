@@ -1,12 +1,8 @@
 # Tests
 
-The tests of `packages/igniteui` are moving from the old QUnit pages in [`Dev/`](Dev) to
-[Vitest](https://vitest.dev) specs in [`spec/`](spec). The specs run in a real, headless Chromium
-(Vitest browser mode with the Playwright provider) against the **sources**: no product build is
-needed.
-
-Migrated so far: `grid/paging`. Everything else in `Dev/` still waits for migration and has no
-runner (it was run through Grunt, which is gone).
+The tests of `packages/igniteui` are [Vitest](https://vitest.dev) specs in [`spec/`](spec). They run
+in a real, headless Chromium (Vitest browser mode with the Playwright provider) against the
+**sources**: no product build is needed.
 
 ## Running the tests
 
@@ -78,8 +74,8 @@ A test's name (or the comment above it) carries the key and the issue number, fo
 row and the key in the same pull request.
 
 Every test passes on every jQuery line, except the tests the table lists for that line. Any other red
-test is a regression. The number of tests is not recorded here: it grows with every migrated page, and
-each pull request states its own count.
+test is a regression. The number of tests is not recorded here: it changes with the specs, and each
+pull request states its own count.
 
 CI (`.github/workflows/igniteui-ci.yml`) runs the same three jQuery versions as the jobs
 `Tests (jQuery 3)`, `Tests (jQuery 1.9)` and `Tests (jQuery 4)`. A job is green unless the table lists
@@ -89,19 +85,18 @@ annotations with the table. Each job uploads `test-results-jquery-<version>` wit
 `Tests (jQuery 3)` also measures coverage. It posts a comment on the pull request with the totals and
 the coverage of the files the pull request changes, writes the same report to the job summary, and adds
 the full report to its artifact. The report is written even when tests fail. Coverage is reported, not
-enforced: it rises as the suites in `Dev/` are migrated, and a minimum will be set once they all are.
+enforced.
 
 ## Layout
 
 ```
 Tests/
-  spec/                 Vitest specs, one folder per control and feature (mirrors Dev/)
+  spec/                 Vitest specs, one folder per control and feature
     grid/paging/        *.spec.js plus pager.js, a page object for the pager markup
     harness/            checks of the harness itself
   harness/              helpers the specs import as `#harness`
     server/             Node side: source resolution, the raw file server, jQuery lines
   data/                 shared test data (functions returning fresh copies)
-  Dev/                  the old QUnit pages that are not migrated yet
 ```
 
 ## Writing a spec
@@ -187,14 +182,14 @@ already on the page.
 After every test the harness destroys mounted widgets, empties the fixture, removes anything else left
 in `<body>` (drop-downs, tooltips) and removes the test's request handlers.
 
-## Migrating a folder of `Dev/`
+## Porting QUnit tests
 
+QUnit tests, such as those of the open-source repository (#10), are ported to Vitest with this setup.
 The old tests were not written well, but their cases were built with intent, and many of them are
-regression tests added after a bug was found. **The gate of a migration is the test cases:** every old
+regression tests added after a bug was found. **The gate of a port is the test cases:** every old
 test case, meaning what it set out to check, has a new test that checks it, or the pull request says
 why it was dropped. A full rewrite is fine. The number of assertions is not expected to match: many old
-assertions could not fail or repeated each other. Migrate one page per pull request; #10 tracks the
-pages.
+assertions could not fail or repeated each other. Port one page per pull request.
 
 1. **Read the old page and list the intent of each test.** Note the bug or work item number in its
    comment, if any. Expect noise: many tests check several unrelated things, and some check nothing
@@ -203,8 +198,8 @@ pages.
    (rendering, navigation, options, remote data, interaction with other features). Name tests after the
    behaviour (`'stays on the last page when next is clicked there'`), keep bug numbers in a comment.
 3. **Load only the features the file needs** with `loadIgnite`; it resolves the rest.
-4. **Give every test a fresh widget.** The old pages created one grid per QUnit module and let tests
-   share and change it, so their results depended on order. Use the data functions in `data/`, which
+4. **Give every test a fresh widget.** QUnit pages often create one grid per module and let tests
+   share and change it, so their results depend on order. Use the data functions in `data/`, which
    return new arrays: igGridUpdating writes into the array it is bound to.
 5. **Put markup knowledge in a page object** next to the specs (see `spec/grid/paging/pager.js`) so
    the tests read as behaviour.
@@ -225,8 +220,7 @@ pages.
      fails without hanging, never one that triggers the hang.
    - **Anything else:** leave the check out, log nothing, and list it in the pull request under
      *Noticed, not logged*.
-10. **Delete the old page** and any config entry that names it (`config/<control>/*.json` mostly uses
-    globs; those stay until the last page of the control is gone).
+10. **Delete the old page** in the same pull request, with anything that only it used.
 11. **Record the mapping in the pull request:** every old test case and the new test (or tests) that
     check it, and every case you dropped and why. Reviewers check the mapping, case by case; the old
     and new test counts are context, not a target.

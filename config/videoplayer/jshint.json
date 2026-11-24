@@ -1,7 +1,0 @@
-{
-	"config": [
-		"<%= config.modulesDir%>/infragistics.ui.videoplayer.js",
-		"<%= config.modulesDir%>/infragistics.ui.shared.js",
-		"<%= config.modulesDir%>/infragistics.util.js"
-	]
-}
