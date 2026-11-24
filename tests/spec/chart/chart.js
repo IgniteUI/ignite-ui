@@ -18,10 +18,10 @@ export const CHART_MODULES = ['igDataChart', 'infragistics.datachart_category', 
  * Whether igDataChart cannot be created on this page's jQuery because of a known defect of the
  * xplatform package: on jQuery 4, its chart widget (`infragistics.dvcommonwidget.js`, 25.1.86) calls
  * `$.type`, which jQuery 4 removed, while it creates the chart, and creating it throws
- * "$.type is not a function". The defect is in the cross-platform build and is reported to its team,
- * not logged here; while it lasts, the specs skip their tests on jQuery 4 (the job lists them as
- * skipped), and they run again by themselves once the package no longer throws. Any other error
- * while the chart is created is not covered and fails the tests.
+ * "$.type is not a function". The defect is in the cross-platform build and is logged there
+ * (Infragistics-Developer-Tools/dev-tools#4230), not here; while it lasts, the specs skip their tests
+ * on jQuery 4 (the job lists them as skipped), and they run again by themselves once the package no
+ * longer throws. Any other error while the chart is created is not covered and fails the tests.
  */
 export function chartBlockedByXplatformDefect() {
     const $ = window.jQuery;

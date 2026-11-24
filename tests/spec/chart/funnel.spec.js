@@ -13,8 +13,9 @@ import { clickExactly, fixture, hoverExactly, loadIgnite, mount, recordEvents, t
 import { itemsOf } from './chart.js';
 import { LEGEND_ITEM_EVENTS, enterClickAndLeave, legendItems, legendTexts } from './legend.js';
 
-// igBaseChart binds its data through `$.ig.DataSource`, which its AMD list does not name: load it
-// too, as the old page did. The legend by its module name (see legend.js).
+// igBaseChart binds its data through `$.ig.DataSource`, which neither its AMD list nor igFunnelChart's
+// names (Infragistics-Developer-Tools/dev-tools#4246): load it too, as the old page did. The legend by
+// its module name (see legend.js).
 await loadIgnite({ modules: ['infragistics.datasource', 'igFunnelChart', 'infragistics.ui.chartlegend'] });
 
 /**
@@ -199,7 +200,8 @@ describe('igFunnelChart', () => {
 
     // A click on a selected slice does not unselect it: it throws "Cannot read properties of undefined
     // (reading 'shift')" from `removeItem` of `FunnelChartSelectedItemsCollection` in
-    // `infragistics.funnelchart.js` (xplatform package 25.1.86), so the test clicks once.
+    // `infragistics.funnelchart.js` (xplatform package 25.1.86,
+    // Infragistics-Developer-Tools/dev-tools#4242), so the test clicks once.
     it('selects a slice that is clicked, firing sliceClicked with the slice', async () => {
         const $funnel = funnelChart({ allowSliceSelection: true });
         const fired = recordEvents($funnel, ['igfunnelchartsliceclicked']);

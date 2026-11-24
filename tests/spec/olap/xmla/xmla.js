@@ -12,7 +12,8 @@
 // of its request type that match its restrictions, an Execute request with the result the test gave
 // for its statement. Any other request is answered with a SOAP fault that names it, so the data
 // source fails with that message, and is listed in `unexpected`. A fault, not an HTTP error: on an
-// HTTP error the data source (25.1.86) throws an uncaught exception and its promise never settles.
+// HTTP error the data source (25.1.86) throws an uncaught exception and its promise never settles
+// (Infragistics-Developer-Tools/dev-tools#4241).
 import { fakeRemote, http, HttpResponse } from '#harness';
 import { adventureWorks } from '../data.js';
 

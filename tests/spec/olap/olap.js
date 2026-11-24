@@ -14,8 +14,8 @@ const jq = () => window.jQuery;
 
 /**
  * The modules of igOlapFlatDataSource. It wraps its items in a $.ig.DataSource (the open-source
- * infragistics.datasource), which its AMD wrapper does not name; the combined files carry it in
- * infragistics.core.js.
+ * infragistics.datasource), which its AMD wrapper does not name
+ * (Infragistics-Developer-Tools/dev-tools#4246); the combined files carry it in infragistics.core.js.
  */
 export const FLAT_DATA_SOURCE = ['infragistics.datasource', 'infragistics.olapflatdatasource'];
 
@@ -26,8 +26,8 @@ export function loadFlatDataSource() {
 
 /**
  * The modules of igOlapXmlaDataSource. It sends its requests with $.ig.util.ajax (the open-source
- * infragistics.util.jquery), which its AMD wrapper does not name; the combined files carry it in
- * infragistics.core.js.
+ * infragistics.util.jquery), which its AMD wrapper does not name
+ * (Infragistics-Developer-Tools/dev-tools#4246); the combined files carry it in infragistics.core.js.
  */
 export const XMLA_DATA_SOURCE = ['infragistics.util.jquery', 'infragistics.olapxmladatasource'];
 
@@ -155,10 +155,10 @@ export function resultGrid(result) {
  * known defect of the xplatform package: on jQuery 4, `$.ig.OlapTableView` reads every sort
  * direction `columnSortDirections` is given with `tupleSortDirectionFromJavascriptObject`
  * (infragistics.olap.js, 25.1.86), which calls `$.isFunction`, which jQuery 4 removed, and throws
- * "$.isFunction is not a function". The defect is in the cross-platform build and is reported to its
- * team, not logged here; while it lasts, the specs skip the tests that sort by a column on jQuery 4
- * (the job lists them as skipped), and they run again by themselves once the package no longer
- * throws. Any other error is not covered and fails the tests.
+ * "$.isFunction is not a function". The defect is in the cross-platform build and is logged there
+ * (Infragistics-Developer-Tools/dev-tools#4230), not here; while it lasts, the specs skip the tests
+ * that sort by a column on jQuery 4 (the job lists them as skipped), and they run again by themselves
+ * once the package no longer throws. Any other error is not covered and fails the tests.
  */
 export function columnSortBlockedByXplatformDefect() {
     try {

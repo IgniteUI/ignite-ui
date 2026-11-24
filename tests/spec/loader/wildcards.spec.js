@@ -18,8 +18,8 @@ const loaded = await callLoader({ resources: 'igTreeGrid.*, igDataChart.*' });
 
 describe('igLoader with wildcard resources', () => {
     it('defines the widget and every one of its features when ready fires', () => {
-        // Creating a chart on jQuery 4 throws in the xplatform package, so the chart is only
-        // checked to be defined.
+        // Creating a chart on jQuery 4 throws in the xplatform package
+        // (Infragistics-Developer-Tools/dev-tools#4230), so the chart is only checked to be defined.
         expect(loaded.widgets).toEqual(expect.arrayContaining([
             'igTreeGrid',
             'igTreeGridFiltering', 'igTreeGridHiding', 'igTreeGridPaging', 'igTreeGridResizing', 'igTreeGridSelection',
