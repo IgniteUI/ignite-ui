@@ -5,7 +5,7 @@
 // A request without the header is refused with a SOAP fault, as Analysis Services refuses a user
 // without access. A server behind HTTP authentication would answer 401 instead; on an HTTP error
 // the data source (25.1.86) throws an uncaught exception and never settles, a defect of the
-// xplatform package, so that answer is not used here.
+// xplatform package (Infragistics-Developer-Tools/dev-tools#4241), so that answer is not used here.
 import { describe, expect, it, vi } from 'vitest';
 import { initialized, loadXmlaDataSource } from '../olap.js';
 import { CATALOG, CUBE, soapFault, xmlaServer, xmlResponse } from './xmla.js';

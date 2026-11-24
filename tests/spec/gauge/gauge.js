@@ -25,9 +25,10 @@ function addToHead(element, url) {
 /**
  * Loads igRadialGauge. `infragistics.ui.radialgauge.js` of the xplatform package (25.1.86) names
  * `./infragistucs.util.jquery` among its AMD dependencies, a misspelling of
- * `./infragistics.util.jquery`, which `loadIgnite` cannot resolve (nor can an AMD loader). So this
- * loads the dependencies the widget means with `loadIgnite`, and then the widget's script and its
- * structure style sheet the way a page with script tags does. Returns the page's jQuery.
+ * `./infragistics.util.jquery`, which `loadIgnite` cannot resolve (nor can an AMD loader;
+ * Infragistics-Developer-Tools/dev-tools#4246). So this loads the dependencies the widget means with
+ * `loadIgnite`, and then the widget's script and its structure style sheet the way a page with script
+ * tags does. Returns the page's jQuery.
  */
 export async function loadRadialGauge() {
     const $ = await loadIgnite({ modules: ['infragistics.util.jquery', 'infragistics.ui.widget', 'infragistics.dv_jquerydom', 'infragistics.radialgauge'] });
@@ -80,12 +81,14 @@ export function createGauge(options) {
 
 const created = [];
 
-// Destroying an igRadialGauge leaves a timer behind that throws: `destroy` sets the gauge's size back,
-// which schedules an arrange of the gauge on a timer (`scheduleArrange` of `XamRadialGaugeView`), and
-// when it runs, the gauge's renderer is gone and `getFontForClass` of `infragistics.dv_core.js` throws
-// "Cannot read properties of null (reading 'startCSSQuery')" (xplatform package 25.1.86). So the
-// specs destroy their gauges themselves, before the harness would, and drop the arrange the gauge
-// scheduled while it was destroyed, which would only fail the next test.
+// Destroying an igRadialGauge with an arrange pending leaves a timer behind that throws: the gauge
+// arranges itself on a timer after it is created and after an option changes (`scheduleArrange` of
+// `XamRadialGaugeView`), and `destroy` does not cancel it. When it runs, the gauge's renderer is gone
+// and `getFontForClass` of `infragistics.dv_core.js` throws "Cannot read properties of null (reading
+// 'startCSSQuery')" (xplatform package 25.1.86, Infragistics-Developer-Tools/dev-tools#4245). A gauge
+// that has drawn and has nothing pending destroys cleanly. So the specs destroy their gauges
+// themselves, before the harness would, and drop the arrange that was still pending, which would only
+// fail the next test.
 afterEach(() => {
     for (const $gauge of created.splice(0)) {
         const widget = $gauge.data('igRadialGauge');

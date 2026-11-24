@@ -5,8 +5,8 @@
 //
 // The old page also set the plain value of an item and then its observable label, and expected the
 // chart to take the new value when the label changed. It does not: a change of an item's label alone
-// does not reach the chart (a defect of the binding handler in the xplatform package, reported to the
-// cross-platform team), so those steps are left out.
+// does not reach the chart (a defect of the binding handler in the xplatform package,
+// Infragistics-Developer-Tools/dev-tools#4244), so those steps are left out.
 import { describe, expect, it } from 'vitest';
 import {
     bindCharts, DataItem, expectChartsToHold, initialItems, labels, loadKnockoutChart, recordNotifications,
