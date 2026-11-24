@@ -627,15 +627,6 @@
   <data name="how_to_video_url" xml:space="preserve">
     <value>http://www.infragistics.com/resources/videos</value>
   </data>
-  <data name="page_designer" xml:space="preserve">
-    <value>Page Designer</value>
-  </data>
-  <data name="page_designer_desc" xml:space="preserve">
-    <value>Drag and Drop your next SPA with our Page Designer</value>
-  </data>
-  <data name="page_designer_url" xml:space="preserve">
-    <value>http://designer.igniteui.com/</value>
-  </data>
   <data name="footer_documentation_api_url" xml:space="preserve">
     <value>http://www.igniteui.com/help/api/2016.2/</value>
   </data>
@@ -690,9 +681,6 @@
   </data>
   <data name="how_to_video_title" xml:space="preserve">
     <value>How to videos</value>
-  </data>
-  <data name="page_designer_title" xml:space="preserve">
-    <value>Page Designer</value>
   </data>
   <data name="Download_Url" xml:space="preserve">
     <value>https://www.igniteui.com/download</value>

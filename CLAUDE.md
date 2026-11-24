@@ -15,10 +15,8 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
   the npm package `@infragistics/ignite-ui-full` (npm ci, the licensed feed). Nothing of the product is committed
   for any of them.
-- `apps/page-designer` (designer.igniteui.com) is a static, client-side app, imported on 2026-11-22 with its
-  history. The component packages it loads (`ig-pkg-*`, formerly submodules) are inlined under `modules/`. It
-  does not build yet: its Grunt, Bower, Kudu and MSBuild files are historical and go in #25. Its product bundles
-  were dropped from the history, so it has no product until its build takes one from npm.
+- The Page Designer (designer.igniteui.com, `apps/page-designer`) was retired and removed on 2026-11-24. Do not
+  bring it back or link to it.
 - `samples/host` is an ASP.NET Core app on .NET 10 that serves the dev sample pages in `samples` with the product
   loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
   samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
@@ -44,8 +42,7 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
-  for most of the .NET code. Bower is gone: `apps/page-designer` keeps its `bower.json` until #25
-  replaces it. Do not add Bower back.
+  for most of the .NET code. Bower is gone; do not add it back.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
 around it. When you change how something is built or tested, update this file and the README in the
