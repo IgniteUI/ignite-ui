@@ -7,9 +7,16 @@
 // lets V8 coverage map what ran back to the files.
 import fs from 'node:fs';
 import path from 'node:path';
+import { coreBundle, dvBundle } from '../../../build/bundles.mjs';
 import { JQUERY_LINES } from './jquery.mjs';
 import { serveProductFolder } from './product-folder.mjs';
-import { LIBRARIES, ROOT, SOURCES, resolve } from './sources.mjs';
+import { LIBRARIES, ROOT, SOURCES, resolve, resolveBundles } from './sources.mjs';
+
+// The combined files the build makes, by name, as lists of the files they carry.
+const BUNDLES = {
+    core: () => coreBundle('./dist/RELEASE/debug', 'en'),
+    dv: () => dvBundle('./dist/RELEASE/debug'),
+};
 
 const CONTENT_TYPES = {
     '.js': 'text/javascript; charset=utf-8',
@@ -74,5 +81,17 @@ export const igniteCommands = {
     /** Resolves a load request into ordered script and style sheet URLs; see sources.mjs. */
     igResolve(_context, request) {
         return resolve(request);
+    },
+    /** Resolves combined files (`core`, `dv`) into the scripts they stand for; see resolveBundles. */
+    igResolveBundles(_context, { bundles, ...request }) {
+        return resolveBundles({
+            ...request,
+            bundles: bundles.map((name) => {
+                if (!BUNDLES[name]) {
+                    throw new Error(`Unknown bundle "${name}". Known: ${Object.keys(BUNDLES).join(', ')}.`);
+                }
+                return BUNDLES[name]();
+            }),
+        });
     },
 };

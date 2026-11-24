@@ -184,6 +184,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igScheduler: with jQuery UI 1.14 the appointment dialog gets its class `ui-igscheduler-appointment-dialog`
   again, so the theme's styles for it apply. jQuery UI 1.14 ignores the `dialogClass` option the dialog was
   given it with. (#293)
+- igQRCodeBarcode: a page that loads a character encoding file, such as `infragistics.encoding_shift_jis.js`,
+  after `infragistics.dv.js` no longer fails to draw the QR code: `infragistics.dv.js` now includes
+  `infragistics.encoding.core.js`, which the encoding files build on. (#327)
 
 ### Security
 

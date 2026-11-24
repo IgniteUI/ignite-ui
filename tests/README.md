@@ -101,6 +101,7 @@ points), so the tolerance only absorbs that. Without a baseline (none yet, or ol
 ```
 Tests/
   spec/                 Vitest specs, one folder per control and feature
+    bundles/            checks of what the combined files (infragistics.dv.js, …) carry
     grid/paging/        *.spec.js plus pager.js, a page object for the pager markup
     harness/            checks of the harness itself
   harness/              helpers the specs import as `#harness`
@@ -160,6 +161,15 @@ pipeline, so non-strict code runs as shipped and V8 coverage maps back to the fi
 
 Each spec file runs in its own iframe, so what one file loads does not leak into another. Tests in
 one file share the loaded scripts but not the DOM.
+
+### The combined files: `loadBundles`
+
+`await loadBundles({ bundles: ['core', 'dv'], then: ['modules/encoding/infragistics.encoding_shift_jis'] })`
+builds the page of someone who uses `infragistics.core.js` and `infragistics.dv.js`: the files in the
+lists of `build/bundles.mjs`, in their order, with **no** dependency resolution, so a module the bundle
+does not carry is missing, as it is on that page. `then` loads modules on their own after the bundles.
+A file a list names that is in none of the sources fails the call, as it fails the build. Use it only
+to check what a bundle carries; `loadIgnite` is for everything else.
 
 ### The product as a folder: `/product`
 

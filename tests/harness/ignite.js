@@ -72,3 +72,21 @@ export async function loadIgnite(request) {
     await loadScripts(scripts.filter(fresh));
     return window.jQuery;
 }
+
+/**
+ * Loads combined files the way a page with them has it: the files the build puts into each bundle, in
+ * the order the bundle lists them, with no dependency resolution, so a module the bundle does not carry
+ * is missing, as it is on that page. Use it to check what a bundle carries; `loadIgnite` is for the rest.
+ *
+ * @param {object} request
+ * @param {string[]} request.bundles Bundle names (`core`, `dv`), in the order they are loaded.
+ * @param {string[]} [request.then] Modules loaded on their own after the bundles, such as
+ *   `modules/encoding/infragistics.encoding_shift_jis`; their dependencies are not loaded.
+ * @param {string} [request.locale="en"] Localization of the modules of the bundles.
+ * @returns {Promise<JQueryStatic>} The page's jQuery.
+ */
+export async function loadBundles(request) {
+    const { scripts } = await commands.igResolveBundles({ ...request, jquery: inject('jquery') });
+    await loadScripts(scripts.filter((url) => !loaded.has(url) && loaded.add(url)));
+    return window.jQuery;
+}

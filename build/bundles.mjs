@@ -28,7 +28,7 @@ function buildLocaleBundles() {
  * @param {string} locale Locale name to combine in file (en|ja)
  * @param {bool} trial Add licensing file
  */
-function coreBundle(rootPath, locale, trial) {
+export function coreBundle(rootPath, locale, trial) {
     var files = [
         `${rootPath}/js/i18n/infragistics-${locale}.js`,
         `${rootPath}/js/modules/infragistics.util.js`,
@@ -141,7 +141,7 @@ function lobBundle(rootPath, trial) {
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {bool} trial Add licensing file
  */
-function dvBundle(rootPath, trial) {
+export function dvBundle(rootPath, trial) {
     var files = [
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
@@ -153,10 +153,10 @@ function dvBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.dv_opd.js`,
         `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
         `${rootPath}/js/modules/infragistics.dv_visualdata.js`,
-        // This list used to name js/modules/infragistics.encoding.core.js, which does not exist:
-        // the xplatform package has the module in js/modules/encoding/. The bundle has been built
-        // without it, and adding it would change what ships. Whether it should be included is
-        // Infragistics-Developer-Tools/dev-tools#4210.
+        // The base types the js/modules/encoding/infragistics.encoding_*.js files build on, such as
+        // the Shift_JIS one a QR code uses. Without them those files fail when loaded after this
+        // bundle (Infragistics-Developer-Tools/dev-tools#4210).
+        `${rootPath}/js/modules/encoding/infragistics.encoding.core.js`,
         `${rootPath}/js/modules/infragistics.legend.js`,
         `${rootPath}/js/modules/infragistics.datachart_core.js`,
         `${rootPath}/js/modules/infragistics.datachart_extendedaxes.js`,

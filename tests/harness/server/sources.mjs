@@ -192,6 +192,40 @@ function styleFor(key) {
 }
 
 /**
+ * Resolves the lists of combined files (build/bundles.mjs) into the scripts to load, in the order they
+ * list them and with no dependency resolution: the page has only what the bundles carry, the way a
+ * page with `infragistics.core.js` and `infragistics.dv.js` has it. Entries are `<root>/js/<module>.js`.
+ * A listed file that is in none of the sources fails the call, as it fails the build.
+ *
+ * @param {object} request
+ * @param {string[][]} request.bundles The lists of files of the bundles, in the order they are loaded.
+ * @param {string[]} [request.then=[]] Modules loaded after the bundles, on their own, such as
+ *   `modules/encoding/infragistics.encoding_shift_jis`. Their own dependencies are not loaded.
+ * @param {string} [request.locale="en"] Localization to load for the modules of the bundles.
+ * @param {string} [request.jquery] jQuery line (see jquery.mjs).
+ * @returns {{ scripts: string[] }} URLs relative to the server root, jQuery and jQuery UI first.
+ */
+export function resolveBundles({ bundles, then = [], locale = 'en', jquery } = {}) {
+    const keys = bundles.flat()
+        // The combined localization file is made from the localization files of the modules.
+        .filter((entry) => !/\/js\/i18n\//.test(entry))
+        .map((entry) => {
+            const key = entry.slice(entry.indexOf('/js/') + '/js/'.length).replace(/\.js$/i, '').toLowerCase();
+            if (!scriptIndex().has(key)) {
+                throw new Error(`The bundle lists "${entry}", which is in none of the sources.`);
+            }
+            return key;
+        });
+    const lib = jqueryFiles(jquery);
+    const files = [
+        ...keys.map((key) => localeKey(key, locale)).filter(Boolean),
+        ...keys,
+        ...then.map(moduleKey),
+    ].map((key) => scriptIndex().get(key).file);
+    return { scripts: [lib.jquery, lib.jqueryUi, ...new Set(files)].map((file) => `/${file}`) };
+}
+
+/**
  * Resolves a test's request into the files to load, in order.
  *
  * @param {object} request
