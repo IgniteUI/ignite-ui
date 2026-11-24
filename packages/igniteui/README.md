@@ -108,6 +108,7 @@ npx playwright install chromium   # once, installs the browser
 npm test                          # all specs, headless; non-zero exit on failure
 npm run test:watch                # re-run on change, browser visible
 npm run test:coverage             # with V8 coverage of Source/ClientUI in coverage/
+npm run coverage:compare -- --base <summary.json>   # compare coverage/ with another run's summary
 JQUERY=4 npm test                 # another jQuery line: 3 (default), 4, 1.9, a list, or all
 ```
 

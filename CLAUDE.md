@@ -128,7 +128,10 @@ same pull request.
   regressions and leaks are always logged, however small. Bugs customers have not reported are fixed sparingly,
   to limit regressions: any other defect is not logged and gets no failing test; the pull request
   lists it instead. CI measures coverage of `Source/ClientUI` on the jQuery 3 line and posts it on every pull
-  request; it is reported, not enforced. Do not add coverage thresholds.
+  request. The `Coverage` job fails a pull request whose coverage (lines, statements, functions or branches)
+  falls more than 0.01 percentage points below that of the master commit it merges into: code a pull request
+  adds or changes in `Source/ClientUI` needs tests that keep coverage up. Do not add fixed thresholds, and do
+  not raise the tolerance to get a change through.
   In `packages/mvc`, the ASP.NET Core wrapper has xUnit tests (#18):
   `dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests` (net10.0, no
   private feed needed). They cover the defects fixed so far, not the whole wrapper. The samples browser's tests
