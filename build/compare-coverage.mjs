@@ -19,6 +19,10 @@ import { parseArgs } from 'node:util';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const METRICS = ['lines', 'statements', 'functions', 'branches'];
+// Allowance for floating-point error in the percentages (9000/10000 against 8999/10000 gives a change
+// of -0.010000000000005), so that a fall of exactly the tolerance passes. One line of Source/ClientUI
+// is about 0.003 percentage points, far above it.
+const EPSILON = 1e-9;
 // The files listed by how much their line coverage fell, at most this many.
 const MAX_FILES = 20;
 
@@ -44,7 +48,7 @@ const rows = METRICS.map((metric) => {
     const before = percent(base.total[metric]);
     const after = percent(current.total[metric]);
     const change = after - before;
-    return { metric, before, after, change, failed: change < -tolerance };
+    return { metric, before, after, change, failed: change < -(tolerance + EPSILON) };
 });
 const failed = rows.some((row) => row.failed);
 

@@ -139,7 +139,8 @@ jobs:
   # that of the master commit it merges into (lines, statements, functions or branches). The baseline is
   # the coverage summary of the latest master run whose commit that master commit contains: master runs
   # only when packages/igniteui or this workflow changes, so that run measured the same code and tests.
-  # Without a baseline (none yet, or older than the artifact's 90 days) the job passes with a notice.
+  # The search goes through every coverage summary of master that has not expired (90 days). Without a
+  # baseline (none yet, or all expired) the job passes with a notice.
   coverage:
     name: Coverage
     needs: test
@@ -170,19 +171,24 @@ jobs:
         run: |
           # The pull request is tested as a merge commit; its first parent is the master commit.
           base=$(gh api "repos/$REPO/commits/$GITHUB_SHA" --jq '.parents[0].sha')
-          for run in $(gh run list -R "$REPO" --workflow igniteui-ci.yml --branch master --event push \
-              --status completed --limit 100 --json databaseId,headSha,conclusion \
-              --jq '.[] | select(.conclusion != "cancelled") | "\(.databaseId):\(.headSha)"'); do
-            id=${run%%:*} sha=${run#*:}
-            # Only a run of a commit that the master commit contains (the newest first).
+          # Every coverage summary of a master run that has not expired, the newest first (artifact ids
+          # grow over time). Runs of pull requests, and of forks' branches named master, are left out.
+          gh api --paginate "repos/$REPO/actions/artifacts?name=coverage-summary&per_page=100" \
+            --jq '.artifacts[] | select(.expired | not)
+              | select(.workflow_run.head_branch == "master"
+                and .workflow_run.head_repository_id == .workflow_run.repository_id)
+              | "\(.id):\(.workflow_run.id):\(.workflow_run.head_sha)"' \
+            | sort -t: -k1,1nr > "$RUNNER_TEMP/summaries"
+          while IFS=: read -r artifact run sha; do
+            # Only a run of a commit that the master commit contains.
             status=$(gh api "repos/$REPO/compare/$sha...$base" --jq .status 2> /dev/null) || continue
             [ "$status" = identical ] || [ "$status" = ahead ] || continue
-            if gh run download "$id" -R "$REPO" -n coverage-summary -D "$RUNNER_TEMP/base" 2> /dev/null; then
-              echo "Baseline: run $id of master commit $sha (this pull request merges into $base)."
-              echo "found=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          done
+            gh api "repos/$REPO/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/base.zip"
+            unzip -q -o "$RUNNER_TEMP/base.zip" -d "$RUNNER_TEMP/base"
+            echo "Baseline: run $run of master commit $sha (this pull request merges into $base)."
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          done < "$RUNNER_TEMP/summaries"
           echo "::notice title=No coverage baseline::No master run with a coverage summary contains $base, so coverage is not compared."
       - name: Compare the coverage with master
         if: ${{ steps.baseline.outputs.found == 'true' }}
