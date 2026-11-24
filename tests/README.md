@@ -84,8 +84,17 @@ annotations with the table. Each job uploads `test-results-jquery-<version>` wit
 
 `Tests (jQuery 3)` also measures coverage. It posts a comment on the pull request with the totals and
 the coverage of the files the pull request changes, writes the same report to the job summary, and adds
-the full report to its artifact. The report is written even when tests fail. Coverage is reported, not
-enforced.
+the full report to its artifact. The report is written even when tests fail.
+
+The `Coverage` job then compares the totals with those of the master commit the pull request merges
+into, from the `coverage-summary` artifact of the latest master run of that commit or an ancestor of it
+(`npm run coverage:compare`, `build/compare-coverage.mjs`). It fails when lines, statements, functions or
+branches fall more than 0.01 percentage points, and lists the files whose covered lines fell in its job
+summary. The percentages come from the covered and total counts, not the rounded `pct` fields. Unchanged
+sources give the same coverage from run to run within a line of timer-dependent code (about 0.003
+points), so the tolerance only absorbs that. Without a baseline (none yet, or older than the artifact's
+90 days) the job passes with a notice. To compare locally, download a `coverage-summary` artifact and run
+`npm run coverage:compare -- --base <its coverage-summary.json>` after `npm run test:coverage`.
 
 ## Layout
 

@@ -17,6 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest --browser.headless=false",
     "test:coverage": "vitest run --coverage",
+    "coverage:compare": "node build/compare-coverage.mjs",
     "pack:nuget": "node build/nuget.mjs",
     "pack:cdn": "node build/cdn.mjs"
   },
