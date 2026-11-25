@@ -627,15 +627,6 @@
   <data name="iOS" xml:space="preserve">
     <value>iOS 7</value>
   </data>
-  <data name="page_designer" xml:space="preserve">
-    <value>ページ デザイナー</value>
-  </data>
-  <data name="page_designer_desc" xml:space="preserve">
-    <value>ページ デザイナーで次の SPA をドラッグアンドドロップ</value>
-  </data>
-  <data name="page_designer_url" xml:space="preserve">
-    <value>http://designer.igniteui.com/index-release-jp.html</value>
-  </data>
   <data name="WindowsPhone7" xml:space="preserve">
     <value>Windows Phone 7</value>
   </data>
@@ -692,9 +683,6 @@
   </data>
   <data name="how_to_video_title" xml:space="preserve">
     <value>ハウツー ビデオ</value>
-  </data>
-  <data name="page_designer_title" xml:space="preserve">
-    <value>ページ デザイナー</value>
   </data>
   <data name="Download_Url" xml:space="preserve">
     <value>https://jp.igniteui.com/download</value>

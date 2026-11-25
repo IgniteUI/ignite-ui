@@ -1443,42 +1443,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Page Designer.
-        /// </summary>
-        internal static string page_designer {
-            get {
-                return ResourceManager.GetString("page_designer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Drag and Drop your next SPA with our Page Designer.
-        /// </summary>
-        internal static string page_designer_desc {
-            get {
-                return ResourceManager.GetString("page_designer_desc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Page Designer.
-        /// </summary>
-        internal static string page_designer_title {
-            get {
-                return ResourceManager.GetString("page_designer_title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to http://designer.igniteui.com/.
-        /// </summary>
-        internal static string page_designer_url {
-            get {
-                return ResourceManager.GetString("page_designer_url", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Experience this sample on your smart phone.
         /// </summary>
         internal static string Popout_Description {

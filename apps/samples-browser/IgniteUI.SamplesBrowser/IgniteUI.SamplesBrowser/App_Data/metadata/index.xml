@@ -6,7 +6,6 @@
     <Link ID="2"/>
 		<Link ID="5"/>
     <Link ID="3"/>
-    <Link ID="4"/>
     <TocGroup ID="1">
       <ControlGroup ID="1" Class="data-grids" LinkUrl="data-grids" Status="None">
         <Component>grid</Component>
@@ -103,7 +102,6 @@
       <Link ID="1" LinkUrl="~/download" Text="Download"/>
       <Link ID="2" LinkUrl="~/application-samples" Text="Application Samples"/>
       <Link ID="3" LinkUrl="~/getting-started" Text="Getting Started"/>
-      <Link ID="4" LinkUrl="http://designer.igniteui.com" Text="Page Designer"/>
 			<Link ID="5" LinkUrl="http://www.igniteui.com/bootstrap-theme-generator" Text="Bootstrap Theme Generator"/>
       <Link ID="6" LinkUrl="~/help" Text="Help Topics"/>
     </Links>
@@ -160,7 +158,6 @@
       <Link ID="1" LinkUrl="~/download" Text="ダウンロード"/>
       <Link ID="2" LinkUrl="~/application-samples" Text="アプリケーション サンプル"/>
       <Link ID="3" LinkUrl="~/getting-started" Text="ヘルプ リソース"/>
-      <Link ID="4" LinkUrl="http://designer.igniteui.com/index-release-jp.html" Text="ページ デザイナー"/>
 			<Link ID="5" LinkUrl="http://jp.igniteui.com/bootstrap-theme-generator" Text="Bootstrap テーマ ジェネレーター"/>
       <Link ID="6" LinkUrl="~/help" Text="ヘルプ トピック"/>
     </Links>
