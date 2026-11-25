@@ -485,7 +485,6 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
@@ -514,10 +513,10 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/scroll-parent",\n' +
                     '			"jquery-ui/ui/tabbable",\n' +
                     '			"jquery-ui/ui/version",\n' +
                     '			"jquery-ui/ui/widget",\n' +
@@ -548,7 +547,6 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
@@ -656,7 +654,6 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
@@ -684,10 +681,10 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/scroll-parent",\n' +
                     '			"jquery-ui/ui/tabbable",\n' +
                     '			"jquery-ui/ui/version",\n' +
                     '			"jquery-ui/ui/widget",\n' +
@@ -718,7 +715,6 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
@@ -829,7 +825,6 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
@@ -857,10 +852,10 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/scroll-parent",\n' +
                     '			"jquery-ui/ui/tabbable",\n' +
                     '			"jquery-ui/ui/version",\n' +
                     '			"jquery-ui/ui/widget",\n' +
@@ -891,7 +886,6 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
@@ -1002,7 +996,6 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
@@ -1030,10 +1023,10 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
+                    '			"jquery-ui/ui/scroll-parent",\n' +
                     '			"jquery-ui/ui/tabbable",\n' +
                     '			"jquery-ui/ui/version",\n' +
                     '			"jquery-ui/ui/widget",\n' +
@@ -1064,7 +1057,6 @@ export function createBundleConfig() {
                     '		define([\n' +
                     '			"jquery",\n' +
                     '			"jquery-ui",\n' +
-                    '			"jquery-ui/ui/core",\n' +
                     '			"jquery-ui/ui/data",\n' +
                     '			"jquery-ui/ui/focusable",\n' +
                     '			"jquery-ui/ui/keycode",\n' +
