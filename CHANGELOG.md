@@ -187,6 +187,10 @@ adds an entry under "Unreleased" in the same pull request.
 - igQRCodeBarcode: a page that loads a character encoding file, such as `infragistics.encoding_shift_jis.js`,
   after `infragistics.dv.js` no longer fails to draw the QR code: `infragistics.dv.js` now includes
   `infragistics.encoding.core.js`, which the encoding files build on. (#327)
+- Combined files: `infragistics.core.js`, `infragistics.lob.js` and `infragistics.dv.js` load through an AMD
+  loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
+  UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
+  script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
 
 ### Security
 
