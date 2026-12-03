@@ -63,12 +63,6 @@
     <DocumentationFile>bin\Infragistics.Web.Mvc.XML</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Infragistics.Web.FileUpload">
-      <HintPath>assembly\Infragistics.Web.FileUpload.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Web.Olap.Core">
-      <HintPath>assembly\Infragistics.Web.Olap.Core.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
