@@ -67,7 +67,6 @@
   <Status>Updated</Status>
   <TOC>
     <Sample>bing-maps</Sample>
-    <!--<Sample>cloudmade-maps</Sample>-->
     <Sample>openstreet-maps</Sample>
     <Sample>json-binding</Sample>
     <Sample>binding-to-collection</Sample>

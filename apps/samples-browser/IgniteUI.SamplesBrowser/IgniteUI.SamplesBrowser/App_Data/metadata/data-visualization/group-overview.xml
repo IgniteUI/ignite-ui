@@ -90,7 +90,7 @@
           </div>
 		      <div class="one-half clearfix column-block">
 			      <div class="mdTitle">Geo visualizations on variety of maps</div>
-			      <div class="medDesc">Display geographic locations in shapes of markers, lines, polygons, and even as interactive bitmaps on variety of maps including OpenStreetMap, Bing Maps, CloudMade. With rich support of map types, navigation and touch-enabled interface we cover any mapping scenario.</div>
+			      <div class="medDesc">Display geographic locations in shapes of markers, lines, polygons, and even as interactive bitmaps on variety of maps including OpenStreetMap and Bing Maps. With rich support of map types, navigation and touch-enabled interface we cover any mapping scenario.</div>
 		        <img src="images/marketing/Features-pages/Data-viz/DataViz_GeoVisualizations.jpg" />
           </div>
          </div>
@@ -222,7 +222,7 @@
           </div>
 		      <div class="one-half clearfix column-block">
 			      <div class="mdTitle">マップを使用した可視化</div>
-			      <div class="medDesc">OpenStreetMap、Bing Maps、CloudMade でマーカー、ライン、多角形、インタラクティブな bitmap で地理的な位置を表示します。多くのマップ タイプがあり、ナビゲーションやタッチ機能がマップでサポートされます。</div>
+			      <div class="medDesc">OpenStreetMap、Bing Maps でマーカー、ライン、多角形、インタラクティブな bitmap で地理的な位置を表示します。多くのマップ タイプがあり、ナビゲーションやタッチ機能がマップでサポートされます。</div>
 		        <img src="images/marketing/Features-pages/Data-viz/DataViz_GeoVisualizations.jpg" />
           </div>
          </div>

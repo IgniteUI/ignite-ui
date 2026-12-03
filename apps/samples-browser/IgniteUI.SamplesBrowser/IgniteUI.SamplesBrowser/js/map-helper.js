@@ -9,8 +9,5 @@
         }
 
         return _bingData;
-    },
-    cloudmadeData: function () {
-        return "***REMOVED***";
     }
 };
