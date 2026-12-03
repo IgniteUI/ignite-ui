@@ -5,9 +5,8 @@
 //
 // After `npm run build -- --version <version>`:
 // - IgniteUI_<year><volume>.<patch>_Source.zip (archiveName in version.mjs): the sources in packages/mvc, with
-//   AssemblyVersion.cs stamped as the release built it and without its public key, the source control bindings in
-//   the solutions and projects, or the files the old build left out. Also left out: what came after it, the build
-//   scripts and the test projects.
+//   AssemblyVersion.cs stamped as the release built it and without its public key, and without the files the old
+//   build left out. Also left out: what came after it, the build scripts and the test projects.
 // - IgniteUI_<year><volume>.<patch>_Symbols.zip: the .pdb files of the shipped assemblies, in MVC4/, MVC5/ and
 //   AspNetCore/<target framework>/. The old archive had only AspNetCore/net46, through a stale filter.
 
@@ -52,15 +51,6 @@ function filesUnder(folder) {
 
 /** A source file as it goes into the archive. */
 function cleaned(relativePath, content, version, year) {
-    const name = relativePath.toLowerCase();
-    if (name.endsWith('.sln')) {
-        return Buffer.from(content.toString('utf8')
-            .replace(/GlobalSection\(TeamFoundationVersionControl\)[\s\S]*?EndGlobalSection/g, ' '));
-    }
-    if (name.endsWith('.csproj')) {
-        return Buffer.from(content.toString('utf8')
-            .replace(/<(SccProjectName|SccLocalPath|SccAuxPath|SccProvider)>[^<]*<\/\1>/g, ' '));
-    }
     if (relativePath === 'Infragistics.Web.Mvc/AssemblyVersion.cs') {
         return Buffer.from(stampAssemblyVersion(content.toString('utf8'), version, year)
             .replace(/PublicKey\s*=[^;]*;/, 'PublicKey = "";'));

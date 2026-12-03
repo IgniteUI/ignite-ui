@@ -6,14 +6,6 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.Web.Mvc5.Mobile", "Infragistics.Web.Mvc5.Mobile.csproj", "{16E95A16-99DF-472E-98C6-F6A48E118692}"
 EndProject
 Global
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 2
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = http://tfs3.infragistics.local:8080/tfs/engineering
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = Infragistics.Web.Mvc5.Mobile.csproj
-		SccLocalPath1 = .
-	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
