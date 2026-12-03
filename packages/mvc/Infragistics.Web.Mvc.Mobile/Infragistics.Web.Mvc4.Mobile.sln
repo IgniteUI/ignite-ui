@@ -4,14 +4,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infragistics.Web.Mvc4.Mobile", "Infragistics.Web.Mvc4.Mobile.csproj", "{0C12151F-3272-458E-847E-180F390C8825}"
 EndProject
 Global
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccLocalPath0 = .
-		SccLocalPath1 = .
-		SccNumberOfProjects = 2
-		SccProjectUniqueName1 = Infragistics.Web.Mvc4.Mobile.csproj
-		SccTeamFoundationServer = http://tfs.infragistics.local:8080/tfs/engineering
-	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
