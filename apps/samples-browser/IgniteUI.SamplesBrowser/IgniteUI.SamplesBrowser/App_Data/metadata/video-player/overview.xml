@@ -10,7 +10,6 @@
         <li><a href="~/video-player/bookmarks">Bookmarks</a></li>
         <li><a href="~/video-player/banner-advertisements">Banner Advertisements</a></li>
         <li><a href="~/video-player/commercials-support">Commercials</a></li>
-        <li><a href="~/video-player/fallback-video">Fallback Video</a></li>
         <li>More controls and features are listed in the menu.</li>
       </ul>
     ]]>
@@ -29,7 +28,6 @@
         <li><a href="~/video-player/bookmarks">ブックマーク</a></li>
         <li><a href="~/video-player/banner-advertisements">バナー広告</a></li>
         <li><a href="~/video-player/commercials-support">コマーシャル</a></li>
-        <li><a href="~/video-player/fallback-video">フォールバック ビデオ</a></li>
         <li>その他のコントロールと昨日はメニューに示されます。</li>
       </ul>
     ]]>
