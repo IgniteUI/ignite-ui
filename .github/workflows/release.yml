@@ -10,7 +10,7 @@
 #
 # Signing follows igniteui-blazor's release (igniteui-blazor-lite-release.yml): the build job strong-names with the
 # IG_STRONG_NAME_KEY secret; the jobs in the nuget-org-publish environment sign with the Key Vault certificate, through
-# the federated credential in IgniteUI/igniteui-actions (infra/azure/codesigning), and check every signature against
+# the federated credential managed in IgniteUI/igniteui-actions, and check every signature against
 # the pins in .github/signing.
 name: release
 

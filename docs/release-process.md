@@ -97,10 +97,9 @@ Licensed and trial NuGet packages share their IDs, as before: the trial ones dif
 
 ### Signing
 
-Signing follows igniteui-blazor's release (`igniteui-blazor-lite-release.yml`). The certificate never leaves Azure
-Key Vault (`ig-codesigning-certs`); the signing jobs log in with OpenID Connect as the managed identity
-`ig-github-codesigning-mi`, whose federated credentials live in `IgniteUI/igniteui-actions`
-(`infra/azure/codesigning`). This repository's credential admits only jobs in its **`nuget-org-publish`
+Signing follows igniteui-blazor's release (`igniteui-blazor-lite-release.yml`). The certificate never leaves the
+organization's code-signing Key Vault; the signing jobs log in with OpenID Connect as a managed identity whose
+federated credentials are managed in `IgniteUI/igniteui-actions`. This repository's credential admits only jobs in its **`nuget-org-publish`
 environment**, which needs a maintainer's approval, once for the assemblies and once for the packages, and accepts
 only version tags and `master`. The signing jobs use the `sign` tool (`dotnet tool run sign`, pinned in
 `.config/dotnet-tools.json`). Every signature is checked against the certificate fingerprints pinned in
