@@ -1,4 +1,9 @@
-﻿//Copyright (C) Microsoft Corporation.  All rights reserved.
+﻿// Portions of this file derive from Microsoft's Dynamic LINQ sample (Dynamic.cs in the Visual Studio 2008
+// C# samples, LinqSamples\DynamicQuery): the string-based query methods of FilteringExtensions (Where, Select,
+// OrderBy, Take, Skip, GroupBy, Any, Count) and everything from DynamicClass to the end of the file.
+// Copyright (C) Microsoft Corporation.  All rights reserved.
+// Microsoft publishes the same code under the MIT License in the .NET Reference Source
+// (System.Web.Extensions/ui/WebControls/Dynamic.cs). See THIRD-PARTY-NOTICES.md at the root of the repository.
 using System;
 using System.Collections.Generic;
 using System.Text;
