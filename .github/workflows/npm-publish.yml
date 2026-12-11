@@ -1,0 +1,144 @@
+# Publishes ignite-ui, the open-source npm package, to npmjs.org when a GitHub release is published. The licensed
+# and trial packages are not built here (trigger-licensed-release.yml).
+#
+# The package is built from the release's tag with `npm run build:open-source`, which refuses every file that is
+# not on the open-source list (build/open-source.mjs). So the tarball this workflow keeps as an artifact holds only
+# what is published anyway.
+#
+# Publishing uses npm's trusted publishing: npmjs.org trusts this repository and this workflow file by its name, and
+# there is no token. Renaming the file breaks publishing until the package's trusted publisher on npmjs.org is changed.
+#
+# The tag of a release is its version, without a leading "v": 25.2.3, 25.2.0-beta.1. Run by hand to try a version:
+# everything runs, and npm publish gets --dry-run, so nothing is published.
+name: npm publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to try, for example 25.2.3. Nothing is published.
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.release.tag_name || inputs.version }}
+
+env:
+  NODE_VERSION: '26.x'
+  VERSION: ${{ github.event.release.tag_name || inputs.version }}
+
+jobs:
+  # Builds and packs. It holds no publishing rights.
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      tarball: ${{ steps.pack.outputs.tarball }}
+      sha256: ${{ steps.pack.outputs.sha256 }}
+      npm-tag: ${{ steps.npm-tag.outputs.npm-tag }}
+    steps:
+      - name: Check the version
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]; then
+            echo "::error::\"$VERSION\" is not a version such as 25.2.3 or 25.2.0-beta.1."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false # no caches in release builds
+      # npm ci installs the whole lock file, the private data visualization package included, although this
+      # build does not read it. The token goes into a temporary npm configuration outside the workspace.
+      - name: Authenticate to the private feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      - run: npm ci
+      - name: Build
+        run: npm run build:open-source -- --version "$VERSION"
+      - name: Pack
+        id: pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm"
+          tarball=$(npm pack ./dist/ignite-ui --pack-destination "$RUNNER_TEMP/npm" | tail -n 1)
+          sha256=$(sha256sum "$RUNNER_TEMP/npm/$tarball" | cut -d' ' -f1)
+          files=$(tar -tzf "$RUNNER_TEMP/npm/$tarball" | wc -l)
+          echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
+          echo "sha256=$sha256" >> "$GITHUB_OUTPUT"
+          {
+            echo "### ignite-ui $VERSION"
+            echo "- Tarball: \`$tarball\`, $files files"
+            echo "- SHA-256: \`$sha256\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+      # next for a pre-release, latest for the newest release. A service release of an older line must not
+      # become latest, so it gets the tag of its line (release-25.2).
+      - name: Choose the npm tag
+        id: npm-tag
+        run: |
+          if [[ "$VERSION" == *-* ]]; then
+            tag=next
+          else
+            latest=$(npm view ignite-ui dist-tags.latest --registry https://registry.npmjs.org)
+            newest=$(printf '%s\n%s\n' "$latest" "$VERSION" | sort -V | tail -n 1)
+            if [[ "$newest" == "$VERSION" ]]; then tag=latest; else tag="release-${VERSION%.*}"; fi
+          fi
+          echo "npm-tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "- npm tag: \`$tag\`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ignite-ui-npm
+          path: ${{ runner.temp }}/npm/${{ steps.pack.outputs.tarball }}
+          retention-days: 7
+          if-no-files-found: error
+
+  # Publishes the tarball the build job made. It runs no code of the repository.
+  publish:
+    name: Publish to npmjs.org
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # npm trusted publishing
+    env:
+      TARBALL: ${{ needs.build.outputs.tarball }}
+      SHA256: ${{ needs.build.outputs.sha256 }}
+      NPM_TAG: ${{ needs.build.outputs.npm-tag }}
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ignite-ui-npm
+          path: ${{ runner.temp }}/npm
+          digest-mismatch: error
+      - name: Check the tarball
+        run: echo "$SHA256  $RUNNER_TEMP/npm/$TARBALL" | sha256sum --check
+      # Trusted publishing needs npm 11.5.1 or later. The runner's npm is used as it is: installing another
+      # one here would run code that no lock file pins, in the job that can publish.
+      - name: Check that npm supports trusted publishing
+        run: |
+          have=$(npm --version)
+          oldest=$(printf '%s\n%s\n' "$have" 11.5.1 | sort -V | head -n 1)
+          if [[ "$oldest" != 11.5.1 ]]; then
+            echo "::error::npm $have cannot use trusted publishing; it needs 11.5.1 or later. Raise NODE_VERSION."
+            exit 1
+          fi
+      - name: Publish
+        run: npm publish "$RUNNER_TEMP/npm/$TARBALL" --tag "$NPM_TAG" --access public $DRY_RUN
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && '--dry-run' || '' }}
