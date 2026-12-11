@@ -64,6 +64,15 @@ adds an entry under "Unreleased" in the same pull request.
 - igCombo: `destroy` stops the timers that process typed and pasted text. A combo destroyed within a quarter of a
   second of a key press used to open its removed drop-down afterwards and start a timer that never stopped, which
   kept the combo in memory. ([#2329](https://github.com/IgniteUI/ignite-ui/issues/2329))
+- igToolbar: can be created with jQuery 3 and 4 on a page without igCombo, such as one where the loader loaded
+  only igToolbar. It threw `Syntax error, unrecognized expression: unsupported pseudo: ui-igCombo`.
+  ([#2338](https://github.com/IgniteUI/ignite-ui/issues/2338))
+- igToolbar: `getUpdatedProperties()` of a toolbar item lists only the properties updated on that item with
+  `updateProperty`. It listed those of every item of every toolbar on the page, and kept them after their
+  toolbars were destroyed. ([#2340](https://github.com/IgniteUI/ignite-ui/issues/2340))
+- igToolbar: `destroy` removes the toolbar's `resize` handler from `window`. The handler stayed, so every
+  destroyed toolbar, also the toolbars of a destroyed igHtmlEditor, stayed in memory and kept handling window
+  resizes. ([#2339](https://github.com/IgniteUI/ignite-ui/issues/2339))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
