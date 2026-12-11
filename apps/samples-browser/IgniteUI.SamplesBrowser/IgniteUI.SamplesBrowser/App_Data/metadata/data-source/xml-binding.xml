@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>XML Binding</Title>
+    <ShortDescription>
+      This sample demonstrates how to bind igDataSource component to local XML data format.
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Binding igDataSource to XML Documents" TopicName="igdatasource-binding-to-xml"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XML のバインド</Title>
+    <ShortDescription>
+      このサンプルでは、igDataSource コンポーネントをローカル XML にバインドしています。
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igDataSource を XML ドキュメントにバインド" TopicName="igdatasource-binding-to-xml"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/data-source/xml-binding.html</OSSSampleUrl>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Binding,XML</Tags>
+  <ApiLinks>
+    <ApiLink Text="type" LinkUrl="ig.datasource#options:settings.type" />
+    <ApiLink Text="schema" LinkUrl="ig.datasource#options:settings.schema" />
+    <ApiLink Text="dataSource" LinkUrl="ig.datasource#options:settings.dataSource" />
+    <ApiLink Text="callback" LinkUrl="ig.datasource#options:settings.callback" />
+  </ApiLinks>
+</Sample>

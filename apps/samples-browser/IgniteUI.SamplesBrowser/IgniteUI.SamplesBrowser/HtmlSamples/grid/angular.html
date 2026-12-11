@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <link href="../../css/bootstrap/bootstrap.min.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <script src="../../js/angular.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <script src="../../igniteui/js/extensions/igniteui-angularjs.js"></script>
+
+    <script src="../../data-files/northwind-products.js"></script>
+
+    <script type="text/javascript">
+        var sampleApp = angular.module('sampleApp', ['igniteui-directives']);
+        sampleApp.controller('gridController', function ($scope) {
+            $scope.data = angular.copy(northwindProducts.results);
+
+            $scope.deleteProduct = function (ix) {
+                $scope.data.splice(ix, 1);
+            };
+
+            $scope.addProduct = function () {
+                $scope.newProduct.ProductID = $scope.data.length + 1;
+                var tmp = angular.copy($scope.newProduct);
+                $scope.data.push(tmp);
+            };
+
+            $scope.newProduct = {
+                ProductID: 21,
+                ProductName: null,
+                QuantityPerUnit: null,
+                UnitsInStock: null
+            };
+        });
+    </script>
+
+    <script id="colTmpl" type="text/template" ng-non-bindable>
+        {{if ${UnitsInStock} == null }}
+        N/A
+        {{elseif ${UnitsInStock} >= (Math.random()+0.5)*${UnitsInStock} }}
+        $ ${UnitsInStock}
+        <img width='10' height='15' src='https://www.igniteui.com/images/samples/templating-engine/coltemplatewithconditionalcell/arrowup.gif' />
+        {{else}}
+        $ ${UnitsInStock}
+        <img width='10' height='15' src='https://www.igniteui.com/images/samples/templating-engine/coltemplatewithconditionalcell/arrowdown.gif' />
+        {{/if}}
+    </script>
+
+    <style>
+        .row {
+            margin-right: 0;
+            margin-left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div ng-app="sampleApp" ng-controller="gridController">
+        <div class="row">
+            <div class="col-md-8">
+                <ig-grid id="grid1"
+                         data-source="data"
+                         data-source-type="json"
+                         width="100%"
+                         height="400px"
+                         primary-key="ProductID"
+                         auto-commit="true"
+                         auto-generate-columns="false">
+                    <columns>
+                        <column key="ProductID" header-text="$$(table_lbl_id)" width="50px" data-type="number"></column>
+                        <column key="ProductName" header-text="$$(Northwind_Products_ProductName)" width="250px" data-type="string"></column>
+                        <column key="QuantityPerUnit" header-text="$$(Northwind_Products_UnitsOnOrder)" width="200px" data-type="string"></column>
+                        <column key="UnitsInStock" header-text="$$(Northwind_Products_UnitPrice)" width="100px" data-type="number" template="{{getHtml('#colTmpl')}}"></column>
+                    </columns>
+                    <features>
+                        <feature name="Updating">
+                            <column-settings>
+                                <column-setting column-key="ProductID" read-only="true">
+                                </column-setting>
+                            </column-settings>
+                        </feature>
+                        <feature name="Paging" page-size="10">
+                        </feature>
+                        <feature name="Sorting">
+                        </feature>
+                    </features>
+                </ig-grid>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>$$(lbl_addProduct)</h4>
+                    </div>
+                    <div class="card-block">
+                        <form name="myForm">
+                            <input type="text" ng-model="newProduct.ProductName" class="form-control" placeholder="$$(Northwind_Products_ProductName)">
+                            <input type="text" ng-model="newProduct.QuantityPerUnit" class="form-control" placeholder="$$(Northwind_Products_UnitsOnOrder)">
+                            <input type="number" ng-model="newProduct.UnitsInStock" name="unitsInStock" class="form-control" placeholder="$$(Northwind_Products_UnitPrice)">
+                            <input type="button" value="$$(button_lbl_addRow)" ng-click="addProduct()" ng-disabled="myForm.unitsInStock.$error.number" class="btn btn-secondary" />
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <hr />
+        <table id="simpletable" class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>$$(Northwind_Products_ProductID)</th>
+                    <th>$$(Northwind_Products_ProductName)</th>
+                    <th>$$(Northwind_Products_UnitsOnOrder)</th>
+                    <th>$$(Northwind_Products_UnitPrice)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="product in data">
+                    <td>{{product.ProductID}}</td>
+                    <td><input type="text" ng-model="product.ProductName" class="form-control" /></td>
+                    <td>{{product.QuantityPerUnit}}</td>
+                    <td><input type="number" ng-model="product.UnitsInStock" class="form-control" /></td>
+                    <td><input type="button" value="$$(button_lbl_delRow)" ng-click="deleteProduct($index)" class="btn btn-secondary" /></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

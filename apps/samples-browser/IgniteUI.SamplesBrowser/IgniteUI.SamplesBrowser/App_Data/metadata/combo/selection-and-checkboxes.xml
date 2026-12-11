@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Selection and Checkboxes</Title>
+    <Description>Use the keyboard or mouse to select items in the combo and experiment with the different selection options to see the variety of interactions available.</Description>
+<ShortDescription>The igCombo control supports selection enabled, selection disabled, and selection with checkboxes. </ShortDescription>
+    <HelpTopics>
+        <HelpTopic Title="Configuring Selection" TopicName="igcombo-configure-selection" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>選択およびチェックボックス</Title>
+    <Description>キーボードまたはマウスでコンボの項目を選択します。選択オプションを変更して、操作を参照します。</Description>
+    <ShortDescription>igCombo コントロールは、選択の有効化/無効化、およびチェックボックス選択機能をサポートします。</ShortDescription>
+    <HelpTopics>
+        <HelpTopic Title="選択の構成" TopicName="igcombo-configure-selection" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/selection-and-checkboxes.html</OSSSampleUrl>
+  <Tags>Selection</Tags>
+  <ApiLinks>
+    <ApiLink Text="multiSelection" LinkUrl="ui.igcombo#options:multiSelection" />
+  </ApiLinks>
+</Sample>

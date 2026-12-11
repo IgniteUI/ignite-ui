@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Mask Editor MVC</Title>
+    <Description>This ASP.NET MVC sample demonstrates the basic use of the igMaskEditor.</Description>
+    <HelpTopics>
+      <HelpTopic Title="API" TopicName="igtexteditor-jquery-api" />
+      <HelpTopic Title="Validation" TopicName="configuring-asp.net-mvc-validation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>マスク エディター MVC</Title>
+    <Description>この ASP.NET MVC サンプルは、igMaskEditor コントロールの基本的な使用方法を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="API" TopicName="igtexteditor-jquery-api" />
+      <HelpTopic Title="検証" TopicName="configuring-asp.net-mvc-validation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>ASP.NET MVC,Editing</Tags>
+</Sample>

@@ -1,0 +1,267 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- ReactJS library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <!-- Ignite UI for jQuery ReactJS Files -->
+    <script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+    <script src="../../data-files/last-month-run-km.js"></script>
+    <script src="../../data-files/running-speed.js"></script>
+
+    <style>
+        ul {
+            list-style-type: none; 
+        }
+
+        #layout {
+            position: relative;
+        }        
+
+        .ig-layout-item {
+            padding: 5px;
+        }
+
+        .ig-layout-item > div {
+            position: absolute;
+            height: auto;
+            bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 5px;
+        }  
+
+        .box {
+            background-color: #fff;
+            border: 1px solid #888;
+            color: grey;
+        }
+
+        .box-title {
+            color:#fff;
+            background-color:#888;
+            font-size: 16px;
+            padding: 6px 0 10px 10px;
+        }
+
+        .box table td {
+            padding: 0;
+        }
+        
+        .box-body-big-text {
+            font-size: 60px;
+            margin-top: 15px;
+            text-align: center;
+            color: #f60;
+        }
+
+       @media all and (max-width: 910px) {
+            .box-title {
+                font-size: 14px;
+            }
+
+            .box-body-big-text {
+                font-size: 49px;
+                margin-top: 24px;
+            }
+        }
+
+        @media all and (max-width: 740px) {
+            .box-title {
+                font-size: 12px;
+            }
+            .box-body-big-text {
+                font-size: 38px;
+                margin-top: 34px;
+            }
+        }
+
+        @media all and (max-width: 570px) {
+            .box-title {
+                font-size: 10px;
+            }
+            .box-body-big-text {
+                font-size: 20px;
+                margin-top: 47px;
+            }
+        }
+
+        @media all and (max-width: 360px) {
+            .box-title {
+                font-size: 10px;
+            }
+            .box-body-big-text {
+                font-size: 17px;
+                margin-top: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <script type="text/babel">
+
+            let App = React.createClass({
+                
+                getConfig: function() {
+                    return {
+                        layout: {
+                            layoutMode: "grid",
+                            width: "100%",
+                            height: "500px",
+                            gridLayout: {
+                                cols: 3,
+                                rows: 3
+                            },
+                            items: [
+                                {
+                                    rowSpan: 2,
+                                    colSpan: 2,
+                                    colIndex: 0,
+                                    rowIndex: 0
+                                },
+                                {
+                                    rowSpan: 1,
+                                    colSpan: 1,
+                                    rowIndex: 0,
+                                    colIndex: 2
+                                },
+                                {
+                                    rowSpan: 1,
+                                    colSpan: 1,
+                                    rowIndex: 1,
+                                    colIndex: 2
+                                },
+                                {
+                                    rowSpan: 1,
+                                    colSpan: 3,
+                                    colIndex: 0,
+                                    rowIndex: 2
+                                }
+                            ]
+                        },
+                        speedChart: {
+                            width: "100%",
+                            height: "283px",
+                            dataSource: runningSpeedData,
+                            axes: [
+                                {
+                                    name: "kmAxis",
+                                    type: "categoryX",
+                                    label: "km"
+                                },
+                                {
+                                    name: "averageSpeedAxis",
+                                    type: "numericY",
+                                    minimumValue: 8,
+                                    maximumValue: 15,
+                                    title: "$$(speed_km_h)",
+                                }
+                            ],
+                            series: [
+                                {
+                                    name: "speed",
+                                    type: "spline",
+                                    title: "speed",
+                                    xAxis: "kmAxis",
+                                    yAxis: "averageSpeedAxis",
+                                    valueMemberPath: "speedPerHour",
+                                    isTransitionInEnabled: true,
+                                    isHighlightingEnabled: true,
+                                    brush: "#f60",
+                                    thickness: 3
+                                }
+                            ]
+                        },
+                        totalKmChart: {
+                            width: "100%",
+                            height: "117px",
+                            dataSource: lastMonthKmRun,
+                            outlines: ["rgba(0,0,0,0)"],
+                            axes: [{
+                                name: "monthDayAxis",
+                                type: "categoryX",
+                                label: "monthDay",
+                                interval: 1
+                            },
+                            {
+                                name: "kmRunAxis",
+                                type: "numericY",
+                                title: "$$(km)"
+                            }],
+                            series: [{
+                                name: "lastMonth",
+                                type: "column",
+                                isHighlightingEnabled: true,
+                                isTransitionInEnabled: true,
+                                xAxis: "monthDayAxis",
+                                yAxis: "kmRunAxis",
+                                valueMemberPath: "kmRun",
+                                brush: "#f60",
+                                thickness: 0,
+                                radius: 0
+                            }]
+                        }
+                    };
+                },
+
+                render: function() {
+                    return (
+                        <div id="layout-wrapper">
+                            <IgLayoutManager id="layout" options={this.getConfig().layout}>
+                                <div>
+                                    <div class="box">
+                                        <div class="box-title">$$(last_run_speed)</div>
+                                        <IgDataChart id="speedLineChart" class="chartElement" options={this.getConfig().speedChart} />
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="box">
+                                        <div class="box-title">$$(total_distance_last_week)</div>
+                                        <div class="box-body-big-text">$$(49_km)</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="box">
+                                        <div class="box-title">$$(total_cal_last_week)</div>
+                                        <div class="box-body-big-text">$$(3675_cal)</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="box">
+                                        <div class="box-title">$$(total_distance_last_month)</div>
+                                        <IgDataChart id="totalKmBarChart" class="chartElement" options={this.getConfig().totalKmChart} />
+                                    </div>
+                                </div>
+                            </IgLayoutManager>
+                        </div>
+                    ); 
+                }
+            });
+
+
+            ReactDOM.render(
+                <App />,
+                document.getElementById('app')
+            );
+        </script>
+    </div>
+</body>
+</html>
+    

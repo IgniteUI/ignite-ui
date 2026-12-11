@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Commercials</Title>
+    <Description>
+      You can set a property in the jQuery video player to make the advertisements appear every time the end user replays the video. The sample demonstrates both how the inserted advertisements are played and how to set the property to a desired value.
+
+      Note: When running this sample on a mobile device, the default device video player controls are rendered, unless the Modernizr JavaScript library is undefined. If for some reason you don't have the Modernizr library available on your page, the igVideoPlayer control is rendered, which in some cases may have fewer touch capabilities than the default device video player. That's why this sample uses the Modernizr library and in mobile contexts the igVideoPlayer falls back to the default device video player.
+    </Description>
+    <ShortDescription>This sample demonstrates how to insert video advertisements into video playback in the jQuery video player, and how to specify the times to play the advertisements.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>コマーシャル</Title>
+    <Description>
+      jQuery ビデオ プレーヤーのプロパティを設定してユーザーがビデオを再生するたびに広告を表示できます。以下のサンプルは広告を挿入する方法やプロパティ値を設定する方法を紹介します。
+      注: このサンプルをモバイル デバイスで実行する場合、Modernizr JavaScript ライブラリが未定義である以外、デフォルトのデバイス ビデオ プレーヤー コントロールを描画します。Modernizr ライブラリがページで利用できない場合、igVideoPlayer コントロールを描画します。この場合、デフォルト デバイス ビデオ プレーヤーよりタッチ機能が少ない場合があります。そのため、このサンプルでは Modernizr ライブラリを使用し、モバイル デバイスでは igVideoPlayer ではなくデフォルト デバイス ビデオ プレーヤーを使用します。
+    </Description>
+    <ShortDescription>このサンプルは、jQuery ビデオ プレーヤーのビデオ再生時にビデオ広告を挿入する方法、更に広告の再生時間を指定する方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>Remote</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/video-player/commercials-support.html</OSSSampleUrl>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>Advertisements</Tags>
+  <ApiLinks>
+    <ApiLink Text="commercials" LinkUrl="ui.igvideoplayer#options:commercials" />    
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Chart Elements</Title>
+    <ShortDescription>
+      This sample demonstrates various elements that are available in the igDataChart control. Chart elements such as axis, labels, grid lines, grid stripes, zoom bars, series, trend lines, indicators and crosshairs are all available to enhance the control's presentation. 
+    </ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>チャートの要素</Title>
+    <ShortDescription>
+      このサンプルでは、igDataChart コントロールのさまざまな要素を紹介します。軸、ラベル、グリッド線、ストライプ、ズームバー、シリーズ、トレンドライン、インジケーター、十字線などのチャート要素をコントロールに使用し、高度なデータ視覚化を実現します。
+    </ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="axes.labelVisibility" LinkUrl="ui.igDataChart#options:axes.labelVisibility" />
+    <ApiLink Text="series.legendItemVisibility" LinkUrl="ui.igDataChart#options:series.legendItemVisibility" />
+    <ApiLink Text="styleUpdated" LinkUrl="ui.igDataChart#methods:styleUpdated" />
+  </ApiLinks>
+</Sample>

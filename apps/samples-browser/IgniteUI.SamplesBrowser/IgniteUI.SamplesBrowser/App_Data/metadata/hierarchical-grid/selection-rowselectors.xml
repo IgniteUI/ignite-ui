@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+	<LocalizedContent Language="en">
+		<Title>Selection</Title>
+		<ShortDescription>
+			<![CDATA[
+        This sample demonstrates both Selection and Row Selectors features of the igHierarchicalGrid.
+        ]]>
+		</ShortDescription>
+		<Description>
+			<![CDATA[
+				Selection operates in two distinct modes: cell and row. Cell mode allows you to select individual cells. Row mode allows you to select individual rows. Each of the two modes can be configure in either single or multiple selection by setting the multipleSelection to true.<br/>
+				The Row Selectors feature provides the user with the functionality to select cell(s), or entire row(s) by clicking the row selector column placed on the left of the first column of the grid. In addition to that, the widget provides row numbering functionality and checkboxes for row selection.<br/>
+        Use the grids above to experience Row Selectors feature in different configurations.<br/>
+        Note: By default Row Selectors depends on the Selection feature and will throw an error when the Selection feature is not defined.
+        ]]>
+		</Description>
+		<HelpTopics>
+			<HelpTopic Title="Feature Inheritance (igHierarchicalGrid)" TopicName="ighierarchicalgrid-feature-inheritance"/>
+			<HelpTopic Title="Selection Overview (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-selection-overview"/>
+			<HelpTopic Title="Enabling Selection (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-features-selection-enabling-ighierarchical-grid-selection"/>
+			<HelpTopic Title="Selecting and Deselecting Rows and Cells Programmatically (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-selecting-and-deselecting-rows-and-cell-programmatically-in-ighierarchicalgrid"/>
+			<HelpTopic Title="Enabling Row Selectors (igHierarchicalGrid)" TopicName="ighierarchicalgrid-enabling-rowselectors"/>
+			<HelpTopic Title="Configuring Row Selectors (igHieararchicalGrid)" TopicName="ighierarchicalgrid-configuring-rowselectors"/>
+		</HelpTopics>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Title>選択</Title>
+		<ShortDescription>
+			<![CDATA[
+        このサンプルでは、igHierarchicalGrid の選択および行セレクター機能を紹介します。
+        ]]>
+		</ShortDescription>
+		<Description>
+			<![CDATA[
+				選択にはセルと行の 2 つのモードがあります。セル モードでは特定のセルを選択できます。行モードでは特定の行を選択できます。2 つのモードを単一選択または複数選択に設定できます。multipleSelection を true に設定すると、複数選択が有効になります。<br/>
+				行セレクター機能は、グリッドの最初の列の左側に配置された行セレクター列をクリックすることで、セルまたは行全体を選択する機能をユーザーに提供します。さらに、そのウィジェットは行の番号付け機能や行を選択するためのチェックボックスを備えています。<br/>
+        以上のグリッドは、行セレクター機能の複数の構成を使用します。<br/>
+        注: 行セレクターは選択機能の依存関係があり、選択機能が定義されていない場合にエラーを発生します。
+        ]]>
+		</Description>
+		<HelpTopics>
+			<HelpTopic Title="機能の継承 (igHierarchicalGrid)" TopicName="ighierarchicalgrid-feature-inheritance"/>
+			<HelpTopic Title="選択の概要 (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-selection-overview"/>
+			<HelpTopic Title="選択の有効化 (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-features-selection-enabling-ighierarchical-grid-selection"/>
+			<HelpTopic Title="行とセルのプログラムによる選択および選択解除 (igHierarchicalGrid)" TopicName="jquery-ighierarchical-grid-selecting-and-deselecting-rows-and-cell-programmatically-in-ighierarchicalgrid"/>
+			<HelpTopic Title="行セレクターの有効化 (igHierarchicalGrid)" TopicName="ighierarchicalgrid-enabling-rowselectors"/>
+			<HelpTopic Title="行セレクターの構成 (igHierarchicalGrid)" TopicName="ighierarchicalgrid-configuring-rowselectors"/>
+		</HelpTopics>
+	</LocalizedContent>
+	<ServerRuntime>File</ServerRuntime>
+	<Status></Status>
+	<MinSampleSize>PhoneLandscape</MinSampleSize>
+	<ApiLinks>
+		<ApiLink Text="ui.igGridSelection" LinkUrl="ui.igGridSelection_hg" />
+		<ApiLink Text="ui.igGridRowSelectors" LinkUrl="ui.igGridRowSelectors_hg" />
+	</ApiLinks>
+	<Tags>Selection,Row Selectors</Tags>
+</Sample>

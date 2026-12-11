@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - JSRender Integration</title>
+	
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/lib/jsrender/jsrender.js"></script>
+	
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	
+	<style type="text/css">
+		body {
+			font-size: 0.7em;
+			font-family: Verdana;
+		}
+	</style>
+	
+	<script type="text/javascript">
+		var sourceData = {
+			"Products":
+				[{"ProductID":1,"UnitsInStock":385,"ProductDescription":"hcupquwaf oh","UnitPrice":358.74353459046387,"DateAdded":"2004-06-20T20:18:20.469"},{"ProductID":2,"UnitsInStock":602,"ProductDescription":"eliyoqfqfei","UnitPrice":140.2894189303226,"DateAdded":"2000-02-21T22:56:16.331"},{"ProductID":3,"UnitsInStock":608,"ProductDescription":"vduejuievck","UnitPrice":567.43131092164253,"DateAdded":"2002-04-21T09:06:07.142"},{"ProductID":4,"UnitsInStock":402,"ProductDescription":"kdargy","UnitPrice":785.99307722691128,"DateAdded":"2001-03-27T03:57:27.373"},{"ProductID":5,"UnitsInStock":338,"ProductDescription":"wdilltsp","UnitPrice":157.42114473014192,"DateAdded":"2006-02-28T21:22:04.059"},{"ProductID":6,"UnitsInStock":163,"ProductDescription":"je uflu","UnitPrice":178.17069924351324,"DateAdded":"1996-10-24T06:51:53.93"},{"ProductID":7,"UnitsInStock":754,"ProductDescription":"stda","UnitPrice":641.50092314998665,"DateAdded":"1999-11-19T06:10:35.984"},{"ProductID":8,"UnitsInStock":876,"ProductDescription":"s","UnitPrice":482.6490187471029,"DateAdded":"2003-09-08T02:56:00.786"},{"ProductID":9,"UnitsInStock":487,"ProductDescription":"ysiirxhq","UnitPrice":328.64968214586827,"DateAdded":"2008-05-01T16:32:56.484"},{"ProductID":10,"UnitsInStock":772,"ProductDescription":"qksgodmcxpr","UnitPrice":317.77626896173524,"DateAdded":"2005-07-02T15:09:35.235"},{"ProductID":11,"UnitsInStock":91,"ProductDescription":"gqja","UnitPrice":835.35262608684252,"DateAdded":"2005-11-24T15:27:24.869"},{"ProductID":12,"UnitsInStock":373,"ProductDescription":"mcklekokvje","UnitPrice":950.05332536532228,"DateAdded":"2008-02-05T17:34:32.33"},{"ProductID":13,"UnitsInStock":128,"ProductDescription":"chahri aqo","UnitPrice":605.33572342495233,"DateAdded":"1995-09-20T06:30:08.226"},{"ProductID":14,"UnitsInStock":974,"ProductDescription":"uxchofdcqhr","UnitPrice":337.816288386386,"DateAdded":"1997-08-30T04:46:57.619"},{"ProductID":15,"UnitsInStock":831,"ProductDescription":"lckdwfstjqll","UnitPrice":61.901600594586505,"DateAdded":"2006-08-02T06:17:53.35"},{"ProductID":16,"UnitsInStock":880,"ProductDescription":"ipmalbpf","UnitPrice":880.33023331329707,"DateAdded":"2004-02-27T11:14:01.404"},{"ProductID":17,"UnitsInStock":6,"ProductDescription":"soieecdl","UnitPrice":160.88354595046656,"DateAdded":"2008-05-25T03:48:18.866"},{"ProductID":18,"UnitsInStock":66,"ProductDescription":"bdspctbi","UnitPrice":795.78518252623508,"DateAdded":"2005-11-25T01:02:03.414"},{"ProductID":19,"UnitsInStock":349,"ProductDescription":"ptkjmdggf","UnitPrice":84.841480518151769,"DateAdded":"1995-06-09T15:01:27.879"},{"ProductID":20,"UnitsInStock":777,"ProductDescription":"ggwo","UnitPrice":415.5868116838796,"DateAdded":"2001-06-18T21:56:49.773"},{"ProductID":21,"UnitsInStock":483,"ProductDescription":"wxghycb","UnitPrice":508.51840409846903,"DateAdded":"2004-06-29T23:02:58.962"},{"ProductID":22,"UnitsInStock":852,"ProductDescription":"f","UnitPrice":650.31641984838825,"DateAdded":"2003-02-26T16:52:38.362"},{"ProductID":23,"UnitsInStock":416,"ProductDescription":"txypsi cy","UnitPrice":342.97733863022984,"DateAdded":"2007-10-14T15:15:36.628"},{"ProductID":24,"UnitsInStock":495,"ProductDescription":"tig","UnitPrice":866.8202496444901,"DateAdded":"1997-05-06T20:02:33.214"},{"ProductID":25,"UnitsInStock":761,"ProductDescription":"damadtpf m","UnitPrice":654.98906031948934,"DateAdded":"2006-01-19T14:21:57.221"},{"ProductID":26,"UnitsInStock":863,"ProductDescription":"ukk","UnitPrice":862.21862438238156,"DateAdded":"2006-11-06T01:41:06.098"},{"ProductID":27,"UnitsInStock":511,"ProductDescription":"dipgohvlrjlt","UnitPrice":585.70867198785231,"DateAdded":"2002-11-12T04:10:18.261"},{"ProductID":28,"UnitsInStock":703,"ProductDescription":"xkystc","UnitPrice":452.14767356037521,"DateAdded":"2005-04-24T17:39:35.172"},{"ProductID":29,"UnitsInStock":116,"ProductDescription":"xywv ifw","UnitPrice":994.3622103866013,"DateAdded":"2005-06-25T02:39:40.516"},{"ProductID":30,"UnitsInStock":885,"ProductDescription":"nktsgcdxgr","UnitPrice":110.15233961406739,"DateAdded":"1995-06-12T00:47:07.053"},{"ProductID":31,"UnitsInStock":515,"ProductDescription":"uscaw","UnitPrice":952.30408057212094,"DateAdded":"1997-06-10T22:53:42.068"},{"ProductID":32,"UnitsInStock":982,"ProductDescription":"vnvjc","UnitPrice":533.84466866675984,"DateAdded":"2005-04-29T20:47:25.994"},{"ProductID":33,"UnitsInStock":531,"ProductDescription":"n","UnitPrice":165.96344307342707,"DateAdded":"2008-06-28T06:21:45.868"},{"ProductID":34,"UnitsInStock":518,"ProductDescription":" uhmdievwhon","UnitPrice":488.20615442851846,"DateAdded":"2006-03-11T06:00:20.357"},{"ProductID":35,"UnitsInStock":952,"ProductDescription":"xonawejr j","UnitPrice":587.99506844393682,"DateAdded":"1997-09-30T03:38:00.797"},{"ProductID":36,"UnitsInStock":107,"ProductDescription":"imgtce","UnitPrice":584.4598582873399,"DateAdded":"2001-05-18T13:07:26.164"},{"ProductID":37,"UnitsInStock":1,"ProductDescription":"d qntnax","UnitPrice":578.63076756644557,"DateAdded":"1998-05-17T18:12:00.144"},{"ProductID":38,"UnitsInStock":613,"ProductDescription":"hkaujol","UnitPrice":742.57109255649664,"DateAdded":"2006-06-30T06:32:57.816"},{"ProductID":39,"UnitsInStock":47,"ProductDescription":"jybfrpsemo","UnitPrice":945.66090355890844,"DateAdded":"2008-10-25T18:59:53.989"},{"ProductID":40,"UnitsInStock":888,"ProductDescription":"vxkipov","UnitPrice":871.36453896358819,"DateAdded":"2006-10-25T23:37:41.51"},{"ProductID":41,"UnitsInStock":182,"ProductDescription":"rhtyxfvbffn","UnitPrice":709.7318902191389,"DateAdded":"1999-09-05T00:26:03.969"},{"ProductID":42,"UnitsInStock":352,"ProductDescription":"u bx","UnitPrice":382.14106829005345,"DateAdded":"2002-10-12T09:17:07.452"},{"ProductID":43,"UnitsInStock":178,"ProductDescription":"mq i","UnitPrice":121.20838888045792,"DateAdded":"2001-08-15T05:47:07.403"},{"ProductID":44,"UnitsInStock":874,"ProductDescription":"ewjygxe","UnitPrice":574.95679174315035,"DateAdded":"2000-03-14T17:19:38.518"},{"ProductID":45,"UnitsInStock":86,"ProductDescription":"pghec hsvs","UnitPrice":833.38180269737813,"DateAdded":"2006-12-23T00:39:37.253"},{"ProductID":46,"UnitsInStock":335,"ProductDescription":"aggwwsq","UnitPrice":387.82904361739247,"DateAdded":"2005-10-13T13:10:20.442"},{"ProductID":47,"UnitsInStock":362,"ProductDescription":"wj wumogrn","UnitPrice":970.15589334543608,"DateAdded":"1998-03-09T04:23:19.235"},{"ProductID":48,"UnitsInStock":470,"ProductDescription":"htq tibajfq","UnitPrice":937.73001382953021,"DateAdded":"2005-02-14T22:57:09.185"},{"ProductID":49,"UnitsInStock":458,"ProductDescription":"cfnxj","UnitPrice":244.55325642812684,"DateAdded":"2004-07-17T07:38:23.842"},{"ProductID":50,"UnitsInStock":301,"ProductDescription":"afemp bau n","UnitPrice":938.9382297820124,"DateAdded":"2009-10-30T17:42:54.848"},{"ProductID":51,"UnitsInStock":365,"ProductDescription":"yruysfvvcxnh","UnitPrice":395.47981107397,"DateAdded":"1998-10-19T02:20:00.335"},{"ProductID":52,"UnitsInStock":57,"ProductDescription":"rluymcok","UnitPrice":413.24773124104723,"DateAdded":"1997-07-25T04:58:33.564"},{"ProductID":53,"UnitsInStock":607,"ProductDescription":"qw","UnitPrice":408.55828458841808,"DateAdded":"1997-05-07T12:55:49.725"},{"ProductID":54,"UnitsInStock":874,"ProductDescription":"xrjqmpdi","UnitPrice":74.9114365665761,"DateAdded":"2003-04-22T13:07:55.224"},{"ProductID":55,"UnitsInStock":69,"ProductDescription":"qtsiukdij","UnitPrice":862.0117510957698,"DateAdded":"1996-05-22T02:38:20.031"},{"ProductID":56,"UnitsInStock":385,"ProductDescription":"opsefnj","UnitPrice":439.46405846600612,"DateAdded":"2006-07-22T01:31:59.328"},{"ProductID":57,"UnitsInStock":294,"ProductDescription":"eayeu","UnitPrice":154.58256944761732,"DateAdded":"1995-12-06T15:23:28.195"},{"ProductID":58,"UnitsInStock":51,"ProductDescription":"rltig","UnitPrice":79.517301209046181,"DateAdded":"2009-07-07T10:34:15.913"},{"ProductID":59,"UnitsInStock":987,"ProductDescription":"ebp bx","UnitPrice":983.08853431748616,"DateAdded":"2001-04-29T09:57:58.506"},{"ProductID":60,"UnitsInStock":185,"ProductDescription":" qfwmjctlyn","UnitPrice":261.04854478549612,"DateAdded":"2006-12-28T20:57:10.543"},{"ProductID":61,"UnitsInStock":43,"ProductDescription":"u","UnitPrice":112.33829060212631,"DateAdded":"2007-06-20T12:38:17.543"},{"ProductID":62,"UnitsInStock":385,"ProductDescription":"dnjxnerex e","UnitPrice":389.18836153540218,"DateAdded":"2009-07-17T17:32:06.55"}],
+			"Metadata": {}
+		}
+		var movies = [ { sname: "The Red Violin", releaseYear: new Date(1998), director: "François Girard", firstMovie: true, price: 1203.3, languages: [ { name: "English" }, { name: "French" } ] }, { sname: "Eyes Wide Shut", releaseYear: new Date(1999), director: "Stanley Kubrick", firstMovie: false, price: 213.4, languages: [ { name: "French" }, { name: "Mandarin" }, { name: "Spanish" } ] }, { sname: "The Inheritance", releaseYear: new Date(1976), director: "Mauro Bolognini", firstMovie: false, price: 123, languages: [ { name: "Bulgarian" }, { name: "Romanian" }, { name: "Belgian" } ] } ];
+	</script>
+	
+	<script type="text/javascript">
+		var rowTmpl = ""; window.dateAfter = new Date(2001, 1, 1, 0, 0, 0, 0); 
+	
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igGrid.Filtering.RowSelectors.Selection',
+			ready: function () {
+				var columnObj = [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "48px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "108px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "138px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "138px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "123px" }
+				];
+				rowTmpl = getRowTmpl(columnObj);
+				var tmpl = rowTmpl.split(/(<tr>|<\/td>)/);
+				$.each(tmpl, function () {
+					$("#tmpl").append($("<div></div>").text(this));
+				});
+				
+				$.templates({
+					gridTemplate: {
+						markup: rowTmpl
+					}
+				});
+				
+				$.views.helpers({
+					toDate: function (val) {
+						return new Date(val);
+					}
+				});
+				
+				$("#grid1").igGrid({
+					width: "600px",
+					height: "300px",
+					rowTemplate: rowTmpl,
+					autoGenerateColumns: false,
+					columns: $.extend([], columnObj),
+					features: [
+						{ name: "Filtering", type: "local", mode: "advanced" },
+						{ name: "RowSelectors" },
+						{ name: "Selection" }
+					],
+					dataSource: sourceData,
+					dataSourceType: 'json',
+					primaryKey: "ProductID",
+					responseDataKey: "Products",
+					templatingEngine: "jsrender"
+					//templatingEngine: "default"
+				});
+				
+				$("#tmplTable").children().eq(0).html($.render.gridTemplate(sourceData.Products));
+
+				function getRowTmpl(cols) {
+					var tmpl = "<tr>";
+					$.each(cols, function () {
+						if (this.dataType !== "date") {
+							tmpl += "<td><span style='color:#" +
+								((1 << 24) * Math.random() | 0).toString(16) + ";'>" +
+								"{{>" + this.key + "}}" + 
+								"</span></td>";
+						} else {
+							tmpl += "<td><span style='color:{{if ~toDate(DateAdded) > ~toDate('2001-01-01T00:00:00.000')}}blue{{else}}red{{/if}};'>" +
+								"{{>" + this.key + "}}" + 
+								"</span></td>";
+						}
+					});
+					tmpl += "</tr>";
+					return tmpl;
+				}
+			
+				var forTmpl = "<tr><td>{{for languages}}<div>{{:name}}</div>{{/for}}</td><td>{{>sname}}</td><td>{{>releaseYear}}</td>";
+				
+				$.templates({
+					forTemplate: {
+						markup: forTmpl
+					}
+				});
+				
+				$("#grid2").igGrid({
+					width: "600px",
+					height: "300px",
+					rowTemplate: forTmpl,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Languages", key: "languages", dataType: "string" },
+						{ headerText: "Name", key: "sname", dataType: "string" },
+					],
+					dataSource: movies,
+					dataSourceType: 'json',
+					templatingEngine: "jsrender",
+					localSchemaTransform: false
+					//templatingEngine: "default"
+				});
+				
+				$("#tmplTable2").children().eq(0).html($.render.forTemplate(movies));
+			}
+		});
+	</script>
+</head>
+<body>
+	<div style="margin-bottom: 30px">
+		<span style="font-weight: bold;">Generated Template:</span>
+		<span id="tmpl"></span>
+		<div>
+			<div style="width: 50%; float: left;">
+				<p>Grid using jsRender</p>
+				<table id="grid1"></table>
+			</div>
+			<div style="width: 50%; float: left;">
+				<p>Original</p>
+				<div style="height: 300px; overflow: auto;">
+					<table id="tmplTable" style="table-layout: fixed;">
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<div style="clear: both;"/>
+			<div style="width: 50%; float: left;">
+				<p>Grid using jsRender's FOR</p>
+				<table id="grid2"></table>
+			</div>
+			<div style="width: 50%; float: left;">
+				<p>Original</p>
+				<div style="height: 300px; overflow: auto;">
+					<table id="tmplTable2" style="table-layout: fixed;">
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>

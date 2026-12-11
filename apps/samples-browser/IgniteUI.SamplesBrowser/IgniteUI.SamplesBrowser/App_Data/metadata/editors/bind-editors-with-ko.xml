@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>KnockoutJS Binding</Title>
+    <Description>
+       <![CDATA[
+      <b>Note: </b>The Knockout extensions do not work with the ASP.NET MVC Helpers.<br/>      
+      This sample demonstrates how to instantiate and bind Ignite UI for jQuery editor controls to data using KnockoutJS data bindings.
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Knockout Support" TopicName="configuring-knockout-support-(editors)" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>KnockoutJS のバインド</Title>
+    <Description>
+      <![CDATA[
+      <b>注: </b>Knockout 拡張機能は ASP.NET MVC ヘルパーとは動作しません。<br/>
+      このサンプルでは、KnockoutJS データ バインディングを使用して IgniteUI エディター コントロールをインスタンス化し、データにバインドする方法を紹介します。
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Knockout サポートの構成" TopicName="configuring-knockout-support-(editors)" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/bind-editors-with-ko.html</OSSSampleUrl>
+  <Tags>Knockout</Tags>
+</Sample>

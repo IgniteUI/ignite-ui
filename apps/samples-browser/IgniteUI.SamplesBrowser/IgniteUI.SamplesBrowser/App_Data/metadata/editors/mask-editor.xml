@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Data Mode Settings</Title>
+    <Description></Description>
+<ShortDescription>This sample demonstrates the difference between the supported values of the dataMode option.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="API" TopicName="igtexteditor-jquery-api" />
+      <HelpTopic Title="Validation" TopicName="configuring-asp.net-mvc-validation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>マスク エディター</Title>
+    <Description></Description>
+<ShortDescription>このサンプルは、dataMode オプションでサポートされている各値の違いを紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="API" TopicName="igtexteditor-jquery-api" />
+      <HelpTopic Title="検証" TopicName="configuring-asp.net-mvc-validation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/mask-editor.html</OSSSampleUrl>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igMaskEditor" LinkUrl="ui.igmaskeditor" />
+    <ApiLink Text="inputMask" LinkUrl="ui.igmaskeditor#options:inputMask" />
+    <ApiLink Text="dataMode" LinkUrl="ui.igmaskeditor#options:dataMode" />
+  </ApiLinks>
+</Sample>

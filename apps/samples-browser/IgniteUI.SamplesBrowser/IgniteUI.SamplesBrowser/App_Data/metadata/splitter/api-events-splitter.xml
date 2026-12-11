@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Splitter API and Events</Title>
+    <Description>This sample demonstrates how to handle events in the Splitter control and API usage.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Handling Events" TopicName="igsplitter-handling-events"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>スプリッター API およびイベント</Title>
+    <Description>このサンプルでは、スプリッター コントロールのイベントを処理する方法を紹介し、API を使用する方法を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="イベントの処理" TopicName="igsplitter-handling-events"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/splitter/api-events-splitter.html</OSSSampleUrl>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>API,Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="collapseAt" LinkUrl="ui.igsplitter#methods:collapseAt" />
+    <ApiLink Text="expandAt" LinkUrl="ui.igsplitter#methods:expandAt" />
+    <ApiLink Text="firstPanel" LinkUrl="ui.igsplitter#methods:firstPanel" />
+    <ApiLink Text="secondPanel" LinkUrl="ui.igsplitter#methods:secondPanel" />
+    <ApiLink Text="setFirstPanelSize" LinkUrl="ui.igsplitter#methods:setFirstPanelSize" />
+    <ApiLink Text="setSecondPanelSize" LinkUrl="ui.igsplitter#methods:setSecondPanelSize" />
+    <ApiLink Text="resizeStarted" LinkUrl="ui.igsplitter#events:resizeStarted" />
+    <ApiLink Text="resizing" LinkUrl="ui.igsplitter#events:resizing" />
+    <ApiLink Text="resizeEnded" LinkUrl="ui.igsplitter#events:resizeEnded" />
+    <ApiLink Text="collapsed" LinkUrl="ui.igsplitter#events:collapsed" />
+    <ApiLink Text="expanded" LinkUrl="ui.igsplitter#events:expanded" />
+  </ApiLinks>
+</Sample>
+

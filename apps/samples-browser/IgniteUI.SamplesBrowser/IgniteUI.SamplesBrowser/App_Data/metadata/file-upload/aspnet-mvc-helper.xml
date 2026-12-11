@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description>Note: For demonstration purposes, uploaded files must be smaller than 1 MB; however, the control can be used with any file size supported by the server/client (usually up to 2GB). Any files you upload on this page are not retained on our servers.</Description>
+    <ShortDescription>This is a basic example of instantiating the file upload using the ASP.NET MVC helper.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="UploadModel Class Members" TopicName="infragistics.web.mvc~infragistics.web.mvc.uploadmodel_members"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description>注: サンプルのため、アップロードしたファイルは 1 MB 未満にする必要があります。ただし、コントロールはサーバー/クライアントにサポートされるファイル サイズ (2GB 以下) と使用できます。このページにアップロードしたファイルは弊社のサーバーには保持されません。</Description>
+    <ShortDescription>このサンプルでは、ASP.NET MVC ヘルパーを使用してファイル アップロードをインスタンス化する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="UploadModel クラス メンバー" TopicName="infragistics.web.mvc~infragistics.web.mvc.uploadmodel_members"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

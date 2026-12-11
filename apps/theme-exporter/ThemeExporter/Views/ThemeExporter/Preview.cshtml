@@ -1,0 +1,33 @@
+@model PreviewModel
+@{
+    // The customized theme previewed: the variables are posted into the frame (theme/widgets compiles them), and carried
+    // for the downloads and back to customizing.
+    ViewData["Title"] = Strings.PreviewPageTitle;
+}
+<div class="bs-docs-container" id="previewPage">
+    <h1 class="pageTitle">@Strings.HeaderPreview</h1>
+
+    <form id="themeForm" method="post" action="@Url.Content("~/theme/customize")">
+        <input type="hidden" name="theme" value="@Model.Theme" />
+        <input type="hidden" name="lessContent" value="@Model.LessContent" />
+        <input type="hidden" name="originalContent" value="@Model.OriginalContent" />
+        <input type="hidden" name="kind" value="" />
+        <div id="row">
+            <div class="costumeTheme-btn-section">
+                <div class="clearfix costumeTheme-holder">
+                    <button id="continueCustomizeButton" type="button" data-post="theme/customize">@Strings.ContinueCustomizeButton</button>
+                    <partial name="_VariablesDownloadMenu" model="@("downloadPrecompiledButton")" />
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <form id="previewForm" method="post" action="@Url.Content("~/theme/widgets")" target="previewFrame">
+        <input type="hidden" name="theme" value="@Model.Theme" />
+        <input type="hidden" name="lessContent" value="@Model.LessContent" />
+    </form>
+
+    <div id="widgetContainer" class="preview-loading" style="background: url('@Url.Content("~/Content/loader-large.gif")') no-repeat center 40px">
+        <iframe id="iframeContainer" name="previewFrame" class="preview-frame" scrolling="no" title="@Strings.HeaderPreview"></iframe>
+    </div>
+</div>

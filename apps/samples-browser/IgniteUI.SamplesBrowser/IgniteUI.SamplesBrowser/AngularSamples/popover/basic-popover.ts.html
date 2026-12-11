@@ -1,0 +1,85 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgPopoverComponent } from 'igniteui-angular-wrappers';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+declare var mapHelper;
+
+@Component({
+selector: 'my-app',
+template: `<h4>$$(social_networks)</h4>
+<ig-popover id="IGlogoTooltip" widgetId="IGlogoTooltip" [options]="popoverOptions1">
+    <img id="IGlogo" src='../../images/samples/popover/IGLogo.jpg' />
+</ig-popover>
+<br />
+<br />
+<h4>$$(map_helper)</h4>
+<br />
+<ig-popover widgetId="popoverTooltip" id="popoverTooltip" [options]="popoverOptions2">
+    <input class="mapsInput" title="Sofia, Bulgaria" value="Sofia, Bulgaria" />
+    <br />
+    <input class="mapsInput" title="Cranbury, USA" value="Cranbury, USA" />
+    <br />
+    <input class="mapsInput" title="Montevideo, Uruguay" value="Montevideo, Uruguay" />
+    <br />
+    <input class="mapsInput" title="Southbank, Australia" value="Southbank, Australia" />
+    <br />
+    <input class="mapsInput" title="Tokyo, Japan" value="Tokyo, Japan" />
+    <br />
+    <input class="mapsInput" title="Uxbridge, United Kingdom" value="Uxbridge, United Kingdom" />
+    <br />
+</ig-popover>`
+})
+export class AppComponent {
+    private popoverOptions1: IgPopover;
+    private popoverOptions2: IgPopover;
+    constructor() {
+        this.popoverOptions1 = {
+            direction: "right",
+            position: "start",
+            closeOnBlur: false,
+            animationDuration: 150,
+            maxHeight: null,
+            maxWidth: null,
+			selectors: "#IGlogo",
+			contentTemplate: function () {
+				return jQuery('#contactUs-template').html()
+			},
+            headerTemplate: {
+                closeButton: true,
+                title: "$$(social_title)"
+            },
+            showOn: "click"
+        }
+        this.popoverOptions2 = {
+            direction: "right",
+            position: "start",
+            headerTemplate: {
+                closeButton: true,
+                title: '$$(map_helper_title)'
+            },
+            closeOnBlur: false,
+            animationDuration: 0,
+            maxHeight: null,
+            maxWidth: 250,
+            contentTemplate: function () {
+                var location = $(this)[0].value ? $(this)[0].value : "Cranbury, USA";
+                var imgTemplate = "<img class='map' alt='${value}' src='https://dev.virtualearth.net/REST/V1/Imagery/Map/AerialWithLabels/${value}?mapSize=250,250&format=jpeg&key=${bingKey}'>";
+                var data = [{ value: location, bingKey: mapHelper.bingData() }];
+                return $.ig.tmpl(imgTemplate, data);
+			},
+            selectors: "[title]",
+            showOn: "focus"
+        }
+	}
+}
+
+@NgModule({
+    imports: [BrowserModule],
+    declarations: [AppComponent, IgPopoverComponent],
+    bootstrap: [AppComponent]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

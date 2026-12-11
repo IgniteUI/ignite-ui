@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC Basic Usage</Title>
+    <Description>This example demonstrates using the ASP.NET MVC helper for the Tile Manager control.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igTileManager" TopicName="igtilemanager-adding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC の基本的な使用方法</Title>
+    <Description>このサンプルでは、タイル マネージャーの ASP.NET MVC ヘルパーを使用する方法を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igTileManager の追加" TopicName="igtilemanager-adding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style>
+        #grid_container
+        {
+            width: 100%;
+            max-width: 600px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <table id="grid"></table>
+
+    <script>
+        $(function () {
+                        
+            //Sample XML Data
+            var xmlDoc = '<People>' +
+                '<Person Name="Gustavo Achong">' +
+                    '<Details Age="42" Email="gachong@adventureworks.com" />' +
+                '</Person>' +
+                '<Person Name="Catherine Abel">' +
+                    '<Details Age="27" Email="cabel@adventureworks.com" />' +
+                '</Person>' +
+                '<Person Name="Kim Abercrombie">' +
+                    '<Details Age="33" Email="kabercrombie@adventureworks.com" />' +
+                '</Person>' +
+            '</People>';
+
+            //Binding to XML requires a schema to define data fields
+            var xmlSchema = new $.ig.DataSchema("xml",
+                { 
+                    //searchField serves as the base node(s) for the XPaths
+                    searchField: "//Person", 
+                    fields: [
+                        { name: "$$(Northwind_Employees_Name)", xpath: "./@Name" },
+                        { name: "$$(Northwind_Employees_Email)", xpath: "Details/@Email" },
+                        { name: "$$(Northwind_Employees_Age)", xpath: "Details/@Age" }
+                    ]
+                }
+            );
+
+            //This creates an Infragistics datasource from the XML 
+            //and the Schema which can be consumed by the grid.
+            var ds = new $.ig.DataSource({
+                type: "xml",
+                dataSource: xmlDoc,
+                schema: xmlSchema 
+            });
+
+            $("#grid").igGrid({
+                dataSource: ds //$.ig.DataSource defined above
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

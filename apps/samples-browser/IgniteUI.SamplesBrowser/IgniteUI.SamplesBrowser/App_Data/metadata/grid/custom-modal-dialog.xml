@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+	<LocalizedContent Language="en">
+		<Title>Custom Modal Dialog</Title>
+    <ShortDescription>
+      <![CDATA[
+        This sample demonstrates the ability to replace the grid’s default modal dialog with a custom modal dialog.
+    ]]>
+    </ShortDescription>
+    <Description>
+		<![CDATA[
+	    The custom modal dialog allows closing and applying the changes via either the on-screen Done and Cancel buttons or the keyboard Enter and ESC keys. The interaction with the grid is not blocked, and the end user can change the row in edit mode while the dialog is opened.
+    ]]>
+		</Description>
+	<HelpTopics>
+		<HelpTopic Title="Extending igGrid Modal Dialog" TopicName="extending-iggrid-modal-dialog"/>
+	</HelpTopics>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Title>カスタム モーダル ダイアログ</Title>
+    <ShortDescription>
+      <![CDATA[
+        サンプルは、グリッドのデフォルト モーダル ダイアログをカスタム モーダル ダイアログで置き換えます。
+    ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+	    カスタム モーダル ダイアログは、完了やキャンセル ボタン、あるいはキーボードの Enter と ESC キーでダイアログを閉じて変更を適用します。グリッドとのインタラクションがブロックされず、ダイアログが開いている間にユーザーは編集モードの行を変更できます。
+    ]]>
+    </Description>
+	<HelpTopics>
+		<HelpTopic Title="igGrid モーダル ダイアログの拡張" TopicName="extending-iggrid-modal-dialog"/>
+	</HelpTopics>
+	</LocalizedContent>
+	<ServerRuntime>File</ServerRuntime>
+	<Status>New</Status>
+	<MinSampleSize>PhoneLandscape</MinSampleSize>
+	<ApiLinks>
+		<ApiLink Text="ColumnMoving dialogWidget" LinkUrl="ui.igGridColumnMoving#options:dialogWidget" />
+		<ApiLink Text="Filtering dialogWidget" LinkUrl="ui.igGridFiltering#options:dialogWidget" />
+		<ApiLink Text="GroupBy dialogWidget" LinkUrl="ui.igGridGroupBy#options:dialogWidget" />
+		<ApiLink Text="Hiding dialogWidget" LinkUrl="ui.igGridHiding#options:dialogWidget" />
+		<ApiLink Text="Sorting dialogWidget" LinkUrl="ui.igGridSorting#options:dialogWidget" />
+		<ApiLink Text="Updating dialogWidget" LinkUrl="ui.igGridUpdating#options:dialogWidget" />
+	</ApiLinks>
+	<Tags>Custom Modal Dialog</Tags>
+</Sample>

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">scheduler/appointment-indicators</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Title>Appointment Indicators</Title>
+    <ShortDescription>
+      This sample demonstrates how to instantiate the igScheduler with appointment indicators.
+    </ShortDescription>
+    <Description>
+      When scheduler width is less than 768 pixels the appointment subjects are automatically replaced with square indicators, showing only colors of the associated resources.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
+      <HelpTopic Title="Configuring Appointments" TopicName="igscheduler-configure-appointments" />
+      <HelpTopic Title="Configure recurrence activity" TopicName="igscheduler-configure-recurrence" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>予定インジケーター</Title>
+    <ShortDescription>
+      このサンプルは、igScheduler を予定インジケーターとともに初期化する方法を紹介します。
+    </ShortDescription>
+    <Description>
+      スケジューラの幅が 768 ピクセルより小さい場合、予定の件名が自動的に関連リソースの色のみを表示する四角インジケーターに変換されます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
+      <HelpTopic Title="予定の構成" TopicName="igscheduler-configure-appointments" />
+      <HelpTopic Title="定期的なアクティビティの構成" TopicName="igscheduler-configure-recurrence" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+</Sample>

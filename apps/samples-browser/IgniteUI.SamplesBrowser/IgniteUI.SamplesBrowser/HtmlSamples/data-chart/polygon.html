@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Polygon Series</title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+
+    <div id="polygonChart"></div>
+
+    <script type="text/javascript">
+        (function () {
+            var roomData = [
+                { "Label": "", "Points": [[{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 7 }, { x: 7, y: 7 }, { x: 7, y: 10 }, { x: 0, y: 10 }], ] },
+                { "Label": "Master Bedroom", "Points": [[{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 4, y: 5 }, { x: 0, y: 5 }], ] },
+                { "Label": "Guest Bedroom", "Points": [[{ x: 2, y: 10 }, { x: 7, y: 10 }, { x: 7, y: 7 }, { x: 2, y: 7 }], ] },
+                { "Label": "Bath", "Points": [[{ x: 0, y: 10 }, { x: 2, y: 10 }, { x: 2, y: 7 }, { x: 0, y: 7 }], ] },
+                { "Label": "Kitchen", "Points": [[{ x: 6, y: 7 }, { x: 10, y: 7 }, { x: 10, y: 4 }, { x: 6, y: 4 }], ] },
+                { "Label": "Living Room", "Points": [[{ x: 6, y: 4 }, { x: 10, y: 4 }, { x: 10, y: 0 }, { x: 6, y: 0 }], ] },
+            ];
+
+            $("#polygonChart").igDataChart({
+                width: "98%",
+                height: "550px",
+                title: "$$(FloorPlanTitle)",
+                dataSource: roomData,
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
+                axes: [{
+                    name: "xAxis",
+                    type: "numericX",
+                }, {
+                    name: "yAxis",
+                    type: "numericY",
+                }],
+                series: [{
+                    name: "polygonSeries",
+                    type: "scatterPolygon",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    shapeMemberPath: "Points",
+                    outline: "white",
+                    markerTemplate: {
+                        render: function (renderInfo) {
+                            renderInfo.context.font = "16px serif";
+                            renderInfo.context.fillStyle = "white";
+                            renderInfo.context.textAlign = "center";
+                            renderInfo.context.fillText(renderInfo.data.item().Label, renderInfo.xPosition, renderInfo.yPosition);
+                        }
+                    }
+                }],
+            });
+        })();
+    </script>
+
+</body>
+</html>

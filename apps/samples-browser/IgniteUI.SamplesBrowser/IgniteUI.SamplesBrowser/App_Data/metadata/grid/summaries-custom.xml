@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Custom Summaries</Title>
+    <Description>
+        This sample demonstrates how to create custom summaries for the igGrid control. When defining a custom method (SummaryOperand with type Custom) you point the summary feature to a custom function to calculate the row summary. When the compactRenderMode option is set to false, the results from both the predefined and the custom methods are positioned in summary rows according to their sort order as defined by the Order property in the igGridSummaries' defaultSummaryMethods option.<br/>
+        The sample has two custom summary functions (countTrueValues, countFalseValues) each calculating the number of true or false values in a boolean column. Those summary functions are then used for the "Make Flag" column.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Enabling Column Summaries (igGrid)" TopicName="iggrid-enabling--column-summaries"/>
+      <HelpTopic Title="Configuring Column Summaries (igGrid)" TopicName="iggrid-configuring-column-summaries"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カスタム集計</Title>
+    <Description>
+      このサンプルでは、igGrid のカスタム集計を作成する方法を紹介します。カスタム メソッド (Custom タイプの SummaryOperand) を定義する場合、集計機能をカスタム機能へポイントして行集計を計算します。compactRenderMode が false に設定されている場合、両方の結果が定義され、カスタム メソッドは igGridSummaries defaultSummaryMethods の Order プロパティで定義された並べ替え順序に従って集計行に配置されます。<br/>
+      サンプルは 2 つのカスタム集計関数 (countTrueValues、countFalseValues) を含みます。ブール値列の true または false 値の数を計算します。その集計関数は「メーカー フラグ」列で使用されます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="列集計を有効にする" TopicName="iggrid-enabling--column-summaries"/>
+      <HelpTopic Title="列集計を構成する" TopicName="iggrid-configuring-column-summaries"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridSummaries" LinkUrl="ui.iggridsummaries" />
+  </ApiLinks>
+  <Tags>Summaries</Tags>
+</Sample>

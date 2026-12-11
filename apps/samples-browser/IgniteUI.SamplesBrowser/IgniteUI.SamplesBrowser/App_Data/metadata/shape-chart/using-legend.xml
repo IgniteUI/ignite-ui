@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample> 
+  <LocalizedContent Language="en">
+    <Title>Using Legend</Title>
+    <Description></Description>
+    <ShortDescription>This is a basic example showing the shape chart using a legend.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>凡例の使用</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルは、凡例を使用するシェープ チャートを表示します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

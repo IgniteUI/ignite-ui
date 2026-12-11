@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Header Icons</Title>
+    <Description></Description>
+    <ShortDescription>
+      This sample demonstrates you how to show igDialog icons.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Header and Footer" TopicName="igdialog-header-and-footer" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ヘッダー アイコン</Title>
+    <Description></Description>
+    <ShortDescription>
+      このサンプルでは、igDialog のアイコンを表示する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="ヘッダーとフッター" TopicName="igdialog-header-and-footer" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/dialog-window/icons.html</OSSSampleUrl>
+  <TOC>
+    <Sample>Icons</Sample>
+  </TOC>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="imageClass" LinkUrl="ui.igDialog#options:imageClass" />
+    <ApiLink Text="closeButtonTitle" LinkUrl="ui.igDialog#options:closeButtonTitle" />
+    <ApiLink Text="minimizeButtonTitle" LinkUrl="ui.igDialog#options:minimizeButtonTitle" />
+    <ApiLink Text="maximizeButtonTitle" LinkUrl="ui.igDialog#options:maximizeButtonTitle" />
+    <ApiLink Text="pinButtonTitle" LinkUrl="ui.igDialog#options:pinButtonTitle" />
+    <ApiLink Text="unpinButtonTitle" LinkUrl="ui.igDialog#options:unpinButtonTitle" />
+    <ApiLink Text="restoreButtonTitle" LinkUrl="ui.igDialog#options:restoreButtonTitle" />
+    <ApiLink Text="showMinimizeButton" LinkUrl="ui.igDialog#options:showMinimizeButton" />
+    <ApiLink Text="showMaximizeButton" LinkUrl="ui.igDialog#options:showMaximizeButton" />
+    <ApiLink Text="showPinButton" LinkUrl="ui.igDialog#options:showPinButton" />
+  </ApiLinks>
+</Sample>

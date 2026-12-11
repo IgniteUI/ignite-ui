@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+    <ShortDescription>This is an example of using the ASP.NET MVC helper to instantiate the video player control in an ASP.NET MVC view.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="VideoPlayerModel Class Members" TopicName="infragistics.web.mvc~infragistics.web.mvc.videoplayermodel_members"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルは、ASP.NET MVC ビューで ASP.NET MVC ヘルパーを使用してビデオ プレーヤーを初期化する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="VideoPlayerModel クラス メンバー" TopicName="infragistics.web.mvc~infragistics.web.mvc.videoplayermodel_members"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

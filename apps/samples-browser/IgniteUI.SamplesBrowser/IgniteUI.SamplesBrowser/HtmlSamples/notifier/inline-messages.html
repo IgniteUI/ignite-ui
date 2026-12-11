@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>    
+	<!--Ignite UI for jQuery Required Combined CSS Files-->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!--Ignite UI for jQuery Required Combined JavaScript Files-->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<style>
+		.msg-titles {
+			margin-top: 20px;
+		}
+	</style>
+</head>
+<body>
+    <h2>$$(inline_states)</h2>
+    <h3 class="msg-titles">$$(Success_messages)</h3>
+    <div id="sSuccessEditor"></div>
+    <h3 class="msg-titles">$$(Info_messages)</h3>
+    <div id="sInfoEditor"></div>
+    <h3 class="msg-titles">$$(Warning_messages)</h3>
+    <div id="sWarningEditor"></div>
+    <h3 class="msg-titles">$$(Error_messages)</h3>
+    <div id="sErrorEditor"></div>
+
+	<script>
+        $(function () {
+            /*
+			 * Inline
+			 */
+            $("#sSuccessEditor").igTextEditor().igNotifier({ mode: "inline" })
+                 .igNotifier("notify", "success", "$$(success_msg)");
+            $("#sInfoEditor").igTextEditor().igNotifier({ mode: "inline" })
+				.igNotifier("notify", "info", "$$(info_msg)");
+            $("#sWarningEditor").igTextEditor().igNotifier({ mode: "inline" })
+				.igNotifier("notify", "warning", "$$(warning_msg)");
+            $("#sErrorEditor").igTextEditor().igNotifier({ mode: "inline" })
+				.igNotifier("notify", "error", "$$(error_msg)");
+       });
+	</script>
+</body>
+</html>

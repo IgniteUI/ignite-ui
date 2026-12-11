@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+	<!-- Target element for the igSparkline -->
+	<div id="sparkline"></div>
+    
+    <!-- File supplying the northwindInvoices object for the igSparkline data source -->
+    <script src="../../data-files/financial-data.js"></script>
+
+    <script>
+
+        $(function () {
+
+            $("#sparkline").igSparkline({
+                dataSource: randomOldData,
+                height: "100px",
+                width: "100%",
+                displayType: "line",
+                valueMemberPath: 'Change',
+                markerVisibility: "visible",
+                tooltipTemplate: "$$(Low):${Low}<br>$$(High):${High}"
+            });
+
+        });
+    </script>       
+
+</body>
+</html>

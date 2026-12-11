@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+
+	<!-- Ignite UI for jQuery Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+<body>
+	<table id="grid"></table>
+	<script src="../../data-files/adventureworks.min.js"></script>
+	<script>
+		$(function () {
+			$("#grid").igGrid({
+				autoGenerateColumns: false,
+				renderCheckboxes: true,
+				width: "100%",
+				height: "500px",
+				columns: [
+					{ headerText: "$$(AdventureWorks_Products_Name)", key: "Name", dataType: "string", width: "20%" },
+					{ headerText: "$$(AdventureWorks_Products_ProductNumber)", key: "ProductNumber", dataType: "string", width: "20%" },
+					{ headerText: "$$(AdventureWorks_Products_MakeFlag)", key: "MakeFlag", dataType: "bool", width: "10%" },
+					{ headerText: "$$(AdventureWorks_Products_ReorderPoint)", key: "ReorderPoint", dataType: "number", width: "10%" },
+					{ headerText: "$$(AdventureWorks_Products_SellStartDate)", key: "SellStartDate", dataType: "date", width: "15%" },
+					{ headerText: "$$(AdventureWorks_Products_ModifiedDate)", key: "ModifiedDate", dataType: "date", width: "15%" },
+				],
+				dataSource: adventureWorks.slice(0, 100),
+				features: [
+					{
+						name: "Resizing"
+					},
+					{
+						name: "ColumnMoving",
+						columnMovingDialogContainment: "window"
+					},
+					{
+						name: "Hiding"
+					}
+				]
+			});
+		});
+	</script>
+</body>
+</html>

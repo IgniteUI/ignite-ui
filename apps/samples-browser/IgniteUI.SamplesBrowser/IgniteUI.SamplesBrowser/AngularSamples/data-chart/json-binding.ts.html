@@ -1,0 +1,72 @@
+
+import { Component, NgModule } from '@angular/core';
+import { IgDataChartComponent } from 'igniteui-angular-wrappers';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+
+@Component({
+    selector: 'my-app',
+    template: `
+        <div style="width: 80%; min-width: 210px;">
+            <ig-data-chart widgetId="chart" [(options)]="chartOptions"></ig-data-chart>
+        </div>
+
+        <div class="USCensus-attribution">
+            $$(Chart_lbl_popDataFrom):<br />
+            <a href="http://www.census.gov/" target="_blank">U.S. Census Bureau</a>
+        </div>
+    `
+})
+export class AppComponent {{
+    public data: any[] = [
+        { "CountryName": "China", "Pop1995": 1216, "Pop2005": 1297, "Pop2015": 1361, "Pop2025": 1394 },
+        { "CountryName": "India", "Pop1995": 920, "Pop2005": 1090, "Pop2015": 1251, "Pop2025": 1396 },
+        { "CountryName": "United States", "Pop1995": 266, "Pop2005": 295, "Pop2015": 322, "Pop2025": 351 },
+        { "CountryName": "Indonesia", "Pop1995": 197, "Pop2005": 229, "Pop2015": 256, "Pop2025": 277 },
+        { "CountryName": "Brazil", "Pop1995": 161, "Pop2005": 186, "Pop2015": 204, "Pop2025": 218 }
+    ];
+    public chartOptions = {
+        width: "100%",
+        height: "400px",
+        title: "$$(Chart_title_countries_pop)",
+        subtitle: "$$(Chart_subtitle_countries_pop)",
+        dataSource: this.data,
+        axes: [
+            {
+                name: "NameAxis",
+                type: "categoryX",
+                title: "$$(CategoryAxis_title_countries_pop)",
+                label: "CountryName"
+            },
+            {
+                name: "PopulationAxis",
+                type: "numericY",
+                minimumValue: 0,
+                title: "$$(Data_PopulationUnits)",
+            }
+        ],
+        series: [
+            {
+                name: "2015Population",
+                type: "column",
+                isHighlightingEnabled: true,
+                isTransitionInEnabled: true,
+                xAxis: "NameAxis",
+                yAxis: "PopulationAxis",
+                valueMemberPath: "Pop2015"
+            }
+        ]
+    };
+}}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgDataChartComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);
+    

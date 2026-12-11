@@ -1,0 +1,62 @@
+@model CustomizeModel
+@{
+    // The variables in sections. The page's script writes the inputs into lessContent before each post: preview,
+    // download, or back from an uploaded file's reset. Nothing is kept on the server between steps.
+    ViewData["Title"] = Strings.CustomizePageTitle;
+    string back = Model.IsCustom ? Url.Content("~/theme/upload") : Url.Content("~/" + Model.Theme + "/");
+}
+<div class="bs-docs-container" id="customizePage">
+    <form role="form" class="bs-docs-section" id="themeForm" method="post" action="@Url.Content("~/theme/preview")">
+        <input type="hidden" name="theme" value="@Model.Theme" />
+        <input type="hidden" name="lessContent" value="" />
+        <input type="hidden" name="originalContent" value="@Model.OriginalContent" />
+        <input type="hidden" name="kind" value="" />
+
+        <div id="backButton" data-href="@back">
+            <h1 id="headerText" class="pageTitle">@Strings.CustomizeThemeHeader</h1>
+        </div>
+        <p class="lead">@Strings.CustomizeLessVarsParagraph</p>
+        @if (!string.IsNullOrEmpty(Model.Error))
+        {
+            <p class="bg-danger" id="errorMessage">@Model.Error</p>
+        }
+
+        <div class="costumeTheme-btn-section">
+            <div class="clearfix costumeTheme-holder">
+                <partial name="_VariablesDownloadMenu" model="@("downloadPrecompiledButton")" />
+                <button id="previewButton" type="button" data-post="theme/preview">@Strings.PreviewButtonLabel</button>
+                <button id="resetButton" class="resetButton" type="button" data-theme="@Model.Theme" data-custom="@(Model.IsCustom ? "true" : "false")">@Strings.ResetTodefaultsButtonLabel</button>
+            </div>
+        </div>
+
+        <h2 id="less-variables" class="pageTitle">@Strings.LessVariablesHeader</h2>
+
+        @foreach (LessSection group in Model.Variables.Sections)
+        {
+            <div class="customize-sections" id="@group.Name.ToLowerInvariant()-section" data-section="@group.Name" data-description="@group.Description">
+                <div class="costomize-header">
+                    <h2 class="var-expander stopSelection" id="@group.Name.ToLowerInvariant()">@group.Name</h2>
+                    <div>@group.Description</div>
+                </div>
+                <div class="section-container var-container">
+                    @foreach (LessVariable variable in group.Variables)
+                    {
+                        string id = "input-" + variable.Name.TrimStart('@');
+                        <div class="bs-customizer-input">
+                            <label for="@id">@variable.Name</label>
+                            <input class="form-control" id="@id" type="text" data-name="@variable.Name" value="@variable.Value">
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="costumeTheme-btn-section">
+            <div class="clearfix costumeTheme-holder">
+                <button id="previewButtonBottom" type="button" data-post="theme/preview">@Strings.PreviewButtonLabel</button>
+                <partial name="_VariablesDownloadMenu" model="@("downloadPrecompiledButtonBottom")" />
+            </div>
+        </div>
+    </form>
+</div>
+<div style="clear: both; height:100px;"></div>

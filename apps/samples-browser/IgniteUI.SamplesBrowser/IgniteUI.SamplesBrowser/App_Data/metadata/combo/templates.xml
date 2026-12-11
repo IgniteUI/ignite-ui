@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Templating</Title>
+    <Description>There are three places to use custom template points in the igCombo control: header, footer, and item. The header template displays above the drop-down list and the footer displays below the list. Item templates are repeated for each item within the igCombo control. This sample shows how header and footer templates can provide more information about the list as a whole and how the item templates can provide more information about each individual item. This sample accesses the Northwind Service API.</Description>
+    <ShortDescription>This sample demonstrates the use of templates in the igCombo control.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>テンプレート</Title>
+    <Description>igCombo コントロールには 3 つのカスタム テンプレート ポイント (ヘッダー、フッター、項目) があります。ヘッダー テンプレートはドロップダウン リストの上に表示されます。一方、フッター テンプレートはドロップダウン リストの下に表示されます。項目テンプレートは igCombo コントロールの各項目に使用されます。このサンプルでは、ヘッダー テンプレートおよびフッター テンプレートがリストについての詳細な情報を提供する方法、そして項目テンプレートが各項目についての詳細情報を提供する方法について紹介します。このサンプルは Northwind Service API にアクセスします。</Description>
+    <ShortDescription>このサンプルでは、igCombo コントロールのテンプレートを使用する方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/templates.html</OSSSampleUrl>
+  <Tags>Templating</Tags>
+  <ApiLinks>
+    <ApiLink Text="itemTemplate" LinkUrl="ui.igcombo#options:itemTemplate" />
+  </ApiLinks>
+</Sample>

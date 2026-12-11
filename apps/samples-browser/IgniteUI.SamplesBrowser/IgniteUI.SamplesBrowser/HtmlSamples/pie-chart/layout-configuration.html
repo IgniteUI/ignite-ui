@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <style type="text/css">
+        #chart {
+            display:inline-block;
+            position: relative;
+            float: left;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        #legend {
+            display:inline-block;
+        }
+
+        .options {
+            margin-top: 20px;
+        }
+
+        .slider {
+            width: 200px;
+            height: 10px;
+            margin: 10px;
+        }
+    </style>
+
+    <!-- Widget target elements -->    
+    <div id="chart"></div>
+    <div id="legend"></div>
+
+    <table class="options">
+        <tr>
+            <td>$$(start_angle):</td>
+            <td>
+                <div id="angle" class="slider"></div>
+            </td>
+        </tr>
+        <tr>
+            <td>$$(Radius):</td>
+            <td>
+                <div id="radius" class="slider"></div>
+            </td>
+        </tr>
+        <tr>
+            <td>$$(exploded_radius)</td>
+            <td>
+                <div id="explodedRadius" class="slider"></div>
+            </td>
+        </tr>
+        <tr>
+            <td>$$(label_extent)</td>
+            <td>
+                <div id="labelExtent" class="slider"></div>
+            </td>
+        </tr>
+        <tr>
+            <td>$$(label_position):</td>
+            <td>
+                <div class="comboContainer">
+                    <select id="labelPosition">
+                        <option value="none">$$(None)</option>
+                        <option value="center">$$(Center)</option>
+                        <option value="insideEnd">$$(inside_end)</option>
+                        <option value="outsideEnd" selected="selected">$$(outside_end)</option>
+                        <option value="bestFit">$$(best_fit)</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>$$(leader_line):</td>
+            <td>
+                <div class="comboContainer">
+                    <select id="leaderLine">
+                        <option value="straight">$$(straigth)</option>
+                        <option value="arc" selected="selected">$$(arc)</option>
+                        <option value="spline">$$(spline)</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+
+        $(function () {
+
+            data = [{ "Budget": 60, "Label": "$$(Administration)" }, { "Budget": 40, "Label": "$$(Sales)" },
+                { "Budget": 60, "Label": "$$(IT)" }, { "Budget": 40, "Label": "$$(Marketing)" },
+                { "Budget": 60, "Label": "$$(Development)" }, { "Budget": 20, "Label": "$$(Support)" }];
+
+            $('#chart').igPieChart({
+                dataSource: data,
+                width: '430px',
+                height: '430px',
+                valueMemberPath: 'Budget',
+                labelMemberPath: 'Label',
+                explodedSlices: [2, 3],
+                radiusFactor: .6,
+                labelsPosition: "outsideEnd",
+                leaderLineType: "arc",
+                labelExtent: 40,
+                legend: { element: 'legend', type: "item" }
+            });
+
+            $("#angle").slider({
+                slide: function (event, ui) {
+                    $("#chart").igPieChart("option", "startAngle", ui.value);
+                },
+                min: 0,
+                max: 360
+            });
+
+            $("#radius").slider({
+                slide: function (event, ui) {
+                    $("#chart").igPieChart("option", "radiusFactor", ui.value / 1000.0);
+                },
+                min: 0,
+                max: 1000,
+                value: 600
+            });
+
+            $("#labelExtent").slider({
+                slide: function (event, ui) {
+                    $("#chart").igPieChart("option", "labelExtent", ui.value);
+                },
+                min: 0,
+                max: 50,
+                value: 40
+            });
+            
+            $("#explodedRadius").slider({
+                slide: function (event, ui) {
+                    $("#chart").igPieChart("option", "explodedRadius", ui.value / 100);
+                },
+                min: 0,
+                max: 100,
+                value: 20
+            });
+
+            $("#labelPosition").igCombo({
+                enableClearButton: false,
+                mode: "dropdown",
+                selectionChanged: function (evt, ui) {
+                    if ($.isArray(ui.items) && ui.items[0] != undefined) {
+                        $("#chart").igPieChart("option", "labelsPosition", ui.items[0].data.value);
+
+                        $("#labelExtent").slider("option", "disabled", ui.items[0].data.value != "outsideEnd");
+                        $("#leaderLine").igCombo("option", "disabled", ui.items[0].data.value != "outsideEnd" ? true : false);
+                    }
+                }
+            });
+            
+            $("#leaderLine").igCombo({
+                enableClearButton: false,
+                mode: "dropdown",
+                selectionChanged: function (evt, ui) {
+                    if ($.isArray(ui.items) && ui.items[0] != undefined) {
+                        $("#chart").igPieChart("option", "leaderLineType", ui.items[0].data.value);
+                    }
+                }
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

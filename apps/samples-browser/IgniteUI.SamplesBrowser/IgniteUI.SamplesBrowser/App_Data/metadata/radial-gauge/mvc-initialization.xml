@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description>
+      This helper sets the various options on the igRadialGauge control and renders the required HTML and JavaScript.
+    </Description>
+    <ShortDescription>
+      This example demonstrates how to render the igRadialGauge using the ASP.NET MVC helper.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialGauge" TopicName="igradialgauge" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description>
+      このヘルパーは igRadialGauge コントロールのさまざまなオプションを設定し、必要な HTML および JavaScript を描画します。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、ASP.NET MVC ヘルパーを使用して igRadialGauge を描画する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRadialGauge" TopicName="igradialgauge" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

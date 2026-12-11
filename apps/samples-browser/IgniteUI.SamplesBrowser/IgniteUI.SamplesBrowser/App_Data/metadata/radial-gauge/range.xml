@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Range Settings</Title>
+    <Description>A range is a visual element that highlights a specified range of values on a scale. Use the table above to set the Radial Gauge control's range properties.  </Description>
+    <ShortDescription>
+      This sample demonstrates how to set range properties on the radial gauge.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Ranges (igRadialGauge)" TopicName="igradialgauge-configuring-ranges" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>範囲設定</Title>
+    <Description>範囲は、スケールで値の指定した領域を強調表示する視覚的な要素です。以上の表を使用してラジアル ゲージ コントロールの範囲プロパティを設定できます。</Description>
+    <ShortDescription>
+      このサンプルは、ラジアル ゲージで範囲プロパティを設定する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="範囲の構成 (igRadialGauge)" TopicName="igradialgauge-configuring-ranges" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="" LinkUrl="ui.igradialgauge#options:ranges" />
+  </ApiLinks>
+</Sample>

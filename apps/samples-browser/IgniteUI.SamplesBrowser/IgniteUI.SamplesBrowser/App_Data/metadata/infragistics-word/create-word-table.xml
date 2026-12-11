@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Create Word Table</Title>
+    <Description>
+      The Infragistics Word library offers a variety of different export formats and styling options for the exported document.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates exporting the JQuery grid’s data to a Microsoft Word document.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Using the Infragistics Word Library" TopicName="word-using-the-infragistics-word-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+      <Title>Word テーブルの作成</Title>
+    <Description>
+      Infragistics Word ライブラリは、ドキュメントのさまざまなエクスポート形式およびスタイリング オプションを提供します。
+    </Description>
+    <ShortDescription>
+      このサンプルは、JQuery グリッドのデータを Microsoft Word® 文書へエクスポートします。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Infragistics Word ライブラリの使用" TopicName="word-using-the-infragistics-word-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Exporting</Tags>
+</Sample>
+

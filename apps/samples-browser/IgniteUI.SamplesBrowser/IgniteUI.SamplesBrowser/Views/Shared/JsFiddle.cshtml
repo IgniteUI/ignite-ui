@@ -1,0 +1,28 @@
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
+@model JsFiddleCode
+@{
+    // Posts the sample to jsFiddle as soon as it loads ("Display a fiddle from POST"); the button is for browsers
+    // without JavaScript. The code viewer's "Show in jsFiddle" opens this page in a new tab.
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>@Resources.Main.Show_In_JsFiddle - @Model.Title</title>
+</head>
+<body>
+    <form id="jsfiddle" method="post" action="@JsFiddleCode.Endpoint">
+        <input type="hidden" name="title" value="@Model.Title" />
+        <input type="hidden" name="description" value="@Model.Description" />
+        <textarea name="html" hidden>@Model.Html</textarea>
+        <textarea name="css" hidden>@Model.Css</textarea>
+        <textarea name="js" hidden>@Model.JavaScript</textarea>
+        <input type="hidden" name="wrap" value="@Model.Wrap" />
+        <input type="hidden" name="dtd" value="@Model.Dtd" />
+        <button type="submit">@Resources.Main.Show_In_JsFiddle</button>
+    </form>
+    <script>document.getElementById("jsfiddle").submit();</script>
+</body>
+</html>

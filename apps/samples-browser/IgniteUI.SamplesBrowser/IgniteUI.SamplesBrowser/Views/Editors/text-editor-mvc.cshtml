@@ -1,0 +1,214 @@
+﻿@using Infragistics.Web.Mvc
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+    <style>
+        h3 {
+            font-size:20px;
+            margin-bottom:20px;
+        }
+        .group-fields {
+            margin-bottom: 10px;
+        }
+        .group-fields label {
+            display: block;
+            line-height:18px;
+        }
+        .group-fields .inline {
+            display:inline;
+        }
+        .group-fields .ui-igcheckbox-normal {
+            margin-right: 5px;
+            float: left;
+        }
+        .group-fields .ui-igedit-container {
+            width: 250px;
+        }
+
+		form {
+			float: left;
+			width: 500px;
+			min-width: 500px;
+		}
+		.submit-container
+        {
+            top: 0px;
+            right: 0px;
+            min-width: 400px;
+            float: right;
+            font-size: 18px;
+        }
+
+			.submit-container h3 {
+				display: none;
+			}
+
+            .submit-container p
+            {
+                font-size: 16px;
+            }
+				.submit-container p.result {
+					margin-top: 10px;
+					margin-bottom: 45px;
+				}
+				.submit-container span.result-name {
+					font-weight: bold;
+					text-transform: capitalize;
+				}
+
+		.clear {
+			clear: both;
+		}
+        @@media screen and (min-width:360px) {
+            .group-fields .ui-igedit-container {
+                width: 300px;
+            }
+        }
+    </style>
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+</head>
+<body>
+    <form id="form1">
+		<h3>$$(ultimate)</h3>
+        <div class="group-fields">
+            <label for="firstName">$$(enter_first_name)</label>
+            @(Html.Infragistics().TextEditor()
+			.ID("firstName")
+			.InputName("firstName")
+			.PlaceHolder("$$(name_placeholder)")
+			.Render()
+            )
+        </div>
+        <div class="group-fields">
+            <label for="lastName">$$(enter_last_name)</label>
+            @(Html.Infragistics().TextEditor()
+			.ID("lastName")
+			.InputName("lastName")
+			.PlaceHolder("$$(family_placeholder)")
+			.Render()
+            )
+        </div>
+        <div class="group-fields">
+            <label for="email">$$(email)</label>
+            @(Html.Infragistics().TextEditor()
+			.ID("email")
+			.InputName("email")
+			.PlaceHolder("$$(john_email)")
+			.Render()
+            )
+        </div>
+        <div class="group-fields">
+            <label for="password">$$(textEd_enter_password)</label>
+            @(Html.Infragistics().TextEditor()
+			.ID("password")
+			.InputName("password")
+			.TextMode(TextEditorTextMode.Password)
+			.PlaceHolder("$$(password_placeholder)")
+			.Render()
+            )
+        </div>
+        <div class="group-fields">
+            <label for="note">$$(note)</label>
+            @(Html.Infragistics().TextEditor()
+			.ID("note")
+			.InputName("note")
+			.TextMode(TextEditorTextMode.Multiline)
+			.Height(100)
+			.VisibleItemsCount(5)
+			.Render()
+            )
+        </div>
+        <div class="group-fields">
+            @(Html.Infragistics().CheckBoxEditor()
+            .ID("readonly")
+            .AddClientEvent(CheckBoxEditorClientEvents.ValueChanged, "toggleReadonly")
+            .Render()
+            )
+
+            <label id="lock" for="readonly" class="inline">$$(lock)</label>
+        </div>
+        <input id="btn" type="button" value="$$(clear)" />
+		<input type="submit" id="submitBtn" value="$$(Submit)" />
+		@(Html.Infragistics().Validator().ID("form1")
+			.Fields(x => {
+				x.Field().ID("firstName").Required(true);
+				x.Field().ID("lastName").Required(true);
+				x.Field().ID("email").Email(true);
+				x.Field().ID("password").Required(true);
+			}).Render()
+		)
+		
+    </form>
+
+	<div class="submit-container">
+		<h3>$$(textEd_submited_values)</h3>
+		<div class="submit-container">
+			<p id="results"></p>
+		</div>
+	</div>
+	<div class="clear"></div>
+
+    <script type="text/javascript">
+        function toggleReadonly(evt, ui) {
+            if (ui.newState == true) {
+                $("#note").igTextEditor("option", "readOnly", true);
+            }
+            else {
+                $("#note").igTextEditor("option", "readOnly", false);
+            }
+        }
+
+        function toggleDisable(evt, ui) {
+            if (ui.newState == true) {
+                $("#note").igTextEditor("option", "disabled", true);
+            }
+            else {
+                $("#note").igTextEditor("option", "disabled", false);
+            }
+        }
+
+        $(function () {
+        	$("#form1").submit(function (event) {
+        		var submittedValues = $("#form1").serializeArray(), submitHTML = "";
+
+        		$("#results").empty();
+        		if ($("#form1").igValidator("validate")) {
+        			$(".submit-container h3").show();
+        			for (var i = 0 ; i < submittedValues.length; i++) {
+        				$("#results").append("<p class='result'><span class='result-name'>" + submittedValues[i].name.replace(/([A-Z])/g, ' $1') + ":</span>  " + submittedValues[i].value + "</p>");
+        			}
+        		}
+        		return false;
+        	});
+
+        	$("#btn").click(function () {
+        		$("#firstName").igTextEditor("option", "value", "");
+        		$("#lastName").igTextEditor("option", "value", "");
+        		$("#email").igTextEditor("option", "value", "");
+        		$("#password").igTextEditor("option", "value", "");
+        		$("#note").igTextEditor("option", "value", "");
+        		$("#readonly").igCheckboxEditor("option", "checked", false);
+
+        		$("#note").igTextEditor("option", "disabled", false);
+        		$("#note").igTextEditor("option", "readOnly", false);
+        	});
+        });
+    </script>
+</body>
+</html>

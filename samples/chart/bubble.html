@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Series</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9" >
+
+    <link href="/lib/jquery-ui/themes/base/jquery-ui.css" rel="stylesheet" type="text/css" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	
+    <script type="text/javascript">
+    	$.ig.loader({
+    		scriptPath: '/ig/js/',
+    		cssPath: '/ig/css/',
+    		resources: 'igDataChart.Scatter,igChartLegend',
+    		ready: function () {
+
+    			var tooltip = $("#tooltip");
+    			tooltip.hide();
+    			tooltip.updateToolTip = function (context) {
+    				var tip = $(this);
+    				$(this).find("#tooltipLabel").text(context.Label);
+    				$(this).find("#tooltipValue").text(Math.round(context.Value * 1000) / 1000);
+    				tip.show();
+    			}
+    			tooltip.hideToolTip = function () {
+    				var tip = $(this);
+    				tip.hide();
+    			}
+
+    			var currData = null;
+    			var doGeneration = function () {
+                var num = 30;
+                //alert(num);
+                var data = [];
+                var curr = 10;
+                for (var i = 0; i < num; i++) {
+                    //                    if (Math.random() > .5) {
+                    //                        curr += Math.random() * 2.0;
+                    //                    } else {
+                    //                        curr -= Math.random() * 2.0;
+                    //                    }
+                    var rad = Math.random() * 100.0;
+                    data[i] = {
+                        Value: Math.random() * 100.0,
+                        Value2: Math.random() * 100.0,
+                        Value3: rad, 
+                    Value4: (rad / 100.0) * 20 };
+                }
+                currData = data;
+            }
+
+    			doGeneration();
+    			//$("#test").css("background-color", "red");
+    			
+    			$("#asd").igDataChart({
+                width: "700px",
+                height: "500px",
+                dataSource: currData,
+                plotAreaBackground: "white",
+                legend: { type: "item", element: "legend" },
+                axes: [{
+                    name: "xAxis",
+                    type: "numericX"
+                },
+                {
+                    name: "yAxis",
+                    type: "numericY"
+                }],
+                series: [{
+                    name: "series1",
+                    title: "Test Series",
+                    type: "bubble",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    xMemberPath: "Value",
+                    yMemberPath: "Value2",
+                    radiusMemberPath: "Value3",
+                    fillMemberPath: "Value4",
+                    labelMemberPath: "Value3",
+                    markerType: "circle",
+                    fillScale: {
+                        type: "value",
+                        brushes: ["red", "blue"],
+                        minimumValue: 0,
+                        maximumValue: 20
+                    }
+                }],
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                windowResponse: "immediate"
+            });
+    		}
+    	});
+    </script>
+</head>
+<body>
+<div class="page">
+	<div class="header">
+
+		<div class="title">
+			<h1>Area Series demo</h1>
+		</div>
+		<div class="clear"></div>
+	</div>
+
+	<div class="main">
+		<p>Below is a sample of an area series running in pure JavaScript which shares most of its logic with the Silverlight xamDataChart. </p>
+	<div>
+		<div style="width: 500px; height: 500px;" id="asd"></div>
+		<div id="legend"></div>
+	</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igGrid.Sorting.Filtering.Paging.Summaries',
+			ready: function () {
+				$("#grid1").igGrid({
+					virtualization: true,
+					autoGenerateColumns: false,
+					columns: [
+				{ headerText: "col000", width: '100px', key: "col000", dataType: "string" },{ headerText: "col001", width: '100px', key: "col001", dataType: "string" },{ headerText: "col002", width: '100px', key: "col002", dataType: "string" },{ headerText: "col003", width: '100px', key: "col003", dataType: "numeric" },{ headerText: "col004", width: '100px', key: "col004", dataType: "string" },{ headerText: "col005", width: '100px', key: "col005", dataType: "string" },{ headerText: "col006", width: '100px', key: "col006", dataType: "string" },{ headerText: "col007", width: '100px', key: "col007", dataType: "string" },{ headerText: "col008", width: '100px', key: "col008", dataType: "numeric" },{ headerText: "col009", width: '100px', key: "col009", dataType: "numeric" },],
+					dataSource: CreateDataSource(),
+					height: '400px',
+					width: '500px'
+            , features: [
+                { name: 'Summaries' }
+                , { name: 'Filtering' }
+            ]
+				});
+			}
+		});
+ 
+	function pad(num, size) {
+		var s = "000000000" + num;
+		return s.substr(s.length-size);
+	}
+   	function CreateDataSource() {
+       var jsonDs = [];
+       for(var i = 0; i < 1000; i++)
+       {
+            jsonDs[i] = {};
+			for(var j = 0; j < 10; j++) {
+                jsonDs[i]["col" + pad(j, 3)] = parseFloat(i + "," + j);
+            }
+        }
+        return jsonDs;
+    }
+
+	function h0() {
+		$("#grid1").igGrid("hideColumn", 0);
+	};
+	function h1() {
+		$("#grid1").igGrid("hideColumn", 1);
+	};
+	function h2() {
+		$("#grid1").igGrid("hideColumn", 2);
+	};
+	function h3() {
+		$("#grid1").igGrid("hideColumn", 3);
+	};
+	function h4() {
+		$("#grid1").igGrid("hideColumn", 4);
+	};
+	function h5() {
+		$("#grid1").igGrid("hideColumn", 5);
+	};
+	
+	function s0() {
+		$("#grid1").igGrid("showColumn", 0);
+	};
+	function s1() {
+		$("#grid1").igGrid("showColumn", 1);
+	};
+	function s2() {
+		$("#grid1").igGrid("showColumn", 2);
+	};
+	function s3() {
+		$("#grid1").igGrid("showColumn", 3);
+	};
+	function s4() {
+		$("#grid1").igGrid("showColumn", 4);
+	};
+	function s5() {
+		$("#grid1").igGrid("showColumn", 5);
+	};
+	</script>
+	<h1>igGrid - Filtering</h1>
+</head>
+<body>
+	<div style="width: 50%">
+		<table id="grid1"></table>
+	</div>
+	<input value="0" type="button" onclick="h0(); return false;"/>
+	<input value="1" type="button" onclick="h1(); return false;"/>
+	<input value="2" type="button" onclick="h2(); return false;"/>
+	<input value="3" type="button" onclick="h3(); return false;"/>
+	<input value="4" type="button" onclick="h4(); return false;"/>
+	<input value="5" type="button" onclick="h5(); return false;"/>
+	<br/>
+	<input value="0" type="button" onclick="s0(); return false;"/>
+	<input value="1" type="button" onclick="s1(); return false;"/>
+	<input value="2" type="button" onclick="s2(); return false;"/>
+	<input value="3" type="button" onclick="s3(); return false;"/>
+	<input value="4" type="button" onclick="s4(); return false;"/>
+	<input value="5" type="button" onclick="s5(); return false;"/>
+</body>
+</html>
+

@@ -1,0 +1,4 @@
+# Paths specific to packages/igniteui. The repository-wide rules, including node_modules, dist,
+# coverage, test-results and bower_components, are in the root .gitignore.
+
+npm-shrinkwrap.json

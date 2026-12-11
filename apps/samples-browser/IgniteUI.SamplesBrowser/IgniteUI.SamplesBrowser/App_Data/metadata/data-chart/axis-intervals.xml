@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Axis Intervals</Title>
+    <ShortDescription>This sample demonstrates the use of Major and Minor Axis Intervals on numeric and category axes of the chart control.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>軸間隔</Title>
+    <ShortDescription>このサンプルは、チャート コントロールの数値とカテゴリ軸の主軸および副軸で間隔を設定する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ (igDataChart)" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>

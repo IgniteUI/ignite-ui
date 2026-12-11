@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>HTML Binding</Title>
+    <ShortDescription>
+      This sample demonstrates how to bind the igDataSource component to HTML Table Data.
+    </ShortDescription>
+    <Description>
+      Press the "Databind" button to bind the data source to the table above. When you click the "Databind" button, the contents of the first HTML table will be extracted by the data source, and rendered dynamically in another templated table, below the first one.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Binding igDataSource to Client-Side Data" TopicName="igdatasource-binding-igdatasource-to-client-side-data"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>HTML のバインド</Title>
+    <ShortDescription>
+      このサンプルでは、igDataSource コンポーネントを HTML テーブル データにバインドする方法を紹介します。
+    </ShortDescription>
+    <Description>
+      [データ バインド] ボタンをクリックすると、以上のテーブルにデータ ソースをバインドします。[データ バインド] ボタンをクリックすると、最初の HTML テーブルはデータ ソースによって抽出され、他のテンプレート テーブルに動的に描画されます。以下は最初のテーブルです。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igDataSource のクライアント側データへのバインド" TopicName="igdatasource-binding-igdatasource-to-client-side-data"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/data-source/html-binding.html</OSSSampleUrl>
+  <Tags>Data Binding</Tags>
+  <ApiLinks>
+    <ApiLink Text="schema" LinkUrl="ig.datasource#options:settings.schema" />
+    <ApiLink Text="dataSource" LinkUrl="ig.datasource#options:settings.dataSource" />
+    <ApiLink Text="callback" LinkUrl="ig.datasource#options:settings.callback" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+<body>
+    <table id="grid"></table>
+    <script src="../../data-files/northwind.js"></script>
+    <script>
+        $(function () {
+            $("#grid").igGrid({
+                autoGenerateColumns: false,
+                width: "100%",
+                columns: [
+                    { headerText: "$$(Northwind_Employees_EmployeeID)", key: "EmployeeID", dataType: "number", width: "15%" },
+                    { headerText: "$$(Northwind_Employees_FirstName)", key: "FirstName", dataType: "string", width: "20%" },
+                    { headerText: "$$(Northwind_Employees_LastName)", key: "LastName", dataType: "string", width: "20%" },
+                    { headerText: "$$(Northwind_Employees_BirthDate)", key: "BirthDate", dataType: "date", width: "15%" },
+                    { headerText: "$$(Northwind_Employees_City)", key: "City", dataType: "string", width: "15%" },
+                    { headerText: "$$(Northwind_Employees_PostalCode)", key: "PostalCode", dataType: "string", width: "15%" }
+                ],
+                dataSource: northwind,
+                responseDataKey: "results",
+                features: [
+                    {
+                        name: "Responsive",
+                        enableVerticalRendering: false,
+                        columnSettings: [
+                            {
+                                columnKey: "EmployeeID",
+                                classes: "ui-hidden-phone"
+                            },
+                            {
+                                columnKey: "PostalCode",
+                                classes: "ui-hidden-phone"
+                            }
+                        ]
+                    },
+                    {
+                        name: "Sorting",
+                        type: "local"
+                    }
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

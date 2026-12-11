@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+	<LocalizedContent Language="en">
+		<Title>Basic Use</Title>
+		<Description></Description>
+		<ShortDescription>This is a basic sample showing the spreadsheet widget.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet Overview" TopicName="igspreadsheet-overview" />
+    </HelpTopics>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Title>基本使用</Title>
+		<Description></Description>
+		<ShortDescription>スプレッドシート ウィジェットの基本的なサンプルです。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet の概要" TopicName="igspreadsheet-overview" />
+    </HelpTopics>
+	</LocalizedContent>
+	<ServerRuntime>File</ServerRuntime>
+	<Status></Status>
+	<IsOSS>False</IsOSS>
+	<OSSSampleUrl></OSSSampleUrl>
+	<Tags>Getting Started</Tags>
+</Sample>

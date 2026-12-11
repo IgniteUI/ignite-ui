@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      You can change the shape of the figures with the split button, and change the color with the color picker button.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how a user can combine split button and color picker in TypeScript.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      図形の形を分割ボタンで変更したり、カラー ピッカー ボタンで色を変更したりできます。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、TypeScript で分割ボタンとカラー ピッカー組み合わせて使用する方法を紹介します。
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

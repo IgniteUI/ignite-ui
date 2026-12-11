@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Basic Usage</Title>
+    <ShortDescription>This is a basic sample showing how to instantiate the igScroll control in JavaScript.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本的な使用方法</Title>
+    <ShortDescription>このサンプルは、JavaScript で igScroll コントロールを初期化する方法を紹介します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <IsOSS>True</IsOSS>
+  <Tags>Getting Started</Tags>
+</Sample>
+

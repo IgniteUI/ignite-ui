@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Data Calculation</Title>
+    <Description></Description>
+<ShortDescription>This sample shows basic options of the igNumericEditor, igTextEditor, igCheckbox, igPercentEditor, igMaskEditor and igDateEditor, demonstrated with a loan calculator.</ShortDescription>
+    <HelpTopics>
+
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>クレジット</Title>
+    <Description></Description>
+<ShortDescription>
+  このサンプルは、igNumericEditor、igTextEditor、igCheckbox、igPercentEditor、igMaskEditor、 igDateEditor の基本的なオプションを使用してローンの計算を行います。
+</ShortDescription>
+    <HelpTopics>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/credit.html</OSSSampleUrl>
+  <Tags>Formatting</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igTextEditor" LinkUrl="ui.igtexteditor" />
+    <ApiLink Text="ui.igNumericEditor" LinkUrl="ui.ignumericeditor" />
+    <ApiLink Text="ui.igPercentEditor" LinkUrl="ui.igpercenteditor" />
+    <ApiLink Text="ui.igCurrencyEditor" LinkUrl="ui.igcurrencyeditor" />
+    <ApiLink Text="ui.igMaskEditor" LinkUrl="ui.igmaskeditor" />
+    <ApiLink Text="ui.igDatePicker" LinkUrl="ui.igdatepicker" />
+    <ApiLink Text="ui.igCheckboxEditor" LinkUrl="ui.igcheckboxeditor" />
+    <ApiLink Text="disabled" LinkUrl="ui.igtexteditor#options:disabled" />
+  </ApiLinks>
+</Sample>
+

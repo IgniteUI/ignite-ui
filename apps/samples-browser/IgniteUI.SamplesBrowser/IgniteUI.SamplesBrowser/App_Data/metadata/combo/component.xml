@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Combo Box</Name>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="Favourite_Actors" Value="My Favourite Actors"/>
+      <LocalizedSampleString Key="Selected_Actor" Value="Selected Actor" />
+      <LocalizedSampleString Key="button_Add" Value="Add" />
+      <LocalizedSampleString Key="button_Remove" Value="Remove" />
+      <LocalizedSampleString Key="Country" Value="Country" />
+      <LocalizedSampleString Key="State" Value="State" />
+      <LocalizedSampleString Key="District" Value="District" />
+      <LocalizedSampleString Key="cascading_ds" Value="Cascading Data Sources" />
+      <LocalizedSampleString Key="individual_ds" Value="Individual Data Sources" />
+      <LocalizedSampleString Key="editable" Value="Editable" />
+      <LocalizedSampleString Key="payment_type" Value="This seller accepts credit card only" />
+      <LocalizedSampleString Key="buy" Value="Buy" />
+      <LocalizedSampleString Key="not_editable" Value="Not Editable" />
+      <LocalizedSampleString Key="readonly_with_dropdown" Value="This combo is in readonlylist mode. It shows the drop down, but is not editable and items are not selectable." />
+      <LocalizedSampleString Key="dropdown_list" Value="This combo is in dropdown mode. Only items from the list can be selected." />
+      <LocalizedSampleString Key="allow_custom_value" Value="This combo allows custom value input. Users can type in values that are not available in the list." />
+      <LocalizedSampleString Key="readonly_no_dropdown" Value="Read-only, Dropdown Disabled" />
+      <LocalizedSampleString Key="startsWith_filtering" Value="When autoComplete is enabled, the filtering condition is always 'startsWith'. Start typing .." />
+      <LocalizedSampleString Key="startsWith_filtering_label" Value="Filtering Condition of StartsWith and Auto-Complete" />
+      <LocalizedSampleString Key="contains_filtering" Value="Type some text in order to check how 'Contains' filtering condition works" />
+      <LocalizedSampleString Key="contains_filtering_label" Value="Filtering Condition of Contains" />
+      <LocalizedSampleString Key="casesensitive" Value="If set to true, filtering and auto selection will be case-sensitive." />
+      <LocalizedSampleString Key="casesensitive_label" Value="Case-Sensitive" />
+      <LocalizedSampleString Key="filtering_main_title" Value="Start using the control by focusing one of the combo's below." />
+      <LocalizedSampleString Key="update_message" Value="The grid's data has been updated..." />
+      <LocalizedSampleString Key="dropdown_focus" Value="- Single Selection, opens drop down on focus" />
+      <LocalizedSampleString Key="multiselection" Value="- Multiple Selection" />
+      <LocalizedSampleString Key="multiselect_checkboxes" Value="- Multiple Selection with Checkboxes" />
+      <LocalizedSampleString Key="keyboard_navigation" Value="Keyboard navigation" />
+      <LocalizedSampleString Key="select_products" Value="Select Infragistics products by using:" />
+      <LocalizedSampleString Key="IgniteUI" Value="jQuery/HTML5/ASP.NET MVC Controls" />
+      <LocalizedSampleString Key="ASP" Value="ASP.NET Controls" />
+      <LocalizedSampleString Key="WinForms" Value="Windows Forms Controls" />
+      <LocalizedSampleString Key="WPF" Value="WPF Controls" />
+      <LocalizedSampleString Key="Android" Value="Android Native mobile controls" />
+      <LocalizedSampleString Key="iOS" Value="iOS Controls" />
+      <LocalizedSampleString Key="SharePlus" Value="SharePlus" />
+      <LocalizedSampleString Key="ReportPlus" Value="ReportPlus" />
+      <LocalizedSampleString Key="Indigo" Value="Indigo Studio" />
+      <LocalizedSampleString Key="Black" Value="Black" />
+      <LocalizedSampleString Key="Blue" Value="Blue" />
+      <LocalizedSampleString Key="Brown" Value="Brown" />
+      <LocalizedSampleString Key="Green" Value="Green" />
+      <LocalizedSampleString Key="Orange" Value="Orange" />
+      <LocalizedSampleString Key="Purple" Value="Purple" />
+      <LocalizedSampleString Key="Red" Value="Red" />
+      <LocalizedSampleString Key="White" Value="White" />
+      <LocalizedSampleString Key="Yellow" Value="Yellow" />
+      <LocalizedSampleString Key="employees" Value="Employees" />
+      <LocalizedSampleString Key="more_info" Value="More information at" />
+      <LocalizedSampleString Key="more_info_url" Value="https://www.infragistics.com" />
+      <LocalizedSampleString Key="current_employee" Value="Current Employee:" />
+      <LocalizedSampleString Key="choose_employee" Value="Choose New Employee" />
+      <LocalizedSampleString Key="update" Value="Update" />
+      <LocalizedSampleString Key="available_products" Value="Available Products" />
+      <LocalizedSampleString Key="product_count" Value="Product Count" />
+      <LocalizedSampleString Key="please_product" Value="Please, select a product" />
+      <LocalizedSampleString Key="selected_item" Value="Selected Item" />
+      <LocalizedSampleString Key="Town" Value="Town" />
+      <LocalizedSampleString Key="Bread" Value="Bread" />
+      <LocalizedSampleString Key="Milk" Value="Milk" />
+      <LocalizedSampleString Key="vint_soda" Value="Vint Soda" />
+      <LocalizedSampleString Key="havina_cola" Value="Havina Cola" />
+      <LocalizedSampleString Key="fruit_punch" Value="Fruit Punch" />
+      <LocalizedSampleString Key="cran_juice" Value="Cranberry Juice" />
+      <LocalizedSampleString Key="pink_lemonade" Value="Pink Lemonade" />
+      <LocalizedSampleString Key="dvd_player" Value="DVD Player" />
+      <LocalizedSampleString Key="lcd_hdtv" Value="LCD HDTV" />
+      <LocalizedSampleString Key="Food" Value="Food" />
+      <LocalizedSampleString Key="Beverages" Value="Beverages" />
+      <LocalizedSampleString Key="Electronics" Value="Electronics" />
+      <LocalizedSampleString Key="Name" Value="Name" />
+      <LocalizedSampleString Key="Description" Value="Description" />
+      <LocalizedSampleString Key="Category" Value="Category" />
+      <LocalizedSampleString Key="whole_bread" Value="Whole grain bread" />
+      <LocalizedSampleString Key="low_milk" Value="Low fat milk" />
+      <LocalizedSampleString Key="americana_variety" Value="Americana Variety - Mix of 6 flavors" />
+      <LocalizedSampleString Key="original_cola" Value="The Original Key Lime Cola" />
+      <LocalizedSampleString Key="mango" Value="Mango flavor, 8.3 Ounce Cans (Pack of 24)" />
+      <LocalizedSampleString Key="plastic_bottles" Value="16-Ounce Plastic Bottles (Pack of 12)" />
+      <LocalizedSampleString Key="cans" Value="36 Ounce Cans (Pack of 3)" />
+      <LocalizedSampleString Key="upconversion" Value="1080P Upconversion DVD Player" />
+      <LocalizedSampleString Key="bluray" Value="42 inch 1080p LCD with Built-in Blu-ray Disc Player" />
+      <LocalizedSampleString Key="mountain_tops" Value="World's 10 Highest Mountain Peaks" />
+      <LocalizedSampleString Key="open_dropdown" Value="Open the Drop Down first!" />
+      <LocalizedSampleString Key="keyboard_tip_1" Value="Press &lt;b&gt;Down arrow&lt;/b&gt; to Open drop down if closed or Move to next item if opened" />
+      <LocalizedSampleString Key="keyboard_tip_2" Value="Press &lt;b&gt;Ctrl&lt;/b&gt; + &lt;b&gt;End&lt;/b&gt; to Move to very last item when Drop down is opened" />
+      <LocalizedSampleString Key="keyboard_tip_3" Value="Press &lt;b&gt;Ctrl&lt;/b&gt; + &lt;b&gt;Home&lt;/b&gt; to Move to very first item in drop down when Drop down is opened" />
+      <LocalizedSampleString Key="keyboard_tip_4" Value="Press &lt;b&gt;Up arrow&lt;/b&gt; to Close drop down if opened or Move to previous item" />
+      <LocalizedSampleString Key="keyboard_tip_5" Value="Type some value, for example 'text' and Press &lt;b&gt;Esc key&lt;/b&gt; to clear the content when there isn't selected item" />
+      <LocalizedSampleString Key="keyboard_tip_6" Value="While holding &lt;b&gt;Shift&lt;/b&gt; + &lt;b&gt;Up/Down arrows&lt;/b&gt; the active (highlighted) items will be changed, if you want to select them, just release &lt;b&gt;Shift key&lt;/b&gt;" />
+      <LocalizedSampleString Key="keyboard_tip_7" Value="Press &lt;b&gt;Esc key&lt;/b&gt; in order to close the drop down when item/items are selected" />
+      <LocalizedSampleString Key="Group_By" Value="Group by" />
+      <LocalizedSampleString Key="Division" Value="Division" />
+      <LocalizedSampleString Key="Change_Direction" Value="Change direction" />
+      <LocalizedSampleString Key="Customers" Value="Customers" />
+      <LocalizedSampleString Key="InvalidNumber" Value="Invalid credit card number!" />
+      <LocalizedSampleString Key="PlaceHolderCreditCard" Value="Enter credit card number, or choose from previously used..." />
+      <LocalizedSampleString Key="Good" Value="GOOD" />
+      <LocalizedSampleString Key="thru" Value="THRU" />
+      <LocalizedSampleString Key="values" Value="Values" />
+      <LocalizedSampleString Key="edit_product_name" Value="Edit Product Name" />
+      <LocalizedSampleString Key="start_by_text" Value="Start the automatic data filtering by selecting a Country" />
+      <LocalizedSampleString Key="Manufacturer" Value="Manufacturer" />
+      <LocalizedSampleString Key="PlaceHolderOverview" Value="Focus me..." />
+      <LocalizedSampleString Key="PlaceHolderDistrict" Value="select district..." />
+      <LocalizedSampleString Key="PlaceHolderCountry" Value="select country..." />
+      <LocalizedSampleString Key="PlaceHolderTown" Value="select town..." />
+    </LocalizedSampleStrings>
+    <Description>
+      Using this fully featured Combo Box control with intuitive Auto-Suggest and Auto-Filtering built-in, your users will be able to find the choices they are looking for much more quickly. Single/Multi-Select capabilities are also available with the Combo Box.
+    </Description>
+    <PageKeywords>igCombo</PageKeywords>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>コンボ ボックス</Name>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="Favourite_Actors" Value="お気に入り映画俳優"/>
+      <LocalizedSampleString Key="Selected_Actor" Value="選択した映画俳優" />
+      <LocalizedSampleString Key="button_Add" Value="追加" />
+      <LocalizedSampleString Key="button_Remove" Value="削除" />
+      <LocalizedSampleString Key="Country" Value="国" />
+      <LocalizedSampleString Key="State" Value="州" />
+      <LocalizedSampleString Key="District" Value="区" />
+      <LocalizedSampleString Key="cascading_ds" Value="カスケード データ ソース" />
+      <LocalizedSampleString Key="individual_ds" Value="データ ソース" />
+      <LocalizedSampleString Key="editable" Value="編集可能" />
+      <LocalizedSampleString Key="payment_type" Value="この販売者はクレジット カードのみ受け付けます" />
+      <LocalizedSampleString Key="buy" Value="購入" />
+      <LocalizedSampleString Key="not_editable" Value="編集不可能" />
+      <LocalizedSampleString Key="readonly_with_dropdown" Value="このコンボは readonlylist モードです。ドロップダウンを表示しますが、編集や項目の選択はできません。" />
+      <LocalizedSampleString Key="dropdown_list" Value="このコンボは dropdown モードです。リストの項目のみを選択できます。" />
+      <LocalizedSampleString Key="allow_custom_value" Value="このコンボはカスタム値入力を許可します。ユーザーはリストにない値を入力できます。" />
+      <LocalizedSampleString Key="readonly_no_dropdown" Value="読み取り専用、ドロップダウン無効" />
+      <LocalizedSampleString Key="startsWith_filtering" Value="autoComplete が有効な場合、フィルタリング条件は常に 'startsWith' です。入力を開始してください。" />
+      <LocalizedSampleString Key="startsWith_filtering_label" Value="StartsWith フィルター条件およびオートコンプリート" />
+      <LocalizedSampleString Key="contains_filtering" Value="「Contains」フィルター条件を使用するには、テキストを入力します。" />
+      <LocalizedSampleString Key="contains_filtering_label" Value="Contains フィルター条件" />
+      <LocalizedSampleString Key="casesensitive" Value="true に設定されている場合、フィルタリングおよび自動選択が大文字と小文字を区別します。" />
+      <LocalizedSampleString Key="casesensitive_label" Value="大文字と小文字の区別" />
+      <LocalizedSampleString Key="filtering_main_title" Value="以下のコンボをフォーカスしてください。" />
+      <LocalizedSampleString Key="update_message" Value="igGrid のデータが更新されました。" />
+      <LocalizedSampleString Key="dropdown_focus" Value="- 単一の選択、フォーカス時にドロップダウン表示" />
+      <LocalizedSampleString Key="multiselection" Value="- 複数選択" />
+      <LocalizedSampleString Key="multiselect_checkboxes" Value="- チェックボックスを使用して複数選択" />
+      <LocalizedSampleString Key="keyboard_navigation" Value="キーボード ナビゲーション" />
+      <LocalizedSampleString Key="select_products" Value="Infragistics 製品を選択:" />
+      <LocalizedSampleString Key="IgniteUI" Value="jQuery/HTML5/ASP.NET MVC コントロール" />
+      <LocalizedSampleString Key="ASP" Value="ASP.NET コントロール" />
+      <LocalizedSampleString Key="WinForms" Value="Windows Forms コントロール" />
+      <LocalizedSampleString Key="WPF" Value="WPF コントロール" />
+      <LocalizedSampleString Key="Android" Value="Android ネイティブ モバイル コントロール" />
+      <LocalizedSampleString Key="iOS" Value="iOS コントロール" />
+      <LocalizedSampleString Key="SharePlus" Value="SharePlus" />
+      <LocalizedSampleString Key="ReportPlus" Value="ReportPlus" />
+      <LocalizedSampleString Key="Indigo" Value="Indigo Studio" />
+      <LocalizedSampleString Key="Black" Value="黒" />
+      <LocalizedSampleString Key="Blue" Value="青" />
+      <LocalizedSampleString Key="Brown" Value="茶" />
+      <LocalizedSampleString Key="Green" Value="緑" />
+      <LocalizedSampleString Key="Orange" Value="オレンジ" />
+      <LocalizedSampleString Key="Purple" Value="パープル" />
+      <LocalizedSampleString Key="Red" Value="赤" />
+      <LocalizedSampleString Key="White" Value="白" />
+      <LocalizedSampleString Key="Yellow" Value="黄" />
+      <LocalizedSampleString Key="employees" Value="従業員" />
+      <LocalizedSampleString Key="more_info" Value="製品の詳細:" />
+      <LocalizedSampleString Key="more_info_url" Value="https://jp.infragistics.com" />
+      <LocalizedSampleString Key="current_employee" Value="現在の従業員:" />
+      <LocalizedSampleString Key="choose_employee" Value="新しい従業員の選択" />
+      <LocalizedSampleString Key="update" Value="更新" />
+      <LocalizedSampleString Key="available_products" Value="製品" />
+      <LocalizedSampleString Key="product_count" Value="製品数" />
+      <LocalizedSampleString Key="please_product" Value="製品を選択してください。" />
+      <LocalizedSampleString Key="selected_item" Value="選択した項目" />
+      <LocalizedSampleString Key="Town" Value="市" />
+      <LocalizedSampleString Key="Bread" Value="パン" />
+      <LocalizedSampleString Key="Milk" Value="果汁 100% オレンジ" />
+      <LocalizedSampleString Key="vint_soda" Value="果汁 100% グレープ" />
+      <LocalizedSampleString Key="havina_cola" Value="果汁 100% レモン" />
+      <LocalizedSampleString Key="fruit_punch" Value="コーヒーマイルド" />
+      <LocalizedSampleString Key="cran_juice" Value="コーヒービター" />
+      <LocalizedSampleString Key="pink_lemonade" Value="コーヒーミルク" />
+      <LocalizedSampleString Key="dvd_player" Value="DVD プレーヤー" />
+      <LocalizedSampleString Key="lcd_hdtv" Value="LCD HDTV" />
+      <LocalizedSampleString Key="Food" Value="食品" />
+      <LocalizedSampleString Key="Beverages" Value="飲料" />
+      <LocalizedSampleString Key="Electronics" Value="技術" />
+      <LocalizedSampleString Key="Name" Value="名前" />
+      <LocalizedSampleString Key="Description" Value="説明" />
+      <LocalizedSampleString Key="Category" Value="カテゴリ" />
+      <LocalizedSampleString Key="whole_bread" Value="全粒パン" />
+      <LocalizedSampleString Key="low_milk" Value="オレンジ ジュース" />
+      <LocalizedSampleString Key="americana_variety" Value="グレープ ジュース" />
+      <LocalizedSampleString Key="original_cola" Value="レモン ジュース" />
+      <LocalizedSampleString Key="mango" Value="コーヒーマイルド 195g×10缶" />
+      <LocalizedSampleString Key="plastic_bottles" Value="コーヒービター 195g×10缶" />
+      <LocalizedSampleString Key="cans" Value="コーヒーミルク 195g×10缶" />
+      <LocalizedSampleString Key="upconversion" Value="1080P DVD プレーヤー" />
+      <LocalizedSampleString Key="bluray" Value="100 センチメートル 1080p LCD テレビ" />
+      <LocalizedSampleString Key="mountain_tops" Value="世界の高い山トップ 10" />
+      <LocalizedSampleString Key="open_dropdown" Value="ドロップダウンを開いてください。" />
+      <LocalizedSampleString Key="keyboard_tip_1" Value="ドロップダウンが閉じたときに&lt;b&gt;下矢印&lt;/b&gt;を押すとドロップダウンが開きます。開いたら次の項目に移動します。" />
+      <LocalizedSampleString Key="keyboard_tip_2" Value="ドロップダウンが開いているときに &lt;b&gt;Ctrl&lt;/b&gt; + &lt;b&gt;End&lt;/b&gt; キーを押すと最後の項目に移動します。" />
+      <LocalizedSampleString Key="keyboard_tip_3" Value="ドロップダウンが開いているときに &lt;b&gt;Ctrl&lt;/b&gt; + &lt;b&gt;Home&lt;/b&gt; キーを押すと最初の項目に移動します。" />
+      <LocalizedSampleString Key="keyboard_tip_4" Value="ドロップダウンが開いているときに&lt;b&gt;上矢印&lt;/b&gt;を押すとドロップダウンは閉じます。または以前の項目に移動します。" />
+      <LocalizedSampleString Key="keyboard_tip_5" Value="選択されている項目がない場合に「テキスト」などの値を入力し、&lt;b&gt;Esc キー&lt;/b&gt;を押すとコンテンツがクリアされます。" />
+      <LocalizedSampleString Key="keyboard_tip_6" Value="&lt;b&gt;Shift&lt;/b&gt; + &lt;b&gt;上/下矢印&lt;/b&gt; キーを押すと、アクティブ (強調表示) 項目が変更されます。アクティブ項目を選択するには &lt;b&gt;Shift&lt;/b&gt; キーを離します。" />
+      <LocalizedSampleString Key="keyboard_tip_7" Value="項目が選択されているときにドロップダウンを閉じるには、&lt;b&gt;Esc キー&lt;/b&gt;を押します。" />
+      <LocalizedSampleString Key="Group_By" Value="グループ化" />
+      <LocalizedSampleString Key="Division" Value="地域" />
+      <LocalizedSampleString Key="Change_Direction" Value="順序を変更" />
+      <LocalizedSampleString Key="Customers" Value="顧客" />
+      <LocalizedSampleString Key="InvalidNumber" Value="クレジットカード番号が無効です。" />
+      <LocalizedSampleString Key="PlaceHolderCreditCard" Value="クレジットカード番号を入力するか、使用履歴から選択してください。" />
+      <LocalizedSampleString Key="Good" Value="有効" />
+      <LocalizedSampleString Key="thru" Value="期限" />
+      <LocalizedSampleString Key="values" Value="値" />
+      <LocalizedSampleString Key="edit_product_name" Value="製品名の編集" />
+      <LocalizedSampleString Key="start_by_text" Value="国を選択すると、データ フィルタリングが自動的に開始されます。" />
+      <LocalizedSampleString Key="Manufacturer" Value="メーカー" />
+      <LocalizedSampleString Key="PlaceHolderOverview" Value="ここにフォーカス" />
+      <LocalizedSampleString Key="PlaceHolderDistrict" Value="区を選択" />
+      <LocalizedSampleString Key="PlaceHolderCountry" Value="国を選択" />
+      <LocalizedSampleString Key="PlaceHolderTown" Value="市を選択" />
+    </LocalizedSampleStrings>
+    <Description>
+      自動補完および自動フィルタリング機能を提供するコンボ ボックス コントロールでは、よりすばやく項目を検索できます。単一選択および複数選択機能がサポートされます。
+    </Description>
+    <PageKeywords>igCombo</PageKeywords>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igCombo</ClientApiUrl>
+  <HelpPageName>igcombo-igcombo</HelpPageName>
+  <ForumNumber>590</ForumNumber>
+  <IconImage>jquery-Combo-Box-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>json-binding</Sample>
+    <Sample>html-binding</Sample>
+    <Sample>xml-binding</Sample>
+    <Sample>bind-combo-with-ko</Sample>
+    <Sample>aspnet-mvc-helper</Sample>
+    <Sample>selection-and-checkboxes</Sample>
+    <Sample>editing</Sample>
+    <Sample>filtering</Sample>    
+    <Sample>load-on-demand</Sample>
+    <Sample>virtualization</Sample>
+    <Sample>templates</Sample>
+    <Sample>cascading-combos</Sample>
+    <Sample>keyboard-navigation</Sample>
+    <Sample>grid-with-combo-editor</Sample>
+    <Sample>grouping</Sample>
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
+  </TOC>
+</Component>

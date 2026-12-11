@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <style type="text/css">
+        .container-info, .error-info { margin: 10px 0 ; font-weight: bold; }
+        .error-info { color: #FF0000; }
+    </style>
+
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <div id="igUpload1"></div>
+    <div class="container-info">
+        <label>
+             $$(avg_speed): 
+            <span id="speed">0</span>
+            $$(kbs)
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(uploaded_files):  
+            <span id="uploadedFiles">0</span>
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(Uploaded): 
+            <span id="uploaded">0</span>
+            $$(KB)
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(to_upload):
+            <span id="toUpload">0</span>
+            $$(KB)
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(time_elapsed):
+            <span id="timeElapsed">0</span>
+            $$(sec)
+        </label>
+    </div>
+    <div class="container-info">
+        <label>
+            $$(time_left):
+            <span id="timeLeft">0</span>
+            $$(sec)
+        </label>
+    </div>
+    <div id="error" class="error-info">
+        $$(cannot_upload)
+    </div>
+    <input type="hidden" id="hdnStartTimer" value="false"/>    
+
+    <script>
+
+        $('#igUpload1').igUpload({
+            mode: 'multiple',
+            progressUrl: '../../IGUploadStatusHandler.ashx',
+            maxUploadedFiles: 5,
+            maxSimultaneousFilesUploads: 2,
+            controlId: 'serverID1'
+        });
+
+        function showAlert(args) {
+            $("#error-message").html(args.errorMessage).stop(true, true).fadeIn(500).delay(3000).fadeOut(500);
+        }
+
+        var timeOutID;
+        function startTimer() {
+            var currCount = parseInt($('#timeElapsed').html(), 10);
+            $('#timeElapsed').html(currCount + 1);
+            timeOutID = setTimeout('startTimer()', 1000);
+        }
+        function areAllFilesUploaded() {
+            var uploadInfo = $("#igUpload1").igUpload('getFileInfoData');
+            return uploadInfo.countTotalFiles === uploadInfo.countUploadingFiles;
+        }
+        function refreshProgressInformation() {
+            var uploadInfo = $("#igUpload1").igUpload('getFileInfoData'),
+                timeElapsed = parseInt($('#timeElapsed').html(), 10),
+                uploadSpeed;
+
+            if (timeElapsed === 0) {
+                uploadSpeed = 0;
+            } else {
+                uploadSpeed = Math.round(uploadInfo.fileSizeUploaded / (1024 * timeElapsed));
+            }
+
+            $("#uploadedFiles").html(uploadInfo.countUploadingFiles);
+            $("#uploaded").html(Math.round(uploadInfo.fileSizeUploaded / 1024));
+            $("#toUpload").html(Math.round((uploadInfo.fileSizeTotal - uploadInfo.fileSizeUploaded) / 1024));
+            $("#speed").html(uploadSpeed);
+            if (uploadSpeed === 0) {
+                $("#timeLeft").html(0);
+            } else {
+                $("#timeLeft").html(Math.round((uploadInfo.fileSizeTotal - uploadInfo.fileSizeUploaded) / (1024 * uploadSpeed)));
+            }
+        }
+
+        $(function () {
+            $("#error").css("display", "none");
+            $("#igUpload1").on({
+                iguploadfileuploading: function (e, args) {
+                    if ($("#hdnStartTimer").val() === 'false') {
+                        $("#hdnStartTimer").val('true');
+                        startTimer();
+                    }
+                    refreshProgressInformation();
+                }
+            });
+            $("#igUpload1").on({
+                iguploadfileuploaded: function (e, args) {
+                    refreshProgressInformation();
+                    if (areAllFilesUploaded()) {
+                        clearTimeout(timeOutID);
+                        $("#hdnStartTimer").val('false');
+                    }
+                    $("#error").css("display", "none");
+                }
+            });
+            $("#igUpload1").on({
+                iguploadfileuploadaborted: function (e, args) {
+                    refreshProgressInformation();
+                    clearTimeout(timeOutID);
+                    $("#hdnStartTimer").val('false');
+                }
+            });
+            $("#igUpload1").on({
+                iguploadcancelallclicked: function (e, args) {
+                    refreshProgressInformation();
+                    clearTimeout(timeOutID);
+                    $("#hdnStartTimer").val('false');
+                }
+            });
+            $("#igUpload1").on({
+                iguploadonerror: function (e, args) {
+                    refreshProgressInformation();
+                    clearTimeout(timeOutID);
+                    $("#hdnStartTimer").val('false');
+
+                    if (args.errorType === 'serverside' && args.errorCode === 2) {
+                        $("#error").stop(true, true).fadeIn(500).delay(3000).fadeOut(500);
+                    }
+                }
+            });
+        });
+
+    </script>
+
+</body>
+</html>

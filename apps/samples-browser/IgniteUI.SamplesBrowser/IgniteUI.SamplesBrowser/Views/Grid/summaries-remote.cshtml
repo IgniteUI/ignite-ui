@@ -1,0 +1,50 @@
+﻿@using Infragistics.Web.Mvc
+@using IgniteUI.SamplesBrowser.Models
+@model IQueryable<IgniteUI.SamplesBrowser.Models.Northwind.Product>
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+</head>
+<body>
+
+    @(Html.Infragistics()
+        .Grid(Model)
+        .ID("products")
+        .Width("100%")
+        .Height("500px")
+        .PrimaryKey("ID")
+        .AutoGenerateColumns(false)
+        .AutoGenerateLayouts(false)
+        .AutoFormat(GridAutoFormat.DateAndNumber)
+        .Columns(column =>
+        {
+            column.For(x => x.ProductName).HeaderText("$$(Northwind_Products_ProductName)").Width("40%");
+            column.For(x => x.UnitsInStock).HeaderText("$$(Northwind_Products_UnitsInStock)").Width("20%");
+            column.For(x => x.UnitPrice).HeaderText("$$(Northwind_Products_UnitPrice)").Width("20%");
+            column.For(x => x.UnitsOnOrder).HeaderText("$$(Northwind_Products_UnitsOnOrder)").Width("20%");
+        })
+        .Features(features =>
+        {
+            features.Summaries().Type(OpType.Remote);
+        })
+        .DataSourceUrl(Url.Action("GetProducts"))
+        .Render()
+    )
+
+</body>
+</html>

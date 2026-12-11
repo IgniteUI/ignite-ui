@@ -1,0 +1,598 @@
+﻿.downloadButton,
+.hamburgerMenu .navCategoryTitle a[href*="download"]
+{
+	display : none;
+}
+
+.childWidgetsContainer .controlWrap
+{
+	margin-bottom : 5px;
+}
+
+.childWidgetsContainer
+{
+	padding       : 0 0 15px 0;
+	margin-top    : -15px;
+	margin-bottom : 15px;
+	border-bottom : 1px solid #ddd;
+}
+
+.childWidgetsContainer .checkLabelText
+{
+	margin-right : 15px;
+	float        : left;
+	width        : 25%;
+	position     : relative;
+}
+
+.childWidgetsContainer.checkLabelText input
+{
+	position : absolute;
+	left     : 0;
+	top      : 3px;
+}
+
+.childWidgetsContainer .checkLabelText label
+{
+	position    : absolute;
+	left        : 27px;
+	top         : 5px;
+	font-size   : 16px;
+	font-weight : normal;
+}
+
+.checkDescText
+{
+	color : #888;
+}
+
+.childWidgetsContainer .checkDescText
+{
+	width     : 70%;
+	float     : right;
+	font-size : 12px;
+	min-height: 15px
+    }
+
+.controlWrap
+{
+	margin-bottom : 20px;
+}
+    
+a:hover
+{
+	text-decoration : none;
+	color           : #007dd1;
+}
+
+a:focus
+{
+	color : #007dd1;
+}
+
+.tabs-fixed-top-placeholder
+{
+	display : none;
+}
+
+.main-content
+{
+	padding-top : 53px;
+}
+    
+.page
+{
+	padding-top : 30px;
+}
+
+.roundedBorders
+{
+	border        : 1px solid #e0e0e0;
+	border-radius : 5px;
+}
+
+.pageHeader
+{
+	margin-bottom : 30px;
+}
+
+.listContainer
+{
+	display : inline-block;
+}
+
+.listContainer select:last-of-type
+{
+	margin-right : 0;
+}
+
+.listContainer select
+{
+	padding      : 9px 5px;
+	margin-right : 5px;
+}
+
+.list-filter .listContainer
+{
+	margin-right : 10px;
+}
+
+.widget-options-list.list-filter
+{
+	float : right;
+}
+   
+.script-combiner .pageIntro
+{
+	margin : 0 0 20px 0;
+}
+
+.script-combiner form
+{
+}
+
+.sign-in-message
+{
+	margin : 20px auto 20px;
+}
+
+.filterWrap
+{
+	border        : 1px solid #ddd;
+	background    : #f9f9f9;
+	margin-bottom : 30px;
+	padding       : 10px;
+	z-index       : 2;
+	box-sizing    : border-box;
+}
+
+.js-fix-filter
+{
+	position : fixed;
+	top      : 129px;
+	left     : 0;
+	width    : 100%;
+}
+
+.widget-options-list
+{
+	float : left;
+}
+
+.list-filter label
+{
+	font-size : 12px;
+}
+
+.checkLabelText label
+{
+	color       : #333;
+	font-size   : 16px;
+	line-height : 13px;
+	font-weight : 500;
+}
+
+.checkLabelText label:hover
+{
+	color  : #09f;
+	cursor : pointer;
+}
+
+.script-combiner-hidden
+{
+	display    : none;
+	visibility : hidden;
+}
+
+.trialContainer
+{
+	display       : inline-block;
+	margin-bottom : 10px;
+}
+
+.selectorLbl
+{
+	display : inline-block;
+}
+
+.selectAllChildren
+{
+	display       : inline-block;
+	margin-bottom : 10px;
+}
+
+.mobileDesktop
+{
+	text-decoration : none;
+	display         : inline-block;
+	font-style      : italic;
+	cursor          : pointer;
+	color           : white;
+	padding         : 5px 10px;
+	border-radius   : 5px;
+	margin          : 6px 0px;
+	float           : right;
+}
+
+.mobileDesktop:hover
+{
+	border          : 1px solid #fff;
+	background      : transparent;
+	text-decoration : none;
+	color           : #666;
+}
+
+/* Sign In Form Styles */
+#signInForm
+{
+	width              : 350px;
+	position           : absolute;
+	display            : none;
+	padding            : 20px;
+	background         : #fff;
+	-webkit-box-shadow : 1px 1px 15px #b7b7b7;
+	box-shadow         : 1px 1px 15px #b7b7b7;
+	text-align         : left;
+	z-index            : 5;
+}
+
+#signInForm label
+{
+	display     : block;
+	font-weight : bold;
+}
+    
+#signInForm p,
+#signInForm label,
+.signInErrorMessage,
+.signInSuccessMessage,
+#signInProgress
+{
+	color : #666;
+}
+
+#signInForm p:first-child
+{
+	margin-bottom : 10px;
+}
+
+#signInForm input
+{
+	height : 30px;
+	width  : 100%;
+}
+
+#signInForm p a
+{
+	font-weight : normal;
+}
+
+#signInForm input:focus
+{
+	outline-color : #09f;
+}
+
+.sign-in-message label.signin-instructions,
+.sign-in-message label.signin-instructions:hover
+{
+	color : #495555;
+}
+
+.sign-in-message a
+{
+	font-weight : bold;
+}
+
+.cdnDownloads a
+{
+	color : #09f;
+}
+
+.cdnDownloads a:hover
+{
+	color : #09f;
+}
+
+.buttonContainer a
+{
+	display     : inline-block;
+	font-size   : 14px;
+	line-height : 15px;
+	padding     : 13px 16px 8px 16px;
+	min-width   : 130px;
+	text-align  : center;
+}
+
+.buttonContainer a:focus
+{
+	color   : #fff;
+	outline : none;
+}
+
+.buttonContainer a:hover
+{
+	text-decoration : none;
+    }
+
+.igw-btn
+{
+	margin-right : 10px;
+}
+
+.groupHolder
+{
+	border-bottom  : 1px dashed #ddd;
+	margin-bottom  : 30px;
+	padding-bottom : 30px;
+}
+
+.igw-groupHeader
+{
+	float : left;
+	width : 25%;
+}
+    
+.igw-groupHeader h3
+{
+	font-weight : 500;
+}
+
+.igw-groupContent .controlWrap:last-of-type
+{
+	margin-bottom : 0;
+}
+
+.igw-groupContent
+{
+	float      : right;
+	width      : 75%;
+	padding    : 0;
+	box-sizing : border-box;
+}
+
+.igw-btn-all
+{
+	background-color : #09f;
+	color            : #fff;
+	border           : 1px solid transparent;
+}
+
+.igw-btn-all:hover
+{
+	background-color : transparent;
+	color            : #09f;
+	border           : 1px solid #09f;
+}
+
+.igw-btn-reset
+{
+	background-color : transparent !important;
+	color            : #09f !important;
+	border           : 1px solid #09f !important;
+}
+
+.igw-btn-reset:hover
+{
+	background-color : #09f !important;;
+	color            : #fff !important;;
+	border           : 1px solid transparent !important;;
+}
+
+#tryPassAgain
+{
+	display   : none;
+	font-size : .67em;
+	color     : #09f;
+	margin    : 3px 0 5px;
+}
+
+.signedIn
+{
+	margin : 0 0 17px 0;
+}
+
+#signInButtons #signInCancel
+{
+	margin-left     : 10px;
+	color           : #666;
+	text-decoration : none;
+	font-weight     : bold;
+}
+
+#signInButton
+{
+	background-color : #09f;
+	color            : #fff;
+	display          : inline-block;
+	line-height      : 30px;
+	margin           : 10px 0;
+	padding          : 5px 15px;
+	text-align       : center;
+	font-weight      : bold;
+	font-size        : 16px;
+    border:1px solid transparent;
+    transition:all ease 600ms;
+}
+
+#signInButton:hover
+{
+    background:#fff;
+    border:1px solid #09f;
+	color : #09f;
+	cursor           : pointer;
+}
+
+.invalidPassword
+{
+	animation         : wiggle .3s;
+	-webkit-animation : wiggle .3s;
+	display           : block;
+}
+
+.ui-widget-content
+{
+	margin-bottom : 30px;
+}
+
+.customDownloadButton .icon-download
+{
+	position : absolute;
+	left     : 8px;
+	top      : 7px;
+   }
+
+.customDownloadButton
+{
+	position   : relative;
+	padding    : 6px 10px 5px 40px;
+	background : #09f;
+	color      : #fff;
+	border     : 1px solid transparent;
+	display    : inline-block;
+	cursor     : pointer;
+	transition : all ease 600ms;
+	float      : right;
+   } 
+
+.customDownloadButton:hover
+{
+	background : #fff;
+	color      : #09f;
+	border     : 1px solid #09f;
+   }
+
+.primaryMessage
+{
+   }
+
+.secondaryMessage
+{
+	display     : block;
+	text-align  : center;
+	line-height : 2em;
+}
+
+#back-to-top {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	background: #000;
+	color: #fff;
+	border-radius: 50%;
+	font-size: 17px;
+	z-index: 100003;
+	display: none;
+	width: 45px;
+	height: 45px;
+	line-height: 45px;
+	text-align: center;
+}
+
+/* Some nice CSS3 transitions. */
+.showThingy
+{
+	display            : block;
+	opacity            : 1;
+	transition         : opacity .3s;
+	-webkit-transition : opacity .3s;
+}
+
+.hideThingy
+{
+	display            : none;
+	opacity            : 0;
+	transition         : opacity .3s;
+	-webkit-transition : opacity .3s;
+}
+
+@media screen and (max-width : 1280px)
+{
+
+	.list-filter label
+	{
+		display : block;
+        line-height:13px;
+	}
+
+	.listContainer select
+	{
+		padding : 2px;
+	}
+}
+
+@media screen and (max-width : 960px)
+{
+    .widget-options-list.list-filter,
+    .widget-options-list,
+    .customDownloadButton {
+        float:none;
+        margin-bottom:20px
+    }
+
+    .widget-options-list.list-filter {
+        margin-bottom:0;
+    }
+
+    .filterWrap {
+        text-align:center;
+}
+
+}
+
+@keyframes wiggle
+{
+	0%
+	{
+		transform : translate(2px, 0px);
+    }
+
+	25%
+	{
+		transform : translate(-2px, 0px);
+    }
+
+	50%
+	{
+		transform : translate(2px, 0px);
+    }
+
+	75%
+	{
+		transform : translate(-2px, 0px);
+    }
+
+	100%
+	{
+		transform : translate(0px, 0px);
+    }
+}
+
+@-webkit-keyframes wiggle
+{
+	0%
+	{
+		-webkit-transform : translate(2px, 0px);
+    }
+
+	25%
+	{
+		-webkit-transform : translate(-2px, 0px);
+    }
+
+	50%
+	{
+		-webkit-transform : translate(2px, 0px);
+    }
+
+	75%
+	{
+		-webkit-transform : translate(-2px, 0px);
+    }
+
+	100%
+	{
+		-webkit-transform : translate(0px, 0px);
+    }
+}
+
+/* End Sign In Form Styles */

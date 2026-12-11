@@ -1,0 +1,51 @@
+name: Bug
+description: Something in the controls, the wrappers, the apps or the build does not work as it should.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Controls that live in the public [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui)
+        repository are fixed there: report bugs in them in that repository.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - packages/igniteui (licensed controls, product build)
+        - packages/mvc (MVC and ASP.NET Core wrappers)
+        - apps (samples browser, script combiner, theme exporter)
+        - Documentation
+        - Repository, CI or release
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What happens, and why it is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduce
+      description: The smallest steps or code that show it, with the expected and the actual result.
+      value: |
+        ```js
+        ```
+
+        - **Expected:**
+        - **Actual:**
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Product version or commit, jQuery and jQuery UI, browser, .NET version, as far as they matter.
+  - type: textarea
+    id: cause
+    attributes:
+      label: Cause and fix
+      description: If known, the file and line that cause it, and how to fix it.

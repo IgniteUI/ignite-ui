@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Javascript Excel</Name>
+    <Description>The Infragistics Ignite UI for jQuery JavaScript Excel library provides the same extensive Excel document object model found in our rich client
+    and server Excel engines right there in the browser (or any JS runtime, like Node)! Not only can you manipulate Excel docs like a pro, 
+    you can leverage the built-in powerful Excel formulas for all your number-crunching needs. This sample shows creating a simple table to export to Excel.</Description>    
+    <PageKeywords></PageKeywords>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="Export_Excel_Button" Value="Export to Excel (.xlsx)"/>
+      <LocalizedSampleString Key="ExportingWB" Value="Exporting to workbook..."/>
+      <LocalizedSampleString Key="SavingWB" Value="Saving workbook..."/>
+      <LocalizedSampleString Key="CreateFile" Value="Create File"/>
+      <LocalizedSampleString Key="ErrorExporting" Value="Error exporting: "/>
+      <LocalizedSampleString Key="Acme,Inc." Value="Acme, Inc."/>
+      <LocalizedSampleString Key="Invoice#32039" Value="Invoice #32039"/>
+      <LocalizedSampleString Key="Date" Value="Date"/>
+      <LocalizedSampleString Key="Description" Value="Description"/>
+      <LocalizedSampleString Key="Qty" Value="Qty"/>
+      <LocalizedSampleString Key="Cost/Unit" Value="Cost/Unit"/>
+      <LocalizedSampleString Key="Total" Value="Total"/>
+      <LocalizedSampleString Key="GarageDoor" Value="Garage Door"/>
+      <LocalizedSampleString Key="Trim" Value="Trim"/>
+      <LocalizedSampleString Key="Install/Labor" Value="Install/Labor"/>
+      <LocalizedSampleString Key="GRANDTOTAL" Value="GRAND TOTAL"/>
+      <LocalizedSampleString Key="Project/Client" Value="Project/Client"/>
+      <LocalizedSampleString Key="Status" Value="Status"/>
+      <LocalizedSampleString Key="EstDuration" Value="Est. Duration (Mos.)"/>
+      <LocalizedSampleString Key="BankofWinniwonka" Value="Bank of Winniwonka"/>
+      <LocalizedSampleString Key="InProgress" Value="In Progress"/>
+      <LocalizedSampleString Key="Arvalis,Inc." Value="Arvalis, Inc."/>
+      <LocalizedSampleString Key="Negotiation" Value="Negotiation"/>
+      <LocalizedSampleString Key="PanamoramicStudios" Value="Panamoramic Studios"/>
+      <LocalizedSampleString Key="Werkz.me" Value="Werkz.me"/>
+      <LocalizedSampleString Key="ChangeRequest" Value="Change Request"/>
+      <LocalizedSampleString Key="ID" Value="ID"/>
+      <LocalizedSampleString Key="Applicant" Value="Applicant"/>
+      <LocalizedSampleString Key="Comment" Value="Comment"/>
+      <LocalizedSampleString Key="JackBanner" Value="Jack Banner"/>
+      <LocalizedSampleString Key="Approved" Value="Approved"/>
+      <LocalizedSampleString Key="ArminBarrywater" Value="Armin Barrywater"/>
+      <LocalizedSampleString Key="InReview" Value="In Review"/>
+      <LocalizedSampleString Key="Underwriter" Value="Underwriter is out until next week."/>
+      <LocalizedSampleString Key="ShielaDonahue" Value="Shiela Donahue"/>
+      <LocalizedSampleString Key="PerryKane" Value="Perry Kane"/>
+      <LocalizedSampleString Key="OnHold" Value="On Hold"/>
+      <LocalizedSampleString Key="Waiting" Value="Waiting on paperwork from customer."/>
+      <LocalizedSampleString Key="XavierFannello" Value="Xavier Fannello"/>
+      <LocalizedSampleString Key="New" Value="New"/>
+      <LocalizedSampleString Key="GeorgiAngelchov" Value="Georgi Angelchov"/>
+      <LocalizedSampleString Key="ImeldaSanchez" Value="Imelda Sanchez"/>
+      <LocalizedSampleString Key="TableImage" Value="../../images/samples/client-side-excel-library/excel-table.png"/>
+      <LocalizedSampleString Key="FormattingImage" Value="../../images/samples/client-side-excel-library/excel-formatting.png"/>
+      <LocalizedSampleString Key="FormulasImage" Value="../../images/samples/client-side-excel-library/excel-formulas.png"/>
+      <LocalizedSampleString Key="ConditionalFormatImage" Value="../../images/samples/client-side-excel-library/excel-conditional-formatting-sample-image.png"/>
+      <LocalizedSampleString Key="Download_file" Value="Download this"/>
+      <LocalizedSampleString Key="Sample_file" Value="sample  Excel file"/>
+      <LocalizedSampleString Key="Select_excel_file" Value="Click Choose File/Browse button below and pick the sample Excel file or another excel file."/>
+      <LocalizedSampleString Key="Invalid_file" Value="The format of the file you have selected is not supported. Please select a valid Excel file ('.xls, *.xlsx')."/>
+      <LocalizedSampleString Key="Corrupted_file" Value="The excel file is corrupted."/>
+	    <LocalizedSampleString Key="Northwind_Company_CompanyID" Value="Company ID"/>
+	    <LocalizedSampleString Key="Northwind_Company_CompanyName" Value="Company Name"/>
+	    <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="Freight Expenses"/> 
+	    <LocalizedSampleString Key="Northwind_Customers_CustomerID" Value="Customer ID"/>
+      <LocalizedSampleString Key="Northwind_Customers_ContactName" Value="Contact Name"/>
+	    <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="Contact Title"/>
+      <LocalizedSampleString Key="Northwind_Customers_City" Value="City"/>
+      <LocalizedSampleString Key="Northwind_Customers_Country" Value="Country"/>
+      <LocalizedSampleString Key="Northwind_Employees_EmployeeID" Value="Employee ID"/>
+      <LocalizedSampleString Key="Northwind_Employees_FirstName" Value="First Name"/>
+      <LocalizedSampleString Key="Northwind_Employees_LastName" Value="Last Name"/>
+      <LocalizedSampleString Key="Northwind_Employees_Title" Value="Title"/>
+      <LocalizedSampleString Key="Northwind_Employees_BirthDate" Value="Birth Date"/>
+      <LocalizedSampleString Key="Northwind_Employees_Address" Value="Address"/>
+      <LocalizedSampleString Key="Northwind_Employees_City" Value="City"/>
+      <LocalizedSampleString Key="Northwind_Employees_Region" Value="Region"/>
+      <LocalizedSampleString Key="Northwind_Employees_Country" Value="Country"/>
+      <LocalizedSampleString Key="Northwind_Employees_PostCode" Value="Postal Code"/>
+      <LocalizedSampleString Key="Northwind_Employees_HomePhone" Value="Home Phone"/>
+      <LocalizedSampleString Key="Northwind_Employees_Extension" Value="Extension"/>
+      <LocalizedSampleString Key="Northwind_Employees_AllEmployees" Value="All Employees"/>
+      <LocalizedSampleString Key="Northwind_Products_ProductID" Value="Product ID"/>
+      <LocalizedSampleString Key="Northwind_Products_ProductName" Value="Product Name"/>
+      <LocalizedSampleString Key="Northwind_Products_Category" Value="Category"/>
+      <LocalizedSampleString Key="Northwind_Products_UnitsInStock" Value="Units In Stock"/>
+      <LocalizedSampleString Key="Northwind_Products_SupplierName" Value="Supplier Name"/>
+      <LocalizedSampleString Key="Northwind_Products_Discontinued" Value="Discontinued"/>
+      <LocalizedSampleString Key="Northwind_Products_UnitPrice" Value="Unit Price"/>
+      <LocalizedSampleString Key="Northwind_Products_UnitsOnOrder" Value="Units On Order"/>
+      <LocalizedSampleString Key="Northwind_Category_CategoryID" Value="Category ID"/>
+      <LocalizedSampleString Key="Northwind_Category_CategoryName" Value="Category Name"/>
+      <LocalizedSampleString Key="Northwind_Category_Description" Value="Description"/>
+      <LocalizedSampleString Key="Northwind_Category_ProductsCount" Value="Products Count"/>
+      <LocalizedSampleString Key="Northwind_Orders_OrderID" Value="Order ID"/>
+      <LocalizedSampleString Key="Northwind_Orders_CustomerID" Value="Customer ID"/>
+      <LocalizedSampleString Key="Northwind_Orders_Freight" Value="Freight"/>
+      <LocalizedSampleString Key="Northwind_Orders_FreightExpense" Value="Freight Expense"/>      
+      <LocalizedSampleString Key="Northwind_Orders_TotalItems" Value="Total Items"/>
+      <LocalizedSampleString Key="Northwind_Orders_TotalPrice" Value="Total Price"/>
+      <LocalizedSampleString Key="Northwind_Orders_OrderDate" Value="Order Date"/>      
+      <LocalizedSampleString Key="Northwind_Orders_ShipName" Value="Ship Name"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipAddress" Value="Ship Address"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipCity" Value="Ship City"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipCountry" Value="Ship Country"/>
+      <LocalizedSampleString Key="Northwind_Orders_Name" Value="Name"/>
+      <LocalizedSampleString Key="Northwind_Orders_Age" Value="Age"/>
+      <LocalizedSampleString Key="Northwind_Orders_Email" Value="Email"/>
+      <LocalizedSampleString Key="Northwind_Orders_Quantity" Value="Quantity"/>
+      <LocalizedSampleString Key="Northwind_Orders_USA" Value="In USA"/>
+	  <LocalizedSampleString Key="ExpenseHeaders" Value="Expenses;Feb;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
+	  <LocalizedSampleString Key="Months" Value="Jan;Feb;Mar;Apr;May;Jun;Jul;Aug;Sep;Oct;Nov;Dec"/>
+	  <LocalizedSampleString Key="Line" Value="Line"/>
+	  <LocalizedSampleString Key="Column" Value="Column"/>
+	  <LocalizedSampleString Key="Generate_Workbook" Value="Generate Workbook"/>	  
+    </LocalizedSampleStrings>
+  </LocalizedContent>
+  
+  <LocalizedContent Language="ja">
+    <Name>Javascript Excel</Name>
+    <Description>
+      Infragistics Ignite UI for jQuery JavaScript Excel ライブラリは、弊社サーバー側 Excel エンジンと同様の拡張可能な Excel 文書オブジェクト モデルをブラウザーまたは Node.js などの JS ランタイムで提供します。Excel 文書を作成して操作し、数式などの機能も使用できます。このサンプルでは、簡易な表を Excel へエクスポートする方法を紹介します。
+    </Description>
+    <PageKeywords></PageKeywords>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="Export_Excel_Button" Value="Excel へエクスポート (.xlsx)"/>
+      <LocalizedSampleString Key="ExportingWB" Value="ワークブックへエクスポートしています"/>
+      <LocalizedSampleString Key="SavingWB" Value="ワークブックを保存しています"/>
+      <LocalizedSampleString Key="CreateFile" Value="ファイルを作成"/>
+      <LocalizedSampleString Key="ErrorExporting" Value="エクスポート エラー: "/>
+      <LocalizedSampleString Key="Acme,Inc." Value="アクミ会社"/>
+      <LocalizedSampleString Key="Invoice#32039" Value="請求書 #32039"/>
+      <LocalizedSampleString Key="Date" Value="日付"/>
+      <LocalizedSampleString Key="Description" Value="説明"/>
+      <LocalizedSampleString Key="Qty" Value="数量"/>
+      <LocalizedSampleString Key="Cost/Unit" Value="原価/出荷単位"/>
+      <LocalizedSampleString Key="Total" Value="合計"/>
+      <LocalizedSampleString Key="GarageDoor" Value="ガレージ ドア"/>
+      <LocalizedSampleString Key="Trim" Value="トリム"/>
+      <LocalizedSampleString Key="Install/Labor" Value="インストール/就労"/>
+      <LocalizedSampleString Key="GRANDTOTAL" Value="合計"/>
+      <LocalizedSampleString Key="Project/Client" Value="プロジェクト/クライアント"/>
+      <LocalizedSampleString Key="Status" Value="状態"/>
+      <LocalizedSampleString Key="EstDuration" Value="予想期間 (月)"/>
+      <LocalizedSampleString Key="BankofWinniwonka" Value="インフラジスティックス銀行"/>
+      <LocalizedSampleString Key="InProgress" Value="処理中"/>
+      <LocalizedSampleString Key="Arvalis,Inc." Value="アルバリス社"/>
+      <LocalizedSampleString Key="Negotiation" Value="交渉"/>
+      <LocalizedSampleString Key="PanamoramicStudios" Value="パナモラミック スタジオ"/>
+      <LocalizedSampleString Key="Werkz.me" Value="Werkz.me"/>
+      <LocalizedSampleString Key="ChangeRequest" Value="変更要求"/>
+      <LocalizedSampleString Key="ID" Value="ID"/>
+      <LocalizedSampleString Key="Applicant" Value="応募者"/>
+      <LocalizedSampleString Key="Comment" Value="コメント"/>
+      <LocalizedSampleString Key="JackBanner" Value="ジャック バナー"/>
+      <LocalizedSampleString Key="Approved" Value="承認"/>
+      <LocalizedSampleString Key="ArminBarrywater" Value="アーミン バリウォーター"/>
+      <LocalizedSampleString Key="InReview" Value="レビュー"/>
+      <LocalizedSampleString Key="Underwriter" Value="保険業者が来週まで不在"/>
+      <LocalizedSampleString Key="ShielaDonahue" Value="シエラ ドナヒュー"/>
+      <LocalizedSampleString Key="PerryKane" Value="ペリー ケイン"/>
+      <LocalizedSampleString Key="OnHold" Value="保留中"/>
+      <LocalizedSampleString Key="Waiting" Value="顧客からの書類待ち"/>
+      <LocalizedSampleString Key="XavierFannello" Value="ハビエア ファネロー"/>
+      <LocalizedSampleString Key="New" Value="新規"/>
+      <LocalizedSampleString Key="GeorgiAngelchov" Value="ジョージ アンゲルチョブ"/>
+      <LocalizedSampleString Key="ImeldaSanchez" Value="イメルダ サンチェズ"/>
+      <LocalizedSampleString Key="TableImage" Value="../../images/samples/client-side-excel-library/excel-table-ja.png"/>
+      <LocalizedSampleString Key="FormattingImage" Value="../../images/samples/client-side-excel-library/excel-formatting-ja.png"/>
+      <LocalizedSampleString Key="FormulasImage" Value="../../images/samples/client-side-excel-library/excel-formulas-ja.png"/>
+      <LocalizedSampleString Key="ConditionalFormatImage" Value="../../images/samples/client-side-excel-library/excel-conditional-formatting-sample-image.png"/>
+      <LocalizedSampleString Key="Download_file" Value="サンプル"/>
+      <LocalizedSampleString Key="Sample_file" Value="Excel ファイルのダウンロード"/>
+      <LocalizedSampleString Key="Select_excel_file" Value="[ファイルを選択]/[参照...] ボタンをクリックして、サンプル Excel ファイルを選択します。"/>
+      <LocalizedSampleString Key="Invalid_file" Value="選択のファイル形式がサポートされていません。有効な Excel ファイルを選択してください ('.xls, *.xlsx')。"/>
+      <LocalizedSampleString Key="Corrupted_file" Value="Excel ファイルは破損しています。"/>
+      <LocalizedSampleString Key="Line" Value="折れ線"/>
+      <LocalizedSampleString Key="Column" Value="柱状"/>
+      <LocalizedSampleString Key="Generate_Workbook" Value="ワークブックを生成"/>
+      <LocalizedSampleString Key="Northwind_Company_CompanyID" Value="会社 ID"/>
+      <LocalizedSampleString Key="Northwind_Company_CompanyName" Value="会社名"/>
+      <LocalizedSampleString Key="Northwind_Company_FreightExpenses" Value="輸送費"/>
+      <LocalizedSampleString Key="Northwind_Customers_ContactName" Value="名前"/>
+      <LocalizedSampleString Key="Northwind_Customers_ContactTitle" Value="役職"/>
+      <LocalizedSampleString Key="Northwind_Orders_Freight" Value="輸送"/>
+      <LocalizedSampleString Key="Northwind_Orders_OrderID" Value="注文 ID"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipName" Value="配送先"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipAddress" Value="配送先住所"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipCity" Value="配送先市町村"/>
+      <LocalizedSampleString Key="Northwind_Orders_ShipCountry" Value="配送先の国"/>
+    </LocalizedSampleStrings>
+  </LocalizedContent>
+  
+  <ClientApiUrl></ClientApiUrl>
+  <ForumNumber>556</ForumNumber>
+  <HelpPageName>javascript-excel-library</HelpPageName>
+  <IconImage></IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>excel-conditional-formatting</Sample>
+    <Sample>excel-table</Sample>
+    <Sample>excel-formatting</Sample>
+    <Sample>excel-formulas</Sample>
+    <Sample>excel-import-data</Sample>
+    <Sample>excel-worksheet-charts</Sample>
+    <Sample>excel-worksheet-filtering</Sample>
+    <Sample>excel-worksheet-sorting</Sample>
+	<Sample>excel-working-with-sparklines</Sample>
+	<Sample>excel-sparklines-and-data-trends</Sample>
+  </TOC>
+</Component>

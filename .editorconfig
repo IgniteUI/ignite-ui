@@ -1,0 +1,71 @@
+# EditorConfig: https://editorconfig.org
+#
+# Describes the style each area already uses so that editors keep to it. It is not a target to
+# reformat existing code to. Where an area mixes styles nothing is set, and editors detect the
+# indentation per file: packages/mvc/Infragistics.Web.Mvc, the other C# in apps/, and samples/. Line
+# endings come from .gitattributes. Charset and trailing whitespace are only set for the newer code:
+# the older code mixes them, and an editor would otherwise rewrite lines nobody touched.
+root = true
+
+[*.{sln,bat,cmd}]
+end_of_line = crlf
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# npm writes these with two spaces.
+[{package.json,package-lock.json}]
+indent_style = space
+indent_size = 2
+
+# Visual Studio resource and configuration files.
+[*.{resx,config}]
+indent_style = space
+indent_size = 2
+
+# packages/igniteui: the controls use tabs, as the jQuery style in eslint.config.mjs expects.
+[packages/igniteui/Source/**.js]
+indent_style = tab
+indent_size = 4
+
+# packages/igniteui: the build scripts, the Vitest and ESLint configurations, specs, harness and test
+# data.
+[packages/igniteui/*.mjs]
+indent_style = space
+indent_size = 4
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[packages/igniteui/build/**.mjs]
+indent_style = space
+indent_size = 4
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[packages/igniteui/Tests/{data,spec,harness}/**.{js,mjs}]
+indent_style = space
+indent_size = 4
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# packages/mvc
+[packages/mvc/{ignite-ui-mvc-lob,Infragistics.Web.AspNetCore}/**.cs]
+indent_style = space
+indent_size = 4
+
+[packages/mvc/{ignite-ui-mvc-dv,Infragistics.Web.Mvc.Mobile}/**.cs]
+indent_style = tab
+indent_size = 4
+
+# apps/samples-browser
+[apps/samples-browser/**.{cs,cshtml,html,ts}]
+indent_style = space
+indent_size = 4
+
+[apps/samples-browser/**.xml]
+indent_style = space
+indent_size = 2

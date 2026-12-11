@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Series Tooltips</title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+    <script type="text/javascript" src="../../data-files/world-energy-production.js"></script>
+
+    <!-- Custom Tooltip Template -->
+    <script id="tooltipTemplate" type="text/x-jquery-tmpl">
+        <div style="color: #44ACD6">
+            <span>$$(Country_USA) </span><span>${item.Year}</span><br />
+            $$(Country_Total): <span style="font-weight: bold">${item.UnitedStates}</span>
+        </div>
+    </script>
+
+    <script>
+        $(function () {
+            $("#chart").igDataChart({
+                dataSource: everyThreeYears,
+                height: "400px",
+                width: "100%",
+                title: "$$(Chart_title_energy_production)",
+                subtitle: "$$(Chart_subtitle_energy_production)",
+                axes: [{
+                    name: "Year",
+                    type: "categoryX",
+                    label: "Year",
+                    title: "$$(Data_Year)",
+                    gap: 0.8,
+                }, {
+                    name: "Volume",
+                    type: "numericY",
+                    title: "$$(Data_EnergyUnits)"
+                }],
+                series: [{
+                    // showTooltip: true enables the default tooltips
+                    showTooltip: true,
+                    // if a custom tooltipTemplate is set,
+                    // the default tooltip will not be shown
+                    tooltipTemplate: "tooltipTemplate",
+                    name: "United States",
+                    title: "$$(Country_USA)",
+                    type: "column",
+                    valueMemberPath: "UnitedStates",
+                    xAxis: "Year",
+                    yAxis: "Volume",
+                    thickness: .01
+                },
+                {
+                    showTooltip: true,
+                    name: "China",
+                    title: "$$(Country_China)",
+                    type: "column",
+                    valueMemberPath: "China",
+                    xAxis: "Year",
+                    yAxis: "Volume",
+                    thickness: .01
+                },
+                {
+                    showTooltip: true,
+                    name: "Russia",
+                    title: "$$(Country_Russia)",
+                    type: "column",
+                    valueMemberPath: "Russia",
+                    xAxis: "Year",
+                    yAxis: "Volume",
+                    thickness: .01
+                }, {
+                    showTooltip: true,
+                    name: "Saudi Arabia",
+                    title: "$$(SaudiArabia)",
+                    type: "column",
+                    valueMemberPath: "SaudiArabia",
+                    xAxis: "Year",
+                    yAxis: "Volume",
+                    thickness: .01
+                }, {
+                    showTooltip: true,
+                    name: "Canada",
+                    title: "$$(Canada)",
+                    type: "column",
+                    valueMemberPath: "Canada",
+                    xAxis: "Year",
+                    yAxis: "Volume",
+                    thickness: .01
+                }],
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                windowResponse: "immediate"
+            });
+        });
+    </script>
+    <div id="chart"></div>
+    <div class="EIAdata-attribution">
+        $$(Chart_lbl_energyDataFrom):<br />
+        <a href="http://www.eia.gov/" target="_blank">U.S. Energy Information Administration (2012)</a>
+    </div>
+</body>
+</html>

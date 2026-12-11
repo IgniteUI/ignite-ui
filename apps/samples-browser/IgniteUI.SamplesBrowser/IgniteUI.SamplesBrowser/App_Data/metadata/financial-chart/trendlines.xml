@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Trendline</Title>
+    <ShortDescription>This sample demonstrates the Trendline of the Financial Chart.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>トレンドライン</Title>
+    <ShortDescription>このサンプルはファイナンシャル チャートのトレンドラインを紹介します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

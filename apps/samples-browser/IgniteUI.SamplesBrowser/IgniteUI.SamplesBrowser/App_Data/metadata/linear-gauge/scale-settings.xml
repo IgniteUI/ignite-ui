@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Scale Settings</Title>
+    <Description>This sample demonstrates the supported scale configurations of the igLinearGauge control.</Description>
+<ShortDescription>This sample demonstrates the supported scale configurations of the igLinearGauge control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Scale (igLinearGauge)" TopicName="iglineargauge-configuring-the-scale"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>スケール設定</Title>
+    <Description>このサンプルでは、igLinearGauge コントロールのサポートされるスケール構成を紹介します。</Description>
+<ShortDescription>このサンプルでは、igLinearGauge コントロールのサポートされるスケール構成を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="スケールの構成 (igLinearGauge)" TopicName="iglineargauge-configuring-the-scale"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="tickStartExtent" LinkUrl="ui.iglineargauge#options:tickStartExtent" />
+    <ApiLink Text="minorTickEndExtent" LinkUrl="ui.iglineargauge#options:minorTickEndExtent" />
+    <ApiLink Text="minorTickStartExtent" LinkUrl="ui.iglineargauge#options:minorTickStartExtent" />
+    <ApiLink Text="tickBrush" LinkUrl="ui.iglineargauge#options:tickBrush" />
+    <ApiLink Text="ticksPreTerminal" LinkUrl="ui.iglineargauge#options:ticksPreTerminal" />
+    <ApiLink Text="ticksPostInitial" LinkUrl="ui.iglineargauge#options:ticksPostInitial" />
+  </ApiLinks>
+</Sample>

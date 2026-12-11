@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />    
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+       
+</head>
+<body>
+	<h3>$$(single_cell_selection)</h3>
+	<!-- Target element for the CellSelection igGrid -->
+	 <table id="singleCellSelectionGrid"></table>
+	<br />
+	<h3>$$(multiple_cell_selection)</h3>
+	<!-- Target element for the CellSelection igGrid -->
+	<table id="multipleCellSelectionGrid"></table>
+	<br />
+	 <h3>$$(multiple_row_selection)</h3>
+	<!-- Target element for the RowSelection igGrid -->
+	<table id="rowSelectionGrid"></table>
+	<br />
+	<h3>$$(multiple_row_selection_row_selectors)</h3>
+	<!-- Target element for the RowSelection igGrid -->
+	<table id="rowSelectionRowSelectorsGrid"></table>
+
+	<!--Sample JSON Data-->
+	<script src="../../data-files/nw-employees.js"></script>
+
+	<script>
+	$(function () {
+			createSingleCellSelectionGrid();
+			createMultipleCellSelectionGrid();
+			createRowSelectionGrid();
+			createRowSelectionRowSelectorsGrid();
+	});
+		
+	function createSingleCellSelectionGrid() {
+		$("#singleCellSelectionGrid").igGrid({
+				width: "100%",
+				autoGenerateColumns: false,
+				dataSource: northwindEmployees,
+				responseDataKey: "results",
+				dataSourceType: "json",
+				columns: [
+					{ headerText: "$$(Northwind_Employees_EmployeeID)", key: "ID", dataType: "number", width: "120px" },
+					{ headerText: "$$(Northwind_Employees_Name)", key: "Name", dataType: "string" },
+					{ headerText: "$$(Northwind_Employees_Title)", key: "Title", dataType: "string" },
+					{ headerText: "$$(Northwind_Employees_Phone)", key: "Phone", dataType: "string" }
+				],
+				features: [
+					{
+						name: 'Responsive',
+						enableVerticalRendering: false,
+						columnSettings: [
+							{
+								columnKey: 'ID',
+								classes: 'ui-hidden-phone'
+							}
+						]
+					},
+					{
+						name: "Selection",
+						mode: "cell",
+						multipleSelection: false,
+						touchDragSelect: false, // this is true by default
+						multipleCellSelectOnClick: false
+					}
+				]
+		});
+	}
+	function createMultipleCellSelectionGrid() {
+		$("#multipleCellSelectionGrid").igGrid({
+			width: "100%",
+			autoGenerateColumns: false,
+			dataSource: northwindEmployees,
+			responseDataKey: "results",
+			dataSourceType: "json",
+			columns: [
+				{ headerText: "$$(Northwind_Employees_EmployeeID)", key: "ID", dataType: "number", width: "120px" },
+				{ headerText: "$$(Northwind_Employees_Name)", key: "Name", dataType: "string" },
+				{ headerText: "$$(Northwind_Employees_Title)", key: "Title", dataType: "string" },
+				{ headerText: "$$(Northwind_Employees_Phone)", key: "Phone", dataType: "string" }
+			],
+			features: [
+					{
+						name: 'Responsive',
+						enableVerticalRendering: false,
+						columnSettings: [
+							{
+								columnKey: 'ID',
+								classes: 'ui-hidden-phone'
+							}
+						]
+					},
+					{
+						name: "Selection",
+						mode: "cell",
+						multipleSelection: true,
+						touchDragSelect: false, // this is true by default
+						multipleCellSelectOnClick: false,
+						allowMultipleRangeSelection: true
+					}
+			]
+		});
+	}
+
+	function createRowSelectionGrid() {
+		$("#rowSelectionGrid").igGrid({
+			width: "100%",
+			autoGenerateColumns: false,
+			dataSource: northwindEmployees,
+			responseDataKey: "results",
+			dataSourceType: "json",
+			columns: [
+				{ headerText: "$$(Northwind_Employees_EmployeeID)", key: "ID", dataType: "number", width: "120px" },
+				{ headerText: "$$(Northwind_Employees_Name)", key: "Name", dataType: "string" },
+				{ headerText: "$$(Northwind_Employees_Title)", key: "Title", dataType: "string" },
+				{ headerText: "$$(Northwind_Employees_Phone)", key: "Phone", dataType: "string" }
+			],
+			features: [
+				{
+					name: 'Responsive',
+					enableVerticalRendering: false,
+					columnSettings: [
+						{
+							columnKey: 'ID',
+							classes: 'ui-hidden-phone'
+						}
+					]
+				},
+				{
+					name: "Selection",
+					mode: 'row',
+					multipleSelection: true
+				}
+			]
+		});
+	}
+	function createRowSelectionRowSelectorsGrid() {
+		$("#rowSelectionRowSelectorsGrid").igGrid({
+			width: "100%",
+			autoGenerateColumns: false,
+			dataSource: northwindEmployees,
+			responseDataKey: "results",
+			dataSourceType: "json",
+			columns: [
+				{ headerText: "$$(Northwind_Employees_EmployeeID)", key: "ID", dataType: "number", width: "120px" },
+				{ headerText: "$$(Northwind_Employees_Name)", key: "Name", dataType: "string" },
+				{ headerText: "$$(Northwind_Employees_Title)", key: "Title", dataType: "string" },
+				{ headerText: "$$(Northwind_Employees_Phone)", key: "Phone", dataType: "string" }
+			],
+			features: [
+				{
+					name: 'Responsive',
+					enableVerticalRendering: false,
+					columnSettings: [
+						{
+							columnKey: 'ID',
+							classes: 'ui-hidden-phone'
+						}
+					]
+				},
+					{
+						name: "Selection",
+						mode: 'row',
+						multipleSelection: true
+					},
+					{
+						name: "RowSelectors",
+						enableCheckBoxes: true,
+						enableRowNumbering: false,
+						enableSelectAllForPaging: true // this option is true by default
+					},
+					{
+						name: "Paging",
+						pageSize: 5
+					}
+			]
+		});
+	}
+    </script>
+</body>
+</html>

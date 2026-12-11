@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Loader JavaScript File -->
+    <script src="../../igniteui/js/infragistics.loader.js" type="text/javascript"></script>
+
+</head>
+<body>
+
+    <table id="grid"></table>
+
+    <!-- Data File -->
+    <script src="../../data-files/northwind.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: "../../igniteui/js/",
+            cssPath: "../../igniteui/css/",
+            resources: "igHierarchicalGrid.*",
+            ready: function () {
+            
+                $("#grid").igHierarchicalGrid({
+                    width: "100%",
+                    dataSource: northwind,
+                    initialDataBindDepth: -1,
+                    responseDataKey: "results",
+                    dataSourceType: "json",
+                    autoGenerateColumns: false,
+                    primaryKey: "EmployeeID",
+                    columns: [
+                        { key: "EmployeeID", headerText: "$$(ID)", dataType: "number", width: "15%" },
+                        { key: "LastName", headerText: "$$(last_name)", dataType: "string", width: "25%" },
+                        { key: "FirstName", headerText: "$$(first_name)", dataType: "string", width: "25%" },
+                        { key: "HomePhone", headerText: "$$(home_phone)", dataType: "string", width: "35%" }
+                    ],
+                    childrenDataProperty: "Orders",
+                    autoGenerateLayouts: false,
+                    columnLayouts: [
+                        {
+                            key: "Orders",
+                            autoGenerateColumns: false,
+                            primaryKey: "OrderID",
+                            width: "100%",
+                            columns: [
+                                { key: "OrderID", headerText: "$$(ID)", dataType: "number", width: "10%" },
+                                { key: "CustomerID", headerText: "$$(customer_id)", dataType: "string", width: "10%" },
+                                { key: "Freight", headerText: "$$(Freight)", dataType: "string", width: "10%" },
+                                { key: "ShipName", headerText: "$$(ship_name)", dataType: "string", width: "20%" },
+                                { key: "ShipAddress", headerText: "$$(ship_address)", dataType: "string", width: "20%" },
+                                { key: "ShipCity", headerText: "$$(ship_city)", dataType: "string", width: "15%" },
+                                { key: "ShipCountry", headerText: "$$(ship_country)", dataType: "string", width: "15%" }
+                            ],
+                            features: [
+                                {
+                                    name: "Paging",
+                                    type: "local",
+                                    pageSize: 10
+                                },
+                                {
+                                    name: "Updating",
+                                    enableDataDirtyException: false,
+                                    columnSettings: [
+                                        {
+                                            columnKey: 'OrderID',
+                                            readOnly: true
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    features: [
+                        {
+                            name: "Paging",
+                            type: "local",
+                            pageSize: 4
+                        },
+                        {
+                            name: "Sorting",
+                            type: "local",
+                            inherit: true
+                        },
+                        {
+                            name: "Filtering",
+                            type: "local",
+                            inherit: true
+                        },
+                        {
+                            name: "Updating",
+                            enableDataDirtyException: false,
+                            inherit: true,
+                            columnSettings: [
+                                {
+                                    columnKey: 'EmployeeID',
+                                    readOnly: true
+                                }
+                            ]
+                        },
+                        {
+                            name: "Resizing",
+                            allowDoubleClickToResize: true,
+                            inherit: true
+                        },
+                        {
+                            name: "Tooltips",
+                            visibility: "always",
+                            inherit: true
+                        },
+                        {
+                            name: "Hiding",
+                            inherit: true
+                        },
+                        {
+                            name: "Summaries",
+                            inherit: true
+                        }
+                    ]
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

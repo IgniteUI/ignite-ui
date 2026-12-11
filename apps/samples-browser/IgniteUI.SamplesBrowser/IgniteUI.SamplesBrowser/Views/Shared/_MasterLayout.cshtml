@@ -1,0 +1,138 @@
+﻿@using IgniteUI.SamplesBrowser.Application.Model
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.Enums
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
+@inject Infragistics.IgniteUI.IgChrome.IgChromeService IgChrome
+@inject Config config
+@model ViewModelBase
+
+@{
+    string controllerName = ViewContext.RouteData.Values["controller"].ToString().ToLower();
+    // The Infragistics header and footer (ig-chrome), as on the documentation sites. Replaces the _Header and
+    // _Footer partial views; the product bar of _HeaderSecondary is below, in this layout.
+    var chrome = IgChrome.For(Context);
+}
+
+<!DOCTYPE html>
+<html class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta charset='utf-8'>
+    <title>@Html.Raw(Model.PageTitle)</title>
+    <meta name="description" content="@Model.PageDescription" />
+    <meta name="keywords" content="@Model.PageKeywords" />
+    <link rel="canonical" href="@Model.Url.ToCanonical()" />
+    <link rel="alternate" href="@Model.Url.ToCanonical("en")" hreflang="en">
+    <link rel="alternate" href="@Model.Url.ToCanonical("en")" hreflang="en-us">
+    <link rel="alternate" href="@Model.Url.ToCanonical("ja")" hreflang="ja">
+    <link rel="alternate" href="@Model.Url.ToCanonical("ja")" hreflang="ja-jp">
+    <link rel="alternate" href="@Model.Url.ToCanonical()" hreflang="x-default">
+    <link rel="shortcut icon" type="image/ico" href="@Model.Url.SamplesBrowserContent("~/images/favicon.ico", UrlScheme.Schemeless)" />
+    @if (chrome != null)
+    {
+        <meta name="ig-chrome" content="@chrome.Contract build=@chrome.Build" />
+        @Html.Raw(chrome.Head)
+    }
+    <link href="@Model.Url.SamplesBrowserContent(Model.ThemeCssUrl, UrlScheme.Schemeless)" rel="stylesheet" id="themeCssUrl" />
+    <link href="@Model.Url.SamplesBrowserContent("~/igniteui/css/structure/infragistics.css", UrlScheme.Schemeless)" rel="stylesheet" />
+    <link href="@Model.Url.SamplesBrowserContent("~/css/all.css", UrlScheme.Schemeless)" rel="stylesheet" />
+
+    <script type="text/javascript" src="@Model.Url.SamplesBrowserContent("~/js/all.js", UrlScheme.Schemeless)"></script>
+
+    <script type="text/javascript">
+        var MyAppUrlSettings = {
+            SampleContentURL: '@Url.Action("Sample", "Home")',
+            hostname: '@Model.Url.SamplesBrowserContent("~/")'
+        }
+    </script>
+    @RenderSection("HeadContent", false)
+    @await Html.PartialAsync("_GA", Model)
+    <!-- New font -->
+    <script src="https://use.typekit.net/hgp6gkf.js"></script>
+    <script>try { Typekit.load({ async: true }); } catch (e) { }</script>
+</head>
+<body class="sticky-header">
+
+    @if (chrome != null)
+    {
+        @* `.nv` is `position: sticky`, so the wrapper is sticky too, as in the documentation sites' layout (css/sb-sample.css). *@
+        <div class="ig-chrome-header">
+            @Html.Raw(chrome.Header)
+        </div>
+        <script>
+            // The product bar, the samples menu and the loading overlay are fixed right under this header, whose height
+            // depends on the width and on the synced snapshot: --sb-chrome-height (css/sb-sample.css, css/sb-responsive.css).
+            (function () {
+                var header = document.querySelector(".ig-chrome-header");
+                if (!header || !window.ResizeObserver)
+                    return;
+                new ResizeObserver(function () {
+                    document.documentElement.style.setProperty("--sb-chrome-height", header.offsetHeight + "px");
+                }).observe(header);
+            })();
+        </script>
+    }
+
+    <div id="wrapperDiv">
+        <div id="sampleBrowserContainer" class="sbContainer igw-wrapper clearfix">
+            @* The product bar under the Infragistics header (was the _HeaderSecondary partial view). *@
+            <div class="igw-main-header">
+                <section class="igw-main-nav igw-wrapper" id="menu-cente">
+                    <div class="igw-main-navbar clearfix">
+                        <h3 class="special-for-controls">
+                            <a class="headerIcon_click" href="@config.NavigationAssetsPath/products/ignite-ui">@Resources.Main.Site_Name</a>
+                            <span>| @Resources.Main.Samples</span>
+                        </h3>
+                        <nav class="igw-nav-wrapper">
+                            <ul class="igw-header-nav">
+                                <li><a class="active" href="@Url.Content("~/grid/overview")">@Resources.Main.Samples</a></li>
+                                <li><a href="@config.ThemeGeneratorUrl">@Resources.Main.Theme_Generator</a></li>
+                                <li><a href="@config.HelpDocUrl">@Resources.Main.Help_Topics</a></li>
+                                <li><a href="@config.MainApiUrl">@Resources.Main.Api_Reference</a></li>
+                                <li><a class="igw-mobile-hidden igw-header-btn igw-btn" href="@config.NavigationAssetsPath/products/ignite-ui/download"><span>@Resources.Main.Free_Trial</span></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </section>
+            </div>
+            @if (controllerName != "themeexporter" && controllerName != "scriptcombiner")
+            {
+                <div id="hamburger_click" class="hamburger_click">
+                    @Resources.Main.Menu
+                </div>
+                <div id="searchContainer" class="searchContainer igw-mainContainer sb-layout" style="display:none;">
+                    <div class="tabs-fixed-top-placeholder">
+                        <div class="tabs-fixed-top">
+                            <div class="igw-search-title">
+                                <span unselectable="on" class="previous-btn" style="display: inline-block;"></span>
+                                <h2 class="pageTitle">@Resources.Main.SearchResults</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="loaderCss" style="display: none; position: absolute; height: 250px; background: url(../images/loading.gif) 50% 50% no-repeat;"></div>
+                    <div class="search-results sample-page">
+                        <!-- Search results go here -->
+                    </div>
+                </div>
+                <div id="contentLayer" class="content-layer">
+                    <div class="hamburger_icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                @await Html.PartialAsync("_HamburgerMenu", Model)
+            }
+            <div id="mainContainer" class="igw-mainContainer sb-layout">
+                <div class="tempContainer"></div>
+                @RenderBody()
+            </div>
+        </div>
+        @if (chrome != null)
+        {
+            @Html.Raw(chrome.Footer)
+        }
+    </div>
+</body>
+</html>

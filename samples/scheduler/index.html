@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>igScheduler Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+
+
+    <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+    <!--<script src="http://code.jquery.com/jquery-1.9.1.js"></script>-->
+    <!--<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>-->
+    <script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<script src="/ig/js/infragistics.scheduler-bundled.js"></script>
+
+
+    <!-- <script src="/ig/js/modules/i18n/infragistics.ui.popover-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.popover-ru.js"></script> -->
+
+    <!-- <script src="/ig/js/modules/i18n/infragistics.ui.notifier-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.notifier-ru.js"></script>
+	 -->
+
+<!--     <script src="/ig/js/modules/i18n/infragistics.ui.validator-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.validator-ru.js"></script> -->
+
+    <!-- <script src="/ig/js/modules/i18n/infragistics.ui.combo-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.combo-ru.js"></script> -->
+
+<!--    <script src="/ig/js/modules/i18n/infragistics.ui.editors-bg.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-es.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-de.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-ja.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-fr.js"></script>
+   <script src="/ig/js/modules/i18n/infragistics.ui.editors-ru.js"></script> -->
+
+    <!-- <script src="/ig/js/modules/i18n/infragistics.ui.scroll-bg.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-de.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-ja.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-fr.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.ui.scroll-ru.js"></script> -->
+
+    <!-- ext -->
+    <!-- xml -->
+    <!-- dv -->
+
+    <!-- scheduler -->
+
+
+	<script src="/ig/js/modules/i18n/regional/infragistics.ui.regional-en.js"></script>
+	<!-- <script src="/ig/js/modules/i18n/regional/infragistics.ui.regional-ja.js"></script> -->
+
+	<!-- <script src="/ig/js/modules/i18n/infragistics.ui.scheduler-bg.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-es.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-de.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-ja.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-fr.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.ui.scheduler-ru.js"></script> -->
+
+
+    <style type="text/css">
+        html, body {
+            margin: 0;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <input type="button" value="get appointments" onclick="getAppointments()" />
+    <div id="scheduler"></div>
+    <span id="message"></span>
+	<script type="text/javascript" src="data-files/scheduler-data.js"></script>
+    <script type="text/javascript">
+        function getAppointments() {
+            var appointments = $("#scheduler").igScheduler("getAppointmentsInRange", new Date("01/10/17"), new Date("31/10/17"));
+            console.log(appointments);
+        };
+
+        $(function () {
+
+            // var morningShift = new $.ig.scheduler.WorkingHoursCollection();
+            // morningShift.add(6, 14);
+
+            // var daysOfWeekSettingsCollection = new $.ig.scheduler.ScheduleDaysOfWeekSettings();
+            // daysOfWeekSettingsCollection.monday = new $.ig.scheduler.ScheduleDayOfWeekSettings();
+            // daysOfWeekSettingsCollection.monday.isWorkday = true;
+            // daysOfWeekSettingsCollection.monday.workingHours = morningShift;
+
+            // daysOfWeekSettingsCollection.tuesday = new $.ig.scheduler.ScheduleDayOfWeekSettings();
+            // daysOfWeekSettingsCollection.tuesday.isWorkday = false;
+            // daysOfWeekSettingsCollection.tuesday.workingHours = morningShift;
+
+            // daysOfWeekSettingsCollection.thursday = new $.ig.scheduler.ScheduleDayOfWeekSettings();
+            // daysOfWeekSettingsCollection.thursday.isWorkday = true;
+            // daysOfWeekSettingsCollection.thursday.workingHours = morningShift;
+
+            $("#scheduler").igScheduler({
+                // height: "100%",
+                //width: "100%",
+                //views: ["monthView", "agendaView"],
+                //viewMode: "agendaView",
+                //locale: "ja-JP",
+                //daysOfWeekSettings: daysOfWeekSettingsCollection,
+                selectedDate: today,
+				//language: 'en',
+                //regional: 'en',
+                dataSource: appointments,
+                resources: resources,
+                agendaViewSettings: {
+                    // dateRangeInterval: 3
+                },
+                monthViewSettings: {
+                    //isAgendaVisible: true, //monthViewAgendaVisibility: "collapsed",
+                    //agendaVisibilityType: "allAppointments", //monthViewAgendaAppointmentScope: "onlyAppointmentsForSelectedMonthViewDay",
+                    //viewSplitOrientation: "horizontal", //viewSplitOrientation: "horizontal",
+                    //isHorizontalSeparatorVisibile: false, //monthViewHorizontalSeparatorVisibility: "collapsed",
+                    //isVerticalSeparatorVisibile: true, //monthViewVerticalSeparatorVisibility: "collapsed",
+                    //isWeekdayVisisble: false, //monthViewDayOfWeekHeaderVisibility: "collapsed",
+
+                    //isWeekNumberVisible: true, //monthViewWeekNumberVisibility: "collapsed",
+                    //showPreviousMonthDays: true, //monthViewLeadingDayVisibility: "collapsed",
+                    //showNextMonthDays: true //monthViewTrai
+                },
+                weekViewSettings: {
+                    timeSlotInterval: "fiveMinutes",
+                    weekViewDisplayMode: "workingDaysOnly",
+                    workingHoursDisplayMode: "workingHoursOnly"
+                },
+                dayViewSettings: {
+                    timeSlotInterval: "tenMinutes",
+                    dayViewNumberOfDays: "1",
+                },
+                views: [ "monthView", "agendaView", "weekView", "dayView" ],
+                viewChanging: function () {
+                    //return false;
+                },
+                appointmentDialogOpening: function (evt, ui) {
+                    //console.log("appointment dialog opening, is appointment new :" + ui.isAppointmentNew);
+                    //return false;
+                },
+                appointmentDialogOpened: function (evt, ui) {
+                    //console.log("appointment dialog opened, is appointment new :" + ui.isAppointmentNew);
+                },
+                appointmentDialogClosing: function (evt, ui) {
+                    //console.log("appointment dialog closing, is appointment new :" + ui.isAppointmentNew);
+                    //return false;
+                },
+                appointmentDialogClosed: function (evt, ui) {
+                    //console.log("appointment dialog closed, is appointment new :" + ui.isAppointmentNew);
+                },
+                appointmentCreating: function (evt, ui) {
+                    console.log("appointment creating");
+                    console.log("New appointment:", ui.appointment);
+                    // ui.appointment.subject = "Changed from event!!!";
+                    // return false;
+                },
+                appointmentCreated: function (evt, ui) {
+                    console.log("appointment created");
+                    console.log("New appointment:", ui.appointment);
+                },
+                appointmentDeleting: function (evt, ui) {
+                    console.log("appointment deleting");
+                    console.log(ui.appointment);
+                    // return false;
+                },
+                appointmentDeleted: function (evt, ui) {
+                    console.log("appointment deleted");
+                    console.log(ui.appointmentId);
+                },
+                appointmentEditing: function (evt, ui) {
+                    console.log("appointment editing");
+                    console.log("Old appointment data:", ui.appointment);
+                    console.log("New appointment data:", ui.newAppointment);
+                },
+                appointmentEdited: function (evt, ui) {
+                    console.log("appointment edited");
+                    console.log("Appointment data:", ui.appointment);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

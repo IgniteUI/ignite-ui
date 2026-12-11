@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>XML Binding</Title>
+    <Description>The combo supports binding to XML data. This sample shows a basic example of binding to an XML string.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XML のバインド</Title>
+    <Description>コンボは XML データへのバインドをサポートします。このサンプルは XML 文字列へのバインドの例を紹介します。</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XML のバインド</Title>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/xml-binding.html</OSSSampleUrl>
+  <Tags>Data Binding,XML</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igcombo#options:dataSource" />
+    <ApiLink Text="valueKey" LinkUrl="ui.igcombo#options:valueKey" />
+    <ApiLink Text="textKey" LinkUrl="ui.igcombo#options:textKey" />
+    <ApiLink Text="ig.DataSource.settings.type" LinkUrl="ig.datasource#options:settings.type" />
+    <ApiLink Text="ig.DataSource.settings.schema" LinkUrl="ig.datasource#options:settings.schema" />
+    <ApiLink Text="ig.DataSource.settings.dataSource" LinkUrl="ig.datasource#options:settings.dataSource" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>KnockoutJS Binding</Title>
+    <Description>
+      <![CDATA[
+      <b>Note: </b>The Knockout extensions do not work with the ASP.NET MVC Helpers.
+      ]]>
+      </Description>  
+    <ShortDescription>
+      This sample demonstrates how to bind igTree to hierarchical data managed by KnockoutJS data bindings.
+    </ShortDescription> 
+    <HelpTopics>
+      <HelpTopic Title="Configuring Knockout Support " TopicName="igtree-knockoutjs-support"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>KnockoutJS のバインド</Title>
+    <Description>
+      <![CDATA[
+      <b>注: </b>Knockout 拡張機能は ASP.NET MVC ヘルパーとは動作しません。
+      ]]>
+      </Description>
+    <ShortDescription>
+      このサンプルでは、KnockoutJS データ バインディングによって処理される階層データを igTree にバインドする方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Knockout サポートの構成" TopicName="igtree-knockoutjs-support"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Remote</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tree/bind-tree-with-ko.html</OSSSampleUrl>
+  <Tags>Data Binding,Knockout</Tags>
+</Sample>

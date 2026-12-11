@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Validation</Title>
+    <Description>In this example, the standard data annotation attributes are applied to the model class to set the validation options. The ValidationMessage is applied to the order due date and ship method fields. This implementation shows how the igValidators automatically swap the error message into the helper and their default message is not shown. Use of ValidationMessageFor frees you to group and rearrange the validation messages in ways specific to your application.</Description>
+<ShortDescription>This sample demonstrates how to use data annotation attributes to set validation options on igEditors.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring" TopicName="configuring-igeditors-at-runtime" />
+			<HelpTopic Title="Configuring ASP.NET MVC Validation" TopicName="configuring-asp.net-mvc-validation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>データ注釈の検証</Title>
+    <Description>この例では、標準のデータ注釈の属性がモデル クラスで検証オプションを設定するために適用されます。ValidationMessage は「注文期限」と「出荷方法」フィールドに適用されます。この実装は、igValidators がエラー メッセージを自動的にヘルパーに切り替え、デフォルトのメッセージを表示しない方法を紹介します。ValidationMessageFor は検証メッセージをアプリケーションに合わせてグループ化および再配置できます。</Description>
+<ShortDescription>このサンプルでは、igEditors でデータ注釈属性を使用して検証オプションを設定する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="構成" TopicName="configuring-igeditors-at-runtime" />
+			<HelpTopic Title="ASP.NET MVC 検証の構成" TopicName="configuring-asp.net-mvc-validation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC,Validation</Tags>
+</Sample>

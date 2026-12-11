@@ -1,0 +1,14 @@
+# Paths specific to the samples browser. The repository-wide rules are in the root .gitignore.
+
+# Ignite UI TypeScript generated files
+typescript.js
+*.js.map
+
+/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/js/data-source/json-binding.js
+/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/js/grid/json-binding.js
+/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/Ionic.Zip.xml
+
+# Ignite UI install path
+/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/igniteui
+/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/Content
+/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/Scripts

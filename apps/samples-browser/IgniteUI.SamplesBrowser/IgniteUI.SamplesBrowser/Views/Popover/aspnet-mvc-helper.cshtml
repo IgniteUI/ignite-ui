@@ -1,0 +1,98 @@
+﻿@using Infragistics.Web.Mvc
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>
+
+</head>
+<body>
+     <style type="text/css">
+        .ui-igpopover > .ui-widget-content {           
+            padding: 5px;
+            background-color: #f9e6e7;
+            -moz-border-radius: 8px;
+            -webkit-border-radius: 8px;
+            border-radius: 8px;
+            border-left-color: none !important;
+        }       
+        .ui-igpopover-arrow-left {
+            border-right-color: #f9e6e7;
+        }
+        .ui-igpopover-arrow-top {
+            border-bottom-color: #f9e6e7;
+        }
+        .ui-igpopover-arrow-bottom {
+            border-top-color: #f9e6e7;
+        }
+        .ui-igpopover-arrow-right {
+            border-left-color: #f9e6e7;
+        }
+    </style>
+
+    <div id="formPopover">
+        @(Html.Infragistics()
+            .TextEditor()
+            .ID("userNameEditor")
+            .TextMode(TextEditorTextMode.Text)
+            .Height("30px")
+            .PlaceHolder("$$(sign_in_lbl)")
+            .HtmlAttributes(new Dictionary<string, object> { { "title", "$$(sign_in_username)" } })
+            .Render()
+        )
+        <br />
+        <br />
+        @(Html.Infragistics()
+            .TextEditor()
+            .ID("passwordEditor")
+            .TextMode(TextEditorTextMode.Password)
+            .Height("30px")
+            .PlaceHolder("$$(sign_in_lbl_pass)")
+            .HtmlAttributes(new Dictionary<string, object> { { "title", "$$(sign_in_pass)" } })
+            .Render()
+        )
+        <br />
+        <br />
+    </div>
+    <input type="button" id="btnSubmit" />
+    @(Html.Infragistics().Popover()
+        .ID("formPopover input[title]")
+        .Direction(PopoverDirection.Right)
+        .Position(PopoverPosition.Balanced)
+        .HeaderTemplate(headerTemplate =>
+            {
+                headerTemplate.CloseButton(false);
+            })    
+        .ShowOn(ShowOn.MouseEnter)
+        .Render())
+    <script>
+        $( function ()
+        {
+            $( "#btnSubmit" ).igButton( {
+                labelText: "$$(sign_in_btn)",
+                click: function ()
+                {
+                	showFormPopover($('#formPopover input[title]'));
+                }
+            } );
+            function showFormPopover( target )
+            {
+                target.igPopover( "show");
+            }
+        } );
+    </script>
+</body>
+</html>

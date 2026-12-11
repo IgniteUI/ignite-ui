@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+	<LocalizedContent Language="en">
+		<Name>Zoombar</Name>
+		<SampleStrings>
+			<LocalizedSampleString Key="Zoombar_Custom_Button_Day" Value="Day"/>
+			<LocalizedSampleString Key="Zoombar_Custom_Button_Week" Value="Week"/>
+			<LocalizedSampleString Key="Zoombar_Custom_Button_Month" Value="Month"/>
+			<LocalizedSampleString Key="Chart_lbl_priceSeries" Value="Price Series" />
+			<LocalizedSampleString Key="Zoombar_Chart_Tooltip_Open" Value="Open" />
+			<LocalizedSampleString Key="Zoombar_Chart_Tooltip_Close" Value="Close" />
+			<LocalizedSampleString Key="Zoombar_Chart_Tooltip_High" Value="High" />
+			<LocalizedSampleString Key="Zoombar_Chart_Tooltip_Low" Value="Low" />
+      <LocalizedSampleString Key="Zoombar_Chart_Axis_Price" Value="Price" />
+      <LocalizedSampleString Key="Zoombar_Chart_Axis_Date" Value="Date" />
+		</SampleStrings>
+		<Description>The igZoombar is a jQuery UI zooming slider control. It is similar to a slider and has two handles representing minimum and maximum values. You can use it with the igDataChart to easily display a subset of the data. See the complete list of samples in the menu.</Description>
+		<PageKeywords>igZoombar</PageKeywords>
+		<SampleGroups>
+			<SampleGroup ID="1">DataChart Integration</SampleGroup>
+		</SampleGroups>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Name>ズームバー</Name>
+		<SampleStrings>
+			<LocalizedSampleString Key="Zoombar_Custom_Button_Day" Value="日"/>
+			<LocalizedSampleString Key="Zoombar_Custom_Button_Week" Value="週"/>
+			<LocalizedSampleString Key="Zoombar_Custom_Button_Month" Value="月"/>
+			<LocalizedSampleString Key="Chart_lbl_priceSeries" Value="価格シリーズ" />
+			<LocalizedSampleString Key="Zoombar_Chart_Tooltip_Open" Value="始値" />
+			<LocalizedSampleString Key="Zoombar_Chart_Tooltip_Close" Value="終値" />
+			<LocalizedSampleString Key="Zoombar_Chart_Tooltip_High" Value="高値" />
+			<LocalizedSampleString Key="Zoombar_Chart_Tooltip_Low" Value="安値" />
+      <LocalizedSampleString Key="Zoombar_Chart_Axis_Price" Value="価格" />
+      <LocalizedSampleString Key="Zoombar_Chart_Axis_Date" Value="日付" />
+		</SampleStrings>
+		<Description>igZoombar は jQuery UI のズーム スライダー コントロールです。スライダーのようなコントロールです。最小値および最大値を表す 2 つのハンドルがあります。igDataChart と使用すると、データのサブセットを表示できます。サンプルをすべて表示するには、メニューを参照してください。</Description>
+		<PageKeywords>igZoombar</PageKeywords>
+		<SampleGroups>
+			<SampleGroup ID="1">DataChart の結合</SampleGroup>
+		</SampleGroups>
+	</LocalizedContent>
+	<ClientApiUrl>ui.igzoombar</ClientApiUrl>
+	<HelpPageName>igzoombar-landingpage</HelpPageName>
+	<ForumNumber>815</ForumNumber>
+	<IconImage>jquery-zoombar-logo.png</IconImage>
+	<ClientRuntime>jQueryUI</ClientRuntime>
+	<IsFeatureComponent>True</IsFeatureComponent>
+	<TOC>
+		<Sample>financial-chart</Sample>
+    <Sample>typescript</Sample>
+	</TOC>
+</Component>

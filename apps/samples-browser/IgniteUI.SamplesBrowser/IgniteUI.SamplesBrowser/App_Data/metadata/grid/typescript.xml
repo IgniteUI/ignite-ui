@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      This sample demonstrates how to use TypeScript for creating igGrid and features like Paging, Filtering and Sorting.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      このサンプルでは、ページング、フィルター、並べ替えなどの機能を持つ igGrid を TypeScript で作成する方法を紹介します。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>TypeScript</Tags>
+</Sample>
+

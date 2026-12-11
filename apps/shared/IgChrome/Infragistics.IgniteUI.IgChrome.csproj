@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Infragistics header and footer of the igniteui.com apps (the samples browser, the script combiner and the theme
+    exporter): renders the ig-chrome snapshot in ../ig-chrome and serves its assets. See ../README.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Infragistics.IgniteUI.IgChrome</RootNamespace>
+    <AssemblyName>Infragistics.IgniteUI.IgChrome</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

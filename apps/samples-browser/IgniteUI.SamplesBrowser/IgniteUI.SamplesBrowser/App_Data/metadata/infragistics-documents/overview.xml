@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">infragistics-documents/create-pdf-or-xps</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>
+      <![CDATA[
+      You can use this assembly in .NET applications to <a href="~/infragistics-documents/create-pdf-or-xps">generate grid data</a> in these document formats.
+    ]]>
+    </Description>
+    <ShortDescription>
+      The Infragistics® document engine provides a Microsoft .NET API for creating Portable Document Format (PDF) and Open XML Paper Specification (XPS) documents.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>
+      <![CDATA[
+      たとえば、.NET アプリケーションでこのアセンブリを使用してこの文書形式で<a href="~/infragistics-documents/create-pdf-or-xps">グリッド データを生成</a>できます。
+    ]]>
+    </Description>
+    <ShortDescription>
+      Infragistics® Document Engine は、Portable Document Format (PDF) および  Open XML Paper Specification (XPS) 文書を作成するための Microsoft® .NET API を提供します。
+    </ShortDescription>
+  </LocalizedContent>
+</Sample>

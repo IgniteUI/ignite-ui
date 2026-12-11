@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Column Layout</Title>
+    <ShortDescription>This sample demonstrates how the Layout Manager control's Column layout can be used by assigning classes to items thus specifying the area their content will span over.</ShortDescription>
+    <Description>This sample does not use JavaScript initialization code: it is done with CSS and HTML only.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring igLayoutManager" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>列レイアウト</Title>
+    <ShortDescription>このサンプルでは、項目にクラスを割り当て、そのコンテンツが及ぶ領域を指定して、LayoutManager コントロールの列レイアウトを使用する方法を紹介します。</ShortDescription>
+    <Description>このサンプルは JavaScript の初期化コードを使用しません。CSS および HTML のみで実装されています。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igLayoutManager の構成" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/layout-manager/column-layout-markup-layout-markup.html</OSSSampleUrl>
+  <IsResponsive>True</IsResponsive>
+  <Tags>Layouts</Tags>
+</Sample>
+

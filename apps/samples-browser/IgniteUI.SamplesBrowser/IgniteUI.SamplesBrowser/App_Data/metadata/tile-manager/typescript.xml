@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      This sample demonstrates how to use the Tile Manager control in TypeScript with configuration that defines a leading tile.
+      The leading tile swaps with the newly selected one. Different categories can be chosen with the tabs positioned above the tiles.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      このサンプルでは、リード タイルを定義する構成を持つタイル マネージャー コントロールを TypeScript で使用する方法を紹介します。
+      リード タイルは新しく選択されるタイルと交換します。タイルの上に配置されるタブで別の分類を選択できます。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

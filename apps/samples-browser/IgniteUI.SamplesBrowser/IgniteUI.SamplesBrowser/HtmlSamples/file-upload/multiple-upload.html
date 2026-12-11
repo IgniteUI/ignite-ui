@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style>
+        .s-clearfix {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .mb10 {
+            margin-bottom: 10px;
+        }
+
+        .ml5 {
+            margin-left: 5px;
+        }
+
+        .mt4 {
+            margin-top: 4px;
+        }
+
+        .border-box {
+            box-sizing: border-box;
+        }
+
+        .igui-filter-f-left {
+            float: left;
+        }
+
+        .igui-filter-f-right {
+            float: right;
+        }
+
+        .igui-filter-checkbox label {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="border-box igui-filter-checkbox">
+        <div class="mb10 s-clearfix">
+            <input class="mr5 igui-filter-f-left" id="useSingleRequestCheck" type="checkbox" />
+            <label class="ml5 igui-filter-f-right mt4" for="useSingleRequestCheck">$$(Perf_Use_One_Request)</label>
+        </div>
+    </div>
+
+    <div id="igUpload1"></div>
+    <div id="error-message" style="color: #FF0000; font-weight: bold;"></div>
+
+    <script>
+        $(function () {
+            var buttonLabel = $.ig.Upload.locale.labelUploadButton;
+            if (Modernizr.input.multiple) {
+                buttonLabel = "$$(Drag_And_Drop_Files)";
+            }
+            $("#igUpload1").igUpload({
+                mode: 'multiple',
+                multipleFiles: true,
+                maxUploadedFiles: 5,
+                maxSimultaneousFilesUploads: 2,
+                progressUrl: "../../IGUploadStatusHandler.ashx",
+                controlId: "serverID1",
+                labelUploadButton: buttonLabel,
+                onError: function (e, args) {
+                    showAlert(args);
+                }
+            });
+            if (Modernizr.input.multiple) {
+                $(".ui-igstartupbrowsebutton").attr("style", "width: 320px; height: 80px;");
+            }
+            $("#useSingleRequestCheck").igCheckboxEditor({
+                checked: false,
+                valueChanged: function (evt, ui) {
+                    $("#igUpload1").igUpload("option", "useSingleRequest", ui.newState);
+                }
+            });
+        });
+
+        function showAlert(args) {
+            $("#error-message").html(args.errorMessage).stop(true, true).fadeIn(500).delay(3000).fadeOut(500);
+        }
+    </script>
+
+</body>
+</html>

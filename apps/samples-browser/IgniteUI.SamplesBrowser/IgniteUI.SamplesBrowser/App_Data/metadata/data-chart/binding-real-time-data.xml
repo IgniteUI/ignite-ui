@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Binding Real-Time Data</Title>
+    <ShortDescription>This sample demonstrates how to bind data with thousands of data points to the igDataChart and update it in real-time. </ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>リアルタイムにデータをバインド</Title>
+    <ShortDescription>このサンプルは数千のデータ ポイントを持つバインド データを igDataChart へバインドし、リアルタイムで更新する方法を紹介します。 </ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Tags>Data Binding</Tags>
+  <ApiLinks>
+    <ApiLink Text="notifyInsertItem" LinkUrl="ui.igDataChart#methods:notifyInsertItem" />
+    <ApiLink Text="notifyRemoveItem" LinkUrl="ui.igDataChart#methods:notifyRemoveItem" />
+  </ApiLinks>
+</Sample>
+

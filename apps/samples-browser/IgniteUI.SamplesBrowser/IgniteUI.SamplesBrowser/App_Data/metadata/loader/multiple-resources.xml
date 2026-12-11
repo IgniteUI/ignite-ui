@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Load Multiple Resources</Title>
+    <ShortDescription>
+      This sample demonstrates how to load multiple components and features with the Infragistics Loader. When you initialize the loader in JavaScript, resources can be loaded by chaining e.g. igDataChart.Category.Radial where 'Category' and 'Radial' represent nested features.
+    </ShortDescription>
+    <Description>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>複数リソースの読み込み</Title>
+    <ShortDescription>このサンプルでは、Infragistics ローダーを使用して複数のコンポーネントと機能の読み込みを紹介します。JavaScript でローダーを初期化する際に、チェーンでリソースを読み込むことができます。たとえば、「Category」と「Radial」を入れ子にする機能の場合、igDataChart.Category.Radial を使用します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="scriptPath" LinkUrl="ig.loaderClass#options:settings.scriptPath" />
+    <ApiLink Text="cssPath" LinkUrl="ig.loaderClass#options:settings.cssPath" />
+    <ApiLink Text="resources" LinkUrl="ig.loaderClass#options:settings.resources" />
+  </ApiLinks>
+</Sample>

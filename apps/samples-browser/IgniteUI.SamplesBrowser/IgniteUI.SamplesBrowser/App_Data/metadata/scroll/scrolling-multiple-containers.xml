@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Multi-container scrolling</Title>
+		<ShortDescription>This sample demonstrates how to configure the igScroll to sync the scrolling of multiple containers.</ShortDescription>
+    <Description>This is useful when you want additional containers to scroll together with the one that is selected and scrolled.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>複数のコンテナーのスクロール</Title>
+		<ShortDescription>このサンプルは、複数のコンテナーのスクロールが同期化されるために igScroll を構成する方法を紹介します。</ShortDescription>
+		<Description>選択してスクロールするコンテナ―と一緒にスクロールする追加のコンテナ―がある場合に便利です。</Description>
+	</LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <IsOSS>True</IsOSS>
+  <Tags>Configuration</Tags>
+</Sample>
+

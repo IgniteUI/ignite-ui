@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Custom Items</Title>
+    <Description>The control enables you to apply different styles to any of its items. For each item, you can also set a different style for the following states: normal, selected and hovered. The second sample shows you how to select only one item, which is not supported by the jQuery Rating control but can be achieved using our cssVotes property.</Description>
+<ShortDescription>This sample illustrates how to change the visual appearance of our jQuery Rating control entirely using its cssVotes property.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Styling and Theming (igRating)" TopicName="igrating-styling-and-theming"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カスタム項目</Title>
+    <Description>このコントロールは、任意の項目に異なるスタイルを適用します。各項目の次のステートに異なるスタイルを設定することも可能です。normal、selected、hovered。2 つ目のサンプルは、cssVotes プロパティを使用して (jQuery レーティング コントロールでサポートされていません) 項目を 1 つだけ選択する方法を紹介します。</Description>
+<ShortDescription>このサンプルは cssVotes プロパティを使用して jQuery レーティングの外観を変更する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRating スタイルとテーマの設定" TopicName="igrating-styling-and-theming"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/rating/custom-items.html</OSSSampleUrl>
+  <Tags>Styling</Tags>
+  <ApiLinks>
+    <ApiLink Text="cssVotes" LinkUrl="ui.igrating#options:cssVotes" />
+  </ApiLinks>
+</Sample>

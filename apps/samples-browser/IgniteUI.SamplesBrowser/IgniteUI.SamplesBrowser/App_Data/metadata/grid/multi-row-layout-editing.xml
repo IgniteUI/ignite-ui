@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+	<LocalizedContent Language="en">
+		<Title>Multi-Row Layout Editing</Title>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates the inline editing functionality of a Multi-Row Layout grid, which makes it possible to define a more complex structure in which to present the data. The Мulti-Row Layout is defined using rowIndex, columnIndex, rowSpan and colSpan attributes in the column collection.
+    ]]>
+    </ShortDescription>
+    <Description>
+		<![CDATA[
+      Users also may define a custom order in which cells are traversed in edit mode using the navigationIndex property of columns in the column collection. The numbers assigned should range from 0 to the number of columns -1 and should not repeat. Columns that don't have navigationIndex specified will be traversed in the order of the normal browser TAB sequence. The sample demonstrates one such custom order.
+    ]]>
+		</Description>
+	<HelpTopics>
+		<HelpTopic Title="Grid Multi-Row Layout" TopicName="iggrid-multirowlayout"/>
+	</HelpTopics>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Title>複数行レイアウトの編集</Title>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルは、複数行レイアウト グリッドのインライン編集機能を紹介します。より複雑な構造を定義してデータを表示できます。複数行レイアウトは、列コレクションの rowIndex、columnIndex、rowSpan、colSpan 属性を使用して定義されます。
+    ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      また、ユーザーは列コレクションに列の navigationIndex プロパティを使用して編集モードでセル間を移動する順序をカスタムに定義できます。割り当てられた数値の範囲は 0 から列数 - -1 で、数値を繰り返すことはできません。navigationIndex が指定されていない列は、標準のブラウザー TAB シーケンスで移動されます。このサンプルはカスタム順序を紹介します。
+    ]]>
+    </Description>
+	<HelpTopics>
+		<HelpTopic Title="グリッドの複数行レイアウト" TopicName="iggrid-multirowlayout"/>
+	</HelpTopics>
+	</LocalizedContent>
+	<ServerRuntime>File</ServerRuntime>
+	<Status>New</Status>
+	<MinSampleSize>PhoneLandscape</MinSampleSize>
+	<ApiLinks>
+		<ApiLink Text="columns.navigationIndex" LinkUrl="ui.igGrid#options:columns.navigationIndex" />
+		<ApiLink Text="columns.rowIndex" LinkUrl="ui.igGrid#options:columns.rowIndex" />
+		<ApiLink Text="columns.columnIndex" LinkUrl="ui.igGrid#options:columns.columnIndex" />
+		<ApiLink Text="columns.rowSpan" LinkUrl="ui.igGrid#options:columns.rowSpan" />
+		<ApiLink Text="columns.colSpan" LinkUrl="ui.igGrid#options:columns.colSpan" />
+	</ApiLinks>
+	<Tags>Multi-Row Layout Editing</Tags>
+</Sample>

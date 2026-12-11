@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script src="/lib/jquery-ui/jquery-ui.js"></script>
+	<link href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script type="text/javascript" src="https://ajax.aspnetcdn.com/ajax/jquery.templates/beta1/jquery.tmpl.js" integrity="sha384-x4m3YxjiQ0ASwxzIcMjdtHpJPB5XYU7ld+T3jwj0cvHQHejN4HUyKv84TGg0GXjn" crossorigin="anonymous"></script>
+	<link type="text/css" href="../shared/samples.css" rel="stylesheet" />	
+<style>
+</style>
+	<script id="template1" type="text/x-jquery-tmpl">
+		<div>${ID} : <strong> ${Category.Name} </strong> <br/></div>
+	</script>
+<body>
+    <div id='container'></div>
+    <script>
+    
+        $(function () {
+		var i = 0;
+		var northwindProductsJSON = [];
+		for(i = 0 ; i < 100 ; i++){
+			  northwindProductsJSON.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 4, "Price": "2.5", "Category":  { "ID": i%3, "Name": "Food " + i , "Date": "\/Date(1159660800000)\/"  }});
+		}
+			
+		var ds = new $.ig.DataSource({
+			type: "json", 
+			dataSource: northwindProductsJSON, 
+			 schema: {
+				fields: [{
+					name: "ID", type:"number"
+				}, {
+					name: "Name", type:"string"
+				}, {
+					name: "Category" , type:"object", mapper: function(record){							
+						return record.Category.Name;
+					}
+				}]         
+			}
+		});
+		ds.dataBind();
+		ds.filter([{fieldName : "Name", expr: "0", cond: "contains"}], "AND", true);
+		var dsDataView = ds.dataView();
+		$("#template1").tmpl(dsDataView).appendTo("#container");
+        });
+     </script>
+</body>
+
+</html>

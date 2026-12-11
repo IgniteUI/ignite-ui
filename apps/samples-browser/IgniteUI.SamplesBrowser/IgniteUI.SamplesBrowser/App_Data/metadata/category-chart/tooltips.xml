@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Tooltips</Title>
+    <Description>This sample demonstrates the tooltips of the category chart control.</Description>
+<ShortDescription>This sample demonstrates the tooltips of the category chart control.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ツールチップ</Title>
+    <Description>このサンプルは、カテゴリ チャートでツールチップを紹介します。</Description>
+<ShortDescription>このサンプルは、カテゴリ チャートでツールチップを紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>
+

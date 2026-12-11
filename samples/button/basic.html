@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Button </title>
+	<link type="text/css" href="/lib/jquery-ui/themes/base/base.css" rel="stylesheet" />
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igShared',
+			ready: function () {
+				var status = $("#status");
+				var i = 1;
+				$("#button1").igButton({
+					onlyIcons: false,
+					icons: { secondary: 'ui-icon-triangle-1-s' },
+					labelText: 'search'
+				});
+
+				//$("#button1").igButton('option', 'icons', {primary: 'ui-icon-cancel'});
+				$("#button2").igButton({
+					icons: { secondary: 'ui-icon-triangle-1-s' },
+					link: { href: 'http://www.abv.bg', title: 'title', target: '_blank' },
+					labelText: 'a href',
+					enabled: true
+				});
+
+				$("#button3").igButton({
+					link: { href: 'http://www.abv.bg', title: 'title', target: '_blank' },
+					mousemove: function (e) {
+						status.html(i++);
+					},
+					labelText: 'input type button',
+					enabled: true
+				});
+
+				$("#button4").igButton({
+					labelText: '1',
+					icons: { primary: 'ui-icon-triangle-1-s', secondary: 'ui-icon-gear' },
+					onlyIcons: true,
+					disabled: false,
+					click: function () {
+					}
+				});
+
+				$("#button4").igButton({
+					labelText: '2',
+					icons: { primary: 'ui-icon-triangle-1-s', secondary: 'ui-icon-gear' },
+					onlyIcons: false,
+					disabled: true,
+					click: function () {
+					}
+				});
+
+				$("#button5").igButton({
+					labelText: 'test',
+					click: function () {
+						alert(1234);
+					}
+				});
+
+				$("#button5").igButton('option', 'disabled', true);
+				//$('#main').draggable();            
+			}
+		});
+	</script>
+    <link type="text/css" href="../shared/samples.css" rel="stylesheet" />
+</head>
+<body>
+    <div id="main">
+        <button id="button1"></button>
+        <a id="button2"></a>
+        <input type="button" id="button3"/>
+        <button id="button4" type="button"></button>
+        <button id="button5" disabled="disabled" type="button">label</button>        
+    </div>
+</body>
+</html>
+

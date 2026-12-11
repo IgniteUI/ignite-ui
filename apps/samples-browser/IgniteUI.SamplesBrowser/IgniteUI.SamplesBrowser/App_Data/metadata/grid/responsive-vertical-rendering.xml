@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Responsive Vertical Rendering</Title>
+    <Description>
+        Responsive vertical rendering mode renders the grid data in two columns. The left column holds the columns captions and the right column holds the data. 
+        This sample demonstrates the responsive vertical rendering mode in combination with Paging and Sorting features. The Sorting feature is supported through the API, that's why you should use a custom sorting interface like the one above the grid.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Responsive Web Design (RWD) Mode Overview (igGrid)" TopicName="iggrid-responsive-web-design-mode-overview"/>
+      <HelpTopic Title="Enabling Responsive Web Design (RWD) Mode (igGrid)" TopicName="iggrid-enabling-responsive-web-design-mode"/>
+      <HelpTopic Title="Configuring Responsive Web Design (RWD) Mode Overview (igGrid)" TopicName="iggrid-configuring-responsive-web-design-mode-overview"/>
+      <HelpTopic Title="Configuring Vertical Column Rendering (igGrid, RWD Mode)" TopicName="iggrid-responsive-web-design-mode-configuring-vertical-column-rendering"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>レスポンシブ垂直レンダリング</Title>
+    <Description>
+      レスポンシブ垂直レンダリング モードは、グリッド データを 2 つの列で描画します。左の列は、列のキャプションを含み、右の列はデータを含みます。
+      このサンプルでは、レスポンシブ垂直レンダリング モードをページング、並べ替え、選択機能と使用する方法を紹介します。並べ替え機能は API によってサポートされます。グリッドの上にカスタム並べ替えインターフェイスなどを使用できます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モードの概要 (igGrid)" TopicName="iggrid-responsive-web-design-mode-overview"/>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モード構成を有効にする (igGrid)" TopicName="iggrid-enabling-responsive-web-design-mode"/>
+      <HelpTopic Title="レスポンス Web デザイン (RWD) モード構成の概要 (igGrid)" TopicName="iggrid-configuring-responsive-web-design-mode-overview"/>
+      <HelpTopic Title="垂直列レンダリングの構成 (igGrid、RWD モード)" TopicName="iggrid-responsive-web-design-mode-configuring-vertical-column-rendering"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Responsive Web Design</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridResponsive" LinkUrl="ui.iggridresponsive" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component> 
+  <LocalizedContent Language="en">
+    <Name>Validator</Name>
+    <Description>
+      Shows Validator widget functionality.
+    </Description>
+    <LocalizedSampleStrings>
+      <LocalizedSampleString Key="submit" Value="Sign Up" />
+      <LocalizedSampleString Key="validator_first_name" Value="First name*" />
+      <LocalizedSampleString Key="validator_last_name" Value="Last name*" />
+      <LocalizedSampleString Key="validator_email" Value="Email*" />
+      <LocalizedSampleString Key="validator_phone" Value="Mobile phone" />
+      <LocalizedSampleString Key="validator_create_password" Value="Create password*" />
+      <LocalizedSampleString Key="validator_confirm_password" Value="Confirm password*" />
+      <LocalizedSampleString Key="validator_date_of_birth" Value="Date of birth*" />
+      <LocalizedSampleString Key="validator_gender" Value="Gender*" />
+      <LocalizedSampleString Key="validator_interests" Value="Your interests (Select at least 2)*" />
+      <LocalizedSampleString Key="validator_rate" Value="How do you rate our articles" />
+      <LocalizedSampleString Key="validator_accept" Value="I accept the Terms and Conditions *" />
+      <LocalizedSampleString Key="validator_subscribe" Value="Subscribe for our daily mail digest" />
+      <LocalizedSampleString Key="validator_business" Value="Business" />
+      <LocalizedSampleString Key="validator_cooking" Value="Cooking" />
+      <LocalizedSampleString Key="validator_fashion" Value="Fashion" />
+      <LocalizedSampleString Key="validator_lifestyle" Value="Lifestyle" />
+      <LocalizedSampleString Key="validator_photography" Value="Photography" />
+      <LocalizedSampleString Key="validator_sports" Value="Sports" />
+      <LocalizedSampleString Key="valid" Value="Valid" />
+      <LocalizedSampleString Key="custom_message" Value="At least {0} star required (custom message)" />
+      <LocalizedSampleString Key="validator_password_msg" Value="Should contain at least 8 characters, 1 number, 1 lowercase character (a-z), 1 uppercase character" />
+      <LocalizedSampleString Key="gender_male" Value="Male" />
+      <LocalizedSampleString Key="gender_female" Value="Female" />
+    </LocalizedSampleStrings>
+    <PageKeywords>Validator</PageKeywords>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>バリデーター</Name>
+    <Description>
+      Validator ウィジェットの機能を紹介します。
+    </Description>
+    <LocalizedSampleStrings> 
+      <LocalizedSampleString Key="submit" Value="サインアップ" />
+      <LocalizedSampleString Key="validator_first_name" Value="名前*" />
+      <LocalizedSampleString Key="validator_last_name" Value="名字*" />
+      <LocalizedSampleString Key="validator_email" Value="メール*" />
+      <LocalizedSampleString Key="validator_phone" Value="携帯電話" />
+      <LocalizedSampleString Key="validator_create_password" Value="パスワードの作成*" />
+      <LocalizedSampleString Key="validator_confirm_password" Value="パスワードの確認*" />
+      <LocalizedSampleString Key="validator_date_of_birth" Value="生年月日*" />
+      <LocalizedSampleString Key="validator_gender" Value="性別*" />
+      <LocalizedSampleString Key="validator_interests" Value="趣味 (2 以上を選択してください)*" />
+      <LocalizedSampleString Key="validator_rate" Value="記事の評価" />
+      <LocalizedSampleString Key="validator_accept" Value="契約条件に同意*" />
+      <LocalizedSampleString Key="validator_subscribe" Value="デイリー メールに加入" />
+      <LocalizedSampleString Key="validator_business" Value="ビジネス" />
+      <LocalizedSampleString Key="validator_cooking" Value="料理" />
+      <LocalizedSampleString Key="validator_fashion" Value="ファッション" />
+      <LocalizedSampleString Key="validator_lifestyle" Value="ライフスタイル" />
+      <LocalizedSampleString Key="validator_photography" Value="フォトグラフィー" />
+      <LocalizedSampleString Key="validator_sports" Value="スポーツ" />
+      <LocalizedSampleString Key="valid" Value="有効" />
+      <LocalizedSampleString Key="custom_message" Value="星 {0} つ以上が必要 (カスタム メッセージ)" />
+      <LocalizedSampleString Key="validator_password_msg" Value="8 以上の文字、1 数字、1 小文字 (a-z)、1 大文字を含む必要があります" />
+      <LocalizedSampleString Key="gender_male" Value="男" />
+      <LocalizedSampleString Key="gender_female" Value="女" />
+    </LocalizedSampleStrings>
+    <PageKeywords>Validator</PageKeywords>
+  </LocalizedContent>
+  <ClientApiUrl>ui.igvalidator</ClientApiUrl>
+  <HelpPageName>igvalidator-overview</HelpPageName>
+  <ForumNumber></ForumNumber>
+  <IconImage></IconImage>
+  <ClientRuntime></ClientRuntime>
+  <TOC>
+    <!--<Sample>basic-usage</Sample>-->
+  </TOC>
+</Component>

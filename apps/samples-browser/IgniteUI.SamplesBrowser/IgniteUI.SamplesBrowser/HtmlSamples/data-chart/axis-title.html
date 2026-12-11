@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Axis Title</title>
+    
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+    <body>
+        <script type="text/javascript" src="../../data-files/world-energy-production.js">    </script>
+        <script type="text/javascript">
+            $(function () {
+                $("#chart").igDataChart({
+                    width: "98%",
+                    height: "400px",
+                    dataSource: lastFiveYears,
+                    title: "$$(Chart_title_energy_production)",
+                    subtitle: "$$(Chart_subtitle_energy_production)",
+                    legend: { element: "columnLegend" },
+                    axes: [{
+                            name: "xAxis",
+                            type: "categoryX",
+                            label: "Year",
+                            title: "$$(Data_Year)"
+                        }, {
+                            name: "EnergyAxis",
+                            type: "numericY",
+                            title: "$$(Data_EnergyUnits)"
+                        }],
+                    series: [{
+                            name: "series1",
+                            title: "Canada",
+                            type: "column",
+                            isHighlightingEnabled: true,
+                            isTransitionInEnabled: true,
+                            xAxis: "xAxis",
+                            yAxis: "EnergyAxis",
+                            valueMemberPath: "Canada",
+                            tooltipTemplate: "Canada",
+                            showTooltip: true
+
+                        }, {
+                            name: "series2",
+                            title: "Saudi Arabia",
+                            type: "column",
+                            isHighlightingEnabled: true,
+                            isTransitionInEnabled: true,
+                            xAxis: "xAxis",
+                            yAxis: "EnergyAxis",
+                            valueMemberPath: "SaudiArabia",
+                            tooltipTemplate: "Saudi Arabia",
+                            showTooltip: true
+                        }, {
+                            name: "series3",
+                            title: "Russia",
+                            type: "column",
+                            isHighlightingEnabled: true,
+                            isTransitionInEnabled: true,
+                            xAxis: "xAxis",
+                            yAxis: "EnergyAxis",
+                            valueMemberPath: "Russia",
+                            tooltipTemplate: "Russia",
+                            showTooltip: true
+                        },
+                        {
+                            name: "series4",
+                            title: "United States",
+                            type: "column",
+                            isHighlightingEnabled: true,
+                            isTransitionInEnabled: true,
+                            xAxis: "xAxis",
+                            yAxis: "EnergyAxis",
+                            valueMemberPath: "UnitedStates",
+                            tooltipTemplate: "United States",
+                            showTooltip: true
+                        },
+                        {
+                            name: "series5",
+                            title: "China",
+                            type: "column",
+                            isHighlightingEnabled: true,
+                            isTransitionInEnabled: true,
+                            xAxis: "xAxis",
+                            yAxis: "EnergyAxis",
+                            valueMemberPath: "China",
+                            tooltipTemplate: "China",
+                            showTooltip: true
+                        }]
+                });
+
+
+            //yAxis Angle Transiton Duration Slider
+            $("#yAxisAngleSlider").slider({
+                min: -180,
+                max: 180,
+                value: -90,
+                slide: function (event, ui) {
+                    $("#chart").igDataChart("option", "axes", [{ name: "EnergyAxis", titleAngle: ui.value}]);
+                    $("#yAxisAngleLabel").text(ui.value);
+                }
+            });
+
+                //xAxis Angle Transiton Duration Slider
+            $("#xAxisAngleSlider").slider({
+                min: -180,
+                max: 180,
+                value: -90,
+                slide: function (event, ui) {
+                    $("#chart").igDataChart("option", "axes", [{ name: "xAxis", titleAngle: ui.value }]);
+                    $("#xAxisAngleLabel").text(ui.value);
+                }
+            });
+
+            });
+        </script>
+
+        <style type="text/css">
+            td { vertical-align: top; }
+            .chartElement {
+                padding-bottom: 20px;
+            }
+
+            .optionsPane {
+                position: relative;
+                float: initial;
+                width: 250px;
+                margin: 6px 3px 6px 6px;
+                display: inline-block;
+                padding-top: 18px; 
+            } 
+            
+            .optionsColumn {
+                float: left;
+                /*width: 250px;*/
+                position: relative;
+                margin: 2px;
+                padding: 2px;
+                display: inline-block;
+                -moz-border-radius: 4px;
+                -webkit-border-radius: 4px;
+                border-radius: 4px;
+                border: 1px solid #e0e0e0;
+            }
+        
+            .slider {
+                width: 250px;
+                margin: 10px 10px 4px 6px;
+                padding-right: 3px;
+                padding-left: 3px;
+                display: inline-block;
+                float: left;
+            } 
+            .values {
+                padding-left: 7px;
+                padding-right: 0px;
+            }
+
+        </style>
+        <table><tr>
+            <td id="chart" class="chartElement"></td>
+            <td id="columnLegend" style="float: left"></td></tr></table>
+                
+        <div class="EIA-attribution">
+            $$(Chart_lbl_energyDataFrom):<br />
+            <a href="http://www.eia.gov" target="_blank">U.S. Energy Information Administration (September 2012) </a>
+        </div>
+        <br/>
+        <div>
+            <div class="optionsPane">
+                <div class="optionsColumn">
+                    <div>
+                        <label>$$(YAxisRotate)</label>
+                        <label id="yAxisAngleLabel" class="values">-90</label>
+                        <div id="yAxisAngleSlider" class="slider"></div>
+                    </div>
+                </div>
+                <div class="optionsColumn">
+                    <div>
+                        <label>$$(XAxisRotate)</label>
+                        <label id="xAxisAngleLabel" class="values">0</label>
+                        <div id="xAxisAngleSlider" class="slider"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </body>
+</html>

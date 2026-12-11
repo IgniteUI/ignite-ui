@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>Infragistics.Olap.DataProvider.Adomd.Mvc</name>
+    </assembly>
+    <members>
+        <member name="P:Infragistics.Olap.Adomd.Core.AdomdDataProvider.ConnectionString">
+            <summary>ADOMD 接続文字列を取得または設定します。</summary>
+        </member>
+        <member name="T:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute">
+            <summary>XMLA サービスの要求を処理する操作の属性。</summary>
+        </member>
+        <member name="M:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute.OnActionExecuted(System.Web.Mvc.ActionExecutedContext)">
+            <summary>操作メソッドが実行された後に呼び出されます。</summary>
+            <param name="filterContext">フィルター コンテキスト。</param>
+        </member>
+        <member name="M:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute.OnActionExecuting(System.Web.Mvc.ActionExecutingContext)">
+            <summary>操作メソッドが実行する前に呼び出されます。</summary>
+            <param name="filterContext">フィルター コンテキスト。</param>
+        </member>
+        <member name="T:Infragistics.Web.Mvc.AdomdDataSourceModel">
+            <summary><see cref="T:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute" /> を含むコントローラーの操作の操作結果に提供されたモデル クラス。</summary>
+        </member>
+        <member name="P:Infragistics.Web.Mvc.AdomdDataSourceModel.ConnectionString">
+            <summary>ADOMD 接続文字列を取得または設定します。</summary>
+        </member>
+        <member name="P:Infragistics.Web.Mvc.AdomdDataSourceModel.RequestSerializer">
+            <summary>要求を処理するために使用するシリアライザーを取得または設定します。</summary>
+        </member>
+        <member name="P:Infragistics.Web.Mvc.AdomdDataSourceModel.ResponseSerializer">
+            <summary>応答を処理するために使用するシリアライザーを取得または設定します。</summary>
+        </member>
+    </members>
+</doc>

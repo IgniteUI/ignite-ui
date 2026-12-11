@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description>
+      This sample demonstrates using the ASP.NET MVC helper for the HTML editor control.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates using the ASP.NET MVC helper for the HTML editor control.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igHtmlEditor" TopicName="ightmleditor-adding-ightmleditor"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description>
+      このサンプルでは、HTML エディター コントロールに ASP.NET MVC ヘルパーを使用する方法を紹介します。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、HTML エディター コントロールに ASP.NET MVC ヘルパーを使用する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igHtmlEditor の追加" TopicName="ightmleditor-adding-ightmleditor"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html style="height:100%;">
+<head>
+	<title>Area Series</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=9" >
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+	<script type="text/javascript">
+	var data = [
+		{ Label: "Slice0", Value: 5 },
+		{ Label: "Slice1", Value: 2.3 },
+		{ Label: "Slice2", Value: -3 },
+		{ Label: "Slice3", Value: 1.5 },
+		{ Label: "Slice4", Value: 15.35 },
+		{ Label: "Slice5", Value: 6.4 },
+		{ Label: "Slice6", Value: 0 },
+		{ Label: "Slice7", Value: -1.3 },
+		{ Label: "Slice8", Value: 18 },
+		{ Label: "Slice9", Value: 9.5 },
+		{ Label: "Slice10", Value: 4.2 }
+	];
+	function findItemFromValue (val) {
+		// reference to actual data used by chart
+		var data = $("#chart").igFunnelChart("getData");
+		for (var i = 0; i < data.length; i++) {
+			if (data[i].Value === val) {
+				return data[i];
+			}
+		}
+	}
+  	$.ig.loader({
+  		scriptPath: "/ig/js/",
+  		cssPath: "/ig/css/",
+  		resources: "igFunnelChart",
+  		ready: function () {
+			$("#chart").igFunnelChart({
+				dataSource: data,
+				valueMemberPath: "Value",
+				outerLabelMemberPath: "Value",
+				outerLabelVisibility: "visible",
+				innerLabelMemberPath: "Label",
+				selectedSliceStyle: { opacity: 0.4 },
+				allowSliceSelection: true,
+				tooltipTemplate: "${Label}<br>Value:${Value}"
+			});
+			$("#selectIndexes").click(function (e, ui) {
+				var slices = $("#selectIndexesList").val().split(";"), i = slices.length;
+				if (i === 0 && !slices[0]) {
+					slices = null;
+				} else {
+					while (i-- > 0) {
+						slices[i] = parseInt(slices[i], 10);
+					}
+				}
+				$("#chart").igFunnelChart("selectedSliceIndexes", slices);
+			});
+			$("#selectItems").click(function (e, ui) {
+				var slices = $("#selectItemsList").val().split(";"), i = slices.length;
+				if (i === 0 && !slices[0]) {
+					slices = null;
+				} else {
+					while (i-- > 0) {
+						slices[i] = findItemFromValue(parseFloat(slices[i]));
+					}
+				}
+				$("#chart").igFunnelChart("selectedSliceItems", slices);
+			});
+			$("#toggleIndex").click(function (e, ui) {
+				var slice = parseInt($("#toggleIndexList").val(), 10);
+				$("#chart").igFunnelChart("toggleSelection", slice);
+			});
+			$("#toggleItem").click(function (e, ui) {
+				var slice = findItemFromValue(parseFloat($("#toggleItemList").val()));
+				$("#chart").igFunnelChart("toggleSelection", slice);
+			});
+			$("#isSelected").click(function (e, ui) {
+				var slice = parseInt($("#isSelectedList").val(), 10);
+				alert("Slice at index " + slice + " is selected: " + $("#chart").igFunnelChart("isSelected", slice));
+			});
+			$("#isSelectedItem").click(function (e, ui) {
+				var slice = findItemFromValue(parseFloat($("#isSelectedItemList").val()));
+				alert("Slice [" + (slice ? "Label=" + slice.Label + ", Value=" + slice.Value : "null") + "] is selected: " + $("#chart").igFunnelChart("isSelected", slice));
+			});
+			$("#getSelectedIndexes").click(function (e, ui) {
+				var slices = $("#chart").igFunnelChart("selectedSliceIndexes"),
+					i = -1, len = slices ? slices.length : 0,
+					val = "Number of selected slices=" + len;
+				while (++i < len) {
+					val += "\n" + slices[i];
+				}
+				alert(val);
+			});
+			$("#getSelectedItems").click(function (e, ui) {
+				var slices = $("#chart").igFunnelChart("selectedSliceItems"),
+					i = -1, len = slices ? slices.length : 0,
+					val = "Number of selected slices=" + len;
+				while (++i < len) {
+					val += "\nLabel=" + slices[i].Label + ", Value=" + slices[i].Value;
+				}
+				alert(val);
+			});
+		}
+	});
+	</script>
+</head>
+<body>
+	<div id="chart" style="width:400px; height: 400px;"></div>
+	<br />
+	<table border="1" cellpadding="5" style="border-collapse:collapse;">
+		<tr>
+			<td>
+				<input type="button" value="Select Indexes:" id="selectIndexes" /> <select id="selectIndexesList">
+					<option selected="selected">1;2;3</option>
+					<option>0;1;2;3;4;5;6</option>
+					<option>1;4;7;9</option>
+					<option>5;6</option>
+					<option>0</option>
+					<option>1</option>
+					<option>4</option>
+					<option>5</option>
+					<option></option>
+				</select>
+			</td>
+			<td>
+				<input type="button" value="Select Items:" id="selectItems" /> <select id="selectItemsList">
+					<option selected="selected">5;18;9.5</option>
+					<option>2.3;5</option>
+					<option>2.3;5;-3;0</option>
+					<option>-3;-1.3</option>
+					<option>-1.3</option>
+					<option>6.4</option>
+					<option>1.5</option>
+					<option>0</option>
+					<option></option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<input type="button" value="Toggle Selection at Index" id="toggleIndex" /> <select id="toggleIndexList">
+					<option selected="selected">0</option>
+					<option>1</option>
+					<option>2</option>
+					<option>3</option>
+					<option>4</option>
+					<option>5</option>
+					<option>6</option>
+					<option>7</option>
+					<option>8</option>
+					<option>9</option>
+					<option>10</option>
+				</select>
+			</td>
+			<td>
+				<input type="button" value="Toggle Selection of Item" id="toggleItem" /> <select id="toggleItemList">
+					<option selected="selected">2.3</option>
+					<option>-3</option>
+					<option>5</option>
+					<option>18</option>
+					<option>15.35</option>
+					<option>9.5</option>
+					<option>0</option>
+					<option>-1.3</option>
+					<option>4.2</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<input type="button" value="Is Slice Index Selected:" id="isSelected" /> <select id="isSelectedList">
+					<option selected="selected">0</option>
+					<option>1</option>
+					<option>2</option>
+					<option>3</option>
+					<option>4</option>
+					<option>5</option>
+					<option>6</option>
+					<option>7</option>
+					<option>8</option>
+					<option>9</option>
+					<option>10</option>
+				</select>
+			</td>
+			<td>
+				<input type="button" value="Is Slice Item Selected:" id="isSelectedItem" /> <select id="isSelectedItemList">
+					<option selected="selected">2.3</option>
+					<option>-3</option>
+					<option>5</option>
+					<option>18</option>
+					<option>15.35</option>
+					<option>9.5</option>
+					<option>0</option>
+					<option>-1.3</option>
+					<option>4.2</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<input type="button" value="Get Selected Indexes" id="getSelectedIndexes" />
+			</td>
+			<td>
+				<input type="button" value="Get Selected Items" id="getSelectedItems" />
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

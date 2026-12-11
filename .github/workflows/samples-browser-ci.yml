@@ -1,0 +1,67 @@
+# Builds the samples browser (apps/samples-browser), with the ASP.NET Core wrapper it builds from source, and runs
+# its tests on Ubuntu, where the build and deploy jobs run.
+name: samples browser CI
+
+on:
+  pull_request:
+    paths: ['apps/samples-browser/**', 'apps/shared/**', 'packages/mvc/**', '.github/workflows/samples-browser-ci.yml']
+  push:
+    branches: [master]
+    paths: ['apps/samples-browser/**', 'apps/shared/**', 'packages/mvc/**', '.github/workflows/samples-browser-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/samples-browser/IgniteUI.SamplesBrowser
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.x'
+          cache: npm
+          cache-dependency-path: apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/package-lock.json
+      # The committed .npmrc only maps the @infragistics scope to the feed. The token goes into a
+      # temporary npm configuration outside the workspace.
+      - name: Authenticate to the private npm feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      # The client packages the app serves, and the TypeScript the build compiles the TypeScript samples with.
+      - name: npm ci
+        working-directory: apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser
+        run: npm ci
+      # The Infragistics.Web.Documents packages of the Excel, Word and PDF samples. The source and its key (the
+      # password of the user "api") go into the runner's user-level NuGet configuration, outside the workspace.
+      - name: Add the licensed NuGet feed
+        run: >-
+          dotnet nuget add source https://packages.infragistics.com/nuget/licensed/v3/index.json
+          --name infragistics-licensed --username api --password "$NUGET_API_KEY" --store-password-in-clear-text
+        env:
+          NUGET_API_KEY: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NUGET_API_KEY }}
+      # SkiaSharp's native library, which the Excel export test loads, needs fontconfig.
+      - name: Install fontconfig if the image lacks it
+        run: >-
+          dpkg-query -W -f='${Status}' libfontconfig1 2>/dev/null | grep -q 'ok installed'
+          || { sudo apt-get update && sudo apt-get install -y --no-install-recommends libfontconfig1; }
+      - run: dotnet restore Infragistics.IgniteUI.SamplesBrowser.slnx
+      - run: dotnet build Infragistics.IgniteUI.SamplesBrowser.slnx --no-restore
+      - run: dotnet test Infragistics.IgniteUI.SamplesBrowser.slnx --no-build

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Slice Display</Title>
+    <Description>This sample demonstrates how to use the Funnel Chart control to render data as slices from the largest value to the smallest value with the capability to invert the positions of the slices.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igfunnelchart-overview" />
+      <HelpTopic Title="Configuring" TopicName="igfunnelchart-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>スライスの表示</Title>
+    <Description>このサンプルは、ファンネル チャート コントロールでデータをスライスとして描画します。大きい値は上側、小さい値は下側に描画されます。スライスの位置を反転することもできます。</Description>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igfunnelchart-overview" />
+      <HelpTopic Title="構成" TopicName="igfunnelchart-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="funnelSliceDisplay" LinkUrl="ui.igfunnelchart#options:funnelSliceDisplay" />
+    <ApiLink Text="isInverted" LinkUrl="ui.igfunnelchart#options:isInverted" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+	<RedirectToSample CopyTargetTitleAndDescription="none">spreadsheet/basic-usage</RedirectToSample>
+	<LocalizedContent Language="en">
+		<Description>
+		</Description>
+		<ShortDescription>The igSpreadsheet control allows visualization of spreadsheet data, represented by the data model supported by the Infragistics Javascript Excel Library comprising of Workbooks, Worksheets, Cells, Formulas and more.
+		</ShortDescription>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Description>
+		</Description>
+		<ShortDescription>
+      igSpreadsheet コントロールでは、Infragistics JavaScript Excel Library でサポートされるデータ モデルによって表されるスプレッドシート データの表示ができます。データ モデルには、ワークブック、ワークシート、セル、数式などが含まれます。
+    </ShortDescription>
+	</LocalizedContent>
+</Sample>

@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Scatter Series</Title>
+    <Description>The map plot area with more densely populated data points are represented by condensed orange color pixels and loosely distributed data points are represented by black color pixels. In addition, there is an option to change minimum and maximum heat properties of the series in order to adjust how heat colors are mapped.
+    </Description>
+    <ShortDescription>This sample demonstrates how a high density scatter series in the igMap control can be used to show millions of data points.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Creating Different Kinds of Maps" TopicName="igmap-creating-different-kinds-maps" />
+      <HelpTopic Title="Configuring Geographic High-Density Scatter Series (igMap)" TopicName="igmap-using-geographic-high-density-scatter-series" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>散布図シリーズ</Title>
+    <Description>
+      大量のデータ ポイントを含むマップのプロット領域は凝縮された赤色のピクセルによって表します。少量のデータ ポイントを含む領域は黒色のピクセルによって表します。シリーズのヒートの最小値と最大値プロパティを変更し、ヒート カラーのマッピングを調整できます。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、地理マップ コントロールの高密度散布シリーズが何百万のデータ ポイントを表示する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="各種マップの作成" TopicName="igmap-creating-different-kinds-maps" />
+      <HelpTopic Title="地理高密度散布シリーズの構成 (igMap)" TopicName="igmap-using-geographic-high-density-scatter-series" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Hosted</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igMap#options:series.type" />
+    <ApiLink Text="series.heatMinimum" LinkUrl="ui.igMap#options:series.heatMinimum" />
+    <ApiLink Text="series.heatMaximum" LinkUrl="ui.igMap#options:series.heatMaximum" />
+  </ApiLinks>
+</Sample>

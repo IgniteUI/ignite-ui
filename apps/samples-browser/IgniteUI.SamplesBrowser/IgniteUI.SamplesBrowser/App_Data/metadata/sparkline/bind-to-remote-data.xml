@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Bind to Remote Data</Title>
+    <Description>
+      In this example, the igSparkline is bound to data from a remote service.
+      The service returns a JSON-serialized list of invoices for the igSparkline to render.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igsparkline-overview" />
+      <HelpTopic Title="Adding Sparkline" TopicName="igsparkline-adding-igsparkline" />
+      <HelpTopic Title="Data Binding" TopicName="igsparkline-binding-to-data" />
+      <HelpTopic Title="Configuring" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>リモート データにバインド</Title>
+    <Description>
+      このサンプルでは、igSparkline はリモート サービスからのデータにバインドされます。サービスは請求書の JSON シリアル化されたリストを返します。igSparkline はそのリストを描画します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igsparkline-overview" />
+      <HelpTopic Title="スパークラインの追加" TopicName="igsparkline-adding-igsparkline" />
+      <HelpTopic Title="データ バインディング" TopicName="igsparkline-binding-to-data" />
+      <HelpTopic Title="構成" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Binding</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igBaseChart#options:dataSource" />
+    <ApiLink Text="responseDataKey" LinkUrl="ui.igBaseChart#options:responseDataKey" />
+    <ApiLink Text="valueMemberPath" LinkUrl="ui.igsparkline#options:valueMemberPath" />
+  </ApiLinks>
+</Sample>

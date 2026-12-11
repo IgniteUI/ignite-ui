@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>QR Dimensions</Title>
+    <Description>This sample demonstrates configuring the dimension settings of the igQRCodeBarcode control.</Description>
+<ShortDescription>This sample demonstrates configuring the dimension settings of the igQRCodeBarcode control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Dimensions of the QR Barcode (igQRCodeBarcode)" TopicName="igqrcodebarcode-configuring-the-dimensions"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>QR サイズ</Title>
+    <Description>このサンプルでは、igQRCodeBarcode コントロールのディメンション設定の構成を紹介します。</Description>
+<ShortDescription>このサンプルでは、igQRCodeBarcode コントロールのディメンション設定の構成を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="QR バーコードのサイズの構成 (igQRCodeBarcode)" TopicName="igqrcodebarcode-configuring-the-dimensions"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="barsFillMode" LinkUrl="ui.igqrcodebarcode#options:barsFillMode" />
+    <ApiLink Text="stretch" LinkUrl="ui.igqrcodebarcode#options:stretch" />
+    <ApiLink Text="xDimension" LinkUrl="ui.igqrcodebarcode#options:xDimension" />
+  </ApiLinks>
+</Sample>

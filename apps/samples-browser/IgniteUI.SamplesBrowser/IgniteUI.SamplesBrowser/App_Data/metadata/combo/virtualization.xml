@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Virtualization</Title>
+    <Description>Enabling UI virtualization allows the igCombo control to quickly and efficiently render large amounts of data in the combo. When this feature is enabled, the igCombo control reuses HTML elements and replaces the contents of these elements while scrolling which significantly reduces the overhead in rendering new data. This sample accesses the Northwind Service API.</Description>
+    <ShortDescription>This sample demonstrates UI virtualization for the igCombo control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Optimizing Performance" TopicName="igcombo-optimize-performance" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>仮想化</Title>
+    <Description>igCombo コントロールで UI 仮想化を有効すると大量のデータをコンボで効率的に描画できます。この機能を有効にして HTML 要素を再利用することにより、この要素のコンテンツをスクロール時に変更します。これにより新しいデータを描画する際のオーバーヘッドを大幅に削減できます。このサンプルは Northwind Service API にアクセスします。</Description>
+    <ShortDescription>このサンプルは、igCombo コントロールの UI 仮想化について紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="パフォーマンスの最適化" TopicName="igcombo-optimize-performance" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/virtualization.html</OSSSampleUrl>
+  <Tags>Virtualization</Tags>
+  <ApiLinks>
+    <ApiLink Text="virtualization" LinkUrl="ui.igcombo#options:virtualization" />
+  </ApiLinks>
+</Sample>

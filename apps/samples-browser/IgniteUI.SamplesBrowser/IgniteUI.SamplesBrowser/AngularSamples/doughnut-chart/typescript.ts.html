@@ -1,0 +1,60 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgDoughnutChartComponent } from 'igniteui-angular-wrappers';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+class DNChartCountryPopulation {
+    countryName: string;
+    population1990: number;
+    constructor(inName: string, public populationIn1990: number) {
+        this.countryName = inName;
+        this.population1990 = populationIn1990;
+    }
+}
+
+@Component({
+    selector: 'my-app',
+    template: `
+        <ig-doughnut-chart widgetId="doughnutChart" [(options)]="chartOptions"></ig-doughnut-chart>
+    `
+})
+export class AppComponent {
+    private chartOptions: IgDoughnutChart;
+    private dnChartSample: Array<DNChartCountryPopulation>;
+
+
+    constructor() {
+        dnChartSample.push(new DNChartCountryPopulation("$$(China)", 1141));
+        dnChartSample.push(new DNChartCountryPopulation("$$(India)", 849));
+        dnChartSample.push(new DNChartCountryPopulation("$$(UnitedStates)", 250));
+        dnChartSample.push(new DNChartCountryPopulation("$$(Indonesia)", 178));
+        dnChartSample.push(new DNChartCountryPopulation("$$(Brazil)", 150));
+
+        this.chartOptions = {
+            width: 550,
+            height: 550,
+            series:
+            [{
+                name: "Population1990",
+                labelMemberPath: "countryName",
+                valueMemberPath: "population1990",
+                dataSource: dnChartSample,
+                labelsPosition: "bestFit",
+                legend: { element: "legend" },
+                formatLabel: function (context) {
+                    return context.itemLabel + " (" + context.item.population1990 + ")";
+                }
+            }]
+        };
+    }
+}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgDoughnutChartComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

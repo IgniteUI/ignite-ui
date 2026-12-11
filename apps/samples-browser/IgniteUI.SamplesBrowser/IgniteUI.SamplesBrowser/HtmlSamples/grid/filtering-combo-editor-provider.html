@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+<body>
+    <table id="productsGrid"></table>
+    <script src="../../data-files/nw-products.js"></script>
+    <script>$(function () {
+            let uniqueCategoriesSet = new Set();
+            let uniqueCategories = [];
+
+            northwindProducts.forEach(function (product) {
+                uniqueCategoriesSet.add(product.CategoryName)
+            });
+
+            uniqueCategoriesSet.forEach(function (item) {
+                uniqueCategories.push(item);
+            });
+
+            $.ig.CustomComboEditorProvider = $.ig.CustomComboEditorProvider || $.ig.EditorProviderCombo.extend({
+                setSize: function (width, height) {
+                    this.editor.element.css({
+                        width: width,
+                        height: height
+                    });
+                },
+                getValue: function () {
+                    return this.editor.value();
+                },
+                destroy: function () {
+                    this.editor.element.remove();
+                }
+            });
+
+            $("#productsGrid").igGrid({
+                autoGenerateColumns: false,
+                width: '100%',
+                columns: [
+                { headerText: "$$(Northwind_Products_ProductName)", key: "ProductName", dataType: "string" },
+                { headerText: "$$(Northwind_Products_UnitsInStock)", key: "InStock", dataType: "number" },
+                { headerText: "$$(Northwind_Products_Category)", key: "CategoryName", dataType: "string" }
+                ],
+                dataSource: northwindProducts,
+                responseDataKey: "results",
+                autoCommit: true,
+                features: [
+                {
+                    name: "Sorting",
+                    sortingDialogContainment: "window"
+                },
+                {
+                    name: "Filtering",
+                    type: "local",
+                    columnSettings: [
+                    {
+                        columnKey: "CategoryName",
+                        conditionList: [
+                            "equals"
+                        ],
+                        editorProvider: new $.ig.CustomComboEditorProvider(),
+                        editorOptions: {
+                            dataSource: uniqueCategories,
+                            allowCustomValue: false,
+                            autoComplete: true,
+                            multiSelection: {
+                                enabled: true,
+                                showCheckboxes: true,
+                                itemSeparator: ', '
+                            }
+                        }
+                    }
+                    ]
+                },
+                {
+                    name: "Paging",
+                    pageSize: 10
+                }
+                ]
+            });
+        });</script>
+</body>
+</html>

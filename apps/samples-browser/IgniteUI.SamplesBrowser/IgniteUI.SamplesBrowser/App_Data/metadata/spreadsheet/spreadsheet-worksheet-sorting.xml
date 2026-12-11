@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Spreadsheet Worksheet Sorting</Title>
+    <Description></Description>
+    <ShortDescription> This sample demonstrate the worksheet level sorting.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet Worksheet Sorting" TopicName="igspreadsheet-worksheet-sorting" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>スプレッドシート ワークシートの並べ替え</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルはワークシート レベルの並べ替えを紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet ワークシートの並べ替え" TopicName="igspreadsheet-worksheet-sorting" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>Updated</Status>
+  <IsOSS>False</IsOSS>
+  <OSSSampleUrl></OSSSampleUrl>
+  <Tags></Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

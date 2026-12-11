@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+    <ShortDescription>
+      This sample demonstrates how to bind the Tree control to a collection of objects on the server using the ASP.NET MVC helper.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="TreeModel Class Members" TopicName="infragistics.web.mvc~infragistics.web.mvc.treemodel_members"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <Description></Description>
+    <ShortDescription>
+      このサンプルは、ASP.NET MVC ヘルパーを使用してツリー コントロールをサーバーのオブジェクト コレクションにバインドする方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="TreeModel クラス メンバー" TopicName="infragistics.web.mvc~infragistics.web.mvc.treemodel_members"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

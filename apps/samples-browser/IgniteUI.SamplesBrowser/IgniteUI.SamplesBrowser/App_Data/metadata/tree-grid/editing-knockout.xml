@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>KnockoutJS Binding</Title>
+    <ShortDescription>This sample features remote loading of more than 10,000 records and demonstrates editing grid rows with KnockoutJS binding.</ShortDescription>
+    <Description>Custom function is used to render the paging breadcrumb to display the picture and name of the parent employee. Other features enabled in the Tree Grid are selection and remote paging. Note that saving employee is done only in the local data source, not pushed back to the server.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Tree Grid Filtering" TopicName="igtreegrid-filtering"/>
+      <HelpTopic Title="Tree Grid Remote Features" TopicName="igtreegrid-remote-features"/>
+      <!--Add link to Row Selectors when the topic is ready-->
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">    
+    <Title>KnockoutJS のバインド</Title>
+    <ShortDescription>このサンプルでは、10,000 以上のレコードのリモート読み込み、KnockoutJS バインディングを使用したグリッド行の編集を紹介します。</ShortDescription>
+    <Description>社員の写真および名前を表示するには、ページング ブレッドクラムでカスタム関数を使用します。ツリー グリッドで有効なその他の機能は、選択とリモート ページングです。社員データの保存はローカル データ ソースのみで実行され、サーバーに変更が保存されないことに注意してください。</Description>
+    <HelpTopics>
+      <HelpTopic Title="ツリー グリッドのフィルター" TopicName="igtreegrid-filtering"/>
+      <HelpTopic Title="ツリー グリッドのリモート機能" TopicName="igtreegrid-remote-features"/>
+      <!--Add link to Row Selectors when the topic is ready-->
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize><!--???-->
+  <Tags>ASP.NET MVC</Tags>
+  <ApiLinks>
+    <ApiLinks>
+      <ApiLink Text="findRecordByKey" LinkUrl="ui.igtreegrid#methods:findRecordByKey" />
+      <ApiLink Text="commit" LinkUrl="ui.igtreegrid#methods:commit" />
+      <ApiLink Text="rowSelectionChanged" LinkUrl="ui.igtreegridselection#events:rowSelectionChanged" />
+      <ApiLink Text="renderContextRowFunc" LinkUrl="ui.igtreegridpaging#options:renderContextRowFunc" />
+    </ApiLinks>
+  </ApiLinks>
+</Sample>

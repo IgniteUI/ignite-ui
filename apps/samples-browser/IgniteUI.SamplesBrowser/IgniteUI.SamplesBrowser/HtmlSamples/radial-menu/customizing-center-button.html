@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+</head>
+<body>
+    <div>
+        <!-- Target element for the igHtmlEditor -->
+        <div id="htmlEditor"></div>
+
+        <div style="position:absolute; left:300px; top:90px; z-index:1; visibility:hidden">
+            <!-- Target element for the igRadialMenu -->
+            <div id="radialMenu"></div>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            function toggleBold() {
+                $("#htmlEditor").igHtmlEditor("executeAction", "bold");
+                var cbElement = document.getElementById("cbCloseOnClick");
+                if (cbElement && cbElement.checked) {
+                    $("#radialMenu").igRadialMenu("option", "isOpen", false);
+                }
+            }
+
+            function toggleItalic() {
+                $("#htmlEditor").igHtmlEditor("executeAction", "italic");
+                var cbElement = document.getElementById("cbCloseOnClick");
+                if (cbElement && cbElement.checked) {
+                    $("#radialMenu").igRadialMenu("option", "isOpen", false);
+                }
+            }
+
+            function setFontSize(_size) {
+                if (_size == null) return;
+                $("#htmlEditor").igHtmlEditor("executeAction", "fontsize", _size);
+            }
+
+            // create the html editor
+            $("#htmlEditor").igHtmlEditor({
+                width: "98%",
+                height: "450px"
+            });
+
+            $("#htmlEditor").igHtmlEditor("setContent", "$$(ContentText)", "html");
+
+            // create the radial menu
+            $("#radialMenu").igRadialMenu({
+                width: "300px",
+                height: "300px",
+                items:
+                [
+                    {
+                        name: "button1",
+                        header: "$$(btnBold)",
+                        iconUri: "../../images/samples/radial-menu/Bold.png",
+                        click: function () { toggleBold(); }
+                    },
+                    {
+                        name: "button2",
+                        header: "$$(btnItalic)",
+                        iconUri: "../../images/samples/radial-menu/Italic.png",
+                        click: function () { toggleItalic(); }
+                    },
+                    {
+                        type: "numericitem",
+                        header: "$$(btnFontSize)",
+                        iconUri: "../../images/samples/radial-menu/Size.png",
+                        value: "8",
+                        items:
+                        [
+                            {
+                                name: "gauge1",
+                                type: "numericgauge",
+                                ticks: "8pt,9pt,10pt,12pt,14pt,16pt,18pt",
+                                value: 8,
+                                valueChanged: function (evt, ui) {
+                                    setFontSize(evt.newValue);
+                                }
+                            }
+                        ]
+                    }
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Load All Features</Title>
+    <ShortDescription>This sample demonstrates how to load all feature resources files of the control with the Infragistics Loader. When you initialize the Infragistics Loader in JavaScript, resources can be loaded with control name plus astrisk (e.g. igHierarchicalGrid.*).</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>すべての機能の読み込み</Title>
+    <ShortDescription>このサンプルでは、Infragistics ローダーを使用してコントロールのすべての機能リソース ファイルを読み込む方法を紹介します。JavaScript で Infragistics ローダーを初期化する際に、コントロール名と *  (igHierarchicalGrid.* など) を使用してリソースを読み込むことができます。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="scriptPath" LinkUrl="ig.loaderClass#options:settings.scriptPath" />
+    <ApiLink Text="cssPath" LinkUrl="ig.loaderClass#options:settings.cssPath" />
+    <ApiLink Text="resources" LinkUrl="ig.loaderClass#options:settings.resources" />
+  </ApiLinks>
+</Sample>

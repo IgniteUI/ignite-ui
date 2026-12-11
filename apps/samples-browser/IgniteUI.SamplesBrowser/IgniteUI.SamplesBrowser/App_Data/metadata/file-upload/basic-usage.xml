@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Basic Use</Title>
+    <Description>Note: For demonstration purposes, uploaded files must be smaller than 1 MB; however, the control can be used with any file size supported by the server/client (usually up to 2GB). Any files you upload on this page are not retained on our servers.</Description>
+<ShortDescription>This sample shows how to instantiate the file upload in JavaScript.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本使用</Title>
+    <Description>注: サンプルのため、アップロードしたファイルは 1 MB 未満にする必要があります。ただし、コントロールはサーバー/クライアントにサポートされるファイル サイズ (2GB 以下) と使用できます。このページにアップロードしたファイルは弊社のサーバーには保持されません。</Description>
+<ShortDescription>このサンプルは、JavaScript でファイル アップロードをインスタンス化する方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="igUpload sends the files to its upload URL, which is relative to the page: from jsFiddle they would go to jsFiddle." />
+  <ServerRuntime>Hosted</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/file-upload/basic-usage.html</OSSSampleUrl>
+  <Tags>Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="mode" LinkUrl="ui.igupload#options:mode" />
+    <ApiLink Text="autostartupload" LinkUrl="ui.igupload#options:autostartupload" />
+    <ApiLink Text="progressUrl" LinkUrl="ui.igupload#options:progressUrl" />
+    <ApiLink Text="controlId" LinkUrl="ui.igupload#options:controlId" />
+    <ApiLink Text="onError" LinkUrl="ui.igupload#events:onError" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Polar Series</title>
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <script type="text/javascript" src="../../data-files/wind.js"></script>
+
+    <script type="text/javascript">
+        $(function () {
+
+            function CreateChart(selector, seriesType, title) {
+                $(selector).igDataChart({
+                    width: "250px",
+                    height: "250px",
+                    dataSource: data,
+                    title: title,
+                    subtitle: "$$(Chart_title_wind)",
+                    axes: [{
+                        name: "angleAxis",
+                        type: "numericAngle",
+                        interval: 45,
+                        minimumValue: 0,
+                        maximumValue: 360,
+                        startAngleOffset: -90,
+                        formatLabel: function (value) { return value + "º"; }
+                    },
+                    {
+                        name: "radiusAxis",
+                        type: "numericRadius",
+                        innerRadiusExtentScale: 0.1,
+                        minimumValue: 0,
+                        maximumValue: 10,
+                        interval: 5
+                    }],
+                    series: [{
+                        name: "series1", 
+                        type: seriesType,
+                        angleAxis: "angleAxis",
+                        radiusAxis: "radiusAxis",
+                        angleMemberPath: "WindDirection",
+                        radiusMemberPath: "WindSpeed"
+                    }],
+                    horizontalZoomable: false,
+                    verticalZoomable: false,
+                    windowResponse: "immediate"
+                });
+            }
+
+            CreateChart("#chartPolarScatter", "polarScatter", "$$(SeriesType_PolarScatter)");
+            CreateChart("#chartPolarLine", "polarLine", "$$(SeriesType_PolarLine)");
+            CreateChart("#chartPolarArea", "polarArea", "$$(SeriesType_PolarArea)");
+            CreateChart("#chartPolarSpline", "polarSpline", "$$(SeriesType_PolarSpline)");
+            CreateChart("#chartPolarSplineArea", "polarSplineArea", "$$(SeriesType_PolarSplineArea)");
+        });
+
+    </script>
+
+    <style type="text/css">  
+        .chart
+        {
+            display: inline-block; 
+        }
+    </style>
+    <div> 
+        <div class="chartContainer">             
+            <div class="chart" id="chartPolarScatter"></div>           
+            <div class="chart" id="chartPolarLine"></div>           
+            <div class="chart" id="chartPolarArea"></div>           
+            <div class="chart" id="chartPolarSpline"></div>         
+            <div class="chart" id="chartPolarSplineArea"></div>             
+        </div>
+
+        <div class="NOAAdata-attribution">
+            $$(Chart_lbl_weatherDataFrom):<br />
+            <a href="http://www.noaa.gov/" target="_blank">NOAA</a>
+        </div>
+
+    </div>
+</body>
+</html>

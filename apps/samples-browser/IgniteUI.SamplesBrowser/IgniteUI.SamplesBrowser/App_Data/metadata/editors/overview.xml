@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">editors/basic-usage</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>
+      <![CDATA[
+			These widgets share a common core providing the following features:	
+			    Formatting, Localization and 
+			    <a href="~/editors/data-annotation-validation">Validation</a>
+	]]>
+	</Description>
+		<ShortDescription>
+		<![CDATA[
+			Ignite UI for jQuery includes a set of editors including
+			<a href="~/editors/text-editor">igTextEditor</a>, 
+			<a href="~/editors/numeric-editor">igNumericEditor</a>, 
+			<a href="~/editors/date-editor">igDateEditor</a>, 
+			<a href="~/editors/currency-editor">igCurrencyEditor</a>, 
+			<a href="~/editors/percent-editor">igPercentEditor</a>, 
+			<a href="~/editors/mask-editor-basic">igMaskEditor</a>, 
+			<a href="~/editors/date-picker-overview">igDatePicker</a>, 
+			<a href="~/editors/checkbox-editor">igCheckboxEditor</a>.
+		]]>
+	</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>
+      <![CDATA[
+			このウィジェットは以下の機能を提供する共有コアがあります:
+			    書式設定、ローカライズ、および<a href="~/editors/data-annotation-validation">検証</a>
+    ]]>
+    </Description>
+    <ShortDescription>
+      <![CDATA[Ignite UI for jQuery はエディターを提供します: 
+      <a href="~/editors/text-editor">igTextEditor</a>、
+			<a href="~/editors/numeric-editor">igNumericEditor</a>、
+			<a href="~/editors/date-editor">igDateEditor</a>、
+			<a href="~/editors/currency-editor">igCurrencyEditor</a>、
+			<a href="~/editors/percent-editor">igPercentEditor</a>、
+			<a href="~/editors/mask-editor-basic">igMaskEditor</a>、
+			<a href="~/editors/date-picker-overview">igDatePicker</a>、および
+			<a href="~/editors/checkbox-editor">igCheckboxEditor</a>。]]></ShortDescription>
+  </LocalizedContent>
+</Sample>

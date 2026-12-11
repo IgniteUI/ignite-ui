@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Custom Styles</Title>
+    <Description>Different effects and visualizations can be achieved by manipulating the CSS.</Description>
+<ShortDescription>This sample illustrates how to apply a custom theme to our jQuery Rating control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Styling and Theming (igRating)" TopicName="igrating-styling-and-theming"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カスタム スタイル</Title>
+    <Description>CSS を使用してさまざまな効果や視覚化を実現できます。</Description>
+<ShortDescription>このサンプルは、カスタム テーマを JQuery レーティング コントロールに適用する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igRating スタイルとテーマの設定" TopicName="igrating-styling-and-theming"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/rating/custom-styles.html</OSSSampleUrl>
+  
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Styling</Tags>
+  <ApiLinks>
+    <ApiLink Text="theme" LinkUrl="ui.igrating#options:theme" />
+  </ApiLinks>
+</Sample>

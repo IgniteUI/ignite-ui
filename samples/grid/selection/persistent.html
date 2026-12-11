@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+	<title>Persistent Selection</title>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+	<script type="text/javascript">
+		var sourceData = {
+			"Products": [{ "ProductID": 1, "UnitsInStock": 385, "ProductDescription": "hcupquwaf oh", "UnitPrice": 358.74353459046387, "DateAdded": "2004-06-20T20:18:20.469" }, { "ProductID": 2, "UnitsInStock": 602, "ProductDescription": "eliyoqfqfei", "UnitPrice": 140.2894189303226, "DateAdded": "2000-02-21T22:56:16.331" }, { "ProductID": 3, "UnitsInStock": 608, "ProductDescription": "vduejuievck", "UnitPrice": 567.43131092164253, "DateAdded": "2002-04-21T09:06:07.142" }, { "ProductID": 4, "UnitsInStock": 402, "ProductDescription": "kdargy", "UnitPrice": 785.99307722691128, "DateAdded": "2001-03-27T03:57:27.373" }, { "ProductID": 5, "UnitsInStock": 338, "ProductDescription": "wdilltsp", "UnitPrice": 157.42114473014192, "DateAdded": "2006-02-28T21:22:04.059" }, { "ProductID": 6, "UnitsInStock": 163, "ProductDescription": "je uflu", "UnitPrice": 178.17069924351324, "DateAdded": "1996-10-24T06:51:53.93" }, { "ProductID": 7, "UnitsInStock": 754, "ProductDescription": "stda", "UnitPrice": 641.50092314998665, "DateAdded": "1999-11-19T06:10:35.984" }, { "ProductID": 8, "UnitsInStock": 876, "ProductDescription": "s", "UnitPrice": 482.6490187471029, "DateAdded": "2003-09-08T02:56:00.786" }, { "ProductID": 9, "UnitsInStock": 487, "ProductDescription": "ysiirxhq", "UnitPrice": 328.64968214586827, "DateAdded": "2008-05-01T16:32:56.484" }, { "ProductID": 10, "UnitsInStock": 772, "ProductDescription": "qksgodmcxpr", "UnitPrice": 317.77626896173524, "DateAdded": "2005-07-02T15:09:35.235" }, { "ProductID": 11, "UnitsInStock": 91, "ProductDescription": "gqja", "UnitPrice": 835.35262608684252, "DateAdded": "2005-11-24T15:27:24.869" }, { "ProductID": 12, "UnitsInStock": 373, "ProductDescription": "mcklekokvje", "UnitPrice": 950.05332536532228, "DateAdded": "2008-02-05T17:34:32.33" }, { "ProductID": 13, "UnitsInStock": 128, "ProductDescription": "chahri aqo", "UnitPrice": 605.33572342495233, "DateAdded": "1995-09-20T06:30:08.226" }, { "ProductID": 14, "UnitsInStock": 974, "ProductDescription": "uxchofdcqhr", "UnitPrice": 337.816288386386, "DateAdded": "1997-08-30T04:46:57.619" }, { "ProductID": 15, "UnitsInStock": 831, "ProductDescription": "lckdwfstjqll", "UnitPrice": 61.901600594586505, "DateAdded": "2006-08-02T06:17:53.35" }, { "ProductID": 16, "UnitsInStock": 880, "ProductDescription": "ipmalbpf", "UnitPrice": 880.33023331329707, "DateAdded": "2004-02-27T11:14:01.404" }, { "ProductID": 17, "UnitsInStock": 6, "ProductDescription": "soieecdl", "UnitPrice": 160.88354595046656, "DateAdded": "2008-05-25T03:48:18.866" }, { "ProductID": 18, "UnitsInStock": 66, "ProductDescription": "bdspctbi", "UnitPrice": 795.78518252623508, "DateAdded": "2005-11-25T01:02:03.414" }, { "ProductID": 19, "UnitsInStock": 349, "ProductDescription": "ptkjmdggf", "UnitPrice": 84.841480518151769, "DateAdded": "1995-06-09T15:01:27.879" }, { "ProductID": 20, "UnitsInStock": 777, "ProductDescription": "ggwo", "UnitPrice": 415.5868116838796, "DateAdded": "2001-06-18T21:56:49.773" }, { "ProductID": 21, "UnitsInStock": 483, "ProductDescription": "wxghycb", "UnitPrice": 508.51840409846903, "DateAdded": "2004-06-29T23:02:58.962" }, { "ProductID": 22, "UnitsInStock": 852, "ProductDescription": "f", "UnitPrice": 650.31641984838825, "DateAdded": "2003-02-26T16:52:38.362" }, { "ProductID": 23, "UnitsInStock": 416, "ProductDescription": "txypsi cy", "UnitPrice": 342.97733863022984, "DateAdded": "2007-10-14T15:15:36.628" }, { "ProductID": 24, "UnitsInStock": 495, "ProductDescription": "tig", "UnitPrice": 866.8202496444901, "DateAdded": "1997-05-06T20:02:33.214" }, { "ProductID": 25, "UnitsInStock": 761, "ProductDescription": "damadtpf m", "UnitPrice": 654.98906031948934, "DateAdded": "2006-01-19T14:21:57.221" }, { "ProductID": 26, "UnitsInStock": 863, "ProductDescription": "ukk", "UnitPrice": 862.21862438238156, "DateAdded": "2006-11-06T01:41:06.098" }, { "ProductID": 27, "UnitsInStock": 511, "ProductDescription": "dipgohvlrjlt", "UnitPrice": 585.70867198785231, "DateAdded": "2002-11-12T04:10:18.261" }, { "ProductID": 28, "UnitsInStock": 703, "ProductDescription": "xkystc", "UnitPrice": 452.14767356037521, "DateAdded": "2005-04-24T17:39:35.172" }, { "ProductID": 29, "UnitsInStock": 116, "ProductDescription": "xywv ifw", "UnitPrice": 994.3622103866013, "DateAdded": "2005-06-25T02:39:40.516" }, { "ProductID": 30, "UnitsInStock": 885, "ProductDescription": "nktsgcdxgr", "UnitPrice": 110.15233961406739, "DateAdded": "1995-06-12T00:47:07.053" }, { "ProductID": 31, "UnitsInStock": 515, "ProductDescription": "uscaw", "UnitPrice": 952.30408057212094, "DateAdded": "1997-06-10T22:53:42.068" }, { "ProductID": 32, "UnitsInStock": 982, "ProductDescription": "vnvjc", "UnitPrice": 533.84466866675984, "DateAdded": "2005-04-29T20:47:25.994" }, { "ProductID": 33, "UnitsInStock": 531, "ProductDescription": "n", "UnitPrice": 165.96344307342707, "DateAdded": "2008-06-28T06:21:45.868" }, { "ProductID": 34, "UnitsInStock": 518, "ProductDescription": " uhmdievwhon", "UnitPrice": 488.20615442851846, "DateAdded": "2006-03-11T06:00:20.357" }, { "ProductID": 35, "UnitsInStock": 952, "ProductDescription": "xonawejr j", "UnitPrice": 587.99506844393682, "DateAdded": "1997-09-30T03:38:00.797" }, { "ProductID": 36, "UnitsInStock": 107, "ProductDescription": "imgtce", "UnitPrice": 584.4598582873399, "DateAdded": "2001-05-18T13:07:26.164" }, { "ProductID": 37, "UnitsInStock": 1, "ProductDescription": "d qntnax", "UnitPrice": 578.63076756644557, "DateAdded": "1998-05-17T18:12:00.144" }, { "ProductID": 38, "UnitsInStock": 613, "ProductDescription": "hkaujol", "UnitPrice": 742.57109255649664, "DateAdded": "2006-06-30T06:32:57.816" }, { "ProductID": 39, "UnitsInStock": 47, "ProductDescription": "jybfrpsemo", "UnitPrice": 945.66090355890844, "DateAdded": "2008-10-25T18:59:53.989" }, { "ProductID": 40, "UnitsInStock": 888, "ProductDescription": "vxkipov", "UnitPrice": 871.36453896358819, "DateAdded": "2006-10-25T23:37:41.51" }, { "ProductID": 41, "UnitsInStock": 182, "ProductDescription": "rhtyxfvbffn", "UnitPrice": 709.7318902191389, "DateAdded": "1999-09-05T00:26:03.969" }, { "ProductID": 42, "UnitsInStock": 352, "ProductDescription": "u bx", "UnitPrice": 382.14106829005345, "DateAdded": "2002-10-12T09:17:07.452" }, { "ProductID": 43, "UnitsInStock": 178, "ProductDescription": "mq i", "UnitPrice": 121.20838888045792, "DateAdded": "2001-08-15T05:47:07.403" }, { "ProductID": 44, "UnitsInStock": 874, "ProductDescription": "ewjygxe", "UnitPrice": 574.95679174315035, "DateAdded": "2000-03-14T17:19:38.518" }, { "ProductID": 45, "UnitsInStock": 86, "ProductDescription": "pghec hsvs", "UnitPrice": 833.38180269737813, "DateAdded": "2006-12-23T00:39:37.253" }, { "ProductID": 46, "UnitsInStock": 335, "ProductDescription": "aggwwsq", "UnitPrice": 387.82904361739247, "DateAdded": "2005-10-13T13:10:20.442" }, { "ProductID": 47, "UnitsInStock": 362, "ProductDescription": "wj wumogrn", "UnitPrice": 970.15589334543608, "DateAdded": "1998-03-09T04:23:19.235" }, { "ProductID": 48, "UnitsInStock": 470, "ProductDescription": "htq tibajfq", "UnitPrice": 937.73001382953021, "DateAdded": "2005-02-14T22:57:09.185" }, { "ProductID": 49, "UnitsInStock": 458, "ProductDescription": "cfnxj", "UnitPrice": 244.55325642812684, "DateAdded": "2004-07-17T07:38:23.842" }, { "ProductID": 50, "UnitsInStock": 301, "ProductDescription": "afemp bau n", "UnitPrice": 938.9382297820124, "DateAdded": "2009-10-30T17:42:54.848" }, { "ProductID": 51, "UnitsInStock": 365, "ProductDescription": "yruysfvvcxnh", "UnitPrice": 395.47981107397, "DateAdded": "1998-10-19T02:20:00.335" }, { "ProductID": 52, "UnitsInStock": 57, "ProductDescription": "rluymcok", "UnitPrice": 413.24773124104723, "DateAdded": "1997-07-25T04:58:33.564" }, { "ProductID": 53, "UnitsInStock": 607, "ProductDescription": "qw", "UnitPrice": 408.55828458841808, "DateAdded": "1997-05-07T12:55:49.725" }, { "ProductID": 54, "UnitsInStock": 874, "ProductDescription": "xrjqmpdi", "UnitPrice": 74.9114365665761, "DateAdded": "2003-04-22T13:07:55.224" }, { "ProductID": 55, "UnitsInStock": 69, "ProductDescription": "qtsiukdij", "UnitPrice": 862.0117510957698, "DateAdded": "1996-05-22T02:38:20.031" }, { "ProductID": 56, "UnitsInStock": 385, "ProductDescription": "opsefnj", "UnitPrice": 439.46405846600612, "DateAdded": "2006-07-22T01:31:59.328" }, { "ProductID": 57, "UnitsInStock": 294, "ProductDescription": "eayeu", "UnitPrice": 154.58256944761732, "DateAdded": "1995-12-06T15:23:28.195" }, { "ProductID": 58, "UnitsInStock": 51, "ProductDescription": "rltig", "UnitPrice": 79.517301209046181, "DateAdded": "2009-07-07T10:34:15.913" }, { "ProductID": 59, "UnitsInStock": 987, "ProductDescription": "ebp bx", "UnitPrice": 983.08853431748616, "DateAdded": "2001-04-29T09:57:58.506" }, { "ProductID": 60, "UnitsInStock": 185, "ProductDescription": " qfwmjctlyn", "UnitPrice": 261.04854478549612, "DateAdded": "2006-12-28T20:57:10.543" }, { "ProductID": 61, "UnitsInStock": 43, "ProductDescription": "u", "UnitPrice": 112.33829060212631, "DateAdded": "2007-06-20T12:38:17.543" }, { "ProductID": 62, "UnitsInStock": 385, "ProductDescription": "dnjxnerex e", "UnitPrice": 389.18836153540218, "DateAdded": "2009-07-17T17:32:06.55" }, { "ProductID": 63, "UnitsInStock": 224, "ProductDescription": "r", "UnitPrice": 478.14275486308276, "DateAdded": "2003-07-22T23:46:47.175" }, { "ProductID": 64, "UnitsInStock": 292, "ProductDescription": "cgl wxgo guc", "UnitPrice": 37.562476488557863, "DateAdded": "1999-02-02T20:05:11.038" }, { "ProductID": 65, "UnitsInStock": 681, "ProductDescription": "fgihrx", "UnitPrice": 848.514184750856, "DateAdded": "2001-08-12T09:42:24.559" }, { "ProductID": 66, "UnitsInStock": 749, "ProductDescription": "gn ", "UnitPrice": 294.88766672782958, "DateAdded": "2000-04-28T12:41:59.778" }, { "ProductID": 67, "UnitsInStock": 542, "ProductDescription": "ktvbj o", "UnitPrice": 896.91859106389734, "DateAdded": "1997-01-13T12:50:23.494" }, { "ProductID": 68, "UnitsInStock": 174, "ProductDescription": "eairnolde", "UnitPrice": 975.09258099603119, "DateAdded": "1998-09-01T18:51:59.88" }, { "ProductID": 69, "UnitsInStock": 178, "ProductDescription": "agsqrn", "UnitPrice": 727.20291499383882, "DateAdded": "2008-09-25T21:04:54.331" }, { "ProductID": 70, "UnitsInStock": 281, "ProductDescription": "oluivfsj", "UnitPrice": 565.400978347939, "DateAdded": "2006-09-17T23:32:58.087" }, { "ProductID": 71, "UnitsInStock": 180, "ProductDescription": "quo", "UnitPrice": 33.230452813781078, "DateAdded": "2001-03-06T18:32:34.569" }, { "ProductID": 72, "UnitsInStock": 831, "ProductDescription": "hne", "UnitPrice": 600.68130381437084, "DateAdded": "2001-05-14T03:52:07.556" }, { "ProductID": 73, "UnitsInStock": 24, "ProductDescription": "gx", "UnitPrice": 174.88416664995447, "DateAdded": "2003-05-30T07:00:55.44" }, { "ProductID": 74, "UnitsInStock": 447, "ProductDescription": "xksereowln", "UnitPrice": 679.30881338161828, "DateAdded": "2000-12-11T01:32:36.443" }, { "ProductID": 75, "UnitsInStock": 263, "ProductDescription": "owaqdwsxaj", "UnitPrice": 893.576459909592, "DateAdded": "2000-11-02T23:19:56.607" }, { "ProductID": 76, "UnitsInStock": 342, "ProductDescription": "ytf hkgeb", "UnitPrice": 390.46283317285724, "DateAdded": "1999-07-26T17:49:38.354" }, { "ProductID": 77, "UnitsInStock": 184, "ProductDescription": "fu ", "UnitPrice": 514.49632482346908, "DateAdded": "1998-01-22T15:58:47.513" }, { "ProductID": 78, "UnitsInStock": 163, "ProductDescription": "mjw", "UnitPrice": 486.08019504979262, "DateAdded": "2000-12-20T19:44:01.955" }, { "ProductID": 79, "UnitsInStock": 550, "ProductDescription": "y", "UnitPrice": 411.17551709114366, "DateAdded": "2000-03-16T15:56:28.395" }, { "ProductID": 80, "UnitsInStock": 310, "ProductDescription": "wwxrh", "UnitPrice": 674.87446669250471, "DateAdded": "1995-12-04T14:48:01.407" }, { "ProductID": 81, "UnitsInStock": 836, "ProductDescription": "iuqiyql", "UnitPrice": 111.25271167198788, "DateAdded": "1995-07-17T12:37:31.649" }, { "ProductID": 82, "UnitsInStock": 891, "ProductDescription": "ecdowsotj", "UnitPrice": 326.5620322556058, "DateAdded": "2007-03-10T13:18:59.201" }, { "ProductID": 83, "UnitsInStock": 732, "ProductDescription": "y", "UnitPrice": 295.54671109446639, "DateAdded": "1999-11-23T04:43:59.702" }, { "ProductID": 84, "UnitsInStock": 328, "ProductDescription": "ru", "UnitPrice": 142.47472963411116, "DateAdded": "1999-11-23T23:34:05.188" }, { "ProductID": 85, "UnitsInStock": 679, "ProductDescription": "neb", "UnitPrice": 418.84406675530789, "DateAdded": "2008-01-18T18:57:36.13" }, { "ProductID": 86, "UnitsInStock": 537, "ProductDescription": "ikpbsritnag", "UnitPrice": 420.94722549475131, "DateAdded": "1997-12-09T08:36:27.965" }, { "ProductID": 87, "UnitsInStock": 552, "ProductDescription": "oj", "UnitPrice": 683.93291983936592, "DateAdded": "2000-04-17T01:49:34.02" }, { "ProductID": 88, "UnitsInStock": 149, "ProductDescription": "hanwl  qqdwv", "UnitPrice": 464.06083529072851, "DateAdded": "2001-07-25T21:28:44.245" }, { "ProductID": 89, "UnitsInStock": 275, "ProductDescription": "vnpyhc", "UnitPrice": 770.85804043843325, "DateAdded": "2007-12-23T19:36:09.882" }, { "ProductID": 90, "UnitsInStock": 906, "ProductDescription": "plpqsm", "UnitPrice": 388.1479647886697, "DateAdded": "2008-07-02T09:29:15.864" }, { "ProductID": 91, "UnitsInStock": 37, "ProductDescription": "aegrh", "UnitPrice": 136.15776604793862, "DateAdded": "2008-06-11T10:12:40.099" }, { "ProductID": 92, "UnitsInStock": 882, "ProductDescription": "nsbuc", "UnitPrice": 564.69833784024149, "DateAdded": "1997-01-10T14:22:25.464" }, { "ProductID": 93, "UnitsInStock": 733, "ProductDescription": "peg", "UnitPrice": 681.24189306108372, "DateAdded": "2009-12-01T15:17:34.415" }, { "ProductID": 94, "UnitsInStock": 981, "ProductDescription": "naykj", "UnitPrice": 490.05578387996917, "DateAdded": "2003-06-12T08:06:21.662" }, { "ProductID": 95, "UnitsInStock": 401, "ProductDescription": "jpfxpefwmis", "UnitPrice": 507.40877609113642, "DateAdded": "2004-09-21T23:52:57.957" }, { "ProductID": 96, "UnitsInStock": 497, "ProductDescription": "ot", "UnitPrice": 213.24726902565325, "DateAdded": "1999-03-26T16:07:29.965" }, { "ProductID": 97, "UnitsInStock": 844, "ProductDescription": "je", "UnitPrice": 303.58801051210054, "DateAdded": "1999-07-23T19:47:15.431" }, { "ProductID": 98, "UnitsInStock": 784, "ProductDescription": "xk", "UnitPrice": 965.25253726414064, "DateAdded": "1995-10-16T11:09:46.271" }, { "ProductID": 99, "UnitsInStock": 169, "ProductDescription": "xswvtmjxj", "UnitPrice": 177.83025194789761, "DateAdded": "2004-06-23T20:40:59.052" }, { "ProductID": 100, "UnitsInStock": 231, "ProductDescription": "wnvvoggnsyk", "UnitPrice": 960.85315102751042, "DateAdded": "2004-04-30T03:01:04.508" }, { "ProductID": 101, "UnitsInStock": 856, "ProductDescription": "hk", "UnitPrice": 538.15910384904555, "DateAdded": "1999-08-26T07:26:49.091" }, { "ProductID": 102, "UnitsInStock": 582, "ProductDescription": "rseryqvwse", "UnitPrice": 583.35606222197237, "DateAdded": "1996-02-04T15:16:32.674" }, { "ProductID": 103, "UnitsInStock": 422, "ProductDescription": "nanitwdeslw", "UnitPrice": 183.74388347554202, "DateAdded": "2005-03-15T19:23:31.251" }, { "ProductID": 104, "UnitsInStock": 298, "ProductDescription": "xphpbetq", "UnitPrice": 123.89959959494863, "DateAdded": "2004-06-28T17:21:56.044" }, { "ProductID": 105, "UnitsInStock": 600, "ProductDescription": "q tuw", "UnitPrice": 200.99832825409169, "DateAdded": "2009-08-02T03:06:24.425" }, { "ProductID": 106, "UnitsInStock": 566, "ProductDescription": "vdmr", "UnitPrice": 638.8285963976889, "DateAdded": "2002-05-09T03:08:09.484" }, { "ProductID": 107, "UnitsInStock": 6, "ProductDescription": "utyngtnfk", "UnitPrice": 332.97623523183921, "DateAdded": "2005-03-01T09:48:17.986" }, { "ProductID": 108, "UnitsInStock": 756, "ProductDescription": "krdll", "UnitPrice": 197.53439780209882, "DateAdded": "2009-06-22T16:30:11.456" }, { "ProductID": 109, "UnitsInStock": 651, "ProductDescription": "y", "UnitPrice": 707.70384497367957, "DateAdded": "2005-12-24T06:43:37.882" }, { "ProductID": 110, "UnitsInStock": 367, "ProductDescription": "k", "UnitPrice": 787.79538152171085, "DateAdded": "2009-04-27T18:33:07.311" }, { "ProductID": 111, "UnitsInStock": 450, "ProductDescription": "txguouiee", "UnitPrice": 582.814141448035, "DateAdded": "2001-12-15T17:27:34.239" }, { "ProductID": 112, "UnitsInStock": 869, "ProductDescription": "uukl", "UnitPrice": 357.84922789682133, "DateAdded": "1998-03-29T00:58:13.466" }, { "ProductID": 113, "UnitsInStock": 143, "ProductDescription": "aatu", "UnitPrice": 288.99522092612239, "DateAdded": "2007-08-09T17:22:50.77" }, { "ProductID": 114, "UnitsInStock": 910, "ProductDescription": "cllvyykcvn", "UnitPrice": 641.171613541046, "DateAdded": "1996-09-14T01:07:14.654" }, { "ProductID": 115, "UnitsInStock": 992, "ProductDescription": "anbjwmpyks", "UnitPrice": 306.9925365536439, "DateAdded": "2001-04-22T16:29:09.661" }, { "ProductID": 116, "UnitsInStock": 748, "ProductDescription": "m hylkbbyyh", "UnitPrice": 842.95672217521667, "DateAdded": "2000-10-16T12:31:09.305" }, { "ProductID": 117, "UnitsInStock": 284, "ProductDescription": "tn ggyf", "UnitPrice": 697.6942525700174, "DateAdded": "2008-02-19T06:59:18.919" }, { "ProductID": 118, "UnitsInStock": 919, "ProductDescription": "ccarn", "UnitPrice": 543.63559258339717, "DateAdded": "1998-04-16T23:59:46.079" }, { "ProductID": 119, "UnitsInStock": 555, "ProductDescription": "vfppnqxn", "UnitPrice": 130.17469184946953, "DateAdded": "1996-03-26T07:53:04.327" }, { "ProductID": 120, "UnitsInStock": 80, "ProductDescription": "hj", "UnitPrice": 645.84732225437062, "DateAdded": "1997-06-19T02:33:40.448" }, { "ProductID": 121, "UnitsInStock": 279, "ProductDescription": "lw", "UnitPrice": 269.66690890009835, "DateAdded": "1999-12-01T08:11:57.777" }, { "ProductID": 122, "UnitsInStock": 438, "ProductDescription": "b", "UnitPrice": 308.25817319949073, "DateAdded": "2009-05-10T23:35:31.054" }, { "ProductID": 123, "UnitsInStock": 66, "ProductDescription": "jtpu", "UnitPrice": 644.66208528944389, "DateAdded": "2005-11-23T03:34:46.013" }, { "ProductID": 124, "UnitsInStock": 525, "ProductDescription": "jso qntufurj", "UnitPrice": 564.693104273031, "DateAdded": "1999-06-22T15:29:55.186" }, { "ProductID": 125, "UnitsInStock": 425, "ProductDescription": "pimunnfrwg", "UnitPrice": 722.1067076186215, "DateAdded": "1999-06-06T02:30:08.982" }, { "ProductID": 126, "UnitsInStock": 456, "ProductDescription": "qqcf", "UnitPrice": 890.056497366194, "DateAdded": "2000-05-25T11:10:39.012" }, { "ProductID": 127, "UnitsInStock": 855, "ProductDescription": "ospfulfqrbi", "UnitPrice": 869.98383741359407, "DateAdded": "1997-11-29T20:36:15.482" }, { "ProductID": 128, "UnitsInStock": 276, "ProductDescription": "riu", "UnitPrice": 525.37391312670616, "DateAdded": "2008-06-24T02:15:45.988" }, { "ProductID": 129, "UnitsInStock": 136, "ProductDescription": "ulixc", "UnitPrice": 43.824092505417809, "DateAdded": "1999-02-19T10:22:51.949" }, { "ProductID": 130, "UnitsInStock": 330, "ProductDescription": "awsts", "UnitPrice": 178.99240841110813, "DateAdded": "1999-12-19T01:16:01.515" }, { "ProductID": 131, "UnitsInStock": 718, "ProductDescription": "leooxobjl", "UnitPrice": 420.239870632179, "DateAdded": "2008-02-07T15:59:31.376" }, { "ProductID": 132, "UnitsInStock": 57, "ProductDescription": "xsewcvwidji", "UnitPrice": 701.35890073206224, "DateAdded": "1999-06-22T18:21:31.126" }, { "ProductID": 133, "UnitsInStock": 972, "ProductDescription": "lkm ct", "UnitPrice": 421.08255690945435, "DateAdded": "2008-08-29T05:59:42.606" }, { "ProductID": 134, "UnitsInStock": 787, "ProductDescription": "ntu", "UnitPrice": 710.08030451372281, "DateAdded": "2003-06-07T12:57:32.728" }, { "ProductID": 135, "UnitsInStock": 856, "ProductDescription": "iexynv", "UnitPrice": 34.0603985982297, "DateAdded": "2002-02-27T17:08:48.021" }, { "ProductID": 136, "UnitsInStock": 826, "ProductDescription": "guewp", "UnitPrice": 614.66546152469959, "DateAdded": "2004-12-16T18:37:32.199" }, { "ProductID": 137, "UnitsInStock": 913, "ProductDescription": "w", "UnitPrice": 844.35931539365993, "DateAdded": "2009-02-06T22:31:18.731" }, { "ProductID": 138, "UnitsInStock": 45, "ProductDescription": "ukqoaaq", "UnitPrice": 627.95488658731574, "DateAdded": "2003-01-17T08:24:37.006" }, { "ProductID": 139, "UnitsInStock": 917, "ProductDescription": "a kxo", "UnitPrice": 488.486572861898, "DateAdded": "2003-04-12T02:01:52.801" }, { "ProductID": 140, "UnitsInStock": 291, "ProductDescription": "cbnhxd", "UnitPrice": 168.88246599998442, "DateAdded": "2006-12-13T20:22:47.84" }, { "ProductID": 141, "UnitsInStock": 512, "ProductDescription": "ojdjccdkjsqq", "UnitPrice": 294.89992060461077, "DateAdded": "1999-07-30T12:52:47.944" }, { "ProductID": 142, "UnitsInStock": 562, "ProductDescription": "oeyljgp", "UnitPrice": 611.61924368311611, "DateAdded": "2001-01-03T19:23:08.057" }, { "ProductID": 143, "UnitsInStock": 764, "ProductDescription": "ipvwvcogxvp", "UnitPrice": 302.99663324979906, "DateAdded": "2006-12-26T08:26:22.675" }, { "ProductID": 144, "UnitsInStock": 407, "ProductDescription": "c", "UnitPrice": 525.038990902267, "DateAdded": "2006-02-12T00:22:15.391" }, { "ProductID": 145, "UnitsInStock": 474, "ProductDescription": "fsioxu nhs", "UnitPrice": 573.66111295933888, "DateAdded": "1995-02-15T18:56:48.477" }, { "ProductID": 146, "UnitsInStock": 387, "ProductDescription": "utnv", "UnitPrice": 821.38844710839373, "DateAdded": "2003-02-22T08:56:48.077" }, { "ProductID": 147, "UnitsInStock": 717, "ProductDescription": "p", "UnitPrice": 681.80166728878464, "DateAdded": "2009-07-09T18:32:47.862" }, { "ProductID": 148, "UnitsInStock": 909, "ProductDescription": "aid", "UnitPrice": 125.03744248535365, "DateAdded": "2008-01-16T14:23:51.641" }, { "ProductID": 149, "UnitsInStock": 928, "ProductDescription": "ooggxab ydho", "UnitPrice": 916.41528853979673, "DateAdded": "2002-11-13T23:59:40.67" }, { "ProductID": 150, "UnitsInStock": 596, "ProductDescription": "opw", "UnitPrice": 930.40339552350508, "DateAdded": "1996-01-11T18:25:52.757" }, { "ProductID": 151, "UnitsInStock": 260, "ProductDescription": "qp", "UnitPrice": 49.237809632549904, "DateAdded": "2004-08-22T06:33:39.175" }, { "ProductID": 152, "UnitsInStock": 971, "ProductDescription": "dpr", "UnitPrice": 81.153075248539949, "DateAdded": "2001-02-10T22:07:40.332" }, { "ProductID": 153, "UnitsInStock": 672, "ProductDescription": "mgx", "UnitPrice": 772.17835084170963, "DateAdded": "2001-12-18T22:24:16.678" }, { "ProductID": 154, "UnitsInStock": 687, "ProductDescription": "k", "UnitPrice": 371.82775622784521, "DateAdded": "2000-05-18T02:24:43.577" }, { "ProductID": 155, "UnitsInStock": 992, "ProductDescription": "lcolxywh", "UnitPrice": 461.85967301105137, "DateAdded": "2003-12-15T01:37:54.473" }, { "ProductID": 156, "UnitsInStock": 649, "ProductDescription": "jbvunommvir", "UnitPrice": 306.30570664364177, "DateAdded": "2005-08-09T09:38:42.53" }, { "ProductID": 157, "UnitsInStock": 148, "ProductDescription": "ifrhfa", "UnitPrice": 990.80567573700364, "DateAdded": "2002-06-22T08:10:55.225" }, { "ProductID": 158, "UnitsInStock": 24, "ProductDescription": "dsblhsx", "UnitPrice": 625.65847142863015, "DateAdded": "1995-11-18T05:35:40.666" }, { "ProductID": 159, "UnitsInStock": 367, "ProductDescription": "udwsu", "UnitPrice": 483.33306819355727, "DateAdded": "2006-12-25T10:22:16.902" }, { "ProductID": 160, "UnitsInStock": 89, "ProductDescription": "gstmmb", "UnitPrice": 769.06978467901683, "DateAdded": "1999-04-09T12:24:03.197" }, { "ProductID": 161, "UnitsInStock": 380, "ProductDescription": "joufivk mp", "UnitPrice": 771.68131329663163, "DateAdded": "2005-03-15T13:02:48.146" }, { "ProductID": 162, "UnitsInStock": 649, "ProductDescription": "bnatnkndjn", "UnitPrice": 299.72583209151674, "DateAdded": "2000-11-20T17:02:18.488" }, { "ProductID": 163, "UnitsInStock": 952, "ProductDescription": "yeypffx", "UnitPrice": 746.93710065769824, "DateAdded": "2009-12-04T12:59:12.776" }, { "ProductID": 164, "UnitsInStock": 931, "ProductDescription": "wjlgkqo", "UnitPrice": 118.96375618826772, "DateAdded": "1995-04-20T17:40:15.011" }, { "ProductID": 165, "UnitsInStock": 422, "ProductDescription": " ysxfeefxyww", "UnitPrice": 40.74737943743699, "DateAdded": "1999-05-28T21:53:12.353" }, { "ProductID": 166, "UnitsInStock": 654, "ProductDescription": "kj", "UnitPrice": 830.99158752290134, "DateAdded": "2000-06-06T12:11:15.671" }, { "ProductID": 167, "UnitsInStock": 558, "ProductDescription": "fp", "UnitPrice": 53.500571313081579, "DateAdded": "1996-07-09T18:03:15.614" }, { "ProductID": 168, "UnitsInStock": 917, "ProductDescription": "wrgxcye wgyr", "UnitPrice": 547.79427151558662, "DateAdded": "2006-01-14T17:59:50.028" }, { "ProductID": 169, "UnitsInStock": 977, "ProductDescription": " lkytnd", "UnitPrice": 702.50591109623474, "DateAdded": "1997-11-01T01:22:34.449" }, { "ProductID": 170, "UnitsInStock": 60, "ProductDescription": "wrbwcg", "UnitPrice": 242.32231604043503, "DateAdded": "2000-06-09T05:46:16.744" }, { "ProductID": 171, "UnitsInStock": 250, "ProductDescription": "ysabpeckb", "UnitPrice": 814.49026186693936, "DateAdded": "2007-04-23T20:56:05.362" }, { "ProductID": 172, "UnitsInStock": 154, "ProductDescription": "pnqxdinns", "UnitPrice": 71.9272881149907, "DateAdded": "2003-09-05T15:11:03.29" }, { "ProductID": 173, "UnitsInStock": 287, "ProductDescription": "tjuj", "UnitPrice": 305.4719554751515, "DateAdded": "2000-08-07T12:13:33.283" }, { "ProductID": 174, "UnitsInStock": 727, "ProductDescription": "asjvch fbf", "UnitPrice": 595.64212737402045, "DateAdded": "2006-04-15T06:38:20.667" }, { "ProductID": 175, "UnitsInStock": 976, "ProductDescription": "hlib r", "UnitPrice": 143.3885992241039, "DateAdded": "1998-05-24T18:07:36.211" }, { "ProductID": 176, "UnitsInStock": 688, "ProductDescription": "uijroq", "UnitPrice": 509.01830639178792, "DateAdded": "2001-09-16T08:42:32.079" }, { "ProductID": 177, "UnitsInStock": 428, "ProductDescription": "ouga  mgquym", "UnitPrice": 315.10021319384697, "DateAdded": "1999-10-23T18:10:27.852" }, { "ProductID": 178, "UnitsInStock": 91, "ProductDescription": "aei q", "UnitPrice": 816.31408297285157, "DateAdded": "1995-09-13T19:00:50.169" }, { "ProductID": 179, "UnitsInStock": 921, "ProductDescription": "t", "UnitPrice": 907.77433985274956, "DateAdded": "1999-10-25T10:07:44.387" }, { "ProductID": 180, "UnitsInStock": 659, "ProductDescription": "schaw", "UnitPrice": 503.03731463059654, "DateAdded": "1997-12-20T04:36:16.377" }, { "ProductID": 181, "UnitsInStock": 317, "ProductDescription": "y", "UnitPrice": 191.82425327218337, "DateAdded": "2007-07-25T12:30:54.575" }, { "ProductID": 182, "UnitsInStock": 569, "ProductDescription": "lgabpfpgbjf", "UnitPrice": 763.24670657666718, "DateAdded": "2006-08-30T18:05:39.61" }, { "ProductID": 183, "UnitsInStock": 363, "ProductDescription": "ebdpfbuefjoc", "UnitPrice": 731.40523477057241, "DateAdded": "1997-03-06T08:53:48.724" }, { "ProductID": 184, "UnitsInStock": 361, "ProductDescription": "ufdktsurjs", "UnitPrice": 447.30770748448919, "DateAdded": "1995-11-15T16:58:46.258" }, { "ProductID": 185, "UnitsInStock": 921, "ProductDescription": "cruhvwydht", "UnitPrice": 647.59951301272929, "DateAdded": "1996-01-31T13:42:34.44" }, { "ProductID": 186, "UnitsInStock": 791, "ProductDescription": " bwcrnjmo", "UnitPrice": 924.54864453736161, "DateAdded": "1998-01-06T03:30:06.389" }, { "ProductID": 187, "UnitsInStock": 488, "ProductDescription": "lflp", "UnitPrice": 776.98753856913538, "DateAdded": "1999-04-20T07:35:13.166" }, { "ProductID": 188, "UnitsInStock": 442, "ProductDescription": "vhjg", "UnitPrice": 475.73951747070043, "DateAdded": "2007-06-12T18:22:17.806" }, { "ProductID": 189, "UnitsInStock": 646, "ProductDescription": "jtrxcqgvghij", "UnitPrice": 622.72267724514131, "DateAdded": "1996-12-27T21:24:55.62" }, { "ProductID": 190, "UnitsInStock": 912, "ProductDescription": "io", "UnitPrice": 509.69920796793843, "DateAdded": "2009-02-27T19:51:32.395" }, { "ProductID": 191, "UnitsInStock": 822, "ProductDescription": "vt", "UnitPrice": 348.37850991095348, "DateAdded": "2000-12-26T10:51:56.691" }, { "ProductID": 192, "UnitsInStock": 170, "ProductDescription": "mvfssodcln", "UnitPrice": 173.7619276036331, "DateAdded": "2007-04-20T08:15:49.061" }, { "ProductID": 193, "UnitsInStock": 957, "ProductDescription": "hkx qrjg", "UnitPrice": 933.99861638154766, "DateAdded": "2008-05-22T01:14:23.197" }, { "ProductID": 194, "UnitsInStock": 321, "ProductDescription": "bgwxormli", "UnitPrice": 456.09671271224357, "DateAdded": "1996-02-21T23:29:05.232" }, { "ProductID": 195, "UnitsInStock": 602, "ProductDescription": "axtpujqy", "UnitPrice": 190.69405514313561, "DateAdded": "2006-10-18T02:03:50.196" }, { "ProductID": 196, "UnitsInStock": 423, "ProductDescription": "hskjewikalw", "UnitPrice": 214.66922071514151, "DateAdded": "2003-05-10T07:48:41.483" }, { "ProductID": 197, "UnitsInStock": 942, "ProductDescription": "hkgvih", "UnitPrice": 383.4359149371441, "DateAdded": "2004-03-26T01:46:23.197" }, { "ProductID": 198, "UnitsInStock": 774, "ProductDescription": "pblprxml", "UnitPrice": 84.303220773256953, "DateAdded": "1999-03-29T22:15:28.189" }, { "ProductID": 199, "UnitsInStock": 989, "ProductDescription": "b", "UnitPrice": 132.02829897963827, "DateAdded": "2003-02-17T07:09:38.27" }, { "ProductID": 200, "UnitsInStock": 717, "ProductDescription": "ona", "UnitPrice": 562.11124247038322, "DateAdded": "1996-04-04T00:34:07.395" }],
+			"TotalRecordsCount": 5000,
+			"Metadata": {}
+		}
+		
+		var hSourceData = {
+			"Records": [
+				{ "ProjectId": 1, "Name": "WPF Development", "StartDate": new Date(1304197200000), "EndDate": new Date(1310677200000), "IsPostponed": false, "Developers": { "Records": [{ "DeveloperId": 1, "ProjectId": 1, "Name": "Monica Galler0", "Position": "Lead", "HireDate": new Date(1316523461310), "Salary": 0.0000 }, { "DeveloperId": 2, "ProjectId": 1, "Name": "Ross Gellar0", "Position": "Junior", "HireDate": new Date(1324389461310), "Salary": 0.0000 }, { "DeveloperId": 3, "ProjectId": 1, "Name": "Rachel Green0", "Position": "Senior", "HireDate": new Date(1332251861310), "Salary": 0.0000 }, { "DeveloperId": 4, "ProjectId": 1, "Name": "Joe Tribbiany0", "Position": "Intern", "HireDate": new Date(1340197061310), "Salary": 0.0000 }, { "DeveloperId": 5, "ProjectId": 1, "Name": "Chandler Bing0", "Position": "Lead", "HireDate": new Date(1348145861310), "Salary": 0.0000 }, { "DeveloperId": 6, "ProjectId": 1, "Name": "Phoebe Buffy0", "Position": "Junior", "HireDate": new Date(1356011861310), "Salary": 0.0000 }, { "DeveloperId": 7, "ProjectId": 1, "Name": "Gunter Centralpark0", "Position": "Senior", "HireDate": new Date(1363787861310), "Salary": 0.0000 }, { "DeveloperId": 8, "ProjectId": 1, "Name": "Emlly Walthum0", "Position": "Intern", "HireDate": new Date(1371733061310), "Salary": 0.0000 }, { "DeveloperId": 9, "ProjectId": 1, "Name": "Charlie Harper0", "Position": "Lead", "HireDate": new Date(1379681861310), "Salary": 0.0000 }, { "DeveloperId": 10, "ProjectId": 1, "Name": "Allen Harper0", "Position": "Junior", "HireDate": new Date(1387547861310), "Salary": 0.0000 }], "TotalRecordsCount": 0, "Metadata": {} } }, { "ProjectId": 2, "Name": "WPF-DV Development", "StartDate": new Date(1306875600000), "EndDate": new Date(1313355600000), "IsPostponed": true, "Developers": { "Records": [{ "DeveloperId": 11, "ProjectId": 2, "Name": "Monica Galler1", "Position": "Senior", "HireDate": new Date(1395323861310), "Salary": 2005.0000 }, { "DeveloperId": 12, "ProjectId": 2, "Name": "Ross Gellar1", "Position": "Intern", "HireDate": new Date(1403269061310), "Salary": 2205.5000 }, { "DeveloperId": 13, "ProjectId": 2, "Name": "Rachel Green1", "Position": "Lead", "HireDate": new Date(1411217861310), "Salary": 2406.0000 }, { "DeveloperId": 14, "ProjectId": 2, "Name": "Joe Tribbiany1", "Position": "Junior", "HireDate": new Date(1419083861310), "Salary": 2606.5000 }, { "DeveloperId": 15, "ProjectId": 2, "Name": "Chandler Bing1", "Position": "Senior", "HireDate": new Date(1426859861310), "Salary": 2807.0000 }, { "DeveloperId": 16, "ProjectId": 2, "Name": "Phoebe Buffy1", "Position": "Intern", "HireDate": new Date(1434805061310), "Salary": 3007.5000 }, { "DeveloperId": 17, "ProjectId": 2, "Name": "Gunter Centralpark1", "Position": "Lead", "HireDate": new Date(1442753861310), "Salary": 3208.0000 }, { "DeveloperId": 18, "ProjectId": 2, "Name": "Emlly Walthum1", "Position": "Junior", "HireDate": new Date(1450619861310), "Salary": 3408.5000 }, { "DeveloperId": 19, "ProjectId": 2, "Name": "Charlie Harper1", "Position": "Senior", "HireDate": new Date(1458482261310), "Salary": 3609.0000 }, { "DeveloperId": 20, "ProjectId": 2, "Name": "Allen Harper1", "Position": "Intern", "HireDate": new Date(1466427461310), "Salary": 3809.5000 }], "TotalRecordsCount": 0, "Metadata": {} } }, { "ProjectId": 3, "Name": "Silverlight Development", "StartDate": new Date(1309467600000), "EndDate": new Date(1316034000000), "IsPostponed": false, "Developers": { "Records": [{ "DeveloperId": 21, "ProjectId": 3, "Name": "Monica Galler2", "Position": "Lead", "HireDate": new Date(1474376261310), "Salary": 8020.0000 }, { "DeveloperId": 22, "ProjectId": 3, "Name": "Ross Gellar2", "Position": "Junior", "HireDate": new Date(1482242261310), "Salary": 8421.0000 }, { "DeveloperId": 23, "ProjectId": 3, "Name": "Rachel Green2", "Position": "Senior", "HireDate": new Date(1490018261310), "Salary": 8822.0000 }, { "DeveloperId": 24, "ProjectId": 3, "Name": "Joe Tribbiany2", "Position": "Intern", "HireDate": new Date(1497963461310), "Salary": 9223.0000 }, { "DeveloperId": 25, "ProjectId": 3, "Name": "Chandler Bing2", "Position": "Lead", "HireDate": new Date(1505912261310), "Salary": 9624.0000 }, { "DeveloperId": 26, "ProjectId": 3, "Name": "Phoebe Buffy2", "Position": "Junior", "HireDate": new Date(1513778261310), "Salary": 10025.0000 }, { "DeveloperId": 27, "ProjectId": 3, "Name": "Gunter Centralpark2", "Position": "Senior", "HireDate": new Date(1521554261310), "Salary": 10426.0000 }, { "DeveloperId": 28, "ProjectId": 3, "Name": "Emlly Walthum2", "Position": "Intern", "HireDate": new Date(1529499461310), "Salary": 10827.0000 }, { "DeveloperId": 29, "ProjectId": 3, "Name": "Charlie Harper2", "Position": "Lead", "HireDate": new Date(1537448261310), "Salary": 11228.0000 }, { "DeveloperId": 30, "ProjectId": 3, "Name": "Allen Harper2", "Position": "Junior", "HireDate": new Date(1545314261310), "Salary": 11629.0000 }], "TotalRecordsCount": 0, "Metadata": {} } }
+			],
+			"TotalRecordsCount": 0,
+			"Metadata": {}
+		};
+	</script>
+
+	<style type="text/css">
+		body
+		{
+			font-size: 0.75em;
+		}
+		
+		.red
+		{
+			color: red;
+		}
+	</style>
+
+	<script type="text/javascript">
+		$.ig.loader({
+			scriptPath: "/ig/js/",
+			cssPath: "/ig/css/",
+			resources: "igGrid.*,igHierarchicalGrid"
+		});
+
+		$.ig.loader(function () {
+			var start = [0, 0, 0, 0], end = [0, 0, 0, 0];
+
+			$("#grid1").bind({
+				iggriddatarendering: function () {
+					start[0] = new Date().getTime();
+				},
+				iggriddatarendered: function () {
+					end[0] = new Date().getTime();
+					$("#logger1").text(end[0] - start[0]);
+				}
+			});
+			
+			$("#grid2").bind({
+				iggriddatarendering: function () {
+					start[1] = new Date().getTime();
+				},
+				iggriddatarendered: function () {
+					end[1] = new Date().getTime();
+					$("#logger2").text(end[1] - start[1]);
+				}
+			});
+			
+			$("#grid3").bind({
+				iggriddatarendering: function () {
+					start[2] = new Date().getTime();
+				},
+				iggriddatarendered: function () {
+					end[2] = new Date().getTime();
+					$("#logger3").text(end[2] - start[2]);
+				}
+			});
+			
+			$("#grid4").bind({
+				iggriddatarendering: function () {
+					start[3] = new Date().getTime();
+				},
+				iggriddatarendered: function () {
+					end[3] = new Date().getTime();
+					$("#logger4").text(end[3] - start[3]);
+				}
+			});
+
+			$("#grid1").igGrid({
+				dataSource: sourceData,
+				responseDataKey: "Products",
+				primaryKey: "ProductID",
+				autoCommit: true,
+				autoGenerateColumns: false,
+				defaultColumnWidth: "150px",
+				height: "150px",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
+				],
+				rowTemplate: "<td>${ProductID}</td><td class='red'>${UnitsInStock}</td><td>${ProductDescription}</td><td>${UnitPrice}</td><td>${DateAdded}</td>",
+				features: [
+					{ name: "Selection", multipleSelection: true, persist: true, mode: "cell" },
+					{ name: "Sorting" }
+				]
+			});
+
+			$("#grid2").igGrid({
+				dataSource: sourceData,
+				responseDataKey: "Products",
+				primaryKey: "ProductID",
+				autoCommit: true,
+				autoGenerateColumns: false,
+				height: "250px",
+				width: "767px",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
+				],
+				features: [
+					{ name: "Selection", multipleSelection: true, persist: true, mode: "row" },
+					{ name: "RowSelectors", enableCheckBoxes: true },
+					{ name: "Paging", pageSize: 10 },
+					{ name: "Filtering" },
+					{ name: "Sorting" }
+				]
+			});
+
+			$("#grid3").igGrid({
+				dataSource: sourceData,
+				responseDataKey: "Products",
+				primaryKey: "ProductID",
+				autoCommit: true,
+				autoGenerateColumns: false,
+				rowVirtualization: true,
+				virtualizationMode: "continuous",
+				height: "150px",
+				width: "767px",
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
+				],
+				features: [
+					{ name: "Selection", multipleSelection: true, persist: true, mode: "cell" },
+					{ name: "RowSelectors" },
+					{ name: "Sorting" }
+				]
+			});
+			
+			$("#grid4").igHierarchicalGrid({
+				dataSource: hSourceData,
+				dataSourceType: "json",
+				autoGenerateColumns: false,
+				autoGenerateLayouts: false,
+				responseDataKey: "Records",
+				initialDataBindDepth: -1,
+				primaryKey: "ProjectId",
+				height: "150px",
+				width: "767px",
+				columns: [
+					{ headerText: "Project Id", key: "ProjectId", dataType: "number" }, 
+					{ headerText: "Name", key: "Name", dataType: "string" }, 
+					{ headerText: "Start Date", key: "StartDate", dataType: "date" }, 
+					{ headerText: "End Date", key: "EndDate", dataType: "date" }, 
+					{ headerText: "Is Postponed", key: "IsPostponed", dataType: "bool" }
+				],
+				features: [
+					{ name: "Selection", multipleSelection: true, persist: true, mode: "row" },
+					{ name: "RowSelectors", enableCheckBoxes: true, inherit: true },
+					{ name: "Sorting", inherit: true }
+				],
+				columnLayouts: [
+					{
+						key: "Developers",
+						primaryKey: "DeveloperId",
+						foreignKey: "ProjectId",
+						autoGenerateColumns: false,
+						responseDataKey: "Records",
+						defaultColumnWidth: "150px",
+						columns: [
+							{ headerText: "Developer Id", key: "DeveloperId", dataType: "number" }, 
+							{ headerText: "Project Id", key: "ProjectId", dataType: "number" }, 
+							{ headerText: "Name", key: "Name", dataType: "string" }, 
+							{ headerText: "Positon", key: "Position", dataType: "string" },
+							{ headerText: "Hire Date", key: "HireDate", dataType: "date" }, 
+							{ headerText: "Salary", key: "Salary", dataType: "number" }
+						]
+					}
+				]
+			});
+
+			$("#db").igButton({
+				labelText: "DataBind",
+				click: function () {
+					$("#grid1").igGrid("dataBind");
+					$("#grid2").igGrid("dataBind");
+					$("#grid3").igGrid("dataBind");
+					$("#grid4").igHierarchicalGrid("dataBind");
+				}
+			});
+		});
+	</script>
+</head>
+<body>
+	<div style="font-family: Calibri, Verdana; background-color: #CCCCCC; margin: 10px 0px 10px 0px; padding-left: 5px; width: 30%">
+		<span>Data Rendering Time (cell / 200 records / templating):</span><span id="logger1"></span><br />
+		<span>Data Rendering Time (row / features):</span><span id="logger2"></span><br />
+		<span>Data Rendering Time (cell / virtualization):</span><span id="logger3"></span><br />
+		<span>Data Rendering Time (cell / hierarhical / features):</span><span id="logger4"></span><br />
+	</div>
+	<table id="grid1"></table>
+	<table id="grid2"></table>
+	<table id="grid3"></table>
+	<table id="grid4"></table>
+	<br />
+	<div id="db"></div>
+</body>
+</html>

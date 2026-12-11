@@ -1,0 +1,6 @@
+# Code owners: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# One owner for the whole repository for now. To give an area its own owners, add a line for its path
+# below this one; a later line wins over an earlier one for the same path.
+
+* @ChronosSF

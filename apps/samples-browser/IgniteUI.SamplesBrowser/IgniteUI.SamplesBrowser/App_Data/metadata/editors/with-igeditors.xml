@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Notifier</Title>
+    <Description>Enter an invalid field above to see the auto-generated warning messages, which inform the user what changes the editor has automatically made to the user's entry.</Description>
+<ShortDescription>This is a basic sample showing the notifier with igEditors.</ShortDescription>
+    <HelpTopics></HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Notifier と igEditors</Title>
+    <Description>上のフィールドで無効な値を入力すると、エディターは自動的に値が変更されたことを通知する自動生成された警告メッセージを表示します。</Description>
+<ShortDescription>これは Notifier と igEditors の基本的なサンプルです。</ShortDescription>
+    <HelpTopics>     
+     </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/with-igEditors.html</OSSSampleUrl>
+  <Tags>Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igTextEditor.maxLength" LinkUrl="ui.igtexteditor#options:maxLength" />
+    <ApiLink Text="ui.igTextEditor.isLimitedToListValues" LinkUrl="ui.igtexteditor#options:isLimitedToListValues" />
+    <ApiLink Text="ui.igNumericEditor.minValue" LinkUrl="ui.ignumericeditor#options:minValue" />
+    <ApiLink Text="ui.igNumericEditor.maxValue" LinkUrl="ui.ignumericeditor#options:maxValue" />
+    <ApiLink Text="ui.igNumericEditor.spinWrapAround" LinkUrl="ui.ignumericeditor#options:spinWrapAround" />
+    <ApiLink Text="ui.igNumericEditor.revertIfNotValid" LinkUrl="ui.ignumericeditor#options:revertIfNotValid" />
+  </ApiLinks>
+</Sample>

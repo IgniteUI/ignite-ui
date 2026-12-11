@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Editing Customization</Title>
+    <ShortDescription>
+      This sample demonstrates how a custom editor provider could be nested within a custom Row Edit Dialog.
+    </ShortDescription>
+    <Description>
+			The custom editor provider in this sample is implemented in dialogTemplate which is rendered against currently edited record.
+			This custom provider contains an igUpload control which allows users to upload an image of their own in order to edit the Image column of igGrid.
+			The dialog used in this sample is a custom widget that utilizes the igSplitter control and replaces the default modal dialog.
+			The custom modal dialog allows closing and applying the changes via either the on-screen Done and Cancel buttons or the keyboard Enter and ESC keys.
+			The interaction with the grid is not blocked, and the end user can change the row in edit mode while the dialog is opened.
+			In order to show the Row Edit Dialog you need to click or tap on a row to pop it up.
+		</Description>
+    <HelpTopics>
+      <HelpTopic Title="Row Edit Dialog Overview (igGrid)" TopicName="iggrid-updating-roweditdialog"/>
+      <HelpTopic Title="Configuring the Row Edit Dialog (igGrid)" TopicName="iggrid-updating-roweditdialog-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>編集のカスタマイズ化</Title>
+    <ShortDescription>
+      このサンプルでは、カスタム行編集ダイアログでカスタム エディター プロバイダーをネストする方法を紹介します。
+    </ShortDescription>
+    <Description>
+      このサンプルのカスタム エディター プロバイダーは、編集中レコードのために描画される dialogTemplate で実装されます。
+      このカスタム プロバイダーは igUpload コントロールを含みます。igGrid の画像列を編集するには、ユーザーが画像をアップロードできます。
+      このダイアログ サンプルは、デフォルトのモーダル ダイアログを置き換える igSplitter コントロールを使用したカスタム ウィジェットです。
+      カスタム モーダル ダイアログは、[完了] や [キャンセル] ボタン、あるいはキーボードの [Enter] と [ESC] キーでダイアログを閉じて変更を適用します。
+      グリッド操作がブロックされていないため、ダイアログが開いたときに編集モードの行を変更できます。
+      行編集ダイアログを表示するには、行をクリックするか、タップします。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="行編集テンプレート" TopicName="iggrid-updating-roweditdialog"/>
+      <HelpTopic Title="行編集テンプレートの構成" TopicName="iggrid-updating-roweditdialog-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="Its image editor uploads with igUpload, whose upload URL is relative to the page: from jsFiddle the images would go to jsFiddle." />
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Editing,Templating</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridUpdating" LinkUrl="ui.iggridupdating" />
+    <ApiLink Text="editMode" LinkUrl="ui.iggridupdating#options:editMode" />
+    <ApiLink Text="rowEditDialogOptions" LinkUrl="ui.iggridupdating#options:rowEditDialogOptions" />
+    <ApiLink Text="editorsTemplate" LinkUrl="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" />
+    <ApiLink Text="dialogTemplate" LinkUrl="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate" />
+		<ApiLink Text="ColumnMoving dialogWidget" LinkUrl="ui.igGridColumnMoving#options:dialogWidget" />
+		<ApiLink Text="Filtering dialogWidget" LinkUrl="ui.igGridFiltering#options:dialogWidget" />
+		<ApiLink Text="GroupBy dialogWidget" LinkUrl="ui.igGridGroupBy#options:dialogWidget" />
+		<ApiLink Text="Hiding dialogWidget" LinkUrl="ui.igGridHiding#options:dialogWidget" />
+		<ApiLink Text="Sorting dialogWidget" LinkUrl="ui.igGridSorting#options:dialogWidget" />
+		<ApiLink Text="Updating dialogWidget" LinkUrl="ui.igGridUpdating#options:dialogWidget" />
+  </ApiLinks>
+</Sample>
