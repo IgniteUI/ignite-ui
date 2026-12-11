@@ -24,8 +24,8 @@ describe('igNotifier destroy', () => {
         expect(notifier.target.attr('class') ?? '').not.toContain('ui-ignotify');
     });
 
-    // Known bug POPOVER-RESIZE-LEAK, #2308 (tests/README.md): igPopover's destroy unbinds a different
-    // function from the one its _create bound, so the window keeps a handler, and with it the notifier.
+    // #2308: until it was fixed, igPopover's destroy unbound a different function from the one its
+    // _create had bound, so the window kept a handler, and with it the notifier.
     it('removes its window resize handler', () => {
         const before = popoverResizeHandlers();
         const notifier = createNotifier({ direction: 'right' });

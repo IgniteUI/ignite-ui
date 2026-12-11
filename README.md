@@ -163,24 +163,17 @@ Package contains similar files and structure to what you'd find in the [full ver
 ```
 The full built content for both packages can be browsed at the [Ignite UI for jQuery Bower Shim repository](https://github.com/IgniteUI/ignite-ui-bower).
 
-## Running demos locally
+## Development
 
-Besides browsing our [online samples](http://www.igniteui.com/), you can also run the demos included with this repo in a local clone.
-Those are useful for quickly trying out some control features, as a base for other samples or even testing local changes.
+This repository holds all of Ignite UI for jQuery: the open-source controls listed above, the commercial controls, the ASP.NET MVC and ASP.NET Core wrappers, the samples and the build. [`LICENSE`](LICENSE) says which license covers what.
 
-To setup the repository run the following in the root directory:
+[`docs/development.md`](docs/development.md) describes the layout and how to build, lint and test:
 ```bash
-npm install
-```
-The command will install all build dependencies as well as bower packages used in the demos.
-
-To build the product: 
-```bash
+npm ci
 npm run build
+npm test
 ```
-This will create source files under the `dist/` folder complete with merged locales, combined script and structure CSS and can be called again to include new changes.
-
-The html demos under `demos/<control>` can now be run directly from the file system.
+At present `npm ci` needs access to Infragistics' private package feed, for the data visualization modules. A setup that works without it is in progress ([#2315](https://github.com/IgniteUI/ignite-ui/issues/2315)).
 
 ## Getting Help
 
