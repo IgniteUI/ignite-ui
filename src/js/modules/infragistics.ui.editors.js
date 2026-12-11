@@ -4730,6 +4730,14 @@
 			switch (option) {
 			case "scientificFormat":
 
+				// #2387: an unknown format is refused, and the previous one is kept
+				try {
+					this._getScientificFormat();
+				} catch (e) {
+					this.options[ option ] = prevValue;
+					throw e;
+				}
+
 				// M.S. 3/16/2017 Issue 745 - When we set scientificFormat runtime, we cannot write 'e' or 'E' in edit mode.
 				if (this._getScientificFormat() || value === null) {
 					if (prevValue) {
@@ -4807,6 +4815,7 @@
 
 				// A.M. April 12, 2017 #852 Don't allow groupSeparator and groupSeparator to use the same symbol
 				if (this.options[ option ] === this._getOptionOrRegionalValue("groupSeparator")) {
+					this.options[ option ] = prevValue;
 					throw new Error(this._getLocaleValue("decimalSeparatorEqualsGroupSeparatorErrorMsg"));
 				}
 				break;
@@ -4819,6 +4828,7 @@
 
 				// A.M. April 12, 2017 #852 Don't allow groupSeparator and groupSeparator to use the same symbol
 				if (this.options[ option ] === this._getOptionOrRegionalValue("decimalSeparator")) {
+					this.options[ option ] = prevValue;
 					throw new Error(this._getLocaleValue("decimalSeparatorEqualsGroupSeparatorErrorMsg"));
 				}
 				break;

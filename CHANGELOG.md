@@ -205,6 +205,12 @@ adds an entry under "Unreleased" in the same pull request.
   their type, -128 and -2147483648, and the `byte` data mode ends at 255. A typed -128 or -2147483648 became -127 or
   -2147483647, with a warning that it was below the minimum, and a `byte` editor took and submitted 256, which a byte
   cannot hold. ([#2385](https://github.com/IgniteUI/ignite-ui/issues/2385))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: a `decimalSeparator` or `groupSeparator` equal to the other
+  separator, or an unknown `scientificFormat`, set after initialization still throws, but no longer changes the
+  option's value. The refused separator stayed set, so the editor then read its own decimal separator as a group
+  separator and changed 1.01 into 101 when it was focused and left; a refused `scientificFormat` was shown in the
+  value and made the editor throw every time it got the focus.
+  ([#2387](https://github.com/IgniteUI/ignite-ui/issues/2387))
 
 ### Security
 
