@@ -2440,6 +2440,9 @@
 				this._attachEvents(video);
 				this._renderSources(o.sources, video);
 				this._analyzeSource(video);
+
+				// #2393: the id is kept, so that destroy cancels the first check too
+				this._onVideoStateChangeId =
 				setTimeout(this._onVideoStateChange.bind(this), this._const.VIDEO_STATE_TIMEOUT);
 
 				this._createBigPlayButton();
@@ -3749,6 +3752,11 @@
 
 			this._detectBuffered();
 
+			// #2393: a handler of the buffering event may have destroyed the player; it gets no next check
+			if (this._destroyed) {
+				return;
+			}
+
 			/* if (videoElem.controls !== this._lastControlsState) {
 				this._setOption("browserControls", videoElem.controls); TODO - react to video context menu!
 			}*/
@@ -4578,6 +4586,11 @@
 				containerH = this.container.height(),
 				containerW = this.container.width(),
 				bookmarkArea = $("#" + this._id("_bookmarks"));
+
+			// #2393: setting the bookmarks again starts another of these loops, whose id destroy does not have
+			if (this._destroyed) {
+				return;
+			}
 			if ((o.height || o.width) &&
 				(this._oldContainerHeight !== containerH ||
 				this._oldContainerWidth !== containerW)) {
@@ -4980,6 +4993,12 @@
 
 		_hideVolumeSlider: function () {
 			var slider = $("#" + this._id("_ctrls_vs"));
+
+			// #2393: the blur of the slider's handle may have set its timer over the id of an earlier one,
+			// which then runs after destroy, when the slider is gone
+			if (this._destroyed) {
+				return;
+			}
 			slider.data("igSlider").handle.attr("tabIndex", -1);
 			slider.hide();
 		},
@@ -5383,6 +5402,14 @@
 			clearTimeout(this._volumeSliderTimeoutId);
 			clearTimeout(this._onVideoStateChangeId);
 			clearTimeout(this._resizeBookmarkAreaTimeoutId);
+
+			// #2393: these ran after destroy too: the ad message's and the banner's hide, and the seek after a slide
+			clearTimeout(this._adHideTimeout);
+			clearTimeout(this._bannerHideTimeout);
+			clearTimeout(this._slideTimeout);
+
+			// #2393: checked by what destroy cannot cancel (_onVideoStateChange, _onPlayerResize, _hideVolumeSlider)
+			this._destroyed = true;
 
 			if (this._oldWidth) {
 				this.element.css("width", this._oldWidth);
