@@ -6200,7 +6200,9 @@
 				fromText = true;
 				if (!isNaN(this.options.maxValue) &&
 					newValue / displayFactor > this.options.maxValue) {
-					newValue = this.options.maxValue * displayFactor;
+
+					// #2403: without the floating-point remainder of 0.57 * 100 (56.99999999999999)
+					newValue = this._multiplyWithPrecision(this.options.maxValue, displayFactor);
 
 					//Notify
 					this._sendNotification("warning",
@@ -6210,7 +6212,7 @@
 						});
 				} else if (!isNaN(this.options.minValue) &&
 					newValue / displayFactor < this.options.minValue) {
-					newValue = this.options.minValue * displayFactor;
+					newValue = this._multiplyWithPrecision(this.options.minValue, displayFactor);
 
 					//Notify
 					this._sendNotification("warning",

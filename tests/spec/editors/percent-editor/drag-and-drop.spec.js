@@ -151,10 +151,10 @@ describe('igPercentEditor drag and drop', () => {
         expect(editor.text()).toBe(displayText);
     });
 
-    // Known bug PERCENT-LIMIT-FLOAT, #2403 (tests/README.md): the limit is multiplied by the display factor
-    // in plain floating point, 0.57 * 100 = 56.99999999999999, which goes into the field and, without
-    // roundDecimals, is cut to 56.99 for the value.
-    it('puts maxValue 0.57 into the field as 57 for a drop above it, and takes it as the value without roundDecimals (PERCENT-LIMIT-FLOAT)', async () => {
+    // #2403: until it was fixed, the limit was multiplied by the display factor in plain floating point,
+    // 0.57 * 100 = 56.99999999999999, which went into the field and, without roundDecimals, was cut to
+    // 56.99 for the value.
+    it('puts maxValue 0.57 into the field as 57 for a drop above it, and takes it as the value without roundDecimals', async () => {
         const editor = createEditor('igPercentEditor', { maxValue: 0.57, roundDecimals: false });
 
         await dropText(editor, '900', 0, '');
@@ -163,5 +163,31 @@ describe('igPercentEditor drag and drop', () => {
         await editor.blur();
         expect(editor.value()).toBe(0.57);
         expect(editor.text()).toBe('57.00%');
+    });
+
+    // #2403: the other limits whose product with 100 has a floating-point remainder, minValue, negative
+    // limits and the German decimal separator; with the factor 1 there is nothing to multiply. Until the
+    // fix, the field showed 7.000000000000001, 114.99999999999999, -56.99999999999999 and so on, and
+    // without roundDecimals 1.15 became 1.1499 and -0.57 became -0.5699.
+    it.each([
+        // options, dropped, shown while dragged, text, warning, value, display text
+        [{ maxValue: 0.07 }, '900', '', '7', LIMIT_WARNINGS.maxExceededSet, 0.07, '7.00%'],
+        [{ maxValue: 0.55 }, '900', '', '55', LIMIT_WARNINGS.maxExceededSet, 0.55, '55.00%'],
+        [{ maxValue: 1.15 }, '900', '', '115', LIMIT_WARNINGS.maxExceededSet, 1.15, '115.00%'],
+        [{ maxValue: 0.285 }, '900', '', '28.5', LIMIT_WARNINGS.maxExceededSet, 0.285, '28.50%'],
+        [{ minValue: 0.29, value: 0.5 }, '-', '50', '29', LIMIT_WARNINGS.minExceededSet, 0.29, '29.00%'],
+        [{ minValue: -0.57, value: 0 }, '-9', '0', '-57', LIMIT_WARNINGS.minExceededSet, -0.57, '-57.00%'],
+        [{ regional: 'de', maxValue: 0.285 }, '900', '', '28,5', LIMIT_WARNINGS.maxExceededSet, 0.285, '28,50%'],
+        [{ displayFactor: 1, maxValue: 0.57 }, '900', '', '0.57', LIMIT_WARNINGS.maxExceededSet, 0.57, '0.57%'],
+    ])('with %j, puts the limit into the field exactly for dropped %j, and takes it without roundDecimals', async (options, dropped, shown, text, warning, value, displayText) => {
+        const editor = createEditor('igPercentEditor', { roundDecimals: false, ...options });
+
+        await dropText(editor, dropped, 0, shown);
+        expect(editor.text()).toBe(text);
+        expect(editor.message()).toMatch(warning);
+
+        await editor.blur();
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(displayText);
     });
 });

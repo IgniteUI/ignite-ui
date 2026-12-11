@@ -74,6 +74,39 @@ describe('igPercentEditor insert', () => {
         expect(editor.message()).toMatch(LIMIT_WARNINGS.minExceededSet);
     });
 
+    // #2403: until it was fixed, the limit multiplied by the display factor in floating point
+    // (28.499999999999996 for 0.285) was divided back with the remainder, which roundDecimals false then
+    // cut: 0.285 became 0.2849.
+    it.each([
+        // options, inserted, value, text
+        [{ maxValue: 0.285 }, '900', 0.285, '28.50%'],
+        [{ maxValue: 0.58 }, '900', 0.58, '58.00%'],
+        [{ maxValue: 1.15 }, '900', 1.15, '115.00%'],
+        [{ minValue: -1.15 }, '-900', -1.15, '-115.00%'],
+    ])('with %j, takes the limit exactly for %j inserted without focus, without roundDecimals', (options, inserted, value, text) => {
+        const editor = createEditor('igPercentEditor', { roundDecimals: false, ...options });
+
+        editor.call('insert', inserted);
+
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(text);
+    });
+
+    // #2403: until it was fixed, maxValue multiplied in floating point (56.99999999999999) was no item of
+    // the list, so the editor went back to its text instead.
+    it('puts maxValue into the field for an insert above it while it has focus, when maxValue is an item of the list', async () => {
+        const editor = createEditor('igPercentEditor', { listItems: [0.1, 0.57], isLimitedToListValues: true, maxValue: 0.57, value: 0.1 });
+        await editor.focus();
+        editor.setCaret(0, editor.text().length);
+
+        editor.call('insert', '900');
+        expect(editor.text()).toBe('57');
+        expect(editor.message()).toMatch(LIMIT_WARNINGS.maxExceededSet);
+
+        await editor.blur();
+        expect(editor.value()).toBe(0.57);
+    });
+
     it.each([
         // case, options, inserted, value, text
         ['keeps its value for text that is not a number, with revertIfNotValid', { value: 12, revertIfNotValid: true }, 'abc', 12, '1,200.00%'],

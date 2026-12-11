@@ -231,6 +231,11 @@ adds an entry under "Unreleased" in the same pull request.
   E-notation with `scientificFormat`), and taken as such. It was written into the field with a dot, so where the
   dot is the group separator, as in the German regional settings, 12,5 pasted became 125 % (the value 1.25 instead
   of 0.125). ([#2402](https://github.com/IgniteUI/ignite-ui/issues/2402))
+- igPercentEditor: a number pasted, dropped or inserted above `maxValue` or below `minValue` becomes that limit
+  exactly. The editor multiplied the limit by 100 with a floating-point remainder, so the field showed
+  56.99999999999999 for 0.57, and with `roundDecimals: false` the editor kept 0.5699 instead of 0.57 (1.1499
+  for 1.15). With `isLimitedToListValues`, a limit that is an item of the list is no longer refused.
+  ([#2403](https://github.com/IgniteUI/ignite-ui/issues/2403))
 
 ### Security
 
