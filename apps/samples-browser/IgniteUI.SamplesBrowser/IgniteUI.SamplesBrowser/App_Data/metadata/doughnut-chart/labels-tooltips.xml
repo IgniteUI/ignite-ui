@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Labels and Tooltips</Title>
+    <Description>Shows how labels, tooltips and other options can be configured in a doughnut chart.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ラベルおよびツールチップ</Title>
+    <Description>ドーナツ型チャートにラベル、ツールチップ、および他のオプションを構成する方法を紹介します。</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Labels,Tooltips</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.showTooltip" LinkUrl="ui.igdoughnutchart#options:series.showTooltip" />
+    <ApiLink Text="series.tooltipTemplate" LinkUrl="ui.igdoughnutchart#options:series.tooltipTemplate" />
+    <ApiLink Text="series.labelMemberPath" LinkUrl="ui.igdoughnutchart#options:series.labelMemberPath" />
+    <ApiLink Text="series.labelsPosition" LinkUrl="ui.igdoughnutchart#options:series.labelsPosition" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The samples browser's sample catalog: metadata repositories, view models and the source code
+    processing shared by the web project and its tools. Was a .NET Framework 4.6.1 library on
+    System.Web / ASP.NET MVC 5; now targets .NET 10 and the ASP.NET Core shared framework.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Infragistics.IgniteUI.SamplesBrowser.Shared</RootNamespace>
+    <AssemblyName>Infragistics.IgniteUI.SamplesBrowser.Shared</AssemblyName>
+    <!-- The code predates nullable reference types and implicit usings. -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
+    <PackageReference Include="System.Runtime.Caching" Version="10.0.14" />
+  </ItemGroup>
+
+</Project>

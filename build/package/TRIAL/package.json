@@ -1,0 +1,11 @@
+{
+  "name": "@infragistics/ignite-ui-trial",
+  "version": "17.2.123",
+  "dependencies": {
+    "@types/ignite-ui": "latest"
+  },
+  "peerDependencies": {
+    "jquery": ">=1.9.1",
+    "jquery-ui": ">=1.10.5"
+  }
+}

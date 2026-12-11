@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.scheduler-bundled.js"></script>
+    <script src="../../data-files/scheduler-data.js"></script>
+</head>
+<body>
+    <div id="scheduler"></div>
+    <script>
+        $( function () {
+            $("#scheduler").igScheduler({
+                height: "650px",
+                width: "100%",
+                selectedDate: today,
+                dataSource: recurrenceAppointments,
+                resources: resources
+            });
+        });
+    </script>
+
+</body>
+</html>

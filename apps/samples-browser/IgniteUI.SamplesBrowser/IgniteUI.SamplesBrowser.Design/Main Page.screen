@@ -1,0 +1,183 @@
+﻿<?Infragistics.Models format="xaml" version="16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                          Id="0ac552a4-3831-4b52-ad26-33a55743de3a">
+    <Page.Content>
+        <Content Width="1280" Height="3000" Background="White" Id="dc7a1a6b-6ebf-4f24-86e8-07b3a1721070">
+            <Layer Layout="Stretch" Id="53c19b37-e739-4da3-b710-c91c74b7bdd0" Panel.Layout="Stretch" />
+        </Content>
+    </Page.Content>
+    <Page.Scenes>
+        <Scene Title="Start" Created="12/11/2012 19:08:23" Id="d8697a47-de18-4489-bc30-6b62dd4e7704">
+            <KeyFrame Id="72b1423b-206f-4047-8eee-734bd88083a6">
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="Black" Id="08b073db-6236-4eda-afca-38b28c1f5c6a" Panel.Bounds="0,0,1280{5,2147483647},70{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="312c7c0d-0ba0-43c2-a714-6c1967d19113">
+                                <Image SourcePath="assets/logo.png" Id="5e693b3c-318d-4147-9cb5-deab3eb11a3d" Panel.Bounds="125,18,0*{5,2147483647},0*{5,2147483647}" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="#FFE2E2E2" Id="87fd3a95-8784-4b1a-b8fb-7f3520959915" Panel.Bounds="0,69,1280{5,2147483647},34{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="b581246b-ecb5-4211-af09-2cc3872c1ed8">
+                                <Image SourcePath="assets/ignite-secondary-navigation-logo.png" Id="a4667b0f-795f-407d-b6d3-09997474a581" Panel.Bounds="125,7,0*{5,2147483647},0*{5,2147483647}" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="#FFE2E2E2" Id="fffcffef-024b-40a7-bcd4-8c3be8c848e5" Panel.Bounds="126,231,884{5,2147483647},413{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="7537cc25-504d-4d74-b5be-5110e37aab51" Panel.Bounds="0,0,922*,538*">
+                                <Label Text="GRIDS" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="7b79c316-3a33-4571-a042-9c7b8ea26797" Panel.Bounds="655,20,49*,22*" />
+                                <Label Text="Grid" Foreground="Black" FontSize="12" FontStyle="Normal" Id="70484d68-d9b4-4181-8842-794ecc03774d" Panel.Bounds="659,40,25*,17*">
+                                    <Label.Click>
+                                        <CommandNavigate Screen="/Component Page.screen" State="d8697a47-de18-4489-bc30-6b62dd4e7704" Created="01/02/2013 20:48:32" />
+                                    </Label.Click>
+                                </Label>
+                                <Label Text="Hieararchical Grid" Foreground="Black" FontSize="12" FontStyle="Normal" Id="d1f44fe6-084d-49d7-9e79-7395a7b7cded" Panel.Bounds="659,54,101*,17*" />
+                                <Label Text="OLAP Pivot Grid" Foreground="Black" FontSize="12" FontStyle="Normal" Id="93ab403e-8361-4175-b3b2-165c2464e7b4" Panel.Bounds="659,69,89*,17*" />
+                                <Label Text="INTERACTIONS" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="dbe18b8c-9d0c-4ac2-beaf-c00e451db772" Panel.Bounds="22,160,118*,22*" />
+                                <Label Text="Dialog Window" Foreground="Black" FontSize="12" FontStyle="Normal" Id="9f906e22-702c-42d7-82b6-bfc2500f4298" Panel.Bounds="26,180,84*,17*" />
+                                <Label Text="File Upload" Foreground="Black" FontSize="12" FontStyle="Normal" Id="44153f5b-21ad-4a0b-af64-7a898aeba63f" Panel.Bounds="26,194,63*,17*" />
+                                <Label Text="Rating" Foreground="Black" FontSize="12" FontStyle="Normal" Id="54dd5aaa-cbc4-4c30-96df-3cddd810ab36" Panel.Bounds="26,209,36*,17*" />
+                                <Label Text="Video Player" Foreground="Black" FontSize="12" FontStyle="Normal" Id="c6463c1b-4e8b-49ec-983f-18a1e946fe60" Panel.Bounds="26,225,70*,17*" />
+                                <Label Text="LISTS" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="27e370b0-c8ed-4bf8-a830-08a2cba8ffa4" Panel.Bounds="200,163,42*,22*" />
+                                <Label Text="Combo Box" Foreground="Black" FontSize="12" FontStyle="Normal" Id="39dc9377-0ff0-4f35-ab90-c634a97b1893" Panel.Bounds="204,183,66*,17*" />
+                                <Label Text="MENUS" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="778bcda2-ec1b-41e0-817d-a42556b47c89" Panel.Bounds="339,161,58*,22*" />
+                                <Label Text="Tree" Foreground="Black" FontSize="12" FontStyle="Normal" Id="47b29368-fd20-45b8-afd3-05f03f7ba07e" Panel.Bounds="343,181,26*,17*" />
+                                <Label Text="CHARTS" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="b7e22d2e-ae1a-4b98-8753-ec57dea30eb6" Panel.Bounds="22,20,63*,22*" />
+                                <Label Text="Chart" Foreground="Black" FontSize="12" FontStyle="Normal" Id="a8d764d5-9584-475e-b0ea-6ac524434c96" Panel.Bounds="26,40,31*,17*" />
+                                <Label Text="EDITORS" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="6dd48116-3deb-4e79-80fa-df855daa9c77" Panel.Bounds="162,20,68*,22*" />
+                                <Label Text="Date Picker" Foreground="Black" FontSize="12" FontStyle="Normal" Id="754061d8-993d-43d4-8302-715b60c7614f" Panel.Bounds="166,40,64*,17*" />
+                                <Label Text="Editors" Foreground="Black" FontSize="12" FontStyle="Normal" Id="95f74107-ba6e-4b2d-8df2-ea401f5e43bb" Panel.Bounds="166,54,40*,17*" />
+                                <Label Text="HTML Editor" Foreground="Black" FontSize="12" FontStyle="Normal" Id="ccdc5136-d924-4f3f-b407-f307cc9bd256" Panel.Bounds="166,69,70*,17*" />
+                                <Label Text="FRAMEWORKS" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="0caff596-9ce8-4815-bffc-8f3d9df7288d" Panel.Bounds="340,23,113*,22*" />
+                                <Label Text="Data Source" Foreground="Black" FontSize="12" FontStyle="Normal" Id="edf40029-749f-45da-8b9e-b2f181fd98e8" Panel.Bounds="344,43,68*,17*" />
+                                <Label Text="Infragistics Documents" Foreground="Black" FontSize="12" FontStyle="Normal" Id="1b6665ca-736b-4aea-829d-22a15f3283e8" Panel.Bounds="344,59,128*,17*" />
+                                <Label Text="Infragistics Excel" Foreground="Black" FontSize="12" FontStyle="Normal" Id="42e9ec30-d3bd-4f52-9748-5ac5ea9a292c" Panel.Bounds="344,73,92*,17*" />
+                                <Label Text="Infragistics Loader" Foreground="Black" FontSize="12" FontStyle="Normal" Id="e1f0984d-17df-471c-9d18-10c57dc653d2" Panel.Bounds="344,89,103*,17*" />
+                                <Label Text="Infragistics Word" Foreground="Black" FontSize="12" FontStyle="Normal" Id="ef94fe9d-8009-4b7b-947d-d1b80da6351f" Panel.Bounds="344,105,95*,17*" />
+                                <Label Text="Templating Engine" Foreground="Black" FontSize="12" FontStyle="Normal" Id="ed20265e-e2e2-44fa-a9f1-c9ce626db8a0" Panel.Bounds="499,40,104*,17*" />
+                                <Label Text="EDITORS" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="c1b71d12-805d-42ee-a86d-1b6eab863330" Panel.Bounds="515,161,68*,22*" />
+                                <Label Text="Date Picker" Foreground="Black" FontSize="12" FontStyle="Normal" Id="c8bcd0d5-1202-4938-932c-345f70e0f8da" Panel.Bounds="519,181,64*,17*" />
+                                <Label Text="Editors" Foreground="Black" FontSize="12" FontStyle="Normal" Id="d9294d72-0798-4b88-9abf-9560383057b6" Panel.Bounds="519,195,40*,17*" />
+                                <Label Text="HTML Editor" Foreground="Black" FontSize="12" FontStyle="Normal" Id="e49f1709-57a3-41e5-9b4b-8f0d1924dff4" Panel.Bounds="519,210,70*,17*" />
+                                <Label Text="MOBILE" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="d7aa797c-52bc-4e81-bfe7-c8b6aed08fe8" Panel.Bounds="655,163,62*,22*" />
+                                <Label Text="Mobile List View" Foreground="Black" FontSize="12" FontStyle="Normal" Id="8d8dfb38-4e89-44be-82ca-31847da29837" Panel.Bounds="659,183,90*,17*" />
+                                <Label Text="Mobile Rating" Foreground="Black" FontSize="12" FontStyle="Normal" Id="73cd8710-e141-4314-91c4-386b15e5c2f5" Panel.Bounds="659,197,77*,17*" />
+                                <Label Text="MOBILE INPUT" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="9d5b06c5-043f-4e13-9748-324074877299" Panel.Bounds="19,293,116*,22*" />
+                                <Label Text="Mobile Button" Foreground="Black" FontSize="12" FontStyle="Normal" Id="916d663c-f161-4159-a943-9a0d04028157" Panel.Bounds="23,313,80*,17*" />
+                                <Label Text="Mobile Checkbox" Foreground="Black" FontSize="12" FontStyle="Normal" Id="23059f71-0f4c-4c87-a49b-91d70331b781" Panel.Bounds="23,327,96*,17*" />
+                                <Label Text="Mobile Checkbox Group" Foreground="Black" FontSize="12" FontStyle="Normal" Id="a715b151-d3ad-4534-a016-5e72533aecb6" Panel.Bounds="23,342,135*,17*" />
+                                <Label Text="Mobile RadioButton Group&#xD;Mobile SelectMenu" Foreground="Black" FontSize="12" FontStyle="Normal" Id="aad43047-5db0-4ff0-94f5-da72847526cf" Panel.Bounds="23,356,151*,33*" />
+                                <Label Text="Mobile Slider&#xD;Mobile TextBox&#xD;Mobile ToggleSwitch" Foreground="Black" FontSize="12" FontStyle="Normal" Id="48ee77a5-a574-41fd-bab7-c3452c128d83" Panel.Bounds="204,314,115*,50*" />
+                                <Label Text="MOBILE LAYOUT" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="6fb4c398-3df6-4815-852e-ad2770abac46" Panel.Bounds="359,290,131*,22*" />
+                                <Label Text="Mobile Collapsible&#xD;Mobile Collapsible Set&#xD;Mobile Page&#xD;Mobile PageContent&#xD;Mobile PageFooter" Foreground="Black" FontSize="12" FontStyle="Normal" Id="71e85e10-ce89-4675-8667-b4a985557762" Panel.Bounds="363,313,123*,82*" />
+                                <Label Text="Mobile PageHeader&#xD;Mobile Popup" Foreground="Black" FontSize="12" FontStyle="Normal" Id="f7086260-2adc-4ae8-8aa8-92375047b0db" Panel.Bounds="519,314,110*,33*" />
+                                <Label Text="MOBILE NAVIGATION" Foreground="Black" FontSize="16" FontStyle="Normal|Bold" Id="17908c0d-ca60-4b1f-b7cd-c7f2158ff0fc" Panel.Bounds="655,290,169*,22*" />
+                                <Label Text="Mobile Link&#xD;Mobile NavBar" Foreground="Black" FontSize="12" FontStyle="Normal" Id="d8a66d82-e0d8-44e6-aa69-0fbd264584f7" Panel.Bounds="659,313,83*,33*" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Before="08b073db-6236-4eda-afca-38b28c1f5c6a" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Icon Path="F1M24,53.0195007324219L46.6796989440918,53.0195007324219 46.6796989440918,55.0195007324219 24,55.0195007324219 24,53.0195007324219z M24,47.0097999572754L37.3398017883301,47.0097999572754 37.3398017883301,49.0097999572754 24,49.0097999572754 24,47.0097999572754z M24,41.0097999572754L41.3398017883301,41.0097999572754 41.3398017883301,43.0097999572754 24,43.0097999572754 24,41.0097999572754z M24,35.0097999572754L48.0097999572754,35.0097999572754 48.0097999572754,37.0097999572754 24,37.0097999572754 24,35.0097999572754z M24,29.0097999572754L37.3398017883301,29.0097999572754 37.3398017883301,31.0097999572754 24,31.0097999572754 24,29.0097999572754z M18,18.0097999572754L18,66.0195007324219 54.0097999572754,66.0195007324219 54.0097999572754,18.0097999572754 18,18.0097999572754z M12,12L60.0097999572754,12 60.0097999572754,72.0195007324219 12,72.0195007324219 12,12z M2.77350864053005E-07,0L48.0097999572754,0 48.0097999572754,6 48.0097999572754,9 42.0097999572754,9 42.0097999572754,6 6,6 6,54.0195007324219 9,54.0195007324219 9,60.0195007324219 6,60.0195007324219 2.77350864053005E-07,60.0195007324219 2.77350864053005E-07,0z" CatalogId="Copy" Id="df4a1c8f-c089-426f-9428-669ce3d8649e" Panel.Bounds="313,770,42{5,2147483647},42{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Before="08b073db-6236-4eda-afca-38b28c1f5c6a" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Label Text="Help Documentation" Foreground="#FF282828" FontSize="16" FontStyle="Normal|Bold" Id="482d23b3-7090-4097-a1cc-e730707847cf" Panel.Bounds="361,771,129{5,2147483647},49{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Before="08b073db-6236-4eda-afca-38b28c1f5c6a" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Icon Path="F1 M8.4916964,14.583996 C6.8563843,14.584 5.5308228,15.909195 5.5308247,17.543898 5.5308228,19.179703 6.8563843,20.504898 8.4916964,20.504894 10.126526,20.504898 11.452087,19.179703 11.452092,17.543898 11.452087,15.909195 10.126526,14.584 8.4916964,14.583996 z M7.4125953,9.0518055 L9.536067,9.0518055 9.9766216,11.566409 C10.579102,11.715805 11.14502,11.954102 11.661624,12.267596 L13.733403,10.777298 15.234923,12.277294 13.762207,14.376996 C14.071777,14.892593 14.30658,15.455093 14.45612,16.052706 L16.982906,16.465805 16.982906,18.5889 14.45612,19.031296 C14.308105,19.630905 14.073181,20.193405 13.763672,20.710005 L15.25879,22.786098 13.758299,24.288103 11.663088,22.817396 C11.147888,23.130905 10.58197,23.370102 9.9818687,23.521502 L9.536067,26.036106 7.4125953,26.036106 6.9956074,23.528301 C6.3925781,23.379898 5.8256836,23.1436 5.3057275,22.831099 L3.2250931,24.288103 1.7235734,22.786098 3.1967742,20.726597 C2.8817749,20.205093 2.6425781,19.636703 2.492183,19.030308 L1.5691039E-06,18.5889 1.5691039E-06,16.465805 2.4951217,16.050797 C2.6464844,15.443405 2.8856812,14.876007 3.199703,14.355494 L1.7465779,12.277294 3.2479811,10.777298 5.3134761,12.252002 C5.8319702,11.941406 6.4003906,11.7061 7.0039091,11.558593 L7.4125953,9.0518055 z" CatalogId="Gears" Id="d37871fc-f8fc-42f7-8eea-b04e8818267f" Panel.Bounds="505,770,42{5,2147483647},42{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Before="08b073db-6236-4eda-afca-38b28c1f5c6a" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Label Text="API&#xD;Documentation" Foreground="#FF282828" FontSize="16" FontStyle="Normal|Bold" Id="6b48cfae-65e2-4771-bbc8-cdebd30fb135" Panel.Bounds="553,771,131{5,2147483647},49{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Before="08b073db-6236-4eda-afca-38b28c1f5c6a" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Icon Path="F1M24.2485008239746,14.4730997085571C24.05299949646,15.0220003128052 23.8013000488281,15.569899559021 23.484899520874,16.1175003051758 21.2168006896973,19.9125995635986 17.7837009429932,21.5676002502441 14.6169004440308,22.051700592041 14.6335000991821,22.2905006408691 14.6591997146606,22.581600189209 14.6946001052856,22.7777004241943 14.7609996795654,23.1439990997314 14.8936004638672,23.5102996826172 14.993200302124,23.8766002655029 15.3582000732422,24.908899307251 16.2537002563477,25.9745006561279 17.24880027771,27.0401992797852 17.4146003723145,27.1734008789063 17.4477996826172,27.4398002624512 17.5142002105713,27.6063003540039L17.5142002105713,28.3388996124268C17.4146003723145,29.1380996704102 17.0165996551514,30.1371002197266 16.3201007843018,30.9696006774902 17.6138000488281,30.6033000946045 18.8740005493164,29.9039993286133 20.2008991241455,28.9382991790771 20.5326995849609,28.7052001953125 20.6653003692627,28.7385005950928 20.9638996124268,28.7385005950928 20.9971008300781,28.7385005950928 22.5562000274658,28.9050006866455 22.9540996551514,28.9050006866455 25.4419002532959,28.9050006866455 28.5932998657227,27.9393005371094 30.5170993804932,24.7091007232666 31.0478992462158,23.7766990661621 31.3131999969482,22.5445995330811 31.3131999969482,21.6453990936279 31.3131999969482,17.9479007720947 28.1772003173828,15.0096998214722 24.2485008239746,14.4730997085571z M12.5053997039795,2.69740033149719C9.18819999694824,2.69740009307861 4.9092001914978,4.16260004043579 3.21750020980835,8.75809955596924 2.98539996147156,9.35750007629395 2.91890001296997,10.0235004425049 2.85279989242554,10.6562004089355L2.85279989242554,11.5886001586914C2.85279989242554,12.4877996444702 3.41650009155273,14.1527996063232 3.88089990615845,14.9187002182007 4.1793999671936,15.3515996932983 4.57760000228882,15.951000213623 4.97559976577759,16.3838996887207 5.24100017547607,16.6835994720459 5.60599994659424,16.9167003631592 5.83809995651245,17.2497997283936 6.10349988937378,17.582799911499 6.16970014572144,17.8491992950439 6.16970014572144,18.1821994781494 6.16970014572144,19.3810005187988 5.60599994659424,20.9127998352051 4.34549999237061,22.0450992584229 5.17460012435913,21.8451995849609 6.00390005111694,21.5454998016357 6.83330011367798,21.1459007263184 7.26440000534058,20.9461002349854 7.76200008392334,20.6464004516602 8.19309997558594,20.4132995605469 9.08889961242676,19.9137992858887 9.42039966583252,19.3143997192383 10.2166004180908,19.3143997192383 11.1122999191284,19.3143997192383 10.8468999862671,19.5142002105713 12.5053997039795,19.5142002105713 13.6662998199463,19.5142002105713 14.9267997741699,19.3143997192383 16.0547008514404,18.9148006439209 20.2008991241455,17.4162998199463 22.125,14.2194004058838 22.125,11.0890998840332 22.125,6.36040019989014 17.7131004333496,2.69740009307861 12.5053997039795,2.69740033149719z M12.4722003936768,0C19.4379997253418,0 24.8118000030518,5.06169986724854 24.8118000030518,11.0890998840332 24.8118000030518,11.3345003128052 24.8043994903564,11.5790004730225 24.7886009216309,11.8231000900269 30.1089000701904,12.6142997741699 34,16.7931003570557 34,21.6453990936279 34,22.8110008239746 33.7014007568359,24.1763000488281 33.1707000732422,25.3750991821289 31.0146007537842,30.1037998199463 26.3705997467041,31.6023998260498 22.9209003448486,31.6023998260498 22.854700088501,31.6023998260498 21.4613990783691,31.5023994445801 21.3621006011963,31.5023994445801 21.1627998352051,31.5023994445801 17.7794990539551,34 14.3959999084473,34 13.5336999893188,34 11.7756004333496,33.9333992004395 11.7756004333496,32.4348983764648 11.7756004333496,32.3349990844727 11.8420000076294,31.9354000091553 11.9082002639771,31.702299118042 12.2399997711182,30.4368000030518 14.7609996795654,29.3712005615234 14.7609996795654,28.372200012207 14.7609996795654,28.2723007202148 13.9315996170044,27.4064998626709 13.6000995635986,26.940299987793 12.6710996627808,25.5415992736816 12.1403999328613,24.1096992492676 11.9745998382568,22.7444000244141 11.9745998382568,22.6445007324219 11.9413995742798,22.4780006408691 11.9413995742798,22.4113998413086L11.9413995742798,22.1888999938965C11.6239995956421,22.1723003387451 11.2419004440308,22.1467990875244 10.9794998168945,22.1116008758545 10.8798999786377,22.1116008758545 10.6808996200562,22.0783996582031 10.6147003173828,22.0783996582031 10.5150995254517,22.0783996582031 9.91800022125244,22.5112991333008 9.58640003204346,22.7110996246338 7.36399984359741,24.0764007568359 4.97559976577759,24.908899307251 2.78640007972717,24.908899307251 1.95700001716614,24.908899307251 0,24.908899307251 0,23.3437995910645 0,21.3124008178711 2.58739995956421,20.5464992523193 3.1842999458313,19.2478008270264 3.28390002250671,19.0480003356934 3.41650009155273,18.7483005523682 3.41650009155273,18.6483993530273 3.41650009155273,18.5818004608154 2.48779988288879,17.6161003112793 2.08979964256287,17.0832996368408 1.02830004692078,15.6845998764038 0.165800005197525,13.1204996109009 0.165799796581268,11.5552997589111L0.165799796581268,10.6229000091553C0.762899994850159,3.23020005226135,7.29759979248047,0,12.4722003936768,0z" CatalogId="Comments" Id="30393d0c-4f87-4d9b-a849-5ad9467b7d1e" Panel.Bounds="698,770,42{5,2147483647},42{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Before="08b073db-6236-4eda-afca-38b28c1f5c6a" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Label Text="Forums" Foreground="#FF282828" FontSize="16" FontStyle="Normal|Bold" Id="132630a5-7678-45c1-bf16-f23dc4ff2c8c" Panel.Bounds="753,779,77{5,2147483647},23{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Title Text="HTML5 and jQuery Controls for Web Developers" Foreground="#FF282828" FontSize="24" FontStyle="Normal|Bold" Id="7d999585-45e3-4a9e-b196-f0596f2c0c28" Panel.Bounds="126,108,5*{5,2147483647},5*{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Label Text="Create the best Web experiences on any browser, and any device with our UI controls designed expressly for HTML5 and jQuery. No Plug-ins. No Extensions. No Sacrifices. Just a solid foundation of awesome Web technology to build on." Foreground="#FF282828" FontSize="13" FontStyle="Normal" Id="ac42b25c-a84e-4f46-bf64-b7dddf220f03" Panel.Bounds="126,146,784{5,2147483647},46{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="#FF236D8C" Id="02f17559-8c9e-4004-a117-15755856700e" Panel.Bounds="127,663,884{5,2147483647},33{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="4adc3ad6-4b07-4204-a3fb-f943333f8f73" Panel.Bounds="0,0,272*,132*">
+                                <Label Text="APPLICATION SAMPLES" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="30ca9afc-c42d-488b-b15f-5d721acd99b4" Panel.Bounds="14,4,0*,0*" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Icon Path="F1M8,12L8,23.2000007629395C8,23.6406002044678,8.32960033416748,24,8.73359966278076,24L23.2663993835449,24C23.6704006195068,24,24,23.6406002044678,24,23.2000007629395L24,12 8,12z M1.99999988079071,4L1.99999988079071,15.1999998092651C2,15.6406002044678,2.3296000957489,16,2.73359966278076,16L6,16 6,10.4546003341675C6,9.09869956970215,7.03369998931885,8,8.3076000213623,8L18,8 18,4 1.99999988079071,4z M2.3076000213623,0L17.6923999786377,0C18.9662990570068,0,20,1.09870004653931,20,2.4546000957489L20,8 23.6923999786377,8C24.9662990570068,8,26,9.09869956970215,26,10.4546003341675L26,23.5454006195068C26,24.9004993438721,24.9662990570068,26,23.6923999786377,26L8.3076000213623,26C7.03369998931885,26,6,24.9004993438721,6,23.5454006195068L6,18 2.3076000213623,18C1.03369998931885,18,0,16.9004993438721,0,15.5453996658325L0,2.4546000957489C0,1.09870004653931,1.03369998931885,0,2.3076000213623,0z" CatalogId="Pages" Id="4157da40-673c-4d12-b567-d42bd14a0866" Panel.Bounds="125,770,42{5,2147483647},42{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Label Text="Supported Environments" Foreground="#FF282828" FontSize="16" FontStyle="Normal|Bold" Id="22bc4ca9-fa29-4d69-be74-9bb241267ca5" Panel.Bounds="173,771,113{5,2147483647},49{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Icon Path="F1M45.1343002319336,30.0219993591309C37.073299407959,30.0219993591309 30.5380992889404,36.5570983886719 30.5380992889404,44.6181983947754 30.5380992889404,52.6786994934082 37.073299407959,59.2148017883301 45.1343002319336,59.2148017883301 53.1949005126953,59.2148017883301 59.7299995422363,52.6777000427246 59.7299995422363,44.6181983947754 59.7299995422363,36.5581016540527 53.1949005126953,30.0219993591309 45.1343002319336,30.0219993591309z M32.3354988098145,13.3921003341675C32.3354988098145,13.3921003341675 31.4340991973877,23.0727996826172 45.13330078125,23.0727996826172 58.831600189209,23.0727996826172 57.9301986694336,13.3921003341675 57.9301986694336,13.3921003341675 60.9936981201172,13.3921003341675 63.2134017944336,14.4457998275757 63.2134017944336,14.4457998275757 63.7886009216309,22.8330001831055 65.2769012451172,28.7689990997314 71.1460037231445,36.8270988464355 77.6714019775391,45.7860984802246 81.7651977539063,47.4355010986328 82.6635971069336,55.5233993530273 84.6440963745117,73.3438034057617 59.9742012023926,75.0313034057617 45.1343002319336,75.0313034057617 30.2935009002686,75.0313034057617 5.62449979782104,73.3438034057617 7.60350036621094,55.5233993530273 8.50150012969971,47.4355010986328 12.5951995849609,45.7860984802246 19.1201000213623,36.8270988464355 24.9892997741699,28.7689990997314 26.4785003662109,22.8330001831055 27.0522994995117,14.4457998275757 27.0522994995117,14.4457998275757 29.2714996337891,13.3921003341675 32.3354988098145,13.3921003341675z M45.1343002319336,-1.55775899202126E-06L45.1343002319336,-2.12649979403068E-07C53.5971984863281,0 74.8686981201172,1.88870000839233 84.5015029907227,8.70209884643555 94.1343002319336,15.5145998001099 91.02490234375,31.3251991271973 80.1753005981445,29.1191005706787 67.9585037231445,26.6347999572754 65.4263000488281,20.5277996063232 71.9156036376953,14.6029996871948 71.9156036376953,14.6029996871948 60.6459999084473,9.59080028533936 45.1343002319336,9.59079933166504 29.6221008300781,9.59080028533936 18.3535003662109,14.6029996871948 18.3535003662109,14.6029996871948 24.8423004150391,20.5277996063232 22.3101005554199,26.6347999572754 10.0932989120483,29.1191005706787 -0.755800008773804,31.3251991271973 -3.86570000648499,15.5160999298096 5.76709985733032,8.70209884643555 15.4013996124268,1.88870000839233 36.6713981628418,0 45.1343002319336,-1.55775899202126E-06z" CatalogId="Telephone" Id="d4e31273-e15c-45f5-8187-46cefd6775fa" Panel.Bounds="835,770,42{5,2147483647},42{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <Label Text="Contact &amp; Support" Foreground="#FF282828" FontSize="16" FontStyle="Normal|Bold" Id="6e8adcd9-9535-47b1-82c8-d32e48772909" Panel.Bounds="883,771,138{5,2147483647},49{5,2147483647}" />
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="#FF2CBDF9" Id="a397e25d-c710-49d8-9334-f60ec53f60a1" Panel.Bounds="126,202,884{5,2147483647},30{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="963fc50f-8672-49aa-91e0-75b8b9d9d351">
+                                <Label Text="COMPONENTS" Foreground="White" FontSize="16" FontStyle="Normal|Bold" Id="5770b72f-17fa-45dc-9fda-eae5bf1df26c" Panel.Bounds="23,2,0*{5,2147483647},0*{5,2147483647}" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Add Property="Panel.Children" Target="53c19b37-e739-4da3-b710-c91c74b7bdd0">
+                    <Add.Item>
+                        <ContainerBox Background="#FFE2E2E2" Id="6264bf5c-c1cd-462c-9b68-19d8b7e82e0e" Panel.Bounds="127,696,884{5,2147483647},50{5,2147483647}">
+                            <Container Layout="Stretch" ClipToContainer="True" Id="e86504bc-607c-463e-80e5-9227ed9d8744" Panel.Bounds="0,0,882*,95*">
+                                <Label Text="Personal Finance" Foreground="Black" FontSize="12" FontStyle="Normal" Id="e19348ff-8926-4df7-bd07-66459220ac0b" Panel.Bounds="14,7,96*,17*" />
+                                <Label Text="Healthcare Dashboard" Foreground="Black" FontSize="12" FontStyle="Normal" Id="34b7f1d0-08a6-44fc-bcc5-4ab452dbc1f5" Panel.Bounds="14,21,127*,17*" />
+                            </Container>
+                        </ContainerBox>
+                    </Add.Item>
+                </Add>
+                <Set Property="Content.Height" Value="3000" Target="dc7a1a6b-6ebf-4f24-86e8-07b3a1721070" />
+            </KeyFrame>
+        </Scene>
+        <Scene Title="Disconnected State" StateGroup="d8697a47-de18-4489-bc30-6b62dd4e7704" ParentScene="d8697a47-de18-4489-bc30-6b62dd4e7704" Created="01/02/2013 18:12:41" Id="dede381b-f502-4c6b-8206-91c74e20179e">
+            <KeyFrame Id="2c9a7972-3283-4779-a6d2-39cdabe46be5">
+                <Set Property="Control.IsVisible" Value="True" Target="fffcffef-024b-40a7-bcd4-8c3be8c848e5" />
+            </KeyFrame>
+        </Scene>
+    </Page.Scenes>
+</Page>

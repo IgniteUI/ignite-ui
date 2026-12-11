@@ -1,0 +1,61 @@
+﻿@model IgniteUI.SamplesBrowser.Application.Model.SearchResults
+@{
+	int total = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+	int firstPage = Math.Max(1, Model.PageIndex - 5);
+	int lastPage = Math.Min(total, Model.PageIndex + 5);
+}
+@foreach (var item in Model.Items)
+{
+	@* Title and Content are HTML: encoded text with the matched words in <em> (SampleSearchIndex). *@
+	<div class="search-element">
+		<h3>
+			<a href="@Url.Content(item.Link)">@Html.Raw(item.Title)</a>
+		</h3>
+		<p>@Html.Raw(item.Content)</p>
+		@if (item.Keywords != null)
+		{
+			foreach (var tag in item.Keywords)
+			{
+				<span class="search-tag">@tag</span>
+			}
+		}
+	</div>
+}
+<ul class="pagination">
+	<li class="@(Model.PageIndex > 1 ? "" : "disabled")">
+		@if (Model.PageIndex > 1)
+		{
+			<a data-href="@Url.Action("Index", "Search", new { query = Model.Query, page = 1 })">&laquo;</a>
+		}
+		else
+		{
+			<span>&laquo;</span>
+		}
+	</li>
+	@for (int i = firstPage; i < lastPage + 1; i++)
+	{
+
+		if (i != Model.PageIndex)
+		{
+			<li>
+				<a data-page="@i" data-href="@Url.Action("Index", "Search", new { query = Model.Query, page = i })">@i</a>
+			</li>
+		}
+		else
+		{
+			<li class="active">
+				<span>@i</span>
+			</li>
+		}
+	}
+	<li class="@(total > lastPage ? "" : "disabled")">
+		@if (total > lastPage)
+		{
+			<a data-href="@Url.Action("Index", "Search", new { query = Model.Query, page = total })">&raquo;</a>
+		}
+		else
+		{
+			<span>&raquo;</span>
+		}
+	</li>
+</ul>

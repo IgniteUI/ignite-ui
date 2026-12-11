@@ -1,0 +1,133 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The Ignite UI for jQuery samples browser on ASP.NET Core / .NET 10.
+
+    Converted in place from the ASP.NET MVC 5 / .NET Framework 4.6.1 project: the sample content
+    (HtmlSamples, App_Data/metadata, js, css, images, data-files, …) stays where it was and the app serves
+    it from this folder (the content root). Run it with `dotnet run` from this folder; see the README in
+    apps/samples-browser.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>IgniteUI.SamplesBrowser</RootNamespace>
+    <AssemblyName>Infragistics.IgniteUI.SamplesBrowser</AssemblyName>
+    <!-- The code predates nullable reference types and implicit usings. -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- Package satellite assemblies: the site ships English and Japanese only. -->
+    <SatelliteResourceLanguages>en;ja</SatelliteResourceLanguages>
+    <!-- Thousands of sample files: list what is published explicitly instead of globbing everything as None. -->
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <!-- npm packages and the old copy targets of the product's client files are never project items. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);node_modules/**;igniteui/**;Content/**</DefaultItemExcludes>
+    <!-- The code viewer shows the views of the ASP.NET samples, so their .cshtml files are published too. -->
+    <CopyRazorGenerateFilesToPublishDirectory>true</CopyRazorGenerateFilesToPublishDirectory>
+    <!-- `dotnet run` from anywhere: the content root is this folder. -->
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+  </PropertyGroup>
+
+  <!--
+    The ASP.NET Core wrappers. By default the source in this repository, packages/mvc/Infragistics.Web.AspNetCore,
+    so the samples browser is built and deployed with the wrappers of the same commit or release tag. Build with
+    -p:IgniteUIWrapperSource=package to use the published Infragistics.Web.AspNetCore package instead
+    (-p:IgniteUIWrapperVersion=… selects its version). The package still has defects that the source fixes (#57): that
+    build defines IGNITEUI_WRAPPER_PACKAGE, which keeps the app's workarounds for them (Program.cs,
+    Application/PublishedWrapperPackage.cs).
+  -->
+  <PropertyGroup>
+    <IgniteUIWrapperSource Condition="'$(IgniteUIWrapperSource)' == ''">project</IgniteUIWrapperSource>
+    <IgniteUIWrapperVersion Condition="'$(IgniteUIWrapperVersion)' == ''">9.25.1.4</IgniteUIWrapperVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(IgniteUIWrapperSource)' == 'package'">
+    <DefineConstants>$(DefineConstants);IGNITEUI_WRAPPER_PACKAGE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IgniteUIWrapperSource)' != 'package'">
+    <ProjectReference Include="..\..\..\..\packages\mvc\Infragistics.Web.AspNetCore\src\Infragistics.Web.AspNetCore\Infragistics.Web.AspNetCore.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(IgniteUIWrapperSource)' == 'package'">
+    <PackageReference Include="Infragistics.Web.AspNetCore" Version="$(IgniteUIWrapperVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj" />
+    <!-- The Infragistics header and footer, shared with the other igniteui.com apps (apps/shared/README.md). -->
+    <ProjectReference Include="..\..\..\shared\IgChrome\Infragistics.IgniteUI.IgChrome.csproj" />
+  </ItemGroup>
+
+  <!--
+    Infragistics Documents (the infragistics-excel, -word and -documents samples), from the licensed feed
+    https://packages.infragistics.com/nuget/licensed/ (add it as a package source with your account; see the README).
+  -->
+  <PropertyGroup>
+    <InfragisticsDocumentsVersion Condition="'$(InfragisticsDocumentsVersion)' == ''">25.1.86</InfragisticsDocumentsVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Infragistics.Web.Documents.Excel" Version="$(InfragisticsDocumentsVersion)" />
+    <PackageReference Include="Infragistics.Web.Documents.Word" Version="$(InfragisticsDocumentsVersion)" />
+    <PackageReference Include="Infragistics.Web.Documents.Reports" Version="$(InfragisticsDocumentsVersion)" />
+    <!-- Their net7.0 assets ask for versions with known vulnerabilities (NU1903): the patched ones. -->
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" Version="2.88.9" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
+    <!-- SkiaSharp brings its native libraries for Windows and macOS only; the exports fail on Linux without these
+         (#77). They match SkiaSharp and the HarfBuzzSharp of SkiaSharp.HarfBuzz. Linux also needs libfontconfig1. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="2.88.9" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="7.3.0.3" />
+  </ItemGroup>
+
+  <!-- App_GlobalResources: Main.resx, read through the strongly typed Resources.Main class in Main1.designer.cs. -->
+
+  <!--
+    Published with the app: the sample sources and metadata, which the app reads from disk, and the static
+    files. A `dotnet run` from this folder reads them in place.
+  -->
+  <PropertyGroup>
+    <SampleContent>App_Data\metadata\**;App_Data\northwind\**;HtmlSamples\**;AngularSamples\**;ReactSamples\**;TypeScriptSamples\**;data-files\**;data-files-ja\**;js\**;css\**;images\**;Scripts\**</SampleContent>
+  </PropertyGroup>
+  <ItemGroup Label="Sample content">
+    <!-- Removed first: the SDK already includes the .json and .config files among them. -->
+    <Content Remove="$(SampleContent)" />
+    <Content Include="$(SampleContent)" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+    <!-- The code viewer shows the controllers and models of the ASP.NET samples. -->
+    <None Include="Controllers\**\*.cs;Models\**\*.cs" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="package.json;package-lock.json;tsconfig.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <!--
+    The TypeScript samples: TypeScriptSamples/<control>/<sample>.ts compile to js/<control>/<sample>.js (tsconfig.json),
+    with the TypeScript of node_modules (npm ci). The output is not in git (.gitignore). The MVC 5 project compiled
+    them with Visual Studio's TypeScript targets, version 3.7, which package.json pins.
+  -->
+  <ItemGroup>
+    <TypeScriptSample Include="TypeScriptSamples\**\*.ts" />
+  </ItemGroup>
+  <Target Name="CompileTypeScriptSamples" BeforeTargets="AssignTargetPaths" Condition="Exists('node_modules\typescript\bin\tsc')"
+          Inputs="@(TypeScriptSample);tsconfig.json;js\typings\igniteui.d.ts;js\typings\jquery.d.ts;js\typings\jqueryui.d.ts"
+          Outputs="@(TypeScriptSample->'js\%(RecursiveDir)%(Filename).js')">
+    <Exec Command="node node_modules/typescript/bin/tsc -p tsconfig.json" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <ItemGroup>
+      <!-- Files written now were not there when js\** was evaluated: publish them too. -->
+      <Content Include="@(TypeScriptSample->'js\%(RecursiveDir)%(Filename).js')" Exclude="@(Content)" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+    </ItemGroup>
+  </Target>
+  <Target Name="WarnTypeScriptSamplesNotCompiled" BeforeTargets="AssignTargetPaths" Condition="!Exists('node_modules\typescript\bin\tsc')">
+    <Warning Text="The TypeScript samples are not compiled: run npm ci in $(MSBuildProjectDirectory)." />
+  </Target>
+
+  <!--
+    The client packages the app serves from node_modules (Program.cs), published at the same paths, so a
+    published app needs no npm: the product's en and ja files (not its debug folder), the dock manager, the
+    AngularJS directives and the SignalR client.
+  -->
+  <ItemGroup Label="Client packages">
+    <Content Include="node_modules\@infragistics\ignite-ui-full\en\**;node_modules\@infragistics\ignite-ui-full\ja\**;node_modules\@infragistics\igniteui-dockmanager\**;node_modules\igniteui-angularjs\**;node_modules\@microsoft\signalr\dist\browser\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+  <!-- The Infragistics header and footer: the ig-chrome snapshot the igniteui.com apps share (apps/shared/ig-chrome). -->
+  <ItemGroup Label="ig-chrome">
+    <Content Include="..\..\..\shared\ig-chrome\**" LinkBase="ig-chrome" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+</Project>

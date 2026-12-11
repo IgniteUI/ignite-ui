@@ -1,0 +1,20 @@
+﻿@using IgniteUI.SamplesBrowser.Application.Model
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
+@using System.Threading;
+@model SampleViewModel
+
+<script id="scriptMarker" type="text/javascript" src="@Url.Content("~/js/sb-sample.js")"></script>
+
+@Html.Raw(Model.Sample.Code.RunningSampleHead)
+
+
+<script id="endScriptMarker"></script>
+
+
+@if (Thread.CurrentThread.CurrentUICulture.Name.ToLower() == "ja")
+{
+    <script>
+        $.ig.util.language = "ja";
+    </script>
+    <script type="text/javascript" src="@Url.Content("~/igniteui/js/modules/i18n/regional/infragistics.ui.regional-ja.js")"></script>
+}

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Subject Indicators</Title>
+    <ShortDescription>
+      The igScheduler supports subject titles for the appointments.
+    </ShortDescription>
+    <Description>
+      This sample demonstrates how to instantiate the igScheduler with a Month View and appointments subjects. You can navigate between time periods and create, edit and delete scheduled activities.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Schedule Help Overview" TopicName="igscheduler-overview" />
+      <HelpTopic Title="Configuring igScheduler" TopicName="igscheduler-configuring" />
+      <HelpTopic Title="Configure recurrence activity" TopicName="igscheduler-configure-recurrence" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>件名インジケーター</Title>
+    <ShortDescription>
+      igScheduler は予定の件名タイトルをサポートします。
+    </ShortDescription>
+    <Description>
+      このサンプルは、igScheduler を月表示および予定件名とともに初期化する方法を紹介します。時間間隔の間で移動し、アクティビティを作成、編集、または削除できます。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="スケジュール ヘルプ概要" TopicName="igscheduler-overview" />
+      <HelpTopic Title="igScheduler の構成" TopicName="igscheduler-configuring" />
+      <HelpTopic Title="定期的なアクティビティの構成" TopicName="igscheduler-configure-recurrence" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Feature Integration</Tags>
+</Sample>
+

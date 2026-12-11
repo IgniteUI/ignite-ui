@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      This sample demonstrates how to use TypeScript to configure Layout Manager's Grid Layout and it's ability to have items with arbitrary position in a grid with a predefined size.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript との連携</Title>
+    <Description>
+      このサンプルでは、レイアウト マネージャーのグリッド レイアウトを TypeScript で構成する方法を紹介します。定義済みサイズのグリッドで項目を任意の位置に配置する機能も紹介します。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

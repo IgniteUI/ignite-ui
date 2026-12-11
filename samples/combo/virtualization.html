@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+    
+    <script src="/ig/js/infragistics.core.js"></script>
+    <script src="/ig/js/infragistics.lob.js"></script>
+</head>
+<body>
+    <div id="combo"></div>
+</body>
+<script type="text/javascript">
+    $("#combo").igCombo({
+        virtualization: true,
+        responseDataKey: "d.results.Results",
+        responseTotalRecCountKey : "d.results.Count",
+        textKey: "ProductName",
+        width: "270px",
+        dataSource: 'http://igniteui.com/api/invoices?&callback=?',
+        loadOnDemandSettings: {
+            enabled: true
+        }
+    });
+</script>
+</html>

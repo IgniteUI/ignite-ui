@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Range Settings</Title>
+    <Description>This sample demonstrates setting comparative ranges in the igBulletGraph control.</Description>
+<ShortDescription>This sample demonstrates setting comparative ranges in the igBulletGraph control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Comparative Ranges (igBulletGraph)" TopicName="igbulletgraph-configuring-comparative-ranges"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>範囲設定</Title>
+    <Description>このサンプルでは、igBulletGraph コントロールに比較範囲を設定する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、igBulletGraph コントロールに比較範囲を設定する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="比較範囲の構成 (igBulletGraph)" TopicName="igbulletgraph-configuring-comparative-ranges"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="ranges" LinkUrl="ui.igbulletgraph#options:ranges" />    
+  </ApiLinks>
+</Sample>

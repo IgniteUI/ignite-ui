@@ -1,0 +1,91 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Infragistics.Web.AspNetCore Class Library</Description>
+    <!-- The version of the assembly and of the package (the nuspec's $version$, from PackageVersion). The release build
+         sets the real one (-p:Version=…). -->
+    <VersionPrefix>10.25.1.1</VersionPrefix>
+    <Authors>Infragistics</Authors>
+    <lang></lang>
+    <ConfigName></ConfigName>
+    <TargetFrameworks>net5.0;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
+    <!-- In the samples browser's solution (apps/samples-browser), only the target framework the app uses. -->
+    <TargetFrameworks Condition="'$(SolutionName)' == 'Infragistics.IgniteUI.SamplesBrowser'">net10.0</TargetFrameworks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
+    <!-- Strong naming needs the organization's key, which only release builds have (#162). They pass it with
+         -p:AssemblyOriginatorKeyFile=<path> and the assembly is fully signed; local and pull-request builds are not
+         strong-named. -->
+    <SignAssembly Condition="'$(AssemblyOriginatorKeyFile)' != ''">true</SignAssembly>
+    <PackageId>Infragistics.Web.AspNetCore</PackageId>
+    <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <NuspecFile>Infragistics.Web.AspNetCore.nuspec</NuspecFile>
+  </PropertyGroup>
+
+  <!-- Before _GetOutputItemsFromPack too: from the .NET 11 SDK on, it reads the package ID and version from the nuspec,
+       which fails while $version$ has no value. -->
+  <Target Name="SetNuspecProperties" BeforeTargets="_GetOutputItemsFromPack;GenerateNuspec">
+    <PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' == ''">
+      <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors)</NuspecProperties>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' != ''">
+      <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors);lang=$(lang);ConfigName=$(ConfigName)</NuspecProperties>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(lang)' == '' AND '$(ConfigName)' != ''">
+      <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors);ConfigName=$(ConfigName)</NuspecProperties>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(lang)' != '' AND '$(ConfigName)' == ''">
+      <NuspecProperties>version=$(PackageVersion);description="$(Description)";authors=$(Authors);lang=$(lang)</NuspecProperties>
+    </PropertyGroup>
+    <Message Importance="high" Text="NuspecProperties: $(NuspecProperties)" />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\Enums.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileUploadingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\FileWriter.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\RequestProcessor.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\SafeDictionary.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadCancellableBaseEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishedEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadFinishingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadInfo.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadModule.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadProgressManager.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadSettings.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStartingEventArgs.cs;..\..\..\ignite-ui-mvc-lob\FileUpload.Dnx\UploadStatusHandler.cs" Exclude="bin\**;obj\**;**\*.xproj;packages\**" />
+    <Compile Include="..\..\..\ignite-ui-mvc-dv\Infragistics.Web.Mvc.Dnx\**\Generated\*.g.cs" />
+  </ItemGroup>
+
+  <!-- ASP.NET Core from the shared framework; Newtonsoft.Json 13 for net5.0, whose Mvc.NewtonsoftJson asks for a vulnerable 12.0.2. -->
+   <ItemGroup Condition=" '$(TargetFramework)' == 'net5.0' ">
+	   <FrameworkReference Include="Microsoft.AspNetCore.App" />
+	   <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="5.0.0" />
+	   <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+   </ItemGroup>
+
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net6.0' ">
+	    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+	    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.0" />
+    </ItemGroup>
+
+	<ItemGroup Condition=" '$(TargetFramework)' == 'net7.0' ">
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="7.0.0" />
+	</ItemGroup>
+
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.0" />
+	</ItemGroup>
+
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net9.0' ">
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.0" />
+	</ItemGroup>
+
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.0" />
+	</ItemGroup>
+
+  <!--
+    The wrapper's own symbols, appended to the SDK's: TRACE, DEBUG in Debug builds only, and the target framework's
+    (NET10_0, NET10_0_OR_GREATER, …). TRIAL, which the MVC 5 projects define for their trial build, is not defined.
+  -->
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);MVC5;MVC;CLR5;DNX451;DNX</DefineConstants>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+</Project>

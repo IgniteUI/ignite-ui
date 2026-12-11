@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <!-- ReactJS library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+    <!-- Ignite UI for jQuery ReactJS Files -->
+    <script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+</head>
+<body>
+    <script type="text/javascript">
+        var data = [
+			{
+			    "ID": 1, "RegionName": "$$(Data_NorthAmerica)", "Countries":
+			    [
+			        { "ID": 1, "CountryName": "$$(Data_UnitedStates)" },
+			        { "ID": 2, "CountryName": "$$(Data_Canada)" },
+			        { "ID": 3, "CountryName": "$$(Data_Mexico)" }
+			    ]
+			},
+			{
+			    "ID": 2, "RegionName": "$$(Data_SouthAmerica)", "Countries":
+			    [
+			        { "ID": 4, "CountryName": "$$(Data_Brazil)" },
+			        { "ID": 5, "CountryName": "$$(Data_Uruguay)" }
+			    ]
+			},
+			{
+			    "ID": 3, "RegionName": "$$(Data_Europe)", "Countries":
+			    [
+			        { "ID": 6, "CountryName": "$$(Data_UnitedKingdom)" },
+			        { "ID": 7, "CountryName": "$$(Data_Germany)" },
+			        { "ID": 8, "CountryName": "$$(Data_Bulgaria)" }
+			    ]
+			}
+        ];
+    </script>
+    <div id="app">
+    </div>
+
+    <script type="text/babel">
+        var App = React.createClass({
+            render: function() {
+                let treeControl = {
+                    dataSource: new $.ig.DataSource({ dataSource: data }),
+                    bindings: {
+                    textKey: "RegionName",
+                    childDataProperty : "Countries",
+                    valueKey: "ID",
+                        bindings: {
+                            textKey: "CountryName",
+                            valueKey: "ID"
+                        }
+                    }
+                };
+
+				return (
+					<IgTree id="igTree" dataSource={treeControl.dataSource} bindings={treeControl.bindings} />
+                );
+            }
+        });
+
+        ReactDOM.render(
+            <App />, 
+            document.getElementById("app"));
+    </script>
+
+</body>
+</html>

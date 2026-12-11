@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client PivotGrid - Dynamically change locale and regional settings</title>
+	
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<!--CSS Debug-->
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	<link type="text/css" href="/lib/jquery-ui/themes/base/datepicker.css" rel="stylesheet" />
+	
+	<!--Localization-->
+
+	
+	<!--JA version-->
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.pivot.shared-ja.js"></script>
+ 	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.datasource-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.editors-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.combo-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.validator-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.tree-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.popover-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.pivotdataselector-ja.js"></script>
+	<script type="text/javascript" src="/ig/js/modules/i18n/infragistics.ui.pivotgrid-ja.js"></script>
+	<!-- //JA version-->
+	
+	<!--EN version-->
+	<!-- //EN version-->
+
+	<!--/Localization-->
+
+	<!-- Regional -->
+	<script type="text/javascript" src="/ig/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	<!-- //Regional -->
+	<!--JS Debug-->
+
+
+	<!--Pivot grid-->
+	<!-- //Pivot grid-->
+	
+	<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+		
+		.panel {
+			padding: 10px 0;
+		}
+	</style>
+	
+	<script type="text/javascript" src="../../shared/data/sales.js"></script>
+	<script type="text/javascript">
+		$(function () {
+			$("#comboLocale").on("change", function () {
+				var locale = $(this).val();
+				$("#pivotGrid").igPivotGrid("option", "language", locale);
+				$("#pivotDataSelector").igPivotDataSelector("option", "language", locale);
+			});
+			
+			// init pivot grid
+			var inputend = [
+			{
+				"AgencyCD": "0001",
+				"tuki": "1",
+				"AgencyName": "Agency Name",
+				"Region": "Region",
+				"InquiryCount": 50,
+				"PriceFlg": "A_1PriceFlag",
+				"OrderRate": 50,
+				"OrderCount": 50,
+				"Period": "73"
+				},
+				{
+				"AgencyCD": "0002",
+				"tuki": "1",
+				"AgencyName": "Agency Name",
+				"Region": "Region",
+				"InquiryCount": 60,
+				"PriceFlg": "A_1PriceFlag",
+				"OrderRate": 60,
+				"OrderCount": 60,
+				"Period": "83"
+				}
+			];
+			var dataSource = new $.ig.OlapFlatDataSource({
+			  dataSource: inputend,
+			  metadata: {
+				cube: {
+				  name: "Order",
+				  caption: "Caption",
+				  measuresDimension: {
+					caption: "Caption1",
+					measures: [
+					  { caption: "InquiryCount", name: "InquiryCount", aggregator: function (items, cellMetadata) {
+												var sum = 0;
+												$.each(items, function (index, item) {
+													sum += item.InquiryCount;
+												});
+												return sum / items.length;
+											} },
+					  { caption: "OrderCount", name: "OrderCount", aggregator: $.ig.OlapUtilities.prototype.avgAggregator('OrderCount') },
+					  { caption: "OrderRate", name: "OrderRate", aggregator: $.ig.OlapUtilities.prototype.avgAggregator('OrderRate') }]
+				  },
+				  dimensions: [
+					{
+					  caption: "Period", name: "Period", hierarchies: [{
+						caption: "Period2", name: "Period", levels: [
+						  { name: "AllMonth", levelCaption: "AllMonth", memberProvider: function (item) { return "AllMonth"; } },
+						  { name: "Period", levelCaption: "Period", memberProvider: function (item) { return item.Period; } },
+						  { name: "tuki", levelCaption: "tuki", memberProvider: function (item) { return item.tuki; } }
+						]
+					  }]
+					},
+					{
+					  caption: "PriceFlag2", name: "PriceFlg", hierarchies: [{
+						caption: "PriceFlag", name: "PriceFlg", levels: [
+						  { name: "AllProducts", levelCaption: "AllProducts", memberProvider: function (item) { return "AllProducts"; } },
+						  { name: "ProductCategory", levelCaption: "ProductCategory", memberProvider: function (item) { return item.PriceFlg; } },
+						  { name: "Region", levelCaption: "Region", memberProvider: function (item) { return item.Region; } },
+						  { name: "AgencyCD", levelCaption: "AgencyCD", memberProvider: function (item) { return item.AgencyCD; } }
+						]
+					  }]
+					}
+				  ]
+				}
+			  },
+			  rows: "[PriceFlg].[PriceFlg]",
+			  columns: "[Period].[Period]",
+			  measures: "[Measures].[InquiryCount]"
+			});
+			$("#pivotDataSelector").igPivotDataSelector({
+				dataSource: dataSource,
+				height: "565px",
+				width: "230px"
+			});
+			$("#pivotGrid").igPivotGrid({
+			  dataSource: dataSource,
+			  defaultRowHeaderWidth: 270,
+			  gridOptions: {
+				defaultColumnWidth: 70,
+				features: [
+				  {
+					name: "Resizing"
+				  }
+				]
+			  },
+			  width: "1200px",
+			  height: "650px"
+			});
+		});
+	</script>
+</head>
+<body>
+	<label for="comboLocale">Select language: </label><select id="comboLocale" data-combo-languages="grid">
+		<option value="en" selected>English</option>
+		<option value="ja">Japanese</option>
+	</select> |
+	<label for="comboRegional">Select regional setting: </label><select id="comboRegional">
+		<option value="en">English</option>
+		<option value="ja" selected>Japanese</option>
+	</select>
+	
+	
+	<div class="panel">
+		<div id="pivotDataSelector"></div>
+		<div id="pivotGrid"></div>
+	</div>
+</body>

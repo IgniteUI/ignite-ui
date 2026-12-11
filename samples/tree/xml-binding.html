@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Infragistics jQuery Tree XML Binding</title>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	
+    <script type="text/javascript">
+		function loadXMLDoc(dname) {            
+			if (window.XMLHttpRequest) {                
+				xhttp = new XMLHttpRequest();            
+			}            
+			else {                
+				xhttp = new ActiveXObject("Microsoft.XMLHTTP");            
+			}            
+			xhttp.open("GET", dname, false);            
+			xhttp.send();            
+			return xhttp.responseText;        
+		}
+		
+		function loadXMLDocLocal(filename) {
+			var request = new XMLHttpRequest();
+			request.open("GET", filename, false);
+			request.send();
+			return request.responseXML;
+		}
+		
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igTree',
+			ready: function () {
+			
+				data = loadXMLDocLocal('data/TreeSampleData.xml');
+				
+				$("#tree1").igTree({
+					checkboxMode: 'triState',
+					singleBranchExpand: true,
+					dataSource: data,
+					dataSourceType: 'xml',
+					initialExpandDepth: 1,
+					pathSeparator: '.',
+					bindings: {
+						textKey: 'Text',
+						textXPath: '@Text',
+						valueKey: 'Value',
+						valueXPath: '@Value',
+						imageUrlKey: 'ImageUrl',
+						imageUrlXPath: '@ImageUrl',
+						childDataProperty: 'Folder',
+						childDataXPath: 'Folder',
+						searchFieldXPath: 'Folders'
+					}
+				});
+			
+				$('#SelectNode').bind('click', function () {
+					var nodePath = $('#NodePath').val();
+					var node = $('#tree1').igTree('nodeByPath', nodePath);
+					$('#tree1').igTree('select', node);
+				});
+				
+				$('#DeselectNode').bind('click', function () {
+					var nodePath = $('#NodePath').val();
+					var node = $('#tree1').igTree('nodeByPath', nodePath);
+					$('#tree1').igTree('deselect', node);
+				});
+				
+				$('#ToggleSelect').bind('click', function () {
+					var nodePath = $('#NodePath').val();
+					var node = $('#tree1').igTree('nodeByPath', nodePath);
+					$('#tree1').igTree('toggleSelect', node);
+				});
+				
+				$('#Expand').bind('click', function () {
+					var nodePath = $('#NodePath').val();
+					var node = $('#tree1').igTree('nodeByPath', nodePath);
+					$('#tree1').igTree('expand', node);
+				});
+				
+				$('#Collapse').bind('click', function () {
+					var nodePath = $('#NodePath').val();
+					var node = $('#tree1').igTree('nodeByPath', nodePath);
+					$('#tree1').igTree('collapse', node);
+				});
+				
+				$('#ToggleExpandCollapse').bind('click', function () {
+					var nodePath = $('#NodePath').val();
+					var node = $('#tree1').igTree('nodeByPath', nodePath);
+					$('#tree1').igTree('toggle', node);
+				});
+				
+				$('#ExpandToNode').bind('click', function () {
+					var nodePath = $('#NodePath').val();
+					var node = $('#tree1').igTree('nodeByPath', nodePath);
+					$('#tree1').igTree('expandToNode', node);
+				});
+			
+			}
+		});
+    </script>
+</head>
+
+<body>
+	<div id="themeSwitcher">
+	</div>
+	<table>
+		<thead>
+			<tr>
+				<td colspan="4" style="text-align: center">API Calls</td>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><input type="text" id="NodePath" value="input node path" /></td>
+				<td><input type="button" id="SelectNode" value="Select Node" /></td>
+				<td><input type="button" id="DeselectNode" value="Deselect Node" /></td>.
+				<td><input type="button" id="ToggleSelect" value="Toggle Select" /></td>
+				<td><input type="button" id="Expand" value="Expand Node" /></td>
+				<td><input type="button" id="Collapse" value="Collapse Node" /></td>
+				<td><input type="button" id="ToggleExpandCollapse" value="Toggle Expand/Collapse" /></td>
+				<td><input type="button" id="ExpandToNode" value="Expand to Node" /></td>
+			</tr>
+		</tbody>
+	</table>
+	<div>Tree 1</div>
+    <div id="tree1">
+		
+    </div>
+</body>
+</html>

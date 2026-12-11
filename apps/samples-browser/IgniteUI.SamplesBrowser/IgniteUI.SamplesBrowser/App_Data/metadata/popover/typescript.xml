@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+			The single target popover is shown when you click on the Infragistics logo. The multiple target elements popover is shown when you click on any of the input fields.
+		</Description>
+		<ShortDescription>This sample demonstrates a popover on a single target element and on multiple target elements in TypeScript.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript</Title>
+    <Description>
+      単一ターゲットのポップオーバーは、インフラジスティックス ロゴのクリックで表示されます。複数ターゲット要素のポップオーバーは任意の入力フィールドをクリックして表示します。
+    </Description>
+		<ShortDescription>このサンプルでは、TypeScript で単一の要素のポップオーバー、および複数のターゲット要素のポップオーバーを紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

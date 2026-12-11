@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+	<metadata>
+		<id>Infragistics.Web.AspNetCore$lang$</id>
+		<version>$version$</version>
+		<authors>Infragistics</authors>
+		<owners>Infragistics</owners>
+		<requireLicenseAcceptance>false</requireLicenseAcceptance>
+		<description>Infragistics.Web.AspNetCore$lang$ Class Library $ConfigName$</description>
+		<!-- No dependency on the IgniteUI package (the client files, with its jQuery packages): projects of these target
+		     frameworks cannot use its content/ folder, and get the client files from npm or the CDN (#69). -->
+		<dependencies>
+			<group targetFramework=".NET5.0">
+				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="5.0.0" exclude="Build,Analyzers" />
+				<!-- Mvc.NewtonsoftJson 5.0 asks for Newtonsoft.Json 12.0.2, which has a known vulnerability. -->
+				<dependency id="Newtonsoft.Json" version="13.0.3" exclude="Build,Analyzers" />
+			</group>
+			<group targetFramework=".NET6.0">
+				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="6.0.0" exclude="Build,Analyzers" />
+			</group>
+			<group targetFramework=".NET7.0">
+				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="7.0.0" exclude="Build,Analyzers" />
+			</group>
+			<group targetFramework=".NET8.0">
+				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="8.0.0" exclude="Build,Analyzers" />
+			</group>
+			<group targetFramework=".NET9.0">
+				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="9.0.0" exclude="Build,Analyzers" />
+			</group>
+			<group targetFramework=".NET10.0">
+				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="10.0.0" exclude="Build,Analyzers" />
+			</group>
+		</dependencies>
+	</metadata>
+	<files>
+		<file src="bin\Release\net5.0\**\Infragistics.Web.AspNetCore.*" target="lib\net5.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net5.0\ja" />
+		<file src="bin\Release\net6.0\**\Infragistics.Web.AspNetCore.*" target="lib\net6.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net6.0\ja" />
+		<file src="bin\Release\net7.0\**\Infragistics.Web.AspNetCore.*" target="lib\net7.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net7.0\ja" />
+		<file src="bin\Release\net8.0\**\Infragistics.Web.AspNetCore.*" target="lib\net8.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net8.0\ja" />
+		<file src="bin\Release\net9.0\**\Infragistics.Web.AspNetCore.*" target="lib\net9.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net9.0\ja" />
+		<file src="bin\Release\net10.0\**\Infragistics.Web.AspNetCore.*" target="lib\net10.0"  exclude="**\*.pdb;**\*.json"/>
+		<file src="..\..\..\ignite-ui-api\MVC\JP\AspNetCore\Infragistics.Web.AspNetCore.XML" target="lib\net10.0\ja" />
+	</files>
+</package>

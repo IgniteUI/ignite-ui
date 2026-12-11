@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">infragistics-excel/create-excel-worksheet</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>
+      <![CDATA[
+      You can use this assembly in .NET applications to <a href="~/infragistics-excel/create-excel-worksheet">generate grid data</a> in this document format.
+    ]]>
+    </Description>
+    <ShortDescription>
+      The Infragistics® Excel Engine provides a Microsoft® .NET API for creating Microsoft Excel® documents.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>
+      <![CDATA[
+      たとえば、.NET アプリケーションでこのアセンブリを使用してその文書形式で<a href="~/infragistics-excel/create-excel-worksheet">グリッド データを生成</a>できます。
+    ]]>
+    </Description>
+    <ShortDescription>
+      Infragistics® Excel Engine は、Microsoft Excel® 文書を作成するための Microsoft® .NET API を提供します。
+    </ShortDescription>
+  </LocalizedContent>
+</Sample>

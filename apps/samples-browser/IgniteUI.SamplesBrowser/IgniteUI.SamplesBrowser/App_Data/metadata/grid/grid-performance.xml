@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Performance</Title>
+    <ShortDescription>
+      <![CDATA[
+      The igGrid control provides several options and features that increase its performance.
+      <ul>
+        <li>The Virtualization feature improves rendering time if the grid has a large set of records.</li>
+        <li>The remote Paging feature allows the grid to request its data from the server in small chunks per page.</li>
+        <li>The remote Filtering feature executes the search operation on the server and returns the result to the client.</li>
+      </ul>
+    ]]>
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Performance Guide (igGrid)" TopicName="iggrid-performance-guide"/>
+      <HelpTopic Title="Virtualization Overview (igGrid)" TopicName="iggrid-virtualization-overview"/>
+      <HelpTopic Title="Paging (igGrid)" TopicName="iggrid-paging"/>
+      <HelpTopic Title="Filtering (igGrid)" TopicName="iggrid-filtering"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>パフォーマンス</Title>
+    <ShortDescription>
+      <![CDATA[
+      igGrid コントロールは、パフォーマンスを改善するための複数のオプションおよび機能を提供します。
+      <ul>
+        <li>仮想化機能は、グリッドに大きなレコードセットがある場合に描画時間が改善されます。</li>
+        <li>リモート ページング機能は、グリッドが各ページごとの小さい塊でサーバーのデータを要求することを許可します。</li>
+        <li>リモート フィルタリング機能は、検索操作をサーバーで実行し、結果をクライアントに返します。</li>
+      </ul>
+    ]]>
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="パフォーマンス ガイド (igGrid)" TopicName="iggrid-performance-guide"/>
+      <HelpTopic Title="仮想化概要 (igGrid)" TopicName="iggrid-virtualization-overview"/>
+      <HelpTopic Title="ページング (igGrid)" TopicName="iggrid-paging"/>
+      <HelpTopic Title="フィルタリング (igGrid)" TopicName="iggrid-filtering"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Performance</Tags>
+  <ApiLinks>
+    <ApiLink Text="virtualization" LinkUrl="ui.iggrid#options:virtualization" />
+    <ApiLink Text="ui.igGridPaging" LinkUrl="ui.iggridpaging" />
+    <ApiLink Text="ui.igGridFiltering" LinkUrl="ui.iggridfiltering" />
+  </ApiLinks>
+</Sample>
+

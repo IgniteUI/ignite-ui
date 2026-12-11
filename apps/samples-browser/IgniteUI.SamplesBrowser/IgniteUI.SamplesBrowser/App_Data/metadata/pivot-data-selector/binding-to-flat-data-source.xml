@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Data Binding</Title>
+    <ShortDescription>This sample demonstrates how to bind the igPivotDataSelector to an igOlapFlatDataSource.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>データ バインディング</Title>
+    <ShortDescription>このサンプルでは、igPivotGrid を igOlapFlatDataSource にバインドし、データ選択のために igPivotDataSelector を使用します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+</Sample>

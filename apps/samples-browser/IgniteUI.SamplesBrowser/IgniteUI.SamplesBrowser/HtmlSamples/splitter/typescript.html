@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style type="text/css">
+        #tree {
+            overflow: hidden;
+        }
+        @media all and (max-width: 480px) {
+            #splitter {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div id="splitter">
+        <div style="overflow: auto">
+            <ul id="tree"></ul>
+        </div>
+        <div><p>$$(hint)</p></div>
+    </div>
+    <script src="../../data-files/continents-with-countries-and-cities.js"></script>
+    <script src="../../TypeScriptSamples/splitter/typescript.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Needle Settings</Title>
+    <Description>This sample demonstrates configuring the value needle by using the predefined shapes or creating a custom shape.</Description>
+    <ShortDescription>This sample demonstrates configuring the value needle by using the predefined shapes or creating a custom shape.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Needle (igLinearGauge)" TopicName="iglineargauge-configuring-the-needle"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>針設定</Title>
+    <Description>このサンプルでは、定義済み図形を使用あるいはカスタム図形を作成して値針を構成する方法を紹介します。</Description>
+    <ShortDescription>このサンプルでは、定義済み図形を使用あるいはカスタム図形を作成して値針を構成する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="針の構成 (igLinearGauge)" TopicName="iglineargauge-configuring-the-needle"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="needleShape" LinkUrl="ui.iglineargauge#options:needleShape" />
+    <ApiLink Text="needleBrush" LinkUrl="ui.iglineargauge#options:needleBrush" />
+    <ApiLink Text="needleOutline" LinkUrl="ui.iglineargauge#options:needleOutline" />
+    <ApiLink Text="needleStrokeThickness" LinkUrl="ui.iglineargauge#options:needleStrokeThickness" />
+    <ApiLink Text="needleBreadth" LinkUrl="ui.iglineargauge#options:needleBreadth" />
+    <ApiLink Text="needleInnerExtent" LinkUrl="ui.iglineargauge#options:needleInnerExtent" />
+    <ApiLink Text="needleOuterExtent" LinkUrl="ui.iglineargauge#options:needleOuterExtent" />
+    <ApiLink Text="needleInnerPointExtent" LinkUrl="ui.iglineargauge#options:needleInnerPointExtent" />
+    <ApiLink Text="needleOuterPointExtent" LinkUrl="ui.iglineargauge#options:needleOuterPointExtent" />
+    <ApiLink Text="needleInnerPointWidth" LinkUrl="ui.iglineargauge#options:needleInnerPointWidth" />
+    <ApiLink Text="needleOuterPointWidth" LinkUrl="ui.iglineargauge#options:needleOuterPointWidth" />
+    <ApiLink Text="needleInnerBaseWidth" LinkUrl="ui.iglineargauge#options:needleInnerBaseWidth" />
+    <ApiLink Text="needleOuterBaseWidth" LinkUrl="ui.iglineargauge#options:needleOuterBaseWidth" />
+  </ApiLinks>
+</Sample>

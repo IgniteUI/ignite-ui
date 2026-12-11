@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Inline messages</Title>
+    <Description></Description>
+<ShortDescription>This is a basic sample showing the notifier inline messages.</ShortDescription>
+    <HelpTopics></HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>インライン メッセージ</Title>
+    <Description></Description>
+<ShortDescription>これは Notifier インライン メッセージの基本的なサンプルです。</ShortDescription>
+    <HelpTopics>     
+     </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/notifier/inline-messages.html</OSSSampleUrl>
+  <Tags>Getting Started</Tags>
+</Sample>

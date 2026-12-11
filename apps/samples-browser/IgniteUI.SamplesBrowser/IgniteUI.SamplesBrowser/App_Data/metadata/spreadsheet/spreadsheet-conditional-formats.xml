@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Conditional Formatting</Title>
+    <Description>This sample shows how to generate a custom Excel worksheet and apply conditional formatting to each column.</Description>
+    <ShortDescription>This sample shows how to generate a custom Excel worksheet and apply conditional formatting to each column.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet Overview" TopicName="igspreadsheet-overview" />
+      <HelpTopic Title="igSpreadsheet Conditional Formatting" TopicName="igspreadsheet-conditional-formatting" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>条件付き書式</Title>
+    <Description>このサンプルでは、カスタム Excel ワークシートを生成し、各列に条件付き書式を適用する方法を紹介します。</Description>
+    <ShortDescription>このサンプルでは、カスタム Excel ワークシートを生成し、各列に条件付き書式を適用する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSpreadsheet の概要" TopicName="igspreadsheet-overview" />
+      <HelpTopic Title="igSpreadsheet の条件付き書式" TopicName="igspreadsheet-conditional-formatting" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>Updated</Status>
+  <IsOSS>False</IsOSS>
+  <OSSSampleUrl></OSSSampleUrl>
+  <Tags></Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

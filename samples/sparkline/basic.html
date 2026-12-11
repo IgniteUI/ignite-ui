@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sparkline</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9" >
+
+    <!--<link href="jquery-ui-1.8.24.custom.css" rel="stylesheet" type="text/css" />-->
+    
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	
+    <script type="text/javascript">
+		var sparkData = [{ "Value": 5, "ALabel": "cookies" }, { "Value": 7 }, { "Value": 2 }, { "Value": 9 }, { "Value": -1 }, { "Value": 3 }, { "Value": -2 }, { "Value": 7 }, { "Value": 2 }, { "Value": 8, "ALabel": "last one" }, ];
+        
+    	$.ig.loader({
+    		scriptPath: '/ig/js/',
+    		cssPath: '/ig/css/',
+    		resources: 'igSparkline',
+    		ready: function () {
+
+    			var tooltip = $("#tooltip");
+    			tooltip.hide();
+    			tooltip.updateToolTip = function (context) {
+    				var tip = $(this);
+    				$(this).find("#tooltipLabel").text(context.Label);
+    				$(this).find("#tooltipValue").text(Math.round(context.Value * 1000) / 1000);
+    				tip.show();
+    			}
+    			tooltip.hideToolTip = function () {
+    				var tip = $(this);
+    				tip.hide();
+    			}
+
+				
+    			
+    			$("#sparkline1").igSparkline({
+    				dataSource: sparkData,
+					//width: '500px',
+					width: '50%',
+					displayType: "line",
+					height: '500px',
+					valueMemberPath: 'Value',
+					labelMemberPath: 'ALabel',
+					trendLineType: "cubicFit",
+					trendLinePeriod: 7,
+					trendLineThickness: 3,
+					lineThickness: 1,
+					showTooltip: true,
+
+					horizontalAxisVisibility: "visible",
+					verticalAxisVisibility: "visible",
+					
+					firstMarkerVisibility: "visible",
+					lastMarkerVisibility: "visible",
+					highMarkerVisibility: "visible",
+					lowMarkerVisibility: "visible",
+					negativeMarkerVisibility: "visible",
+					normalRangeVisibility: "visible",
+
+					firstMarkerSize: 5,
+					lastMarkerSize: 5,
+					highMarkerSize: 5,
+					lowMarkerSize: 5,
+					negativeMarkerSize: 5,
+					normalRangeMinimum: 2,
+					normalRangeMaximum: 7,
+
+					tooltipTemplate: '<div class="tooltip">${item.Label}</div><div>$$(lbl_budget): ${item.Budget}</div>'
+    			});
+				
+				$("#displayType").change(function () {
+					$("#sparkline1").igSparkline('option', 'displayType', $("#displayType").val());
+				});
+				$("#trendType").change(function () {
+					$("#sparkline1").igSparkline('option', 'trendLineType', $("#trendType").val());
+				});
+				
+				$("#horAxCheckbox").click(function () {
+					$("#sparkline1").igSparkline('option', 'horizontalAxisVisibility', $("#horAxCheckbox")[0].checked ? "visible" : "collapsed");
+				});
+				$("#verAxCheckbox").click(function () {
+					$("#sparkline1").igSparkline('option', 'verticalAxisVisibility', $("#verAxCheckbox")[0].checked ? "visible" : "collapsed");
+				});
+				$("#rangeCheckbox").click(function () {
+					$("#sparkline1").igSparkline('option', 'normalRangeVisibility', $("#rangeCheckbox")[0].checked ? "visible" : "collapsed");
+				});
+				$("#markersCheckbox").click(function () {
+					$("#sparkline1").igSparkline('option', 'markersVisibility', $("#markersCheckbox")[0].checked ? "visible" : "collapsed");
+				});
+				$("#negMarkersCheckbox").click(function () {
+					$("#sparkline1").igSparkline('option', 'negativeMarkerVisibility', $("#negMarkersCheckbox")[0].checked ? "visible" : "collapsed");
+				});
+				
+				
+    		}
+    	});
+    </script>
+
+</head>
+<body>
+<div class="page">
+	<div class="header">
+
+		<div class="title">
+			<h1>Sparkline demo</h1>
+		</div>
+		<div class="clear"></div>
+	</div>
+
+	<div class="main">
+		<p>Below is a sparkline. </p>
+	<div>
+		<div style="width: 500px; height: 500px;" id="sparkline1"></div>
+	</div>
+	<select id="displayType">
+		<option value="line">Line</option>
+		<option value="area">Area</option>
+		<option value="column">Column</option>
+		<option value="winLoss">WinLoss</option>
+	</select>
+	<select id="trendType">
+		<option value="none">none</option>
+		<option value="quadraticFit">quadraticFit</option>
+		<option value="cubicFit" selected="selected">cubicFit</option>
+	</select>
+	<input type="checkbox" id="horAxCheckbox" checked="checked" />Hor Axis?<label for="horAxCheckbox"></label>
+	<input type="checkbox" id="verAxCheckbox" checked="checked" />Ver Axis?<label for="verAxCheckbox"></label>
+	<input type="checkbox" id="rangeCheckbox" checked="checked" />Range?<label for="rangeCheckbox"></label>
+	<input type="checkbox" id="markersCheckbox" checked="checked" />Markers?<label for="markersCheckbox"></label>
+	<input type="checkbox" id="negMarkersCheckbox" checked="checked" />Neg Markers?<label for="negMarkersCheckbox"></label>
+</div>
+</body>
+</html>

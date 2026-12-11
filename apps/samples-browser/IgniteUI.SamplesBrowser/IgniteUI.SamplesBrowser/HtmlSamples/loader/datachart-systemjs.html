@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Axis Title</title>
+</head>
+    <body>
+        <style type="text/css">
+            td { vertical-align: top; }
+            .chartElement {
+                padding-bottom: 20px;
+            }
+
+          
+            .sliderBounds {
+                width: 95px;
+                margin: 6px 3px 6px 6px;
+                display: inline-block;
+            }
+            .optionContainer {
+                width: 200px;
+                margin: 2px;
+                padding: 2px;
+                display: inline-block;
+                border: 1px solid #e0e0e0;
+                -moz-border-radius: 4px;
+                -webkit-border-radius: 4px;
+                border-radius: 4px;
+            }
+            .selectBounds {
+                min-width: 120px;
+                max-width: 132px;
+            }
+        
+
+        </style>
+        <table><tr><td id="chart" class="chartElement"></td><td id="columnLegend" style="float: left"></td></tr></table>
+                
+        <div class="EIA-attribution">
+            $$(Chart_lbl_energyDataFrom):<br />
+            <a href="http://www.eia.gov" target="_blank">$$(US_Energy_Information)</a>
+        </div>
+        <br/>
+        <div>
+            <fieldset id="chartOptions">
+                <legend>$$(AxisTitleOptions)</legend>
+            
+
+                <div class="optionContainer">
+                    $$(YAxisRotate)
+                    <div id="yAxisAngleSlider" class="sliderBounds"></div>
+                    <label id="yAxisAngleLabel">-90</label>
+                </div>
+            <div class="optionContainer">
+                    $$(XAxisRotate)
+                    <div id="xAxisAngleSlider" class="sliderBounds"></div>
+                    <label id="xAxisAngleLabel">0</label>
+                </div>
+            </fieldset>
+        </div>
+        <script type="text/javascript" src="../../data-files/world-energy-production.js"></script>
+        <script type="text/javascript" src="../../jspm_packages/system.js"></script>
+		<script type="text/javascript" src="../../HtmlSamples/loader/systemjs-config.js"></script>
+
+        <script type="text/javascript">
+            System.import("../../HtmlSamples/loader/datachart-systemjs.js");
+        </script>
+    </body>
+</html>

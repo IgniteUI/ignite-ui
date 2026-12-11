@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Keyboard Navigation</Title>
+    <Description>
+      <![CDATA[
+        Keyboard navigation support makes the combo easier and faster to use, and more accessible. This sample shows some basic keyboard navigation scenarios. For a full list of keyboard navigation support, see <a href="~/help/igcombo-keyboard-navigation">Keyboard Navigation</a> in our docs.
+      ]]>
+    </Description>
+    <ShortDescription>
+      This sample demonstrates keyboard navigation in the igCombo control.
+    </ShortDescription>
+    <PageKeywords>igCombo</PageKeywords>
+    <HelpTopics>
+      <HelpTopic Title="Keyboard Navigation" TopicName="igcombo-keyboard-navigation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>キーボード ナビゲーション</Title>
+    <Description>
+      <![CDATA[
+        キーボード ナビゲーション サポートによりコンボがより速く、使いやすく、そしてデータにアクセスしやすくなります。このサンプルでは、基本のキーボード ナビゲーション シナリオを紹介します。キーボード ナビゲーション サポートの完全なリストは、ヘルプの<a href="~/help/igcombo-keyboard-navigation">キーボード ナビゲーション</a>をご覧ください。
+      ]]>
+    </Description>
+    <ShortDescription>
+      このサンプルは、igCombo コントロールのキーボード ナビゲーションを紹介します。
+    </ShortDescription>
+    <PageKeywords>igCombo</PageKeywords>
+    <HelpTopics>
+      <HelpTopic Title="キーボード ナビゲーション" TopicName="igcombo-keyboard-navigation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/keyboard-navigation.html</OSSSampleUrl>
+  <Tags>Keyboard navigation</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igcombo#options:dataSource" />
+    <ApiLink Text="multiSelection" LinkUrl="ui.igcombo#options:multiSelection" />
+  </ApiLinks>
+</Sample>

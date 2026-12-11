@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Leading Tile</Title>
+    <ShortDescription>This sample demonstrates instantiating the Tile Manager on existing markup in a container with a configuration that defines a leading tile. </ShortDescription>
+    <Description>The leading tile swaps with the rest of the tiles upon expanding.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>リード タイル</Title>
+    <ShortDescription>このサンプルでは、既存のマークアップでコンテナーに igTileManager をインスタンス化する方法を紹介します</ShortDescription>
+    <Description>タイルを展開した際に、残りのタイルと切り替えるリード タイルを定義する構成があります。</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tile-manager/leading-tile.html</OSSSampleUrl>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="columnWidth" LinkUrl="ui.igtilemanager#options:columnWidth" />
+    <ApiLink Text="columnHeight" LinkUrl="ui.igtilemanager#options:columnHeight" />
+    <ApiLink Text="marginLeft" LinkUrl="ui.igtilemanager#options:marginLeft" />
+    <ApiLink Text="marginTop" LinkUrl="ui.igtilemanager#options:marginTop" />
+    <ApiLink Text="items" LinkUrl="ui.igtilemanager#options:items" />
+    <ApiLink Text="maximizedTileIndex" LinkUrl="ui.igtilemanager#options:maximizedTileIndex" />
+    <ApiLink Text="minimizedState" LinkUrl="ui.igtilemanager#options:minimizedState" />
+  </ApiLinks>
+</Sample>

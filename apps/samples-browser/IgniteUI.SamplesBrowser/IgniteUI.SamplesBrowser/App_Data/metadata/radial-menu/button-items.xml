@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Button Items</Title>
+    <Description>This sample demonstrates how to define an igRadialMenu with button items.</Description>
+<ShortDescription>This sample demonstrates how to define an igRadialMenu with button items.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Tick Marks (igRadialGauge)" TopicName="igradialgauge-configuring-tick-marks" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ボタン項目</Title>
+    <Description>このサンプルでは、ボタン項目を含む igRadialMenu を定義する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、ボタン項目を含む igRadialMenu を定義する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="目盛りの構成 (igRadialGauge)" TopicName="igradialgauge-configuring-tick-marks" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Layouts,Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="items" LinkUrl="ui.igradialmenu#options:items" />
+  </ApiLinks>
+</Sample>

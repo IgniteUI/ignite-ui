@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Data Legend</Title>
+    <Description></Description>
+    <ShortDescription>This sample demonstrates usage of the igDataLegend with the igFinancialChart control.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>データ凡例</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルでは、igFinancialChart コントロールで igDataLegend を使用する方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

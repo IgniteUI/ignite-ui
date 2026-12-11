@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Data Binding</Title>
+    <ShortDescription>This sample demonstrates binding the Tile Manager control to JSON data source.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Binding igTileManager to Data" TopicName="igtilemanager-binding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>データ バインディング</Title>
+    <ShortDescription>このサンプルでは、タイル マネージャー コントロールを JSON データ ソースにバインドする方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igTileManager とデータのバインド" TopicName="igtilemanager-binding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tile-manager/bind-json.html</OSSSampleUrl>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Data Binding,JSON</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igtilemanager#options:dataSource" />
+    <ApiLink Text="maximizedState" LinkUrl="ui.igtilemanager#options:maximizedState" />
+    <ApiLink Text="minimizedState" LinkUrl="ui.igtilemanager#options:minimizedState" />
+  </ApiLinks>
+</Sample>

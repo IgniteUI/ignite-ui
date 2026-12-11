@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" />
+    <link rel="stylesheet" href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+    <script src="../../data-files/MultiData.js" type="text/javascript"></script>
+    
+    <style type="text/css">
+        .sliderBounds {
+            width: 150px;
+            margin: 6px 3px 6px 6px;
+            display: inline-block;
+        }
+        .selectBounds {
+            width: 100%;
+            margin: 5px 5px 5px 5px; 
+        }
+        .optionContainer {
+            width: 200px;
+            height: 80px;
+            margin: 2px;
+            padding: 2px;
+            display: inline-block;
+            /*border: 1px solid #e0e0e0;*/
+            -moz-border-radius: 4px;
+            -webkit-border-radius: 4px;
+            border-radius: 4px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div id="chart" style="width:98%;height:500px"></div>
+    
+    <div style="width:98%;height:300px">
+        <fieldset id="chartOptions">
+            <legend>$$(XFC_OptionsPanelHeader)</legend>
+
+            <table>
+                <tr> 
+                    <td>
+                        <div class="optionContainer">
+                            <label>$$(XFC_XAxisModeLabel)</label>
+                            <select id="xAxisMode" class="selectBounds">
+                                <option value="ordinal">$$(XFC_XAxisMode_Ordinal)</option>
+                                <option value="time">$$(XFC_XAxisMode_Time)</option>
+                            </select>
+                        </div>
+                    </td> 
+                         
+                    <td>
+                        <div class="optionContainer">
+                            <label>$$(XFC_XAxisLabelVisibility)</label>
+                            <select id="xAxisLabelVisibility" class="selectBounds">
+                                <option value="visible">$$(XFC_Visibility_Visible)</option>
+                                <option value="collapsed">$$(XFC_Visibility_Collapsed)</option>
+                            </select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="optionContainer">
+                            <label>$$(XFC_XAxisLabelAngle)</label>
+                            <div id="xAxisLabelAngleSlider" class="sliderBounds"></div>
+                            <label id="xAxisLabelAngle">0</label>
+                        </div>
+                    </td>                     
+                </tr>
+                <tr>
+
+                    <td>
+                        <div class="optionContainer">
+                            <label>$$(XFC_YAxisModeLabel)</label>
+                            <select id="yAxisMode" class="selectBounds">
+                                <option value="numeric">$$(XFC_YAxisMode_Numeric)</option>
+                                <option value="percentChange">$$(XFC_YAxisMode_Percent)</option>
+                            </select>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="optionContainer">
+                            <label>$$(XFC_YAxisLabelVisibility)</label>
+                            <select id="yAxisLabelVisibility" class="selectBounds">
+                                <option value="visible">$$(XFC_Visibility_Visible)</option>
+                                <option value="collapsed">$$(XFC_Visibility_Collapsed)</option>
+                            </select>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="optionContainer">
+                            <label>$$(XFC_YAxisLabelAngle)</label>
+                            <div id="yAxisLabelAngleSlider" class="sliderBounds"></div>
+                            <label id="yAxisLabelAngle">0</label>
+                        </div>
+                    </td> 
+
+                </tr>
+            </table>              
+        </fieldset>
+    </div>
+
+    <script>
+        $(function () {
+            var stocks = []; 
+            stocks.push(StockData.AMZN());
+            stocks.push(StockData.GOOG());
+
+            $("#chart").igFinancialChart({
+                dataSource: stocks,
+                zoomSliderType: "none", 
+                volumeType: "line", 
+                xAxisMode: "ordinal",
+                yAxisMode: "numeric",
+                xAxisLabelVisibility: "visible",
+                yAxisLabelVisibility: "visible",
+                xAxisLabelAngle: 0,
+                yAxisLabelAngle: 0,
+                xAxisLabelTextStyle: "10pt Verdona",
+                yAxisLabelTextStyle: "10pt Verdona",
+            }); 
+            
+            $("#xAxisMode").selectmenu({
+                select: function(evt, ui) {
+                    $("#chart").igFinancialChart("option", "xAxisMode", ui.item.value);
+                }
+            });
+            $("#yAxisMode").selectmenu({
+                select: function(evt, ui) {
+                    $("#chart").igFinancialChart("option", "yAxisMode", ui.item.value);
+                }
+            });
+            $("#xAxisLabelVisibility").selectmenu({
+                select: function(evt, ui) {
+                    $("#chart").igFinancialChart("option", "xAxisLabelVisibility", ui.item.value);
+                }
+            });
+            $("#yAxisLabelVisibility").selectmenu({
+                select: function(evt, ui) {
+                    $("#chart").igFinancialChart("option", "yAxisLabelVisibility", ui.item.value);
+                }
+            });
+            
+            $("#xAxisLabelAngleSlider").slider({
+                min: -90, max: 90, value: 0,
+                slide: function (event, ui) {
+                    $("#chart").igFinancialChart("option", "xAxisLabelAngle", ui.value);
+                    $("#xAxisLabelAngle").text(ui.value);
+                }
+            });
+
+            $("#yAxisLabelAngleSlider").slider({
+                min: -90, max: 90, value: 0,
+                slide: function (event, ui) {
+                    $("#chart").igFinancialChart("option", "yAxisLabelAngle", ui.value);
+                    $("#yAxisLabelAngle").text(ui.value);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

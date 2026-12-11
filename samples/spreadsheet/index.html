@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>igSpreadsheet</title>
+    <!--<meta http-equiv="x-ua-compatible" content="IE=9">-->
+    <script src="/lib/jquery/jquery.js"></script>
+    <script src="/lib/jquery-ui/jquery-ui.js"></script>
+
+    <!-- util -->
+    <link href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+    <script src="/ig/js/infragistics.core.js"></script>
+    <script src="/ig/js/infragistics.lob.js"></script>
+    <script src="/ig/js/infragistics.excel-bundled.js"></script>
+    <script src="/ig/js/infragistics.spreadsheet-bundled.js"></script>
+
+    <!-- ext -->
+
+    <!-- xml -->
+
+    <!-- documents.core -->
+
+    <!-- excel -->
+	<!-- i18n -->	
+    <script src="/ig/js/modules/i18n/infragistics.excel_core-es.js"></script>
+	<script src="/ig/js/modules/i18n/infragistics.documents.core_core-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.spreadsheet-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.undo-es.js"></script>
+    <script src="/ig/js/modules/i18n/infragistics.util-es.js"></script>
+
+    <!-- undo -->
+
+    <!-- dv -->
+	
+
+
+    <!-- spreadsheet -->
+	
+	<link rel="stylesheet" href="Styles.css" type="text/css" />
+
+</head>
+<body>
+	<div id="spreadsheet"></div>
+	
+    <script type="text/javascript">
+		
+	   var isInitialized = false;
+	   var workbook = null;
+
+       function setWorkbook() {
+	   
+           if (isInitialized && workbook != null) {
+               $("#spreadsheet").igSpreadsheet("option", "workbook", workbook);			    
+               workbook = null;
+           }
+       }
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'TextDemo.xlsx', true);
+      xhr.responseType = 'arraybuffer';
+      
+      xhr.onload = function (e) {
+          // response is unsigned 8 bit integer
+          var responseArray = new Uint8Array(this.response);
+          $.ig.excel.Workbook.load(responseArray, function () {
+              workbook = arguments[0];
+              setWorkbook();
+          }, function () {
+              alert("Unable to download specified file.");
+          })
+      };
+      
+      xhr.send();
+
+       $(function () {
+           $("#spreadsheet").igSpreadsheet({
+               height: "50%",
+               width: "100%",
+				allowAddWorksheet: false,
+				areHeadersVisible: false,
+				zoomLevel: "100"
+           });
+       
+           isInitialized = true;
+       });
+	   
+    </script>
+</body>
+</html>

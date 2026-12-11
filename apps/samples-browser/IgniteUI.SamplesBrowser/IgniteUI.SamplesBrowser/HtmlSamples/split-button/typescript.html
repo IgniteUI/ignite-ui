@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style>
+        #figuresArea {
+            margin: 0px 0px 40px 0px;
+        }
+
+        #circle, #triangle, #rectangle, #square {
+            padding: 0px 0px 0px 60px;
+        }
+
+        .manipulator-container {
+            border-bottom: 1px solid black;
+            padding: 0px 0px 5px 0px;
+            width: 300px;
+        }
+
+        .ui-button {
+            width: 18px;
+            height: 18px;
+            padding: 3px;
+        }
+
+        .ui-igbutton .ui-igbutton-forecolor, .button-split {
+            background-image: url('../../igniteui/css/themes/infragistics/images/ui-icons_888888_256x240.png')!important;
+            background-size: 384px 370px;
+        }
+
+        #color-picker-circle .ui-igbutton .ui-igbutton-forecolor, .button-circle.ui-icon {
+            background-position: -123px -230px;
+            background-image: url('../../igniteui/css/themes/infragistics/images/ui-icons_888888_256x240.png')!important;  
+        }
+
+        #color-picker-triangle .ui-igbutton .ui-igbutton-forecolor, #split-button-circle .button-triangle,
+        #split-button-triangle .button-triangle, #split-button-square .button-triangle.ui-icon {
+            background-position: -98px -8px;
+            background-image: url('../../igniteui/css/structure/images/igGrid/filter-icons-333333.png')!important;
+            background-size: 606px 32px;
+        }
+
+        #color-picker-square .ui-igbutton .ui-igbutton-forecolor, .button-square.ui-icon {
+            background-position: -148px -254px;
+            background-image: url('../../igniteui/css/themes/infragistics/images/ui-icons_888888_256x240.png')!important;
+        }
+
+        .ui-splitbutton .ui-igtoolbarbutton.ui-button {
+            margin: 0;
+            border: none !important; /* Needed to prevent various jquery ui interaction state scenarios */
+        }
+    </style>
+</head>
+<body>
+    <div id="figuresArea">
+        <div class="element-container">
+            <canvas id="circle"></canvas>
+            <div class="manipulator-container">
+                <span>$$(changeShape): </span><div id="split-button-circle"></div>
+                <span>$$(changeColor): </span><div id="color-picker-circle"></div>
+            </div>
+        </div>
+
+        <div class="element-container">
+            <canvas id="triangle"></canvas>
+            <div class="manipulator-container">
+                <span>$$(changeShape): </span><div id="split-button-triangle"></div>
+                <span>$$(changeColor): </span><div id="color-picker-triangle"></div>
+            </div>
+        </div>
+        <div class="element-container">
+            <canvas id="square"></canvas>
+            <div class="manipulator-container">
+                <span>$$(changeShape): </span><div id="split-button-square"></div>
+                <span>$$(changeColor): </span><div id="color-picker-square"></div>
+            </div>
+        </div>
+    </div>
+    <script src="../../TypeScriptSamples/split-button/typescript.js"></script>
+</body>
+</html>

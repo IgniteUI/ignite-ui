@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>AngularJS</Title>
+    <Description>
+      This sample demonstrates how create a number of different editors using AngularJS directives.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>AngularJS との連携</Title>
+    <Description>
+      このサンプルは、AngularJS ディレクティブを使用して複数のエディターを作成する方法を紹介します。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>AngularJS</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igTextEditor" LinkUrl="ui.igtexteditor" />
+    <ApiLink Text="ui.igNumericEditor" LinkUrl="ui.ignumericeditor" />
+    <ApiLink Text="ui.igPercentEditor" LinkUrl="ui.igpercenteditor" />
+    <ApiLink Text="ui.igCurrencyEditor" LinkUrl="ui.igcurrencyeditor" />
+    <ApiLink Text="ui.igMaskEditor" LinkUrl="ui.igmaskeditor" />
+    <ApiLink Text="ui.igDateEditor" LinkUrl="ui.igdateeditor" />
+    <ApiLink Text="ui.igDatePicker" LinkUrl="ui.igdatepicker" />
+    <ApiLink Text="ui.igCheckboxEditor" LinkUrl="ui.igcheckboxeditor" />
+  </ApiLinks>
+</Sample>

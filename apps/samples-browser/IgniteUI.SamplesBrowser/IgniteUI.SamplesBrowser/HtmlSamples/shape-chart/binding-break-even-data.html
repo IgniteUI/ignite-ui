@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Break-Even Data</title>
+	<meta charset="utf-8" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+
+    <style>
+        .shapeChart
+        {
+            display: inline-block;
+            vertical-align: top;
+        }
+    </style>
+
+    <div id="shapeChart" class="shapeChart"></div>
+    <div id="legend" class="shapeChart"></div>
+
+    <script>
+
+         var data = [
+            {
+                "Units": 100, "Revenue": 1800, "VariableCost": 600, "FixedCost": 1000,
+            }];
+
+         $(function () {
+            $("#shapeChart").igShapeChart({
+                dataSource: data,
+				thickness: 3,
+                width: "600px",
+                height: "500px",
+                yAxisTitle: "$$(PriceTitle)",
+                xAxisTitle: "$$(NumberOfUnitsTitle)",
+                brushes:  ["#7F2AFA", "#FF3100", "#02B602", "#7222E7", "#C62600", "#808080", "#282828", "#029802", "#078FE4"],
+                outlines: ["#7F2AFA", "#FF3100", "#02B602", "#7222E7", "#C62600", "#808080", "#282828", "#029802", "#078FE4"],
+                legend: "legend",
+                crosshairsDisplayMode: "none",
+                toolTipType: "none",
+                isHorizontalZoomEnabled: true,
+                isVerticalZoomEnabled: true,
+            });
+
+            $("#legend").igChartLegend({});
+        });
+
+    </script>
+
+</body>
+</html>

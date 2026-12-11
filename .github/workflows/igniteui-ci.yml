@@ -1,0 +1,230 @@
+# Lints and builds the product (src, build) and runs its tests (tests/spec, Vitest in headless Chromium)
+# against every supported jQuery line. A known product bug is covered by a test that fails, so a red job
+# here can be intended: the failing test names the issue. On a pull request, the Coverage job fails
+# when the coverage of src/js falls below that of master.
+#
+# No job uploads the product build: the artifacts of a public repository can be downloaded by anyone.
+#
+# The jobs are required status checks on master (Lint, Product build, Coverage and the three Tests
+# jobs), so the workflow runs on every pull request, whatever it changes: a required check that never
+# starts keeps a pull request from merging. Renaming a job here means renaming it in the branch
+# protection of master too.
+name: igniteui CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'build/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.npmrc'
+      - 'eslint.config.mjs'
+      - 'vitest.config.mjs'
+      - '.github/workflows/igniteui-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '26.x' # current LTS; Vitest needs 22.12 or later
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+      # npm ci installs the whole lock file, the private packages included.
+      - name: Authenticate to the private feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      - run: npm ci
+      # setup-node registers a problem matcher for ESLint's default output, so each problem is also
+      # an annotation on the changed line.
+      - run: npm run lint
+
+  test:
+    name: Tests (jQuery ${{ matrix.jquery }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write # the coverage report comment
+    strategy:
+      fail-fast: false
+      matrix:
+        # The lines defined in tests/harness/server/jquery.mjs: latest 3.x, 4.x and the lowest supported.
+        jquery: ['3', '4', '1.9']
+        # Coverage is measured on the default line only. The other lines differ in a few
+        # jQuery-specific branches, and jQuery 4 still has tests that fail on purpose.
+        include:
+          - jquery: '3'
+            coverage: true
+    env:
+      JQUERY: ${{ matrix.jquery }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+      # The committed .npmrc only maps the @infragistics scope to the feed. The token goes into a
+      # temporary npm configuration outside the workspace.
+      - name: Authenticate to the private feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      - run: npm ci
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache the Playwright browser
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
+      - name: Install Chromium and its system packages
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install the system packages Chromium needs
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - name: Run the tests
+        run: npm run ${{ matrix.coverage && 'test:coverage' || 'test' }} -- --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/junit.xml
+      # Coverage of src/js as a pull request comment (totals and the files the pull request
+      # changes) and in the job summary. The Coverage job below compares it with master.
+      - name: Report coverage
+        if: ${{ !cancelled() && matrix.coverage }}
+        uses: davelosert/vitest-coverage-report-action@74c2d9210b4fc44c84d8213f61d7ec99837b7aa0 # v2.13.2
+        with:
+          name: src/js
+          # The uncovered line ranges of the large modules make the comment too big to post; they
+          # are in the HTML report of the test-results-jquery-3 artifact.
+          show-uncovered-lines: false
+      - name: Upload the test results and coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-jquery-${{ matrix.jquery }}
+          path: |
+            test-results/
+            coverage/
+          retention-days: 14
+      # The totals alone, kept longer: the baseline the Coverage job of later pull requests compares with.
+      - name: Upload the coverage summary
+        if: ${{ !cancelled() && matrix.coverage }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-summary
+          path: coverage/coverage-summary.json
+          if-no-files-found: error
+          retention-days: 90
+
+  # Fails a pull request whose coverage of src/js falls more than 0.01 percentage points below
+  # that of the master commit it merges into (lines, statements, functions or branches). The baseline is
+  # the coverage summary of the latest master run whose commit that master commit contains: master runs
+  # only when the product, its tests or this workflow change, so that run measured the same code and tests.
+  # The search goes through every coverage summary of master that has not expired (90 days). Without a
+  # baseline (none yet, or all expired) the job passes with a notice.
+  coverage:
+    name: Coverage
+    needs: test
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read # the coverage summaries of the master runs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: build
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Download the coverage summary of this pull request
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-summary
+          path: ${{ runner.temp }}/current
+      - name: Download the coverage summary of master
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          # The pull request is tested as a merge commit; its first parent is the master commit.
+          base=$(gh api "repos/$REPO/commits/$GITHUB_SHA" --jq '.parents[0].sha')
+          # Every coverage summary of a master run that has not expired, the newest first (artifact ids
+          # grow over time). Runs of pull requests, and of forks' branches named master, are left out.
+          gh api --paginate "repos/$REPO/actions/artifacts?name=coverage-summary&per_page=100" \
+            --jq '.artifacts[] | select(.expired | not)
+              | select(.workflow_run.head_branch == "master"
+                and .workflow_run.head_repository_id == .workflow_run.repository_id)
+              | "\(.id):\(.workflow_run.id):\(.workflow_run.head_sha)"' \
+            | sort -t: -k1,1nr > "$RUNNER_TEMP/summaries"
+          while IFS=: read -r artifact run sha; do
+            # Only a run of a commit that the master commit contains.
+            status=$(gh api "repos/$REPO/compare/$sha...$base" --jq .status 2> /dev/null) || continue
+            [ "$status" = identical ] || [ "$status" = ahead ] || continue
+            gh api "repos/$REPO/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/base.zip"
+            unzip -q -o "$RUNNER_TEMP/base.zip" -d "$RUNNER_TEMP/base"
+            echo "Baseline: run $run of master commit $sha (this pull request merges into $base)."
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          done < "$RUNNER_TEMP/summaries"
+          echo "::notice title=No coverage baseline::No master run with a coverage summary contains $base, so coverage is not compared."
+      - name: Compare the coverage with master
+        if: ${{ steps.baseline.outputs.found == 'true' }}
+        run: >
+          node build/compare-coverage.mjs --tolerance 0.01
+          --base "$RUNNER_TEMP/base/coverage-summary.json"
+          --current "$RUNNER_TEMP/current/coverage-summary.json"
+
+  build:
+    name: Product build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Authenticate to the private feed
+        run: |
+          echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
+          npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
+        env:
+          NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
+      - run: npm ci
+      - run: npm run build

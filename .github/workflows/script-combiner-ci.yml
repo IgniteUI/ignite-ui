@@ -1,0 +1,57 @@
+# Builds the script combiner (apps/script-combiner) and runs its tests on Ubuntu, where it is meant to be hosted. The
+# tests use a synthetic product on fake feeds: no secrets, no private feed. They also serve the samples browser's
+# scripts and styles from its folder, as local runs do, hence its js/, css/ and images/ in the paths.
+name: script combiner CI
+
+on:
+  pull_request:
+    paths:
+      - 'apps/script-combiner/**'
+      - 'apps/shared/**'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/js/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/css/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/images/*'
+      - '.github/workflows/script-combiner-ci.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'apps/script-combiner/**'
+      - 'apps/shared/**'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/js/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/css/*'
+      - 'apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/images/*'
+      - '.github/workflows/script-combiner-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/script-combiner
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore Infragistics.ScriptCombiner.slnx
+      - run: dotnet build Infragistics.ScriptCombiner.slnx --no-restore
+      - run: dotnet test Infragistics.ScriptCombiner.slnx --no-build
+      # What a deployment runs: the published app, with the ig-chrome snapshot and descriptions.xml.
+      - name: Publish
+        run: |
+          dotnet publish ScriptCombiner/Infragistics.ScriptCombiner.csproj --no-restore -c Release -o "$RUNNER_TEMP/script-combiner"
+          test -f "$RUNNER_TEMP/script-combiner/descriptions.xml"
+          test -d "$RUNNER_TEMP/script-combiner/ig-chrome"
+          test -f "$RUNNER_TEMP/script-combiner/wwwroot/Scripts/ScriptCombiner.js"

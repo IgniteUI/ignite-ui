@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Cell Merging</Title>
+    <Description>This sample demonstrates Cell Merging feature of igGrid in combination with the Sorting feature.
+    Cells are merged on initial load.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Cell Merging Overview (igGrid)" TopicName="iggrid-cellmerging-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>セルの結合</Title>
+    <Description>このサンプルは、igGrid のセル結合機能と並べ替え機能について紹介します。セルは初期ロードで結合されます。</Description>
+    <HelpTopics>
+      <HelpTopic Title="セル結合の概要" TopicName="iggrid-cellmerging-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Cell Merging</Tags>
+  <ApiLinks>
+    <ApiLink Text="initialState" LinkUrl="ui.iggridcellmerging#options:initialState" />   
+  </ApiLinks>
+</Sample>
+

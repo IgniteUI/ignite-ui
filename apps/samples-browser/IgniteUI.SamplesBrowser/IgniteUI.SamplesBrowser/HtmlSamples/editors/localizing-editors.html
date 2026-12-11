@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <style>
+        @media all and (max-width: 360px) {
+            .ui-datepicker {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="editors">
+        <h4>$$(enUS) (en-US)</h4>
+        <div id="enUsDatePicker"></div>
+        <div id="enUsTimeEditor"></div>
+        <div id="enUsCurrencyEditor"></div>
+
+        <h4>$$(Japan) (ja)</h4>
+        <div id="jaDatePicker"></div>
+        <div id="jaTimeEditor"></div>
+        <div id="jaCurrencyEditor"></div>
+
+        <h4>$$(india) (ta)</h4>
+        <div id="taDatePicker"></div>
+        <div id="taTimeEditor"></div>
+        <div id="taCurrencyEditor"></div>
+    </div>
+
+    <!-- JavaScript files containing all needed regional settings -->
+    <script src="../../igniteui/js/modules/i18n/regional/infragistics.ui.regional-en.js"></script>
+    <script src="../../igniteui/js/modules/i18n/regional/infragistics.ui.regional-ja.js"></script>
+    <script src="../../igniteui/js/modules/i18n/regional/infragistics.ui.regional-ta.js"></script>
+
+    <script>
+
+        $(function () {
+
+            // --------- en-US ----------
+            $("#enUsDatePicker").igDatePicker({
+                width: "260px",
+                value: new Date(),
+                readOnly: true,
+                dropDownOnReadOnly: true,
+                dateDisplayFormat: "dateLong",
+                regional: "en-US"
+            });
+
+            $("#enUsTimeEditor").igDateEditor({
+                width: 100,
+                value: new Date(),
+                dateInputFormat: "timeLong",
+                dateDisplayFormat: "timeLong",
+                regional: "en-US"
+            });
+
+            $("#enUsCurrencyEditor").igCurrencyEditor({
+                width: 100,
+                value: 86753.09,
+                regional: "en-US"
+            }); // ----- END en-US -----
+
+
+            // --------- ja ----------
+            $("#jaDatePicker").igDatePicker({
+                width: "260px",
+                value: new Date(),
+                readOnly: true,
+                dropDownOnReadOnly: true,
+                dateDisplayFormat: "dateLong",
+                regional: "ja"
+            });
+
+            $("#jaTimeEditor").igDateEditor({
+                width: 100,
+                value: new Date(),
+                dateInputFormat: "timeLong",
+                dateDisplayFormat: "timeLong",
+                regional: "ja"
+            });
+
+            $("#jaCurrencyEditor").igCurrencyEditor({
+                width: 100,
+                value: 86753.09,
+                regional: "ja"
+            }); // ----- END ja -----
+
+            // --------- ta ----------
+            $("#taDatePicker").igDatePicker({
+                width: "260px",
+                value: new Date(),
+                readOnly: true,
+                dropDownOnReadOnly: true,
+                dateDisplayFormat: "dateLong",
+                regional: "ta"
+            });
+
+            $("#taTimeEditor").igDateEditor({
+                width: 100,
+                value: new Date(),
+                dateInputFormat: "timeLong",
+                dateDisplayFormat: "timeLong",
+                regional: "ta"
+            });
+
+            $("#taCurrencyEditor").igCurrencyEditor({
+                width: 100,
+                value: 86753.09,
+                regional: "ta"
+            }); // ----- END ta -----
+
+        });
+
+    </script>
+
+</body>
+</html>

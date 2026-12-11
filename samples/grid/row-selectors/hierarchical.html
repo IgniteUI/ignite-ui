@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Row Selectors example </title>
+	
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	
+	<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+	</style>
+	
+	<script type="text/javascript">
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igHierarchicalGrid.Paging.Selection.RowSelectors',
+			ready: function () {
+				$("#grid1").igHierarchicalGrid({
+					autoGenerateColumns: false,
+					autoGenerateLayouts: true,
+					columns: [
+						{ headerText: "Country Code", key: "Code", width: "100px", hidden: true, dataType: "string" },
+						{ headerText: "Country Name", key: "Name", width: "200px", dataType: "string" },
+						{ headerText: "Continent", key: "Continent", width: "150px", dataType: "string" },
+						{ headerText: "Region", key: "Region", width: "100px", dataType: "string" },
+						{ headerText: "Head of State", key: "HeadOfState", width: "100px", dataType: "string" },
+						{ headerText: "GNP", key: "GNP", width: "100px", dataType: "number" },
+						{ headerText: "Population", key: "Population", width: "100px", dataType: "number" },
+						{ headerText: "LifeExpectancy", key: "LifeExpectancy", width: "100px", dataType: "number" },
+					],
+					columnLayouts: [
+						{
+							key: "ChildLayout1",
+							autoGenerateColumns: false,
+							responseDataKey: 'records',
+							childrenDataProperty: "children",
+							primaryKey: "ID",
+							height: 200,
+							width: 400,
+							columns: [
+								{ key: "ID", headerText: "ID" },
+								{ key: "CountryCode", headerText: "Country Code" },
+								{ key: "Name", headerText: "City Name" }
+							],
+							columnLayouts: [
+								{
+									key: "ChildChildLayout2",
+									childrenDataProperty: "children",
+									primaryKey: "ID",
+									columns: [
+										{ key: "ID", headerText: "ID" },
+										{ key: "CountryCode", headerText: "Country Code" },
+										{ key: "Name", headerText: "City Name" }
+									]
+								}
+							]
+						},
+						{
+							key: "ChildLayout2",
+							childrenDataProperty: "children2",
+							primaryKey: "ID",
+							width: 500,
+							height: 200
+						}
+					],
+					responseDataKey: 'records',
+					features: [
+					/*
+					{
+					name: "Paging",
+					type: "remote",
+					pageSizeUrlKey: 'psize',
+					pageIndexUrlKey: 'page',
+					recordCountKey: 'totalCount',
+					inherit: false
+					},
+					*/
+						{
+						name: "Selection",
+						inherit: true,
+						mouseDragSelect: true,
+						multipleSelection: true,
+						mode: 'cell'
+					},
+						{
+							name: 'RowSelectors'
+						}
+
+					],
+					height: 500,
+					width: 700,
+					expandCollapseAnimations: true,
+					virtualization: false,
+					primaryKey: "Code",
+					dataSource: '/api/world/hierarchy'
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+	<table id="grid1"></table>
+</body>

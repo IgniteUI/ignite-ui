@@ -1,0 +1,141 @@
+@model ScriptCombinerViewModel
+@{
+    // The MVC 5 page, ported: the same form fields, element ids and classes, which wwwroot/Scripts/ScriptCombiner.js uses.
+}
+@section HeadContent {
+    <link rel="stylesheet" href="@Url.Content("~/Content/ScriptCombiner.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/sp-redesign.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/fontello.css")" />
+}
+<div class="main-content">
+    <div class="page script-combiner">
+        <div class="pageHeader">
+            <h2 class="pageTitle" id="downloadCustomBuild">@Strings.TitleForDesktop</h2>
+            <p>@Html.Raw(Strings.CustomDownloadMessage)</p>
+        </div>
+        @if (Model.Catalog == null)
+        {
+            <p class="noVersions">@Strings.NoVersions</p>
+        }
+        else
+        {
+            <form id="formDownload" method="post" action="@Url.Content("~/")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="UserValue" name="UserValue" value="@Model.UserValue" />
+                <input type="hidden" id="UserVersion" name="UserVersion" value="@Model.Version" />
+                <input type="hidden" id="IsTrial" name="IsTrial" value="@(Model.IsTrial ? "True" : "False")" />
+
+                <div class="filterWrap clearfix">
+                    <div class="igw-wrapper">
+                        <ul class="widget-options-list">
+                            <li class="listContainer">
+                                <div class="buttonContainer">
+                                    <a href="#" id="selectAll" class="igw-btn igw-btn-all">@Strings.SelectAllLabel</a>
+                                    <a href="#" id="reset" class="igw-btn igw-btn-reset">@Strings.ResetLabel</a>
+                                </div>
+                            </li>
+                        </ul>
+                        <span id="submit" class="customDownloadButton">
+                            <span class="icon-download slideInDown"></span>
+                            @Strings.DownloadLabel
+                        </span>
+                        <ul class="widget-options-list list-filter">
+                            <li unselectable="on" class="listContainer">
+                                <label unselectable="on" class="selectorLbl" for="locale">@Strings.LocaleLabel&nbsp;</label>
+                                <select id="locale" name="locale">
+                                    @foreach (var locale in Choices.Locales)
+                                    {
+                                        <option value="@locale.Key" selected="@(locale.Key == Model.Locale)">@locale.Value</option>
+                                    }
+                                </select>
+                            </li>
+                            <li unselectable="on" class="listContainer">
+                                <label unselectable="on" class="selectorLbl" for="theme">@Strings.ThemeLabel&nbsp;</label>
+                                <select id="theme" name="theme">
+                                    @foreach (var theme in Choices.Themes)
+                                    {
+                                        <option value="@theme.Key" selected="@(theme.Key == Model.Theme)">@theme.Key</option>
+                                    }
+                                </select>
+                            </li>
+                            <li unselectable="on" class="listContainer">
+                                <label unselectable="on" class="selectorLbl" for="version">@Strings.SelectVersion&nbsp;</label>
+                                <select id="version" name="version">
+                                    @foreach (VersionOption version in Model.Versions)
+                                    {
+                                        <option value="@version.Version" selected="@(version.Version == Model.Version)">@version.Description</option>
+                                    }
+                                </select>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                @foreach (var group in Model.Catalog.Groups)
+                {
+                    <div class="clearfix groupHolder">
+                        <div class="igw-groupHeader">
+                            <h3>@group.Key</h3>
+                            <a href="#" unselectable="on" class="js-selectAllPerGroup" sellbl="@Strings.SelectAllChildWidgetsLabel" unsellbl="@Strings.UnselectAllChildWidgetsLabel">@Strings.SelectAllChildWidgetsLabel</a>
+                        </div>
+                        <div class="igw-groupContent js-parentGroup">
+                            @foreach (var pair in group.Value)
+                            {
+                                Widget widget = pair.Value;
+                                if (widget == null || widget.Hidden)
+                                {
+                                    continue;
+                                }
+                                <div class="controlWrap clearfix">
+                                    <div class="checkLabelText">
+                                        <input id="@pair.Key" type="checkbox" checked="@Model.Checked.Contains(widget.Index)" value="@Model.Checked.Contains(widget.Index)" class="widget @widget.Index" dp_ids="@widget.GetDependencyIds()" />
+                                        <label unselectable="on" class="widgetLbl" for="@pair.Key">@widget.Label</label>
+                                    </div>
+                                    <div class="checkDescText">@widget.Description</div>
+                                </div>
+                                if (widget.Children == null || widget.Children.Count < 1)
+                                {
+                                    continue;
+                                }
+                                <div class="childWidgetsContainer">
+                                    <div>
+                                        <a href="#" unselectable="on" class="selectAllChildren" sellbl="@Strings.SelectAllChildWidgetsLabel" unsellbl="@Strings.UnselectAllChildWidgetsLabel">@Strings.SelectAllChildWidgetsLabel</a>
+                                    </div>
+                                    @foreach (Widget child in widget.Children.Values)
+                                    {
+                                        <div unselectable="on" class="controlWrap clearfix">
+                                            <div class="checkLabelText">
+                                                <input id="@child.Name" type="checkbox" checked="@Model.Checked.Contains(child.Index)" value="@Model.Checked.Contains(child.Index)" class="widget @child.Index" dp_ids="@child.GetDependencyIds()" />
+                                                <label unselectable="on" class="widgetLbl" for="@child.Name">@child.Label</label>
+                                            </div>
+                                            <div class="checkDescText">@child.Description</div>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <span>@Strings.ListOfFilesPropmpt</span>
+                <div class="jq-ui-tabs igsb-tabs ui-tabs ui-widget ui-widget-content ui-corner-all">
+                    <ul class="ui-tabs-nav ui-helper-reset ui-helper-clearfix ui-widget-header ui-corner-all">
+                        <li class="ui-state-default ui-corner-top"><a href="#scriptsList">@Strings.TabHtml</a></li>
+                        <li class="ui-state-default ui-corner-top"><a href="#aspnetList">@Strings.TabAspNetCode</a></li>
+                    </ul>
+                    <div id="scriptsList" class="code-viewer" style="display:none">
+                        <pre class="prettyprint lang-html"></pre>
+                    </div>
+                    <div id="aspnetList" class="code-viewer" style="display:none">
+                        <pre class="prettyprint lang-cs"></pre>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+    <a id="back-to-top" href="javascript:void(0)">
+        <i class="font-icon icon-up-open-big"></i>
+    </a>
+</div>
+<div id="scAppData" class="script-combiner-hidden" data-app-root="@Url.Content("~/")"></div>
+<script src="@Url.Content("~/Scripts/ScriptCombiner.js")" asp-append-version="true"></script>

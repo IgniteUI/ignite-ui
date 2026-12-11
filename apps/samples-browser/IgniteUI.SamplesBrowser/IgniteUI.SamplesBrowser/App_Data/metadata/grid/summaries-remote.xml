@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Summaries (Remote Calculation)</Title>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates remote summaries feature for the igGrid control. In this mode summaries are calculated by the Ignite UI for jQuery Grid MVC Helper Wrapper on the server and sent back to the client as part of the response.
+      ]]>
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Enabling Column Summaries (igGrid)" TopicName="iggrid-enabling--column-summaries"/>
+      <HelpTopic Title="Configuring Column Summaries (igGrid)" TopicName="iggrid-configuring-column-summaries"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>集計 (リモート計算)</Title>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルでは、igGrid コントロールのリモート集計機能を紹介します。このモードでは、集計が Ignite UI for jQuery グリッドの MVC ヘルパー ラッパーによってサーバーで計算され、応答としてクライアントに送信されます。
+      ]]>
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="列集計を有効にする" TopicName="iggrid-enabling--column-summaries"/>
+      <HelpTopic Title="列集計を構成する" TopicName="iggrid-configuring-column-summaries"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridSummaries" LinkUrl="ui.iggridsummaries" />
+  </ApiLinks>
+  <Tags>Summaries</Tags>
+</Sample>

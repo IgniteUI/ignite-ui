@@ -1,15 +1,103 @@
+# Dependabot version updates: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+#
+# Covered: the npm dependencies of the product build and tests (the root package.json) and of the build
+# scripts of packages/mvc, the NuGet
+# dependencies of the ASP.NET Core wrapper and of the MVC 5 wrapper's tests, and the GitHub Actions of the
+# workflows. Not covered:
+# - apps/: their builds are not wired to the monorepo yet, and their package.json files pin the
+#   product version they ship.
+# - The MVC 2-5 projects in packages/mvc. MVC 4 and MVC 5 reference, in packages.Infragistics.Web.Mvc4.config
+#   and Mvc5.config, the lowest ASP.NET MVC, Razor, Web Pages and Json.NET versions their customers need; raising
+#   them would raise the customers' minimum. MVC 2, MVC 3 and the Mobile projects are not built.
+# - samples/: legacy test and sample pages, and their host (samples/host), whose only packages are its tests'.
+# - Anything from the licensed feed (packages.infragistics.com, the @infragistics scope). Dependabot has
+#   no credentials for it.
+
 version: 2
 
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/" # scans .github/workflows/ automatically
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: weekly
     cooldown:
-      default-days: 14 # only propose versions released ≥14 days ago
+      default-days: 7
+    labels:
+      - "area: igniteui"
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Moved deliberately in their own change, never by Dependabot: everything from the licensed feed
+      # (today the data visualization modules, @infragistics/ignite-ui-xplatform).
+      - dependency-name: "@infragistics/*"
+      # The tests run against fixed jQuery and jQuery UI lines, installed as aliases
+      # (tests/harness/server/jquery.mjs). Each alias stays on its line.
+      - dependency-name: "jquery*"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "jquery-1.9"
+      - dependency-name: "jquery-ui-1.13"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "jquery-ui-1.14"
+        update-types:
+          - "version-update:semver-minor"
+
+  - package-ecosystem: npm
+    directory: /packages/mvc
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - "area: mvc"
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: nuget
+    directories:
+      - /packages/mvc/Infragistics.Web.AspNetCore
+      - /packages/mvc/Infragistics.Web.Mvc.Tests
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - "area: mvc"
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      nuget-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Each target framework references the major version that matches it. Changing the targets and
+      # their references is decided in #74.
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - "area: repo"
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
       github-actions:
-        applies-to: version-updates # security updates bypass grouping — each gets its own fast-track PR
         patterns:
-          - "*" # batch all version updates into a single PR
+          - "*"

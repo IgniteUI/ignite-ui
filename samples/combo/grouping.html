@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	
+	<style>
+	</style>
+</head>
+<body>
+	<div id='combo'></div>
+</body>
+<style type="text/css">
+    #comboContainer
+    {
+        margin-bottom: 30px;
+    }
+
+    .comboTemplates
+    {
+        text-align: center;
+        padding: 2px;
+    }
+
+    .empName
+    {
+        font-style: italic;
+    }
+</style>
+<script type="text/javascript">
+	var data = [
+		{ id: '1', name: 'Mercedes', type: 'German car' },
+		{ id: '2', name: 'Volvo', type: 'Swedish car' },
+		{ id: '3', name: 'Audi', type: 'German car' },
+		{ id: '4', name: 'Saab', type: 'Swedish car' },
+		{ id: '5', name: 'Mercedes', type: 'German car' },
+		{ id: '6', name: 'Volvo', type: 'Swedish car' },
+		{ id: '7', name: 'Audi', type: 'German car' },
+		{ id: '8', name: 'Saab', type: 'Swedish car' },
+		{ id: '9', name: 'Mercedes', type: 'German car' },
+		{ id: '10', name: 'Volvo', type: 'Swedish car' },
+		{ id: '11', name: 'Audi', type: 'German car' },
+		{ id: '12', name: 'Saab', type: 'Swedish car' },
+		{ id: '13', name: 'Mercedes', type: 'German car' },
+		{ id: '14', name: 'Volvo', type: 'Swedish car' },
+		{ id: '15', name: 'Audi', type: 'German car' },
+		{ id: '16', name: 'Saab', type: 'Swedish car' },
+		{ id: '17', name: 'Mercedes', type: 'German car' },
+		{ id: '18', name: 'Volvo', type: 'Swedish car' },
+		{ id: '19', name: 'Audi', type: 'German car' },
+		{ id: '20', name: 'Saab', type: 'Swedish car' }
+	];
+	
+	// virtualization
+	
+	$('#combo').igCombo({
+		dataSource: data,
+		textKey: 'name',
+		valueKey: 'id',
+		virtualization: true,
+		closeDropDownOnBlur: false,
+		grouping: {
+			key: 'type',
+			dir: 'asc'
+		}
+	});
+</script>
+</html>

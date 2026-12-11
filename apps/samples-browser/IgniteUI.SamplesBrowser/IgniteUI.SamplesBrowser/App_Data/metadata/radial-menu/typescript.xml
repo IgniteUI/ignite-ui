@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+      This sample demonstrates how to create a Radial Menu using TypeScript. The Radial Menu has defined button item, color items, font item and font size item.
+    </Description>
+<ShortDescription>
+      This sample demonstrates how to create a Radial Menu using TypeScript. The Radial Menu has defined button item, color items, font item and font size item.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript</Title>
+    <Description>
+      このサンプルでは、TypeScript を使用してラジアル メニューを作成する方法を紹介します。ラジアル メニューにボタン項目、色項目、フォント項目、およびフォント サイズ項目が定義されます。
+    </Description>
+<ShortDescription>
+      このサンプルでは、TypeScript を使用してラジアル メニューを作成する方法を紹介します。ラジアル メニューにボタン項目、色項目、フォント項目、およびフォント サイズ項目が定義されます。
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

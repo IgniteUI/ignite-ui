@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">grid/overview-sample</RedirectToSample>
+  <LocalizedContent Language="en">
+    <ShortDescription>
+      The igGrid is the fastest jQuery grid on the market and provides line of business features, touch support, and responsive web design features.
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      You can bind the igGrid to a variety of data sources including JSON, XML, HTML tables, 
+      .NET collections, and even .NET DataTables. The igGrid works with popular open source libraries 
+      including KnockoutJS, History.js, JsRender, and Bootstrap. It includes powerful line of business features such as:
+      <ul>
+        <li><a href="~/grid/basic-editing">Editing</a></li>
+        <li><a href="~/grid/simple-filtering">Filtering</a></li>
+        <li><a href="~/grid/column-management">Column Resizing</a></li>
+        <li><a href="~/grid/summaries-remote">Summaries</a></li>
+        <li>And more!</li>
+      </ul>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <ShortDescription>
+      igGrid は jQuery グリッドです。業務用機能、タッチ サポート、およびレスポンシブ web デザイン機能を提供します。
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      igGrid を JSON、XML、HTML テーブル、.NET コレクション、.NET DataTable などのデータ ソースにバインドできます。
+      igGrid は、KnockoutJS、History.js、JsRender、および Bootstrap などの人気のあるオープン ソース ライブラリと操作します。
+      以下の業務用機能を提供します:
+      <ul>
+        <li><a href="~/grid/basic-editing">編集</a></li>
+        <li><a href="~/grid/simple-filtering">フィルタリング</a></li>
+        <li><a href="~/grid/column-management">列サイズの変更</a></li>
+        <li><a href="~/grid/summaries-remote">集計</a></li>
+        <li>その他の機能</li>
+      </ul>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Editing</Title>
+    <Description>This samples demonstrates how to set up the combo with various editing options.</Description>
+<ShortDescription>This samples demonstrates how to set up the combo with various editing options.</ShortDescription>
+    <HelpTopics>
+        <HelpTopic Title="Configuring Auto-Suggest" TopicName="igcombo-configure-auto-suggest" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>編集</Title>
+    <Description>igCombo コントロールは編集可能で、コンボ ボックスまたはオートコンプリート テキスト ボックスとして使用できます。ドロップダウン ボタンの表示状態を変更して、igCombo を読み取り専用として設定できます。</Description>
+<ShortDescription>igCombo コントロールは編集可能で、コンボ ボックスまたはオートコンプリート テキスト ボックスとして使用できます。ドロップダウン ボタンの表示状態を変更して、igCombo を読み取り専用として設定できます。</ShortDescription>
+    <HelpTopics>
+        <HelpTopic Title="自動補完の構成" TopicName="igcombo-configure-auto-suggest" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/editing.html</OSSSampleUrl>
+  <Tags>Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="" LinkUrl="ui.igcombo#options:allowCustomValue" />
+    <ApiLink Text="" LinkUrl="ui.igcombo#options:mode" />
+    <ApiLink Text="" LinkUrl="ui.igcombo#options:showDropDownButton" />
+    <ApiLink Text="" LinkUrl="ui.igcombo#options:enableClearButton" />
+    <ApiLink Text="" LinkUrl="ui.igcombo#options:showDropDownButton" />
+  </ApiLinks>
+</Sample>

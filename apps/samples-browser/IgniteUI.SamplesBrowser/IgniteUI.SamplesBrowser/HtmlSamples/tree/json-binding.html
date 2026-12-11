@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <ul id="tree"></ul>
+
+    <script>
+
+        $(function () {
+
+            var data = [
+                {
+                    "ID": 1, "RegionName": "$$(Data_NorthAmerica)", "Countries":
+                    [
+                        { "ID": 1, "CountryName": "$$(Data_UnitedStates)" },
+                        { "ID": 2, "CountryName": "$$(Data_Canada)" },
+                        { "ID": 3, "CountryName": "$$(Data_Mexico)" }
+                    ]
+                },
+                {
+                    "ID": 2, "RegionName": "$$(Data_SouthAmerica)", "Countries":
+                    [
+                        { "ID": 4, "CountryName": "$$(Data_Brazil)" },
+                        { "ID": 5, "CountryName": "$$(Data_Uruguay)" }
+                    ]
+                },
+                {
+                    "ID": 3, "RegionName": "$$(Data_Europe)", "Countries":
+                    [
+                        { "ID": 6, "CountryName": "$$(Data_UnitedKingdom)" },
+                        { "ID": 7, "CountryName": "$$(Data_Germany)" },
+                        { "ID": 8, "CountryName": "$$(Data_Bulgaria)" }
+                    ]
+                }
+            ];
+
+            $("#tree").igTree({
+                dataSource: data, //JSON Array defined above
+                bindings: {
+                    textKey: "RegionName",
+                    valueKey: "ID",
+                    childDataProperty: "Countries",
+                    bindings: {
+                        textKey: "CountryName",
+                        valueKey: "ID"
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

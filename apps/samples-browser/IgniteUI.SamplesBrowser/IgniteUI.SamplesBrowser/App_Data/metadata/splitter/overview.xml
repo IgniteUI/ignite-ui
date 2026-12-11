@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">splitter/nested-splitters</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>
+      <![CDATA[
+      The widget provides rich interactions to end users including the abilities to 
+      <a href="~/splitter/basic-horizontal-splitter">expand/collapse</a> panels and <a href="~/splitter/basic-vertical-splitter">resize panels via the split bar</a>.
+    ]]>
+    </Description>
+    <ShortDescription>
+      The igSplitter is a widget based on jQuery UI that manages layout in two panels with a split bar
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>
+      <![CDATA[
+      ウィジェットは、分割バーを使用したパネルの<a href="~/splitter/basic-horizontal-splitter">展開/縮小</a>、<a href="~/splitter/basic-vertical-splitter">パネルのサイズ変更</a>など、リッチなインタラクションをエンドユーザーに提供します。
+    ]]>
+    </Description>
+    <ShortDescription>
+      igSplitter は、分割バーで 2 つのパネルのレイアウトを管理する jQuery UI ベースのウィジェットです。
+    </ShortDescription>
+  </LocalizedContent>
+</Sample>

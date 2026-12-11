@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>Infragistics.Web.Mvc.5$lang$</id>
+    <title>Ignite UI$lang$ MVC 5 Wrappers $ConfigName$</title>
+    <version>17.2.1</version>
+    <authors>Infragistics</authors>
+    <owners>Infragistics, Inc.</owners>    
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Ignite UI MVC 5 Wrappers</description>
+    <dependencies>
+        <dependency id="IgniteUI$lang$" version="$igniteuiVersion$" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="$bin$\Infragistics.Web.Mvc.dll" target="lib" /> 
+    <file src="$bin$\Infragistics.Web.Mvc.xml" target="lib" /> 
+    <file src="$bin$\ja\Infragistics.Web.Mvc.resources.dll" target="lib\ja" />
+    <file src="..\ignite-ui-api\MVC\JP\MVC5\Infragistics.Web.Mvc.xml" target="lib\ja" />
+  </files>
+</package>

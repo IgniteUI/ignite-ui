@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>JSON Binding</Title>
+    <Description>This sample demonstrates how to bind the igTreeGrid to a flat data source.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>JSON のバインド</Title>
+    <Description>このサンプルでは、igTreeGrid をフラット データ ソースにバインドする方法を紹介します。</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Binding,JSON</Tags>
+  <ApiLinks>
+    <ApiLink Text="childDataKey" LinkUrl="ui.igtreegrid#options:childDataKey" />
+    <ApiLink Text="primaryKey" LinkUrl="ui.igtreegrid#options:primaryKey" />
+    <ApiLink Text="foreignKey" LinkUrl="ui.igtreegrid#options:foreignKey" />
+    <ApiLink Text="renderExpansionIndicatorColumn" LinkUrl="ui.igtreegrid#options:renderExpansionIndicatorColumn" />
+    <ApiLink Text="initialExpandDepth" LinkUrl="ui.igtreegrid#options:initialExpandDepth" />
+  </ApiLinks>
+</Sample>
+

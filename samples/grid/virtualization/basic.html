@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Basic example </title>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	<link type="text/css" href="../../shared/samples.css" rel="stylesheet" />
+	<script type="text/javascript">
+	
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igGrid',
+			ready: function () {
+		
+			$("#grid1").igGrid({
+				virtualization: true,
+				autoGenerateColumns: false,
+				columns: [
+					{headerText:"Country Code", key:"Code", width: "100px" , dataType:"string"},
+					{headerText:"Country Name", key:"Name", width: "80px" , dataType:"string"},
+					{headerText:"Continent", key:"Continent", width: "150px", dataType:"string" },
+					{headerText:"Region", key:"Region", width: "100px", dataType:"string" },
+					{headerText:"Head of State", key:"HeadOfState", width: "100px", dataType:"string" },
+					{headerText:"GNP", key:"GNP", width: "100px", dataType:"number" },
+					{headerText:"Population", key:"Population", width: "100px", dataType:"number" },
+					{headerText:"LifeExpectancy", key:"LifeExpectancy", width: "100px", dataType:"number" },
+				],
+				dataSource: '/api/world/countries',
+				responseDataKey: 'records',
+				//width: '500px',
+				height:'400px'
+			});
+		
+			//var gridInstance =  $("#grid2").igGrid({
+			$("#grid2").igGrid({
+				virtualization: true,
+				autoGenerateColumns: false,
+				columns: [
+					{headerText:"Country Code", key:"Code", width: "100px" , dataType:"string"},
+					{headerText:"Country Name", key:"Name", width: "80px" , dataType:"string"},
+					{headerText:"Continent", key:"Continent", width: "150px", dataType:"string" },
+					{headerText:"Region", key:"Region", width: "100px", dataType:"string" },
+					{headerText:"Head of State", key:"HeadOfState", width: "100px", dataType:"string" },
+					{headerText:"GNP", key:"GNP", width: "100px", dataType:"number" },
+					{headerText:"Population", key:"Population", width: "100px", dataType:"number" },
+					{headerText:"LifeExpectancy", key:"LifeExpectancy", width: "100px", dataType:"number" },
+				],
+				dataSource: '/api/world/countries',
+				responseDataKey: 'records',
+				height:'300px',
+				//width:'500px'
+			});
+
+			//$(gridInstance).data('igGrid').test();
+		}
+	});
+	</script>
+</head>
+<body>
+<table id="grid1"></table>
+<table id="grid2"></table>
+
+</body>
+</html>
+

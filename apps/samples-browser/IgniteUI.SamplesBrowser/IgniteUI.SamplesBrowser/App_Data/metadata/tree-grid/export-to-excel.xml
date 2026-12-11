@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Excel Exporting</Title>
+    <ShortDescription>This sample demonstrates how to export the igTreeGrid to Excel as a flat data source and as a hierarchical data source.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter Overview" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel エクスポート</Title>
+    <ShortDescription>このサンプルでは、igTreeGrid をフラット データ ソースおよび階層データ ソースとして Excel にエクスポートする方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter の概要" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Exporting</Tags>
+  <ApiLinks>
+    <ApiLink Text="igGridExcelExporter" LinkUrl="ig.gridexcelexporter_tg" />
+  </ApiLinks>
+</Sample>

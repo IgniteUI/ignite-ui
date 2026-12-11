@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Tests of the MVC 5 wrapper (Infragistics.Web.Mvc5.csproj): the markup and scripts the renderers produce and the
+    data the models answer with, against in-memory data. They run against the wrapper's build in
+    ../Infragistics.Web.Mvc/bin/mvc5, which only Visual Studio's MSBuild can produce, so build it first with
+    packages/mvc/build/build.mjs (CLAUDE.md, "Tests"), then run dotnet test on this folder.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>Infragistics.Web.Mvc.Tests</RootNamespace>
+    <AssemblyName>Infragistics.Web.Mvc5.Tests</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- xUnit1051: the tests pass no cancellation token; they are short and in-memory. -->
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <!-- The same xUnit v3 line as the ASP.NET Core wrapper's tests, which run through VSTest too. -->
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The wrapper and the ASP.NET MVC 5 assemblies it was built against, copied next to it by its build. -->
+    <Reference Include="Infragistics.Web.Mvc" HintPath="..\Infragistics.Web.Mvc\bin\mvc5\Infragistics.Web.Mvc.dll" />
+    <Reference Include="System.Web.Mvc" HintPath="..\Infragistics.Web.Mvc\bin\mvc5\System.Web.Mvc.dll" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+
+</Project>

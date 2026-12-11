@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Nested Templates</Title>
+    <Description>
+      In this sample, each feature of the Infragistics Templating Engine is used to iterate through the movies collection from the data source. An unordered list is created as an output in the last column.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how to create nested templates using the Infragistics Templating Engine.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Creating a Nested Blocks Template" TopicName="creating-nested-blocks-template"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ネスト テンプレート</Title>
+    <Description>
+      このサンプルでは、Infragistics テンプレート エンジンの各機能がデータ ソースのムービー コレクションで繰り返し使用されます。順序指定されていないリストは最後の列のアウトプットとしてリストが作成されます。
+    </Description>
+    <ShortDescription>
+      このサンプルは、Infragistics テンプレート エンジンを使用してネストされたテンプレートを作成する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="ネスト ブロック テンプレートの作成 (igTemplating)" TopicName="creating-nested-blocks-template"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Templating</Tags>
+</Sample>

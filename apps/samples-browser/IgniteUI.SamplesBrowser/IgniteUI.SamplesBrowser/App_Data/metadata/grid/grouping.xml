@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>GroupBy</Title>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates the grouping feature of igGrid control. To group columns, drag each column indicator to the Group By area at the top.
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      You can configure initial grouping on a per column basis using the columnSettings option. Each group row also can contain custom information about the group (a summary). For example, in this sample, the group row will show the number of orders placed after 8/1/1996 for each separate group.
+
+      The initialExpand option controls the expansion of the groups after a grouping. By default, the grouped column is sorted in ascending order. Change the sorting order by clicking on the grouped column indicator. To ungroup a column, click on the X icon of the grouped column indicator.
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Column Grouping Overview (igGrid)" TopicName="iggrid-groupby-overview"/>
+      <HelpTopic Title="Enabling Column Grouping (igGrid)" TopicName="iggrid-enabling-groupby"/>
+      <HelpTopic Title="Group By Dialog Overview (igGrid)" TopicName="iggrid-group-by-dialog-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>GroupBy</Title>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルでは、igGrid コントロールのグループ化機能を紹介します。列をグループ化するには、各列のインジケータを上部のグループ化領域にドラッグします。
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      columnSettings オプションを使用すると、列によって最初のグループ化を構成できます。各グループ行には、グループについてのカスタム情報 (集計) も含めることができます。たとえばこのサンプルでは、グループ行には、グループごとに 8/1/1996 の後にされた注文の数が表示されます。
+      
+      グループ化が実行した後、initialExpand オプションはグループの展開を制御します。デフォルトでグループ化された列は、昇順で並べ替えています。グループ化された列インジケータをクリックして並べ替え順序を変更します。列のグループ化を解除するには、グループ化された列のインジケーターの X アイコンをクリックします。
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid GroupBy の概要" TopicName="iggrid-groupby-overview"/>
+      <HelpTopic Title="GroupBy を有効にする igGrid" TopicName="iggrid-enabling-groupby"/>
+      <HelpTopic Title="Group By ダイアログの概要" TopicName="iggrid-group-by-dialog-overview"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grouping</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridGroupBy" LinkUrl="ui.iggridgroupby" />
+  </ApiLinks>
+</Sample>
+

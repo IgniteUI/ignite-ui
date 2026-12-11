@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+	<LocalizedContent Language="en">
+		<Name>Category Chart</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="Chart_lbl_chartType" Value="Use the combo below to change the Category Chart type." />
+      <LocalizedSampleString Key="combo_placeholder_chart_types" Value="Select Chart type" />
+      <LocalizedSampleString Key="Chart_lbl_markerType" Value="Use the combo below to change the Marker type." />
+      <LocalizedSampleString Key="combo_placeholder_marker_types" Value="Select Marker type" />
+      <LocalizedSampleString Key="XAxisOptionsLbl" Value="X-Axis Options"/>
+      <LocalizedSampleString Key="YAxisOptionsLbl" Value="Y-Axis Options"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="Major Grid Lines Visible:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="Major Grid Lines Thickness:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="Major Grid Lines Interval:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="Minor Grid Lines Visible:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="Minor Grid Lines Thickness:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="Minor Grid Lines Interval:"/>
+      <LocalizedSampleString Key="DataInfo_PopulationPerCountry" Value="Population per Country"/>
+      <LocalizedSampleString Key="DataInfo_PopulationComparison" Value="A comparison of population in 1995 and 2005"/>
+      <LocalizedSampleString Key="DataInfo_Country" Value="Country"/>
+      <LocalizedSampleString Key="DataInfo_PopulationInMln" Value="Millions of People"/>
+      <LocalizedSampleString Key="AxisTickmarkLength" Value="Tickmarks Length"/>
+      <LocalizedSampleString Key="AxisTickmarkThickness" Value="Tickmarks Thickness:"/>
+      <LocalizedSampleString Key="AxisTickmarkStroke" Value="Tickmarks Stroke:"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="Labels Visible:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="Labels Margin:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="Labels Color:"/>
+      <LocalizedSampleString Key="AxisLabelFontSize" Value="Labels Font:"/>
+      <LocalizedSampleString Key="AxisLabelAngle" Value="Labels Angle:"/>      
+      <LocalizedSampleString Key="AxisTitleVisible" Value="Title Visible:"/>
+      <LocalizedSampleString Key="AxisTitleMargin" Value="Title Margin:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="Title Color:"/>
+      <LocalizedSampleString Key="AxisTitleFontSize" Value="Title Font:"/>
+      <LocalizedSampleString Key="AxisTitleAngle" Value="Title Angle:"/>
+      <LocalizedSampleString Key="US_Energy_Information" Value="U.S. Energy Information Administration (September 2012)" />
+      <LocalizedSampleString Key="YAxisTitle" Value="Y-Axis Title" />
+      <LocalizedSampleString Key="XAxisTitle" Value="X-Axis Title" />
+      <LocalizedSampleString Key="ChartTitlePopulationComparison" Value="A comparison of population over time"/>
+      <LocalizedSampleString Key="ChartSubtitlePopulationComparison" Value="A comparison of the population of Brazil, Indonesia, United States, India and China"/>
+      <LocalizedSampleString Key="CategoryChartTooltips_Population" Value="Population"/>
+      <LocalizedSampleString Key="CategoryChartTooltips_PopulationPerCountry" Value="Population per Country"/>
+      <LocalizedSampleString Key="CategoryChartTooltips_PopulationProjection" Value="Five largest projected populations for 2025"/>
+      <LocalizedSampleString Key="Category_Chart_MVC_Title" Value="Financial program"/>
+      <LocalizedSampleString Key="Category_Chart_MVC_Subtitle" Value="A comparison of Budget and Spendings per departments"/>
+      <LocalizedSampleString Key="lbl_budget" Value="Budget"/>
+      <LocalizedSampleString Key="lbl_data_financial_administration" Value="Administration"/>
+      <LocalizedSampleString Key="lbl_data_financial_customersupport" Value="Customer Support"/>
+      <LocalizedSampleString Key="lbl_data_financial_development" Value="Development"/>
+      <LocalizedSampleString Key="lbl_data_financial_it" Value="IT"/>
+      <LocalizedSampleString Key="lbl_data_financial_marketing" Value="Marketing"/>
+      <LocalizedSampleString Key="lbl_data_financial_sales" Value="Sales"/>
+      <LocalizedSampleString Key="Marketing" Value="Marketing"/>
+      <LocalizedSampleString Key="None" Value="None"/>
+      <LocalizedSampleString Key="Chart_lbl_energyDataFrom" Value="Energy data from" />
+      <LocalizedSampleString Key="Data_EnergyUnits" Value="Quadrillion Btu" />
+      <LocalizedSampleString Key="Chart_subtitle_energy_production" Value="The top five Total Primary Energy producers" />
+      <LocalizedSampleString Key="Chart_title_energy_production" Value="Energy Production Per Country" />
+      <LocalizedSampleString Key="Chart_lbl_popDataFrom" Value="Population data from" />
+      <LocalizedSampleString Key="Data_PopulationUnits" Value="Millions of People" />
+      <LocalizedSampleString Key="Chart_subtitle_countries_1995_v_2005" Value="A comparison of population in 1995 and 2005" />
+      <LocalizedSampleString Key="Chart_title_countries_pop" Value="Population per Country" />
+      <LocalizedSampleString Key="SampleOptionsHeader" Value="Sample Options" />
+      <LocalizedSampleString Key="WeatherData_ChartTitle" Value="Weather Data" />
+      <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(High, Low)" />
+      <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="Day in Study" />
+      <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="Temperature" />
+      <LocalizedSampleString Key="WeatherData_Callout_Hot" Value="HOTTEST" />
+      <LocalizedSampleString Key="WeatherData_Callout_Cold" Value="COLDEST" />
+      <LocalizedSampleString Key="WeatherData_Callout_Spring" Value="SPRING" />
+      <LocalizedSampleString Key="WeatherData_Callout_Summer" Value="SUMMER" />
+      <LocalizedSampleString Key="WeatherData_Callout_Fall" Value="FALL" />
+      <LocalizedSampleString Key="WeatherData_Callout_Winter" Value="WiNTER" />
+    </SampleStrings>
+		<Description></Description>
+    <ShortDescription></ShortDescription>
+		<PageKeywords>igCategoryChart</PageKeywords>
+		<SampleGroups>
+			<SampleGroup ID="1">Data Visualization</SampleGroup>
+		</SampleGroups>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Name>カテゴリ チャート</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="Chart_lbl_chartType" Value="以下のコンボを使用してカテゴリ チャート タイプを変更します。" />
+      <LocalizedSampleString Key="combo_placeholder_chart_types" Value="チャート タイプの選択" />
+      <LocalizedSampleString Key="Chart_lbl_markerType" Value="以下のコンボを使用してチャートのマーカー タイプを変更します。" />
+      <LocalizedSampleString Key="combo_placeholder_marker_types" Value="マーカー タイプの選択" />
+      <LocalizedSampleString Key="XAxisOptionsLbl" Value="X 軸オプション"/>
+      <LocalizedSampleString Key="YAxisOptionsLbl" Value="Y 軸オプション"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesVisible" Value="主グリッド線の表示:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesThickness" Value="主グリッド線の太さ:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesVisible" Value="副グリッド線の表示:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesThickness" Value="副グリッド線の太さ:"/>
+      <LocalizedSampleString Key="AxisMinorGridlinesInterval" Value="補助目盛り間隔:"/>
+      <LocalizedSampleString Key="AxisMajorGridlinesInterval" Value="主グリッド線の間隔:"/>
+      <LocalizedSampleString Key="DataInfo_PopulationPerCountry" Value="国別人口"/>
+      <LocalizedSampleString Key="DataInfo_PopulationComparison" Value="1995 年と 2005 年の人口比較"/>
+      <LocalizedSampleString Key="DataInfo_Country" Value="国"/>
+      <LocalizedSampleString Key="DataInfo_PopulationInMln" Value="人口 (百万)"/>
+      <LocalizedSampleString Key="AxisTickmarkLength" Value="長さ:"/>
+      <LocalizedSampleString Key="AxisTickmarkThickness" Value="太さ:"/>
+      <LocalizedSampleString Key="AxisTickmarkStroke" Value="ストローク:"/>
+      <LocalizedSampleString Key="AxisLabelVisible" Value="X 軸ラベルの表示:"/>
+      <LocalizedSampleString Key="AxisLabelMargin" Value="ラベル マージン:"/>
+      <LocalizedSampleString Key="AxisLabelTextColor" Value="ラベルの色:"/>
+      <LocalizedSampleString Key="AxisLabelFontSize" Value="ラベルのフォント:"/>
+      <LocalizedSampleString Key="AxisLabelAngle" Value="ラベルの角度:"/>  
+      <LocalizedSampleString Key="AxisTitleVisible" Value="タイトルの表示:"/>
+      <LocalizedSampleString Key="AxisTitleMargin" Value="タイトルのマージン:"/>
+      <LocalizedSampleString Key="AxisTitleTextColor" Value="タイトルの色:"/>
+      <LocalizedSampleString Key="AxisTitleFontSize" Value="タイトルのフォント:"/>
+      <LocalizedSampleString Key="AxisTitleAngle" Value="タイトルの角度:"/>
+      <LocalizedSampleString Key="US_Energy_Information" Value="米国エネルギー情報局 (2012 年 9 月)" />
+      <LocalizedSampleString Key="YAxisTitle" Value="Y 軸タイトル" />
+      <LocalizedSampleString Key="XAxisTitle" Value="X 軸タイトル" />
+      <LocalizedSampleString Key="ChartTitlePopulationComparison" Value="人口の比較 (年)"/>
+      <LocalizedSampleString Key="ChartSubtitlePopulationComparison" Value="ブラジル、インドネシア、米国、インド、中国の人口の比較"/>
+      <LocalizedSampleString Key="CategoryChartTooltips_Population" Value="人口"/>
+      <LocalizedSampleString Key="CategoryChartTooltips_PopulationPerCountry" Value="国別人口"/>
+      <LocalizedSampleString Key="CategoryChartTooltips_PopulationProjection" Value="2025 年推計人口トップ 5"/>
+      <LocalizedSampleString Key="Category_Chart_MVC_Title" Value="業務プログラム"/>
+      <LocalizedSampleString Key="Category_Chart_MVC_Subtitle" Value="部署ごとの予算および支出の比較"/>
+      <LocalizedSampleString Key="lbl_budget" Value="予算"/>
+      <LocalizedSampleString Key="lbl_data_financial_administration" Value="管理"/>
+      <LocalizedSampleString Key="lbl_data_financial_customersupport" Value="カスタマー サポート"/>
+      <LocalizedSampleString Key="lbl_data_financial_development" Value="開発"/>
+      <LocalizedSampleString Key="lbl_data_financial_it" Value="IT"/>
+      <LocalizedSampleString Key="lbl_data_financial_marketing" Value="マーケティング"/>
+      <LocalizedSampleString Key="lbl_data_financial_sales" Value="セールス"/>
+      <LocalizedSampleString Key="Marketing" Value="マーケティング"/>
+      <LocalizedSampleString Key="None" Value="なし"/>
+      <LocalizedSampleString Key="Chart_lbl_energyDataFrom" Value="エネルギーのデータ ソース" />
+      <LocalizedSampleString Key="Data_EnergyUnits" Value="生産されたエネルギー (BTU 40 億単位)" />
+      <LocalizedSampleString Key="Chart_subtitle_energy_production" Value="総一次エネルギー生産国トップ 5 " />
+      <LocalizedSampleString Key="Chart_title_energy_production" Value="国別エネルギー生産量" />
+      <LocalizedSampleString Key="Chart_lbl_popDataFrom" Value="人口のデータ ソース" />
+      <LocalizedSampleString Key="Data_PopulationUnits" Value="人口 (百万人単位)" />
+      <LocalizedSampleString Key="Chart_subtitle_countries_1995_v_2005" Value="1995 年と 2005 年の人口の比較" />
+      <LocalizedSampleString Key="Chart_title_countries_pop" Value="国別人口" />
+      <LocalizedSampleString Key="SampleOptionsHeader" Value="サンプル オプション" />
+      <LocalizedSampleString Key="WeatherData_ChartTitle" Value="天気のデータ" />
+      <LocalizedSampleString Key="WeatherData_ChartSubtitle" Value="(高, 低)" />
+      <LocalizedSampleString Key="WeatherData_XAxisTitle" Value="日付" />
+      <LocalizedSampleString Key="WeatherData_YAxisTitle" Value="気温" />
+      <LocalizedSampleString Key="WeatherData_Callout_Hot" Value="最高温度" />
+      <LocalizedSampleString Key="WeatherData_Callout_Cold" Value="最低温度" />
+      <LocalizedSampleString Key="WeatherData_Callout_Spring" Value="春" />
+      <LocalizedSampleString Key="WeatherData_Callout_Summer" Value="夏" />
+      <LocalizedSampleString Key="WeatherData_Callout_Fall" Value="秋" />
+      <LocalizedSampleString Key="WeatherData_Callout_Winter" Value="冬" />
+    </SampleStrings>
+		<Description></Description>
+		<PageKeywords>igCategoryChart</PageKeywords>
+		<SampleGroups>
+			<SampleGroup ID="1">データ可視化</SampleGroup>
+		</SampleGroups>
+	</LocalizedContent>
+	<ClientApiUrl>ui.igcategorychart</ClientApiUrl>
+	<HelpPageName>igcategorychart-landingpage</HelpPageName>
+	<ForumNumber>592</ForumNumber>
+	<IconImage>jquery-bar-chart-logo.png</IconImage>
+	<ClientRuntime>jQueryUI</ClientRuntime>
+	<IsFeatureComponent>True</IsFeatureComponent>
+	<TOC>
+    <!--NOTE the overview page is auto-inserted by SB:
+    <Sample>overview</Sample>-->
+    <Sample>axis-intervals</Sample>
+    <Sample>axis-labels</Sample>
+    <Sample>axis-tickmarks</Sample>
+    <Sample>axis-titles</Sample>
+    <Sample>databinding</Sample>
+	<Sample>data-legend</Sample>
+    <Sample>chart-types</Sample> 
+    <Sample>callout-layer</Sample> 
+    <Sample>category-highlight-layer</Sample> 
+    <Sample>category-tooltip-layer</Sample> 
+    <Sample>crosshairs-layer</Sample>	
+    <Sample>final-value-layer</Sample> 
+    <Sample>item-hightlight-layer</Sample> 	
+    <Sample>item-tooltip-layer</Sample> 
+    <Sample>marker-types</Sample> 
+    <Sample>titles</Sample>
+    <Sample>tooltips</Sample>
+	<Sample>data-tooltip</Sample>
+ 	</TOC>
+</Component>

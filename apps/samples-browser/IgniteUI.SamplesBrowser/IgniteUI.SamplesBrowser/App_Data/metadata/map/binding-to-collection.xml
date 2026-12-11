@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Collection Binding</Title>
+    <Description>This sample demonstrates how to create maps and visualize a geographic symbol series with binding to a server side collection of geographic locations.</Description>
+<ShortDescription>This sample demonstrates how to create maps and visualize a geographic symbol series with binding to a server side collection of geographic locations.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Adding Map" TopicName="adding-igmap" />
+      <HelpTopic Title="Data Binding" TopicName="data-binding-igmap" />
+      <HelpTopic Title="Configuring" TopicName="configuring-igmap" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>コレクションのバインド</Title>
+    <Description>このサンプルでは、マップを作成し、サーバー側の地理位置のコレクションへのバインドを使用して地理記号シリーズを可視化する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、マップを作成し、サーバー側の地理位置のコレクションへのバインドを使用して地理記号シリーズを可視化する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="マップの追加" TopicName="adding-igmap" />
+      <HelpTopic Title="データ バインディング" TopicName="data-binding-igmap" />
+      <HelpTopic Title="構成" TopicName="configuring-igmap" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Binding,ASP.NET MVC</Tags>
+</Sample>

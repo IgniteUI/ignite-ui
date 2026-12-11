@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>API and Events</Title>
+    <Description>This sample demonstrates how to handle events in the Dialog Window control and API usage.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Event Reference" TopicName="igdialog-event-reference" />
+      <HelpTopic Title="Method Reference" TopicName="igdialog-method-reference" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>API およびイベント</Title>
+    <Description>このサンプルでは、ダイアログ ウィンドウ コントロールのイベントを処理および API を使用する方法を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="イベント リファレンス" TopicName="igdialog-event-reference" />
+      <HelpTopic Title="メソッド リファレンス" TopicName="igdialog-method-reference" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/dialog-window/api-and-events.html</OSSSampleUrl>
+  <TOC>
+    <Sample>api-and-events</Sample>
+  </TOC>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>API</Tags>
+  <ApiLinks>
+    <ApiLink Text="destroy" LinkUrl="ui.igDialog#methods:destroy" />
+    <ApiLink Text="open" LinkUrl="ui.igDialog#methods:open" />
+    <ApiLink Text="close" LinkUrl="ui.igDialog#methods:close" />
+    <ApiLink Text="minimize" LinkUrl="ui.igDialog#methods:minimize" />
+    <ApiLink Text="maximize" LinkUrl="ui.igDialog#methods:maximize" />
+    <ApiLink Text="pin" LinkUrl="ui.igDialog#methods:pin" />
+    <ApiLink Text="unpin" LinkUrl="ui.igDialog#methods:unpin" />
+    <ApiLink Text="position" LinkUrl="ui.igDialog#options:position" />
+    <ApiLink Text="stateChanging" LinkUrl="ui.igDialog#events:stateChanging" />
+    <ApiLink Text="stateChanged" LinkUrl="ui.igDialog#events:stateChanged" />
+    <ApiLink Text="animationEnded" LinkUrl="ui.igDialog#events:animationEnded" />
+    <ApiLink Text="focus" LinkUrl="ui.igDialog#events:focus" />
+    <ApiLink Text="blur" LinkUrl="ui.igDialog#events:blur" />
+  </ApiLinks>
+</Sample>

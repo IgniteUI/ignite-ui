@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Toolbars and Buttons</Title>
+    <Description>This implementation features a custom toolbar where you can add a signature to the message.</Description>
+    <ShortDescription>This sample demonstrates how the igHtmlEditor control works as an email client. </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Toolbars and Buttons" TopicName="ightmleditor-configuring-toolbars-and-buttons"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ツールバーとボタン</Title>
+    <Description>署名をメッセージに追加するカスタム ツールバーがあります。</Description>
+<ShortDescription>このサンプルでは、igHtmlEditor コントロールを電子メール クライアントとして実装します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="ツールバーおよびボタンの構成" TopicName="ightmleditor-configuring-toolbars-and-buttons"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/html-editor/custom-toolbars-and-buttons.html</OSSSampleUrl>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Layouts,Extending</Tags>
+  <ApiLinks>
+    <ApiLink Text="customToolbars" LinkUrl="ui.igHtmlEditor#options:customToolbars" />
+  </ApiLinks>
+</Sample>
+

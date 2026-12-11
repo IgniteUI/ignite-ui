@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+	<LocalizedContent Language="en">
+		<Title>Financial Chart</Title>
+		<Description>Additional controls enable resizing of the zoom window to a specific period of time and show popovers with date information for the left and right borders.</Description>
+		<ShortDescription>TThis sample demonstrates the basic zoombar functionality along an igDataChart with financial series.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igZoombar" TopicName="adding-igzoombar"/>
+      <HelpTopic Title="Configuring igZoombar" TopicName="configuring-igzoombar"/>
+    </HelpTopics>
+	</LocalizedContent>
+	<LocalizedContent Language="ja">
+		<Title>財務チャート</Title>
+		<Description>
+      追加のコントロールは、ズーム ウィンドウを時間の指定した範囲にサイズ変更し、日付情報を含むポップオーバーを表示します。
+    </Description>
+		<ShortDescription>
+      このサンプルでは、igDataChart の財務シリーズで基本ズームバー機能を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igZoombar の追加" TopicName="adding-igzoombar"/>
+      <HelpTopic Title="igZoombar の構成" TopicName="configuring-igzoombar"/>
+    </HelpTopics>
+	</LocalizedContent>
+	<ServerRuntime>File</ServerRuntime>
+	<Status></Status>
+  <IsOSS>True</IsOSS>
+	<MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="target" LinkUrl="ui.igzoombar#options:target" />
+    <ApiLink Text="zoomWindowMinWidth" LinkUrl="ui.igzoombar#options:zoomWindowMinWidth" />
+    <ApiLink Text="windowResized" LinkUrl="ui.igzoombar#events:windowResized" />
+  </ApiLinks>
+</Sample>

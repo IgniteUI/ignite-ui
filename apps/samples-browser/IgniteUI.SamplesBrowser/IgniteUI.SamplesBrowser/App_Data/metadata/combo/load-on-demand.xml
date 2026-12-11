@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Load on Demand</Title>
+    <Description>Type a value in the combo to further filter items. Then, scroll to choose the specific item to select.</Description>
+    <ShortDescription>This sample demonstrates how to use the combo box load-on-demand and paging functionality using a remote OData data source. </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Load-on-Demand" TopicName="igcombo-load-on-demand" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ロードオンデマンド</Title>
+    <Description>項目をフィルターするには、コンボに値を入力します。選択する特定の項目を選択するためにスクロールします。</Description>
+    <ShortDescription>このサンプルでは、OData データ ソースを使用して、コンボ ボックスのロードオンデマンド機能とページング機能を使用する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="ロードオンデマンドの構成" TopicName="igcombo-load-on-demand" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Remote</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/load-on-demand.html</OSSSampleUrl>
+  <Tags>Lazy Loading</Tags>
+  <ApiLinks>
+    <ApiLink Text="loadOnDemandSettings" LinkUrl="ui.igcombo#options:loadOnDemandSettings" />
+  </ApiLinks>
+</Sample>
+

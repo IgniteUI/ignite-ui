@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Visual Settings</Title>
+    <Description></Description>
+<ShortDescription>This sample demonstrates how to change the look and feel of the igSparkline control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igsparkline-overview" />
+      <HelpTopic Title="Visual Elements" TopicName="igsparkline-visual-elements" />
+      <HelpTopic Title="Configuring" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>視覚設定</Title>
+    <Description></Description>
+<ShortDescription>このサンプルでは、igSparkline コントロールのルック アンド フィールを変更する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igsparkline-overview" />
+      <HelpTopic Title="視覚要素" TopicName="igsparkline-visual-elements" />
+      <HelpTopic Title="構成" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Styling</Tags>
+  <ApiLinks>
+    <ApiLink Text="brush" LinkUrl="ui.igsparkline#options:brush" />
+    <ApiLink Text="trendLineBrush" LinkUrl="ui.igsparkline#options:trendLineBrush" />
+    <ApiLink Text="trendLineThickness" LinkUrl="ui.igsparkline#options:trendLineThickness" />
+    <ApiLink Text="markerVisibility" LinkUrl="ui.igsparkline#options:markerVisibility" />
+    <ApiLink Text="markerBrush" LinkUrl="ui.igsparkline#options:markerBrush" />
+    <ApiLink Text="markerSize" LinkUrl="ui.igsparkline#options:markerSize" />
+    <ApiLink Text="negativeBrush" LinkUrl="ui.igsparkline#options:negativeBrush" />
+    <ApiLink Text="negativeMarkerVisibility" LinkUrl="ui.igsparkline#options:negativeMarkerVisibility" />
+  </ApiLinks>
+</Sample>

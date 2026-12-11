@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Cell Merging</Title>
+    <ShortDescription>
+      <![CDATA[
+        This sample demonstrates the Cell Merging feature of the igHierarchicalGrid in combination with the Sorting feature. Cells are merged on initial load for both root and child layouts.
+        ]]>
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Feature Inheritance (igHierarchicalGrid)" TopicName="ighierarchicalgrid-feature-inheritance"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>セルの結合</Title>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルは、igHierarchicalGrid のセル結合機能と並べ替え機能について紹介します。ルートおよび子レイアウトでセルが初期ロードで結合されます。
+      ]]>
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igHierarchicalGrid 機能の継承" TopicName="ighierarchicalgrid-feature-inheritance"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Cell Merging</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridCellMerging" LinkUrl="ui.iggridcellmerging_hg" />
+  </ApiLinks>
+</Sample>

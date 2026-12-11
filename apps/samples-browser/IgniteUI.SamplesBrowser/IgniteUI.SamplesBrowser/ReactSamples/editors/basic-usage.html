@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- ReactJS library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <!-- Ignite UI for jQuery ReactJS Files -->
+    <script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+
+    <style>
+        #app {
+          width: 100%;
+          min-width: 400px;
+        }
+
+        #app .ui-igedit{
+          margin: 5px;
+        }
+        p.inline
+        {
+          display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <script type="text/babel">
+        var App = React.createClass({
+            getInitialState: function () {
+                return {
+                    total: "",
+                    price: {
+                        value: "79",
+                        minValue: 0,
+                        currencySymbol: "€"
+                    },
+                    amount: {
+                        value: 10,
+                        minValue: 1
+                    },
+                    discount: {
+                        value: "0.08"
+                    }
+                }
+            },
+            units: "metric",
+            componentDidMount: function() {
+                this.calculateTotalPrice();
+            },
+            calculateTotalPrice: function() {
+                var pricePerUnit = this.state.price.value;
+                var unitsAmount = this.state.amount.value;
+                pricePerUnit -= pricePerUnit * this.state.discount.value;
+                var totalPrice = pricePerUnit * unitsAmount;
+
+                this.setState({ total: Math.round10(totalPrice, -2) });
+            },
+            createNewOrder: function() {
+                $("#successMessage").text("$$(Order_Created)");
+                $("#successMessage").stop(true, true).fadeIn(200).fadeOut(3000);
+            },
+            calculateNewPrice: function (oldPrice) {
+                var newPrice;
+                if (this.units == "metric") {
+                    newPrice = oldPrice * 0.8;
+                    return newPrice;
+                }
+                else {
+                    newPrice = oldPrice * 1.25;
+                    return newPrice;
+                }
+            },
+            calculateNewAmount: function (oldAmount) {
+                var newAmount;
+                if (this.units == "metric") {
+                    newAmount = oldAmount * 0.77;
+                    return newAmount;
+                }
+                else {
+                    newAmount = oldAmount * 1.30;
+                    return newAmount;
+                }
+            },
+            /* events */
+            valueChangedHandler: function (ev, ui) {
+                var state = this.state[ui.owner.id];
+                state.value = ui.newValue;
+                this.setState({ state });
+                this.calculateTotalPrice();
+            },
+            deliveryChanged: function (ev, ui) {
+                var total = this.state.total;
+
+                if (ui.newValue) {
+                    total = total - 20;
+                } else {
+                    total = total + 20;
+                }
+                this.setState({ total: total });
+            },
+            radioChange: function (e) {
+                var price = this.state.price,
+                    amount = this.state.amount;
+
+                this.units = e.currentTarget.value;
+
+                if (this.units == "metric") {
+                    //Change the currency symbol to Euros
+                    price.currencySymbol = "€";
+                }
+                else {
+                    //Change the currency symbol to Dollar
+                    price.currencySymbol = "$";
+            
+                }
+                //Calculate the price in Euros/Dollars
+                price.value = this.calculateNewPrice(price.value).toString();
+
+                //Update igNumericEditor
+                //Update the amount in cubic meter/yard
+                amount.value = this.calculateNewAmount(amount.value);
+
+                //Update Total price
+                this.setState({ price, amount });
+                this.calculateTotalPrice();
+            },
+            render: function () {
+                return (<div>
+                    <p className="inline">$$(Measurement_Units)</p>
+                    <input type="radio" name="radioMeasurement" value="metric"
+                        onChange={this.radioChange} defaultChecked={true}/>
+                    <label htmlFor="radioM">$$(metric)</label>
+                    <input type="radio" name="radioMeasurement" value="imperial"
+                        onChange={this.radioChange} />
+                    <label htmlFor="radioI">$$(imperial)</label>
+                <div>
+                </div>
+                    <IgTextEditor id="clientName" placeHolder="$$(Company_Name)" />
+                    <IgTextEditor id="clientMail" placeHolder="someone@example.com" />
+                    <IgTextEditor id="deliveryAddress" placeHolder="$$(Street_Address)" />
+                    <IgDateEditor id="deliveryDate" placeHolder="$$(Date_Placeholder)" />
+                    <div>
+                        <IgCheckboxEditor id="freeDelivery"
+                            size="small" valueChanged={this.deliveryChanged}/>
+                        <label>$$(Free_Delivery)</label>
+                    </div>
+                    <IgCurrencyEditor id="price" 
+                        value={this.state.price.value}
+                        valueChanged={this.valueChangedHandler}
+                        minValue={this.state.price.minValue}
+                        currencySymbol={this.state.price.currencySymbol} />
+                    <IgNumericEditor id="amount" dataMode="int"
+                        value={this.state.amount.value}
+                        minValue={this.state.amount.minValue}
+                        valueChanged={this.valueChangedHandler} />
+                    <IgPercentEditor id="discount"
+                        value={this.state.discount.value} minValue={0}
+                        valueChanged={this.valueChangedHandler} />
+                    <div id="priceContainer">
+                        <div id="submitPurchase">
+                            <p id="total">$$(Total) {this.state.total} </p>
+                            <input type="submit" id="createOrder"
+                                value="$$(Create_Order)"onClick={this.createNewOrder} />
+
+                            <div id="successMessageDiv">
+                                <p id="successMessage"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                )
+            }
+        });
+
+        ReactDOM.render(
+            <App />,
+            document.getElementById("app")
+        );
+        </script>
+    </div>
+</body>
+</html>

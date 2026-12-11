@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Orientation</Title>
+    <Description>This sample demonstrates how to change the orientation of the igBulletGraph and how to invert the scale.</Description>
+<ShortDescription>This sample demonstrates how to change the orientation of the igBulletGraph and how to invert the scale.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Orientation and Direction (igBulletGraph)" TopicName="igbulletgraph-configuring-the-orientation-and-direction"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>方向</Title>
+    <Description>このサンプルでは、igBulletGraph コントロールの方向を変更し、スケールを反転する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、igBulletGraph コントロールの方向を変更し、スケールを反転する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="向きと方向の構成 (igBulletGraph)" TopicName="igbulletgraph-configuring-the-orientation-and-direction"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="orientation" LinkUrl="ui.igbulletgraph#options:orientation" />
+    <ApiLink Text="isScaleInverted" LinkUrl="ui.igbulletgraph#options:isScaleInverted" />
+  </ApiLinks>
+</Sample>

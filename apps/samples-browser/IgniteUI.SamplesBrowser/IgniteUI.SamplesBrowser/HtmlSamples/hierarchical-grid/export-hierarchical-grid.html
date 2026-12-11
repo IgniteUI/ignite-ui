@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>Export igHierarchicalGrid</title>
+        <style>
+            .selectionOptions
+            {
+                margin-bottom: 10px;   
+            }
+        </style>
+
+        <!-- Ignite UI for jQuery Required Combined CSS Files -->
+        <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+        <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+        <!--Required scripts-->
+        <script src="../../js/modernizr.min.js"></script>
+        <script src="../../js/jquery.min.js"></script>
+        <script src="../../js/jquery-ui.min.js"></script>
+
+        <!-- External files for exporting -->
+        <script src="../../js/external/FileSaver.js"></script>
+        <script src="../../js/external/Blob.js"></script>
+
+        <script type="text/javascript" src="../../igniteui/js/infragistics.core.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/infragistics.lob.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_core.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_collections.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_text.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_io.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_ui.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.documents.core_core.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_collectionsextended.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.excel_core.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_threading.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_web.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.xml.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.documents.core_openxml.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.excel_serialization_openxml.js"></script>
+        <script type="text/javascript" src="../../igniteui/js/modules/infragistics.gridexcelexporter.js"></script>
+        
+        <!--Sample JSON Data-->
+        <script src="../../data-files/northwind.js"></script>
+    </head>
+    <body>
+        <div class="selectionOptions" >
+            $$(Data_Export_Mode):&nbsp
+            <select id="dataExportMode">
+                <option value="allRows">$$(All_Rows)</option>
+                <option value="expandedRows">$$(Expanded_Rows)</option>
+            </select>
+        </div>
+        <table id="hierarchicalGrid"></table><br />
+        <input type="button" id="exportButton" class="button-style" value="$$(Export_Excel_Button)"/>
+        <script>
+        $(function() {
+
+            $("#hierarchicalGrid").igHierarchicalGrid({
+                width: "100%",
+                autoCommit: true,
+                autoGenerateColumns: false,
+                dataSource: northwind,
+                responseDataKey: "results",
+                dataSourceType: "json",
+                autofitLastColumn: false,
+                columns: [
+                   { key: "EmployeeID", headerText: "Employee ID", dataType: "number", hidden: true },
+                   { key: "LastName", headerText: "First Name", dataType: "string", width: "10%" },
+                   { key: "FirstName", headerText: "Last Name", dataType: "string", width: "10%" },
+                   { key: "Title", headerText: "Title", dataType: "string", width: "25%" },
+                   { key: "Address", headerText: "Address", dataType: "string", width: "20%" },
+                   { key: "City", headerText: "City", dataType: "string", width: "10%" },
+                   { key: "Region", headerText: "Region", dataType: "string", width: "10%" },
+                   { key: "Country", headerText: "Country", dataType: "string", width: "10%" }
+                ],
+                childrenDataProperty: "Orders",
+                autoGenerateLayouts: false,
+                columnLayouts: [
+                    {
+                        key: "Orders",
+                        autoCommit: true,
+                        autoGenerateColumns: false,
+                        autofitLastColumn: false,
+                        primaryKey: "OrderID",
+                        width: "100%",
+                        columns: [
+                            { key: "OrderID", headerText: "Order ID", dataType: "number", width: "10%", hidden: true },
+                            { key: "Freight", headerText: "Freight", dataType: "string", width: "15%" },
+                            { key: "ShipName", headerText: "Ship Name", dataType: "string", width: "20%" },
+                            { key: "ShipAddress", headerText: "Ship Address", dataType: "string", width: "25%" },
+                            { key: "ShipCity", headerText: "Ship City", dataType: "string", width: "20%" },
+                            { key: "ShipCountry", headerText: "Ship Country", dataType: "string", width: "20%" }
+                        ],
+                    }
+                ]
+            });
+
+            $("#exportButton").igButton({ labelText: "$$(Export_Excel_Button)" });
+
+            $("#exportButton").on("igbuttonclick", function () {
+                $.ig.GridExcelExporter.exportGrid($("#hierarchicalGrid"), {
+                    dataExportMode: $("#dataExportMode").val()
+                });
+            })
+        });
+        </script>
+    </body>
+</html>

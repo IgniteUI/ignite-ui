@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Percent Editor</Title>
+    <Description></Description>
+<ShortDescription>This sample shows different configurations for the percent editor.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igpercenteditor-overview" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>パーセンテージ エディター</Title>
+    <Description></Description>
+<ShortDescription>このサンプルはパーセンテージ エディターの構成を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igpercenteditor-overview" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/percent-editor.html</OSSSampleUrl>
+  <Tags>Formatting</Tags>
+  <ApiLinks>
+    <ApiLink Text="value" LinkUrl="ui.igpercenteditor#options:value" />
+    <ApiLink Text="negativePattern" LinkUrl="ui.igpercenteditor#options:negativePattern" />
+    <ApiLink Text="positivePattern" LinkUrl="ui.igpercenteditor#options:positivePattern" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,31 @@
+
+import { Component, NgModule } from '@angular/core';
+import { IgRadialGaugeComponent } from 'igniteui-angular-wrappers';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+
+@Component({
+    selector: 'my-app',
+    template: `<ig-radial-gauge widgetId="radialgauge" [(options)]="config"></ig-radial-gauge>`
+})
+export class AppComponent {
+    
+    public config = {
+        height: "500px",
+        width: "100%",
+        maximumValue: 100,
+        isNeedleDraggingEnabled: true
+    };
+}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgRadialGaugeComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);
+    

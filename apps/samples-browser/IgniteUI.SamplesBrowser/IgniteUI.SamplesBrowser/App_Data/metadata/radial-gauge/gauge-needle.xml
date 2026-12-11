@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Visual Settings</Title>
+    <Description>Displayed as a pointer, the Needle indicates a single value on a scale. The table above allows you to interact with the Radial Gauge control's Needle. </Description>
+    <ShortDescription>
+      The sample demonstrates how to use the radial gauge control’s needle.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Needles (igRadialGauge)" TopicName="igradialgauge-configuring-needles" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>視覚設定</Title>
+    <Description>ポインターとして表示される針は、スケールで単一の値を示します。以上の表でラジアル ゲージ コントロールの針を操作できます。</Description>
+    <ShortDescription>
+      このサンプルでは、ラジアル ゲージ コントロールの針を使用する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="針の構成 (igRadialGauge)" TopicName="igradialgauge-configuring-needles" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Styling</Tags>
+  <ApiLinks>
+    <ApiLink Text="value" LinkUrl="ui.igradialgauge#options:value" />
+    <ApiLink Text="needleStartExtent" LinkUrl="ui.igradialgauge#options:needleStartExtent" />
+    <ApiLink Text="needleEndExtent" LinkUrl="ui.igradialgauge#options:needleEndExtent" />
+    <ApiLink Text="needleStartWidthRatio" LinkUrl="ui.igradialgauge#options:needleStartWidthRatio" />
+    <ApiLink Text="needleEndWidthRatio" LinkUrl="ui.igradialgauge#options:needleEndWidthRatio" />
+    <ApiLink Text="needleShape" LinkUrl="ui.igradialgauge#options:needleShape" />
+    <ApiLink Text="needlePivotShape" LinkUrl="ui.igradialgauge#options:needlePivotShape" />
+    <ApiLink Text="needleBrush" LinkUrl="ui.igradialgauge#options:needleBrush" />
+    <ApiLink Text="needleOutline" LinkUrl="ui.igradialgauge#options:needleOutline" />
+    <ApiLink Text="needlePivotBrush" LinkUrl="ui.igradialgauge#options:needlePivotBrush" />
+    <ApiLink Text="needlePivotOutline" LinkUrl="ui.igradialgauge#options:needlePivotOutline" />
+    <ApiLink Text="transitionDuration" LinkUrl="ui.igradialgauge#options:transitionDuration" />
+  </ApiLinks>
+</Sample>

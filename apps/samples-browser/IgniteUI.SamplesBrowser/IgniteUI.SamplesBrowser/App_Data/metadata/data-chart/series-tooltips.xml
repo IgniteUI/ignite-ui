@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Series Tooltips</Title>
+    <ShortDescription>This sample demonstrates both enabling the default tooltip for the Chart’s series and configuring a custom tooltip template for the "United States" series.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>シリーズ ツールチップ</Title>
+    <ShortDescription>このサンプルでは、igDataChart コントロールでデフォルトのシリーズ ツールチップを有効にし、カスタム ツールチップ テンプレートを構成する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Tooltips</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.showTooltip" LinkUrl="ui.igDataChart#options:series.showTooltip" />
+    <ApiLink Text="series.tooltipTemplate" LinkUrl="ui.igDataChart#options:series.tooltipTemplate" />
+  </ApiLinks>
+</Sample>
+

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Marker Template</Title>
+    <Description>This sample demonstrates how to create a custom marker template in the igMap control. The marker template is implemented in JavaScript by assigning a function to the corresponding geographic series which is called whenever a marker needs to be rendered on screen. The marker rendering function uses the HTML5 canvas API to draw marker contents. The sample shows all Infragistics offices around the world which are marked by custom marker colored based on type of the office in addition to the name of each office presented next to the marker.</Description>
+<ShortDescription>This sample demonstrates how to create a custom marker template in the igMap control. The marker template is implemented in JavaScript by assigning a function to the corresponding geographic series which is called whenever a marker needs to be rendered on screen. The marker rendering function uses the HTML5 canvas API to draw marker contents. The sample shows all Infragistics offices around the world which are marked by custom marker colored based on type of the office in addition to the name of each office presented next to the marker.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Visual Features" TopicName="igmap-configuring-visual-features" />
+      <HelpTopic Title="Styling" TopicName="styling-igmap" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>マーカー テンプレート</Title>
+    <Description>このサンプルでは、マップ コントロールでカスタム マーカー テンプレートを作成する方法を紹介します。マーカー テンプレートは、JavaScript で対応する地理シリーズに関数を割り当てて実装されます。画面でマーカーを描画するときに呼び出されます。マーカーの描画関数は、マーカーのコンテンツを描画するために HTML5 キャンバス API を使用します。Infragistics の海外拠点を表示します。オフィスは、タイプに基づくカスタム マーカーによって色が設定されます。マーカーの隣に名前を表示します。</Description>
+<ShortDescription>このサンプルでは、マップ コントロールでカスタム マーカー テンプレートを作成する方法を紹介します。マーカー テンプレートは、JavaScript で対応する地理シリーズに関数を割り当てて実装されます。画面でマーカーを描画するときに呼び出されます。マーカーの描画関数は、マーカーのコンテンツを描画するために HTML5 キャンバス API を使用します。Infragistics の海外拠点を表示します。オフィスは、タイプに基づくカスタム マーカーによって色が設定されます。マーカーの隣に名前を表示します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="ビジュアル機能" TopicName="igmap-configuring-visual-features" />
+      <HelpTopic Title="スタイル設定" TopicName="styling-igmap" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+<Tags>Templating</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.markerTemplate" LinkUrl="ui.igMap#options:series.markerTemplate" />
+    <ApiLink Text="series.markerCollisionAvoidance" LinkUrl="ui.igMap#options:series.markerCollisionAvoidance" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>AngularJS</Title>
+    <Description>
+      This sample demonstrates how to use AngularJS directives to create Combo Boxes.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>AngularJS との連携</Title>
+    <Description>
+      このサンプルは、コンボ ボックスを作成するために AngularJS ディレクティブを使用する方法を紹介します。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>AngularJS</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

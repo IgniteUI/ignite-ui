@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>KO Sample</title>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+    <link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+    <link type="text/css" href="/lib/jquery-ui/themes/base/datepicker.css" rel="stylesheet" />
+ 
+	<!--EN Localization-->
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+
+	<!--/EN Localization-->
+	
+	<!--JS Debug-->
+	
+
+   <script type='text/javascript' src="https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-debug.js" integrity="sha384-ZhVAvFbq3+TqnkvR5D4QDRKpEPYFHiwxkWgBbaxeB/Ab3gFmzDepK2K95M8hfYZY" crossorigin="anonymous"></script>
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/knockout.mapping/2.4.1/knockout.mapping.js" integrity="sha384-1EychrlnwSkS4Twa5AmQNzQIhx/APEO3rDnF4j4+NuvnxeA0W8HXlUjTdbivfNxh" crossorigin="anonymous"></script>
+	
+	<script type='text/javascript' src='data/adventureWorksCustomerSales.js'></script>
+	
+	<script type="text/javascript" src="/ig/js/extensions/infragistics.datasource.knockoutjs.js"></script>
+	<script type="text/javascript" src="/ig/js/extensions/infragistics.ui.grid.knockout-extensions.js"></script>
+	
+  <style type="text/css">
+  body {
+   font-size: 12px;
+  }
+ </style>
+ <script type="text/javascript">
+
+	/*
+	 * hierarchical scenario: 
+	 * 1. observable array (no property observables) -> track array for adding/removing records 
+	 * 2. observable array with the properties being observable as well 
+	 * 3. normal array comprised of objects which have observable properties 
+	 */
+	 var customerSalesModel;
+	 
+     $(document).ready(function () {
+		// please note that the below line takes a lot of time. This is purely KnockoutJS limitation. If we get some json data from somewhere, and want to make it observable
+		// both observable arrays as well as observable properties, then we need to call this. otherwise if we want something simpler, we can do it manually by making specific
+		// properties observables, and that will be significantly faster. 
+		customerSalesModel = ko.mapping.fromJS(adventureWorksCustomerSales);
+		ko.applyBindings(customerSalesModel);
+		
+     });
+</script>
+</head>
+<body>
+	<!--
+	<table>
+    <thead><tr>
+    </tr></thead>
+		<tbody data-bind="foreach: data">
+		    <tr>
+				<td data-bind="text: id"></td>
+				<td data-bind="text: name"></td>
+				<td data-bind="text: age"></td>
+				<td data-bind="text: title"></td>
+			</tr>
+		</tbody>
+</table>
+-->
+<!--
+<table id="grid1" data-bind="igGrid: {dataSource: data, height: 400, primaryKey: 'id',
+	features: [ {
+		name: 'Updating', editMode: 'cell',
+		}
+	]
+
+ }"></table>
+ -->
+ 
+ <table id="grid2" data-bind="igHierarchicalGrid: {dataSource: Records, height: 400 ,
+	responseDataKey: 'Records',
+	primaryKey: 'CustomerID',
+	dataSourceType: 'json',
+	columnLayouts: [
+		{
+			key: 'CustomerAddresses',
+			primaryKey: 'AddressID',
+			foreignKey: 'CustomerID',
+			responseDataKey: 'Records',
+			dataSourceType: 'json'
+		},
+		{
+			key: 'SalesPersons',
+			primaryKey: 'SalesPersonID',
+			foreignKey: 'TerritoryID',
+			responseDataKey: 'Records',
+			dataSourceType: 'json'
+		}
+	],
+	features: [
+		{
+			name: 'Updating',
+			editMode: 'cell',
+			inherit: true
+		}
+	]
+ }"></table>
+
+</body>
+</html>

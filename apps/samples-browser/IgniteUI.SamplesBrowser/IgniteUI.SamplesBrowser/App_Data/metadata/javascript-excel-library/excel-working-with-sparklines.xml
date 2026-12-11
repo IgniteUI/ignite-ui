@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Working With Sparklines</Title>
+    <Description>
+      This sample demonstrates the Excel Engine's sparkline support.   
+    </Description>
+    <ShortDescription>
+      This sample demonstrates the Excel Engine's sparkline support.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Working With Sparklines" TopicName="Working With Sparklines"/>
+       </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>スパークラインの作業</Title>
+    <Description>
+       このサンプルは Excel Engine のスパークラインを紹介します。
+    </Description>
+    <ShortDescription>
+       このサンプルは Excel Engine のスパークラインを紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="JavaScript Excel " TopicName="JavaScript-Excel-Library-Working-With-Sparklines"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grid Excel Exporter, Data Binding, Excel</Tags>
+</Sample>

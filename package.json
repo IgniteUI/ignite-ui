@@ -1,46 +1,51 @@
 {
-  "name": "ignite-ui",
+  "name": "@infragistics/ignite-ui-full",
   "version": "0.0.1",
-  "description": "Ignite UI for jQuery by Infragistics",
-  "homepage": "http://www.igniteui.com/",
+  "private": true,
+  "description": "Ignite UI for jQuery: the controls and the product build",
   "repository": {
     "type": "git",
     "url": "https://github.com/IgniteUI/ignite-ui.git"
   },
-  "keywords": [
-    "igniteui",
-    "ignite ui",
-    "ignite ui for jquery",
-    "infragistics",
-    "jquery controls",
-    "jquery widgets"
-  ],
-  "license": "Apache-2.0",
-  "scripts": {
-    "test": "karma start",
-    "cover": "grunt hint && npm test -- --single-run",
-    "build": "grunt build"
+  "imports": {
+    "#harness": "./tests/harness/index.js"
   },
-  "dependencies": {
-    "jquery": "^3.7.1 || ^4.0.0",
-    "jquery-ui": "^1.14.2"
+  "scripts": {
+    "build": "node build/build.mjs",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest --browser.headless=false",
+    "test:coverage": "vitest run --coverage",
+    "coverage:compare": "node build/compare-coverage.mjs",
+    "pack:nuget": "node build/nuget.mjs",
+    "pack:cdn": "node build/cdn.mjs"
   },
   "devDependencies": {
-    "coveralls": "^3.1.1",
-    "glob": "^8.0.3",
-    "grunt": "^1.4.0",
-    "grunt-contrib-clean": "^2.0.1",
-    "grunt-contrib-concat": "^2.1.0",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-cssmin": "^4.0.0",
-    "grunt-contrib-jshint": "^3.2.0",
-    "grunt-contrib-uglify": "^5.2.2",
-    "jquery-mockjax": "^2.7.0",
-    "karma": "^6.4.4",
-    "karma-chrome-launcher": "^3.2.0",
-    "karma-coverage": "^2.2.1",
-    "karma-qunit": "^4.2.1",
-    "knockout": "^3.5.1",
-    "qunit": "^2.22.0"
+    "@eslint/js": "^10.0.1",
+    "@infragistics/ignite-ui-xplatform": "25.1.86",
+    "@mswjs/interceptors": "^0.45.12",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/ignite-ui": "latest",
+    "@vitest/browser-playwright": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.1",
+    "clean-css": "^5.3.3",
+    "eslint": "^10.15.0",
+    "fflate": "^0.8.3",
+    "globals": "^17.14.0",
+    "jquery": "^1.9.1",
+    "jquery-1.9": "npm:jquery@1.9.1",
+    "jquery-3": "npm:jquery@^3.8.0",
+    "jquery-4": "npm:jquery@^4.1.0",
+    "jquery-ui": "^1.13.0",
+    "jquery-ui-1.13": "npm:jquery-ui@~1.13.3",
+    "jquery-ui-1.14": "npm:jquery-ui@^1.14.2",
+    "jsrender": "^1.2.0",
+    "knockout": "^3.5.3",
+    "knockout.mapping": "2.4.3",
+    "msw": "^3.0.7",
+    "playwright": "^1.65.1",
+    "terser": "^5.51.2",
+    "tinyglobby": "^0.2.17",
+    "vitest": "^5.1.1"
   }
 }

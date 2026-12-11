@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+		<Title>Editors - jQuery / HTML5 Editors – Ignite UI for jQuery</Title>
+    <Description>
+      <![CDATA[
+      <link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Editors/FeaturePage_Header_Foreground_Editors.png) no-repeat scroll bottom left; height:525px;">
+            <div class="hero-section-inner-wrap container">
+              <div class="hero-section-inner">
+                <h1 class="heroImageTitle">
+                  <span class="bold">IgniteUI</span> jQuery and ASP.NET MVC Controls
+                </h1>
+                <a class="be-button orange-bg white-text be-button-mobile" href="https://www.igniteui.com/download">Download</a>
+              </div>
+            </div>
+          </div>
+        </div>
+	      <div class="be-section gray-background">
+	        <div class="container">
+		        <h2 class="text-transform-uppercase orange-text group-title bold">Editors</h2>
+		        <div class="largeTitle">Overview</div>
+		        <div class="largeDesc">
+              <p class="padding-top-bottom-20">Modern Web applications call for inputs and editors that deliver a premium experience when editing different kinds of data. 
+            Ignite UI for jQuery includes editors, that help end users visualize all common types of data through specialized data type editors, masked editors, a validation framework, and an extremely 
+            versatile combo editor.</p>
+              <a href="~/combo/overview" class="orange-text align-center">Check out the samples</a>
+            </div>
+            <img src="images/marketing/Features-pages/Editors/Editors_Overview.png" />
+          </div>
+	      </div>
+	      <div class="be-section gray-background"	
+             style="background: #ededed url(images/marketing/Features-pages/Editors/Editors_Dates_Background.jpg) no-repeat scroll center !important;">
+		      <div class="container">
+			      <div class="one-half clearfix column-block">
+				      <div class="mdTitle"><span class="orange-text bold">Dates</span></div>
+		          <div class="medDesc">Never get this date format wrong again with our fully localizable date picker control. Let the user select date from a calendar or input it directly.</div>
+	          </div>
+            <div class="one-half clearfix column-block">
+              <img src="images/marketing/Features-pages/Editors/Editors_Dates_Foreground.png" />
+            </div>
+          </div>
+	      </div>
+        <div class="be-section  white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Predefined Data Input</div>
+              <div class="medDesc">Our mask editor features an input mask that guides your users in their way to entering credit card numbers, phone numbers, zip codes and more so they comply with your format constraints.</div>
+              <div class="mdTitle">Localizable</div>
+              <div class="medDesc">All Ignite UI for jQuery controls are localizable so that they support the specific data formatting in every country.</div>
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">Rich text editing</div>
+              <div class="medDesc">Create and format online content with the HTML editor, which allows for WYSIWYG (what you see is what you get) type of editing. Its options include managing the font face and size, the text alignment, as well as image, hyperlink and table support.</div>
+            </div>
+          </div>
+        </div>
+        <div class="be-section gray-background" style="background: #ededed url(images/marketing/Features-pages/Editors/Editors_Numbers_Background.jpg) no-repeat scroll center !important;">
+          <div class="container">
+            <div class="one-col clearfix column-block margin-left-0">
+              <div class="one-half clearfix column-block">
+                <div class="mdTitle"><span class="orange-text bold">Numbers,</span> Currency or Percentages</div>
+		            <div class="medDesc">Wide variety of formatting options for reading and editing numeric data, including numbers, currency values and percentages to help build more intuitive web forms.</div>
+	            </div>
+              <div class="one-half clearfix column-block">
+                <img src="images/marketing/Features-pages/Editors/Editors_Numbers_Foreground.png" />
+              </div>
+            </div>
+           </div>
+        </div>
+        
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+		<Title>エディター - jQuery / HTML5 エディター – Ignite UI for jQuery</Title>
+    <Description>
+      <![CDATA[
+<link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Editors/FeaturePage_Header_Foreground_Editors.png) no-repeat scroll bottom left; height:525px;">
+            <div class="hero-section-inner-wrap container">
+              <div class="hero-section-inner">
+                <h1 class="heroImageTitle">
+                  <span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール
+                </h1>
+                <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
+              </div>
+            </div>
+          </div>
+        </div>
+	      <div class="be-section gray-background">
+	        <div class="container">
+		        <h2 class="text-transform-uppercase orange-text group-title bold">エディター</h2>
+		        <div class="largeTitle">概要</div>
+		        <div class="largeDesc">
+            <p class="padding-top-bottom-20">最新の Web アプリケーションでは、さまざまなデータを編集で高度なユーザー エクスペリエンスを提供する入力およびエディターは必須です。 
+            Ignite UI for jQueryには、特殊なデータ タイプ エディターでエンドユーザーに共通データ型を可視化されるようにお役に立つエディター、マスク エディター、検証フレームワークおよびパワフルなコンボ エディターも含まれています。</p></div>
+            <img src="images/marketing/Features-pages/Editors/Editors_Overview.png" />
+          </div>
+	      </div>
+	      <div class="be-section gray-background"	
+             style="background: #ededed url(images/marketing/Features-pages/Editors/Editors_Dates_Background.jpg) no-repeat scroll center !important;">
+		      <div class="container">
+			      <div class="one-half clearfix column-block">
+				      <div class="mdTitle"><span class="orange-text bold">日付</span></div>
+		          <div class="medDesc">ローカライズ可能な日付ピッカー コントロールでは、常に適切な日付書式を使用できます。カレンダーから選択、あるいは直接データを入力できます。</div>
+	          </div>
+            <div class="one-half clearfix column-block">
+              <img src="images/marketing/Features-pages/Editors/Editors_Dates_Foreground.png" />
+            </div>
+          </div>
+	      </div>
+        <div class="be-section  white-background">
+          <div class="container">
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">既定のデータ入力</div>
+              <div class="medDesc">マスク エディターに含まれている入力マスクでクレジットカード番号、電話番号、郵便番号などを入力し、書式制限に従うことができます。</div>
+              <div class="mdTitle">ローカライズ可能</div>
+              <div class="medDesc">Ignite UI for jQuery コントロールはローカライズ可能です。各国の特殊なデータの書式設定に対応します。</div>
+            </div>
+            <div class="one-half clearfix column-block">
+              <div class="mdTitle">リッチ テキスト エディター</div>
+              <div class="medDesc">WYSIWYG 編集を提供する HRML エディターでオンライン コンテンツを作成し、編集できます。そのオプションには、フォント フェースおよびサイズ、テキスト配置、画像の管理だけでなく、画像、ハイパーリンク、テーブルのサポートがあります。</div>
+            </div>
+          </div>
+        </div>
+        <div class="be-section gray-background" style="background: #ededed url(images/marketing/Features-pages/Editors/Editors_Numbers_Background.jpg) no-repeat scroll center !important;">
+          <div class="container">
+            <div class="one-col clearfix column-block margin-left-0">
+              <div class="one-half clearfix column-block">
+                <div class="mdTitle"><span class="orange-text bold">数字,</span> 通貨 またはパーセンテージ</div>
+		            <div class="medDesc">通貨やパーセンテージなど数値データの読み込みや編集など、直感的なウェブ フォームの作成に役立つさまざな書式オプションを提供します。</div>
+	            </div>
+              <div class="one-half clearfix column-block">
+                <img src="images/marketing/Features-pages/Editors/Editors_Numbers_Foreground.png" />
+              </div>
+            </div>
+           </div>
+        </div>
+        
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

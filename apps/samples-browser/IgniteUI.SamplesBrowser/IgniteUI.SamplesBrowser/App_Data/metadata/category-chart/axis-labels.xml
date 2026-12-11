@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Axis Labels</Title>
+<ShortDescription>This sample demonstrates how to change the margin and the font color of axis labels in the category chart control.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Axis Labels for igCategoryChart" TopicName="igcategorychart-axis-labels" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>軸ラベル</Title>
+<ShortDescription>このサンプルでは、カテゴリ チャート コントロールの軸ラベルのマージンおよびフォント色を変更する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="軸ラベル" TopicName="igcategorychart-axis-labels" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <Tags>Data Presentation</Tags>
+</Sample>
+

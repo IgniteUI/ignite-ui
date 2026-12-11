@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Basic Use</Title>
+    <Description></Description>
+    <ShortDescription>
+      This sample shows you how to configure the igDialog height, width and state.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igdialog-overview" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本使用</Title>
+    <Description></Description>
+    <ShortDescription>
+      このサンプルでは、igDialog の高さ、幅、状態を設定する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igdialog-overview" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/dialog-window/basic-usage.html</OSSSampleUrl>
+  <TOC>
+    <Sample>basic-usage</Sample>
+  </TOC>
+  <IsFullPostBack>False</IsFullPostBack>
+  <Tags>Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="height" LinkUrl="ui.igDialog#options:height" />
+  </ApiLinks>
+</Sample>

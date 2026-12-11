@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Collapsible Splitter</Title>
+    <ShortDescription>
+      This sample demonstrates the expand/collapse capabilities of the Splitter control.
+    </ShortDescription>
+    <Description>
+      The control is used by the tile manager to enhance the layout manipulation experience. The expand and collapse behavior allows fast switching of visibility for related tiles and is very useful for smaller devices. The sample also demonstrates how to easily customize the expand and collapse functionality via additional CSS.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>縮小可能なスプリッター</Title>
+    <ShortDescription>
+      このサンプルはスプリッター コントロールの展開/縮小機能を紹介します。
+    </ShortDescription>
+    <Description>
+      このコントロールは、タイル マネージャによって使用され、レイアウト操作におけるユーザー エクスペリエンスを向上します。展開/縮小動作は、関連タイル表示のすばやい切り替えが可能で、小さなデバイスにおいて大変便利です。また、追加の CSS を使用して展開/縮小機能をカスタマイズできます。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tile-manager/collapsible-splitter.html</OSSSampleUrl>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Splitter</Tags>
+</Sample>

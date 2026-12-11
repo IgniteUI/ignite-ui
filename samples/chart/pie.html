@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Series</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9" >
+
+    <link href="/lib/jquery-ui/themes/base/jquery-ui.css" rel="stylesheet" type="text/css" />
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	
+    <script type="text/javascript">
+    	debugger;
+    	$.ig.loader({
+    		scriptPath: '/ig/js/',
+    		cssPath: '/ig/css/',
+    		resources: 'igPieChart,igChartLegend',
+    		ready: function () {
+    			debugger;
+    			$('#chart1').igPieChart({
+    				dataSource: [{ "Budget": 60, "Label": "Administration" }, { "Budget": 40, "Label": "Sales" }, { "Budget": 60, "Label": "IT" }, { "Budget": 40, "Label": "Marketing" }, { "Budget": 60, "Label": "Development" }, { "Budget": 20, "Label": "Support"}],
+    				width: '500px',
+    				height: '500px',
+    				valueMemberPath: 'Budget',
+    				labelMemberPath: 'Label',
+    				explodedSlices: [0, 1],
+    				radiusFactor: .8,
+    				showTooltip: true,
+    				tooltipTemplate: "<span>Value: ${ item().Budget }</span>",
+    				legend: { element: 'legend1' }
+    			});
+    		}
+    	});
+
+    </script>
+</head>
+<body>
+<div class="page">
+	<div class="header">
+
+		<div class="title">
+			<h1>Pie Chart</h1>
+		</div>
+		<div class="clear"></div>
+	</div>
+
+	<div class="main">
+		<p>Below is a sample of a pie chart running in pure JavaScript which shares most of its logic with the Silverlight pie chart.  </p>
+	<div>
+
+		<div id="chart1"></div>
+		<table id="legend1"></table>
+	</div>
+
+</div>
+</body>
+</html>

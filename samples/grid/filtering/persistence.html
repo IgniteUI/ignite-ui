@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Filtering </title>
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<!--CSS Debug-->
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css"
+		  rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	<link type="text/css" href="/lib/jquery-ui/themes/base/datepicker.css"
+		  rel="stylesheet" />
+	<!--EN Localization-->
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<!--/EN Localization-->
+	<!--JS Debug-->
+	
+	<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+	</style>
+	
+	<script type="text/javascript">
+
+		shown = true;
+		// generate some test JSON data
+		var namedData = new Array();
+
+		namedData[0] = { "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": new Date() };
+		namedData[1] = { "ProductID": "2", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date() };
+		namedData[2] = { "ProductID": "3", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[3] = { "ProductID": "4", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[4] = { "ProductID": "5", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[5] = { "ProductID": "6", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[6] = { "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[7] = { "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[8] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[9] = { "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+
+		var namedData2 = new Array();
+
+		namedData[0] = { "ProductID": "10", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": new Date() };
+		namedData[1] = { "ProductID": "20", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date() };
+		namedData[2] = { "ProductID": "30", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[3] = { "ProductID": "40", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[4] = { "ProductID": "50", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[5] = { "ProductID": "60", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[6] = { "ProductID": "70", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[7] = { "ProductID": "80", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[8] = { "ProductID": "90", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[9] = { "ProductID": "100", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+
+		// define the ColumnSorting client-side event handler
+		function mySorting(grid, args) {
+			//alert('sorting column with index: ' + args.columnIndex);
+		}
+
+		$(function () {
+
+			var formatNumber = function (val) {
+				return val.toFixed(3);
+				//return this.data.UnitsInStock.toFixed(2);
+			};
+
+			var formatDate = function (val) {
+				return val.getDate() + "/" + (val.getMonth() + 1) + "/" + val.getFullYear();
+				//return this.data.DateAdded.toLocaleDateString();
+			};
+
+			$("#grid1").igGrid({
+				virtualization: false,
+				autoGenerateColumns: false,
+					columns: [
+					{ headerText: "Product ID", key: "ProductID", width: "100px", dataType: "number" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number", formatter: formatNumber },
+					{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: "100px", dataType: "string" },
+					{ headerText: "Date Added", key: "DateAdded", width: "100px", dataType: "date", formatter: formatDate }
+				],
+				tabIndex: 1,
+				caption: 'Grid 1',
+				//accessibilityRendering: true,
+				//jQueryTemplating: false,
+				features:
+				[
+					{
+						name: "Sorting"
+					},
+					{
+						name: "Hiding"
+					},
+					{
+						name: "Paging"
+					},
+					{
+						name: 'Filtering',
+						enabled: true,
+						type: "local",
+						filterDelay: 0,
+						showEditorsOnClick: false,
+						renderFilterButton: true,
+						filterDropDownWidth: 250,
+						advancedModeEditorsVisible: true,
+						caseSensitive: false,
+						filterDropDownItemIcons: true,
+						persist: true,
+						//filterDropDownAnimations: $.ig.Constants.AnimationType.None,
+						//dropDownOpening: function () { console.log('opening'); },
+						//dropDownClosed: function () { console.log('closed'); },
+						//dropDownClosing: function () { console.log('closing'); },
+						//dropDownOpened: function () { console.log('opened'); },
+						columnSettings: [
+							{ columnKey: 'ProductDescription', type: "string", condition: "endsWith" }
+						]
+					}
+				],
+				dataSource: namedData
+			});
+			$('#databind').bind('click', function (e) {
+				$('#grid1').igGrid('dataBind');
+
+			});
+		});
+	</script>
+</head>
+<body>
+	<input id="databind" type="button" value="databind"/>
+
+	<p>Local Filtering</p>
+	<table id="grid1"></table>
+
+
+</body>
+</html>
+

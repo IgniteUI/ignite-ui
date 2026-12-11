@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Financial Indicators</title>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <script type="text/javascript" src="../../data-files/financial-indicators.js"></script>
+    <script type="text/javascript" src="../../data-files/financial-data.js"></script>
+
+    <script type="text/javascript">
+
+        $(function () {
+            $("#priceChart").igDataChart({
+                width: "450px",
+                height: "400px",
+                dataSource: data,
+                title: "$$(Chart_title_msft_stock)",
+                subtitle: "$$(Chart_subtitle_msft_stock)",
+                axes: [{
+                    type: "categoryX",
+                    label: "Date",
+                    name: "xAxis",
+                    interval: 10,
+                    title: "$$(Data_Date)"
+                }, {
+                    type: "numericY",
+                    name: "yAxis",
+                    title: "$$(Data_Price)"
+                }],
+                series: [{
+                    type: "financial",
+                    isTransitionInEnabled: true,
+                    closeMemberPath: "Close",
+                    highMemberPath: "High",
+                    lowMemberPath: "Low",
+                    openMemberPath: "Open",
+                    volumeMemberPath: "Volume",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    name: "priceSeries",
+                    title: "Price Data"
+                }]
+            });
+
+            $("#indicatorChart").igDataChart({
+                width: "450px",
+                height: "400px",
+                dataSource: data,
+                title: "$$(Chart_title_financial_indicators)",
+                axes: [{
+                    type: "categoryX",
+                    label: "Date",
+                    name: "xAxis",
+                    interval: 10,
+                    title: "$$(Data_Date)"
+                }, {
+                    type: "numericY",
+                    name: "yAxis",
+                    title: "$$(Data_Price)"
+                }],
+                series: [{
+                    type: "moneyFlowIndexIndicator",
+                    isTransitionInEnabled: true,
+                    closeMemberPath: "Close",
+                    highMemberPath: "High",
+                    lowMemberPath: "Low",
+                    openMemberPath: "Open",
+                    volumeMemberPath: "Volume",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    name: "indicatorSeries",
+                    title: "Financial Indicator Data"
+                }]
+            });
+
+            $.each(indicators, function (index, item) {
+                $('#indicatorTypes').append($('<option></option>').val(item.key).html(item.text));
+            });
+
+            $("#indicatorTypes").change(function () {
+                changeIndicator($(this).val());
+            });
+
+        });
+
+        function changeIndicator(newIndicator) {
+            $("#indicatorChart").igDataChart("option", "series", [{
+                name: "indicatorSeries",
+                remove: true
+            }]);
+
+            $("#indicatorChart").igDataChart("option", "series", [{
+                type: newIndicator,
+                name: "indicatorSeries",
+                title: "Financial Indicator Data",
+                xAxis: "xAxis",
+                yAxis: "yAxis",
+                closeMemberPath: "Close",
+                highMemberPath: "High",
+                lowMemberPath: "Low",
+                openMemberPath: "Open",
+                volumeMemberPath: "Volume"
+            }]);
+        };
+    </script>
+
+    <style type="text/css">
+        #priceChart, #indicatorChart
+        {
+            margin: 10px 0px 10px 0px;
+        }       
+        
+        .selectionOptions
+        {
+            width: 450px;
+            margin-top: 10px;
+        }
+
+        .selectionOptions > label 
+        {
+            display: block;
+        }
+
+    </style>
+
+    <div id="priceChart"></div>
+    <div id="indicatorChart"></div>
+
+    <div class="selectionOptions">
+        <label>$$(Chart_Select_Indicator):</label>
+        <select id="indicatorTypes"></select>
+    </div>
+    
+    <div class="selectionOptions" style="display: inline-block">
+        <label>$$(Chart_lbl_stockDataFrom):
+            <a href="http://www.quandl.com/" target="_blank">Quandl</a>
+        </label>
+    </div>
+
+</body>
+</html>

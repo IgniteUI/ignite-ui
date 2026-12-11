@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Paste from Excel</Title>
+    <Description>
+      <![CDATA[
+      This sample demonstrates how to implement pasting from Excel into the igGrid control. 
+      Open up any Excel spreadsheet (<a href='~/data-files/sample-data.xlsx'>or this one here</a>), copy some rows, and paste it into the grid using the keyboard.
+      <br/>
+      There are two possible modes: 
+      <br/>
+      Paste data as new records - when this mode is selected the pasted records will be added as new rows in the grid.
+      <br/>
+      Paste starting from active cell - when this mode is selected the pasted records will replace the data starting from the active grid cell.
+  ]]>
+
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel からの貼り付け</Title>
+    <Description>
+      <![CDATA[
+      このサンプルでは、Excel から igGrid の貼り付けを実装する方法を紹介します。
+      任意の Excel スプレッドシート (または<a href='~/data-files/sample-data.xlsx'>このファイル</a>) を開き、行をコピーした後にキーボードを使用してグリッドに貼り付けます。
+      <br/>
+      2 つのモードがあります。 
+      <br/>
+      データを新しいレコードとして貼り付け - このモードの場合、貼り付けられたレコードがグリッドの新しい行として追加されます。
+      <br/>
+      アクティブ セルから開始する貼り付け - このモードの場合、貼り付けられたレコードがアクティブなグリッド セルから開始してデータを置き換えます。
+  ]]>
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridUpdating" LinkUrl="ui.igGridUpdating" />
+  </ApiLinks>
+  <Tags>Paste from Excel</Tags>
+</Sample>

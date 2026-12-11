@@ -1,0 +1,38 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { igSparklineComponent } from 'igniteui-angular-wrappers';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+declare var northwindInvoices: Array<any>;
+
+@Component({
+    selector: 'my-app',
+    template: `
+        <ig-sparkline [(widgetId)]="id" [(options)]="options"></ig-sparkline>
+    `
+})
+export class AppComponent {{
+    private id: string;
+    private options: IgSparkline;
+
+    constructor() {
+        this.id = "sparkline"
+        this.options = {
+            dataSource: northwindInvoices,
+            height: "100px",
+            width: "100%",
+            valueMemberPath: 'ExtendedPrice',
+            tooltipTemplate: "Low:${Low}<br>High:${High}"
+        };
+    }
+}}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, igSparklineComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

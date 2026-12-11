@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Drag and Drop - Single Tree</Title>
+    <Description></Description>
+    <ShortDescription>
+      This sample demonstrates how to drag and drop nodes inside an igTree control.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Drag-and-Drop (igTree)" TopicName="igtree-drag-and-drop"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ドラッグ アンド ドロップ - 単一のツリー</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルでは、igTree の間でノードをドラッグ アンド ドロップする方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igTree ドラッグ アンド ドロップ" TopicName="igtree-drag-and-drop"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tree/drag-and-trop-single-tree.html</OSSSampleUrl>
+  <Tags>Drag and Drop</Tags>
+  <ApiLinks>
+    <ApiLink Text="dragAndDrop" LinkUrl="ui.igtree#options:dragAndDrop" />
+    <ApiLink Text="dragAndDropSettings" LinkUrl="ui.igtree#options:dragAndDropSettings" />
+  </ApiLinks>
+</Sample>
+

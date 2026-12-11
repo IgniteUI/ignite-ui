@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <style>
+        .right {
+            float: right;
+        }
+
+        #exportButton {
+            float: left;
+        }
+    </style>
+    <!--Required scripts-->
+    <script src="../../js/jquery.min.js"></script>
+    <!-- External files for exporting -->
+    <script src="../../js/external/FileSaver.js"></script>
+    <script src="../../js/external/Blob.js"></script>
+
+    <script type="text/javascript" src="../../igniteui/js/infragistics.core.js"></script>
+
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_core.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_collections.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_text.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_io.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_ui.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.documents.core_core.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_collectionsextended.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.excel_core.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_threading.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.ext_web.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.xml.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.documents.core_openxml.js"></script>
+    <script type="text/javascript" src="../../igniteui/js/modules/infragistics.excel_serialization_openxml.js"></script>
+</head>
+<body>
+    <br />
+    <button id="exportButton" onclick="createFormulasWorkbook()">$$(CreateFile)</button>
+    <br />
+    <img alt="Result in Excel" src="$$(FormulasImage)" />
+    <script>
+
+        function createFormulasWorkbook() {
+
+            var workbook = new $.ig.excel.Workbook($.ig.excel.WorkbookFormat.excel2007);
+            var sheet = workbook.worksheets().add('Sheet1');
+            sheet.columns(0).setWidth(180, $.ig.excel.WorksheetColumnWidthUnit.pixel);
+            sheet.columns(1).setWidth(116, $.ig.excel.WorksheetColumnWidthUnit.pixel);
+            sheet.columns(2).setWidth(124, $.ig.excel.WorksheetColumnWidthUnit.pixel);
+
+            // Create some rows and columns of data
+            sheet.getCell('A1').value('$$(Project/Client)');
+            sheet.getCell('B1').value('$$(Status)');
+            sheet.getCell('C1').value('$$(EstDuration)');
+
+            sheet.getCell('A2').value('$$(BankofWinniwonka)');
+            sheet.getCell('B2').value('$$(InProgress)');
+            sheet.getCell('C2').value(7);
+
+            sheet.getCell('A3').value('$$(Arvalis,Inc.)');
+            sheet.getCell('B3').value('$$(Negotiation)');
+            sheet.getCell('C3').value(3);
+
+            sheet.getCell('A4').value('$$(PanamoramicStudios)');
+            sheet.getCell('B4').value('$$(Negotiation)');
+            sheet.getCell('C4').value(15);
+
+            sheet.getCell('A5').value('$$(Werkz.me)');
+            sheet.getCell('B5').value('$$(ChangeRequest)');
+            sheet.getCell('C5').value(24);
+
+            // Add a formula to average one fo the columns of data
+            sheet.getCell('C6').applyFormula('=AVERAGE(C2:C5)');
+
+            // Alternatively, the formula can be parsed and applied manually, like so:
+            //var formula = $.ig.excel.Formula.parse('=AVERAGE(C2:C5)', $.ig.excel.CellReferenceMode.a1);
+            //formula.applyTo(sheet.getCell('C6'));
+
+            // Save the workbook
+            saveWorkbook(workbook, "Formulas.xlsx");
+        }
+
+        function saveWorkbook(workbook, name) {
+            workbook.save({ type: 'blob' }, function (data) {
+                saveAs(data, name);
+            }, function (error) {
+                alert('$$(ErrorExporting): ' + error);
+            });
+        }
+
+    </script>
+</body>
+</html>

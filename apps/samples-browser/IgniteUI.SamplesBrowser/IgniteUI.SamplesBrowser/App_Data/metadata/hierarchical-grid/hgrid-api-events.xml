@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>API and Events</Title>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates how the Hierarchical Grid API and the child grids API can be put to use. It also shows the grid-specific events processed by custom handlers.
+			]]>
+    </ShortDescription>
+		<Description>
+			<![CDATA[
+      In order to call an API method on a child grid, please first select the associated parent row by ID. The selected row will be expanded to ensure that the child grid is created. Note that each child grid is an instantiation of a flat-data igGrid control, and all igGrid API methods and events are applicable for it.
+      <br/>
+      <b>Note:</b> If you're using a touch screen monitor with Chome or FireFox the scrollbars of the igHierarchicalGrid will not show by design.
+      ]]>
+		</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>API およびイベント</Title>
+		<ShortDescription>
+			<![CDATA[
+      このサンプルでは、階層グリッドの API および子グリッドの API を使用する方法を紹介します。グリッドのイベントをカスタム ハンドラーで処理する方法も紹介します。
+			]]>
+		</ShortDescription>
+		<Description>
+			<![CDATA[
+      子グリッドで API メソッドを呼び出すには、ID によって関連する親行を選択してください。子グリッドが作成されたことを確認するために、選択した行が展開されます。各子グリッドはフラット データの igGrid コントロールのインスタンスで、すべての igGrid API メソッドおよびイベントを子グリッドに適用できます。
+      <br/>
+      <b>注:</b> タッチ スクリーン モニターで Chrome または FireFox を使用する場合、igHierarchicalGrid のスクロールバーは表示されません。
+      ]]>
+		</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>API</Tags>
+</Sample>
+

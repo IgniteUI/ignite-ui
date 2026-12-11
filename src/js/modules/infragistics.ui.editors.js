@@ -827,7 +827,8 @@
 
 			if (this._editorContainer) {
 				this._editorContainer
-					.off("mousedown.editor mouseup.editor mouseover.editor mouseout.editor");
+					.off("mousedown.editor mouseup.editor mouseover.editor mouseout.editor " +
+						"mousemove.editor");
 			}
 		},
 		_detachButtonsEvents: function () {
@@ -12037,7 +12038,8 @@
 		_detachEvents: function () {
 			if (this._editorContainer) {
 				this._editorContainer
-					.off("click.editor mousedown.editor focus.editor blur.editor keydown.editor");
+					.off("click.editor mousedown.editor focus.editor blur.editor keydown.editor " +
+						"keyup.editor keypress.editor");
 			}
 			this._super();
 		},

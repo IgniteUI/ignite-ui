@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Category Highlight Layer</Title>
+    <ShortDescription>This sample demonstrates the Category Highlight Layer that targets a category axis, or all category axes in the igChart control. The sample options pane allows you to edit the properties of the Category Highlight Layer, such as changing the color of the highlight, outline, thickness and more. </ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Category Highlight Layer" TopicName="hoverinteractions-category-highlight-layer" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カテゴリ ハイライト レイヤー</Title>
+    <ShortDescription>このサンプルは、igChart コントロールで単一/複数のカテゴリ軸をターゲットにしたカテゴリ ハイライト レイヤーを紹介します。このサンプル オプション ペインでは、カテゴリ ハイライト レイヤーのプロパティを変更できます。ハイライトの色、アウトライン、太さなどの変更が可能です。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="カテゴリ ハイライト レイヤー" TopicName="hoverinteractions-category-highlight-layer" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.type" LinkUrl="ui.igDataChart#options:series.type" />
+  </ApiLinks>
+</Sample>
+

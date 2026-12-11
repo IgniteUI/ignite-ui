@@ -1,0 +1,551 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Component>
+  <LocalizedContent Language="en">
+    <Name>Editors</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="Basic_Editors_Date" Value="07/07/2012"/>
+      <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI for jQuery Editors"/>
+      <LocalizedSampleString Key="KO_Plain_Editors" Value="Plain INPUTs" />
+      <LocalizedSampleString Key="KO_Order_Date" Value="Order Date" />
+	  <LocalizedSampleString Key="KO_Order_Time" Value="Order Time" />
+	  <LocalizedSampleString Key="KO_Ship_Date" Value="Ship Date" />
+	  <LocalizedSampleString Key="KO_Ship_Time" Value="Ship Time" />
+      <LocalizedSampleString Key="KO_Due_in_Days" Value="Due in Days" />
+      <LocalizedSampleString Key="KO_Customer_Name" Value="Customer Name" />
+      <LocalizedSampleString Key="KO_Contact_Phone" Value="Contact Phone" />
+	  <LocalizedSampleString Key="KO_Contact_Phone_Mask" Value="(mask: 000-000-0000)" />
+      <LocalizedSampleString Key="KO_Advance_Payment" Value="Advance Payment" />
+      <LocalizedSampleString Key="KO_Discount_Percent" Value="Discount Percent" />
+      <LocalizedSampleString Key="default_config" Value="Default Configuration" />
+      <LocalizedSampleString Key="number_pattern" Value="Number Pattern Configuration" />
+      <!--<LocalizedSampleString Key="symbol_config" Value="Symbol and Separator Configuation" />-->
+      <LocalizedSampleString Key="date_config" Value="Date and Time Configuration" />
+      <LocalizedSampleString Key="time_config" Value="Time Configuration" />
+      <LocalizedSampleString Key="constraints" Value="Date Contraints, Hide Input Mask" />
+      <LocalizedSampleString Key="enter_today" Value="Enter Today's Date" />
+      <LocalizedSampleString Key="enUS" Value="English, United States" />
+      <LocalizedSampleString Key="Japan" Value="Japan" />
+      <LocalizedSampleString Key="india" Value="Tamil, India" />
+      <LocalizedSampleString Key="text_editor" Value="Text Editor" />
+      <LocalizedSampleString Key="date_picker" Value="Date Picker" />
+      <LocalizedSampleString Key="date_picker_ja_loc" Value="Date Picker with Japan localization" />
+      <LocalizedSampleString Key="date_time_editor" Value="Date and Time editor" />
+      <LocalizedSampleString Key="currency_editor" Value="Currency editor" />
+      <LocalizedSampleString Key="percent_editor" Value="Percent editor" />
+      <LocalizedSampleString Key="mask_editor" Value="Mask editor" />
+      <LocalizedSampleString Key="Mask" Value="Mask" />
+      <LocalizedSampleString Key="signed_byte" Value="Numeric (signed byte)" />
+      <LocalizedSampleString Key="currency_range" Value="Currency, range" />
+      <LocalizedSampleString Key="date_range" Value="Date: 1/1/1900..12/31/2200" />
+      <LocalizedSampleString Key="Submit" Value="Submit" />
+      <LocalizedSampleString Key="form_submit" Value="Form Submit" />
+      <LocalizedSampleString Key="validation_options" Value="Validation Options" />
+      <LocalizedSampleString Key="Required" Value="Required" />
+      <LocalizedSampleString Key="validate_onblur" Value="Validate onblur" />
+      <LocalizedSampleString Key="validate_onchange" Value="Validate onchange" />
+      <LocalizedSampleString Key="validate_submit" Value="Validate on Submit" />
+      <LocalizedSampleString Key="validate_form" Value="Validate on FormSubmit" />
+      <LocalizedSampleString Key="keep_focus" Value="Keep Focus" />
+      <LocalizedSampleString Key="show_icon" Value="Show Icon" />
+      <LocalizedSampleString Key="show_anim" Value="Show Animation (ms)" />
+      <LocalizedSampleString Key="hide_anim" Value="Hide Animation" />
+      <LocalizedSampleString Key="show_all_errors" Value="Show all errors on submit" />
+      <LocalizedSampleString Key="custom_error_message" Value="Custom Error Message" />
+      <LocalizedSampleString Key="enter_date" Value="Enter date" />
+      <LocalizedSampleString Key="submit_fired" Value="Submit event fired" />
+      <LocalizedSampleString Key="form_submitting" Value="Form Submitting..." />
+      <LocalizedSampleString Key="Validation_Order" Value="Order" />
+      <LocalizedSampleString Key="Validation_OrderShipDate" Value="Ship Date" />
+      <LocalizedSampleString Key="Validation_OrderDueDate" Value="Due Date" />
+      <LocalizedSampleString Key="Validation_CustomerName" Value="Customer Name" />
+      <LocalizedSampleString Key="Validation_ShipMethod" Value="Method of Shipment" />
+      <LocalizedSampleString Key="Validation_ContactPhone" Value="Contact Phone" />
+      <LocalizedSampleString Key="Validation_AdvancePaymentAmount" Value="Advance Payment Amount" />
+      <LocalizedSampleString Key="Validation_ContactEmailAddress" Value="Email Address" />
+      <LocalizedSampleString Key="Validation_SubmittedOrder" Value="Submitted Order" />
+	  <LocalizedSampleString Key="Validation_Agree" Value="Agree terms and conditions" />
+      <LocalizedSampleString Key="ProductName" Value="Product Name" />
+      <LocalizedSampleString Key="QuantityPerUnit" Value="Quantity Per Unit" />
+      <LocalizedSampleString Key="UnitPrice" Value="Unit Price" />
+      <LocalizedSampleString Key="UnitsInStock" Value="Units in Stock" />
+      <LocalizedSampleString Key="UnitsOnOrder" Value="Units on Order" />
+      <LocalizedSampleString Key="ReorderLevel" Value="Reorder Level" />
+      <LocalizedSampleString Key="product_saved" Value="Product saved successfully" />
+      <LocalizedSampleString Key="Standard" Value="Standard" />
+      <LocalizedSampleString Key="OneDay" Value="One Day" />
+      <LocalizedSampleString Key="TwoDay" Value="Two Day" />
+      <LocalizedSampleString Key="International" Value="International" />
+      <LocalizedSampleString Key="order_ship_select" Value="The order ship date should be selected" />
+	  <LocalizedSampleString Key="order_due_date" Value="The order due date field is required" />
+	  <LocalizedSampleString Key="customer_required" Value="Customer name is required" />
+      <LocalizedSampleString Key="name_length" Value="The name must be at least two (2) characters long" />
+      <LocalizedSampleString Key="select_ship" Value="Please select ship method" />
+      <LocalizedSampleString Key="provide_phone" Value="Please provide phone number" />
+      <LocalizedSampleString Key="advance_filled" Value="Advance payment amount field should be filled" />
+      <LocalizedSampleString Key="advance_range" Value="The value should be between {1} and {2}." />
+      <LocalizedSampleString Key="email_required" Value="Email field is required" />
+	  <LocalizedSampleString Key="size_required" Value="Size field is required"/>
+      <LocalizedSampleString Key="negative_pattern" Value="Configuration with negative pattern" />
+      <LocalizedSampleString Key="symbol_config" Value="Configuration decimal and group separators" />
+      <LocalizedSampleString Key="list_config" Value="Configuration with list items" />
+      <LocalizedSampleString Key="spin_buttons" Value="Configuration with spin buttons" />
+      <LocalizedSampleString Key="ordered_units" Value="Ordered Units" />
+      <LocalizedSampleString Key="old_price" Value="Old Price" />
+      <LocalizedSampleString Key="due_indays" Value="Due In Days" />
+      <LocalizedSampleString Key="discount" Value="Discount" />
+      <LocalizedSampleString Key="UnitPriceCurrency" Value="Unit Price with Currency" />
+      <LocalizedSampleString Key="AveragePrice" Value="Average Price" />
+      <LocalizedSampleString Key="negative_pattern_placeholder" Value="Negative Pattern" />
+      <LocalizedSampleString Key="credit_init" Value="To calculate the approximate cost of your monthly installment you can use our credit calculator." />
+      <LocalizedSampleString Key="credit_first_name" Value="First name" />
+      <LocalizedSampleString Key="credit_last_name" Value="Last name" />
+      <LocalizedSampleString Key="credit_amount" Value="Credit amount" />
+      <LocalizedSampleString Key="credit_currency" Value="Currency" />
+      <LocalizedSampleString Key="credit_interest_rate" Value="Interest rate" />
+      <LocalizedSampleString Key="credit_start_date" Value="Start date of the credit" />
+      <LocalizedSampleString Key="credit_term" Value="Term" />
+      <LocalizedSampleString Key="credit_is_salary" Value="Is your salary transferred in the bank" />
+      <LocalizedSampleString Key="credit_details" Value="Credit Details" />
+      <LocalizedSampleString Key="your_credit" Value="Your credit" />
+      <LocalizedSampleString Key="credit_eg" Value="e.g. " />
+      <LocalizedSampleString Key="credit_term_months" Value="Term (months)" />
+      <LocalizedSampleString Key="credit_valid_start_date" Value="Valid start date." />
+      <LocalizedSampleString Key="credit_invalid_start_date" Value="Invalid start date." />
+      <LocalizedSampleString Key="credit_will_return" Value="You will have to return " />
+      <LocalizedSampleString Key="credit_monthly_payment" Value="Your monthly payment will be " />
+      <LocalizedSampleString Key="credit_pin_placeHolder" Value="Enter your PIN" />
+      <LocalizedSampleString Key="textEd_submited_values" Value="Submitted Values" />
+      <LocalizedSampleString Key="textEd_title" Value="Title (will be converted to upper characters)" />
+      <LocalizedSampleString Key="textEd_nickname" Value="Nickname (will be converted to lower characters)" />
+      <LocalizedSampleString Key="enter_description" Value="Description" />
+      <LocalizedSampleString Key="textEd_enter_password" Value="Password" />
+      <LocalizedSampleString Key="pick_state" Value="State" />
+      <LocalizedSampleString Key="enter_first_name" Value="First Name" />
+      <LocalizedSampleString Key="enter_last_name" Value="Last Name" />
+      <LocalizedSampleString Key="enter_user_name" Value="User Name" /> 
+      <LocalizedSampleString Key="ReadOnly" Value="Read Only" />
+      <LocalizedSampleString Key="Disable" Value="Disable" />
+      <LocalizedSampleString Key="will_not_be_submitted" Value="will not be submitted" />
+      <LocalizedSampleString Key="Values" Value="Values" />
+      <LocalizedSampleString Key="Actual_Submit_Values" Value="Actual Submit Values" />
+      <LocalizedSampleString Key="first_name" Value="First Name:" />
+      <LocalizedSampleString Key="middle_name" Value="Middle Name:" />
+      <LocalizedSampleString Key="last_name" Value="Last Name:" />
+      <LocalizedSampleString Key="raw_text" Value="Raw text:" />
+      <LocalizedSampleString Key="raw_text_with_required_prompts" Value="Raw text with required prompts:" />
+      <LocalizedSampleString Key="raw_text_with_all_prompts" Value="Raw text with all prompts:" />
+      <LocalizedSampleString Key="raw_text_with_literals" Value="Raw text with literals:" />
+      <LocalizedSampleString Key="raw_text_with_required_prompts_and_literals" Value="Raw text with required prompts and literals:" />
+      <LocalizedSampleString Key="all_text" Value="All text (default value):" />
+      <LocalizedSampleString Key="success" Value="success!" />
+      <LocalizedSampleString Key="Start_Date" Value="Start Date" />
+      <LocalizedSampleString Key="End_Date" Value="End Date" />
+      <LocalizedSampleString Key="Change_DatePickers_dataMode" Value="Change DatePickers dataMode option" />
+      <LocalizedSampleString Key="DatePickers_submited_values" Value="DatePickers submitted values" />
+      <LocalizedSampleString Key="dateEditors_submited_values" Value="DateEditors submitted values" />
+      <LocalizedSampleString Key="Spin_buttons" Value="Using Spin Buttons" />
+      <LocalizedSampleString Key="Range_editor" Value="Using Range" />
+      <LocalizedSampleString Key="dataMode_editModeText" Value="dataMode editModeText"/>
+      <LocalizedSampleString Key="dataMode_displayModeText" Value="dataMode displayModeText"/>
+      <LocalizedSampleString Key="Credit_Dear_Madam" Value="Dear Madam / Sir " />
+      <LocalizedSampleString Key="Credit_Dear_Madam_end" Value=", following are the details for your loan: " />
+      <LocalizedSampleString Key="thank_you" Value=". Thank you!" />
+      <LocalizedSampleString Key="destination" Value="Where do you want to go?" />
+      <LocalizedSampleString Key="example_one" Value="e.g. 3000" />
+      <LocalizedSampleString Key="example_two" Value="e.g. " />
+      <LocalizedSampleString Key="placeholderDate1" Value="new Date().getDay().toString()" />
+      <LocalizedSampleString Key="placeholderDate2" Value="new Date().getMonth().toString()" />
+      <LocalizedSampleString Key="placeholderDate3" Value="new Date().getFullYear().toString()" />
+      <LocalizedSampleString Key="lang" Value="en" />
+      <LocalizedSampleString Key="Control_Name" Value="Control Name" />
+      <LocalizedSampleString Key="HTML_Element" Value="HTML Element" />
+      <LocalizedSampleString Key="IgniteUI_Controls" Value="Ignite UI for jQuery Controls" />
+      <LocalizedSampleString Key="Measurement_Units" Value="Measurement units" />
+      <LocalizedSampleString Key="metric" Value="metric" />
+      <LocalizedSampleString Key="imperial" Value="imperial" />
+      <LocalizedSampleString Key="Client" Value="Client" />
+      <LocalizedSampleString Key="Delivery_Address" Value="Delivery address" />
+      <LocalizedSampleString Key="Price_Cubic_Meter" Value="Price per cubic meter" />
+      <LocalizedSampleString Key="Price_Cubic_Yard" Value="Price per cubic yard" />
+      <LocalizedSampleString Key="Contact_Email" Value="Contact email" />
+      <LocalizedSampleString Key="Delivery_Date" Value="Delivery date" />
+      <LocalizedSampleString Key="Ammount_Cubic_Meter" Value="Amount in cubic meter" />
+      <LocalizedSampleString Key="Ammount_Cubic_Yard" Value="Amount in cubic yard" />
+      <LocalizedSampleString Key="Free_Delivery" Value="Apply free delivery" />
+      <LocalizedSampleString Key="Apply_Discount" Value="Apply discount" />
+      <LocalizedSampleString Key="Total" Value="Total: " />
+      <LocalizedSampleString Key="Create_Order" Value="Create Purchase Order" />
+      <LocalizedSampleString Key="Order_Created" Value="Order successfully created!" />
+      <LocalizedSampleString Key="order_details" Value="Order details" />
+      <LocalizedSampleString Key="product" Value="Product: " />
+      <LocalizedSampleString Key="shoe_brand" Value="CHEAP HIGH QUALITY MEN'S SHOES BRAND 2015" />
+      <LocalizedSampleString Key="size_info" Value="To get the warning message, enter larger size than 46 or smaller then 37." />
+      <LocalizedSampleString Key="color_info" Value="To get the warning message, enter a value that is not present in the dropdown list." />
+      <LocalizedSampleString Key="quantity_info" Value="To get the warning message, click the spin arrows until you reach the limit." />
+      <LocalizedSampleString Key="promo_code_info" Value="To get the warning message paste a text longer than 6 symbols." />
+      <LocalizedSampleString Key="size_label" Value="Shoe size (37-46)" />
+      <LocalizedSampleString Key="color_label" Value="Shoe Color" />
+      <LocalizedSampleString Key="quantity_label" Value="Quantity" />
+      <LocalizedSampleString Key="code_label" Value="Enter promo code (up to 6 symbols)" />
+      <LocalizedSampleString Key="shipping_price" Value="Price before shipping: $53." />
+      <LocalizedSampleString Key="Company_Name" Value="Company name" />
+      <LocalizedSampleString Key="Street_Address" Value="Street address, P.O. box" />
+      <LocalizedSampleString Key="Date_Placeholder" Value="12/30/2015" />
+      <LocalizedSampleString Key="Color_Blue" Value="blue" />
+      <LocalizedSampleString Key="Color_Red" Value="red" />
+      <LocalizedSampleString Key="Color_Brown" Value="brown" />
+      <!--Updated editors samples localization strings.-->
+      <!--CheckboxEditor sample-->
+      <LocalizedSampleString Key="ig_professional" Value="Configure your Infragistics Professional" />
+      <LocalizedSampleString Key="component_suit" Value="UI component suite" />
+      <LocalizedSampleString Key="icon_pack" Value="Icon pack" />
+      <LocalizedSampleString Key="indigo_studio" Value="Indigo Studio" />
+      <LocalizedSampleString Key="order_now" Value="Order now" />
+      <!--CurrencyEditor and PercentEditor samples-->
+      <LocalizedSampleString Key="gross_income" Value="Gross Income" />
+      <LocalizedSampleString Key="gross_money" Value="$ 6,000.00" />
+      <LocalizedSampleString Key="nett_income" Value="Net Income" />
+      <LocalizedSampleString Key="nett_money" Value="$ 6,276.32" />
+      <LocalizedSampleString Key="federal_tax" Value="Federal Tax" />
+      <LocalizedSampleString Key="state_tax" Value="State Tax" />
+      <LocalizedSampleString Key="social_security" Value="Social Security" />
+      <LocalizedSampleString Key="medicare" Value="Medicare" />
+      <LocalizedSampleString Key="dollar" Value="$ " />
+      <!--NumericEditor sample-->
+      <LocalizedSampleString Key="federal_tax_percent" Value="Federal Tax %" />
+      <LocalizedSampleString Key="state_tax_percent" Value="State Tax %" />
+      <LocalizedSampleString Key="social_security_percent" Value="Social Security %" />
+      <LocalizedSampleString Key="medicare_percent" Value="Medicare %" />
+      <!--MaskEditor sample-->
+      <LocalizedSampleString Key="ultimate" Value="Register your Infragistics Ultimate bundle" />
+      <LocalizedSampleString Key="zip_code" Value="Zip Code" />
+      <LocalizedSampleString Key="serial_number" Value="Serial Number" />
+      <LocalizedSampleString Key="phone_number" Value="Phone Number" />
+      <LocalizedSampleString Key="email" Value="Email" />
+      <LocalizedSampleString Key="cancel" Value="Cancel" />
+	  <LocalizedSampleString Key="clear" Value="Clear" />
+	  <LocalizedSampleString Key="reset" Value="Reset" />
+	  <LocalizedSampleString Key="enable" Value="Enable" />
+      <LocalizedSampleString Key="john_email" Value="john@email.com" />
+      <!--TextEditor sample-->
+      <LocalizedSampleString Key="note" Value="Note (Optional)" />
+      <LocalizedSampleString Key="lock" Value="Lock for editing" />
+      <LocalizedSampleString Key="prevent_submission" Value="Prevent from submission" />
+	  <LocalizedSampleString Key="name_placeholder" Value="John" />
+	  <LocalizedSampleString Key="family_placeholder" Value="Anderson" />
+      <LocalizedSampleString Key="password_placeholder" Value="********" />
+      <LocalizedSampleString Key="phone_placeholder" Value="(555) 555-555" />
+      <LocalizedSampleString Key="info_message" Value="Checking this will make the comment area readonly." />
+      <!--DateEditor and DatePicker samples-->
+      <LocalizedSampleString Key="book_flight" Value="Book your flight" />
+      <LocalizedSampleString Key="current_time" Value="Right now it is" />
+      <LocalizedSampleString Key="departure" Value="Departure" />
+      <LocalizedSampleString Key="around" Value="Around" />
+      <LocalizedSampleString Key="return" Value="Return" />
+      <LocalizedSampleString Key="oneway_ticket" Value="One way ticket" />
+      <LocalizedSampleString Key="book" Value="Book" />
+      <LocalizedSampleString Key="date_input_format" Value="ddd, MMM d, yyyy" />
+      <LocalizedSampleString Key="datepicker_regional" Value="en-US" />
+      <!--TimePicker sample-->
+      <LocalizedSampleString Key="day_organizer" Value="Organize your day" />
+      <LocalizedSampleString Key="alarm_time" Value="Set morning alarm time" />
+      <LocalizedSampleString Key="lunch_break" Value="Set lunchbreak start time" />
+      <LocalizedSampleString Key="meeting" Value="Set meeting start time" />
+      <LocalizedSampleString Key="meeting_workingHours" Value="(Between 09:00 AM and 06:00 PM)" />  
+    </SampleStrings>
+    <Description>
+      Help users enter validated data into your Web applications right the first time with our localizable jQuery editors and accompanying controls for ASP.NET MVC that handle flexible input masks, dates, numbers, currencies, percentages, text - even passwords!
+    </Description>
+    <PageKeywords>igEditor,igTextEditor,igNumericEditor,igMaskEditor,igCurrencyEditor,igPercentEditor,igDateEditor</PageKeywords>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Name>エディター</Name>
+    <SampleStrings>
+      <LocalizedSampleString Key="Basic_Editors_Date" Value="2012/07/07"/>
+      <LocalizedSampleString Key="KO_IG_Editors" Value="Ignite UI for jQuery エディター"/>
+      <LocalizedSampleString Key="KO_Plain_Editors" Value="プレーン INPUT 要素" />
+      <LocalizedSampleString Key="KO_Order_Date" Value="注文日" />
+	  <LocalizedSampleString Key="KO_Order_Time" Value="注文時間" />
+	  <LocalizedSampleString Key="KO_Ship_Date" Value="出荷日付" />
+	  <LocalizedSampleString Key="KO_Ship_Time" Value="出荷時期" />
+      <LocalizedSampleString Key="KO_Due_in_Days" Value="期限 (日)" />
+      <LocalizedSampleString Key="KO_Customer_Name" Value="顧客名" />
+      <LocalizedSampleString Key="KO_Contact_Phone" Value="電話番号" />
+	  <LocalizedSampleString Key="KO_Contact_Phone_Mask" Value="(マスク: 000-000-0000)" />
+      <LocalizedSampleString Key="KO_Advance_Payment" Value="前払い" />
+      <LocalizedSampleString Key="KO_Discount_Percent" Value="割引率" />
+      <LocalizedSampleString Key="default_config" Value="デフォルトの構成" />
+      <LocalizedSampleString Key="number_pattern" Value="番号リストの構成" />
+      <!--<LocalizedSampleString Key="symbol_config" Value="記号とセパレーターの構成" />-->
+      <LocalizedSampleString Key="date_config" Value="日付と時間構成" />
+      <LocalizedSampleString Key="time_config" Value="時間構成" />
+      <LocalizedSampleString Key="constraints" Value="日付の制約、入力マスクの非表示" />
+      <LocalizedSampleString Key="enter_today" Value="今日の日付の入力" />
+      <LocalizedSampleString Key="enUS" Value="英語 (米国)" />
+      <LocalizedSampleString Key="Japan" Value="日本" />
+      <LocalizedSampleString Key="india" Value="タミル (インド)" />
+      <LocalizedSampleString Key="text_editor" Value="テキスト エディター" />
+      <LocalizedSampleString Key="date_picker" Value="日付の選択" />
+      <LocalizedSampleString Key="date_picker_ja_loc" Value="日付の選択" />
+      <LocalizedSampleString Key="date_time_editor" Value="日付および時刻エディター" />
+      <LocalizedSampleString Key="currency_editor" Value="通貨エディター" />
+      <LocalizedSampleString Key="percent_editor" Value="パーセンテージ エディター" />
+      <LocalizedSampleString Key="mask_editor" Value="マスク エディター" />
+      <LocalizedSampleString Key="Mask" Value="マスク" />
+      <LocalizedSampleString Key="signed_byte" Value="数字 (符号付きバイト)" />
+      <LocalizedSampleString Key="currency_range" Value="通貨、範囲" />
+      <LocalizedSampleString Key="date_range" Value="日付: 1900/1/1..2200/12/31" />
+      <LocalizedSampleString Key="Submit" Value="送信" />
+      <LocalizedSampleString Key="form_submit" Value="フォームの送信" />
+      <LocalizedSampleString Key="validation_options" Value="検証オプション" />
+      <LocalizedSampleString Key="Required" Value="必須" />
+      <LocalizedSampleString Key="validate_onblur" Value="onblur の検証" />
+      <LocalizedSampleString Key="validate_onchange" Value="onchange の検証" />
+      <LocalizedSampleString Key="validate_submit" Value="onsubmit の検証" />
+      <LocalizedSampleString Key="validate_form" Value="onFormSubmit の検証" />
+      <LocalizedSampleString Key="keep_focus" Value="フォーカスの保持" />
+      <LocalizedSampleString Key="show_icon" Value="アイコンの表示" />
+      <LocalizedSampleString Key="show_anim" Value="アニメーションを表示にする (ミリ秒)" />
+      <LocalizedSampleString Key="hide_anim" Value="アニメーションを非表示にする" />
+      <LocalizedSampleString Key="show_all_errors" Value="送信時にすべてのエラーを表示する" />
+      <LocalizedSampleString Key="custom_error_message" Value="カスタム エラー メッセージ" />
+      <LocalizedSampleString Key="enter_date" Value="日付の入力" />
+      <LocalizedSampleString Key="submit_fired" Value="送信イベントが発生しました" />
+      <LocalizedSampleString Key="form_submitting" Value="フォームを送信しています..." />
+      <LocalizedSampleString Key="Validation_Order" Value="注文" />
+      <LocalizedSampleString Key="Validation_OrderShipDate" Value="出荷日" />
+      <LocalizedSampleString Key="Validation_OrderDueDate" Value="期日" />
+      <LocalizedSampleString Key="Validation_CustomerName" Value="顧客名" />
+      <LocalizedSampleString Key="Validation_ShipMethod" Value="出荷の方法" />
+      <LocalizedSampleString Key="Validation_ContactPhone" Value="電話番号" />
+      <LocalizedSampleString Key="Validation_AdvancePaymentAmount" Value="前払い金額" />
+      <LocalizedSampleString Key="Validation_ContactEmailAddress" Value="メール アドレス" />
+      <LocalizedSampleString Key="Validation_SubmittedOrder" Value="完了した注文" />
+	  <LocalizedSampleString Key="Validation_Agree" Value="契約条件に同意" />
+      <LocalizedSampleString Key="ProductName" Value="製品名" />
+      <LocalizedSampleString Key="QuantityPerUnit" Value="内容量" />
+      <LocalizedSampleString Key="UnitPrice" Value="単価" />
+      <LocalizedSampleString Key="UnitsInStock" Value="在庫数" />
+      <LocalizedSampleString Key="UnitsOnOrder" Value="入荷待ち" />
+      <LocalizedSampleString Key="ReorderLevel" Value="再発注レベル" />
+      <LocalizedSampleString Key="product_saved" Value="製品を保存しました" />
+      <LocalizedSampleString Key="Standard" Value="標準" />
+      <LocalizedSampleString Key="OneDay" Value="1 日" />
+      <LocalizedSampleString Key="TwoDay" Value="2 日" />
+      <LocalizedSampleString Key="International" Value="海外発送" />
+      <LocalizedSampleString Key="order_ship_select" Value="出荷日を選択してください。" />
+	  <LocalizedSampleString Key="order_due_date" Value="期日を入力してください。" />
+      <LocalizedSampleString Key="customer_required" Value="顧客名を入力してください。" />
+      <LocalizedSampleString Key="name_length" Value="名前の長さは少なくとも 2 文字にする必要があります。" />
+      <LocalizedSampleString Key="select_ship" Value="出荷方法を選択してください。" />
+      <LocalizedSampleString Key="provide_phone" Value="電話番号を入力してください。" />
+      <LocalizedSampleString Key="advance_filled" Value="前払いフィールドに値を入力してください。" />
+      <LocalizedSampleString Key="advance_range" Value="{1} ~ {2} の値を入力してください。" />
+      <LocalizedSampleString Key="email_required" Value="メール アドレスを入力してください。" />
+	  <LocalizedSampleString Key="size_required" Value="サイズを入力してください。"/>
+      <LocalizedSampleString Key="negative_pattern" Value="負の数のパターン" />
+      <LocalizedSampleString Key="symbol_config" Value="10 進数およびグループ セパレーターの構成" />
+      <LocalizedSampleString Key="list_config" Value="リスト項目の構成" />
+      <LocalizedSampleString Key="spin_buttons" Value="スピン ボタンの構成" />
+      <LocalizedSampleString Key="ordered_units" Value="注文した単位数" />
+      <LocalizedSampleString Key="old_price" Value="以前の価格" />
+      <LocalizedSampleString Key="due_indays" Value="締め切り" />
+      <LocalizedSampleString Key="discount" Value="割引" />
+      <LocalizedSampleString Key="UnitPriceCurrency" Value="単価 (通貨)" />
+      <LocalizedSampleString Key="AveragePrice" Value="平均価格" />
+      <LocalizedSampleString Key="negative_pattern_placeholder" Value="負の数のパターン" />
+      <LocalizedSampleString Key="credit_init" Value="ローンの月賦を決定するには、ローン計算機を使用してください。" />
+      <LocalizedSampleString Key="credit_first_name" Value="名前" />
+      <LocalizedSampleString Key="credit_last_name" Value="名字" />
+      <LocalizedSampleString Key="credit_amount" Value="ローンの元本" />
+      <LocalizedSampleString Key="credit_currency" Value="通貨" />
+      <LocalizedSampleString Key="credit_interest_rate" Value="利率" />
+      <LocalizedSampleString Key="credit_start_date" Value="ローン開始日" />
+      <LocalizedSampleString Key="credit_term" Value="返済期間" />
+      <LocalizedSampleString Key="credit_is_salary" Value="給与の銀行振り込み" />
+      <LocalizedSampleString Key="credit_details" Value="ローンの詳細情報" />
+      <LocalizedSampleString Key="your_credit" Value="元本" />
+      <LocalizedSampleString Key="credit_eg" Value="例 " />
+      <LocalizedSampleString Key="credit_term_months" Value="返済期間 (月)" />
+      <LocalizedSampleString Key="credit_valid_start_date" Value="有効な開始日。" />
+      <LocalizedSampleString Key="credit_invalid_start_date" Value="無効な開始日。" />
+      <LocalizedSampleString Key="credit_will_return" Value="支払い額合計: " />
+      <LocalizedSampleString Key="credit_monthly_payment" Value="月の支払い: " />
+      <LocalizedSampleString Key="credit_pin_placeHolder" Value="PIN を入力してください" />
+      <LocalizedSampleString Key="textEd_submited_values" Value="送信した値" />
+      <LocalizedSampleString Key="textEd_title" Value="役職" />
+      <LocalizedSampleString Key="textEd_nickname" Value="ニックネーム" />
+      <LocalizedSampleString Key="enter_description" Value="説明" />
+      <LocalizedSampleString Key="textEd_enter_password" Value="パスワード" />
+      <LocalizedSampleString Key="pick_state" Value="州" />
+      <LocalizedSampleString Key="enter_first_name" Value="名前" />
+      <LocalizedSampleString Key="enter_last_name" Value="名字" />
+      <LocalizedSampleString Key="enter_user_name" Value="ユーザー名" />
+      <LocalizedSampleString Key="ReadOnly" Value="読み取り専用" />
+      <LocalizedSampleString Key="Disable" Value="無効" />
+      <LocalizedSampleString Key="will_not_be_submitted" Value="送信されません" />
+      <LocalizedSampleString Key="Values" Value="値" />
+      <LocalizedSampleString Key="Actual_Submit_Values" Value="実際の送信値" />
+      <LocalizedSampleString Key="first_name" Value="名前:" />
+      <LocalizedSampleString Key="middle_name" Value="ミドル ネーム:" />
+      <LocalizedSampleString Key="last_name" Value="名字:" />
+      <LocalizedSampleString Key="raw_text" Value="RAW テキスト:" />
+      <LocalizedSampleString Key="raw_text_with_required_prompts" Value="必要なプロンプトを持つ RAW テキスト:" />
+      <LocalizedSampleString Key="raw_text_with_all_prompts" Value="すべてのプロンプトを持つ RAW テキスト:" />
+      <LocalizedSampleString Key="raw_text_with_literals" Value="リテラルを持つ RAW テキスト:" />
+      <LocalizedSampleString Key="raw_text_with_required_prompts_and_literals" Value="必要なプロンプトおよびリテラルを持つ RAW テキスト:" />
+      <LocalizedSampleString Key="all_text" Value="すべてのテキスト (デフォルト値):" />
+      <LocalizedSampleString Key="success" Value="成功しました。" />
+      <LocalizedSampleString Key="Start_Date" Value="開始日" />
+      <LocalizedSampleString Key="End_Date" Value="終了日" />
+      <LocalizedSampleString Key="Change_DatePickers_dataMode" Value="DatePicker の dataMode オプションを変更" />
+      <LocalizedSampleString Key="DatePickers_submited_values" Value="DatePicker の送信された値" />
+      <LocalizedSampleString Key="dateEditors_submited_values" Value="DateEditor の送信された値" />
+      <LocalizedSampleString Key="Spin_buttons" Value="スピン ボタンの使用" />
+      <LocalizedSampleString Key="Range_editor" Value="範囲の使用" />
+      <LocalizedSampleString Key="dataMode_editModeText" Value="dataMode editModeText"/>
+      <LocalizedSampleString Key="dataMode_displayModeText" Value="dataMode displayModeText"/>
+      <LocalizedSampleString Key="Credit_Dear_Madam" Value="" />
+      <LocalizedSampleString Key="Credit_Dear_Madam_end" Value=" 様、以下はローン詳細です: " />
+      <LocalizedSampleString Key="thank_you" Value=" で予約しました。ありがとうございました。" />
+      <LocalizedSampleString Key="destination" Value="目的地" />
+      <LocalizedSampleString Key="example_one" Value="例: 3000" />
+      <LocalizedSampleString Key="example_two" Value="例: " />
+      <LocalizedSampleString Key="placeholderDate1" Value="new Date().getFullYear().toString()" />
+      <LocalizedSampleString Key="placeholderDate2" Value="new Date().getMonth().toString()" />
+      <LocalizedSampleString Key="placeholderDate3" Value="new Date().getDay().toString()" />
+      <LocalizedSampleString Key="lang" Value="ja" />
+      <LocalizedSampleString Key="Control_Name" Value="コントロール名" />
+      <LocalizedSampleString Key="HTML_Element" Value="HTML 要素" />
+      <LocalizedSampleString Key="IgniteUI_Controls" Value="Ignite UI for jQuery コントロール" />
+      <LocalizedSampleString Key="Measurement_Units" Value="測定単位" />
+      <LocalizedSampleString Key="metric" Value="メトリック" />
+      <LocalizedSampleString Key="imperial" Value="インペリアル" />
+      <LocalizedSampleString Key="Client" Value="顧客" />
+      <LocalizedSampleString Key="Delivery_Address" Value="配送先住所" />
+      <LocalizedSampleString Key="Price_Cubic_Meter" Value="キュービック メーターの価格" />
+      <LocalizedSampleString Key="Price_Cubic_Yard" Value="キュービック ヤードの価格" />
+      <LocalizedSampleString Key="Contact_Email" Value="連絡先のメール" />
+      <LocalizedSampleString Key="Delivery_Date" Value="出荷日付" />
+      <LocalizedSampleString Key="Ammount_Cubic_Meter" Value="キュービック メーターの量" />
+      <LocalizedSampleString Key="Ammount_Cubic_Yard" Value="キュービック ヤードの量" />
+      <LocalizedSampleString Key="Free_Delivery" Value="無料の出荷を適用" />
+      <LocalizedSampleString Key="Apply_Discount" Value="割引を適用" />
+      <LocalizedSampleString Key="Total" Value="合計: " />
+      <LocalizedSampleString Key="Create_Order" Value="注文書を作成" />
+      <LocalizedSampleString Key="Order_Created" Value="注文書が作成されました。" />
+      <LocalizedSampleString Key="order_details" Value="注文の詳細" />
+      <LocalizedSampleString Key="product" Value="製品: " />
+      <LocalizedSampleString Key="shoe_brand" Value="メンズ シューズ ブランド 2015 インフラジスティックス" />
+      <LocalizedSampleString Key="size_info" Value="警告メッセージを表示するには、47 以上または 36 以下のサイズを入力します。" />
+      <LocalizedSampleString Key="color_info" Value="警告メッセージを表示するには、ドロップダウン リストにない値を入力します。" />
+      <LocalizedSampleString Key="quantity_info" Value="警告メッセージを表示するには、制限までスピン矢印をクリックします。" />
+      <LocalizedSampleString Key="promo_code_info" Value="警告メッセージを表示するには、6 文字より長いメッセージを貼り付けます。" />
+      <LocalizedSampleString Key="size_label" Value="靴サイズ (37-46)" />
+      <LocalizedSampleString Key="color_label" Value="靴の色" />
+      <LocalizedSampleString Key="quantity_label" Value="数量" />
+      <LocalizedSampleString Key="code_label" Value="プロモーション コード (6 文字以下) を入力" />
+      <LocalizedSampleString Key="shipping_price" Value="配送前の価格: $53。" />
+      <LocalizedSampleString Key="Company_Name" Value="会社名" />
+      <LocalizedSampleString Key="Street_Address" Value="住所、私書箱番号" />
+      <LocalizedSampleString Key="Date_Placeholder" Value="2015/12/30" />
+      <LocalizedSampleString Key="Color_Blue" Value="青" />
+      <LocalizedSampleString Key="Color_Red" Value="赤" />
+      <LocalizedSampleString Key="Color_Brown" Value="茶" />
+      <!--Updated editors samples localization strings.-->
+      <!--CheckboxEditor sample-->
+      <LocalizedSampleString Key="ig_professional" Value="Infragistics Professional の構成" />
+      <LocalizedSampleString Key="component_suit" Value="UI コンポーネント" />
+      <LocalizedSampleString Key="icon_pack" Value="アイコン パック" />
+      <LocalizedSampleString Key="indigo_studio" Value="Indigo Studio" />
+      <LocalizedSampleString Key="order_now" Value="注文" />
+      <!--CurrencyEditor and PercentEditor samples-->
+      <LocalizedSampleString Key="gross_income" Value="売上総利益" />
+      <LocalizedSampleString Key="gross_money" Value="￥738990.00" />
+      <LocalizedSampleString Key="nett_income" Value="当期純利益" />
+      <LocalizedSampleString Key="nett_money" Value="￥773022.95" />
+      <LocalizedSampleString Key="federal_tax" Value="国税" />
+      <LocalizedSampleString Key="state_tax" Value="地方税" />
+      <LocalizedSampleString Key="social_security" Value="国民年金" />
+      <LocalizedSampleString Key="medicare" Value="医療保険" />
+      <LocalizedSampleString Key="dollar" Value="￥" />
+      <!--NumericEditor sample-->
+      <LocalizedSampleString Key="federal_tax_percent" Value="国税 %" />
+      <LocalizedSampleString Key="state_tax_percent" Value="地方税 %" />
+      <LocalizedSampleString Key="social_security_percent" Value="国民年金 %" />
+      <LocalizedSampleString Key="medicare_percent" Value="医療保険 %" />
+      <!--MaskEditor sample-->
+      <LocalizedSampleString Key="ultimate" Value="Ultimate 製品の登録" />
+      <LocalizedSampleString Key="zip_code" Value="郵便番号" />
+      <LocalizedSampleString Key="serial_number" Value="製品番号" />
+      <LocalizedSampleString Key="phone_number" Value="電話番号" />
+      <LocalizedSampleString Key="email" Value="電子メール" />
+      <LocalizedSampleString Key="cancel" Value="キャンセル" />
+	  <LocalizedSampleString Key="clear" Value="クリア" />
+	  <LocalizedSampleString Key="reset" Value="リセット" />
+	  <LocalizedSampleString Key="enable" Value="有効にする" />
+      <LocalizedSampleString Key="john_email" Value="john@email.com" />
+      <!--TextEditor sample-->
+      <LocalizedSampleString Key="note" Value="コメント" />
+      <LocalizedSampleString Key="lock" Value="編集のロック" />
+      <LocalizedSampleString Key="prevent_submission" Value="送信の禁止" />
+	  <LocalizedSampleString Key="name_placeholder" Value="ジョン" />
+	  <LocalizedSampleString Key="family_placeholder" Value="アンダーソン" />
+      <LocalizedSampleString Key="password_placeholder" Value="********" />
+      <LocalizedSampleString Key="phone_placeholder" Value="(555) 555-555" />
+      <LocalizedSampleString Key="info_message" Value="チェックするとコメント領域を読み取り専用にします。" />
+      <!--DateEditor and DatePicker samples-->
+      <LocalizedSampleString Key="book_flight" Value="航空券の予約" />
+      <LocalizedSampleString Key="current_time" Value="今日" />
+      <LocalizedSampleString Key="departure" Value="往路" />
+      <LocalizedSampleString Key="around" Value="前後" />
+      <LocalizedSampleString Key="return" Value="復路" />
+      <LocalizedSampleString Key="oneway_ticket" Value="片道" />
+      <LocalizedSampleString Key="book" Value="予約" />
+      <LocalizedSampleString Key="date_input_format" Value="yyyy 年 M 月 d 日 (ddd)" />
+      <LocalizedSampleString Key="datepicker_regional" Value="ja" />
+      <!--TimePicker sample-->
+      <LocalizedSampleString Key="day_organizer" Value="スケジュール" />
+      <LocalizedSampleString Key="alarm_time" Value="目覚ましアラーム設定" />
+      <LocalizedSampleString Key="lunch_break" Value="ランチ開始時間の設定" />
+      <LocalizedSampleString Key="meeting" Value="ミーティング開始時間の設定" />
+      <LocalizedSampleString Key="meeting_workingHours" Value="(09:00 ～ 18:00)" />
+    </SampleStrings>
+    <Description>
+      jQuery エディターは、入力マスク、日付、数値、通貨、パーセント、テキスト、パスワードの検証など、豊かなデータ検証機能を提供します。
+    </Description>
+    <PageKeywords>igEditor,igTextEditor,igNumericEditor,igMaskEditor,igCurrencyEditor,igPercentEditor,igDateEditor</PageKeywords>
+  </LocalizedContent>
+  <ClientApiUrl></ClientApiUrl>
+  <HelpPageName>igeditors-landingpage</HelpPageName>
+  <ForumNumber>500</ForumNumber>
+  <IconImage>jquery-editors-logo.png</IconImage>
+  <ClientRuntime>jQueryUI</ClientRuntime>
+  <TOC>
+    <Sample>credit</Sample>
+    <!--<Sample>basic-usage</Sample>-->
+    <Sample>currency-editor</Sample>
+    <Sample>percent-editor</Sample>
+    <Sample>date-and-time-formats</Sample>
+    <Sample>localizing-editors</Sample>
+    <Sample>bind-editors-with-ko</Sample>
+    <Sample>load-and-save-form-values</Sample>
+    <Sample>data-annotation-validation</Sample>
+    <Sample>text-editor</Sample>
+    <Sample>text-editor-mvc</Sample>
+    <Sample>numeric-editor</Sample>
+    <Sample>numeric-editor-mvc</Sample>
+    <Sample>mask-editor</Sample>
+    <Sample>mask-editor-mvc</Sample>
+    <Sample>mask-editor-basic</Sample>
+    <Sample>checkbox-editor</Sample>
+    <Sample>date-editor-mvc</Sample>
+    <Sample>date-editor</Sample>
+    <Sample>date-picker-new</Sample>   
+    <Sample>typescript</Sample>
+    <Sample>angular</Sample>
+    <Sample>date-picker-overview</Sample>
+    <Sample>with-igeditors</Sample>
+    <Sample>time-picker</Sample>
+  </TOC>
+</Component>

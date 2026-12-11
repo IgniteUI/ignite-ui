@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <!-- 1. Load libraries -->
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <!-- ReactJS library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../data-files/continents-with-countries-and-cities.js.js"></script>
+    <!-- Ignite UI for jQuery ReactJS Files -->
+    <script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+</head>
+<body>
+    <div id="app">
+        <script type="text/babel">
+            var App = React.createClass({
+                render: function() {
+                    let northwindProductsEN = [
+                        { "ProductID": 1, "ProductName": "Chai" }, { "ProductID": 2, "ProductName": "Chang" }, { "ProductID": 3, "ProductName": "Aniseed Syrup"}, { "ProductID": 4, "ProductName": "Chef Anton\u0027s Cajun Seasoning" },
+                        { "ProductID": 5, "ProductName": "Chef Anton\u0027s Gumbo Mix" }, { "ProductID": 6, "ProductName": "Grandma\u0027s Boysenberry Spread" }, { "ProductID": 7, "ProductName": "Uncle Bob\u0027s Organic Dried Pears" },
+                        { "ProductID": 8, "ProductName": "Northwoods Cranberry Sauce" }, { "ProductID": 9, "ProductName": "Mishi Kobe Niku" }, { "ProductID": 10, "ProductName": "Ikura" }, { "ProductID": 11, "ProductName": "Queso Cabrales", "CategoryName": "Dairy Products" },
+                        { "ProductID": 12, "ProductName": "Queso Manchego La Pastora" }, { "ProductID": 13, "ProductName": "Konbu" }, { "ProductID": 14, "ProductName": "Tofu" }, { "ProductID": 15, "ProductName": "Genen Shouyu" },
+                        { "ProductID": 16, "ProductName": "Pavlova" }, { "ProductID": 17, "ProductName": "Alice Mutton" }, { "ProductID": 18, "ProductName": "Carnarvon Tigers" }, { "ProductID": 19, "ProductName": "Teatime Chocolate Biscuits" },
+                        { "ProductID": 20, "ProductName": "Sir Rodney\u0027s Marmalade" }, { "ProductID": 21, "ProductName": "Sir Rodney\u0027s Scones" }, { "ProductID": 22, "ProductName": "Gustaf\u0027s Knäckebröd" }, { "ProductID": 23, "ProductName": "Tunnbröd" },
+                        { "ProductID": 24, "ProductName": "Guaraná Fantástica" }, { "ProductID": 25, "ProductName": "NuNuCa Nuß-Nougat-Creme" }, { "ProductID": 26, "ProductName": "Gumbär Gummibärchen" }, { "ProductID": 27, "ProductName": "Schoggi Schokolade" },
+                        { "ProductID": 28, "ProductName": "Rössle Sauerkraut" }, { "ProductID": 29, "ProductName": "Thüringer Rostbratwurst" }, { "ProductID": 30, "ProductName": "Nord-Ost Matjeshering" }
+                    ];
+                    
+                    rowSelectionChanged: function (event, ui) {
+                        var selectedCity = $("#grid").data("igGrid").dataSource.dataView()[args.row.index];
+                        this.zoomMapTo(selectedCity.Latitude, selectedCity.Longitude, 0.5);
+                    });
+
+                    expanded: function() {
+                        $("#grid_headers").css("width", "100%");
+                        $("#grid").css("width", "100%");
+                    }
+
+                    treeRendered: function(evt, ui) {
+                        let unitedStatesNodeElement = ui.owner.nodeByPath("0_0");
+                        let unitedStatesNode = ui.owner.nodeFromElement(unitedStatesNodeElement);
+
+                        this.initMap();
+                        this.initCitiesGrid(unitedStatesNode.data.Cities);
+
+                        ui.owner.expandToNode(unitedStatesNodeElement);
+                        ui.owner.select(unitedStatesNodeElement);
+                    }
+
+                    treeSelectionChanged: function (evt, ui) {
+                        let node = ui.selectedNodes[0];
+                        this.zoomMapTo(node.data.Latitude, node.data.Longitude, 23);
+
+                        $("#grid").igGrid("dataSourceObject", node.data.Cities);
+                        $("#grid").igGrid("dataBind");
+
+                        $("#detailSplitter").igSplitter("expandAt", 1);
+                    }
+
+                    initMap(): function() {
+                        let map = $("#map").igMap({
+                            width: "100%",
+                            height: "100%",
+                            crosshairVisibility: "visible",
+                            overviewPlusDetailPaneVisibility: "visible",
+                            overviewPlusDetailPaneBackgroundImageUri: "https://www.igniteui.com/images/samples/splitter/world.png",
+                            panModifier: "control",
+                            backgroundContent: {
+                                type: "openStreet"
+                            },
+                            windowResponse: "immediate",
+                            windowRect: {
+                                left: 0.27,
+                                top: 0.20,
+                                height: 0.45,
+                                width: 0.45
+                            }
+                        });
+                        $("#map").find(".ui-widget-content").append("<span class='copyright-notice'><a href='https://www.openstreetmap.org/copyright'>© OpenStreetMap contributors</a></span>");
+                        return map;
+                    }
+
+                    initCitiesGrid: function (dataSource) {
+                        let grid = $("#grid").igGrid({
+                            width: "100%",
+                            height: "99%",
+                            dataSource: dataSource,
+                            defaultColumnWidth: "25%",
+                            features: [{
+                                name: "Selection",
+                                mode: "row"
+                            }]
+                        });
+
+                        return grid;
+                    }
+
+                    zoomMapTo: function (latitude, longitude, radius) {
+                        let geographic = this.geographichFromCentered({
+                            latitude: latitude,
+                            longitude: longitude,
+                            radius: radius
+                        });
+
+                        let zoom = this.map.zoomToGeographic(geographic);
+                    }
+
+                    //  Calculates the geographich coordinates of a square around a central point and radius
+                    geographichFromCentered(centered) {
+                        let geographic = {
+                            left: centered.longitude - centered.radius,
+                            top: centered.latitude - centered.radius,
+                            width: centered.radius * 2,
+                            height: centered.radius * 2
+                        };
+
+                        return geographic;
+                    }
+
+                    let splitterOptions = {
+                        height: 700,
+                        expanded: this.expanded,
+                        panels: [
+                            { size: 200, min: 100, max: 250 },
+                            { collapsible: true }
+                        ]
+                    }
+
+                    let detailSplitterOptions = {
+                        orientation: "horizontal",
+                        panels: [
+                            { size: 500, collapsible: true },
+                            { size: 200, collapsible: true }
+                        ]
+                    }
+
+                    let gridOptions = {
+                        width: "100%",
+                        height: "99%",
+                        dataSource: this.northwindProductsEN,
+                        defaultColumnWidth: "25%",
+                        features: [{
+                            name: "Selection",
+                            mode: "row",
+                            rowSelectionChanged: this.rowSelectionChanged
+                        }]
+                    }
+
+                    let mapOptions = {
+                        width: "100%",
+                        height: "100%",
+                        crosshairVisibility: "visible",
+                        overviewPlusDetailPaneVisibility: "visible",
+                        overviewPlusDetailPaneBackgroundImageUri: "https://www.igniteui.com/images/samples/splitter/world.png",
+                        panModifier: "control",
+                        backgroundContent: {
+                            type: "openStreet"
+                        },
+                        windowResponse: "immediate",
+                        windowRect: {
+                            left: 0.27,
+                            top: 0.20,
+                            height: 0.45,
+                            width: 0.45
+                        }
+                    }
+
+                    let treeOptions = {
+                        dataSource: this.continentsWithCountriesAndCitiesCoordinates,
+                        dataSourceType: "json",
+                        rendered: this.treeRendered,
+                        selectionChanged: this.treeSelectionChanged,
+                        bindings: {
+                            textKey: "Text",
+                            valueKey: "Text",
+                            childDataProperty: "Countries"
+                        }
+                    }
+
+                    return (
+                        <IgUpload id="igUpload1" mode="single"
+                                  autostartupload={true}
+                                  progressUrl="../../IGUploadStatusHandler.ashx"
+                                  controlId="serverID1"
+                                  onError={function (e, args) {showAlert(args);}}></IgUpload>
+                        }
+
+
+                        <IgSplitter id="splitter" options={splitterOptions}>
+                            <div><IgTree id="tree" options="{treeOptions}" /></div>
+                            <IgSplitter id="detailSplitter" options={detailSplitterOptions} >
+                                <div><IgMap id="map" options={mapOptions} /></div>
+                                <div><IgGrid id="grid" options={gridOptions} /></div>
+                            </IgSplitter>
+                        </IgSplitter>
+                    );
+                }
+            });
+
+            ReactDOM.render(
+                <App />,
+                document.getElementById("app")
+            );
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title> Infragistics jQuery Data Source - Remote Data Binding, Paging, Sorting and Filtering </title> 
+	<style type="text/css">
+		body {
+			font-family: Verdana;
+			font-size: 11pt;
+		}
+		
+		body table {
+			border-width: 1px;
+			border-color: green;
+			border-style: solid;
+			background-color: lightGrey;
+		}
+		
+		body table td {
+			border: 1px green solid;
+		}
+	</style>
+	
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script src="/lib/jquery-ui/jquery-ui.js"></script>
+	<link href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script type="text/javascript" src="https://ajax.aspnetcdn.com/ajax/jquery.templates/beta1/jquery.tmpl.js" integrity="sha384-x4m3YxjiQ0ASwxzIcMjdtHpJPB5XYU7ld+T3jwj0cvHQHejN4HUyKv84TGg0GXjn" crossorigin="anonymous"></script>
+	<link type="text/css" href="../shared/samples.css" rel="stylesheet" />
+	
+	<script id="tableTemplate" type="text/x-jquery-tmpl">
+		<tr> <td> ${Code} </td> <td> ${Name} </td> <td> ${Continent} </td>  <td> ${Region} </td> <td> ${SurfaceArea} </td> <td> ${Population} </td> <td> ${LifeExpectancy} </td> <td> ${GNP} </td> <td> ${LocalName} </td> <td> ${HeadOfState} </td> </tr>
+	</script>
+	
+		<script id="tableTemplate2" type="text/x-jquery-tmpl">
+		<tr> <td> ${Code} </td> <td> ${GNP} </td> </tr>
+	</script>
+
+	<script type="text/javascript"> 
+		var ds;
+		var cond = null; // filtering condition
+		var dir = "asc";
+		
+		$(document).ready(function () {
+			
+			// create a data source object
+			var render = function (success, error) {
+
+				if (success) {
+					$("#t1 tbody").empty();
+					$("#tableTemplate").tmpl(ds.dataView()).appendTo("#t1 tbody");
+					
+					// set total number of records
+					if (ds.settings.paging.enabled) {
+						$("#totalRecCount").text(ds.totalRecordsCount());
+					}
+				} else {
+					alert(error);
+				}
+			}
+			
+			//ds = new $.ig.DataSource({type: $.ig.Constants.DataSourceType.JSON, dataSource: "/api/world/countries", 
+			//schema: {fields:[ {name : "GNP", type: "number"}, {name : "Code"}]},
+			// callback can also eb specified as a first parameter of dataBind()
+			ds = new $.ig.DataSource({callback:render, dataSource: "/api/world/countries", responseDataKey: "records", responseTotalRecCountKey: "totalCount",
+			paging: {enabled : true, pageSize:10 }
+			
+			}).dataBind();
+			
+		});
+		
+		function filterCol2Local() {
+		
+			var expr = $("#filterCol2Local").val();
+			cond = $("#cond_list").val();
+			
+			ds.settings.filtering.type = "local";
+			ds.settings.sorting.type = "local";
+
+			ds.filter([{fieldName : "Code", expr: expr, cond : cond}], false);
+			
+			$("#t1 tbody").empty();
+			$("#tableTemplate").tmpl(ds.dataView()).appendTo("#t1 tbody");
+		}
+		
+		function filterCol2Remote() {
+		
+			var expr = $("#filterCol2Local").val();
+			cond = $("#cond_list").val();
+			
+			ds.settings.filtering.type = "remote";
+			ds.settings.sorting.type = "remote";
+			
+			ds.settings.filtering.expressions = [{fieldName : "Code", expr: expr, cond : cond}];
+			
+			ds.settings.urlParamsEncoded = function (sender, params) {
+				// reset paging
+				params.pagingParams = {};
+				//sender.settings.responseDataKey = "";
+			};
+			
+			ds.dataBind();
+			
+			$("#totalRecCount").text(ds.totalRecordsCount());
+		}
+		
+		function refresh() {
+			
+			ds.dataBind();
+		}
+		
+		function sortLocal() {
+			
+			dir = dir === "asc" ? "desc" : "asc";
+			// local sort
+			ds.sort("GNP " + dir);
+			
+			ds.settings.sorting.type = "local";
+			ds.settings.filtering.type = "local";
+			
+			$("#t1 tbody").empty();
+			$("#tableTemplate").tmpl(ds.dataView()).appendTo("#t1 tbody");
+		}
+		
+		function sortRemote() {
+			
+			dir = dir === "asc" ? "desc" : "asc";
+			
+			ds.settings.sorting.type = "remote";
+			ds.settings.filtering.type = "remote";
+			
+			// remote sort
+			ds.settings.sorting.exprString = "GNP " + dir;
+			ds.dataBind();
+			
+			$("#totalRecCount").text(ds.totalRecordsCount());
+		}
+		
+	</script>
+</head>
+<body>
+	<br> Total number of records on the backend (when paging is enabled): <span id="totalRecCount"></span>
+	<br> <input value="Refresh data (remotely)" id="refresh" type="button" onclick="refresh(); return false;"/>
+	<br> <div style='display:inline;'> Filtering condition:
+<select id="cond_list">
+	<option value="StartsWith">Starts With</option>
+	<option value="EndsWith">Ends With</option>
+	<option value="Contains">Contains</option>
+	<option value="DoesNotContain">Does Not Contain</option>
+	<option value="Equals">Equals</option>
+	<option value="DoesNotEqual">Does Not Equal</option>
+	<option value="LessThan">Less Than</option>
+	<option value="GreaterThan">Greater Than</option>
+	<option value="Before">Before</option>
+	<option value="After">After</option>
+	<option value="Today">Today</option>
+	<option value="Yesterday">Yesterday</option>
+	<option value="LastMonth">Last Month</option>
+</select>
+</div>
+	<br><div style='display:inline;'><input id="filterCol2Local" name="filterCol2Local"/><input type="button" value="filter table col 2 LOCAL" onclick="filterCol2Local(); return false;" /><input type="button" value="filter table col 2 REMOTE" onclick="filterCol2Remote(); return false;" /></div>
+	
+	<br><div style='display:inline;'><input type="button" value="sort by GNP local" onclick="sortLocal(); return false;" /></div>
+		<br><div style='display:inline;'><input type="button" value="sort by GNP remote" onclick="sortRemote(); return false;" /></div>
+	
+	
+	<table id="t1" cellpadding=5 cellspacing=0>
+	<tbody></tbody>
+	</table>
+	
+</body>
+</html>

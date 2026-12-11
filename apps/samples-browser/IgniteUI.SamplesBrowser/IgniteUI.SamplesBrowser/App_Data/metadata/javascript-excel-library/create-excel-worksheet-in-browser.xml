@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Creating Excel Worksheet from igGrid</Title>
+    <Description>
+      The new Client-Side Excel Library is a JavaScript-only client-side library that can be used to load and save Microsoft Excel documents.
+      This sample demostrates how to  export the contents of an igGrid to an Excel workbook.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Client Side Excel Library Overview" TopicName="Client_Side_Excel_Library_Overview"/>
+      <HelpTopic Title="Using the Client Side Excel Library" TopicName="Using_the_Client_Side_Excel_Library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>igGrid から Excel ワークシートを作成</Title>
+    <Description>
+      新しいクライアント サイド Excel ライブラリは、Microsoft Excel 文書を読み込み、保存する JavaScript クライアント サイド ライブラリです。
+      このサンプルでは、igGrid のコンテンツを Excel ワークブックにエクスポートする方法を紹介します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="クライアント サイド Excel ライブラリの概要" TopicName="Client_Side_Excel_Library_Overview"/>
+      <HelpTopic Title="クライアント サイド Excel ライブラリの使用" TopicName="Using_the_Client_Side_Excel_Library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Exporting, Excel</Tags>
+</Sample>

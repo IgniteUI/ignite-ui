@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+    <ShortDescription>This sample demonstrates using the ASP.NET MVC helper for the Layout Manager control.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igLayoutManager" TopicName="iglayoutmanager-adding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+    <ShortDescription>このサンプルでは、レイアウト マネージャーの ASP.NET MVC ヘルパーを使用する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igLayoutManager の追加" TopicName="iglayoutmanager-adding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <IsResponsive>True</IsResponsive>
+  <Tags>Layouts,ASP.NET MVC</Tags>
+</Sample>

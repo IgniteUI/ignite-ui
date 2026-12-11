@@ -1,0 +1,385 @@
+# Changelog
+
+All notable changes to Ignite UI for jQuery: the controls, the product packages and the ASP.NET MVC
+and ASP.NET Core wrappers. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Releases are listed newest first; service releases of different lines that shipped on the same day are
+listed together. Customers read the same entries in the documentation's
+[General Changelog](https://www.igniteui.com/help/general-changelog).
+
+<!--
+Every bug fix and new feature in the controls (packages/igniteui/Source, or a bump of the pinned
+open-source commit or the xplatform package) or in the MVC and ASP.NET Core wrappers (packages/mvc)
+adds an entry under "Unreleased" in the same pull request.
+
+- Sections, in this order: Added, Changed, Breaking Changes, Deprecated, Removed, Fixed, Security.
+- Start the entry with the control or package (igGridPaging, ASP.NET Core, ...) and write it for
+  customers: what they see, not how the code changed.
+- End it with the issue: a link for a public IgniteUI/ignite-ui issue, "(#123)" for an issue in this
+  repository. Issues of this repository are dropped when the entry is copied to the documentation.
+- At release, "Unreleased" becomes "<version> - <yyyy-mm-dd>". A fix that also ships in a service
+  release of another line is listed under that release's version too.
+-->
+
+## Unreleased
+
+### Changed
+
+- ASP.NET MVC, ASP.NET Core: the wrapper assemblies (`Infragistics.Web.Mvc`, `Infragistics.Web.AspNetCore` and their
+  Japanese resource assemblies) are Authenticode-signed by Infragistics, like the NuGet packages. (#31)
+- ASP.NET Core: `Infragistics.Web.AspNetCore` is strong-named, with the same key as the MVC wrappers (public key
+  token `7dd5c3163f2cd0cb`). (#31)
+
+### Breaking Changes
+
+- ASP.NET Core: the package no longer contains a build for .NET Framework 4.6 (`lib/net46`), which ran
+  on ASP.NET Core 1.0. Microsoft supports neither any more. Applications on .NET 5 or later are not
+  affected; applications that run ASP.NET Core on .NET Framework can keep using an earlier version of
+  the package. (#17)
+
+### Removed
+
+- Ignite UI Scaffolder: the Visual Studio extension (NuGet `Infragistics.jQuery.Extension.Scaffolder`) is no
+  longer built or shipped. It installs only into Visual Studio 2013 to 2017. (#161)
+
+### Fixed
+
+- igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
+  fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
+  (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
+  ([#2341](https://github.com/IgniteUI/ignite-ui/issues/2341))
+- igPopover, igNotifier: `destroy` removes the handler the popover had bound to the window's `resize` event. It
+  used to stay, so every destroyed popover and notifier stayed in memory and was repositioned on each resize.
+  ([#2308](https://github.com/IgniteUI/ignite-ui/issues/2308))
+- Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
+  and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
+  memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
+- igColorPicker: `destroy` removes the colours it rendered and its class from the element. Until now they stayed,
+  and a click on a colour of the destroyed picker still selected it and fired `colorSelected`.
+  ([#2343](https://github.com/IgniteUI/ignite-ui/issues/2343))
+- igSplitButton: destroying a split button while its list is open, or right after its arrow lost the focus, no
+  longer throws `Cannot read properties of undefined (reading 'hide')` 150 ms later and no longer fires
+  `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
+  prior to initialization` when destroyed with its colour picker open, is fixed with it.
+  ([#2337](https://github.com/IgniteUI/ignite-ui/issues/2337))
+- igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
+  `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
+  of jQuery objects. (#94)
+- igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
+- igGridFiltering: with the Japanese resources, the aria-label of each filter editor names its column
+  instead of reading `${columName}`. (#131)
+- igGridFiltering: a grid with `showHeader: false` and filtering in simple mode renders again. Since 18.2 it
+  threw `Cannot read properties of undefined (reading 'getEditor')`; filtering it through the `filter` method
+  works as well. (#250)
+- igGridHiding, igGridRowSelectors: with the Japanese resources, the column chooser labels the button that
+  hides a column 非表示 and the one that shows it 表示; the two were swapped. With the Bulgarian resources,
+  the deselect-all overlay shows the number of deselected records instead of the text `${checked}`. (#237)
+- igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
+  page until the grid is bound again, also when the grid was given a data source instance. As
+  documented, it now rebinds the grid: `dataBinding` and `dataBound` fire, and remote data is
+  requested once more without paging parameters. (#71)
+- igHierarchicalGrid: with continuous virtualization, expand animations turned off and more than one
+  child layout, the vertical scrollbar takes the full height of the expanded rows. It grew by less, so
+  with enough rows expanded the records after them could not be scrolled to. (#134)
+- igGridPaging: changing `type`, `showPageSizeDropDown`, `pageSizeDropDownLocation`,
+  `showPagerRecordsLabel` or `visiblePageCount` after initialization still throws, but no longer
+  changes the option's value. A refused change of `type` to `"remote"` no longer stops local paging at
+  the next data bind. (#72)
+- igGridResizing: no longer throws `ths.push is not a function` with jQuery 4 in a grid with fixed
+  columns, so such a grid can be created and `fixColumn` works again. jQuery 4 removed the array
+  methods of jQuery objects. (#103)
+- igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
+  which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
+  bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
+- igGridHiding: `hideMultiColumns` and `showMultiColumns` hide or show every listed column when the
+  list contains the key of a multi-column header followed by other keys. The keys after the header were
+  ignored, and when the header came later in the list than it has columns, the call never returned and
+  the page stopped responding. (#127)
+- igGridExcelExporter: the Excel table of an exported igTreeGrid covers every record also when the last
+  top-level records have no child records. It ended at the last child row, leaving those records out of
+  the table's filtering, sorting and styling. (#236)
+- igGridGroupBy: with local grouping, `dataBind` on a grid grouped by an unbound column ungroups it as
+  before and now shows the column's values; every cell of the column was empty until the next
+  `dataBind`. With several unbound columns grouped, all of them are ungrouped. (#149)
+- igGrid: changing the `regional` option of a grid grouped with igGridGroupBy and `groupSummaries` formats
+  each record's values in its own row. From the first group summary row on, the formatted columns showed
+  other records' values, and the group summary rows lost their summaries. (#229)
+- igGridGroupBy: a grid set to group an unbound column from the start (`columnSettings` with
+  `isGroupBy: true`) is created instead of throwing `Cannot read properties of undefined (reading
+  'show')`. With local grouping it starts ungrouped, as `dataBind` leaves such a grid, because the
+  values of unbound columns are computed after the data is grouped. (#145)
+- igGridSelection: in cell mode, Left on the first cell of a row and Right on the last cell move the
+  active cell to the previous or next row also when the cell was made active without a click, for
+  example with `selectCell`. The first such key press threw `Cannot read properties of undefined` and
+  the active cell did not move. (#180)
+- igGrid Knockout extension: the bridge the `igGrid` binding adds to the grid's table is destroyed with the grid
+  and leaves none of its event handlers behind. `igGrid("destroy")` left it on the table with all its
+  handlers, and its own `destroy` left one of them, which kept it in memory. (#245)
+- igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
+  the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
+  with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
+- igGridColumnMoving: loaded through an AMD loader, the module also loads `infragistics.templating.advanced`,
+  which its moving dialog needs. Without it the dialog showed its template's markup and its Move up and Move
+  down buttons threw. Pages that load the combined files or the scripts with script tags are not affected. (#238)
+- igGridHiding: no longer throws `fHCells.push is not a function` with jQuery 4 in a grid with
+  multi-column headers and fixed columns, which broke fixing, unfixing, hiding, showing and moving
+  columns there. (#97)
+- igGridExcelExporter: every export starts from the default `gridFeatureOptions`. An export turned on the
+  options of its grid's features (for example `hiding: "applied"`) for every later export on the page, so
+  the same grid could export differently depending on which grids were exported before it. (#235)
+- igGridMultiColumnHeaders, igGridRowSelectors, knockout extensions: work with jQuery 4, whose
+  `.attr(name, false)` removes the attribute instead of setting it to "false". With jQuery 4 the
+  collapse button of a multi-column header kept the "Expand" tooltip after its group was expanded
+  again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
+  igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
+  (#133)
+- igGridExcelExporter: dates an igHierarchicalGrid holds as `"/Date(…)/"` strings, as the ASP.NET MVC wrapper
+  sends them, are exported as dates again instead of the text `NaN`. (#231)
+- igGridUpdating: with `templatingEngine: "jsRender"` and jQuery 1.9, the row edit dialog opens when the
+  template that `rowEditDialogOptions.editorsTemplateSelector` or `dialogTemplateSelector` points to
+  starts with white space, as the examples in the API documentation do. Opening the dialog threw
+  `Syntax error, unrecognized expression`, so rows could not be edited. (#177)
+- igGridUpdating: `destroy` removes the feature's handlers that start editing from the grid's container,
+  and leaves the click handlers others bound there. Destroying the feature while the grid stayed kept it
+  in memory, F2 or Enter in a cell then threw `Cannot read properties of undefined (reading
+  'errorShowing')`, and every click handler on the container, also the application's, was removed. (#218)
+- igGridSorting: in multiple sorting mode, Apply in the sorting dialog keeps a local filter when it
+  removes the last sort. It showed every record again, also those the filter hides, while the filter
+  stayed applied. (#189)
+- igGridTooltips: `destroy` removes the feature's mouse handlers from the grid's rows and stops its
+  pending show and hide timers. Destroying the feature while the grid stayed kept it in memory, its
+  tooltip events kept firing when cells were hovered, and with `style: "popover"` moving to another
+  cell threw `cannot call methods on igPopover prior to initialization`. (#210)
+- ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
+  data. The action failed with an `InvalidCastException` on every request, and remote filtering and
+  paging of all levels failed with an `ArgumentNullException` as well. (#58)
+- ASP.NET Core: the CategoryChart helper renders the chart's container. It wrote the text
+  `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` in its place, so no chart appeared. (#59)
+- ASP.NET Core: `TreeModel.GetData(path, binding)` answers igTree's load on demand requests with the child
+  nodes' fields. It answered with an empty object per child, so expanding a node showed blank nodes. (#60)
+- ASP.NET Core: igUpload shows the errors and messages of the upload middleware, for example a file
+  refused by an `UploadStarting` handler. The middleware answered in UTF-16, which igUpload cannot read,
+  so a refused upload looked uploaded. It answers in UTF-8 now, as `text/xml`. (#61)
+- ASP.NET Core: the upload middleware works with the default settings of Kestrel and IIS, which refuse
+  synchronous I/O. The file size request and uploads over the size limit failed with "Synchronous
+  operations are disallowed" unless `AllowSynchronousIO` was set. (#62)
+- ASP.NET Core: `UseUploadHandlerMiddleware()` answers only igUpload's status requests, the requests for
+  `IGUploadStatusHandler.ashx` (igUpload's default progress URL, relative to the page) in any folder, and
+  other requests reach the rest of the application. It answered every request with `key` and `command`
+  parameters, whatever its path, with the upload status, and then ran the rest of the pipeline on the
+  started response, which logged an `InvalidOperationException`. For a progress URL with another file
+  name, pass its path: `app.UseUploadHandlerMiddleware("/your/path")`. (#63)
+- ASP.NET Core: the upload middleware resolves a relative upload folder (`UploadAppSettings.FileUploadPath`,
+  by default `~/Uploads`) against the application's content root and creates it when it is missing. It
+  used the current directory of the process, so uploads went to an unexpected folder or failed when the
+  application was started from another folder, for example as a service. Absolute folders are used as
+  they are. (#64)
+- ASP.NET Core: `GridModel.GetData()` and `GetData(path, layout)` no longer ignore the grid's remote
+  paging, sorting and filtering without a word when the model was created without the request
+  (`new GridModel()`, as in ASP.NET MVC) and answered with the first page, unsorted and unfiltered.
+  They now throw an `InvalidOperationException` that says how to pass the request: create the model
+  with `new GridModel(HttpContext)`, or call the new `GetData(HttpContext)` or
+  `GetData(HttpContext, path, layout)`. Models without remote features are not affected. (#65)
+- ASP.NET Core: a grid that requests its data with POST (`requestType: "POST"`) gets the page, sort
+  order and filter it asks for. Through `[GridDataSourceAction]` such requests failed with an
+  `ArgumentNullException`; `GridModel.GetData()` ignored their parameters, or applied them after the
+  records were written. The new `GridModel.GetDataAsync` and `DataBindAsync` methods read the request
+  without blocking a thread. (#66)
+- ASP.NET Core: `LargeJsonResult` writes the value it is created with: `new LargeJsonResult(value)`
+  wrote an empty body, because its `Value` property hid `JsonResult.Value`. `Value` is now
+  `JsonResult.Value`. `LargeJsonResult` and `ComboJsonResult` also finish only when the whole body is
+  written, so large answers are no longer cut off. (#67)
+- ASP.NET Core: the TileManager helper sets igTileManager's `splitterOptions` (enabled, collapsible,
+  collapsed and the splitter's events) with `SplitterOptions(...)`, as the ASP.NET MVC helper does.
+  Views ported from ASP.NET MVC that used it did not compile. (#68)
+- ASP.NET Core: the package's assemblies are built without the `DEBUG` symbol, so the wrapper's
+  debug-only checks (`Debug.Assert`) are no longer compiled into them, and IntelliSense shows the
+  descriptions of `GridUpdating.SaveChangesSuccessHandler`, `SaveChangesErrorHandler`, `WrapAround` and
+  `RowEditDialogOptions`, `ComboModel.Disabled`, `GroupByColumnSettingWrapper.CompareFunc` and
+  `SchedulerViewModeSettingsWrapper.View`, whose comments were malformed. (#74)
+- igScheduler: `destroy` removes the scheduler and its dialogs also after an occurrence of a recurring
+  appointment was opened. It threw `Cannot read properties of undefined (reading 'igButton')` and stopped
+  halfway, leaving the widget, its dialogs and their event handlers in the page. (#294)
+- igScheduler: with jQuery UI 1.14 the appointment dialog gets its class `ui-igscheduler-appointment-dialog`
+  again, so the theme's styles for it apply. jQuery UI 1.14 ignores the `dialogClass` option the dialog was
+  given it with. (#293)
+- igQRCodeBarcode: a page that loads a character encoding file, such as `infragistics.encoding_shift_jis.js`,
+  after `infragistics.dv.js` no longer fails to draw the QR code: `infragistics.dv.js` now includes
+  `infragistics.encoding.core.js`, which the encoding files build on. (#327)
+- Combined files: `infragistics.core.js`, `infragistics.lob.js` and `infragistics.dv.js` load through an AMD
+  loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
+  UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
+  script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
+
+### Security
+
+- ASP.NET Core: on .NET 5 the package depends on Newtonsoft.Json 13.0.3 instead of 12.0.2, which has a
+  known high severity vulnerability
+  ([GHSA-5crp-9r3c-p9vr](https://github.com/advisories/GHSA-5crp-9r3c-p9vr)). (#74)
+- ASP.NET Core: the package no longer depends on the `IgniteUI` package of the client files (`IgniteUI.JP`
+  for `Infragistics.Web.AspNetCore.JP`), which brought old jQuery packages with known moderate severity
+  vulnerabilities (jQuery 3.0.0, jQuery UI 1.12.0) into every project that referenced the wrapper.
+  ASP.NET Core projects could not use that package's files; get the client files from npm
+  (`@infragistics/ignite-ui-full`) or the Infragistics CDN. (#69)
+
+## 25.1.3 - 2026-06-03
+
+### Fixed
+
+- Resolved CSP violations coming from the usage of inline styles in disposable element created for
+  measurements ([#2292](https://github.com/IgniteUI/ignite-ui/issues/2292))
+
+## 24.2.20 - 2026-06-03
+
+### Fixed
+
+- Resolved CSP violations coming from the usage of inline styles in disposable element created for
+  measurements ([#2292](https://github.com/IgniteUI/ignite-ui/issues/2292))
+
+## 25.1.2 - 2025-12-12
+
+### Added
+
+- Ignite UI for ASP.NET Core now supports ASP.NET Core for .NET 10 projects. For more information see
+  the [Using Ignite UI for ASP.NET Core](https://www.igniteui.com/help/using-igniteui-controls-in-asp.net-core-project)
+  topic.
+
+### Breaking Changes
+
+- Ignite UI for ASP.NET Core no longer supports ASP.NET Core 3.1.
+
+## 24.2.12 - 2025-07-29
+
+### Fixed
+
+- Bug #36448 - Radial label format properties do not work. (eg. Title, SubTitles)
+- Bug #37244 - Excel Library - Custom DataValidation not working
+- Bug #37023 - DataChart - Tooltips are cut-off/offscreen if overflow is set to hidden
+- Bug #37685 - Spreadsheet - Poor rendering of numbers formatted with Arial font
+
+## 24.1.16 - 2025-07-29
+
+### Fixed
+
+- Bug #36448 - Radial label format properties do not work. (eg. Title, SubTitles)
+- Bug #37244 - Excel Library - Custom DataValidation not working
+
+## 24.2.10 - 2025-07-04
+
+### Breaking Changes
+
+- Separated `igTemplating` into two modules. The original `igTemplating` no longer allows conditions and
+  iterations (`{{if}}` and `{{each}}` clauses). This allows it to be CSP-compliant as it doesn't rely on
+  the creation of dynamic functions. To use conditions and iterations, you need to include the new
+  `igAdvancedTemplating` in your loader config or as a file `infragistics.templating.advanced.js`. The
+  `infragistics.core.js` bundle continues to include both modules and therefore the full functionality
+  of `igTemplating`.
+
+## 24.2.8 - 2025-05-27
+
+### Fixed
+
+- Replaced usage of left-over deprecated jQuery API functions
+- String functions such as `startsWith` and `endsWith` are now not replaced by a polyfill in modern
+  browsers
+
+## 24.1.14 - 2025-05-27
+
+### Fixed
+
+- Replaced usage of left-over deprecated jQuery API functions
+- String functions such as `startsWith` and `endsWith` are now not replaced by a polyfill in modern
+  browsers
+
+## 24.2.7 - 2025-04-03
+
+### Fixed
+
+- Replaced usage of additional deprecated jQuery API functions such as
+    - setting `outline` to 0 through `jQuery.css`
+    - `jQuery.isArray`
+    - shorthand functions such as `keydown`, `mousedown`, `dblclick`, `focus`, `select`
+
+## 24.1.12 - 2025-04-03
+
+### Fixed
+
+- Replaced usage of additional deprecated jQuery API functions such as
+    - setting `outline` to 0 through `jQuery.css`
+    - `jQuery.isArray`
+    - shorthand functions such as `keydown`, `mousedown`, `dblclick`, `focus`, `select`
+
+## 24.2.6 - 2025-02-28
+
+### Fixed
+
+- Replaced usage of deprecated jQuery API from various 3.x releases
+
+## 24.1.11 - 2025-02-28
+
+### Fixed
+
+- Replaced usage of deprecated jQuery API from various 3.x releases
+
+## 23.2.60 - 2025-02-28
+
+### Fixed
+
+- Replaced usage of deprecated jQuery API from various 3.x releases
+
+## 24.2.3 - 2025-01-14
+
+### Added
+
+- Ignite UI for ASP.NET Core now supports ASP.NET Core for .NET 9 projects. For more information see
+  the [Using Ignite UI for ASP.NET Core](https://www.igniteui.com/help/using-igniteui-controls-in-asp.net-core-project)
+  topic.
+- Ignite UI for jQuery now supports the recently released jQuery 3.7 and jQuery UI 1.14.
+- igGrid and igHierarchicalGrid
+    - new property `rowAttributeTemplate` allows for adding arbitrary attributes to rows
+      ([#2249](https://github.com/IgniteUI/ignite-ui/issues/2249))
+- igGridFiltering
+    - new property `filterCellLabelTemplate` (overridable per column through the corresponding column
+      setting) allows for displaying visual labels in header cells providing additional information
+      regarding the column filter ([#2244](https://github.com/IgniteUI/ignite-ui/issues/2244))
+
+## 24.1.9 - 2024-09-24
+
+### Added
+
+- Grid Filtering - ARIA attributes indicating expand/collapse state of the conditions dropdown
+  ([#2241](https://github.com/IgniteUI/ignite-ui/issues/2241), [#2243](https://github.com/IgniteUI/ignite-ui/issues/2243))
+- Grid Filtering - ARIA roles for buttons in the filtering row ([#2240](https://github.com/IgniteUI/ignite-ui/issues/2240))
+- Grid Filtering - more verbose ARIA label for filter inputs ([#2242](https://github.com/IgniteUI/ignite-ui/issues/2242))
+
+### Changed
+
+- Grid - the grid's container element is no longer focusable ([#2251](https://github.com/IgniteUI/ignite-ui/issues/2251))
+
+### Fixed
+
+- Grid Filtering - Conditions dropdown can now be navigated when using an accessibility tool
+  ([#2245](https://github.com/IgniteUI/ignite-ui/issues/2245))
+
+## 23.2.58 - 2024-09-24
+
+### Added
+
+- Grid Filtering - ARIA attributes indicating expand/collapse state of the conditions dropdown
+  ([#2241](https://github.com/IgniteUI/ignite-ui/issues/2241), [#2243](https://github.com/IgniteUI/ignite-ui/issues/2243))
+- Grid Filtering - ARIA roles for buttons in the filtering row ([#2240](https://github.com/IgniteUI/ignite-ui/issues/2240))
+- Grid Filtering - more verbose ARIA label for filter inputs ([#2242](https://github.com/IgniteUI/ignite-ui/issues/2242))
+
+### Changed
+
+- Grid - the grid's container element is no longer focusable ([#2251](https://github.com/IgniteUI/ignite-ui/issues/2251))
+
+### Fixed
+
+- Grid Filtering - Conditions dropdown can now be navigated when using an accessibility tool
+  ([#2245](https://github.com/IgniteUI/ignite-ui/issues/2245))
+
+## Earlier releases
+
+Releases before 23.2.58 are described in the documentation's
+[Revision History](https://www.igniteui.com/help/jquery-whats-new-revision-history): one "What's New"
+topic per volume, from 2011 Volume 2 to 2023 Volume 2.

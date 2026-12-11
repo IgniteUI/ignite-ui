@@ -1,0 +1,25 @@
+{
+  "contract": "v1",
+  "build": "5a2d93ca971f",
+  "source": "https://www.infragistics.com/assets/chrome/fragment.html",
+  "origin": "https://www.infragistics.com",
+  "syncedAt": "2026-11-18T16:32:14.267Z",
+  "media": [
+    "assets-img-hero-waves.svg",
+    "assets-logos-app-builder-mark.png",
+    "assets-logos-fw-angular.svg",
+    "assets-logos-fw-blazor.svg",
+    "assets-logos-fw-react.svg",
+    "assets-logos-fw-webcomponents.svg",
+    "assets-logos-fw-windows.svg",
+    "assets-logos-fw-winui.png",
+    "assets-logos-ig-logo-dark.svg",
+    "assets-logos-ig-logo.svg",
+    "assets-logos-ignite-ui-mark.webp",
+    "assets-logos-reveal-logo.svg",
+    "assets-logos-slingshot-logo.svg",
+    "gdpr-badge.BYR-Yqch_Zp8Efa.webp",
+    "soc2-seal.BksVcFsp_Z1cysTP.webp",
+    "soc2-shield.BTr39jkl_2eUhVr.webp"
+  ]
+}

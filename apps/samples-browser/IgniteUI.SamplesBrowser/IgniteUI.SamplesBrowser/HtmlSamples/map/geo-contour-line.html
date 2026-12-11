@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <script type="text/javascript">
+
+        $(function () {
+            $("#map").igMap({
+                width: "700px",
+                height: "500px",
+                overviewPlusDetailPaneVisibility: "visible",
+                overviewPlusDetailPaneBackgroundImageUri: "../../images/samples/maps/world.png",
+                series: [{
+                    type: "geographicContourLine",
+                    name: "precipitation",
+                    fillScale: {
+                        type: "value",
+                        brushes: [
+                            "#3300CC", "#4775FF", "#0099CC", "#00CC99",
+                            "#33CC00", "#99CC00", "#CC9900", "#FFC20A", "#CC3300"]
+                    },
+                    triangleVertexMemberPath1: "v1",
+                    triangleVertexMemberPath2: "v2",
+                    triangleVertexMemberPath3: "v3",
+                    longitudeMemberPath: "pointX",
+                    latitudeMemberPath: "pointY",
+                    valueMemberPath: "value",
+                    triangulationDataSource: "../../data-files/shapes/nws_precip_2011091820.itf",
+                }],
+                windowRect: {
+                    left: 0.31,
+                    top: 0.375,
+                    height: 0.025,
+                    width: 0.025
+                }
+            });
+            $("#map").find(".ui-widget-content").append("<span class='copyright-notice'><a href='https://www.openstreetmap.org/copyright'>$$(OpenStreetMapCopyright)</a></span>");
+        });
+    </script>
+
+    <div id="map"></div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+@model string
+@{
+    // Something went wrong: a theme that did not compile (the model says why), or an unexpected error.
+    ViewData["Title"] = Strings.ErrorHeader + " - " + Strings.PageSEOTitle;
+}
+<div id="backButton" data-href="@Url.Content("~/")"><h1 id="headerText" class="pageTitle">@Strings.ErrorHeader</h1></div>
+<p class="bg-danger" id="errorMessage">@(string.IsNullOrEmpty(Model) ? Strings.ErrorContent : Model)</p>

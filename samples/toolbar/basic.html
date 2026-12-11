@@ -1,0 +1,151 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Toolbar Demo</title>
+
+    <script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+    <script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: '/ig/js/',
+            cssPath: '/ig/css/',
+            resources: 'igToolbar',
+            ready: function () {
+                $('#toolbar').igToolbar({
+                    "name": "textToolbar",
+                    "displayName": "text manipulation toolbar",
+                    "isExpanded": true,
+                    "collapseButtonIcon": "ui-igbutton-collapse",
+                    "expandButtonIcon": "ui-igbutton-expand",
+                    "items": [{
+                        "name": "Bold",
+                        "type": "button",
+                        "scope": null,
+                        "props": {
+                            "allowToggling": {
+                                "value": true
+                            },
+                            "isBold": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "boldButtonTooltip": {
+                                "value": "Bold",
+                                "action": "_tooltipAction"
+                            },
+                            "boldButtonIcon": {
+                                "value": "ui-igbutton-bold",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "Italic",
+                        "type": "button",
+                        "props": {
+                            "isItalic": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "italicButtonTooltip": {
+                                "value": "Italic",
+                                "action": "_tooltipAction"
+                            },
+                            "italicButtonIcon": {
+                                "value": "ui-igbutton-italic",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "Underline",
+                        "type": "button",
+                        "props": {
+                            "isUnderline": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "underlineButtonTooltip": {
+                                "value": "Underline",
+                                "action": "_tooltipAction"
+                            },
+                            "underlineButtonIcon": {
+                                "value": "ui-igbutton-underline",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "Strikethrough",
+                        "type": "button",
+                        "props": {
+                            "isStrikethrough": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "strikethroughButtonTooltip": {
+                                "value": "Strikethrough",
+                                "action": "_tooltipAction"
+                            },
+                            "strikethroughButtonIcon": {
+                                "value": "ui-igbutton-strikethrough",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "increasefontsize",
+                        "type": "button",
+                        "handler": "_increaseFontSize",
+                        "props": {
+                            "allowToggling": {
+                                "value": false
+                            },
+                            "isIncreaseFont": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "increaseFontButtonTooltip": {
+                                "value": "Increase Font Size",
+                                "action": "_tooltipAction"
+                            },
+                            "increaseFontButtonIcon": {
+                                "value": "ui-igbutton-increasefontsize",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "decreasefontsize",
+                        "type": "button",
+                        "handler": "_decreaseFontSize",
+                        "props": {
+                            "allowToggling": {
+                                "value": false
+                            },
+                            "isDecreaseFont": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "decreaseFontButtonTooltip": {
+                                "value": "Decrease Font Size",
+                                "action": "_tooltipAction"
+                            },
+                            "decreaseFontButtonIcon": {
+                                "value": "ui-igbutton-decreasefontsize",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }]
+                });
+            }
+        });
+    </script>
+    <style> 
+        #toolbar_collapseButton {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar"></div>
+</body>
+</html>
+

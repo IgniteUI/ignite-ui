@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>OpenStreet Maps</Title>
+    <Description>This sample demonstrates how to use imagery tiles from OpenStreet Maps as a background content in the igMap control.</Description>
+<ShortDescription>This sample demonstrates how to use imagery tiles from OpenStreet Maps as a background content in the igMap control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="overview-igmap" />
+      <HelpTopic Title="Data Binding" TopicName="data-binding-igmap" />
+      <HelpTopic Title="Creating Different Kinds of Maps" TopicName="igmap-creating-different-kinds-maps" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>OpenStreet マップ</Title>
+    <Description>このサンプルでは、OpenStreet マップを使用してマップ コントロールで地理シリーズを描画する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、OpenStreet マップを使用してマップ コントロールで地理シリーズを描画する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="overview-igmap" />
+      <HelpTopic Title="データ バインディング" TopicName="data-binding-igmap" />
+      <HelpTopic Title="マップ種類の作成" TopicName="igmap-creating-different-kinds-maps" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>HostedRemote</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Binding,Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="backgroundContent" LinkUrl="ui.igMap#options:backgroundContent" />
+    <ApiLink Text="series.dataSource" LinkUrl="ui.igMap#options:series.dataSource" />
+  </ApiLinks>
+</Sample>

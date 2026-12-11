@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Editing</Title>
+    <Description>In this forum post example, an initial piece of content provided in the HTML Editor.</Description>
+<ShortDescription>In this forum post example, an initial piece of content provided in the HTML Editor.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Saving the HTML Content Programmatically" TopicName="ightmleditor-saving-html-content"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>編集</Title>
+    <Description>このフォーラム投稿のサンプルでは、HTML エディターでコンテンツを提供します。</Description>
+<ShortDescription>このフォーラム投稿のサンプルでは、HTML エディターでコンテンツを提供します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="HTML コンテンツのプログラム的な保存" TopicName="ightmleditor-saving-html-content"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/html-editor/edit-content.html</OSSSampleUrl>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="setContent" LinkUrl="ui.igHtmlEditor#methods:setContent" />
+  </ApiLinks>
+</Sample>

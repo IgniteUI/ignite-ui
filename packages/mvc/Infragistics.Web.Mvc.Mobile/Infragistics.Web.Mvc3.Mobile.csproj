@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{CBB603FE-D0D0-445B-893E-25D670385AAA}</ProjectGuid>
+    <ProjectTypeGuids>{E53F8FEA-EAE0-44A6-8774-FFD645390401};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Infragistics.Web.Mvc.Mobile</RootNamespace>
+    <AssemblyName>Infragistics.Web.Mvc.Mobile</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>false</UseIISExpress>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CLR3;MVC;MOBILE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Infragistics.Web.Mvc.Mobile.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;CLR3;MVC;MOBILE;RELEASE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Infragistics.Web.Mvc.Mobile.XML</DocumentationFile>
+  </PropertyGroup>
+  <!-- Strong naming needs the organization's key, which only release builds have (#162). They pass it with
+       -p:AssemblyOriginatorKeyFile=<path>; local and pull-request builds are not strong-named. -->
+  <PropertyGroup Condition="'$(AssemblyOriginatorKeyFile)' != ''">
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Trial|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;CLR3;MVC;MOBILE;TRIAL</DefineConstants>
+    <Optimize>true</Optimize>
+    <DocumentationFile>bin\Infragistics.Web.Mvc.Mobile.XML</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web.Mvc, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.WebPages, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.Helpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.CSharp" />
+	<Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Infragistics.Web.Mvc\packages\Newtonsoft.Json.9.0.1\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Infragistics.Web.Mvc\AssemblyVersion.cs">
+      <Link>Framework\AssemblyVersion.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Framework\Enumerations.cs">
+      <Link>Framework\Enumerations.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Framework\IModel.cs">
+      <Link>Framework\IModel.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Framework\JsonModel.cs">
+      <Link>Framework\JsonModel.cs</Link>
+    </Compile>
+	<Compile Include="..\Infragistics.Web.Mvc\Framework\BrushJsonModel.cs">
+	  <Link>Framework\BrushJsonModel.cs</Link>
+	</Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Framework\ModelBase.cs">
+      <Link>Framework\ModelBase.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Framework\ModelWidgetBase.cs">
+      <Link>Framework\ModelWidgetBase.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Framework\RendererBase.cs">
+      <Link>Framework\RendererBase.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Grid\Filtering\FilteringExtensions.cs">
+      <Link>Framework\Data\FilteringExtensions.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Grid\IRecordCountProvider.cs">
+      <Link>Framework\IRecordCountProvider.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Grid\Paging\PagingExtensions.cs">
+      <Link>Framework\Data\PagingExtensions.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Grid\Sorting\SortingExtensions.cs">
+      <Link>Framework\Data\SortingExtensions.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Loader\LoaderModel.cs">
+      <Link>Framework\Loader\LoaderModel.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Loader\LoaderRenderer.cs">
+      <Link>Framework\Loader\LoaderRenderer.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Loader\LoaderWrapper.cs">
+      <Link>Framework\Loader\LoaderWrapper.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\ConvertUtils.cs">
+      <Link>Util\ConvertUtils.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\DataAnnotationsExtensions.cs">
+      <Link>Util\DataAnnotationsExtensions.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\DataUtils.cs">
+      <Link>Util\DataUtils.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\DateExtensions.cs">
+      <Link>Util\DateExtensions.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\HelperExtensions.cs">
+      <Link>Util\HelperExtensions.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\LargeJsonResult.cs">
+      <Link>Util\LargeJsonResult.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\OrderedDictionary.cs">
+      <Link>Util\OrderedDictionary.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\ScriptFile.cs">
+      <Link>Util\ScriptFile.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\SR.cs">
+      <Link>Util\SR.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Util\StringExtensions.cs">
+      <Link>Util\StringExtensions.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Validator\ValidatorRules.cs">
+      <Link>Validator\ValidatorRules.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Validator\ValidatorModels.cs">
+      <Link>Validator\ValidatorModels.cs</Link>
+    </Compile>
+    <Compile Include="..\Infragistics.Web.Mvc\Validator\ValidatorRenderer.cs">
+      <Link>Validator\ValidatorRenderer.cs</Link>
+    </Compile>
+    <Compile Include="EditorControls\Button\ButtonExtensions.cs" />
+    <Compile Include="EditorControls\Button\ButtonModel.cs" />
+    <Compile Include="EditorControls\Button\ButtonRenderer.cs" />
+    <Compile Include="EditorControls\Button\ButtonWrapper.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxExtensions.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxModel.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxRenderer.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxWrapper.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxGroupExtensions.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxGroupModel.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxGroupRenderer.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxGroupWrapper.cs" />
+    <Compile Include="EditorControls\CheckBox\CheckBoxItemsBuilder.cs" />
+    <Compile Include="EditorControls\Rating\RatingEvents.cs" />
+    <Compile Include="EditorControls\Slider\BaseSliderModel.cs" />
+    <Compile Include="EditorControls\Slider\BaseSliderRenderer.cs" />
+    <Compile Include="Framework\ILinkWidget.cs" />
+    <Compile Include="Framework\FormWidgetRendererBase.cs" />
+    <Compile Include="Framework\FormWidgetBase.cs" />
+    <Compile Include="Framework\MobileEnumerations.cs" />
+    <Compile Include="LayoutControls\CollapsibleSet\CollapsibleSetExtensions.cs" />
+    <Compile Include="LayoutControls\CollapsibleSet\CollapsibleSetModel.cs" />
+    <Compile Include="LayoutControls\CollapsibleSet\CollapsibleSetRenderer.cs" />
+    <Compile Include="LayoutControls\CollapsibleSet\CollapsibleSetWrapper.cs" />
+    <Compile Include="LayoutControls\CollapsibleSet\CollapsibleModel.cs" />
+    <Compile Include="LayoutControls\CollapsibleSet\CollapsibleWrapper.cs" />
+    <Compile Include="Framework\MobileWidgetBase.cs" />
+    <Compile Include="LayoutControls\CollapsibleSet\CollapsibleExtensions.cs" />
+    <Compile Include="LayoutControls\CollapsibleSet\CollapsibleRenderer.cs" />
+    <Compile Include="LayoutControls\PageControls\FixedToolBarOptionsWrapper.cs" />
+    <Compile Include="LayoutControls\PageControls\ToolBarRenderer.cs" />
+    <Compile Include="LayoutControls\PageControls\FixedToolBarOptionsModel.cs" />
+    <Compile Include="LayoutControls\PageControls\PageContent\PageContentModel.cs" />
+    <Compile Include="LayoutControls\PageControls\PageContent\PageContentRenderer.cs" />
+    <Compile Include="LayoutControls\PageControls\PageContent\PageContentExtensions.cs" />
+    <Compile Include="ListControls\ListView\ListViewEvents.cs" />
+    <Compile Include="ListControls\ListView\Sorting\GroupingSettingsModel.cs" />
+    <Compile Include="ListControls\ListView\Sorting\GroupingSettingsWrapper.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuItemPlaceholderWrapper.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuGroupOptionWrapper.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuItemPlaceholder.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuGroupOption.cs" />
+    <Compile Include="NavigationControls\Link\LinkExtensions.cs" />
+    <Compile Include="NavigationControls\Link\LinkModel.cs" />
+    <Compile Include="NavigationControls\Link\LinkRenderer.cs" />
+    <Compile Include="NavigationControls\Link\LinkWrapper.cs" />
+    <Compile Include="LayoutControls\ContentModel.cs" />
+    <Compile Include="LayoutControls\PageControls\PageContent\PageContentWrapper.cs" />
+    <Compile Include="LayoutControls\PageControls\Page\PageExtensions.cs" />
+    <Compile Include="LayoutControls\PageControls\Page\PageModel.cs" />
+    <Compile Include="LayoutControls\PageControls\Page\PageRenderer.cs" />
+    <Compile Include="LayoutControls\PageControls\Page\PageWrapper.cs" />
+    <Compile Include="LayoutControls\Popup\PopupExtensions.cs" />
+    <Compile Include="LayoutControls\Popup\PopupModel.cs" />
+    <Compile Include="LayoutControls\Popup\PopupRenderer.cs" />
+    <Compile Include="LayoutControls\Popup\PopupWrapper.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonGroupExtensions.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonExtensions.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonModel.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonRenderer.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonWrapper.cs" />
+    <Compile Include="Framework\JQueryMobileDefaults.cs" />
+    <Compile Include="Framework\Data\FilterExpression.cs" />
+    <Compile Include="Framework\MobileModelBase.cs" />
+    <Compile Include="Framework\MobileRendererBase.cs" />
+    <Compile Include="Framework\Data\SortExpression.cs" />
+    <Compile Include="Framework\InfragisticsMobileSuite.cs" />
+    <Compile Include="Framework\Data\DataExpression.cs" />
+    <Compile Include="ListControls\ListView\Filtering\FilteredField.cs" />
+    <Compile Include="ListControls\ListView\Filtering\FilteredFieldWrapper.cs" />
+    <Compile Include="ListControls\ListView\Filtering\FilteringFilteredFieldsBuilder.cs" />
+    <Compile Include="ListControls\ListView\Filtering\FilteringPreset.cs" />
+    <Compile Include="ListControls\ListView\Filtering\FilteringPresetBuilder.cs" />
+    <Compile Include="ListControls\ListView\Filtering\FilteringPresetWrapper.cs" />
+    <Compile Include="ListControls\ListView\Filtering\ListViewFilterExpression.cs" />
+    <Compile Include="ListControls\ListView\Filtering\ListViewFiltering.cs" />
+    <Compile Include="ListControls\ListView\Filtering\ListViewFilteringWrapper.cs" />
+    <Compile Include="ListControls\ListView\Filtering\SearchBarField.cs" />
+    <Compile Include="ListControls\ListView\Filtering\SearchBarFieldBuilder.cs" />
+    <Compile Include="ListControls\ListView\Filtering\SearchBarFieldWrapper.cs" />
+    <Compile Include="ListControls\ListView\IListView.cs" />
+    <Compile Include="ListControls\ListView\IListViewChildLayout.cs" />
+    <Compile Include="ListControls\ListView\IListViewChildLayoutModel.cs" />
+    <Compile Include="ListControls\ListView\IListViewModel.cs" />
+    <Compile Include="ListControls\ListView\ListView.cs" />
+    <Compile Include="ListControls\ListView\ListViewBindings.cs" />
+    <Compile Include="ListControls\ListView\ListViewBindingsWrapper.cs" />
+    <Compile Include="ListControls\ListView\ListViewChildLayout.cs" />
+    <Compile Include="ListControls\ListView\ListViewChildLayoutBuilder.cs" />
+    <Compile Include="ListControls\ListView\ListViewChildLayoutModel.cs" />
+    <Compile Include="ListControls\ListView\ListViewCustomBinding.cs" />
+    <Compile Include="ListControls\ListView\ListViewCustomBindingBuilder.cs" />
+    <Compile Include="ListControls\ListView\ListViewCustomBindingWrapper.cs" />
+    <Compile Include="ListControls\ListView\ListViewDataExpression.cs" />
+    <Compile Include="ListControls\ListView\ListViewDataSourceActionAttribute.cs" />
+    <Compile Include="ListControls\ListView\ListViewEnums.cs" />
+    <Compile Include="ListControls\ListView\ListViewExtensions.cs" />
+    <Compile Include="ListControls\ListView\ListViewFeature.cs" />
+    <Compile Include="ListControls\ListView\ListViewFeatureBuilder.cs" />
+    <Compile Include="ListControls\ListView\ListViewModel.cs" />
+    <Compile Include="ListControls\ListView\ListViewRenderer.cs" />
+    <Compile Include="ListControls\ListView\LoadOnDemand\ListViewLoadOnDemand.cs" />
+    <Compile Include="ListControls\ListView\LoadOnDemand\ListViewLoadOnDemandWrapper.cs" />
+    <Compile Include="ListControls\ListView\Preset.cs" />
+    <Compile Include="ListControls\ListView\Sorting\ListViewSorting.cs" />
+    <Compile Include="ListControls\ListView\Sorting\ListViewSortingWrapper.cs" />
+    <Compile Include="ListControls\ListView\Sorting\SortedField.cs" />
+    <Compile Include="ListControls\ListView\Sorting\SortedFieldWrapper.cs" />
+    <Compile Include="ListControls\ListView\Sorting\SortingPreset.cs" />
+    <Compile Include="ListControls\ListView\Sorting\SortingPresetBuilder.cs" />
+    <Compile Include="ListControls\ListView\Sorting\SortingPresetWrapper.cs" />
+    <Compile Include="ListControls\ListView\Sorting\SortingSortedFieldsBuilder.cs" />
+    <Compile Include="ListControls\ListView\WrappedListViewResponse.cs" />
+    <Compile Include="Framework\Loader\LoaderExtensions.cs" />
+    <Compile Include="Framework\MobileHtmlHelperExtensions.cs" />
+    <Compile Include="NavigationControls\NavBar\NavBarExtensions.cs" />
+    <Compile Include="NavigationControls\NavBar\NavBarModel.cs" />
+    <Compile Include="NavigationControls\NavBar\NavBarRenderer.cs" />
+    <Compile Include="NavigationControls\NavBar\NavBarWrapper.cs" />
+    <Compile Include="NavigationControls\NavBar\NavBarItem.cs" />
+    <Compile Include="NavigationControls\NavBar\NavBarItemsBuilder.cs" />
+    <Compile Include="NavigationControls\NavBar\NavBarItemWrapper.cs" />
+    <Compile Include="LayoutControls\PageControls\PageFooter\PageFooterExtensions.cs" />
+    <Compile Include="LayoutControls\PageControls\PageFooter\PageFooterModel.cs" />
+    <Compile Include="LayoutControls\PageControls\PageFooter\PageFooterRenderer.cs" />
+    <Compile Include="LayoutControls\PageControls\PageFooter\PageFooterWrapper.cs" />
+    <Compile Include="LayoutControls\PageControls\PageCaptionModel.cs" />
+    <Compile Include="LayoutControls\ContentRenderer.cs" />
+    <Compile Include="LayoutControls\PageControls\PageHeader\PageHeaderExtensions.cs" />
+    <Compile Include="LayoutControls\PageControls\PageHeader\PageHeaderModel.cs" />
+    <Compile Include="LayoutControls\PageControls\PageHeader\PageHeaderRenderer.cs" />
+    <Compile Include="LayoutControls\PageControls\PageHeader\PageHeaderWrapper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonItemsBuilder.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonGroupModel.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonGroupRenderer.cs" />
+    <Compile Include="EditorControls\RadioButton\RadioButtonGroupWrapper.cs" />
+    <Compile Include="EditorControls\Rating\RatingExtensions.cs" />
+    <Compile Include="EditorControls\Rating\RatingModel.cs" />
+    <Compile Include="EditorControls\Rating\RatingRenderer.cs" />
+    <Compile Include="EditorControls\Rating\RatingWrapper.cs" />
+    <Compile Include="Resources\CommonStrings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CommonStrings.resx</DependentUpon>
+    </Compile>
+    <Compile Include="ListControls\SelectMenu\SelectMenuExtensions.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuItem.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuItemsBuilder.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuItemWrapper.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuModel.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuRenderer.cs" />
+    <Compile Include="ListControls\SelectMenu\SelectMenuWrapper.cs" />
+    <Compile Include="EditorControls\Slider\SliderExtensions.cs" />
+    <Compile Include="EditorControls\Slider\SliderModel.cs" />
+    <Compile Include="EditorControls\Slider\SliderRenderer.cs" />
+    <Compile Include="EditorControls\Slider\SliderWrapper.cs" />
+    <Compile Include="EditorControls\TextBox\TextBoxExtensions.cs" />
+    <Compile Include="EditorControls\TextBox\TextBoxModel.cs" />
+    <Compile Include="EditorControls\TextBox\TextBoxRenderer.cs" />
+    <Compile Include="EditorControls\TextBox\TextBoxWrapper.cs" />
+    <Compile Include="EditorControls\ToggleSwitch\ToggleSwitchExtensions.cs" />
+    <Compile Include="EditorControls\ToggleSwitch\ToggleSwitchModel.cs" />
+    <Compile Include="EditorControls\ToggleSwitch\ToggleSwitchRenderer.cs" />
+    <Compile Include="EditorControls\ToggleSwitch\ToggleSwitchWrapper.cs" />
+    <Compile Include="Util\AssemblyRef.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="bin\" />
+    <Folder Include="DisplayControls\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\CommonStrings.ja.resx" />
+    <EmbeddedResource Include="Resources\CommonStrings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommonStrings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>42130</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

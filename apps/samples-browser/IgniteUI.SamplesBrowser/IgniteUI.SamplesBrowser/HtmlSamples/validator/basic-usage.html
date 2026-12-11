@@ -1,0 +1,317 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>    
+	<!--Ignite UI for jQuery Required Combined CSS Files-->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    <style>
+        .group-fields {
+            margin-bottom:20px;
+        }
+        .group-fields .odd {
+            float:left;
+            width:262px;
+        }
+        .group-fields .even{
+            float:left;
+            margin-left:20px;
+        }
+        .group-fields label {
+            display: block;
+            line-height: 20px;
+            font-family: 'Open Sans',Arial,sans-serif;
+            font-size: 13px;
+        }
+        .group-fields .ui-igedit-container {
+            box-sizing: content-box;
+        }
+        .group-fields input.group {
+            width:258px;
+            height:32px;
+        }
+        .group-fields .ui-igedit-container,.group-fields .ui-igcombo-wrapper {
+            width:260px;
+            height:34px;
+        }
+        .group-fields .ui-igpopover {
+            width:260px;
+        }
+        .group-fields input.group {
+            border-style: solid;
+            border-width: 1px;
+            border-color:#bcbcbc;
+        }
+        .group-fields input.group:hover {
+            border-color:#444;
+        }
+        .group-fields .ui-widget.ui-ignotify.ui-ignotify-inline {
+            margin-bottom:0;
+        }
+        .group-fields input.group.ui-ignotify-error {
+            border-color:#f33;
+        }
+        #igCheckboxAccept, #igCheckboxSubscribe {
+            float:left;
+            margin-right: 5px;
+        }
+        .group-fields .inline {
+            display:inline;
+        }
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        @media screen and (max-width:610px) {
+            .group-fields .odd {
+                float:left;
+                width:202px;
+            }
+            .group-fields input.group {
+                width:200px;
+            }
+            .group-fields .ui-igedit-container,.group-fields .ui-igcombo-wrapper {
+                width:202px;
+            }
+            .group-fields .ui-igpopover {
+                width:202px;
+            }
+        }
+        @media screen and (max-width:478px) {
+            .group-fields {
+                margin-bottom:0;
+            }
+            .group-fields .odd, .group-fields .even {
+                margin-bottom: 5px;
+            }
+            .group-fields .odd {
+                float:none;
+                width:262px;
+            }
+            .group-fields .even {
+                margin-left:0;
+            }
+            .group-fields input.group {
+                width:258px;
+                height:32px;
+            }
+            .group-fields .ui-igedit-container,.group-fields .ui-igcombo-wrapper {
+                width:260px;
+                height:34px;
+            }
+            .group-fields .ui-igpopover {
+             width:260px;
+             }
+        }
+    </style>
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+
+	<!--Ignite UI for jQuery Required Combined JavaScript Files-->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+</head>
+<body>
+    <form id="validationForm" action="" method="post">
+        <div class="group-fields clearfix">
+            <div class="odd">
+                <label>$$(validator_first_name)</label>
+                <input class="group" type="text" id="firstName" />
+            </div>
+            <div class="even">
+                <label>$$(validator_last_name)</label>
+                <input class="group" type="text" id="lastName" />
+            </div>
+        </div>
+        <div class="group-fields clearfix">
+            <div class="odd">
+                <label>$$(validator_email)</label>
+                <input class="group" type="text" id="email" />
+            </div>
+            <div class="even">
+                <label>$$(validator_phone)</label>
+                <input class="group" type="text" id="phone" />
+            </div>
+        </div>
+        <div class="group-fields clearfix">
+            <div class="odd">
+                <label>$$(validator_create_password)</label>
+                <input class="group" type="password" id="createPassword" />
+            </div>
+            <div class="even">
+                <label>$$(validator_confirm_password)</label>
+                <input class="group" type="password" id="confirmPassword" />
+            </div>
+        </div>
+        <div class="group-fields clearfix">
+            <div class="odd">
+                <label>$$(validator_date_of_birth)</label>
+                <input class="group" id="dateOfBirth" />
+            </div>
+            <div class="even">
+                <label>$$(validator_gender)</label>
+                <input id='gender' />
+            </div>
+        </div>
+        <div class="group-fields clearfix">
+            <div class="odd">
+                <label>$$(validator_interests)</label>
+                <div id='igComboInterests'></div>
+            </div>
+            <div class="even">
+                <label>$$(validator_rate)</label>
+                <div id="rating"></div>
+            </div>
+        </div>
+        <div class="group-fields clearfix">
+            <div class="odd">
+                <label class="inline">$$(validator_accept)</label>
+                <div id="igCheckboxAccept"></div>
+            </div>
+            <div class="even">
+                <label class="inline">$$(validator_subscribe)</label>
+                <div id="igCheckboxSubscribe"></div>
+            </div>
+        </div>
+        <input type="submit" value="$$(submit)" />
+    </form>
+
+	<script>
+        $(function () {
+            var data = [
+                { ID: "ID101", Name: "$$(validator_business)", Code: 101 },
+                { ID: "ID102", Name: "$$(validator_cooking)", Code: 102 },
+                { ID: "ID103", Name: "$$(validator_fashion)", Code: 103 },
+                { ID: "ID104", Name: "$$(validator_lifestyle)", Code: 104 },
+                { ID: "ID105", Name: "$$(validator_photography)", Code: 105 },
+                { ID: "ID106", Name: "$$(validator_sports)", Code: 106 }];
+
+            $('#gender').igTextEditor({
+                inputName: "gender",
+                listItems: ["$$(gender_male)", "$$(gender_female)"],
+                isLimitedToListValues: true
+            });
+
+            $("#phone").igMaskEditor({
+                inputMask: "(\\0\\01) 000-0000"
+            });
+
+            $('#igComboInterests').igCombo({
+                inputName: "products",
+                dataSource: data,
+                allowCustomValue: true,
+                textKey: 'Name',
+                valueKey: "ID",
+                multiSelection: {
+                    enabled: true
+                }
+            });
+
+            $("#rating").igRating({
+                precision: "half",
+                valueAsPercent: false
+            });
+
+            $("#dateOfBirth").igDatePicker({
+                datepickerOptions: { minDate: new Date(1920, 0, 1), maxDate: new Date(2015, 0, 1) }
+            });
+
+            $("#igCheckboxAccept").igCheckboxEditor();
+
+            $("#igCheckboxSubscribe").igCheckboxEditor();
+
+            $('#validationForm').igValidator({
+                onsubmit: true,
+                successMessage: "$$(valid)",
+                fields: [{
+                    required: true,
+                    selector: "#firstName",
+                    valueRange: [2],
+                    onblur: true,
+                    custom: function (value, fieldOptions) {
+                        var myRegEx = /^[a-zA-Z]+$/;
+                        var isValid = myRegEx.test(value);
+                        return isValid;
+                    }
+                },
+                {
+                    required: true,
+                    selector: "#lastName",
+                    valueRange: [2],
+                    onblur: true,
+                    custom: function (value, fieldOptions) {
+                        var myRegEx = /^[a-zA-Z]+$/;
+                        var isValid = myRegEx.test(value);
+                        return isValid;
+                    }
+                },
+				{
+				    required: true,
+				    selector: "#dateOfBirth",
+				    date: true,
+				    onblur: true
+				},
+                {
+                    required: true,
+                    selector: "#gender",
+                    gender: true,
+                    onblur: true
+                },
+				{
+				    required: true,
+				    selector: "#email",
+				    email: true,
+				    onblur: true
+				},
+                {
+                    required: true,
+                    selector: "#createPassword",
+                    onblur: true,
+                    errorMessage: "$$(validator_password_msg)",
+                    custom: function(value, fieldOptions){
+                        var myRegEx  = /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])([a-zA-Z0-9]{8,})$/;
+                        var isValid = myRegEx.test(value);
+                        return isValid;
+                    }
+                },
+                {
+                    required: true,
+                    selector: "#confirmPassword",
+                    equalTo: "#createPassword",
+                    onblur: true,
+                },
+                {
+				    selector: "#rating",
+				    successMessage: "$$(valid)",
+				    onchange: true,
+				    valueRange: {
+				        min: 1.5,
+				        errorMessage: "$$(custom_message)"
+				    },
+				    notificationOptions: {
+				        mode: "popover"
+				    }
+				},
+				{
+				    required: true,
+				    selector: "#igComboInterests",
+				    onchange: true,
+				    lengthRange: [2]
+				},
+				{
+				    required: true,
+				    selector: "#igCheckboxAccept",
+				    onchange: true
+				},
+				{
+				    selector: "#igCheckboxSubscribe",
+				    onchange: true
+				}
+                ]
+            });
+        });
+	</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Numeric Items</Title>
+    <Description>This sample demonstrates how to define numeric item in the igRadialMenu.</Description>
+<ShortDescription>This sample demonstrates how to define numeric item in the igRadialMenu.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Tick Marks (igRadialGauge)" TopicName="igradialgauge-configuring-tick-marks" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>数値項目</Title>
+    <Description>このサンプルでは、igRadialMenu で数値項目を定義する方法を紹介します。</Description>
+<ShortDescription>このサンプルでは、igRadialMenu で数値項目を定義する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="目盛りの構成 (igRadialGauge)" TopicName="igradialgauge-configuring-tick-marks" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="items.type" LinkUrl="ui.igradialmenu#options:items.type" />
+    <ApiLink Text="items.ticks" LinkUrl="ui.igradialmenu#options:items.ticks" />
+    <ApiLink Text="items.value" LinkUrl="ui.igradialmenu#options:items.value" />
+    <ApiLink Text="items.smallIncrement" LinkUrl="ui.igradialmenu#options:items.smallIncrement" />
+  </ApiLinks>
+</Sample>
+

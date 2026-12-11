@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>XMLA Data Binding</Title>
+    <ShortDescription>This sample demonstrates how to bind the igPivotView to an igOlapXmlaDataSource.</ShortDescription>
+    <Description>As of the 2014.1 release the igPivotView supports visualizing Key Performance Indicators (KPIs) from an OLAP cube.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igPivotView to an HTML Page" TopicName="igpivotview-adding-to-html-page"/>
+      <HelpTopic Title="Key Performance Indicators Support (igPivotGrid, igPivotDataSelector, igOlapXmlaDataSource)" TopicName="igpivotgrid-kpi-support"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>XMLA データ バインディング</Title>
+    <ShortDescription>このサンプルでは、igPivotView を igOlapXmlaDataSource にバインドする方法を紹介します。</ShortDescription>
+    <Description>2014 年 1 月以降のリリースでは、igPivotGrid は OLAP キューブからの KPI の視覚化をサポートします。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igPivotView の HTML ページへの追加" TopicName="igpivotview-adding-to-html-page"/>
+      <HelpTopic Title="KPI (キー パフォーマンス インジケーター) のサポート (igPivotGrid、igPivotDataSelector、igOlapXmlaDataSource)" TopicName="igpivotgrid-kpi-support"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Remote</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Tags>Data Binding,OLAP</Tags>
+</Sample>

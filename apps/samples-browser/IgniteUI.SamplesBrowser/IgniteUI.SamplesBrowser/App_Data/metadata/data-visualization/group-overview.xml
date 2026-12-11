@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+		<Title>Data viz- jQuery / HTML5 data charts, maps, graphs, sparklines, trend lines – Ignite UI for jQuery</Title>
+    <Description>
+      <![CDATA[
+      <link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: #333333 url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Data-viz/FeaturePage_Header_Foreground_DataViz.png) no-repeat scroll 65px bottom; height:500px;">
+	        <div class="hero-section-inner-wrap container">
+	          <div class="hero-section-inner">
+		        <h1 class="heroImageTitle"><span class="bold">IgniteUI</span> jQuery and ASP.NET MVC Controls</h1>
+            <a class="be-button orange-bg white-text be-button-mobile" href="https://www.igniteui.com/download">Download</a>
+	          </div>
+	        </div>
+         </div>
+       </div>
+	    <div class="be-section gray-background">
+	      <div class="container">
+		      <h2 class="text-transform-uppercase orange-text group-title bold">Data Visualization</h2>
+		      <div class="largeTitle">Overview</div>
+		      <div class="largeDesc">The most complete set of high-volume, high-performance, interactive JavaScript / HTML5 data charts,  maps, graphs, sparklines, trend lines and more that include support for a full range of business, scientific and financial charting scenarios.  Visualize large amounts of data and build responsive enterprise-ready web and mobile solutions.</div>
+		      <img src="images/marketing/Features-pages/Data-viz/DataViz_Overview.png" />
+        </div>
+	    </div>
+      <div class="be-section white-background">
+		    <div class="container">
+			    <div class="one-half clearfix column-block">
+				    <div class="mdTitle">Any chart you need</div>
+				    <div class="medDesc">Build with performance and various enterprise needs in mind, Ignite UI for jQuery charts render large sets of data with over 75 visualization options:
+              <ul style="padding-left:25px;" class="padding-top-bottom-20">
+                <li>Bar, Column and Stacked to compare data points in one or more data series</li>
+                <li>Scatter and Bubble to display values for two or three dimensions for a set of experiment data</li>
+                <li>Line, Area and Spline to display graphically quantitative data</li>
+                <li>Waterfall to understand the collective effect of consecutively introduced positive or negative values</li>
+                <li>Point to visualize categorized data with individual plotted point markers</li>
+                <li>Candlestick and OHLC to visualize price movements of a security, derivative or currency</li>
+                <li>Polar Scatter, Line or Spline series chart to show discrete points which are not connected and is useful to assess the “density” of the points in a certain area</li>
+                <li>Radial Line, Column or Pie series chart to compare quantitatively between multiple aspects of one object</li>
+              </ul>
+            </div>
+			    </div>
+          <div class="one-half clearfix column-block padding-top-bottom-100">
+            <img src="images/marketing/Features-pages/Data-viz/DataViz_Any_Chart.jpg"/>
+          </div>
+		    </div>
+	    </div>
+      <div class="be-section gray-background"	style="background: #ededed url(images/marketing/Features-pages/Data-Grids/Grid_ModernWeb_Background.png) no-repeat scroll center !important;">
+		    <div class="container">
+			    <div class="one-half clearfix column-block">
+				    <div class="mdTitle"><span class="orange-text bold">Interactive</span> Charts</div>
+				    <div class="medDesc">
+              <p class="padding-top-bottom-20">Take the most out of your financial and economic scenarios in only a few clicks with our interactive charts, providing users with features such as hover interactions, series highlighting, tooltips and crosshair.</p>
+              <p class="padding-top-bottom-20">Highlight an entire series or individual items within the series of your report, focus on a specific part of the chart or customize your charts to best address your business needs.</p>
+            </div>
+			    </div>
+          <div class="one-half clearfix column-block padding-top-bottom-100">
+            <img src="images/marketing/Features-pages/Data-viz/DataViz_Interactive_Foreground.png"/>
+          </div>
+		    </div>
+	    </div>
+      <div class="be-section white-background">
+        <div class="container">
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">Create in depth analysis with Ignite UI for jQuery’s Zoombar</div>
+			      <div class="medDesc">The Zoombar further enhances the capabilities of our charts and timelines and can also be plugged into other controls. It allows users to focus on the details currently important to their financial analysis or stock tracking report for example, and display the data in a clear way for faster and well-informed decisions.</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Zoombar.jpg" />
+          </div>
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">Trend Lines - Calculate trends of financial data automatically</div>
+			      <div class="medDesc">Ignite UI for jQuery trend lines enable users to evaluate the tendencies in their data and mentally extrapolate past, future, or unknown values. Extremely useful in financial scenarios, the trend lines allows choosing among several formulas for generating a trending directional line.</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Trendlines.jpg" />
+          </div>
+        </div>
+	    </div>
+      <div class="be-section gray-background"	style="background: #ededed url(images/marketing/Features-pages/Data-viz/DataViz_Gauges_Background.jpg) no-repeat scroll center !important; height:550px;">
+		    <div class="container">
+			    <div class="mdTitle"><span class="orange-text bold">Gauges</span> - display actionable KPIs, progress goals or range values</div>
+			    <div class="medDesc">Deliver effective data visualization without limits on the end target - business dashboards, cars or other types of machinery with Infragistics Linear and Radial gauges. Show a single measure on a linear range or use the Radial gauge when it comes to measuring pressure and speed.</div>
+          <img src="images/marketing/Features-pages/Data-viz/DataViz_Gauges_Foreground.png" />
+		    </div>
+	    </div>
+      <div class="be-section white-background">
+        <div class="container">
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">QR Codes</div>
+			      <div class="medDesc">Transform URLs, addresses, phone numbers or other data as a QR code to allow mobile users to find more about you quickly.</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_QRCodes.jpg" />
+          </div>
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">Geo visualizations on variety of maps</div>
+			      <div class="medDesc">Display geographic locations in shapes of markers, lines, polygons, and even as interactive bitmaps on variety of maps including OpenStreetMap and Bing Maps. With rich support of map types, navigation and touch-enabled interface we cover any mapping scenario.</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_GeoVisualizations.jpg" />
+          </div>
+         </div>
+	    </div>
+      <div class="be-section gray-background"	style="background: #ededed url(images/marketing/Features-pages/Data-viz/DataViz_Bulletgraph_Background.jpg) no-repeat scroll center !important;">
+		    <div class="container">
+          <div class="one-half clearfix column-block">
+			      <div class="mdTitle"><span class="orange-text bold">Bulletgraph</span></div>
+			      <div class="medDesc">Ignite UI for jQuery Bulletgraph provides a rich display of data in a small space, which is essential key value for a dashboard. The control displays a single primary measure and compares to one or more other measures to create a concise data visualization.</div>
+          </div>
+          <div class="one-half clearfix column-block padding-top-bottom-50">
+            <img src="images/marketing/Features-pages/Data-viz/DataViz_Bulletgraph_Foreground.png" />
+          </div>
+		    </div>
+	    </div>
+      <div class="be-section white-background">
+        <div class="container">
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">Sparkline</div>
+			      <div class="medDesc">Ignite UI for jQuery Sparkline control is a data-intense, design-simple graphic that allows end users to spot trends, variations and patterns in data in a clear and compact representation.</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Sparklines.jpg" />
+          </div>
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">Animations</div>
+			      <div class="medDesc">The Infragistics Motion Framework allows developers using the Ignite UI for jQuery chart controls, to increase the visual appeal of, and imply trends or other meaning behind the data.  Tell the story of your data in a way that allows the end users to experience a fully customizable immersive and animated user experience. End users can move step-by-step through time to see the relationship between data points change with each transition.</div>
+            <div class="mdTitle">Customize look and feel</div>
+			      <div class="medDesc">Customize chart axis, legend, tooltip, title in our data visualization controls in a way that best addresses your business and development needs.</div>
+          </div>
+        </div>
+	    </div>
+      <div class="be-section gray-background"	style="background: #ededed url(images/marketing/Features-pages/Data-viz/DataViz_CrossBrowser_Background.jpg) no-repeat scroll center !important;">
+		    <div class="container">
+			      <div class="mdTitle">Mobile and Cross-Browser <span class="orange-text bold">Friendly</span></div>
+			      <div class="medDesc">Deliver the same experience on both mobile and desktop with consistent behavior across all browsers.</div>
+            <img src="images/marketing/Features-pages/Data-viz/DataViz_CrossBrowser_Foreground.png" />
+         </div>
+	    </div>
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+		<Title>データ ビジュアライゼーション - jQuery / HTML5 データ チャート、マップ、グラフ、スパークライン、トレンドライン – Ignite UI for jQuery</Title>
+    <Description>
+      <![CDATA[
+<link href="css/sp-redesign.css" rel="stylesheet">
+      <div class="FeaturesGroup">
+        <div class="hero-section" style="background: #333333 url(images/marketing/Features-pages/FeaturePage_Header_Background.jpg) no-repeat scroll top !important; height:500px;">
+          <div class="hero-image foreground-image" style="background: url(images/marketing/Features-pages/Data-viz/FeaturePage_Header_Foreground_DataViz.png) no-repeat scroll 65px bottom; height:500px;">
+	        <div class="hero-section-inner-wrap container">
+	          <div class="hero-section-inner">
+		        <h1 class="heroImageTitle"><span class="bold">Ignite UI for jQuery</span> jQuery および ASP.NET MVC コントロール</h1>
+            <a class="be-button orange-bg white-text be-button-mobile" href="https://jp.igniteui.com/download">ダウンロード</a>
+	          </div>
+	        </div>
+         </div>
+       </div>
+	    <div class="be-section gray-background">
+	      <div class="container">
+		      <h2 class="text-transform-uppercase orange-text group-title bold">データの可視化</h2>
+		      <div class="largeTitle">概要</div>
+		      <div class="largeDesc">インタラクティブな JavaScript / HTML5 データ チャート、マップ、スパークライン、トレンド ラインなど、業務アプリケーションあるいは科学や財務系のチャーティングに便利な指標です。大量データを可視化し、モバイル対応の業務用ウェブ アプリケーションをすばやく作成できます。 </div>
+		      <img src="images/marketing/Features-pages/Data-viz/DataViz_Overview.png" />
+        </div>
+	    </div>
+      <div class="be-section white-background">
+		    <div class="container">
+			    <div class="one-half clearfix column-block">
+				    <div class="mdTitle">チャート</div>
+				    <div class="medDesc">さまざまな業務用機能と高パフォーマンスを念頭に作成された Ignite UI for jQuery では、75 種類を超えるデータ可視化オプションがあります。
+              <ul style="padding-left:25px;" class="padding-top-bottom-20">
+                <li>棒、列、積層チャートで単一または複数のデータ シリーズを使用しデータ ポイントを比較します。</li>
+                <li>散布とバブルでは、データ セット 2 ディメンションまたは 3 ディメンションでデータを表示します。</li>
+                <li>折れ線、エリア、スプラインは、量的データを表示します。</li>
+                <li>ウォーターフォールは、正の値または負の値の一連の集合効果を可視化します。</li>
+                <li>分類したデータを別々にプロットするポイント チャートで可視化します。</li>
+                <li>ローソク足や OHLC は、株、金融商品、通貨などの値動きを示します。</li>
+                <li>極座標散布、折れ線、スプライン シリーズを使用したチャートは、特定の領域のポイントの密度を評価する場合に適しています。</li>
+                <li>ラジアル ライン、柱状、円シリーズは、1 オブジェクトの複数の要素間で量的データを比較します。</li>
+              </ul>
+            </div>
+			    </div>
+          <div class="one-half clearfix column-block padding-top-bottom-100">
+            <img src="images/marketing/Features-pages/Data-viz/DataViz_Any_Chart.jpg"/>
+          </div>
+		    </div>
+	    </div>
+      <div class="be-section gray-background"	style="background: #ededed url(images/marketing/Features-pages/Data-Grids/Grid_ModernWeb_Background.png) no-repeat scroll center !important;">
+		    <div class="container">
+			    <div class="one-half clearfix column-block">
+				    <div class="mdTitle">インタラクティブなチャート</div>
+				    <div class="medDesc">
+              <p class="padding-top-bottom-20">インタラクティブなチャートでは、ホバー、シリーズの強調表示、ツールチップ、十字線などにより、財務および経済のシナリオを可視化します。</p>
+              <p class="padding-top-bottom-20">シリーズ全体または個々の項目を強調表示、チャートの特定部分にフォーカス、チャートをビジネス要件に合わせてカスタマイズできます。</p>
+            </div>
+			    </div>
+          <div class="one-half clearfix column-block padding-top-bottom-100">
+            <img src="images/marketing/Features-pages/Data-viz/DataViz_Interactive_Foreground.png"/>
+          </div>
+		    </div>
+	    </div>
+      <div class="be-section white-background">
+        <div class="container">
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">Ignite UI for jQuery ズームバーで詳細な分析</div>
+			      <div class="medDesc">ズームバーはチャートやタイムラインの機能を向上し、他のコントロールでも使用できます。ファイナンシャルの分析で現在重要な点の詳細にフォーカスすることができます。あるいは株トラッキング レポートなどですばやい意思決定をサポートします。</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Zoombar.jpg" />
+          </div>
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">トレンド ライン - 財務データを自動的に計算</div>
+			      <div class="medDesc">Ignite UI for jQuery トレンド ラインは、データの傾向を分析し、過去や未来の値を推定します。財務シナリオで大変便利な指標です。トレンド ラインは複数の数式の中から選択でき、トレンド方向線を生成できます。</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Trendlines.jpg" />
+          </div>
+        </div>
+	    </div>
+      <div class="be-section gray-background"	style="background: #ededed url(images/marketing/Features-pages/Data-viz/DataViz_Gauges_Background.jpg) no-repeat scroll center !important; height:550px;">
+		    <div class="container">
+			    <div class="mdTitle">ゲージ - KPI、目標値への進捗、範囲値の表示</div>
+			    <div class="medDesc">エンド ターゲットの制限なしで効果的なデータ可視化が可能 - ビジネス ダッシュボード、自動車、その他の機械タイプをリニアやラジアル ゲージで表示。リニア範囲で 1 メジャーを表示、あるいはラジアル ゲージで圧力やスピードを表示します。</div>
+          <img src="images/marketing/Features-pages/Data-viz/DataViz_Gauges_Foreground.png" />
+		    </div>
+	    </div>
+      <div class="be-section white-background">
+        <div class="container">
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">QR コード</div>
+			      <div class="medDesc">URL、アドレス、電話番号、その他のデータを QR コードに変換し、モバイルで簡単にデータを転送できます。</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_QRCodes.jpg" />
+          </div>
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">マップを使用した可視化</div>
+			      <div class="medDesc">OpenStreetMap、Bing Maps でマーカー、ライン、多角形、インタラクティブな bitmap で地理的な位置を表示します。多くのマップ タイプがあり、ナビゲーションやタッチ機能がマップでサポートされます。</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_GeoVisualizations.jpg" />
+          </div>
+         </div>
+	    </div>
+      <div class="be-section gray-background"	style="background: #ededed url(images/marketing/Features-pages/Data-viz/DataViz_Bulletgraph_Background.jpg) no-repeat scroll center !important;">
+		    <div class="container">
+          <div class="one-half clearfix column-block">
+			      <div class="mdTitle"><span class="orange-text bold">ブレット グラフ</span></div>
+			      <div class="medDesc">Ignite UI for jQuery ブレットグラフは、限られたスペースにダッシュボードで重要なデータを表示できます。単一のプライマリ メジャーを表示し、1 つ以上のその他のメジャーと比較し、簡潔なデータ ビジュアライゼーションを作成します。</div>
+          </div>
+          <div class="one-half clearfix column-block padding-top-bottom-50">
+            <img src="images/marketing/Features-pages/Data-viz/DataViz_Bulletgraph_Foreground.png" />
+          </div>
+		    </div>
+	    </div>
+      <div class="be-section white-background">
+        <div class="container">
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">スパークライン</div>
+			      <div class="medDesc">Ignite UI for jQuery スパークライン チャート コントロールは、データのトレンド、変更、パターンをコンパクトで分かりやすいチャートで表示します。</div>
+		        <img src="images/marketing/Features-pages/Data-viz/DataViz_Sparklines.jpg" />
+          </div>
+		      <div class="one-half clearfix column-block">
+			      <div class="mdTitle">アニメーション</div>
+			      <div class="medDesc">デベロッパーは、Motion Framework を Ignite UI for jQuery チャート コントロールと併用することによって、ビジュアルを向上させ、データの背後にある傾向や意味をあますところなく表現することができます。Infragistics Motion Framework はまるでデータについてのストーリーを語りかけているかのような感覚を提供し、その中でエンドユーザーは目的に合わせたカスタマイズが可能となり、アニメーション化されたユーザー エクスペリエンスを体現することができます。エンドユーザーは、時間の流れとともに推移するデータ ポイントの動向を容易に確認できます。</div>
+            <div class="mdTitle">ルックアンドフィールのカスタマイズ</div>
+			      <div class="medDesc">Infragistics データ ビジュアライゼーション コントロールでは、チャート軸、凡例、ツールチップ、タイトルのカスタマイズが可能です。</div>
+          </div>
+        </div>
+	    </div>
+      <div class="be-section gray-background"	style="background: #ededed url(images/marketing/Features-pages/Data-viz/DataViz_CrossBrowser_Background.jpg) no-repeat scroll center !important;">
+		    <div class="container">
+			      <div class="mdTitle">モバイルおよびクロス ブラウザー対応</div>
+			      <div class="medDesc">モバイルとデスクトップのあらゆるブラウザーで同じ動作、同じエクスペリエンスを提供できます。</div>
+            <img src="images/marketing/Features-pages/Data-viz/DataViz_CrossBrowser_Foreground.png" />
+         </div>
+	    </div>
+    </div>
+    ]]>
+    </Description>
+  </LocalizedContent>
+</Sample>

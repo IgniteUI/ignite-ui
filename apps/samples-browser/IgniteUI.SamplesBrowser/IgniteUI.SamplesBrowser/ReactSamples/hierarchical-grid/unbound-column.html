@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Ignite UI for jQuery Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+	<!-- 1. Load libraries -->
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+	<!-- ReactJS library -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+	<!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<script src="../../data-files/nw-products.js"></script>
+	<!-- Ignite UI for jQuery ReactJS Files -->
+	<script src="https://unpkg.com/igniteui-react@1.0.1/igniteui-react.js"></script>
+</head>
+<body>
+	<div id="app">
+		<!--Sample JSON Data-->
+		<script src="../../data-files/northwind.js"></script>
+		<script type="text/babel">
+			window.CalculateFreightExpence = function (data, grid) {
+				return 2.95 * data["Freight"];
+			}
+			var App = React.createClass({
+				render: function () {
+					$('body').on('iggriddatabound','#grid3', function (event, ui) {
+						var i, grid = ui.owner,
+							 ds = grid.dataSource,
+							 data = ds.data(),
+							 dataLength = data.length;
+
+						for (i = 0; i < dataLength; i++) {
+							if (data[i]["Country"] === "USA") {
+								data[i]["IsUSA"] = true;
+							}
+							else {
+								data[i]["IsUSA"] = false;
+							}
+						}
+					});
+					return <IgHierarchicalGrid
+						id="grid3"
+						ref="grid3"
+						features={[
+							{name: "Responsive", 
+								enableVerticalRendering: false,
+								columnSettings: [
+									{ columnKey: "Title", classes: "ui-hidden-phone" },
+									{ columnKey: "Region", classes: "ui-hidden-phone" },
+									{ columnKey: "City", classes: "ui-hidden-phone" }
+								]
+							}
+						]}
+						width="100%"
+						dataSource={northwind}
+						dataSourceType="json"
+						responseDataKey="results"
+						autoGenerateColumns={false}
+						autofitLastColumn={false}
+						primaryKey="EmployeeID"
+						columns={[
+							{ key: "EmployeeID", headerText: "$$(Northwind_Employees_EmployeeID)", dataType: "number", width: "0%", hidden: true },
+							{ key: "LastName", headerText: "$$(Northwind_Employees_LastName)", dataType: "string", width: "20%" },
+							{ key: "FirstName", headerText: "$$(Northwind_Employees_FirstName)", dataType: "string", width: "20%" },
+							{ key: "Title", headerText: "$$(Northwind_Employees_Title)", dataType: "string", width: "20%" },
+							{ key: "City", headerText: "$$(Northwind_Employees_City)", dataType: "string", width: "15%" },
+							{ key: "IsUSA", headerText: "$$(Northwind_Orders_USA)", unbound: true, dataType: "bool", width: "15%", format: "checkbox" },
+							{ key: "Region", headerText: "$$(Northwind_Employees_Region)", dataType: "string", width: "10%" },
+							{ key: "Country", headerText: "$$(Northwind_Employees_Country)", dataType: "string", width: "0%", hidden: true }
+						]}
+						autoGenerateLayouts={false}
+						columnLayouts={[
+							{
+								key: "Orders",
+								autoGenerateColumns: false,
+								autofitLastColumn: false,
+								primaryKey: "OrderID",
+								width: "100%",
+								columns: [
+									{ key: "OrderID", headerText: "$$(Northwind_Orders_OrderID)", dataType: "number", width: "0%", hidden: true },
+									{ key: "CustomerID", headerText: "$$(Northwind_Orders_CustomerID)", dataType: "string", width: "15%" },
+									{ key: "Freight", headerText: "$$(Northwind_Orders_Freight)", dataType: "number", format:"0.00", width: "15%" },
+									{ key: "FreightExpence", headerText: "$$(Northwind_Orders_FreightExpense)", unbound: true, dataType: "number", format: "0.00", width: "20%", formula: "CalculateFreightExpence" },
+									{ key: "ShipName", headerText: "$$(Northwind_Orders_ShipName)", dataType: "string", width: "25%" },
+									{ key: "ShipCity", headerText: "$$(Northwind_Orders_ShipCity)", dataType: "string", width: "15%" },
+								],
+								features: [
+									{
+										name: "Responsive",
+										enableVerticalRendering: false,
+										columnSettings: [
+											{
+												columnKey: "Freight",
+												classes: "ui-hidden-phone"
+											},
+											{
+												columnKey: "CustomerID",
+												classes: "ui-hidden-phone"
+											},
+											{
+												columnKey: "ShipName",
+												classes: "ui-hidden-phone"
+											}
+										]
+									},
+									{
+										name: "Paging",
+										type: "local",
+										pageSize: 5
+									}
+								]
+							}
+						]}
+					/>
+				}
+			});
+			ReactDOM.render(
+				<App />,
+				document.getElementById("app")
+			);
+		</script>
+	</div>
+</body>
+</html>
