@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `DIALOG-OPTION-ERROR` | igDialog: setting `mainElement` or `imageClass` at runtime throws `TypeError: this._getLoacleValue is not a function` instead of the error that names the option (a regression since 17.2) | `dialog/options.spec.js` › *igDialog options that cannot change at runtime* › *says which option cannot change at runtime* | all | #2322 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -292,3 +293,8 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **Pointer positions are measured inside the border.** Playwright takes `position`, `sourcePosition`
+  and `targetPosition` from the top left corner inside the element's border, not from
+  `getBoundingClientRect()`. A drag by an exact number of pixels from an element with a border (the
+  igDialog header has 1px) lands off by the border's width unless the drop point adds `clientLeft` and
+  `clientTop` (see `dragBy` in `spec/dialog/dialog.js`).
