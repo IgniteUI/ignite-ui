@@ -11929,6 +11929,25 @@
 				}
 			});
 		},
+		_setReadOnly: function (activate) {
+			var self = this;
+			this._super(activate);
+
+			// #2364: a click on the value input, which a <label> of it passes on, toggles it in the
+			// browser, and the container's click handler that puts it back is not bound while read-only.
+			// Cancel the click: the browser undoes the toggle and fires no change event. Put the state
+			// back as well, for jQuery 3.4+, which runs the handlers of .trigger("click") with a copy of
+			// the browser's click.
+			this._valueInput.off("click.readonly");
+			if (activate) {
+				this._valueInput.on("click.readonly", function (event) {
+					self._valueInput[ 0 ].checked = self._inputValue !== undefined ?
+						self.options.checked :
+						true;
+					event.preventDefault();
+				});
+			}
+		},
 		_triggerValueChanging: function (event, newState, newValue) {
 			var args = {
 				owner: this,
@@ -12036,6 +12055,8 @@
 			if (this.element.is("div")) {
 				this.element.empty();
 			} else if (this.element.is("input") && this._editorInput) {
+				// The element is the value input: take off the handler of _setReadOnly (#2364)
+				this._valueInput.off("click.readonly");
 				this._editorInput.remove();
 				this.element.unwrap();
 			} else if (this.element.is("span") && this._valueInput) {
