@@ -948,6 +948,24 @@
 			element.igMaskEditor(this.options);
 			this.editor = element.data("igMaskEditor");
 			return this.editor.editorContainer();
+		},
+		textChanged: function (evt, ui) {
+			// #2438: igGridUpdating checks the editors on every text change, which calls refreshValue
+			// while the user is still typing
+			this._textChanging = true;
+			try {
+				this._super(evt, ui);
+			} finally {
+				delete this._textChanging;
+			}
+		},
+		refreshValue: function () {
+			// #2438: While the user types, the edit text can leave required positions empty. Taken as
+			// the value, the editor would revert it after every key; it is judged when editing ends.
+			if (this._textChanging && !this.editor.isValid()) {
+				return;
+			}
+			this._super();
 		}
 	});
 	/* Date */

@@ -210,6 +210,12 @@ adds an entry under "Unreleased" in the same pull request.
   mask gave the value `ab________` instead of `ab`, and a character typed into one of those positions afterwards
   did not reach the value. A paste that leaves required positions (`&`) empty is now incomplete, as typed text
   is, where the underscores used to fill them. ([#2375](https://github.com/IgniteUI/ignite-ui/issues/2375))
+- igGridUpdating: in a column edited with an igMaskEditor (`editorType: "mask"`) whose mask has required positions,
+  the text typed over the cell's value stays as it is typed and is checked when editing ends, as in a standalone
+  igMaskEditor. The grid used to take it as the editor's value after every key, which reverted it to the old value
+  with the warning "All required positions should be filled", so such a cell could not be typed over; with
+  `revertIfNotValid: false` the warning showed after every key. Also in igTreeGrid and igHierarchicalGrid.
+  ([#2438](https://github.com/IgniteUI/ignite-ui/issues/2438))
 
 ### Security
 
