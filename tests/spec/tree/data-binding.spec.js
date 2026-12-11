@@ -199,8 +199,9 @@ describe('igTree data binding', () => {
             children: [],
         }];
         const $tree = createTree({ dataSource: data, checkboxMode: 'triState', bindings: { textKey: 'caption', valueKey: 'uniqueName', childDataProperty: 'children' } });
-        const value = data[0].uniqueName.replace('\'', '\\\'');
-        const text = data[0].caption.replace('\'', '\\\'');
+        // The tree puts them into selectors, so the apostrophe is escaped.
+        const value = '[Product].[Product].[AllProducts].&[All Products\\\']';
+        const text = 'All Products\\\'';
 
         expect($tree.igTree('nodesByValue', value)).toHaveLength(1);
         // jQuery 1.9's selector engine does not unescape the argument of :contains, so with it
