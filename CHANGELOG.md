@@ -212,6 +212,10 @@ adds an entry under "Unreleased" in the same pull request.
   loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
   UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
   script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
+- igSplitter: destroying a splitter whose element has no id, such as the one igPivotView creates, no longer
+  breaks the other splitters of the page. The destroyed splitter stayed in memory, and resizing another splitter
+  then threw `Cannot read properties of undefined (reading '_panelsLayout')`.
+  ([#2372](https://github.com/IgniteUI/ignite-ui/issues/2372))
 
 ### Security
 
