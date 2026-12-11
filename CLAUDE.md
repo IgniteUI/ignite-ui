@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Guidance for AI coding agents working in this repository. Read [README.md](README.md) first for what
-the repo is and how it is laid out.
+Guidance for AI coding agents working in this repository. Read [docs/development.md](docs/development.md)
+first for what the repo is and how it is laid out.
 
 ## State of the repo
 
@@ -13,7 +13,6 @@ is left. Concretely:
 - The product builds at the root: the controls are in `src`, the build scripts in `build` and the tests in
   `tests`. `npm ci && npm run build` builds it, `npm run lint` lints it with ESLint, and `npm test` runs its
   tests, Vitest specs in headless Chromium. `npm ci` needs the private feed (see *Private feed*).
-  `packages/igniteui` holds only a README and a `.gitignore` that are still to be merged into the root ones.
 - The old tooling of the open-source controls is still in the tree and no longer installs: `Gruntfile.js`,
   `karma.conf.js`, `bower.json`, `.travis.yml`, `.jshintrc`, `build/config`, `build/Reporter*.js` and the QUnit
   tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes
@@ -54,8 +53,9 @@ is left. Concretely:
   for most of the .NET code. Bower is gone; do not add it back.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
-around it. When you change how something is built or tested, update this file and the README in the
-same pull request.
+around it. When you change how something is built or tested, update this file and `docs/development.md`
+in the same pull request. The root `README.md` is the public face of the product and the readme of the
+`ignite-ui` npm package; keep build details out of it.
 
 ## Rules that always apply
 
