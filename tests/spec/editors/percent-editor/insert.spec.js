@@ -131,15 +131,15 @@ describe('igPercentEditor insert', () => {
         expect(editor.text()).toBe('50.00%');
     });
 
-    // Known bug PERCENT-INSERT-REVERT, #2404 (tests/README.md): without focus, insert divides by the display
-    // factor whatever it ends up with, also the previous value it keeps (12 becomes 0.12, then 0.0012)
-    // and the empty value of text that is not a number (null becomes 0).
+    // #2404: until it was fixed, insert without focus divided by the display factor whatever it ended up
+    // with, also the previous value it keeps (12 became 0.12, then 0.0012) and the empty value of text
+    // that is not a number (null became 0).
     it.each([
         // case, options, value, text
         ['keeps its value, with revertIfNotValid', { value: 12, revertIfNotValid: true }, 12, '1,200.00%'],
         ['keeps its value within minValue, with revertIfNotValid', { value: 0.5, minValue: 0.1 }, 0.5, '50.00%'],
         ['becomes null, with allowNullValue', { value: 0.5, allowNullValue: true, revertIfNotValid: false }, null, ''],
-    ])('%s, when text that is not a number is inserted without focus (PERCENT-INSERT-REVERT)', (_, options, value, text) => {
+    ])('%s, when text that is not a number is inserted without focus', (_, options, value, text) => {
         const editor = createEditor('igPercentEditor', options);
 
         editor.call('insert', 'abc');
@@ -149,5 +149,58 @@ describe('igPercentEditor insert', () => {
 
         editor.call('insert', 'abc');
         expect(editor.value()).toBe(value);
+    });
+
+    // #2404: the other values it keeps. Until the fix, null threw a TypeError, the empty value became 0,
+    // and the rest was divided by the display factor (-0.5 became -0.005), but for the factor 1.
+    it.each([
+        // case, options, value, text
+        ['keeps null, with allowNullValue', { allowNullValue: true }, null, ''],
+        ['keeps its empty value', {}, '', ''],
+        ['keeps a negative value', { value: -0.5 }, -0.5, '-50.00%'],
+        ['keeps its value in the int data mode', { dataMode: 'int', spinDelta: 1, value: 0.5 }, 0.5, '50%'],
+        ['keeps its value with the display factor 1', { displayFactor: 1, value: 12 }, 12, '12.00%'],
+    ])('%s, with revertIfNotValid, when text that is not a number is inserted without focus', (_, options, value, text) => {
+        const editor = createEditor('igPercentEditor', options);
+
+        editor.call('insert', 'abc');
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(text);
+        expect(editor.message()).toBeNull();
+
+        editor.call('insert', 'abc');
+        expect(editor.value()).toBe(value);
+    });
+
+    // #2404: until it was fixed, the value it went back to, divided by the display factor (0.005), was no
+    // item of the list either, so the editor went back once more, to the hidden input's "0.5", which it
+    // read with "." as the group separator: 5.
+    it('keeps its value for a number not in the list inserted without focus, with "." as the group separator', () => {
+        const editor = createEditor('igPercentEditor', {
+            decimalSeparator: ',', groupSeparator: '.', listItems: [0.1, 0.5], isLimitedToListValues: true, value: 0.5,
+        });
+
+        editor.call('insert', '15');
+
+        expect(editor.value()).toBe(0.5);
+        expect(editor.hiddenInput().val()).toBe('0.5');
+        expect(editor.text()).toBe('50,00%');
+    });
+
+    // #2404: without revertIfNotValid, text that is not a number empties it: to null with allowNullValue,
+    // also with isLimitedToListValues (where "" is no item of the list), and to 0, or the limit next to
+    // it, without allowNullValue, as an emptied field does.
+    it.each([
+        // case, options, value, text
+        ['becomes null with isLimitedToListValues, with allowNullValue', { allowNullValue: true, listItems: [0.1, 0.5], isLimitedToListValues: true, value: 0.5 }, null, ''],
+        ['becomes 0, without allowNullValue', { value: 0.5 }, 0, '0.00%'],
+        ['becomes minValue 0.2, without allowNullValue', { value: 0.5, minValue: 0.2 }, 0.2, '20.00%'],
+    ])('%s, when text that is not a number is inserted without focus or revertIfNotValid', (_, options, value, text) => {
+        const editor = createEditor('igPercentEditor', { revertIfNotValid: false, ...options });
+
+        editor.call('insert', 'abc');
+
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(text);
     });
 });

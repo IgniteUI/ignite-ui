@@ -236,6 +236,11 @@ adds an entry under "Unreleased" in the same pull request.
   56.99999999999999 for 0.57, and with `roundDecimals: false` the editor kept 0.5699 instead of 0.57 (1.1499
   for 1.15). With `isLimitedToListValues`, a limit that is an item of the list is no longer refused.
   ([#2403](https://github.com/IgniteUI/ignite-ui/issues/2403))
+- igPercentEditor: `insert` called while the editor does not have focus, with text that is not a number or a number
+  the editor refuses, keeps the editor's value with `revertIfNotValid`, and empties it to null with
+  `allowNullValue` without `revertIfNotValid`. It divided that value by the display factor as well, so 12 became
+  0.12, then 0.0012, a null value threw a TypeError, and the empty value became 0 instead of null.
+  ([#2404](https://github.com/IgniteUI/ignite-ui/issues/2404))
 
 ### Security
 

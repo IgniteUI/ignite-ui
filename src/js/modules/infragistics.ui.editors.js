@@ -6245,8 +6245,20 @@
 					this._setSelectionRange(this._editorInput[ 0 ], selection.start, selection.end);
 				}
 			} else {
-				newValue = this._divideWithPrecision(newValue, displayFactor);
-				this._processInternalValueChanging(newValue);
+
+				// #2404: only the number of the text is divided by the display factor. The value the
+				// editor goes back to stays as it is; text that is not a number empties it, to null
+				// with allowNullValue (as the clear button does) and to 0 without (as an emptied field)
+				if (fromText) {
+					newValue = this._divideWithPrecision(newValue, displayFactor);
+					this._processInternalValueChanging(newValue);
+				} else if (!this.options.revertIfNotValid) {
+					if (this.options.allowNullValue) {
+						this._clearValue();
+					} else {
+						this._processInternalValueChanging(0);
+					}
+				}
 				this._exitEditMode();
 			}
 			this._setSpinButtonsState(newValue / displayFactor);
