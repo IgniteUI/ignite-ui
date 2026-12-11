@@ -68,7 +68,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `EDITOR-DIV-HANDLER-LEAK` | igEditors: `destroy` of an editor created on a `<div>` leaves its `mousemove` handler on the div, which keeps the destroyed editor in memory and firing its `mousemove` event (a memory leak) | `editors/base-editor/destroy.spec.js` › *leaves no handlers on the div it was created on* | all | #2321 |
 | `POPOVER-RESIZE-LEAK` | igPopover, and igNotifier with it: `destroy` leaves the `resize` handler on `window`, which keeps every destroyed popover and notifier in memory (a memory leak) | `notifier/destroy.spec.js` › *removes its window resize handler* | all | #2308 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example

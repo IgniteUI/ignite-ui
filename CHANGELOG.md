@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
+  and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
+  memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
