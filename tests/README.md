@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `COMBO-DESTROY-TIMER-LEAK` | igCombo: `destroy` does not clear the timer that processes typed text, so a combo on a `<div>` or `<span>` destroyed within `delayInputChangeProcessing` of a key up opens its removed drop-down afterwards and starts a reposition interval that never stops, which keeps the destroyed combo in memory (a memory leak) | `combo/destroy.spec.js` › *leaves no timer running when destroyed right after typing* | all | #2329 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -292,3 +293,7 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **jQuery keeps handlers of its own.** jQuery 3.4 and later leave a `focus` and a `blur` handler (and
+  `click` on checkboxes) on an element that once had such handlers, after every `.off()`. They have
+  `namespace: false` in `$._data(element, 'events')`; leave them out before calling anything left
+  there a leak (`spec/combo/rendering.spec.js` does).
