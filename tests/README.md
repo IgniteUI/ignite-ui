@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -298,6 +299,12 @@ control's folder, or one test file of a large folder.
   lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
   (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
   the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
+  Playwright's headless Chromium does not have, so the product takes the code paths it has for other
+  browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
+  so the old tests' waits after focusing an editor are not needed (`focusSettled` in
+  `spec/editors/editors.js` still waits if the product would use the timer). Chrome-only branches get
+  no coverage.
 - **Pointer positions are measured inside the border.** Playwright takes `position`, `sourcePosition`
   and `targetPosition` from the top left corner inside the element's border, not from
   `getBoundingClientRect()`. A drag by an exact number of pixels from an element with a border (the
