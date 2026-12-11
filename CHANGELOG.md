@@ -43,6 +43,24 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
+  fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
+  (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
+  ([#2341](https://github.com/IgniteUI/ignite-ui/issues/2341))
+- igPopover, igNotifier: `destroy` removes the handler the popover had bound to the window's `resize` event. It
+  used to stay, so every destroyed popover and notifier stayed in memory and was repositioned on each resize.
+  ([#2308](https://github.com/IgniteUI/ignite-ui/issues/2308))
+- Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
+  and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
+  memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
+- igColorPicker: `destroy` removes the colours it rendered and its class from the element. Until now they stayed,
+  and a click on a colour of the destroyed picker still selected it and fired `colorSelected`.
+  ([#2343](https://github.com/IgniteUI/ignite-ui/issues/2343))
+- igSplitButton: destroying a split button while its list is open, or right after its arrow lost the focus, no
+  longer throws `Cannot read properties of undefined (reading 'hide')` 150 ms later and no longer fires
+  `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
+  prior to initialization` when destroyed with its colour picker open, is fixed with it.
+  ([#2337](https://github.com/IgniteUI/ignite-ui/issues/2337))
 - igDataSource: when an XML schema cannot read its data, the error says so again ("There was an error parsing
   the XML data and applying the defined data schema: ", in Japanese with the Japanese resources) before the
   cause. Since 17.2 the error had only the cause. ([#2354](https://github.com/IgniteUI/ignite-ui/issues/2354))

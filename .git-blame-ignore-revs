@@ -1,0 +1,5 @@
+# Commits that git blame skips: they changed many lines without changing what the lines say.
+# GitHub reads this file by itself. For local blame: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Rewrote the line endings of 933 files (while setting up Vitest, IgniteUI/igniteui-jquery#55).
+43fd0674e51f39fd1414f581aa816262cdc339a1
