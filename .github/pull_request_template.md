@@ -17,4 +17,4 @@
 - [ ] No renamed or moved distribution files, and no changed public widget APIs, options, events or global names, unless the issue asks for it.
 - [ ] English and Japanese both still work, if output, packaging or localization changed.
 - [ ] No build output, `node_modules`, NuGet `packages` folders, tool executables, database files or binaries of 1 MB or more.
-- [ ] `CLAUDE.md` and the README are updated, if this changes how something is built or tested.
+- [ ] `CLAUDE.md` and `docs/development.md` are updated, if this changes how something is built or tested.
