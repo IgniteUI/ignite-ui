@@ -53,6 +53,14 @@ adds an entry under "Unreleased" in the same pull request.
 - Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
   and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
   memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
+- igColorPicker: `destroy` removes the colours it rendered and its class from the element. Until now they stayed,
+  and a click on a colour of the destroyed picker still selected it and fired `colorSelected`.
+  ([#2343](https://github.com/IgniteUI/ignite-ui/issues/2343))
+- igSplitButton: destroying a split button while its list is open, or right after its arrow lost the focus, no
+  longer throws `Cannot read properties of undefined (reading 'hide')` 150 ms later and no longer fires
+  `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
+  prior to initialization` when destroyed with its colour picker open, is fixed with it.
+  ([#2337](https://github.com/IgniteUI/ignite-ui/issues/2337))
 - igToolbar: can be created with jQuery 3 and 4 on a page without igCombo, such as one where the loader loaded
   only igToolbar. It threw `Syntax error, unrecognized expression: unsupported pseudo: ui-igCombo`.
   ([#2338](https://github.com/IgniteUI/ignite-ui/issues/2338))
