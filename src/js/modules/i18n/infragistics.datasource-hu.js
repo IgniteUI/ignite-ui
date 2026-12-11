@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.hu = $.ig.locale.hu || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.hu.DataSourceLocale = {
 			invalidDataSource: "A megadott adatforrás érvénytelen. Az adatforrás skaláris mennyiség.",
 			unknownDataSource: "Az adatforrás típusa nem határozható meg. Kérjük, adja meg, hogy az adatok JSON vagy XML adatok-e.",
@@ -47,7 +46,7 @@
 			noSaveChanges: "A változtatások mentése sikertelen volt. A szerver nem adott vissza Success objektumot, vagy a Success visszaadott értéke hamis volt.",
 			errorUnexpectedCustomFilterFunction: "Az egyéni szűréshez váratlan érték lett megadva. Függvényt vagy karakterláncot kell megadni."
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.hu.DataSourceLocale;
 	return $.ig.locale.hu.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

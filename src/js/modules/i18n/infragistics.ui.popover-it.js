@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.it = $.ig.locale.it || {};
 	$.ig.Popover = $.ig.Popover || {};
-	
+
 	$.ig.locale.it.Popover = {
 		popoverOptionChangeNotSupported: "La modifica dell'opzione seguente dopo l'inizializzazione di igPopover non è supportata:",
 		popoverShowMethodWithoutTarget: "Il parametro target della funzione show è obbligatorio quando si utilizza l'opzione selettori"

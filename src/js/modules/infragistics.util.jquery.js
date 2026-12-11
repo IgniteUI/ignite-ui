@@ -14,7 +14,7 @@
  * infragistics.util.js
  *
  */
-/*global xyz, Class, ActiveXObject, Modernizr, VBArray, Intl, XDomainRequest, unescape*/ /*jshint -W106*/ /*jshint -W116*/ /*jshint unused:false*/
+/*global XDomainRequest*/ /*jshint -W106*/ /*jshint -W116*/ /*jshint unused:false*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 
@@ -29,13 +29,12 @@
 		// Browser globals
 		factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = (window.jQuery && window.jQuery.ig) || $.ig || { _isNamespace: true };
 	window.$ig = window.$ig || $.ig;
 
 	$.ig.getWindow = function( elem ) {
-		return elem != null && elem === elem.window ? elem : elem.nodeType === 9 && elem.defaultView;
+		return elem != null && elem === elem.window ? elem : elem.nodeType === 9 && elem.defaultView; // eslint-disable-line eqeqeq -- null or undefined
 	};
 	$.fn.startsWith = function (str) {
 		return this[ 0 ].innerHTML.indexOf(str) === 0;
@@ -227,7 +226,7 @@
 			// note: when an element has margin: auto the offsetLeft and marginLeft
 			// are the same in Safari causing offset.left to incorrectly be 0
 			return {
-				top:  offset.top  - parentOffset.top - $.css( elem, "marginTop", true ),
+				top: offset.top  - parentOffset.top - $.css( elem, "marginTop", true ),
 				left: offset.left - parentOffset.left - $.css( elem, "marginLeft", true )
 			};
 		}
@@ -418,6 +417,7 @@
 		return s + "ui-icon ui-icon-check ui-igcheckbox-small-on'></span></span></span>";
 	};
 
+	/* eslint-disable no-control-regex -- control characters stand for the parts of a format while it is processed */
 	$.ig.formatDate = function (mask, date, regional) {
 		mask = mask.replace(/\x08/g, " ").replace(/\x09/g, " ");
 		mask = mask.replace(/\\f/g, "\x01").replace(/\\d/g, "\x02")
@@ -491,6 +491,7 @@
 		mask = mask.replace(/\x01/g, "g").replace(/\x02/g, "d").replace(/\x03/g, "s")
 			.replace(/\x04/g, "m").replace(/\x05/g, "t").replace(/\x06/g, "H")
 			.replace(/\x07/g, "h").replace(/\x08/g, "M").replace(/\x09/g, "y");
+		/* eslint-enable no-control-regex */
 
 		return mask;
 	};
@@ -577,9 +578,11 @@
 		pattern = pattern
 			.replace("\x03", $.ig.getRegionalValue("dayNames", reg)[ day ])
 			.replace("\x04", $.ig.getRegionalValue("dayNamesShort", reg)[ day ]);
+		/* eslint-disable no-control-regex -- as in $.ig.formatDate */
 		pattern = pattern.replace(/\x06/g, "d").replace(/\x07/g, "y").replace(/\x08/g, "M")
 			.replace(/\x09/g, "m").replace(/\x0A/g, "t").replace(/\x0B/g, "s")
 			.replace(/\x0C/g, "f").replace("\x0D", "h").replace("\x0E", "H");
+		/* eslint-enable no-control-regex */
 		return pattern;
 	};
 
@@ -881,12 +884,12 @@
 				if (m1.avg > m2.avg) {
 					return -1;
 				}
-				if (m1.avg == m2.avg) {
+				if (m1.avg == m2.avg) { // eslint-disable-line eqeqeq -- the two may differ in type, as for < and > above
 					return 0;
 				}
 			});
 
-			for (var k = 0; k < Math.min(200, meths.length) ; k++) {
+			for (var k = 0; k < Math.min(200, meths.length); k++) {
 				console.log(meths[ k ].name + " avg: " + meths[ k ].avg +
 					" callCount: " + meths[ k ].callCount);
 			}
@@ -995,6 +998,7 @@
 		});
 	};
 
+	/* eslint-disable no-bitwise -- CRC-32 is bit arithmetic */
 	// creates crc32 table
 	$.ig.util.makeCRCTable = function () {
 		var c, n, k, crcTable = [];
@@ -1020,12 +1024,14 @@
 		}
 		return (crc ^ (-1)) >>> 0;
 	};
+	/* eslint-enable no-bitwise */
 
 	// returns checksum based on the string representations of an object's property values
 	$.ig.util.getCheckSumForObject = function (obj) {
 		var str = "", key;
 		for (key in obj) {
-			if (obj.hasOwnProperty(key) && typeof obj[ key ] !== "object"/* only stringify simple properties */) {
+			if (obj.hasOwnProperty(key) &&
+				typeof obj[ key ] !== "object"/* only stringify simple properties */) {
 				str += obj[ key ];
 			}
 		}
@@ -1048,8 +1054,16 @@
 
 	$.ig.util.IMEtoENNumbersMapping = function () {
 		return {
-			"１": "1", "２": "2", "３": "3", "４": "4", "５": "5",
-			"６": "6", "７": "7", "８": "8", "９": "9", "０": "0"
+			"１": "1",
+"２": "2",
+"３": "3",
+"４": "4",
+"５": "5",
+			"６": "6",
+"７": "7",
+"８": "8",
+"９": "9",
+"０": "0"
 		};
 	};
 	$.ig.util.IMEtoNumberString = function (stringValue, mapping) {
@@ -1162,7 +1176,7 @@
 			if (isCrossDomain &&
 				!(("withCredentials" in xhr) ||
 				(rOptions && "withCredentials" in rOptions && rOptions.withCredentials)) &&
-					typeof XDomainRequest !== undefined) {
+					typeof XDomainRequest !== undefined) { // eslint-disable-line valid-typeof, no-constant-binary-expression -- always true, where "undefined" was meant; kept as it was
 
 				// handle IE8/IE9 with anonymous authentication
 				xhr = new XDomainRequest();
@@ -1331,8 +1345,8 @@
 
 	// replaces the deprecated $.type for most common cases
 	$.ig.util.getType = function (value) {
-		if (value === null) return "null";
-		if (value === undefined) return "undefined";
+		if (value === null) {return "null";}
+		if (value === undefined) {return "undefined";}
 		return Object.prototype.toString.call(value).slice(8, -1).toLowerCase();
 	};
 

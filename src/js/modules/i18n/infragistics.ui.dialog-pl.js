@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pl = $.ig.locale.pl || {};
 	$.ig.Dialog = $.ig.Dialog || {};
-	
+
 	$.ig.locale.pl.Dialog = {
 			closeButtonTitle: "Zamknij",
 			minimizeButtonTitle: "Zminimalizuj",
@@ -27,7 +26,7 @@
 			pinButtonTitle: "Przypnij",
 			unpinButtonTitle: "Odepnij",
 			restoreButtonTitle: "Przywróć",
-			setOptionError: 'Zmiany w trakcie wykonywania są niedozwolone w przypadku następującej opcji: '
+			setOptionError: "Zmiany w trakcie wykonywania są niedozwolone w przypadku następującej opcji: "
 	};
 
 	$.ig.Dialog.locale = $.ig.Dialog.locale || $.ig.locale.pl.Dialog;

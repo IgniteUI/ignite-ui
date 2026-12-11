@@ -29,8 +29,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/* The igBaseEditor is a widget based on jQuery UI. */
 	$.widget("ui.igBaseEditor", $.ui.igWidget, {
 		localeWidgetName: "Editor",
@@ -903,7 +902,7 @@
 
 			for (i = 0; i < attr.length; i++) {
 				if (attr[ i ].name !== "id") {
-					concatenatedAttr += (attr[ i ].name + " ") ;
+					concatenatedAttr += (attr[ i ].name + " ");
 				}
 			}
 			element.removeAttr(concatenatedAttr.trim());
@@ -2791,7 +2790,7 @@
 				"compositionstart.editor": function () {
 					var widgetName = self.widgetName, cursorPosition = self._getCursorPosition();
 					if (cursorPosition === -1) {
-						switch (widgetName){
+						switch (widgetName) {
 							case "igMaskEditor":
 							case "igDateEditor":
 							case "igDatePicker": {
@@ -3183,8 +3182,7 @@
 						this._currentInputTextValue = this._editorInput.val();
 
 						//A.M. 3 November 2016 #447 "valueChanged event fired when pressing the close button even if the editor is empty"
-						if (this._editorIsCleared())
-						{
+						if (this._editorIsCleared()) {
 							if (!this.options.allowNullValue) {
 								this._clearValue();
 							}
@@ -3210,7 +3208,8 @@
 		},
 		_triggerDropDownClosing: function () {
 			var args = {
-				editor: this._editorContainer, owner: this,
+				editor: this._editorContainer,
+owner: this,
 				editorInput: this._editorInput,
 				list: this._dropDownList
 			};
@@ -3218,7 +3217,8 @@
 		},
 		_triggerDropDownClosed: function () {
 			var args = {
-				editor: this._editorContainer, owner: this,
+				editor: this._editorContainer,
+owner: this,
 				editorInput: this._editorInput,
 				list: this._dropDownList
 			};
@@ -3226,7 +3226,8 @@
 		},
 		_triggerDropDownOpening: function () {
 			var args = {
-				editor: this._editorContainer, owner: this,
+				editor: this._editorContainer,
+owner: this,
 				editorInput: this._editorInput,
 				list: this._dropDownList
 			};
@@ -3247,7 +3248,8 @@
 		},
 		_triggerDropDownItemSelecting: function (item) {
 			var args = {
-				editor: this._editorContainer, owner: this,
+				editor: this._editorContainer,
+owner: this,
 				editorInput: this._editorInput,
 				list: this._dropDownList,
 				item: item
@@ -5017,12 +5019,12 @@
 				}
 					break;
 				case "long": {
-					var longMinValue = -9223372036854775807, longMaxValue = 9223372036854775807;
+					var longMinValue = -9223372036854775807, longMaxValue = 9223372036854775807; // eslint-disable-line no-loss-of-precision -- the limit of a 64-bit integer, as near as a number gets
 					this._setMinMaxValues(longMinValue, longMaxValue);
 				}
 					break;
 				case "ulong": {
-					var ulongMinValue = 0, ulongMaxValue = 18446744073709551615;
+					var ulongMinValue = 0, ulongMaxValue = 18446744073709551615; // eslint-disable-line no-loss-of-precision -- the limit of a 64-bit integer, as near as a number gets
 					this._setMinMaxValues(ulongMinValue, ulongMaxValue);
 				}
 					break;
@@ -6702,10 +6704,10 @@
 		_getMaskLiteralsAndRequiredPositions: function() {
 			// This method returns array of indexes which represent literals into edit mode.
 			var mask, literalIndices = [], requiredFieldsIndices = [],
-				maskFlagsArray = this._maskFlagsArray, output, maskChar, unescapedMask, i, j,
+				maskFlagsArray = this._maskFlagsArray, maskChar, unescapedMask, i, j,
 			isToLower = false, isToUpper = false, toLowerIndices = [], toUpperIndices = [];
 
-			output = unescapedMask = mask = this.options.inputMask;
+			unescapedMask = mask = this.options.inputMask;
 
 			// j stands for real index, after we remove escape chars
 			for (i = 0, j = 0; i < mask.length; i++, j++) {
@@ -6820,11 +6822,9 @@
 							}
 						} else if (mask.charAt(i) === "<" || mask.charAt(i) === ">") {
 							j--;
-						}
-
-						// In case passed value contains both literals and filled prompts we try to parse the value.
-						// In case of mask 00/00 we should accept both 1234 and 12/34 as input and parse it with the correct result.
-						else if ($.inArray(i, this._literalIndices) !== -1) {
+						} else if ($.inArray(i, this._literalIndices) !== -1) {
+							// In case passed value contains both literals and filled prompts we try to parse the value.
+							// In case of mask 00/00 we should accept both 1234 and 12/34 as input and parse it with the correct result.
 							if (mask.charAt(i) !== ch) {
 								j--;
 							}
@@ -8224,9 +8224,15 @@
 					this.options.spinDelta = parseInt(delta, 10);
 				}
 			} else if (typeof delta === "object") {
-				deltaRanges = { year: 10, month: 12, day: 28,
-					hours: this._dateIndices.hh24 ? 24 : 12, minutes: 60,
-					seconds: 60, milliseconds: 1000 };
+				deltaRanges = {
+					year: 10,
+					month: 12,
+					day: 28,
+					hours: this._dateIndices.hh24 ? 24 : 12,
+					minutes: 60,
+					seconds: 60,
+					milliseconds: 1000
+				};
 
 				for (key in deltaRanges) {
 					if (deltaRanges.hasOwnProperty(key)) {
@@ -8601,6 +8607,7 @@
 			maskVal = maskVal.replace("dddd", "ddd").replace("ddd,", "").replace("ddd ", "")
 				.replace(" ddd", "").replace("ddd", "");
 
+			/* eslint-disable no-control-regex -- control characters stand for the parts of a format while it is processed */
 			// temporary replace \\f,d,s,m,etc. by \x01-\x09
 			maskVal = maskVal.replace(/\x08/g, " ").replace(/\x09/g, " ");
 			maskVal = maskVal.replace(/\\f/g, "\x01").replace(/\\d/g, "\x02")
@@ -8628,6 +8635,7 @@
 			maskVal = maskVal.replace(/\x01/g, "g").replace(/\x02/g, "d").replace(/\x03/g, "s")
 				.replace(/\x04/g, "m").replace(/\x05/g, "t").replace(/\x06/g, "H")
 				.replace(/\x07/g, "h").replace(/\x08/g, "M").replace(/\x09/g, "y");
+			/* eslint-enable no-control-regex */
 
 			for (i = 0, j = 0; i < maskVal.length; i++, j++) {
 				x = maskVal.charCodeAt(i);
@@ -8835,7 +8843,7 @@
 			}
 
 			// Restore temporary removed 0 and 9 flags.
-			txt = txt.replace(/\x11/g, 9).replace(/\x12/g, 0);
+			txt = txt.replace(/\x11/g, 9).replace(/\x12/g, 0); // eslint-disable-line no-control-regex -- control characters stand for the 0 and 9 flags meanwhile
 			return txt;
 		},
 		_validateKey: function (event) {
@@ -11201,7 +11209,7 @@
 				regional = $.datepicker.regional[ abbreviation ] || $.datepicker.regional[ "" ];
 			}
 			if (regional === null && $.datepicker) {
-				for (lastRegional in $.datepicker.regional) { }
+				for (lastRegional in $.datepicker.regional) { /* leaves the last key in lastRegional */ }
 				if ($.datepicker.regional[ lastRegional ]) {
 					regional = $.datepicker.regional[ lastRegional ];
 				}
@@ -11299,14 +11307,12 @@
 				// A . M. 08/07/2016 #84 "If 'minDate' is set when initializing date picker, it cannot be changed at runtime"
 				if (value.minDate &&
 					(this._editorInput.data("datepicker").settings.minDate !==
-						this.options.minValue))
-				{
+						this.options.minValue)) {
 					this._setOption("minValue", this._editorInput.data("datepicker").settings.minDate);
 				}
 				if (value.maxDate &&
 					(this._editorInput.data("datepicker").settings.maxDate !==
-						this.options.maxValue))
-				{
+						this.options.maxValue)) {
 					this._setOption("maxValue", this._editorInput.data("datepicker").settings.maxDate);
 				}
 				break;

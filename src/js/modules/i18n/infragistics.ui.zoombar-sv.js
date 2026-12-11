@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Zoombar = $.ig.Zoombar || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 				zoombarTypeNotSupported: "Den typ av widget som Zoombar försöker koppla till stöds inte!",
 				zoombarProviderNotRecognized: "igZoombar kunde inte initiera en leverantör från den angivna klassen eller så är det skickade värdet är inte en klass.",
 				optionChangeNotSupported: "Ändring av följande alternativ efter att igZoombar har skapats stöds inte:"
-	}
+	};
 
 	$.ig.Zoombar.locale = $.ig.Zoombar.locale || $.ig.locale.sv.Zoombar;
 	return $.ig.locale.sv.Zoombar;

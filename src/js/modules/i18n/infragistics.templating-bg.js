@@ -9,19 +9,18 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
 	$.ig.Templating = $.ig.Templating || {};
-	
+
 	$.ig.locale.bg.Templating = {
-			undefinedArgument: 'Грешка при опит да се вземе стойността на следното свойство от източника на данни: ',
+			undefinedArgument: "Грешка при опит да се вземе стойността на следното свойство от източника на данни: ",
 			noAdvancedTemplating: 'Разширената система за шаблони не е заредена, за да обработва {{if}} или {{each}}. Моля, включете модула "infragistics.templating.advanced.js", за да използвате разширените функции за шаблониране.'
 	};
 

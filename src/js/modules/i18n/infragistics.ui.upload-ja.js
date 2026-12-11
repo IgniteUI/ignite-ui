@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -59,8 +58,8 @@
 			    titleSummaryProgressButtonDone: "完了",
 			    titleSingleUploadButtonContinue: "アップロード",
 			    titleClearAllButton: "すべてクリア"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.ja.Upload;
 	return $.ig.locale.ja.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

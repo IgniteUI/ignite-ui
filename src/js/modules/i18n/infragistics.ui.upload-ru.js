@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Загрузить файл",
 			    labelAddButton: "Добавить",
 			    labelClearAllButton: "Очистить загруженные",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "Загружено {0} из {1}",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Показать подробнее",
 			    labelHideDetails: "Скрыть подробности",
 			    labelSummaryProgressButtonCancel: "Отмена",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Загрузить",
 			    labelSummaryProgressButtonDone: "Готово",
@@ -50,10 +51,11 @@
 			    errorMessageDropMultipleFilesWhenSingleModel: "В режиме одного файла не допускается перетаскивание более 1 файла",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Загрузить файл",
 			    titleAddFileButton: "Добавить",
 			    titleCancelUploadButton: "Отмена",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Загрузить",
 			    titleClearUploaded: "Очистить загруженные",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Скрыть подробности",
 			    titleSummaryProgressButtonCancel: "Отмена",
 			    titleSummaryProgressButtonDone: "Готово",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Загрузить",
 			    titleClearAllButton: "Очистить загруженные"
-	}
-	
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.ru.Upload;
 	return $.ig.locale.ru.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

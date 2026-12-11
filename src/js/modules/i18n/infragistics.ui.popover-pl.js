@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pl = $.ig.locale.pl || {};
 	$.ig.Popover = $.ig.Popover || {};
-	
+
 	$.ig.locale.pl.Popover = {
 		popoverOptionChangeNotSupported: "Zmiana następującej opcji po zainicjowaniu funkcji igPopover nie jest obsługiwana:",
 		popoverShowMethodWithoutTarget: "Parametr docelowy funkcji pokazywania jest obowiązkowy, gdy używana jest opcja selektorów"

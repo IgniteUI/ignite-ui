@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.TileManager = $.ig.TileManager || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,8 +23,8 @@
 			renderDataError: "Dati non recuperati o analizzati correttamente.",
 		    setOptionItemsLengthError: "La lunghezza delle configurazioni degli elementi non corrisponde al numero dei riquadri.",
 			setOptionError: "Le modifiche al runtime non sono consentite per questa opzione."
-	}
-	
+	};
+
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.it.TileManager;
 	return $.ig.locale.it.TileManager;
 }));// REMOVE_FROM_COMBINED_FILES

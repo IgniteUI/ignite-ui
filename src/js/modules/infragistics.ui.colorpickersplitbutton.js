@@ -37,8 +37,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
     /*
        The igColorPickerSplitButton is a jQuery based widget.
    */
@@ -120,9 +119,12 @@
         },
         _attachEvents: function () {
             $.ui.igSplitButton.prototype._attachEvents.call(this);
-            this._options.itemsList.on("igcolorpickercolorselected", this._onColorSelect.bind(this));
-            this._options.defaultButton.on("igtoolbarbuttonclick", this._onDefaultButtonClick.bind(this));
-            this._options.itemsList.parent().parent().on("mousedown", this._preventCollapsing.bind(this));
+            this._options.itemsList.on("igcolorpickercolorselected",
+                this._onColorSelect.bind(this));
+            this._options.defaultButton.on("igtoolbarbuttonclick",
+                this._onDefaultButtonClick.bind(this));
+            this._options.itemsList.parent().parent().on("mousedown",
+                this._preventCollapsing.bind(this));
         },
         _onItemClick: function () {
             return false;

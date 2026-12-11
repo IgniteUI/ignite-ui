@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Zoombar = $.ig.Zoombar || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 				zoombarTypeNotSupported: "Tipul de widget pe care Zoombar încearcă să îl atașeze nu este acceptat!",
 				zoombarProviderNotRecognized: "igZoombar nu a putut inițializa un furnizor din clasa specificată sau valoarea trecută nu este o clasă.",
 				optionChangeNotSupported: "Modificarea următoarei opțiuni după crearea igZoombar nu este acceptată:"
-	}
+	};
 
 	$.ig.Zoombar.locale = $.ig.Zoombar.locale || $.ig.locale.ro.Zoombar;
 	return $.ig.locale.ro.Zoombar;

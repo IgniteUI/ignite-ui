@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Ladda upp fil",
 			    labelAddButton: "Lägg till",
 			    labelClearAllButton: "Rensa uppladdat",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0} av {1} har laddats upp",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Visa detaljer",
 			    labelHideDetails: "Dölj detaljer",
 			    labelSummaryProgressButtonCancel: "Avbryt",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Ladda upp",
 			    labelSummaryProgressButtonDone: "Gjort",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "Det är inte tillåtet att släppa mer än en fil när läget är i single-läge",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Ladda upp fil",
 			    titleAddFileButton: "Lägg till",
 			    titleCancelUploadButton: "Avbryt",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Ladda upp",
 			    titleClearUploaded: "Rensa uppladdat",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Dölj detaljer",
 			    titleSummaryProgressButtonCancel: "Avbryt",
 			    titleSummaryProgressButtonDone: "Gjort",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Ladda upp",
 			    titleClearAllButton: "Rensa uppladdat"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.sv.Upload;
 	return $.ig.locale.sv.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

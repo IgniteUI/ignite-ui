@@ -190,9 +190,10 @@ in the same pull request. The root `README.md` is the public face of the product
 - Pull requests may be squash-merged, which keeps only the title as the commit message. Put the closing
   keywords (`Closes #12`, one per issue) in the pull request description, not only in commit messages.
   A pull request that does part of an issue says `Part of #10` instead.
-- The commercial modules in `src`, the build scripts, the specs and the harness pass `npm run lint`
-  (`eslint.config.mjs`). The open-source modules were checked with JSHint and JSCS and are not linted with
-  ESLint yet (#2315). The shipped sources in `src` are ES5 and follow the jQuery style; the build scripts,
+- Everything in `src`, the build scripts, the specs and the harness pass `npm run lint`
+  (`eslint.config.mjs`). Do not run `--fix` on the fifteen files in `src/js/modules/i18n/regional` that begin
+  with two byte order marks: it damages them (`docs/development.md`).
+  The shipped sources in `src` are ES5 and follow the jQuery style; the build scripts,
   specs and harness are ES modules with 4 spaces and single quotes. Indentation of the sources is not checked: match the file you are
   editing. Do not switch a rule off to get a change through; an `eslint-disable` comment says why.
 - `.editorconfig` records the indentation each area already uses and leaves mixed areas unset. Do not

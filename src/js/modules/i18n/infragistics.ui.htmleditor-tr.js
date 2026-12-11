@@ -9,61 +9,60 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.tr = $.ig.locale.tr || {};
 	$.ig.HtmlEditor = $.ig.HtmlEditor || {};
-	
+
 	$.ig.locale.tr.HtmlEditor = {
-		boldButtonTitle: 'Kalın',
-		italicButtonTitle: 'İtalik',
-		underlineButtonTitle: 'Altı çizili',
-		strikethroughButtonTitle: 'Üstü çizili',
-		increaseFontSizeButtonTitle: 'Yazı Tipi Boyutunu Artır',
-		decreaseFontSizeButtonTitle: 'Yazı Tipi Boyutunu Azalt',
-		alignTextLeftButtonTitle: 'Metni Sola Hizala',
-		alignTextRightButtonTitle: 'Metni Sağa Hizala',
-		alignTextCenterButtonTitle: 'Ortala',
-		justifyButtonTitle: 'Yasla',
-		bulletsButtonTitle: 'Madde İmleri',
-		numberingButtonTitle: 'Numaralama',
-		decreaseIndentButtonTitle: 'Girintiyi Azalt',
-		increaseIndentButtonTitle: 'Girintiyi Artır',
-		insertPictureButtonTitle: 'Resim Ekle',
-		fontColorButtonTitle: 'Yazı Tipi Rengi',
-		textHighlightButtonTitle: 'Metin Vurgu Rengi',
-		insertLinkButtonTitle: 'Köprü Ekle',
-		insertTableButtonTitle: 'Tablo',
-		addRowButtonTitle: 'Satır Ekle',
-		removeRowButtonTitle: 'Satırı Kaldır',
-		addColumnButtonTitle: 'Sütun Ekle',
-		removeColumnButtonTitle: 'Sütunu Kaldır',
-		inserHRButtonTitle: 'Yatay Kural Ekle',
-		viewSourceButtonTitle: 'Kaynağı Görüntüle',
-		cutButtonTitle: 'Kes',
-		copyButtonTitle: 'Kopyala',
-		pasteButtonTitle: 'Yapıştır',
-		undoButtonTitle: 'Geri Al',
-		redoButtonTitle: 'Yinele',
-		imageUrlDialogText: 'Resim URL\'si:',
-		imageAlternativeTextDialogText: 'Alternatif Metin:',
-		imageWidthDialogText: 'Resim Genişliği:',
-		imageHeihgtDialogText: 'Resim Yüksekliği:',
-		linkNavigateToUrlDialogText: 'URL\'ye gidin:',
-		linkDisplayTextDialogText: 'Ekran Metni:',
-		linkOpenInDialogText: 'Şurada Aç:',
-		linkTargetNewWindowDialogText: 'Yeni Pencere',
-		linkTargetSameWindowDialogText: 'Aynı Pencere',
-		linkTargetParentWindowDialogText: 'Üst Pencere',
-		linkTargetTopmostWindowDialogText: 'En Üstteki Pencere',
-		applyButtonTitle: 'Uygula',
-		cancelButtonTitle: 'İptal',
+		boldButtonTitle: "Kalın",
+		italicButtonTitle: "İtalik",
+		underlineButtonTitle: "Altı çizili",
+		strikethroughButtonTitle: "Üstü çizili",
+		increaseFontSizeButtonTitle: "Yazı Tipi Boyutunu Artır",
+		decreaseFontSizeButtonTitle: "Yazı Tipi Boyutunu Azalt",
+		alignTextLeftButtonTitle: "Metni Sola Hizala",
+		alignTextRightButtonTitle: "Metni Sağa Hizala",
+		alignTextCenterButtonTitle: "Ortala",
+		justifyButtonTitle: "Yasla",
+		bulletsButtonTitle: "Madde İmleri",
+		numberingButtonTitle: "Numaralama",
+		decreaseIndentButtonTitle: "Girintiyi Azalt",
+		increaseIndentButtonTitle: "Girintiyi Artır",
+		insertPictureButtonTitle: "Resim Ekle",
+		fontColorButtonTitle: "Yazı Tipi Rengi",
+		textHighlightButtonTitle: "Metin Vurgu Rengi",
+		insertLinkButtonTitle: "Köprü Ekle",
+		insertTableButtonTitle: "Tablo",
+		addRowButtonTitle: "Satır Ekle",
+		removeRowButtonTitle: "Satırı Kaldır",
+		addColumnButtonTitle: "Sütun Ekle",
+		removeColumnButtonTitle: "Sütunu Kaldır",
+		inserHRButtonTitle: "Yatay Kural Ekle",
+		viewSourceButtonTitle: "Kaynağı Görüntüle",
+		cutButtonTitle: "Kes",
+		copyButtonTitle: "Kopyala",
+		pasteButtonTitle: "Yapıştır",
+		undoButtonTitle: "Geri Al",
+		redoButtonTitle: "Yinele",
+		imageUrlDialogText: "Resim URL'si:",
+		imageAlternativeTextDialogText: "Alternatif Metin:",
+		imageWidthDialogText: "Resim Genişliği:",
+		imageHeihgtDialogText: "Resim Yüksekliği:",
+		linkNavigateToUrlDialogText: "URL'ye gidin:",
+		linkDisplayTextDialogText: "Ekran Metni:",
+		linkOpenInDialogText: "Şurada Aç:",
+		linkTargetNewWindowDialogText: "Yeni Pencere",
+		linkTargetSameWindowDialogText: "Aynı Pencere",
+		linkTargetParentWindowDialogText: "Üst Pencere",
+		linkTargetTopmostWindowDialogText: "En Üstteki Pencere",
+		applyButtonTitle: "Uygula",
+		cancelButtonTitle: "İptal",
 		textToolbar: "metin işleme araç çubuğu",
 		formattingToolbar: "metin biçimlendirme araç çubuğu",
 		insertObjectToolbar: "nesne ekleme araç çubuğu",
@@ -112,13 +111,13 @@
 				]
 		},
 		fontSizes: [
-			{ text: "1", value: "7.5 pt"},
-			{ text: "2", value: "10 pt"},
-			{ text: "3", value: "12 pt"},
-			{ text: "4", value: "13.5 pt"},
-			{ text: "5", value: "18 pt"},
-			{ text: "6", value: "24 pt"},
-			{ text: "7", value: "36 pt"}
+			{ text: "1", value: "7.5 pt" },
+			{ text: "2", value: "10 pt" },
+			{ text: "3", value: "12 pt" },
+			{ text: "4", value: "13.5 pt" },
+			{ text: "5", value: "18 pt" },
+			{ text: "6", value: "24 pt" },
+			{ text: "7", value: "36 pt" }
 		],
 		formatsList: [
 				{ text: "h1", value: "Başlık 1" },

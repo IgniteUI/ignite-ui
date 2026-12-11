@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.ro.DataSourceLocale = {
 			invalidDataSource: "Sursa de date furnizată nu este validă. Se întâmplă să fie un scalar.",
 			unknownDataSource: "Nu se poate determina tipul sursei de date. Vă rugăm să specificați dacă este vorba de date JSON sau XML.",
@@ -47,7 +46,7 @@
 			noSaveChanges: "Salvarea modificărilor nu a avut succes. Serverul nu a returnat obiectul de Success sau a returnat Success:false.",
 			errorUnexpectedCustomFilterFunction: "O valoare neașteptată a fost furnizată pentru o funcție de filtrare personalizată. Se așteaptă o funcție sau un șir."
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.ro.DataSourceLocale;
 	return $.ig.locale.ro.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

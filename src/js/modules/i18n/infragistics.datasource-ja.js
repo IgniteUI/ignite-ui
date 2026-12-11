@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ja = $.ig.locale.ja || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.ja.DataSourceLocale = {
 			invalidDataSource: "指定したデータ ソースは無効です。スカラーです。",
 			unknownDataSource: "データ ソース型を決定できません。JSON または XML データであるかどうかを指定してください。",
@@ -47,7 +46,7 @@
 			noSaveChanges: "変更の保存に失敗しました。サーバーが Success オブジェクトを返さなかったか Success:false を返しました。",
 			errorUnexpectedCustomFilterFunction: "カスタム フィルター関数で予期しない値が提供されました。関数または文字列が必要です。"
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.ja.DataSourceLocale;
 	return $.ig.locale.ja.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

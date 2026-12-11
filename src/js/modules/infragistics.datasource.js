@@ -26,7 +26,7 @@
  *
  */
 
-/*global Class, ActiveXObject, DOMParser, XPathResult, XMLSerializer */
+/*global Class, ActiveXObject */
 "use strict";
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
@@ -42,8 +42,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 
 	// M.P. 03 Apr 2015 - Bug 192160 - Script error(unable to get property 'UI' of undefined or null reference) is thrown if WebDataGrid coexists on the page.
@@ -802,7 +801,6 @@
 							alert(error);
 						}
 					}
-
 
 					var myCustomFunc = function (fieldExpression, data) {
 						var result = [];
@@ -1893,10 +1891,12 @@
 			/* merge defaults with passed-in values */
 			if (options) {
 				tempSource = options.dataSource;
-				if (tempSource && ($.ig.util.getType(tempSource) === "array" || $.ig.util.getType(tempSource) === "object")) {
+				if (tempSource &&
+					($.ig.util.getType(tempSource) === "array" || $.ig.util.getType(tempSource) === "object")) {
 					/* L.A. 28 August 2012 Fixing bug #119626 When the hierarchical grid is bound to remote data (without load on demand),
 					expanding a root grid row causes an error and no child layouts are shown */
-					if (($.ig.util.getType(tempSource) === "object") && options.responseDataKey && options.type !== "json") {
+					if (($.ig.util.getType(tempSource) === "object") && options.responseDataKey &&
+						options.type !== "json") {
 						/* M.H. 14 Sep 2012 Fix for bug #121209: we should preserve metadata */
 						metadata = tempSource.Metadata;
 						options.dataSource = $.ig.findPath(tempSource, options.responseDataKey);
@@ -1917,7 +1917,8 @@
 				/* M.H. 15 May 2013 Fix for bug 141609: Cell value is split into single character when a flat grid is shown after a hierarchical grid has been expanded */
 				if (arrayAlready) {
 					this.settings.type = "array";
-				} else if (tempSource && ($.ig.util.getType(tempSource) === "array" || $.ig.util.getType(tempSource) === "object")) {
+				} else if (tempSource &&
+					($.ig.util.getType(tempSource) === "array" || $.ig.util.getType(tempSource) === "object")) {
 					options.dataSource = tempSource;
 					this.settings.dataSource = tempSource;
 				}
@@ -1977,7 +1978,7 @@
 				}
 
 				this._fields = {};
-				for (i = 0; i < this._schema.fields().length ; i++) {
+				for (i = 0; i < this._schema.fields().length; i++) {
 					if (typeof this._schema.fields()[ i ].mapper === "string" &&
 						typeof window[ this._schema.fields()[ i ].mapper ] === "function") {
 						this._schema.fields()[ i ].mapper = window[ this._schema.fields()[ i ].mapper ];
@@ -2097,7 +2098,8 @@
 				// string, assume JSON by default and eval it
 				return "array";
 			}
-			if ($.ig.util.getType(ds) === "number" || $.ig.util.getType(ds) === "boolean" || $.ig.util.getType(ds) === "date") {
+			if ($.ig.util.getType(ds) === "number" || $.ig.util.getType(ds) === "boolean" ||
+				$.ig.util.getType(ds) === "date") {
 				// data source is either boolean, number date, etc.
 				return "invalid";
 			}
@@ -2781,7 +2783,6 @@
 					Price: "40",
 					Rating: "4"
 				}, true);
-
 
 				ds.updateRow(1, {
 					Name: "DVD Player1",
@@ -3774,7 +3775,7 @@
 			}
 			if (typeof this.settings.primaryKey === "string") {
 				if (this.schema() && this.schema().fields() && this.schema().fields().length > 0) {
-					for (i = 0; i < this.schema().fields().length ; i++) {
+					for (i = 0; i < this.schema().fields().length; i++) {
 						if (this.schema().fields()[ i ].name === this.settings.primaryKey) {
 							this._pkIndex = i;
 							return i;
@@ -3847,7 +3848,7 @@
 									t.row[ prop ] =
 										this._serializeDate(t.row[ prop ]);
 								} else {
-									t.row[ prop ] = t.row[ prop ];
+									t.row[ prop ] = t.row[ prop ]; // eslint-disable-line no-self-assign -- a no-op, kept as it was
 								}
 							}
 						}
@@ -4312,7 +4313,7 @@
 				this._dataSummaries = this._dataSummaries || [];
 				return this.dataSummaries();
 			}
-			var rec, resPath, i, schema, func, offsets, offset, obj;
+			var rec, resPath, i, schema, func, offsets, obj;
 			if (key.length > 0) {
 				rec = dsObj;
 				resPath = key.split(".");
@@ -4346,7 +4347,6 @@
 							key = schema.fields[ i ].name;
 							for (func in offsets[ key ]) {
 								if (offsets[ key ].hasOwnProperty(func)) {
-									offset = offsets[ key ][ func ];
 									obj = this._dataSummaries[ key ][ func ];
 									if ($.ig.util.getType(obj) === "string") {
 										this._dataSummaries[ key ][ func ] = new Date(obj);
@@ -5054,7 +5054,7 @@
 							}
 							/* M.H. 3 Apr 2014 Fix for bug #168922: When using remote
 							filtering, single quote characters are not escaped properly. */
-							expr = expr.replace(/\'/g, "''");
+							expr = expr.replace(/'/g, "''");
 						}
 						if (ffields[ i ].cond === "startsWith") {
 
@@ -5567,7 +5567,7 @@
 			return result;
 		},
 		_sortDataRecursive: function (data, fields, fieldIndex, defSortDir, convertFunc) {
-			var i, j, len = data.length, expr, gbExpr, gbData, gbDataLen,
+			var i, j, len = data.length, expr, gbData, gbDataLen,
 				fieldsLen = fields.length;
 			fieldIndex = fieldIndex || 0;
 			if (fieldIndex > fieldsLen - 1 || len <= 1) {
@@ -5579,7 +5579,6 @@
 				return data;
 			}
 			for (i = 0; i < len; i++) {
-				gbExpr = fields[ fieldIndex ];
 				gbData = this._groupedRecordsByExpr(data, i, expr);
 				gbDataLen = gbData.length;
 				if (gbDataLen > 1 && fieldIndex + 1 < fieldsLen) {
@@ -5779,11 +5778,11 @@
 			return fields;
 		},
 		_splitFilterExpression: function (search) {
-			var matches = search.match(/\"[^\"]+\"/g) || [], res = [], i;
+			var matches = search.match(/"[^"]+"/g) || [], res = [], i;
 
 			for (i = 0; i < matches.length; i++) {
 				search = search.replace(matches[ i ], "");
-				res.push(matches[ i ].replace(/\"/g, ""));
+				res.push(matches[ i ].replace(/"/g, ""));
 			}
 			matches = search.split(/\s+/);
 			res = res.concat(matches);
@@ -5860,7 +5859,7 @@
 				return res;
 			}
 			f = this.schema().fields();
-			for (i = 0; i < f.length ; i++) {
+			for (i = 0; i < f.length; i++) {
 				if (f[ i ].formatter) {
 					res.push(f[ i ]);
 				}
@@ -5916,7 +5915,7 @@
 			paramType="array" optional="true" an array of fields that will be searched.
 			*/
 			fields = fields || this.schema().fields();
-			return this.filter([{ filterAllFields: true, expr: expression, fields: fields }]);
+			return this.filter([ { filterAllFields: true, expr: expression, fields: fields } ]);
 		},
 		/* this is used when sorting data
 		type can be "string", "number", "boolean", "date", "time".
@@ -6214,7 +6213,7 @@
 				fields[ i ] = {};
 				/* A.T. 18 Jan 2011 -  Fix for bug #62415 - equality sign (=) is not parsed when in a filtering expression string */
 				/* A.T. 19 Jan 2011 - removing (IN) operator. (bug #62365) */
-				tmp = $.ig.util.trim(exprs[ i ]).split(/(?= \=+)|(?=<>+)|(?=>+)|(?=<+)|(?=LIKE+)|(?=NOT\WLIKE)+|(?=>\=+)|(?=<\=+)/);
+				tmp = $.ig.util.trim(exprs[ i ]).split(/(?= =+)|(?=<>+)|(?=>+)|(?=<+)|(?=LIKE+)|(?=NOT\WLIKE)+|(?=>=+)|(?=<=+)/);
 				if ($.ig.util.trim(exprs[ i ]).toLowerCase().startsWith("and")) {
 					fields[ i ].logic = "AND";
 					/* strip AND
@@ -7433,8 +7432,12 @@
 			}
 		},
 		_calculateGroupBySummaries: function(gbRec, parentCollapsed) {
-			var res = gbRec.recs, gbSummaryRec = { summaries: {}, level: gbRec.level + 1,
-				groupValue: gbRec.val, id: gbRec.id }, fieldValues, i, j,
+			var res = gbRec.recs, gbSummaryRec = {
+				summaries: {},
+				level: gbRec.level + 1,
+				groupValue: gbRec.val,
+				id: gbRec.id
+			}, fieldValues, i, j,
 				sumFunc, summaries = this.settings.groupby.summaries,
 				sumFuncName, summary, summaryVal, fieldType, getValuesPerField,
 				self = this;
@@ -7595,7 +7598,8 @@
 			return result;
 		},
 		toNumber: function (obj) {
-			return (this.isNullOrUndefined(obj) || $.ig.util.getType(obj) === "function") ? null : obj * this.num();
+			return (this.isNullOrUndefined(obj) || $.ig.util.getType(obj) === "function") ? null :
+				obj * this.num();
 		},
 		toBool: function (obj) {
 			// M.H. 25 Jul 2013 Fix for bug #144944: Error gets thrown during data transformation of the values for an unbound column
@@ -7875,7 +7879,7 @@
 			/* find the object holding the data */
 			if (!this.isEmpty(this.schema.searchField)) {
 				/* we are splitting the string path by '[' , ']' and '.' which should give us the path parameters */
-				searchPath = this.schema.searchField.split(/[\[.\]]/);
+				searchPath = this.schema.searchField.split(/[[.\]]/);
 				for (i = 0; i < searchPath.length; i++) {
 					token = searchPath[ i ];
 					if (token.length === 0) {
@@ -8940,8 +8944,9 @@
 						/* consider the scenario where "primaryKey" is set to more than one field
 						now iterate the records of the respective data source */
 						for (j = 0; j < this._sources[ i ].dataView().length; j++) {
-							this._hashedDataViews[ i ][ this._sources[ i ].dataView()[ j ]
-								[ this._sources[ i ].settings.primaryKey ] ] = this._sources[ i ].dataView()[ j ];
+							this._hashedDataViews[ i ][
+								this._sources[ i ].dataView()[ j ][ this._sources[ i ].settings.primaryKey ]
+							] = this._sources[ i ].dataView()[ j ];
 						}
 					}
 					/* now fill-in the "data": */
@@ -9190,7 +9195,9 @@
 			if ($.ig.util.getType(this.settings.rowUpdated) === "function") {
 				if (this.settings.callee) {
 					this.settings.rowUpdated.apply(this.settings.callee, [ {
-						rowIndex: rowIndex, newRow: rowObject, oldRow: oldRow
+						rowIndex: rowIndex,
+newRow: rowObject,
+oldRow: oldRow
 					}, this ]);
 				} else {
 					this.settings.rowUpdated({ rowIndex: rowIndex, newRow: rowObject, oldRow: oldRow }, this);
@@ -9262,7 +9269,8 @@
 			if ($.ig.util.getType(this.settings.rowAdded) === "function") {
 				if (this.settings.callee) {
 					this.settings.rowAdded.apply(this.settings.callee, [ {
-						rowId: rowId, row: rowObject
+						rowId: rowId,
+row: rowObject
 					}, this ]);
 				} else {
 					this.settings.rowAdded({ rowId: rowId, row: rowObject }, this);
@@ -9308,7 +9316,7 @@
 			paramType="object" Not used in $.ig.DataSource
 			returnType="object". The transaction object that was created
 			*/
-			var t, newObject, lookupRecord, oldRow;
+			var t, newObject, lookupRecord;
 			/* process transactions */
 			$(this._sources).each(function () {
 				if (this.settings.foreignKey) {
@@ -9342,7 +9350,9 @@
 			if ($.ig.util.getType(this.settings.rowInserted) === "function") {
 				if (this.settings.callee) {
 					this.settings.rowInserted.apply(this.settings.callee, [ {
-						rowId: rowId, row: rowObject, rowIndex: rowIndex
+						rowId: rowId,
+row: rowObject,
+rowIndex: rowIndex
 					}, this ]);
 				} else {
 					this.settings.rowInserted({ rowId: rowId, row: rowObject, rowIndex: rowIndex }, this);
@@ -9521,9 +9531,9 @@
 		dataAt: function (path, keyspath) {
 			// search the data. the data source must be indexed to speed up this access.
 			var data = this.root().data(), paths = path.split("/"),
-				kp = keyspath.split("/"), k, i, searchField = "Records",
+				kp = keyspath.split("/"), i, searchField = "Records",
 				j, cd = null, ckey = this.settings.primaryKey, ckeyval = "",
-				ckeys = [], ckeyvals = [], match = false;
+				match = false;
 			for (i = 0; i < paths.length; i++) {
 				ckey = paths[ i ].split(":")[ 0 ];
 				ckeyval = paths[ i ].split(":")[ 1 ];

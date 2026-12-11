@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.TileManager = $.ig.TileManager || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,8 +23,8 @@
 			renderDataError: "Az adatokat nem sikerült lekérni vagy elemezni.",
 		    setOptionItemsLengthError: "Az elemkonfigurációk hossza nem egyezik meg a lapok számával.",
 			setOptionError: "A futásidejű változtatások nem engedélyezettek ennél az opciónál."
-	}
-	
+	};
+
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.hu.TileManager;
 	return $.ig.locale.hu.TileManager;
 }));// REMOVE_FROM_COMBINED_FILES

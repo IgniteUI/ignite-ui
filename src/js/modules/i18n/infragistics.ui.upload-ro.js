@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Încarcă fișier",
 			    labelAddButton: "Adăuga",
 			    labelClearAllButton: "Ștergeți fișierele încărcate",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0} din {1} încărcate",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Arata detaliile",
 			    labelHideDetails: "Ascunde detaliile",
 			    labelSummaryProgressButtonCancel: "Anulare",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Încărcare",
 			    labelSummaryProgressButtonDone: "Terminat",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "Nu este permis să renunțați la mai mult de 1 fișier atunci când modul este unic",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Încarcă fișier",
 			    titleAddFileButton: "Adăuga",
 			    titleCancelUploadButton: "Anulare",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Încărcare",
 			    titleClearUploaded: "Ștergeți fișierele încărcate",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Ascunde detaliile",
 			    titleSummaryProgressButtonCancel: "Anulare",
 			    titleSummaryProgressButtonDone: "Terminat",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Încărcare",
 			    titleClearAllButton: "Ștergeți fișierele încărcate"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.ro.Upload;
 	return $.ig.locale.ro.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

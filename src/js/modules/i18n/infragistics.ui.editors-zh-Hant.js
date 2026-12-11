@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hant'] = $.ig.locale['zh-Hant'] || {};
+	$.ig.locale[ "zh-Hant" ] = $.ig.locale[ "zh-Hant" ] || {};
 
-	$.ig.locale['zh-Hant'].Editor = {
-		spinUpperTitle: '增量',
-		spinLowerTitle: '減少',
-		buttonTitle: '顯示清單',
-		clearTitle: '清除值',
-		ariaTextEditorFieldLabel: '文字編輯器',
-		ariaNumericEditorFieldLabel: '數值編輯器',
-		ariaCurrencyEditorFieldLabel: '貨幣編輯器',
-		ariaPercentEditorFieldLabel: '百分比編輯器',
-		ariaMaskEditorFieldLabel: '遮罩編輯器',
-		ariaDateEditorFieldLabel: '日期編輯器',
-		ariaDatePickerFieldLabel: '日期選擇器',
+	$.ig.locale[ "zh-Hant" ].Editor = {
+		spinUpperTitle: "增量",
+		spinLowerTitle: "減少",
+		buttonTitle: "顯示清單",
+		clearTitle: "清除值",
+		ariaTextEditorFieldLabel: "文字編輯器",
+		ariaNumericEditorFieldLabel: "數值編輯器",
+		ariaCurrencyEditorFieldLabel: "貨幣編輯器",
+		ariaPercentEditorFieldLabel: "百分比編輯器",
+		ariaMaskEditorFieldLabel: "遮罩編輯器",
+		ariaDateEditorFieldLabel: "日期編輯器",
+		ariaDatePickerFieldLabel: "日期選擇器",
 		ariaTimePickerFieldLabel: "時間選擇器",
-		ariaSpinUpButton: '旋轉',
-		ariaSpinDownButton: '調低速度',
-		ariaDropDownButton: '下拉',
-		ariaClearButton: '清除',
-		ariaCalendarButton: '行事曆',
-		datePickerButtonTitle: '顯示日曆',
+		ariaSpinUpButton: "旋轉",
+		ariaSpinDownButton: "調低速度",
+		ariaDropDownButton: "下拉",
+		ariaClearButton: "清除",
+		ariaCalendarButton: "行事曆",
+		datePickerButtonTitle: "顯示日曆",
 		updateModeUnsupportedValue: 'updateMode 需要不同的設定。在 "onChange" 和 "immediate" 之間選擇一個值。',
 		updateModeNotSupported: 'updateMode 屬性僅支援 igMaskEditor，igDateEditor 和 igDatePicker 擴展的 "onchange" 模式',
 		renderErrMsg: "基本編輯器無法直接實例化。嘗試使用文字，數字，日期或其他編輯器。",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "日期編輯器不支援此方法。請改用 'getCalendar'。",
 		buttonTypeIsDropDownOnly: "Datepicker 僅允許下拉和清除 buttonType 選項的值。",
 		dateEditorOffsetRange: "displayTimeOffset 選項的取值範圍應在 -720 至 840 之間，根據 UTC，以分鐘為單位，表示從最西端 (-12:00) 到最東端 (+14:00) 的所有時區的偏移量。",
-		setOptionError: '以下選項不允許執行階段變更: ',
+		setOptionError: "以下選項不允許執行階段變更: ",
 		invalidDate: "無效日期",
-		maskMessage: '所有必填位置均應填寫',
-		maskRevertMessage: '所有必要的位置都應填滿，這就是為什麼該值恢復到最後一個有效位置的原因。',
-		dateMessage: '必須輸入有效日期',
+		maskMessage: "所有必填位置均應填寫",
+		maskRevertMessage: "所有必要的位置都應填滿，這就是為什麼該值恢復到最後一個有效位置的原因。",
+		dateMessage: "必須輸入有效日期",
 		centuryThresholdValidValues: "CenturyThreshold 屬性應介於 0 和 99 之間。",
 		noListItemsNoButton: "由於沒有清單項，因此未顯示旋轉或下拉按鈕。",
 		decimalNumber: "當 dataMode 為 ‘{0}’ 時，{1} 選項可以接受 0 到 {2} 之間的數值。",
@@ -91,6 +90,6 @@
 		timePickerNoSuchMethod: "時間選擇器不支援此方法。"
 	};
 
-	$.ig.Editor.locale = $.ig.Editor.locale || $.ig.locale['zh-Hant'].Editor;
-	return $.ig.locale['zh-Hant'].Editor;
+	$.ig.Editor.locale = $.ig.Editor.locale || $.ig.locale[ "zh-Hant" ].Editor;
+	return $.ig.locale[ "zh-Hant" ].Editor;
 }));// REMOVE_FROM_COMBINED_FILES

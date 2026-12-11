@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Live",
 			    paused: "Gepauzeerd",
 			    playing: "Spelen",
-			    play: 'Spelen',
+			    play: "Spelen",
 			    volume: "Volume",
 			    unsupportedVideoSource: "De huidige videobronnen bevatten geen indeling die door uw browser wordt ondersteund.",
 			    missingVideoSource: "Geen compatibele videobron.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Bufferen ...',
-			    adMessage: 'Advertentie: video wordt over $ duration $ seconden hervat.',
-			    adMessageLong: 'Advertentie: video wordt hervat in $ duration $.',
-			    adMessageNoDuration: 'Advertentie: video wordt hervat na de reclame.',
-			    adNewWindowTip: 'Advertentie: klik om advertentie-inhoud in een nieuw venster te openen.',
-			    nonDivException: 'De Infragistics HTML5-videospeler kan alleen worden geïnstantieerd op een DIV-tag.',
-			    relatedVideos: 'VERWANTE VIDEO\'S',
-			    replayButton: 'Opnieuw afspelen',
-			    replayTooltip: 'Klik om de laatste video af te spelen.',
-				noCommercials: 'Browserbediening ondersteunt geen reclame'
-	}
+			    buffering: "Bufferen ...",
+			    adMessage: "Advertentie: video wordt over $ duration $ seconden hervat.",
+			    adMessageLong: "Advertentie: video wordt hervat in $ duration $.",
+			    adMessageNoDuration: "Advertentie: video wordt hervat na de reclame.",
+			    adNewWindowTip: "Advertentie: klik om advertentie-inhoud in een nieuw venster te openen.",
+			    nonDivException: "De Infragistics HTML5-videospeler kan alleen worden geïnstantieerd op een DIV-tag.",
+			    relatedVideos: "VERWANTE VIDEO'S",
+			    replayButton: "Opnieuw afspelen",
+			    replayTooltip: "Klik om de laatste video af te spelen.",
+				noCommercials: "Browserbediening ondersteunt geen reclame"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.nl.VideoPlayer;
 	return $.ig.locale.nl.VideoPlayer;

@@ -38,8 +38,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	var _lastTop, _iframe,
 		_visCount = 0,
 		_modals = [],
@@ -110,7 +109,7 @@
 			try {
 				e.preventDefault();
 				e.stopPropagation();
-			} catch (ex) { }
+			} catch (ex) { /* the event stays as it is */ }
 		};
 	/*
 		igDialog is a widget based on jQuery UI that provides ability to show target element as the content of a dialog.
@@ -1100,7 +1099,7 @@
 					if (targ === elem[ 0 ] || (targ === min && shift) || (targ === max && !shift)) {
 						_stopEvt(e);
 						el = shift ? max : min;
-						try { el.focus(); } catch (ex) { }
+						try { el.focus(); } catch (ex) { /* it cannot take the focus */ }
 					}
 				})
 				.on("mousedown", function (e) { self.moveToTop(e); });
@@ -1630,7 +1629,7 @@
 					}
 					try {
 						self[ "_" + $(this).attr("data-id") ](e);
-					} catch (ex) {}
+					} catch (ex) { /* an error in the action of a header button is ignored */ }
 					$(this).removeClass(css.headerButtonHover); // This is needed to remove selected class under touch devices
 					_stopEvt(e);
 				},
@@ -2022,7 +2021,7 @@
 					this._hasFocus = true;
 					return;
 				}
-			} catch (ex) { }
+			} catch (ex) { /* go on and set the focus */ }
 
 			var self = this;
 			setTimeout(function () {
@@ -2034,7 +2033,7 @@
 						elem = elem || self.element[ 0 ];
 						elem.focus();
 					}
-				} catch (ex) {}
+				} catch (ex) { /* it cannot take the focus */ }
 			}, 100);
 		},
 
@@ -2210,8 +2209,7 @@
 
 			// check for em, ex, in, cm, mm, pt units
 			if (val.indexOf("m") > 0 || val.indexOf("e") > 0 || val.indexOf("i") > 0 ||
-				val.indexOf("t") > 0)
-			{
+				val.indexOf("t") > 0) {
 				elem = $("<div />").css({ visibility: "hidden", width: val }).appendTo(this._dad);
 				num = elem.width();
 				elem.remove();
@@ -2381,7 +2379,7 @@
 					// get around bugs in jquery-1.4.4 (exception in Opera or huge elem.outerWidth in IE)
 					try {
 						outerWidth = $(elem).outerWidth(true);
-					} catch (ex) {}
+					} catch (ex) { /* no width for this element */ }
 					width += 1 + ((outerWidth && outerWidth > 2 && outerWidth < 100) ?
 						outerWidth : elem.offsetWidth);
 				}
@@ -2445,7 +2443,7 @@
 			// get around bugs in jquery-1.4.4 (exception in Opera or huge elem.innerWidth in IE)
 			try {
 				width = header.innerWidth() - 3;
-			} catch (ex) { }
+			} catch (ex) { /* the fallback below applies */ }
 			if (!width || width > 1000) {
 				width = header[ 0 ].clientWidth - 4;
 			}
@@ -2492,7 +2490,7 @@
 
 		// returns properties of window/HTML { width, height, maxWidth, maxHeight, html }
 		_winRect: function (sizeOnly) {
-			var size, docElem, width, height, widthOk, heightOk,
+			var size, width, height, widthOk, heightOk,
 
 				// container = this.options.container,
 				maxWidth = 0,
@@ -2516,7 +2514,6 @@
 			if (!html) {
 				html = body;
 			}
-			docElem = doc.documentElement || html;
 
 			// check for quirks of IE
 			size = ((doc.compatMode !== "CSS1Compat") && $.ig.util.isIE) ? body : html;
@@ -2547,8 +2544,7 @@
 			maxHeight = Math.max(maxHeight, heightOk);
 			return { width: (width === big) ?
 				widthOk : width, height: (height === big) ?
-					heightOk : height, maxWidth: maxWidth, maxHeight: maxHeight, html: html
-			};
+					heightOk : height, maxWidth: maxWidth, maxHeight: maxHeight, html: html};
 		},
 
 		// create _iframe, adjust its parent and size
@@ -2564,13 +2560,18 @@
 			}
 			if (_iframe.parent()[ 0 ] !== div.parent()[ 0 ]) {
 				_iframe.css({
-					width: "1px", height: "1px",
-					marginLeft: div.css("marginLeft"), marginTop: div.css("marginTop"),
-					left: div.css("left"), top: div.css("top"),
-					zIndex: div.attr("zIndex") - 1 }).insertBefore(div);
+					width: "1px",
+height: "1px",
+					marginLeft: div.css("marginLeft"),
+marginTop: div.css("marginTop"),
+					left: div.css("left"),
+top: div.css("top"),
+					zIndex: div.attr("zIndex") - 1
+}).insertBefore(div);
 			}
 			_iframe.css({
-				width: hide ? "1px" : div.css("width"), height: hide ? "1px" : div.css("height")
+				width: hide ? "1px" : div.css("width"),
+height: hide ? "1px" : div.css("height")
 			});
 		},
 
@@ -2619,7 +2620,12 @@
 			self._modal = on;
 			if (on) {
 				self._modalDiv = div = _notab($("<div />").css({
-					position: "fixed", left: 0, top: 0, bottom: 0, right: 0, zIndex: _maxZ - 1
+					position: "fixed",
+left: 0,
+top: 0,
+bottom: 0,
+right: 0,
+zIndex: _maxZ - 1
 				})
 					.addClass(self.css.overlay).on("mousedown", function (e) {
 						self._setFocus();
@@ -2720,8 +2726,7 @@
 				this._doModal();
 			}
 			if (key.indexOf("Button") > 0 || key === "image" || key === "headerText" ||
-				key === "showHeader")
-			{
+				key === "showHeader") {
 				this._doHeader();
 				size = true;
 			}

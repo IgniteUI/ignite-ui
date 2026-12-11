@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Ao vivo",
 			    paused: "Pausado",
 			    playing: "A reproduzir",
-			    play: 'Reproduzir',
+			    play: "Reproduzir",
 			    volume: "Volume",
 			    unsupportedVideoSource: "As fontes de vídeo atuais não contêm um formato suportado pelo seu navegador.",
 			    missingVideoSource: "Nenhuma fonte de vídeo compatível.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'A colocar em memória intermédia...',
-			    adMessage: 'Anúncio: o vídeo será retomado em $duration$ segundos.',
-			    adMessageLong: 'Anúncio: o vídeo será retomado em $duration$.',
-			    adMessageNoDuration: 'Anúncio: o vídeo será retomado após o anúncio.',
-			    adNewWindowTip: 'Anúncio: clique para abrir o conteúdo do anúncio numa nova janela.',
-			    nonDivException: 'O Infragistics HTML5 Video Player só pode ser instanciado numa etiqueta DIV.',
-			    relatedVideos: 'VÍDEOS RELACIONADOS',
-			    replayButton: 'Repetir',
-			    replayTooltip: 'Clique para reproduzir o último vídeo.',
-				noCommercials: 'Os controlos do navegador não suportam publicidade'
-	}
+			    buffering: "A colocar em memória intermédia...",
+			    adMessage: "Anúncio: o vídeo será retomado em $duration$ segundos.",
+			    adMessageLong: "Anúncio: o vídeo será retomado em $duration$.",
+			    adMessageNoDuration: "Anúncio: o vídeo será retomado após o anúncio.",
+			    adNewWindowTip: "Anúncio: clique para abrir o conteúdo do anúncio numa nova janela.",
+			    nonDivException: "O Infragistics HTML5 Video Player só pode ser instanciado numa etiqueta DIV.",
+			    relatedVideos: "VÍDEOS RELACIONADOS",
+			    replayButton: "Repetir",
+			    replayTooltip: "Clique para reproduzir o último vídeo.",
+				noCommercials: "Os controlos do navegador não suportam publicidade"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.pt.VideoPlayer;
 	return $.ig.locale.pt.VideoPlayer;

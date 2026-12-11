@@ -35,8 +35,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
     /*
 		igTileManager is a widget based on jQuery UI that instantiates itself on existing markup or on any $.ig.DataSource supported data source
 		type. The igTileManager control provides the functionality of wrapping content in a tile view and displaying them in a fully responsive

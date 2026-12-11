@@ -9,61 +9,60 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pl = $.ig.locale.pl || {};
 	$.ig.HtmlEditor = $.ig.HtmlEditor || {};
-	
+
 	$.ig.locale.pl.HtmlEditor = {
-		boldButtonTitle: 'Pogrubienie',
-		italicButtonTitle: 'Kursywa',
-		underlineButtonTitle: 'Podkreślenie',
-		strikethroughButtonTitle: 'Przekreślenie',
-		increaseFontSizeButtonTitle: 'Zwiększ rozmiar czcionki',
-		decreaseFontSizeButtonTitle: 'Zmniejsz rozmiar czcionki',
-		alignTextLeftButtonTitle: 'Wyrównaj tekst do lewej',
-		alignTextRightButtonTitle: 'Wyrównaj tekst do prawej',
-		alignTextCenterButtonTitle: 'Środek',
-		justifyButtonTitle: 'Wyjustuj',
-		bulletsButtonTitle: 'Punktory',
-		numberingButtonTitle: 'Numerowanie',
-		decreaseIndentButtonTitle: 'Zmniejsz wcięcie',
-		increaseIndentButtonTitle: 'Zwiększ wcięcie',
-		insertPictureButtonTitle: 'Wstaw obraz',
-		fontColorButtonTitle: 'Kolor czcionki',
-		textHighlightButtonTitle: 'Kolor wyróżnienia tekstu',
-		insertLinkButtonTitle: 'Wstaw hiperłącze',
-		insertTableButtonTitle: 'Tabela',
-		addRowButtonTitle: 'Dodaj wiersz',
-		removeRowButtonTitle: 'Usuń wiersz',
-		addColumnButtonTitle: 'Dodaj kolumnę',
-		removeColumnButtonTitle: 'Usuń kolumnę',
-		inserHRButtonTitle: 'Wstaw regułę poziomą',
-		viewSourceButtonTitle: 'Pokaż źródło',
-		cutButtonTitle: 'Wytnij',
-		copyButtonTitle: 'Kopiuj',
-		pasteButtonTitle: 'Wklej',
-		undoButtonTitle: 'Cofnij',
-		redoButtonTitle: 'Ponów',
-		imageUrlDialogText: 'Adres URL obrazu:',
-		imageAlternativeTextDialogText: 'Tekst alternatywny:',
-		imageWidthDialogText: 'Szerokość obrazu:',
-		imageHeihgtDialogText: 'Wysokość obrazu:',
-		linkNavigateToUrlDialogText: 'Przejdź do adresu URL:',
-		linkDisplayTextDialogText: 'Wyświetl tekst:',
-		linkOpenInDialogText: 'Otwórz w:',
-		linkTargetNewWindowDialogText: 'Nowe okno',
-		linkTargetSameWindowDialogText: 'To samo okno',
-		linkTargetParentWindowDialogText: 'Okno nadrzędne',
-		linkTargetTopmostWindowDialogText: 'Okno najwyższe',
-		applyButtonTitle: 'Zastosuj',
-		cancelButtonTitle: 'Anuluj',
+		boldButtonTitle: "Pogrubienie",
+		italicButtonTitle: "Kursywa",
+		underlineButtonTitle: "Podkreślenie",
+		strikethroughButtonTitle: "Przekreślenie",
+		increaseFontSizeButtonTitle: "Zwiększ rozmiar czcionki",
+		decreaseFontSizeButtonTitle: "Zmniejsz rozmiar czcionki",
+		alignTextLeftButtonTitle: "Wyrównaj tekst do lewej",
+		alignTextRightButtonTitle: "Wyrównaj tekst do prawej",
+		alignTextCenterButtonTitle: "Środek",
+		justifyButtonTitle: "Wyjustuj",
+		bulletsButtonTitle: "Punktory",
+		numberingButtonTitle: "Numerowanie",
+		decreaseIndentButtonTitle: "Zmniejsz wcięcie",
+		increaseIndentButtonTitle: "Zwiększ wcięcie",
+		insertPictureButtonTitle: "Wstaw obraz",
+		fontColorButtonTitle: "Kolor czcionki",
+		textHighlightButtonTitle: "Kolor wyróżnienia tekstu",
+		insertLinkButtonTitle: "Wstaw hiperłącze",
+		insertTableButtonTitle: "Tabela",
+		addRowButtonTitle: "Dodaj wiersz",
+		removeRowButtonTitle: "Usuń wiersz",
+		addColumnButtonTitle: "Dodaj kolumnę",
+		removeColumnButtonTitle: "Usuń kolumnę",
+		inserHRButtonTitle: "Wstaw regułę poziomą",
+		viewSourceButtonTitle: "Pokaż źródło",
+		cutButtonTitle: "Wytnij",
+		copyButtonTitle: "Kopiuj",
+		pasteButtonTitle: "Wklej",
+		undoButtonTitle: "Cofnij",
+		redoButtonTitle: "Ponów",
+		imageUrlDialogText: "Adres URL obrazu:",
+		imageAlternativeTextDialogText: "Tekst alternatywny:",
+		imageWidthDialogText: "Szerokość obrazu:",
+		imageHeihgtDialogText: "Wysokość obrazu:",
+		linkNavigateToUrlDialogText: "Przejdź do adresu URL:",
+		linkDisplayTextDialogText: "Wyświetl tekst:",
+		linkOpenInDialogText: "Otwórz w:",
+		linkTargetNewWindowDialogText: "Nowe okno",
+		linkTargetSameWindowDialogText: "To samo okno",
+		linkTargetParentWindowDialogText: "Okno nadrzędne",
+		linkTargetTopmostWindowDialogText: "Okno najwyższe",
+		applyButtonTitle: "Zastosuj",
+		cancelButtonTitle: "Anuluj",
 		textToolbar: "pasek narzędzi edytowania tekstu",
 		formattingToolbar: "pasek narzędzi formatowania tekstu",
 		insertObjectToolbar: "pasek narzędzi wstawiania obiektów",
@@ -112,13 +111,13 @@
 				]
 		},
 		fontSizes: [
-			{ text: "1", value: "7.5 pt"},
-			{ text: "2", value: "10 pt"},
-			{ text: "3", value: "12 pt"},
-			{ text: "4", value: "13.5 pt"},
-			{ text: "5", value: "18 pt"},
-			{ text: "6", value: "24 pt"},
-			{ text: "7", value: "36 pt"}
+			{ text: "1", value: "7.5 pt" },
+			{ text: "2", value: "10 pt" },
+			{ text: "3", value: "12 pt" },
+			{ text: "4", value: "13.5 pt" },
+			{ text: "5", value: "18 pt" },
+			{ text: "6", value: "24 pt" },
+			{ text: "7", value: "36 pt" }
 		],
 		formatsList: [
 				{ text: "h1", value: "Nagłówek 1" },

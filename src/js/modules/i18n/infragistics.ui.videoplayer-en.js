@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Live",
 			    paused: "Paused",
 			    playing: "Playing",
-			    play: 'Play',
+			    play: "Play",
 			    volume: "Volume",
 			    unsupportedVideoSource: "The current video sources does not contain a format that is supported by your browser.",
 			    missingVideoSource: "No compatible video source.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Buffering...',
-			    adMessage: 'Ad: Video will resume in $duration$ seconds.',
-			    adMessageLong: 'Ad: Video will resume in $duration$.',
-			    adMessageNoDuration: 'Ad: Video will resume after the commercial.',
-			    adNewWindowTip: 'Ad: Click to open ad content in a new window.',
-			    nonDivException: 'The Infragistics HTML5 Video Player can be instantiated only on a DIV tag.',
-			    relatedVideos: 'RELATED VIDEOS',
-			    replayButton: 'Replay',
-			    replayTooltip: 'Click to replay last video.',
-				noCommercials: 'Browser controls does not support commercials'
-	}
+			    buffering: "Buffering...",
+			    adMessage: "Ad: Video will resume in $duration$ seconds.",
+			    adMessageLong: "Ad: Video will resume in $duration$.",
+			    adMessageNoDuration: "Ad: Video will resume after the commercial.",
+			    adNewWindowTip: "Ad: Click to open ad content in a new window.",
+			    nonDivException: "The Infragistics HTML5 Video Player can be instantiated only on a DIV tag.",
+			    relatedVideos: "RELATED VIDEOS",
+			    replayButton: "Replay",
+			    replayTooltip: "Click to replay last video.",
+				noCommercials: "Browser controls does not support commercials"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.en.VideoPlayer;
 	return $.ig.locale.en.VideoPlayer;

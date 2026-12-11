@@ -9,21 +9,20 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Rating = $.ig.Rating || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.sv = $.ig.locale.sv || {};
-	
+
 	$.ig.locale.sv.Rating = {
-			setOptionError: 'Runtime-ändringar är inte tillåtna för följande alternativ: '
-	}
-	
+			setOptionError: "Runtime-ändringar är inte tillåtna för följande alternativ: "
+	};
+
 	$.ig.Rating.locale = $.ig.Rating.locale || $.ig.locale.sv.Rating;
 	return $.ig.locale.sv.Rating;
 }));// REMOVE_FROM_COMBINED_FILES

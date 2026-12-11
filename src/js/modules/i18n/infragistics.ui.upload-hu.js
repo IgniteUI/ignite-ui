@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Fájlfeltöltés",
 			    labelAddButton: "Hozzáadás",
 			    labelClearAllButton: "Feltöltöttek törlése",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0}/{1} feltöltve",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Részletek mutatása",
 			    labelHideDetails: "Részletek elrejtése",
 			    labelSummaryProgressButtonCancel: "Mégse",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Feltöltés",
 			    labelSummaryProgressButtonDone: "Kész",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "Single módban nem engedélyezhető egynél több fájl eltávolítása",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Fájlfeltöltés",
 			    titleAddFileButton: "Hozzáadás",
 			    titleCancelUploadButton: "Mégse",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Feltöltés",
 			    titleClearUploaded: "Feltöltöttek törlése",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Részletek elrejtése",
 			    titleSummaryProgressButtonCancel: "Mégse",
 			    titleSummaryProgressButtonDone: "Kész",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Feltöltés",
 			    titleClearAllButton: "Feltöltöttek törlése"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.hu.Upload;
 	return $.ig.locale.hu.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

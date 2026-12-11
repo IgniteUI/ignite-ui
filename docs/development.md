@@ -104,7 +104,7 @@ The `ignite-ui` npm package, with the open-source controls only, is not built by
 ## Lint
 
 ```bash
-npm run lint             # ESLint over the commercial modules, the build scripts, the specs and the harness
+npm run lint             # ESLint over the controls, the build scripts, the specs and the harness
 npm run lint -- --fix    # also fixes what can be fixed automatically
 ```
 
@@ -117,8 +117,15 @@ npm run lint -- --fix    # also fixes what can be fixed automatically
 - The build scripts, the Vitest configuration, specs, harness and test data are ES modules with 4-space
   indentation and single quotes.
 
-The open-source modules were checked with JSHint and JSCS and do not pass the ESLint rules yet, so ESLint
-leaves them out for now (#2315).
+Two things about the open-source modules, which were checked with JSHint and JSCS before:
+
+- `infragistics.util.js` is the runtime of code translated from C#. It switches `camelcase`, `eqeqeq` and
+  `no-bitwise` off for the whole file, as it did for JSHint.
+- Fifteen files in `src/js/modules/i18n/regional` begin with two byte order marks (`ar`, `bs`, `da`, `el`,
+  `fo`, `fr-CH`, `hr`, `ja`, `sq`, `sr`, `sr-SR`, `sv`, `ta`, `th`, `zh-TW`). `npm run lint -- --fix` damages
+  such a file: the fixer for trailing spaces removes the character before the spaces, which can be a
+  closing brace. Fix a finding in one of them by hand, or take the second mark off while ESLint fixes the
+  file and put it back afterwards.
 
 Where a rule has to be switched off for a line or a region, use an `eslint-disable` comment and say why. A
 disable comment that is no longer needed is an error.

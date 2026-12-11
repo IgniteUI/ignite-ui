@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ru = $.ig.locale.ru || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.ru.DataSourceLocale = {
 			invalidDataSource: "Источник данных неизвестен. Скалярные данные не поддерживаются.",
 			unknownDataSource: "Невозможно определить тип источника данных. Установите тип данных: JSON или XML.",
@@ -47,7 +46,7 @@
 			noSaveChanges: "Сохранение изменений не выполнено. Сервер не вернул объект успешного завершения или вернул для успешного завершения значение 'ложь'.",
 			errorUnexpectedCustomFilterFunction: "Для пользовательской функции фильтрации введено неожиданное значение. Ожидается функция или строка."
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.ru.DataSourceLocale;
 	return $.ig.locale.ru.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

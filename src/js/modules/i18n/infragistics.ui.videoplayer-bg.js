@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "На живо",
 			    paused: "Паузирано",
 			    playing: "В прогрес",
-			    play: 'Пусни',
+			    play: "Пусни",
 			    volume: "Сила на звука",
 			    unsupportedVideoSource: "Подадените видео източници не съдържат формат поддържан от вашия браузър.",
 			    missingVideoSource: "Липсват видео източници.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Буфериране...',
-			    adMessage: 'Реклама: Видеото ще продължи след $duration$ секунди.',
-			    adMessageLong: 'Реклама: Видеото ще продължи след $duration$.',
-			    adMessageNoDuration: 'Реклама: Видеото ще продължи след рекламите.',
-			    adNewWindowTip: 'Реклама: Натиснете тук, за да отворите съдържанието в нов прозорец.',
-			    nonDivException: 'Infragistics HTML5 Video Player може да бъде инстанциран само на DIV елемент.',
-			    relatedVideos: 'Подобни видея',
-			    replayButton: 'Започни отначало',
-			    replayTooltip: 'Натиснете тук, за да пуснете видеото отначало.',
-				noCommercials: 'Браузър контролите не поддържат реклами.'
-	}
+			    buffering: "Буфериране...",
+			    adMessage: "Реклама: Видеото ще продължи след $duration$ секунди.",
+			    adMessageLong: "Реклама: Видеото ще продължи след $duration$.",
+			    adMessageNoDuration: "Реклама: Видеото ще продължи след рекламите.",
+			    adNewWindowTip: "Реклама: Натиснете тук, за да отворите съдържанието в нов прозорец.",
+			    nonDivException: "Infragistics HTML5 Video Player може да бъде инстанциран само на DIV елемент.",
+			    relatedVideos: "Подобни видея",
+			    replayButton: "Започни отначало",
+			    replayTooltip: "Натиснете тук, за да пуснете видеото отначало.",
+				noCommercials: "Браузър контролите не поддържат реклами."
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.bg.VideoPlayer;
 	return $.ig.locale.bg.VideoPlayer;

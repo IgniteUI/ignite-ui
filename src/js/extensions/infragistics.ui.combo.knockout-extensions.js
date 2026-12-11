@@ -22,8 +22,7 @@
 	} else {
 		factory(jQuery, ko);
 	}
-}
-(function ($, ko) {
+}(function ($, ko) {
     function selectItems(combo, selectedItems) {
 		var valueKey = combo.igCombo("option", "valueKey"),
 			allowCustomValue = combo.igCombo("option", "allowCustomValue"),
@@ -193,7 +192,7 @@
 
             // N.A. 12 December 2018 Bug #1840 (https://github.com/IgniteUI/ignite-ui/issues/1840)
             // We want to dataBind only when dataSource() observable is invoked.
-            if (!!combo.data("dataSourceUpdating")) {
+            if (combo.data("dataSourceUpdating")) {
                 combo.removeData("dataSourceUpdating");
                 combo.one("igcomboitemsrendered", function () {
                     applyListItemsBindings(valueAccessor);

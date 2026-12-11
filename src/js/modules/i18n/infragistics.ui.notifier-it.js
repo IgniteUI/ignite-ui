@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.it = $.ig.locale.it || {};
 	$.ig.Notifier = $.ig.Notifier || {};
-	
+
 	$.ig.locale.it.Notifier = {
 		successMsg: "Operazione riuscita",
 		errorMsg: "Errore",
