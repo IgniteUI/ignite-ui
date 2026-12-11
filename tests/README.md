@@ -64,10 +64,13 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `DIALOG-OPTION-ERROR` | igDialog: setting `mainElement` or `imageClass` at runtime throws `TypeError: this._getLoacleValue is not a function` instead of the error that names the option (a regression since 17.2) | `locale/dialog.spec.js` › *igDialog language* › *throws its error for an option that cannot change at runtime in the language it is in, however it got it* | all | #2322 |
+| `HTMLEDITOR-JQUERY4` | igHtmlEditor cannot be created with jQuery 4: it calls `$.camelCase`, which jQuery 4 removed, and then igToolbar's `_getWidgetType` calls `hasOwnProperty` on a `.data()` object, which has no prototype in jQuery 4 (a regression from jQuery 3) | every test of `locale/html-editor.spec.js` | 4 | #2304 |
+| `VIDEOPLAYER-STATE-TIMER` | igVideoPlayer: destroyed less than 200 ms after its creation, the player keeps checking its video every 200 ms on a timer `destroy` does not clear, which keeps the destroyed player in memory (a memory leak) | `locale/video-player.spec.js` › *igVideoPlayer destroy* › *leaves no timer running when destroyed right after it is created* | all | #2393 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
