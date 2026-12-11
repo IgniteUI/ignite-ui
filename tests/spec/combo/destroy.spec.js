@@ -48,9 +48,9 @@ describe('igCombo destroy', () => {
         expect($select.attr('name')).toBe('select-combo');
     });
 
-    // Known bug COMBO-DESTROY-TIMER-LEAK, #2329 (tests/README.md): the combo processes typed text on a
-    // timer (delayInputChangeProcessing) that destroy does not clear. When it fires after destroy, it
-    // opens the removed drop-down and starts a reposition interval that never stops.
+    // #2329: the combo processes typed text on a timer (delayInputChangeProcessing). Until it was
+    // fixed, destroy did not clear it; firing after destroy, it opened the removed drop-down and
+    // started a reposition interval that never stopped.
     it('leaves no timer running when destroyed right after typing', async () => {
         const $combo = await createCombo(peopleOptions());
         const processingDelay = $combo.igCombo('option', 'delayInputChangeProcessing');

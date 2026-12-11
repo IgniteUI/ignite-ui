@@ -125,7 +125,6 @@ module.exports = function (config) {
       "tests/unit/videoplayer/mockVideo.js",
       "tests/unit/common/simInteractions.js",
       "tests/test-patch.js",
-      "tests/unit/splitter/jquery.simulate.js",
       "tests/unit/upload/mockServerUpload.js",
 
       { pattern: "tests/unit/loader/empty.*", included: false, served: true, watched: false },
@@ -134,7 +133,6 @@ module.exports = function (config) {
       { pattern: "tests/unit/tilemanager/tilemanager/assets/*", included: false, served: true, watched: false },
 
       // Data files
-      "tests/unit/templating/DB3.js",
       "tests/unit/combo/sample-data/local-data.js",
       "tests/unit/combo/sample-data/remote-data.js",
 

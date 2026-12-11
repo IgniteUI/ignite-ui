@@ -821,7 +821,7 @@
 		var tzo = -date.getTimezoneOffset(),
 			dif = tzo >= 0 ? "+" : "-",
 			pad = function(num) {
-				var norm = Math.abs(Math.floor(num));
+				var norm = Math.floor(Math.abs(num));
 				return (norm < 10 ? "0" : "") + norm;
 			};
 		return date.getFullYear() +

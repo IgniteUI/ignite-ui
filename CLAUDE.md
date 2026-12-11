@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Guidance for AI coding agents working in this repository. Read [README.md](README.md) first for what
-the repo is and how it is laid out.
+Guidance for AI coding agents working in this repository. Read [docs/development.md](docs/development.md)
+first for what the repo is and how it is laid out.
 
 ## State of the repo
 
@@ -13,7 +13,6 @@ is left. Concretely:
 - The product builds at the root: the controls are in `src`, the build scripts in `build` and the tests in
   `tests`. `npm ci && npm run build` builds it, `npm run lint` lints it with ESLint, and `npm test` runs its
   tests, Vitest specs in headless Chromium. `npm ci` needs the private feed (see *Private feed*).
-  `packages/igniteui` holds only a README and a `.gitignore` that are still to be merged into the root ones.
 - The old tooling of the open-source controls is still in the tree and no longer installs: `Gruntfile.js`,
   `karma.conf.js`, `bower.json`, `.travis.yml`, `.jshintrc`, `build/config`, `build/Reporter*.js` and the QUnit
   tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes
@@ -30,11 +29,14 @@ is left. Concretely:
   loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
   samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
   `samples/host`) need the same, and load every sample in headless Chromium.
-- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product. `mvc-ci.yml` builds, tests
+- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product, on every pull request: its jobs are
+  the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
+  rename its jobs without changing the branch protection. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
-  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
-  release (`docs/release-process.md`) when a GitHub release is published, and checks itself on pull requests that
-  change the release tooling. `samples-browser-ci.yml`
+  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. There is no release workflow at present:
+  the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
+  anyone can download from a public repository, so it was removed until releases are wired up for this
+  repository (#2315). Do not add a workflow that uploads the product build as an artifact. `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
@@ -44,18 +46,20 @@ is left. Concretely:
   `packages/igniteui` change. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
-  (`.github/dependabot.yml`) updates the npm
-  dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet dependencies of
-  the ASP.NET Core wrapper and of the MVC 5 tests, and the workflows' actions. Its pull requests get no
-  Actions secrets, so the workflows that need the private feed fail on them or, like `release.yml`, skip
-  them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
+  (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
+  updates: the npm dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet
+  dependencies of the ASP.NET Core wrapper, the wrappers' tests, the apps and `samples/host`, and the workflows'
+  actions. It skips releases that only raise the patch version; security updates still come at once. A new .NET
+  project is added to the list of its area in that file. Its pull requests get no
+  Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
   for most of the .NET code. Bower is gone; do not add it back.
 
 If your issue depends on a build that does not work yet, say so in the pull request instead of working
-around it. When you change how something is built or tested, update this file and the README in the
-same pull request.
+around it. When you change how something is built or tested, update this file and `docs/development.md`
+in the same pull request. The root `README.md` is the public face of the product and the readme of the
+`ignite-ui` npm package; keep build details out of it.
 
 ## Rules that always apply
 
