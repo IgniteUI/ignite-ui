@@ -36,9 +36,6 @@ describe('igColorPickerSplitButton drop-down', () => {
 
         expect(cp.state()).toEqual(OPEN);
         expect(fired.names()).toEqual(['expanding', 'expanded']);
-
-        // Closed before the cleanup destroys it: destroyed open, it throws later (SPLITBUTTON-DESTROY-TIMER).
-        $button.igColorPickerSplitButton('collapse');
     });
 
     it('closes the colour picker when the arrow is clicked again, firing collapsing and then collapsed', async () => {
