@@ -321,9 +321,15 @@
 			/*
 				$(".selector").igUpload("destroy");
 			*/
-			this.element.off(this._internalEvents);
-			/* #2391: the mousemove handler is on document, not on the button */
-			this._attachMouseMove(false);
+			/* #2391: both are set in _attachBrowseButtonEvents, which a _create that threw may not have
+			reached, and off(undefined) would remove every handler of the button or of the document */
+			if (this._internalEvents) {
+				this.element.off(this._internalEvents);
+			}
+			if (this.mouseMoveEvent) {
+				/* the mousemove handler is on document, not on the button */
+				this._attachMouseMove(false);
+			}
 			this._superApply(arguments);
 			/* M.H. 10 May 2011 - fix bug 75039: remove unnecessary comment and unnecessary line of code */
 			$.ui.igButton.prototype.destroy.apply(this);

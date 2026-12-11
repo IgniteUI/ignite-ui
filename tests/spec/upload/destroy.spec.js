@@ -233,4 +233,32 @@ describe('igUpload destroy', () => {
 
         expect(documentHandlers()).toEqual(before);
     });
+
+    // #2391: a browse button whose creation threw before it bound its own handlers has none to remove,
+    // and its destroy (which jQuery UI also runs when the element is removed) leaves the page's
+    // handlers on document and on the button. A button whose id is not a valid selector (browse[1])
+    // throws there for real, but its destroy then throws on the id too, so the test makes
+    // _createFilePicker throw instead.
+    it('leaves the page\'s handlers on document and on the button when a browse button whose creation threw is destroyed', () => {
+        const page = vi.fn();
+        $(document).on('mousemove', page);
+        onTestFinished(() => $(document).off('mousemove', page));
+        const $button = track($('<button></button>').attr('id', uniqueId('browse')).appendTo(fixture()), 'igBrowseButton');
+        $button.on('mouseover', page);
+        const before = documentHandlers();
+        const createFilePicker = $.ui.igBrowseButton.prototype._createFilePicker;
+        $.ui.igBrowseButton.prototype._createFilePicker = () => {
+            throw new Error('No file input');
+        };
+        try {
+            expect(() => $button.igBrowseButton()).toThrow('No file input');
+        } finally {
+            $.ui.igBrowseButton.prototype._createFilePicker = createFilePicker;
+        }
+
+        $button.igBrowseButton('destroy');
+
+        expect(documentHandlers()).toEqual(before);
+        expect($._data($button[0], 'events')?.mouseover?.map(({ handler }) => handler)).toEqual([page]);
+    });
 });
