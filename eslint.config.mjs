@@ -1,8 +1,9 @@
-// ESLint for packages/igniteui: `npm run lint`, and `npm run lint -- --fix` for what can be fixed
-// automatically. It replaces JSHint (.jshintrc) and JSCS (.jscsrc).
+// ESLint for the controls, their tests and the product build: `npm run lint`, and
+// `npm run lint -- --fix` for what can be fixed automatically. It replaces JSHint (.jshintrc) and
+// JSCS (.jscsrc).
 //
 // Two kinds of code, with their own rules:
-// - The shipped sources in Source/: ES5 scripts in UMD wrappers that customers load through script
+// - The shipped sources in src/: ES5 scripts in UMD wrappers that customers load through script
 //   tags, without a transpiler. Correctness comes from ESLint's recommended rules and what
 //   .jshintrc enabled; the style is the JSCS jQuery preset with the overrides .jscsrc had.
 //   Indentation is not checked: JSCS never did, and the files mix continuation styles.
@@ -11,6 +12,7 @@
 import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
+import { OPEN_SOURCE } from './build/open-source.mjs';
 
 const shippedSources = {
     ...js.configs.recommended.rules,
@@ -108,7 +110,16 @@ const modernCode = {
 
 export default [
     {
-        ignores: ['dist/', 'coverage/', 'test-results/', 'Source/bin/', 'Source/obj/'],
+        ignores: [
+            'dist/', 'coverage/', 'test-results/',
+            // Not covered here: the wrappers, the apps and the samples.
+            'apps/', 'demos/', 'packages/', 'samples/',
+            // The open-source modules: they were checked with JSHint and JSCS (Gruntfile.js) and do
+            // not pass these rules yet. Bringing them over is its own change.
+            ...OPEN_SOURCE.map((pattern) => `src/${pattern}`),
+            // The Grunt and karma tooling and the QUnit tests it runs, until they are replaced.
+            'Gruntfile.js', 'karma.conf.js', 'build/Reporter*.js', 'build/packages/', 'tests/unit/', 'tests/test-patch.js',
+        ],
     },
     {
         linterOptions: {
@@ -117,7 +128,7 @@ export default [
         },
     },
     {
-        files: ['Source/**/*.js'],
+        files: ['src/**/*.js'],
         plugins: { '@stylistic': stylistic },
         languageOptions: {
             ecmaVersion: 5,
@@ -128,14 +139,14 @@ export default [
     },
     {
         // Localized strings: one string per line, and the resource keys are part of the public API.
-        files: ['Source/**/i18n/*.js'],
+        files: ['src/**/i18n/*.js'],
         rules: {
             'camelcase': 'off',
             '@stylistic/max-len': 'off',
         },
     },
     {
-        files: ['**/*.mjs', 'Tests/{data,harness,spec}/**/*.js'],
+        files: ['**/*.mjs', 'tests/{data,harness,spec}/**/*.js'],
         plugins: { '@stylistic': stylistic },
         languageOptions: {
             ecmaVersion: 'latest',

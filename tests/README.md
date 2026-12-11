@@ -1,6 +1,6 @@
 # Tests
 
-The tests of `packages/igniteui` are [Vitest](https://vitest.dev) specs in [`spec/`](spec). They run
+The product's tests are [Vitest](https://vitest.dev) specs in [`spec/`](spec). They run
 in a real, headless Chromium (Vitest browser mode with the Playwright provider) against the
 **sources**: no product build is needed.
 
@@ -12,14 +12,14 @@ Once, after `npm ci`, install the browser Playwright drives:
 npx playwright install chromium               # CI on Linux: npx playwright install --with-deps chromium
 ```
 
-Then, in `packages/igniteui`:
+Then, at the root of the repository:
 
 | Command | What it does |
 |---|---|
 | `npm test` | Runs every spec once, headless. Exits non-zero when a test fails. |
 | `npm run test:watch` | Watch mode with the browser visible: re-runs on change; the Vitest UI shows each spec's page. |
-| `npm run test:coverage` | Runs once and reports coverage of `Source/ClientUI`, without the locale files (text summary, `coverage/index.html`, `coverage/lcov.info`, and the JSON reports CI posts on pull requests). |
-| `npx vitest run Tests/spec/grid/paging` | Runs one folder or file. |
+| `npm run test:coverage` | Runs once and reports coverage of `src/js`, without the locale files (text summary, `coverage/index.html`, `coverage/lcov.info`, and the JSON reports CI posts on pull requests). |
+| `npx vitest run tests/spec/grid/paging` | Runs one folder or file. |
 | `npx vitest run -t "page drop-down"` | Runs the tests whose name matches. |
 
 ### jQuery versions
@@ -70,7 +70,7 @@ No test is red for a known product bug at the moment. When one is, list it here:
 |---|---|---|---|---|
 
 A test's name (or the comment above it) carries the key and the issue number, for example
-`// Known bug <KEY>, #<issue> (Tests/README.md): …`. When a fix lands, its tests turn green: remove the
+`// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
 row and the key in the same pull request.
 
 Every test passes on every jQuery line, except the tests the table lists for that line. Any other red
@@ -99,7 +99,7 @@ points), so the tolerance only absorbs that. Without a baseline (none yet, or ol
 ## Layout
 
 ```
-Tests/
+tests/
   spec/                 Vitest specs, one folder per control and feature
     bundles/            checks of what the combined files (infragistics.dv.js, …) carry
     grid/paging/        *.spec.js plus pager.js, a page object for the pager markup
@@ -107,12 +107,13 @@ Tests/
   harness/              helpers the specs import as `#harness`
     server/             Node side: source resolution, the raw file server, jQuery lines
   data/                 shared test data (functions returning fresh copies)
+  unit/                 the QUnit tests of the open-source controls, until they are ported
 ```
 
 ## Writing a spec
 
 ```js
-// Tests/spec/grid/<feature>/navigation.spec.js
+// tests/spec/grid/<feature>/navigation.spec.js
 import { describe, expect, it } from 'vitest';
 import { click, createGrid, dataRows, loadIgnite } from '#harness';
 import { productColumns, products } from '../../../data/northwind.js';
@@ -154,9 +155,8 @@ the spec needs into its page, as classic scripts in dependency order, and return
   sheet of every loaded control is added automatically (`infragistics.ui.grid.*` →
   `structure/modules/infragistics.ui.grid.css`).
 
-Files come from the three sources with the build's precedence: open-source
-(`node_modules/ignite-ui/src`), then licensed (`Source/ClientUI`), then the xplatform package's
-unminified `Debug/` files. They are served byte for byte at their real paths, not through Vite's module
+Files come from two sources with the build's precedence: the controls in `src`, open-source and
+commercial, then the xplatform package's unminified `Debug/` files. They are served byte for byte at their real paths, not through Vite's module
 pipeline, so non-strict code runs as shipped and V8 coverage maps back to the files.
 
 Each spec file runs in its own iframe, so what one file loads does not leak into another. Tests in
@@ -176,10 +176,10 @@ to check what a bundle carries; `loadIgnite` is for everything else.
 The Infragistics loader (`$.ig.loader`) builds its URLs from the `js/` and `css/` folders of the
 shipped package (`scriptPath`, `cssPath`). For such code the test server shows the sources as one
 folder, `/product/js/` and `/product/css/` ([`harness/server/product-folder.mjs`](harness/server/product-folder.mjs)).
-A request there is redirected to the file `loadIgnite` would load for it, from the three sources with
-the same precedence and names matched without regard to case; `css/` is the open-source one, and a
+A request there is redirected to the file `loadIgnite` would load for it, from the two sources with
+the same precedence and names matched without regard to case; `css/` is `src/css`, and a
 file in none of the sources is a 404. Coverage keeps the `/product` URLs, so what runs from there does
-not count towards the coverage of `Source/ClientUI`. The loader specs (`spec/loader/loader.js`) start
+not count towards the coverage of `src/js`. The loader specs (`spec/loader/loader.js`) start
 from a page with only jQuery, jQuery UI and the loader, because the loader skips files that are
 already on the page.
 
@@ -203,12 +203,15 @@ in `<body>` (drop-downs, tooltips) and removes the test's request handlers.
 
 ## Porting QUnit tests
 
-QUnit tests, such as those of the open-source repository (#10), are ported to Vitest with this setup.
+The QUnit tests of the open-source controls, in [`unit/`](unit), are ported to Vitest with this setup
+(#2315). The Grunt and karma setup that ran them no longer installs, so they do not run until they are
+ported.
 The old tests were not written well, but their cases were built with intent, and many of them are
 regression tests added after a bug was found. **The gate of a port is the test cases:** every old
 test case, meaning what it set out to check, has a new test that checks it, or the pull request says
 why it was dropped. A full rewrite is fine. The number of assertions is not expected to match: many old
-assertions could not fail or repeated each other. Port one page per pull request.
+assertions could not fail or repeated each other. Port one page per pull request; for `unit/`, one
+control's folder, or one test file of a large folder.
 
 1. **Read the old page and list the intent of each test.** Note the bug or work item number in its
    comment, if any. Expect noise: many tests check several unrelated things, and some check nothing
@@ -233,7 +236,7 @@ assertions could not fail or repeated each other. Port one page per pull request
    one and note it. If the product is wrong, decide whether the defect is critical, a regression or a
    memory leak (see [Known product bugs](#known-product-bugs)):
    - **Critical, a regression or a leak:** keep the correct assertion and let the test **fail**. Log the
-     defect as an issue of type Bug under #35, add it to [Known product bugs](#known-product-bugs) with
+     defect as an issue of type Bug, add it to [Known product bugs](#known-product-bugs) with
      a key, and put the key (and the issue number) in the test's name or a comment directly above it.
      No `it.fails`, `it.skip` or exclusions. A defect that hangs the page gets a test of a symptom that
      fails without hanging, never one that triggers the hang.

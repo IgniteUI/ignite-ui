@@ -2,25 +2,28 @@
 // classic scripts and style sheets to load, straight from the sources. Runs in Node, inside the
 // Vitest server; the browser side asks for it through the `igResolve` command (see plugin.mjs).
 //
-// The sources are laid over each other the way build/build.mjs does it: a module in the open-source
-// repository wins over the licensed one, which wins over the xplatform package.
+// The sources are laid over each other the way build/build.mjs does it: a module in `src/` wins over
+// the one the xplatform package has under the same name.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { globSync } from 'tinyglobby';
 import { jqueryFiles } from './jquery.mjs';
 
-/** The package root (packages/igniteui). Every path handed to the browser is relative to it. */
+/** The repository root. Every path handed to the browser is relative to it. */
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
-/** The three script sources, highest precedence first. `dir` holds `js/` (and `css/` for OSS). */
+/**
+ * The script sources, highest precedence first. `dir` holds `js/` (and `css/` for `src`): the
+ * controls of this repository, open-source and commercial, and the data visualization modules of
+ * the xplatform package.
+ */
 export const SOURCES = [
-    { name: 'oss', dir: 'node_modules/ignite-ui/src' },
-    { name: 'licensed', dir: 'Source/ClientUI' },
+    { name: 'src', dir: 'src' },
     { name: 'xplat', dir: 'node_modules/@infragistics/ignite-ui-xplatform/Debug' },
 ];
 
-const CSS_ROOT = 'node_modules/ignite-ui/src/css';
+const CSS_ROOT = 'src/css';
 
 // Module files whose localization file does not follow the `<module>-<locale>.js` naming.
 const LOCALE_FILE_NAMES = {
@@ -56,7 +59,7 @@ const PLUGIN_OF = {
 let index;
 
 /**
- * Maps every script of the three sources by its lower-cased path under `js/`, without extension
+ * Maps every script of the sources by its lower-cased path under `js/`, without extension
  * (`modules/infragistics.ui.grid.paging`), to its file relative to ROOT. AMD dependencies and file
  * names do not always agree on case (`./infragistics.datasource` is `infragistics.dataSource.js`).
  * Built once per test server: restart watch mode after adding a module file.

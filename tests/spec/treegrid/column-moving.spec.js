@@ -23,7 +23,7 @@ const $ = await loadIgnite({
 // its file is added by hand once igGridMultiColumnHeaders is loaded.
 await new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = '/Source/ClientUI/js/modules/infragistics.ui.treegrid.multicolumnheaders.js';
+    script.src = '/src/js/modules/infragistics.ui.treegrid.multicolumnheaders.js';
     script.addEventListener('load', resolve, { once: true });
     script.addEventListener('error', () => reject(new Error(`Could not load ${script.src}`)), { once: true });
     document.head.appendChild(script);
