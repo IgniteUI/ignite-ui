@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igTree: with jQuery 4, the expander of a node that was expanded and collapsed again keeps
+  `data-exp="false"`. jQuery 4 removed the attribute instead, so the expander of a collapsed node looked like
+  one that had never been expanded. ([#2431](https://github.com/IgniteUI/ignite-ui/issues/2431))
 - igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
   (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
