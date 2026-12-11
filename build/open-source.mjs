@@ -1,9 +1,17 @@
-// The open-source files of `src/`: the ones LICENSE puts under the Apache License 2.0. Everything
-// else in `src/` is under the commercial license.
+// The open-source files of `src/`: the scripts of the components LICENSE puts under the Apache
+// License 2.0, and the style sheets, themes and images. Everything else in `src/` is under the
+// commercial license.
 //
 // Patterns are relative to `src/`, as `expand` (fs-utils.mjs) reads them. A file is open source only
 // when a pattern here matches it, so a new file is commercial until someone adds it on purpose. Keep
-// the list in step with the components LICENSE names.
+// the scripts in step with the components LICENSE names.
+//
+// `css/` is listed whole. It holds the style sheets of every control, the commercial ones included,
+// and the `ignite-ui` package has always shipped all of them.
+//
+// Not listed, although it was in this repository before the commercial controls were merged in:
+// `html/structure/modules/infragistics.ui.financialchart.templates.html`. It belongs to
+// igFinancialChart, which LICENSE does not name, and no package ships it.
 //
 // Read by the product build (build.mjs) and by ESLint (eslint.config.mjs).
 
@@ -34,7 +42,6 @@ const LOCALIZED = [
 export const OPEN_SOURCE = [
     // Style sheets, themes and images, for every control.
     'css/**',
-    'html/**',
 
     'js/infragistics.loader.js',
 
