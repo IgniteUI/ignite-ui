@@ -53,8 +53,8 @@ describe('igDialog options that cannot change at runtime', () => {
         expect($dialog.igDialog('option', 'mainElement')).toBeNull();
     });
 
-    // Known bug DIALOG-OPTION-ERROR, #2322 (tests/README.md): since 17.2 the error is a TypeError,
-    // "this._getLoacleValue is not a function", instead of the message that names the option.
+    // #2322: from 17.2 until it was fixed, the error was a TypeError ("this._getLoacleValue is not a
+    // function") instead of the message that names the option.
     it('says which option cannot change at runtime', () => {
         const $dialog = createDialog({ imageClass: 'ui-icon ui-icon-info' });
         const $other = window.jQuery('<div></div>').appendTo(fixture());

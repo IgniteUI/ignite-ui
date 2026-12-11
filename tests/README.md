@@ -64,11 +64,10 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-The tests that are red for a known product bug:
+No test is red for a known product bug at the moment. When one is, list it here:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `DIALOG-OPTION-ERROR` | igDialog: setting `mainElement` or `imageClass` at runtime throws `TypeError: this._getLoacleValue is not a function` instead of the error that names the option (a regression since 17.2) | `dialog/options.spec.js` › *igDialog options that cannot change at runtime* › *says which option cannot change at runtime* | all | #2322 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
