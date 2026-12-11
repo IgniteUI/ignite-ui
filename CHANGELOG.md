@@ -61,6 +61,9 @@ adds an entry under "Unreleased" in the same pull request.
   `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
   prior to initialization` when destroyed with its colour picker open, is fixed with it.
   ([#2337](https://github.com/IgniteUI/ignite-ui/issues/2337))
+- igCombo: `destroy` stops the timers that process typed and pasted text. A combo destroyed within a quarter of a
+  second of a key press used to open its removed drop-down afterwards and start a timer that never stopped, which
+  kept the combo in memory. ([#2329](https://github.com/IgniteUI/ignite-ui/issues/2329))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
@@ -209,6 +212,10 @@ adds an entry under "Unreleased" in the same pull request.
   loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
   UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
   script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
+- igSplitter: destroying a splitter whose element has no id, such as the one igPivotView creates, no longer
+  breaks the other splitters of the page. The destroyed splitter stayed in memory, and resizing another splitter
+  then threw `Cannot read properties of undefined (reading '_panelsLayout')`.
+  ([#2372](https://github.com/IgniteUI/ignite-ui/issues/2372))
 
 ### Security
 
