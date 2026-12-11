@@ -4,20 +4,15 @@
 # On a pull request, the Coverage job fails when it falls below that of master.
 #
 # No job uploads the product build: the artifacts of a public repository can be downloaded by anyone.
+#
+# The jobs are required status checks on master (Lint, Product build, Coverage and the three Tests
+# jobs), so the workflow runs on every pull request, whatever it changes: a required check that never
+# starts keeps a pull request from merging. Renaming a job here means renaming it in the branch
+# protection of master too.
 name: igniteui CI
 
 on:
   pull_request:
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'build/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.npmrc'
-      - 'eslint.config.mjs'
-      - 'vitest.config.mjs'
-      - '.github/workflows/igniteui-ci.yml'
   push:
     branches: [master]
     paths:
