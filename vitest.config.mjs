@@ -51,8 +51,8 @@ export default defineConfig({
             include: ['src/js/**/*.js'],
             // The locale files are data, not logic, and most of them are never loaded by a test.
             exclude: ['src/js/modules/i18n/**'],
-            // json-summary and json feed the coverage report CI posts on pull requests.
-            reporter: ['text-summary', 'html', 'lcov', 'json-summary', 'json'],
+            // CI publishes lcov to Coveralls, and its Coverage job compares json-summary with master.
+            reporter: ['text-summary', 'html', 'lcov', 'json-summary'],
             reportsDirectory: 'coverage',
             // Tests for known product bugs fail on purpose (tests/README.md), so a red run is
             // normal and must still produce the report.
