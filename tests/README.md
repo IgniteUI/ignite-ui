@@ -68,7 +68,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `LOCAL-ISO-OFFSET` | `$.ig.toLocalISOString` writes the offset from UTC one hour off in time zones whose offset is negative and not a whole number of hours (Newfoundland, -03:30), so igDataSource's `saveChanges` (without `enableUTCDates`) and the date editors' form values send dates one hour late there (wrong data) | `datasource/dates/transactions.spec.js` › *sends the dates to the server as local times with the offset from UTC of each date* | all, but only in such a time zone (America/St_Johns); green in UTC, where CI runs | #2341 |
 | `ZOOMBAR-BUTTONS` | igZoombar: on jQuery UI 1.14 the scroll buttons render without their arrow icon (the button widget ignores the `icons` and `text` options without `$.uiBackCompat`), and a click on them does not move the zoom window, because the click handler tells left from right by that icon (a regression; fixed by #2310) | `zoombar/options.spec.js` › *igZoombar options* › *shows an arrow on each scroll button*, *moves the window by zoomWindowMoveDistance when its buttons are clicked*, *moves the window by 10% per click by default, and not beyond the end* | 3 (4 once igDataChart can be created there) | #2304 |
 | `ZOOMBAR-DEFERRED` | igZoombar: with `zoomAction: "deferred"`, the zoom window goes back to where it was when a drag of it ends, and the chart is not zoomed: the check added for #454 takes the dragged window for no change (a regression since 2016) | `zoombar/zooming.spec.js` › *igZoombar dragging* › *zooms the chart to the window where a drag ends, with zoomAction "deferred"* | 3, 1.9 (4 once igDataChart can be created there) | #2379 |
 
@@ -295,3 +294,9 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **Aim the mouse at the widget, not at a part a layer may cover.** Playwright clicks and hovers an
+  element only when it gets the pointer at that point, and otherwise waits until the action times out
+  (5 s). Widgets that show a layer when the pointer arrives cover their own parts: igRating's hover votes
+  lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
+  (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
+  the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.

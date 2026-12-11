@@ -107,7 +107,6 @@ module.exports = function (config) {
       { pattern: "tests/unit/tilemanager/tilemanager/assets/*", included: false, served: true, watched: false },
 
       // Data files
-      "tests/unit/templating/DB3.js",
       "tests/unit/combo/sample-data/local-data.js",
       "tests/unit/combo/sample-data/remote-data.js",
 
