@@ -27,8 +27,8 @@ describe('igToolbar destroy', () => {
         expect($('body').children().get().filter((element) => !before.includes(element))).toEqual([]);
     });
 
-    // Known bug TOOLBAR-RESIZE-LEAK, #2339 (tests/README.md): destroy leaves the toolbar's resize handler
-    // on window, which keeps the destroyed toolbar in memory.
+    // Until #2339 was fixed, destroy left the toolbar's resize handler on window, which kept the
+    // destroyed toolbar in memory.
     it('removes its window resize handler', () => {
         const before = handlers(window, 'resize');
         const $toolbar = mount('igToolbar', { items: [buttonItem('Bold')] });

@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igToolbar: `destroy` removes the toolbar's `resize` handler from `window`. The handler stayed, so every
+  destroyed toolbar, also the toolbars of a destroyed igHtmlEditor, stayed in memory and kept handling window
+  resizes. ([#2339](https://github.com/IgniteUI/ignite-ui/issues/2339))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)

@@ -1095,7 +1095,8 @@
                 .on("igtoolbarbuttonclick", this._onCollapse.bind(this));
 
             // D.U. 30.04.2014 Implementing resizing functionality on window resize
-            $(window).on("resize", this._onResize.bind(this));
+            // Bound through _on, so that destroy unbinds it (#2339)
+            this._on(true, this.window, { resize: "_onResize" });
         },
         _onToolbarItemInteraction: function (e, ui) {
             var selectedItemValue,
