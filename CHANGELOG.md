@@ -61,6 +61,9 @@ adds an entry under "Unreleased" in the same pull request.
   `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
   prior to initialization` when destroyed with its colour picker open, is fixed with it.
   ([#2337](https://github.com/IgniteUI/ignite-ui/issues/2337))
+- igCombo: `destroy` stops the timers that process typed and pasted text. A combo destroyed within a quarter of a
+  second of a key press used to open its removed drop-down afterwards and start a timer that never stopped, which
+  kept the combo in memory. ([#2329](https://github.com/IgniteUI/ignite-ui/issues/2329))
 - igToolbar: can be created with jQuery 3 and 4 on a page without igCombo, such as one where the loader loaded
   only igToolbar. It threw `Syntax error, unrecognized expression: unsupported pseudo: ui-igCombo`.
   ([#2338](https://github.com/IgniteUI/ignite-ui/issues/2338))
