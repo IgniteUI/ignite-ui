@@ -1,99 +1,183 @@
-# Dependabot version updates: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+# Dependabot: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 #
-# Covered: the npm dependencies of the product build and tests (the root package.json) and of the build
-# scripts of packages/mvc, the NuGet
-# dependencies of the ASP.NET Core wrapper and of the MVC 5 wrapper's tests, and the GitHub Actions of the
-# workflows. Not covered:
-# - apps/: their builds are not wired to the monorepo yet, and their package.json files pin the
-#   product version they ship.
-# - The MVC 2-5 projects in packages/mvc. MVC 4 and MVC 5 reference, in packages.Infragistics.Web.Mvc4.config
-#   and Mvc5.config, the lowest ASP.NET MVC, Razor, Web Pages and Json.NET versions their customers need; raising
-#   them would raise the customers' minimum. MVC 2, MVC 3 and the Mobile projects are not built.
-# - samples/: legacy test and sample pages, and their host (samples/host), whose only packages are its tests'.
-# - Anything from the licensed feed (packages.infragistics.com, the @infragistics scope). Dependabot has
-#   no credentials for it.
+# The product is old and stable, and nearly everything Dependabot can update here is build and test
+# tooling. Version updates are therefore few on purpose:
+#
+# - Four times a year, on the first day of February, May, August and November.
+# - One pull request per area below, with all its minor updates. A major update gets its own pull
+#   request, because it usually needs changes. Where the major version is tied to something else (the
+#   target framework, a jQuery line) it is not offered at all.
+# - No pull request for a release that only raises the patch version. It comes with the next minor one.
+# - Only versions that have been out for a week, and a major one for a month.
+#
+# Security fixes do not wait for any of that. Dependabot security updates open a pull request when an
+# advisory is published, for a patch release too, one pull request per area. The update-types rules
+# below apply to version updates only; the versions rules also hold back security updates.
+#
+# Areas:
+# - npm: the product build and its tests (the root package.json) and the wrappers' build scripts
+#   (packages/mvc).
+# - NuGet, wrappers: the ASP.NET Core wrapper, its tests and the MVC 5 wrapper's tests.
+# - NuGet, apps: the samples browser, the script combiner, the theme exporter, their shared library and
+#   the dev samples host (samples/host).
+# - GitHub Actions: the workflows.
+# A NuGet area lists the folder of each project, so a new project has to be added to its list.
+#
+# Not covered, on purpose:
+# - Anything from the licensed feed (packages.infragistics.com, the @infragistics scope) and the
+#   Infragistics packages the apps take from nuget.org. They are the product; each is moved in its own change.
+# - The package.json files of the apps. They pin the product version an app ships and the libraries its
+#   samples show, and they cannot be installed without the licensed feed.
+# - The MVC 2-5 and Mobile projects in packages/mvc. Their packages.config files hold the lowest ASP.NET
+#   MVC, Razor, Web Pages and Json.NET versions their customers need.
+# - src/package.json and the package.json files in build/: they become the package.json of the published
+#   packages, and their jQuery ranges are the versions the product supports.
+# - The sign tool in .config/dotnet-tools.json, which changes together with the release workflow.
 
 version: 2
 
 updates:
   - package-ecosystem: npm
-    directory: /
+    directories:
+      - /
+      - /packages/mvc
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 6 1 2,5,8,11 *"
     cooldown:
       default-days: 7
-    labels:
-      - "area: igniteui"
+      semver-major-days: 30
+    open-pull-requests-limit: 3
     commit-message:
       prefix: chore
       include: scope
     groups:
-      npm-minor-and-patch:
+      npm:
+        applies-to: version-updates
         update-types:
           - minor
           - patch
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
     ignore:
-      # Moved deliberately in their own change, never by Dependabot: everything from the licensed feed
-      # (today the data visualization modules, @infragistics/ignite-ui-xplatform).
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-patch"
       - dependency-name: "@infragistics/*"
-      # The tests run against fixed jQuery and jQuery UI lines, installed as aliases
-      # (tests/harness/server/jquery.mjs). Each alias stays on its line.
+      # The tests run on fixed jQuery and jQuery UI lines, most of them installed under an alias
+      # (tests/harness/server/jquery.mjs). Each stays on its line, also when a security advisory asks for
+      # a newer one: the oldest lines are there because customers still use them.
       - dependency-name: "jquery*"
         update-types:
           - "version-update:semver-major"
+      - dependency-name: "jquery"
+        versions:
+          - ">=2.0.0"
       - dependency-name: "jquery-1.9"
+        versions:
+          - ">1.9.1"
+      - dependency-name: "jquery-3"
+        versions:
+          - ">=4.0.0"
       - dependency-name: "jquery-ui-1.13"
-        update-types:
-          - "version-update:semver-minor"
+        versions:
+          - ">=1.14.0"
       - dependency-name: "jquery-ui-1.14"
-        update-types:
-          - "version-update:semver-minor"
-
-  - package-ecosystem: npm
-    directory: /packages/mvc
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    labels:
-      - "area: mvc"
-    commit-message:
-      prefix: chore
-      include: scope
+        versions:
+          - ">=1.15.0"
 
   - package-ecosystem: nuget
     directories:
-      - /packages/mvc/Infragistics.Web.AspNetCore
+      - /packages/mvc/Infragistics.Web.AspNetCore/src/Infragistics.Web.AspNetCore
+      - /packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests
       - /packages/mvc/Infragistics.Web.Mvc.Tests
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 6 1 2,5,8,11 *"
     cooldown:
       default-days: 7
-    labels:
-      - "area: mvc"
     commit-message:
       prefix: chore
       include: scope
     groups:
-      nuget-minor-and-patch:
+      nuget-wrappers:
+        applies-to: version-updates
         update-types:
           - minor
           - patch
+      nuget-wrappers-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
     ignore:
-      # Each target framework references the major version that matches it. Changing the targets and
-      # their references is decided in #74.
+      # A major version follows the target framework, or is a new generation of a test framework.
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+          - "version-update:semver-patch"
+      # What the ASP.NET Core wrapper references is the lowest version its customers need for each
+      # target framework. Only a security fix raises it.
+      - dependency-name: "Microsoft.AspNetCore.Mvc.NewtonsoftJson"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+      - dependency-name: "Newtonsoft.Json"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+      - dependency-name: "sign"
+
+  - package-ecosystem: nuget
+    directories:
+      - /apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser
+      - /apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser.Tests
+      - /apps/samples-browser/IgniteUI.SamplesBrowser/Infragistics.IgniteUI.SamplesBrowser.Shared
+      - /apps/samples-browser/IgniteUI.SamplesBrowser/Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests
+      - /apps/script-combiner/ScriptCombiner
+      - /apps/script-combiner/ScriptCombiner.Tests
+      - /apps/shared/IgChrome
+      - /apps/theme-exporter/ThemeExporter
+      - /apps/theme-exporter/ThemeExporter.Tests
+      - /samples/host/DevSamples
+      - /samples/host/DevSamples.Tests
+    schedule:
+      interval: cron
+      cronjob: "0 6 1 2,5,8,11 *"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      nuget-apps:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+      nuget-apps-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    ignore:
+      # A major version follows the target framework, or is a new generation of a library.
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-patch"
+      - dependency-name: "Infragistics.*"
+      - dependency-name: "sign"
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 6 1 2,5,8,11 *"
     cooldown:
       default-days: 7
-    labels:
-      - "area: repo"
     commit-message:
       prefix: chore
       include: scope
@@ -101,3 +185,7 @@ updates:
       github-actions:
         patterns:
           - "*"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-patch"
