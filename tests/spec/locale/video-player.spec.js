@@ -87,9 +87,9 @@ describe('igVideoPlayer locale option', () => {
 });
 
 describe('igVideoPlayer destroy', () => {
-    // Known bug VIDEOPLAYER-STATE-TIMER, #2393 (tests/README.md): the player checks the state of its
-    // video every 200ms, starting 200ms after it is created, on a timer destroy does not know of. Destroyed
-    // before then, it keeps checking, and its destroyed player stays in memory.
+    // #2393: until it was fixed, the player started checking the state of its video 200ms after it was
+    // created on a timer destroy did not know of, so a player destroyed before then kept checking every
+    // 200ms and stayed in memory.
     it('leaves no timer running when destroyed right after it is created', () => {
         // Fake timers keep the product's first check from running before destroy, however slow the machine.
         vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });

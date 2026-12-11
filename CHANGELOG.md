@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igVideoPlayer: `destroy` right after the player was created (within 200 ms) stops the timer that checks the
+  state of its video. The timer kept running every 200 ms, which kept the destroyed player in memory.
+  ([#2393](https://github.com/IgniteUI/ignite-ui/issues/2393))
 - igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
   (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.

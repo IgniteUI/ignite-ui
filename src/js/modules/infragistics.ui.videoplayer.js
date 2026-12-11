@@ -2440,7 +2440,8 @@
 				this._attachEvents(video);
 				this._renderSources(o.sources, video);
 				this._analyzeSource(video);
-				setTimeout(this._onVideoStateChange.bind(this), this._const.VIDEO_STATE_TIMEOUT);
+				this._onVideoStateChangeId =
+					setTimeout(this._onVideoStateChange.bind(this), this._const.VIDEO_STATE_TIMEOUT);
 
 				this._createBigPlayButton();
 				this._createWaitingIndicator();
