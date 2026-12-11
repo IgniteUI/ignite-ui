@@ -68,10 +68,8 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `EDITOR-DIV-HANDLER-LEAK` | igEditors: `destroy` of an editor created on a `<div>` leaves its `mousemove` handler on the div, which keeps the destroyed editor in memory and firing its `mousemove` event (a memory leak) | `editors/base-editor/destroy.spec.js` › *leaves no handlers on the div it was created on* | all | #2321 |
-| `CHECKBOX-SPACE-HANDLER` | igCheckboxEditor: `readOnly` and `disabled` leave its keyup handler bound, so Space still toggles a read-only or disabled checkbox; setting them back to false binds a second one, so Space then toggles it twice and changes nothing | `editors/checkbox-editor/options.spec.js` › *stays as it is when Space is pressed on it while readOnly* (and *while disabled*), *toggles once on each Space once readOnly is set back to false* (and *disabled*) | all | #2321 |
+| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 | `CHECKBOX-READONLY-LABEL` | igCheckboxEditor: clicking the label of a read-only checkbox toggles its hidden value input, so its form submits what the checkbox does not show | `editors/checkbox-editor/options.spec.js` › *stays as it is, and so does what it submits, when the label of its input is clicked, without a value option* (and *with a value option*) | all | #2364 |
-| `POPOVER-RESIZE-LEAK` | igPopover, and igNotifier with it: `destroy` leaves the `resize` handler on `window`, which keeps every destroyed popover and notifier in memory (a memory leak) | `notifier/destroy.spec.js` › *removes its window resize handler* | all | #2308 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -296,6 +294,12 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **Aim the mouse at the widget, not at a part a layer may cover.** Playwright clicks and hovers an
+  element only when it gets the pointer at that point, and otherwise waits until the action times out
+  (5 s). Widgets that show a layer when the pointer arrives cover their own parts: igRating's hover votes
+  lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
+  (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
+  the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
 - **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
   Playwright's headless Chromium does not have, so the product takes the code paths it has for other
   browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,

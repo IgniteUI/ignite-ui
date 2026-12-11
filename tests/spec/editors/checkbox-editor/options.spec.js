@@ -76,8 +76,8 @@ describe('igCheckboxEditor disabled', () => {
 });
 
 describe('igCheckboxEditor read-only or disabled, with the keyboard', () => {
-    // Known bug CHECKBOX-SPACE-HANDLER, #2321 (tests/README.md): readOnly and disabled unbind the
-    // checkbox's handlers but not its keyup handler, which toggles it on Space.
+    // #2321: until it was fixed, readOnly and disabled unbound the checkbox's handlers but not its
+    // keyup handler, which toggled it on Space.
     it.each(['readOnly', 'disabled'])('stays as it is when Space is pressed on it while %s', async (option) => {
         const cb = createCheckbox({ [option]: true });
 
@@ -88,9 +88,8 @@ describe('igCheckboxEditor read-only or disabled, with the keyboard', () => {
         expect(cb.value()).toBe(false);
     });
 
-    // Known bug CHECKBOX-SPACE-HANDLER, #2321 (tests/README.md): setting readOnly or disabled back to
-    // false binds the keyup handler again, next to the one that was never unbound, so Space toggles
-    // the checkbox twice.
+    // #2321: until it was fixed, setting readOnly or disabled back to false bound the keyup handler
+    // again, next to the one that was never unbound, so Space toggled the checkbox twice.
     it.each(['readOnly', 'disabled'])('toggles once on each Space once %s is set back to false', async (option) => {
         const cb = createCheckbox({ [option]: true });
         cb.option(option, false);

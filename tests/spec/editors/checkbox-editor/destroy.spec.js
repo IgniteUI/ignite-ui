@@ -52,9 +52,8 @@ describe('igCheckboxEditor destroy', () => {
         expect(handlers(cb.element[0])).toEqual([]);
     });
 
-    // Known bug EDITOR-DIV-HANDLER-LEAK, #2321 (tests/README.md): the mousemove handler of every editor
-    // and the keyup and keypress handlers of the checkbox stay on a div it was created on, and keep the
-    // destroyed editor alive.
+    // #2321: until it was fixed, the mousemove handler of every editor and the keyup and keypress
+    // handlers of the checkbox stayed on a div it was created on, and kept the destroyed editor alive.
     it('leaves no handlers on the div it was created on', async () => {
         const cb = createCheckbox({}, { tag: 'div' });
         await cb.click();
