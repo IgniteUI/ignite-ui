@@ -1359,7 +1359,10 @@ $.widget("ui.igValidator",  $.ui.igWidget, {
 
 		if (!this._form._igValidators || !this._form._igValidators.length) {
 			this._form._igValidators = [];
-			$(this._form).on("submit.validator", function (e) {
+
+			// Shared by the form's validators, so not in the "validator" namespace, which a validator
+			// on the form itself unbinds from it with its own handlers (#2470).
+			$(this._form).on("submit.validatorform", function (e) {
 				this._igErrorShown = false;
 				var summaryResult = true, current;
 				for (var i = 0; i < this._igValidators.length; i++) {
@@ -1382,7 +1385,8 @@ $.widget("ui.igValidator",  $.ui.igWidget, {
 			this._form._igValidators.splice(index, 1);
 			if (!this._form._igValidators.length) {
 				//also detach handler if all validators are destroyed
-				$(this._form).off("submit.validator");
+				$(this._form).off("submit.validatorform");
+				delete this._form._igValidators;
 			}
 		}
 	},
