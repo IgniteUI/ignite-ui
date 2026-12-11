@@ -53,6 +53,17 @@ adds an entry under "Unreleased" in the same pull request.
 - Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
   and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
   memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
+- igColorPicker: `destroy` removes the colours it rendered and its class from the element. Until now they stayed,
+  and a click on a colour of the destroyed picker still selected it and fired `colorSelected`.
+  ([#2343](https://github.com/IgniteUI/ignite-ui/issues/2343))
+- igSplitButton: destroying a split button while its list is open, or right after its arrow lost the focus, no
+  longer throws `Cannot read properties of undefined (reading 'hide')` 150 ms later and no longer fires
+  `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
+  prior to initialization` when destroyed with its colour picker open, is fixed with it.
+  ([#2337](https://github.com/IgniteUI/ignite-ui/issues/2337))
+- igCombo: `destroy` stops the timers that process typed and pasted text. A combo destroyed within a quarter of a
+  second of a key press used to open its removed drop-down afterwards and start a timer that never stopped, which
+  kept the combo in memory. ([#2329](https://github.com/IgniteUI/ignite-ui/issues/2329))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
@@ -201,6 +212,10 @@ adds an entry under "Unreleased" in the same pull request.
   loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
   UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
   script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
+- igSplitter: destroying a splitter whose element has no id, such as the one igPivotView creates, no longer
+  breaks the other splitters of the page. The destroyed splitter stayed in memory, and resizing another splitter
+  then threw `Cannot read properties of undefined (reading '_panelsLayout')`.
+  ([#2372](https://github.com/IgniteUI/ignite-ui/issues/2372))
 - igCheckboxEditor: a click on the `<label>` of a read-only checkbox no longer changes what its form submits. The
   checkbox kept its state, but its hidden input was toggled, so the form sent a value the checkbox did not show, or
   left out the one it showed. A script that clicked the input did the same.
