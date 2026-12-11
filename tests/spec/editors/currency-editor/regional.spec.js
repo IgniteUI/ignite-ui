@@ -5,7 +5,7 @@
 // The language changes the titles of its buttons.
 import { afterEach, describe, expect, it } from 'vitest';
 import { createEditor, loadEditors } from '../editors.js';
-import { enterText, retype } from '../numeric-editor/numeric-editor.js';
+import { enterText, retype, selectedItems } from '../numeric-editor/numeric-editor.js';
 
 // The German locale strings, and the German, Japanese and Arabic regional settings (Arabic gives the
 // currency three decimal places). Each regional file makes itself the page's regional settings when it
@@ -69,12 +69,12 @@ describe('igCurrencyEditor regional option', () => {
         expect(editor.text()).toBe('¥1,235');
     });
 
-    // Known bug NUMERIC-REVERT-GROUP-SEPARATOR, #2399 (tests/README.md): to go back to its value, the
-    // editor reads the hidden input ("1234.5") with its own separators, where "." groups digits.
+    // #2399: until it was fixed, the editor read the hidden input ("1234.5") with its own separators to go
+    // back to its value, and "." groups digits in German (12345).
     it.each([
         ['text that is not a number is entered', (editor) => enterText(editor, '-')],
         ['the value method is given null', (editor) => editor.value(null)],
-    ])('keeps its value when %s, with the German separators (NUMERIC-REVERT-GROUP-SEPARATOR)', async (_, act) => {
+    ])('keeps its value when %s, with the German separators', async (_, act) => {
         const editor = createEditor('igCurrencyEditor', { regional: 'de', value: 1234.5 });
 
         await act(editor);
@@ -82,6 +82,36 @@ describe('igCurrencyEditor regional option', () => {
         expect(editor.value()).toBe(1234.5);
         expect(editor.hiddenInput().val()).toBe('1234.5');
         expect(editor.text()).toBe('1.234,50 €');
+    });
+
+    // #2399: the same with a list, where the item of its value stays selected too, and when a number is
+    // not in the list (isLimitedToListValues).
+    it.each([
+        ['a number not in its list', '55'],
+        ['text that is not a number', '-'],
+    ])('keeps its value and its selected item when %s is entered, with the German separators', async (_, text) => {
+        const editor = createEditor('igCurrencyEditor', {
+            regional: 'de', listItems: [10, 1234.5, 99999], isLimitedToListValues: true, buttonType: 'dropdown', dropDownAnimationDuration: -1, value: 1234.5,
+        });
+        expect(selectedItems(editor)).toEqual(['1234,5']);
+
+        await enterText(editor, text);
+
+        expect(editor.value()).toBe(1234.5);
+        expect(editor.hiddenInput().val()).toBe('1234.5');
+        expect(editor.text()).toBe('1.234,50 €');
+        expect(selectedItems(editor)).toEqual(['1234,5']);
+    });
+
+    // #2399: the same with "." as the group separator of its own options, for text that is not a number.
+    it('keeps its value when the value method is given text that is not a number, with "." as its own group separator', () => {
+        const editor = createEditor('igCurrencyEditor', { groupSeparator: '.', decimalSeparator: ',', value: 1.5 });
+
+        editor.value('abc');
+
+        expect(editor.value()).toBe(1.5);
+        expect(editor.hiddenInput().val()).toBe('1.5');
+        expect(editor.text()).toBe('$1,50');
     });
 
     it('takes three decimal places from the Arabic regional settings on creation', () => {

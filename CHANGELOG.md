@@ -226,6 +226,11 @@ adds an entry under "Unreleased" in the same pull request.
   separator and changed 1.01 into 101 when it was focused and left; a refused `scientificFormat` was shown in the
   value and made the editor throw every time it got the focus.
   ([#2387](https://github.com/IgniteUI/ignite-ui/issues/2387))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: with "." as the group separator (the German regional settings
+  and many others), an editor that goes back to its last value keeps it. After text that is not a number,
+  `value(null)` or, with `isLimitedToListValues`, a number that is not in the list, it read its last value without
+  the decimal point, so 1234.5 became 12345 and 0.125 in an igPercentEditor became 125.
+  ([#2399](https://github.com/IgniteUI/ignite-ui/issues/2399))
 
 ### Security
 

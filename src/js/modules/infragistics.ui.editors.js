@@ -4903,6 +4903,13 @@
 					// I.G. 11/03/2017 #809 'Wrong value is set when we have isLimitedToListValues: true and revertIfNotValid: false'
 						if (this.options.revertIfNotValid) { // TODO VERIFY!!! revertIfNotValid > minValue/maxValue
 							value = this._valueInput.val();
+
+							// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+							// format, where "." can be the group separator. _updateValue also selects its list item.
+							if (value !== "") {
+								value = Number(value);
+								this._updateValue(value);
+							}
 						} else if (this.options.isLimitedToListValues) {
 							value = "";
 						}
@@ -4912,6 +4919,13 @@
 					} else {
 						if (this.options.revertIfNotValid) {
 							value = this._valueInput.val();
+
+							// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+							// format, where "." can be the group separator. _updateValue also selects its list item.
+							if (value !== "") {
+								value = Number(value);
+								this._updateValue(value);
+							}
 						} else {
 							value = 0; // TODO VERIFY!!! If value is "" and allowNullValue and revertIfNotValid is false, then because it is numeric editor we set it to 0. right?
 							if (this.options.minValue > 0) {
@@ -5922,7 +5936,10 @@
 				} else {
 					if (this.options.revertIfNotValid &&
 					!(newValue === null && this.options.allowNullValue)) {
-						newValue = this._valueInput.val();
+
+						// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+						// format, where "." can be the group separator
+						newValue = this._valueInput.val() === "" ? "" : Number(this._valueInput.val());
 						this._updateValue(newValue);
 					} else {
 						this._clearValue();
