@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igPopover, igNotifier: `destroy` removes the handler the popover had bound to the window's `resize` event. It
+  used to stay, so every destroyed popover and notifier stayed in memory and was repositioned on each resize.
+  ([#2308](https://github.com/IgniteUI/ignite-ui/issues/2308))
 - Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
   and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
   memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
