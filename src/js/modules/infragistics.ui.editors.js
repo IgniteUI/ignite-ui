@@ -7318,7 +7318,9 @@
 				ch;
 			if (this._super(event)) {
 				cursorPosition = this._getCursorPosition();
-				if (key === 46 && this._promptCharsIndices.length > 0) { // Delete
+
+				// #2371: 46 is Delete as a key code only; as a char code it is a period
+				if (key === 46 && !event.charCode && this._promptCharsIndices.length > 0) { // Delete
 					if ($.inArray(cursorPosition, this._promptCharsIndices) !== -1) {
 						this._promptCharsIndices = this._promptCharsIndices.splice(
 							$.inArray(cursorPosition, this._promptCharsIndices), 1);
@@ -7345,7 +7347,9 @@
 				key = !event.charCode ? event.which : event.charCode;
 				if ($.ig.util.isFF && this._validateNonCharacter(event)) {
 					result = true;
-				} else if (key !== 8 && key !== 46) { // Backspace
+
+				// #2371: 46 is Delete as a key code only; as a char code it is a period
+				} else if (key !== 8 && (key !== 46 || event.charCode)) { // Backspace
 					ch = String.fromCharCode(key);
 					if (cursorPosition === -1) {
 

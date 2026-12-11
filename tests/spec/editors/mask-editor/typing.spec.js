@@ -161,15 +161,64 @@ describe('igMaskEditor case conversion', () => {
 });
 
 describe('igMaskEditor period key', () => {
-    // Known bug MASK-PERIOD-KEY, #2371 (tests/README.md): the key press of "." carries the char
-    // code 46, which the editor takes for the key code of Delete, so it never types a period.
-    it('types a period where the mask takes any character (MASK-PERIOD-KEY)', async () => {
+    // #2371: until it was fixed, the editor took the char code of the key press of ".", 46, for the
+    // key code of Delete, so it never typed a period.
+    it('types a period where the mask takes any character', async () => {
         const editor = await emptyEditor('CCCC');
 
         await editor.type('a.b');
 
         expect(editor.text()).toBe('a.b_');
         expect(editor.selection()).toEqual({ start: 3, end: 3 });
+    });
+
+    // Playwright's numeric keypad works as with NumLock off, where its decimal key is Delete; with
+    // Shift it is the decimal key, as with NumLock on: key code 110 on keydown, char code 46 on
+    // keypress.
+    it('types a period with the decimal key of the numeric keypad', async () => {
+        const editor = await emptyEditor('CCCC');
+
+        await editor.type('a');
+        await press('{Shift>}{NumpadDecimal}{/Shift}');
+        await editor.type('b');
+
+        expect(editor.text()).toBe('a.b_');
+    });
+
+    // With NumLock off, the same key is Delete: key code 46 on keydown, and no keypress.
+    it('empties a position with the Delete key of the numeric keypad', async () => {
+        const editor = createEditor('igMaskEditor', { inputMask: '00-00', value: '1234' });
+        await editor.focus();
+        editor.setCaret(1);
+
+        await press('{NumpadDecimal}');
+
+        expect(editor.text()).toBe('1_-34');
+        expect(editor.selection()).toEqual({ start: 2, end: 2 });
+    });
+
+    // A period is refused where the mask takes no period, so the digits of a date typed with its
+    // periods skip the literals as they do without them.
+    it('refuses a period at a digit position', async () => {
+        const editor = await emptyEditor('00.00.0000');
+
+        await editor.type('12.11.2026');
+
+        expect(editor.text()).toBe('12.11.2026');
+        expect(editor.selection()).toEqual({ start: 10, end: 10 });
+    });
+
+    // #2371: the key press of a period after a typed prompt was also taken for Delete, so a typed
+    // period that is the prompt did not count as a filled position.
+    it('keeps typed periods as filled positions when the prompt is a period', async () => {
+        const editor = await emptyEditor('CCCC', { unfilledCharsPrompt: '.' });
+
+        await editor.type('..');
+        expect(editor.text()).toBe('....');
+        expect(editor.selection()).toEqual({ start: 2, end: 2 });
+        await editor.blur();
+
+        expect(editor.value()).toBe('..');
     });
 });
 

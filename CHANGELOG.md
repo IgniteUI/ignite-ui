@@ -201,6 +201,9 @@ adds an entry under "Unreleased" in the same pull request.
   loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
   UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
   script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
+- igMaskEditor: a period typed with the period key or the decimal key of the numeric keypad is typed where the mask
+  takes it, such as at `C` and `&` positions. It used to be dropped, because the editor took its key press for the
+  Delete key. ([#2371](https://github.com/IgniteUI/ignite-ui/issues/2371))
 
 ### Security
 
