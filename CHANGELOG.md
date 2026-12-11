@@ -47,6 +47,12 @@ adds an entry under "Unreleased" in the same pull request.
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
   (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
   ([#2341](https://github.com/IgniteUI/ignite-ui/issues/2341))
+- igPopover, igNotifier: `destroy` removes the handler the popover had bound to the window's `resize` event. It
+  used to stay, so every destroyed popover and notifier stayed in memory and was repositioned on each resize.
+  ([#2308](https://github.com/IgniteUI/ignite-ui/issues/2308))
+- Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
+  and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
+  memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
