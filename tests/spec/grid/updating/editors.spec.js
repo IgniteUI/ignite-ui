@@ -2,8 +2,9 @@
 // stays null in the values of editRowEnding, the calendar of a date picker closes when Enter moves
 // editing to the next record and shows over a jQuery UI dialog the grid is in; checkbox editors fit
 // their cells and Enter moves them on; the true/false drop-down of a bool column works with the
-// keyboard; igCombo editors set the objects a column with a mapper shows; and an editor of the column
-// settings still works after the columns are set again.
+// keyboard; igCombo editors set the objects a column with a mapper shows; an editor of the column
+// settings still works after the columns are set again; and the percent editor of a column with spin
+// buttons edits and spins its records, also one whose value is null.
 import { describe, expect, it } from 'vitest';
 import { clickExactly, createGrid, fixture, loadIgnite, press, recordEvents, track } from '#harness';
 import { editorCheckbox, isEditorChecked } from '../checkboxes/checkboxes.js';
@@ -311,5 +312,42 @@ describe('igGridUpdating editors', () => {
         expect(ui).toMatchObject({ rowID: 1, columnKey: 'Column1', value: 'Y', update: true });
         expect(cell($grid, 1, 'Column1').text()).toBe('Y');
         expect(cell($grid, 1, 'Column2').text()).toBe('A');
+    });
+
+    // #2465: until it was fixed, the percent editor of a column with spin buttons threw a TypeError as
+    // editing started, for every record: igGridUpdating creates it with allowNullValue and the value null
+    // first. No editor appeared, and in cell mode editing did not start.
+    it.each([
+        // record, its value, after the arrow key
+        [1, null, 0.01],
+        [2, 0.5, 0.51],
+    ])('edits record %d, whose value is %j, in a percent column with spin buttons, and spins it with the arrow key', async (id, value, spun) => {
+        const $grid = await createGrid({
+            autoGenerateColumns: false,
+            autoCommit: true,
+            primaryKey: 'ID',
+            width: '500px',
+            columns: [
+                { headerText: 'ID', key: 'ID', dataType: 'number', width: '200px' },
+                { headerText: 'Rate', key: 'Rate', dataType: 'number', width: '300px' },
+            ],
+            dataSource: [{ ID: 1, Rate: null }, { ID: 2, Rate: 0.5 }],
+            features: [{
+                name: 'Updating',
+                editMode: 'cell',
+                columnSettings: [{ columnKey: 'Rate', editorType: 'percent', editorOptions: { buttonType: 'spin' } }],
+            }],
+        });
+
+        await startEdit($grid, id, 'Rate');
+        expect($grid.igGridUpdating('isEditing')).toBe(true);
+        expect(editorValue($grid, 'Rate')).toBe(value);
+
+        await press('{ArrowUp}');
+        expect(editorValue($grid, 'Rate')).toBe(spun);
+
+        const ui = await endEditWith($grid, '{Enter}');
+        expect(ui).toMatchObject({ rowID: id, columnKey: 'Rate', value: spun, update: true });
+        expect($grid.data('igGrid').getCellValue(id, 'Rate')).toBe(spun);
     });
 });

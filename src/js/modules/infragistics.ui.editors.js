@@ -6377,7 +6377,10 @@
 		},
 		_valueFromText: function (text) { //igPercentEditor
 			var val = this._parseNumericValueByMode(text, this._numericType, this.options.dataMode);
-			return this._divideWithPrecision(val, this.options.displayFactor);
+
+			// #2465: null, the empty value of allowNullValue, is no number to divide (it threw); it stays
+			// null, as in igNumericEditor
+			return val === null ? val : this._divideWithPrecision(val, this.options.displayFactor);
 		},
 
 		// igPercentEditor public methods

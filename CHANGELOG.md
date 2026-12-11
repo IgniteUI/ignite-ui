@@ -276,6 +276,13 @@ adds an entry under "Unreleased" in the same pull request.
   `allowNullValue` without `revertIfNotValid`. It divided that value by the display factor as well, so 12 became
   0.12, then 0.0012, a null value threw a TypeError, and the empty value became 0 instead of null.
   ([#2404](https://github.com/IgniteUI/ignite-ui/issues/2404))
+- igPercentEditor: an editor with `allowNullValue` whose value is null no longer throws
+  `TypeError: Cannot read properties of null (reading 'toString')` when it sets the state of its spin buttons.
+  It could not be created with spin buttons and no value; in igGrid, editing a percent column with spin buttons
+  threw as editing started and showed no editor, whatever the record's value; and setting `spinWrapAround`,
+  `minValue`, `maxValue`, `minDecimals` or `maxDecimals` at runtime, or leaving the field empty with
+  `isLimitedToListValues`, threw while the value was null. The value stays null and both spin buttons are
+  enabled, as in igNumericEditor. ([#2465](https://github.com/IgniteUI/ignite-ui/issues/2465))
 
 ### Security
 
