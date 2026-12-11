@@ -14,8 +14,9 @@ is left. Concretely:
   `tests`. `npm ci && npm run build` builds it, `npm run lint` lints it with ESLint, and `npm test` runs its
   tests, Vitest specs in headless Chromium. `npm ci` needs the private feed (see *Private feed*).
 - The open-source npm package, `ignite-ui`, builds with `npm run build:open-source`
-  (`build/open-source-package.mjs`) into `dist/ignite-ui`. The build uses no private package. No workflow
-  builds or publishes the package yet (#2315).
+  (`build/open-source-package.mjs`) into `dist/ignite-ui`. The build uses no private package.
+  `npm-publish.yml` builds it from the tag of a published GitHub release and publishes it to npmjs.org with
+  npm's trusted publishing, which knows the workflow by its file name: do not rename it.
 - The old tooling of the open-source controls is still in the tree and no longer installs: `Gruntfile.js`,
   `karma.conf.js`, `bower.json`, `.travis.yml`, `.jshintrc`, `build/config`, `build/Reporter*.js` and the QUnit
   tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes

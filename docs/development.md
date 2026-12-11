@@ -150,7 +150,11 @@ from the few places where a newer version of a minifier writes the same code dif
 25.1.3 have `0.0.1` in their scripts and in `bower.json`, whatever their version, because their workflow
 set the version only in `package.json`: build with `--version 0.0.1` to compare with one of them.
 
-Nothing publishes the package from this repository yet (#2315).
+Publishing a GitHub release publishes the package:
+[`npm-publish.yml`](../.github/workflows/npm-publish.yml) builds it from the release's tag, with the tag as
+the version, and publishes it to npmjs.org. A pre-release gets the npm tag `next`, the newest release `latest`,
+and a service release of an older line the tag of its line (`release-25.2`), so that it does not become
+`latest`. Run the workflow by hand with a version to try it: it does everything but publish.
 
 ## Lint
 
