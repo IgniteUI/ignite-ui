@@ -54,8 +54,9 @@
                 }
             }
         },
-        _updatedProperties: [  ],
         init: function (item) {
+            // Each item keeps its own list: one on the prototype was shared by all items (#2340)
+            this._updatedProperties = [  ];
             this.settings = $.extend(true, {}, this.settings, item);
             this.name = item.name;
             this.type = item.type;
