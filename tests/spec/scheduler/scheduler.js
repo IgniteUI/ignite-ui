@@ -56,6 +56,7 @@ export async function loadScheduler() {
         vi.setSystemTime(TODAY);
     });
     // Before the harness destroys the test's scheduler (the setup file's afterEach runs after this one).
+    trackCoreTimers();
     afterEach(settle);
     afterAll(() => {
         vi.useRealTimers();
@@ -71,18 +72,48 @@ export async function loadScheduler() {
 const QUIET_TIME = 150;
 let lastLayout = -Infinity;
 
+/** The script of igSchedulerCore, whose timers `settle` waits for. */
+const CORE_SCRIPT = /infragistics\.scheduler\.core\.js/;
+
+/** Timers igSchedulerCore has set that have neither run nor been cleared, by id. */
+const coreTimers = new Set();
+
 /**
- * Waits until igSchedulerCore has not laid out a view for QUIET_TIME, counted from now at the
- * earliest. igSchedulerCore lays out its views on timers that its `destroy` does not cancel, and such
- * a timer throws when it runs after `destroy` (a defect of the xplatform package,
- * Infragistics-Developer-Tools/dev-tools#4240). Runs after every test, and before a test destroys a
- * scheduler itself.
+ * Keeps `coreTimers`: notes each `setTimeout` that igSchedulerCore's script makes (it lays out and
+ * refreshes its views on timers of 0 to 100 ms) until it runs or is cleared. A timer can run much
+ * later than its delay while the machine is busy, as on CI, so waiting a fixed time is not enough.
+ */
+function trackCoreTimers() {
+    const { setTimeout: set, clearTimeout: clear } = window;
+    window.setTimeout = function (callback, ...rest) {
+        if (typeof callback !== 'function' || !CORE_SCRIPT.test(new Error().stack)) {
+            return set.call(this, callback, ...rest);
+        }
+        const id = set.call(this, function (...args) {
+            coreTimers.delete(id);
+            return callback.apply(this, args);
+        }, ...rest);
+        coreTimers.add(id);
+        return id;
+    };
+    window.clearTimeout = function (id) {
+        coreTimers.delete(id);
+        return clear.call(this, id);
+    };
+}
+
+/**
+ * Waits until igSchedulerCore has no timer pending and has not laid out a view for QUIET_TIME,
+ * counted from now at the earliest. igSchedulerCore lays out its views on timers that its `destroy`
+ * does not cancel, and such a timer throws when it runs after `destroy` (a defect of the xplatform
+ * package, Infragistics-Developer-Tools/dev-tools#4240). Runs after every test, and before a test
+ * destroys a scheduler itself.
  */
 export async function settle() {
     const start = performance.now();
-    while (performance.now() - Math.max(lastLayout, start) < QUIET_TIME) {
+    while (coreTimers.size > 0 || performance.now() - Math.max(lastLayout, start) < QUIET_TIME) {
         if (performance.now() - start > TIMEOUT) {
-            throw new Error(`igSchedulerCore kept laying out its views for ${TIMEOUT} ms.`);
+            throw new Error(`igSchedulerCore kept laying out its views for ${TIMEOUT} ms (${coreTimers.size} timers pending).`);
         }
         await delay(20);
     }
