@@ -4521,6 +4521,13 @@
 			this._super();
 			this._setNumericType();
 
+			// #2408: the decimal places not set come from the regional settings, and changeRegional
+			// takes them again
+			this._regionalDecimals = {
+				minDecimals: this.options.minDecimals === null,
+				maxDecimals: this.options.maxDecimals === null
+			};
+
 			// D.P. 8th Aug 2017 #793 Should not initialize with wrong decimal values.
 			this._validateDecimalSettings();
 			this._validateRegionalSettings();
@@ -4705,13 +4712,19 @@
 			}
 		},
 		_getValueBetweenMinMax: function(value) {
+			var number;
 
 			// N.A. 7 November 2018, Bug #1834, Initial value that is null, should not be overwritten by the min/max values.
 			if (!(this.options.allowNullValue && value === this.options.nullValue)) {
+
+				// #2400: text ("$5,000.00", "1.234,5") is compared as the number the editor reads from it
+				number = typeof value === "string" ? this._parseNumericValueByMode(value,
+					this._numericType, this.options.dataMode) : value;
+
 				// D.P. 6th Mar 2017 #777 'minValue/maxValue options are not respected at initialization'
-				if (!isNaN(this.options.minValue) && this.options.minValue > value) {
+				if (!isNaN(this.options.minValue) && this.options.minValue > number) {
 					value = this.options.minValue;
-				} else if (!isNaN(this.options.maxValue) && this.options.maxValue < value) {
+				} else if (!isNaN(this.options.maxValue) && this.options.maxValue < number) {
 					value = this.options.maxValue;
 				}
 			}
@@ -4797,6 +4810,9 @@
 					this.options[ option ] = prevValue;
 					throw e;
 				}
+
+				// #2408: decimal places set here stay when the regional settings change; null takes theirs
+				this._regionalDecimals[ option ] = value === null;
 				if (this.options[ option ] !== prevValue) {
 					this._validateDecimalMinMax();
 					this._processInternalValueChanging(this.value());
@@ -4903,6 +4919,13 @@
 					// I.G. 11/03/2017 #809 'Wrong value is set when we have isLimitedToListValues: true and revertIfNotValid: false'
 						if (this.options.revertIfNotValid) { // TODO VERIFY!!! revertIfNotValid > minValue/maxValue
 							value = this._valueInput.val();
+
+							// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+							// format, where "." can be the group separator. _updateValue also selects its list item.
+							if (value !== "") {
+								value = Number(value);
+								this._updateValue(value);
+							}
 						} else if (this.options.isLimitedToListValues) {
 							value = "";
 						}
@@ -4912,6 +4935,13 @@
 					} else {
 						if (this.options.revertIfNotValid) {
 							value = this._valueInput.val();
+
+							// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+							// format, where "." can be the group separator. _updateValue also selects its list item.
+							if (value !== "") {
+								value = Number(value);
+								this._updateValue(value);
+							}
 						} else {
 							value = 0; // TODO VERIFY!!! If value is "" and allowNullValue and revertIfNotValid is false, then because it is numeric editor we set it to 0. right?
 							if (this.options.minValue > 0) {
@@ -5873,10 +5903,14 @@
 				this._clearEditorNotifier();
 				if (newValue !== null && !isNaN(this._parseNumericValueByMode(newValue,
 					this._numericType, this.options.dataMode))) {
-					if (newValue !== "" && !isNaN(newValue)) {
+					if (newValue !== "") {
+
+						// #2400: text ("$5,000.00", "1.234,5") is compared as the number the editor reads from it
+						var number = typeof newValue === "string" ? this._parseNumericValueByMode(newValue,
+							this._numericType, this.options.dataMode) : newValue;
 
 						// I.G. 29/11/2016 #539 'If min/max value is set to 0 and the entered value is invalid, the editor's value is not reverted'
-						if (!isNaN((this.options.maxValue)) && newValue > this.options.maxValue) {
+						if (!isNaN((this.options.maxValue)) && number > this.options.maxValue) {
 							newValue = this.options.maxValue;
 
 							// Raise Warning level 2
@@ -5887,7 +5921,7 @@
 								});
 
 							// I.G. 29/11/2016 #539 'If min/max value is set to 0 and the entered value is invalid, the editor's value is not reverted'
-						} else if (!isNaN((this.options.minValue)) && newValue < this.options.minValue) {
+						} else if (!isNaN((this.options.minValue)) && number < this.options.minValue) {
 							newValue = this.options.minValue;
 
 							// Raise Warning level 2
@@ -5922,7 +5956,10 @@
 				} else {
 					if (this.options.revertIfNotValid &&
 					!(newValue === null && this.options.allowNullValue)) {
-						newValue = this._valueInput.val();
+
+						// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+						// format, where "." can be the group separator
+						newValue = this._valueInput.val() === "" ? "" : Number(this._valueInput.val());
 						this._updateValue(newValue);
 					} else {
 						this._clearValue();
@@ -6016,6 +6053,23 @@
 				$(".selector").%%WidgetName%%("changeRegional");
 			```
 			*/
+			var maxDecimals = this.options.maxDecimals;
+
+			// #2408: the decimal places that came from the regional settings follow them, and the value is
+			// rounded to them as it is when maxDecimals is set
+			if (this._regionalDecimals.minDecimals || this._regionalDecimals.maxDecimals) {
+				if (this._regionalDecimals.minDecimals) {
+					this.options.minDecimals = null;
+				}
+				if (this._regionalDecimals.maxDecimals) {
+					this.options.maxDecimals = null;
+				}
+				this._validateDecimalSettings();
+				if (this.options.maxDecimals !== maxDecimals &&
+					this.value() !== null && this.value() !== "") {
+					this._processInternalValueChanging(this.value());
+				}
+			}
 			if (this._focused) {
 				this._enterEditMode();
 			} else {
@@ -11929,6 +11983,25 @@
 				}
 			});
 		},
+		_setReadOnly: function (activate) {
+			var self = this;
+			this._super(activate);
+
+			// #2364: a click on the value input, which a <label> of it passes on, toggles it in the
+			// browser, and the container's click handler that puts it back is not bound while read-only.
+			// Cancel the click: the browser undoes the toggle and fires no change event. Put the state
+			// back as well, for jQuery 3.4+, which runs the handlers of .trigger("click") with a copy of
+			// the browser's click.
+			this._valueInput.off("click.readonly");
+			if (activate) {
+				this._valueInput.on("click.readonly", function (event) {
+					self._valueInput[ 0 ].checked = self._inputValue !== undefined ?
+						self.options.checked :
+						true;
+					event.preventDefault();
+				});
+			}
+		},
 		_triggerValueChanging: function (event, newState, newValue) {
 			var args = {
 				owner: this,
@@ -12036,6 +12109,8 @@
 			if (this.element.is("div")) {
 				this.element.empty();
 			} else if (this.element.is("input") && this._editorInput) {
+				// The element is the value input: take off the handler of _setReadOnly (#2364)
+				this._valueInput.off("click.readonly");
 				this._editorInput.remove();
 				this.element.unwrap();
 			} else if (this.element.is("span") && this._valueInput) {
