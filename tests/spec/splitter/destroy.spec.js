@@ -44,9 +44,9 @@ describe('igSplitter destroy', () => {
         expect(registered()).not.toContain($splitter[0]);
     });
 
-    // Known bug SPLITTER-REGISTRY, #2372 (tests/README.md): destroy finds its entry in the page's
-    // list of splitters by the element's id. Without an id it takes the first entry that has none,
-    // so the list keeps the destroyed element and loses a splitter that is still there.
+    // #2372: until it was fixed, destroy found its entry in the page's list of splitters by the
+    // element's id. Without an id it took the first entry that had none, so the list kept the
+    // destroyed element and lost a splitter that was still there.
     it('leaves the page\'s list of splitters when its element has no id', () => {
         const $first = createSplitter({ width: 600, height: 100 }, { id: false });
         const $second = createSplitter({ width: 600, height: 100 }, { id: false });
@@ -57,15 +57,31 @@ describe('igSplitter destroy', () => {
         expect(registered()).not.toContain($second[0]);
     });
 
-    // Known bug SPLITTER-REGISTRY, #2372 (tests/README.md): a resize lays out the other splitters
-    // in the list (resizeOtherSplitters), and the destroyed one there has no instance.
+    // #2372: until it was fixed, a resize laid out the other splitters in the list
+    // (resizeOtherSplitters) and threw on the destroyed one left there, which had no instance.
     it('resizes a splitter without an id after another one without an id is destroyed', () => {
         const $first = createSplitter({ width: 600, height: 100 }, { id: false });
         const $second = createSplitter({ width: 600, height: 100 }, { id: false });
         $second.igSplitter('destroy');
 
         expect(() => $first.igSplitter('setFirstPanelSize', 100)).not.toThrow();
-        expect($first.igSplitter('firstPanel').width()).toBe(100);
+        // The box: the 100px-high panel scrolls its text, and jQuery 3 and 4 leave the scrollbar out
+        // of .width() (1.9 does not).
+        expect($first.igSplitter('firstPanel').outerWidth()).toBe(100);
+    });
+
+    // #2372: until it was fixed, destroy took the first entry out of the page's list of splitters
+    // when it did not find its own, as for a splitter whose creation threw before it was listed.
+    it('leaves the page\'s list of splitters as it is when a splitter that could not be created is destroyed', () => {
+        const $splitter = createSplitter({ width: 600, height: 100 });
+        const $element = track($('<div></div>').append('<div></div><div></div><div></div>').appendTo(fixture()), 'igSplitter');
+        expect(() => $element.igSplitter({})).toThrowError(new Error($.ig.Splitter.locale.errorPanels));
+        const before = registered();
+        expect(before).toContain($splitter[0]);
+
+        $element.igSplitter('destroy');
+
+        expect(registered()).toEqual(before);
     });
 
     it('leaves nothing in <body> after a drag', async () => {
