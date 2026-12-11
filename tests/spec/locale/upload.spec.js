@@ -90,6 +90,52 @@ const ERRORS = [
     },
 ];
 
+/** The ways a file over `maxFileSize` is reported: the files of `textFile` have 11 bytes. */
+const FILE_SIZE_ERRORS = [
+    {
+        key: 'errorMessageFileSizeExceeded',
+        what: 'a file over maxFileSize, when it starts to upload it',
+        options: { autostartupload: true, maxFileSize: 5 },
+        act: chooseOne,
+    },
+    {
+        key: 'errorMessageFileSizeExceeded',
+        what: 'a file over maxFileSize, when it sends all files in one request',
+        options: { autostartupload: true, useSingleRequest: true, maxFileSize: 5 },
+        act: chooseOne,
+    },
+    {
+        key: 'errorMessageFileSizeExceeded',
+        what: 'a file the server refuses as too big',
+        options: { autostartupload: true },
+        // Error code 2 is the server's "file size exceeded".
+        server: () => [http.post(UPLOAD_URL, () => HttpResponse.json({ error: 2, serverMessage: 'The file is too big.' }))],
+        act: chooseOne,
+    },
+];
+
+/**
+ * Makes an upload report an error of ERRORS in each of the three ways it gets its language, and
+ * expects the message in that language, once.
+ */
+async function expectReportedInItsLanguage({ key, options, server, act, message = (text) => text }) {
+    if (server) {
+        fakeRemote(...server());
+    }
+    for (const { way, language, apply } of CHANGES) {
+        const reported = [];
+        const onError = (event, ui) => {
+            reported.push(ui.errorMessage);
+        };
+        const $upload = await apply((own) => createUpload({ ...options, ...own, onError }));
+
+        await act(uploadParts($upload), $upload);
+
+        await expect.poll(() => reported, { message: way }).toEqual([message(texts(language, 'Upload')(key))]);
+        dispose($upload, 'igUpload');
+    }
+}
+
 describe('igUpload language', () => {
     it.each(CHANGES)('$way: labels its buttons, file list and summary in that language', async ({ language, apply }) => {
         const $upload = await apply(createUpload);
@@ -119,23 +165,12 @@ describe('igUpload language', () => {
             .toEqual({ text: t('labelSummaryProgressButtonDone'), title: t('titleSummaryProgressButtonDone') });
     });
 
-    it.each(ERRORS)('reports $what ("$key") in the language it is in, however it got it', async ({ key, options, server, act, message = (text) => text }) => {
-        if (server) {
-            fakeRemote(...server());
-        }
-        for (const { way, language, apply } of CHANGES) {
-            const reported = [];
-            const onError = (event, ui) => {
-                reported.push(ui.errorMessage);
-            };
-            const $upload = await apply((own) => createUpload({ ...options, ...own, onError }));
+    it.each(ERRORS)('reports $what ("$key") in the language it is in, however it got it', expectReportedInItsLanguage);
 
-            await act(uploadParts($upload), $upload);
-
-            await expect.poll(() => reported, { message: way }).toEqual([message(texts(language, 'Upload')(key))]);
-            dispose($upload, 'igUpload');
-        }
-    });
+    // Known bug UPLOAD-FILE-SIZE-MESSAGE, #2397 (tests/README.md): since 17.2 the upload reads this
+    // message as errorMessageMaxFileSizeExceeded, which the resources do not have, so it reports an empty
+    // one; when it sends all files in one request, it also passes the file ids as the message.
+    it.each(FILE_SIZE_ERRORS)('reports $what ("$key") in the language it is in, however it got it', expectReportedInItsLanguage);
 
     it('leaves an upload created with the language option in its language, and creates new uploads in the global language', () => {
         const $japanese = createUpload({ language: 'ja' });

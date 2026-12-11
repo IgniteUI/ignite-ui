@@ -93,7 +93,7 @@ describe('$.ig.util.changeGlobalLanguage and igTree', () => {
     });
 });
 
-describe('$.ig.util.changeGlobalLanguage and igTileManager', () => {
+describe('igTileManager error messages', () => {
     /** An igTileManager with three tiles of text, the content of their minimized and maximized states. */
     function createTileManager() {
         const tile = (n) => `<div><div class="minimized"><p>Tile ${n}</p></div><div class="maximized"><p>Tile ${n}, maximized</p></div></div>`;
@@ -111,5 +111,15 @@ describe('$.ig.util.changeGlobalLanguage and igTileManager', () => {
         $.ig.util.changeGlobalLanguage('bg');
 
         expect(setTwoItems()).toBe(texts('bg', 'TileManager')('setOptionItemsLengthError'));
+    });
+
+    // Known bug TILEMANAGER-OPTION-MESSAGE, #2398 (tests/README.md): since 17.2 the tile manager reads
+    // this message from its own resources, which do not have it, so the error has an empty message.
+    // Before, it read the splitter's text.
+    it('throws its error for splitter options it cannot change at runtime with the message it had before 17.2', () => {
+        const $tileManager = createTileManager();
+
+        expect(thrownMessage(() => $tileManager.igTileManager('option', 'splitterOptions', { collapsible: true })))
+            .toBe(texts('en', 'Splitter')('errorSettingOption'));
     });
 });
