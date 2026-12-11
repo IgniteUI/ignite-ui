@@ -62,8 +62,8 @@ describe('igToolbar items', () => {
         expect(bold.getUpdatedProperties()).toContain(bold.getProperty('isBold'));
     });
 
-    // Known bug TOOLBAR-UPDATED-PROPERTIES, #2340 (tests/README.md): every item descriptor of every
-    // toolbar shares one list of updated properties, on the prototype, and nothing ever empties it.
+    // Until #2340 was fixed, every item descriptor of every toolbar shared one list of updated
+    // properties, on the prototype, and nothing ever emptied it.
     it('lists on an item descriptor only the properties updated on it, also after another toolbar was destroyed', () => {
         const $first = threeButtons();
         toolbar($first).descriptors()[0].updateProperty('isBold', true);

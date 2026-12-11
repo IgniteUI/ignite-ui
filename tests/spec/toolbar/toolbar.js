@@ -13,10 +13,10 @@
 import { clickExactly, loadIgnite, waitForEvent } from '#harness';
 
 /**
- * Loads igToolbar with igCombo, as the old QUnit page did. Neither is named in the toolbar's AMD
- * wrapper. The toolbar is built on igWidget (infragistics.ui.widget.js), so it is named first: without
- * it the toolbar fails to load with "base is not a constructor". igCombo is needed by every toolbar,
- * combo items or not, on jQuery 3 and 4: see TOOLBAR-COMBO-SELECTOR in loader.spec.js.
+ * Loads igToolbar with igCombo, for combo items, as the old QUnit page did. Neither is named in the
+ * toolbar's AMD wrapper. The toolbar is built on igWidget (infragistics.ui.widget.js), so it is named
+ * first: without it the toolbar fails to load with "base is not a constructor". (A toolbar without
+ * igCombo on the page: loader.spec.js.)
  */
 export function loadToolbar() {
     return loadIgnite({ modules: ['infragistics.ui.widget', 'igCombo', 'igToolbar'] });
@@ -62,6 +62,21 @@ export function toolbar($element) {
 export function widgetOf($item) {
     const $ = window.jQuery;
     return ITEM_WIDGETS.find((name) => $.data($item[0], `ui-${name}`) || $.data($item[0], name)) ?? null;
+}
+
+/**
+ * The parts of a combo item a user works with. The item's element is the igCombo's element (with the
+ * class `ui-igcombo-wrapper`); its drop-down list is in <body>.
+ */
+export function comboParts($item) {
+    return {
+        /** The input the user clicks and types in. */
+        field: () => $item.find('input.ui-igcombo-field'),
+        /** The items of the drop-down list, in order. */
+        listItems: () => $item.igCombo('listItems'),
+        /** Whether the drop-down list is open. */
+        opened: () => $item.igCombo('dropDownOpened'),
+    };
 }
 
 /**
