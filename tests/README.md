@@ -68,8 +68,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `EDITOR-DIV-HANDLER-LEAK` | igEditors: `destroy` of an editor created on a `<div>` leaves its `mousemove` handler on the div, which keeps the destroyed editor in memory and firing its `mousemove` event (a memory leak) | `editors/base-editor/destroy.spec.js` › *leaves no handlers on the div it was created on* | all | #2321 |
-| `POPOVER-RESIZE-LEAK` | igPopover, and igNotifier with it: `destroy` leaves the `resize` handler on `window`, which keeps every destroyed popover and notifier in memory (a memory leak) | `notifier/destroy.spec.js` › *removes its window resize handler* | all | #2308 |
 | `NUMERIC-DATAMODE-LIMITS` | igNumericEditor (and the currency and percent editors): the `sbyte` and `int` data modes start one above the smallest value of their type and `byte` ends one above the largest, so a typed -128 or -2147483648 changes and a byte takes 256 (wrong data) | `editors/numeric-editor/value.spec.js` › *takes the smallest and the largest value of the sbyte/byte/int data mode…* (3 rows) | all | #2385 |
 | `NUMERIC-REFUSED-OPTION-KEPT` | igNumericEditor (and the currency and percent editors): a `decimalSeparator` or `groupSeparator` equal to the other, or an unknown `scientificFormat`, set at runtime throws but stays set; the editor then reads 1.01 as 101 when it is focused and left, or throws whenever it gets the focus (wrong data) | `editors/numeric-editor/format.spec.js` › *keeps its decimal/group separator when it refuses one equal to the other…* (2 rows); `scientific.spec.js` › *keeps its scientificFormat when it refuses an unknown one…* | all | #2387 |
 
@@ -296,6 +294,12 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **Aim the mouse at the widget, not at a part a layer may cover.** Playwright clicks and hovers an
+  element only when it gets the pointer at that point, and otherwise waits until the action times out
+  (5 s). Widgets that show a layer when the pointer arrives cover their own parts: igRating's hover votes
+  lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
+  (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
+  the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
 - **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
   Playwright's headless Chromium does not have, so the product takes the code paths it has for other
   browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
