@@ -35,6 +35,9 @@ export function loadEditors(request = {}) {
  * - `id`: the element's id, unique by default. The editor derives the ids of its parts from it; without
  *   one it uses a timestamp, and real input cannot find parts whose ids start with a digit.
  *
+ * Editors are inline blocks, so several in one test sit side by side, and the message popover of one
+ * (a warning on blur) can cover the next one, which real input then cannot click.
+ *
  * To check that an editor cannot be created, create it on an element of your own in the fixture: the
  * harness destroys what `createEditor` created, half-created editors too, and that is not always clean
  * (igBaseEditor's destroy on an <input> unwraps it from wrappers it never added: the fixture).
@@ -128,12 +131,25 @@ export function editorOf($element, widget) {
         message: () => (notifier()?.isVisible() ? notifier().container().text() : null),
 
         /**
-         * Clicks into the field. The editor enters edit mode and applies `selectionOnFocus` (where the
-         * caret goes or what is selected); the click itself places the caret first, as it does for a
-         * user, so check `selection()` only for the options that override it.
+         * Clicks into the field, and the editor enters edit mode. It applies `selectionOnFocus` in its
+         * focus handler, and the click then puts the caret where it landed, as it does in browsers
+         * where the editor applies it at once. Only `selectAll` survives that; to check where the
+         * other options put the caret, use `focusWithKeyboard`.
          */
         async focus() {
             await click(field());
+            await focusSettled();
+        },
+        /**
+         * Moves focus into the field with the keyboard (Shift+Tab from the button outside, which it
+         * puts right after the editor first), and the editor enters edit mode and applies
+         * `selectionOnFocus` with nothing to override it. The field gets the keyup of the Tab key.
+         */
+        async focusWithKeyboard() {
+            outside().insertAfter(container());
+            await click(outside());
+            await press('{Shift>}{Tab}{/Shift}');
+            expect(editor.focused(), 'Shift+Tab did not move focus into the editor').toBe(true);
             await focusSettled();
         },
         /** Clicks outside the editor, which moves focus and the pointer out of it. */
