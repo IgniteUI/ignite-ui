@@ -68,6 +68,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 | `DIALOG-OPTION-ERROR` | igDialog: setting `mainElement` or `imageClass` at runtime throws `TypeError: this._getLoacleValue is not a function` instead of the error that names the option (a regression since 17.2) | `locale/dialog.spec.js` › *igDialog language* › *throws its error for an option that cannot change at runtime in the language it is in, however it got it* | all | #2322 |
 | `HTMLEDITOR-JQUERY4` | igHtmlEditor cannot be created with jQuery 4: it calls `$.camelCase`, which jQuery 4 removed, and then igToolbar's `_getWidgetType` calls `hasOwnProperty` on a `.data()` object, which has no prototype in jQuery 4 (a regression from jQuery 3) | every test of `locale/html-editor.spec.js` | 4 | #2304 |
 | `TILEMANAGER-OPTION-MESSAGE` | igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` at runtime throws an error with an empty message: it reads `errorSettingOption` from its own resources, which do not have it (a regression since 17.2, when it read the splitter's text) | `locale/widget.spec.js` › *igTileManager error messages* › *throws its error for splitter options it cannot change at runtime with the message it had before 17.2* | all | #2398 |
@@ -303,3 +304,9 @@ control's folder, or one test file of a large folder.
   lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
   (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
   the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
+  Playwright's headless Chromium does not have, so the product takes the code paths it has for other
+  browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
+  so the old tests' waits after focusing an editor are not needed (`focusSettled` in
+  `spec/editors/editors.js` still waits if the product would use the timer). Chrome-only branches get
+  no coverage.
