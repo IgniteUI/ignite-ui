@@ -68,6 +68,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 | `ZOOMBAR-BUTTONS` | igZoombar: on jQuery UI 1.14 the scroll buttons render without their arrow icon (the button widget ignores the `icons` and `text` options without `$.uiBackCompat`), and a click on them does not move the zoom window, because the click handler tells left from right by that icon (a regression; fixed by #2310) | `zoombar/options.spec.js` › *igZoombar options* › *shows an arrow on each scroll button*, *moves the window by zoomWindowMoveDistance when its buttons are clicked*, *moves the window by 10% per click by default, and not beyond the end* | 3 (4 once igDataChart can be created there) | #2304 |
 | `ZOOMBAR-DEFERRED` | igZoombar: with `zoomAction: "deferred"`, the zoom window goes back to where it was when a drag of it ends, and the chart is not zoomed: the check added for #454 takes the dragged window for no change (a regression since 2016) | `zoombar/zooming.spec.js` › *igZoombar dragging* › *zooms the chart to the window where a drag ends, with zoomAction "deferred"* | 3, 1.9 (4 once igDataChart can be created there) | #2379 |
 
@@ -300,3 +301,9 @@ control's folder, or one test file of a large folder.
   lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
   (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
   the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
+  Playwright's headless Chromium does not have, so the product takes the code paths it has for other
+  browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
+  so the old tests' waits after focusing an editor are not needed (`focusSettled` in
+  `spec/editors/editors.js` still waits if the product would use the timer). Chrome-only branches get
+  no coverage.
