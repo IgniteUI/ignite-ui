@@ -226,6 +226,25 @@ adds an entry under "Unreleased" in the same pull request.
   separator and changed 1.01 into 101 when it was focused and left; a refused `scientificFormat` was shown in the
   value and made the editor throw every time it got the focus.
   ([#2387](https://github.com/IgniteUI/ignite-ui/issues/2387))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: with "." as the group separator (the German regional settings
+  and many others), an editor that goes back to its last value keeps it. After text that is not a number,
+  `value(null)` or, with `isLimitedToListValues`, a number that is not in the list, it read its last value without
+  the decimal point, so 1234.5 became 12345 and 0.125 in an igPercentEditor became 125.
+  ([#2399](https://github.com/IgniteUI/ignite-ui/issues/2399))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: a value given as text, such as `"$5,000.00"` or `"1.234,5"`,
+  to the `value` method, to the `value` option or as the initial value is kept within `minValue` and `maxValue`, as
+  a number is. Text with a currency or percent symbol, group separators or a decimal comma went past them, so an
+  editor with `maxValue: 100` held and submitted 5000. ([#2400](https://github.com/IgniteUI/ignite-ui/issues/2400))
+- igCurrencyEditor: regional settings that give the currency no decimal places, such as `regional: "ja"` (and ko,
+  id and ms), give the editor none on a page with other regional settings too. It took the page's two decimal
+  places, so it showed the value 1234.5 as ¥1,234.50 and kept it, where the Japanese settings give ¥1,235. A setting
+  of 0 in regional settings given as an object now counts for igNumericEditor and igPercentEditor as well.
+  ([#2401](https://github.com/IgniteUI/ignite-ui/issues/2401))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: the decimal places that come from the regional settings follow
+  them when the `regional` option, or the page's regional settings, change at runtime, and the value is rounded to
+  them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
+  en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
+  editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
 
 ### Security
 
