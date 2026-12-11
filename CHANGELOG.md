@@ -216,6 +216,11 @@ adds an entry under "Unreleased" in the same pull request.
   breaks the other splitters of the page. The destroyed splitter stayed in memory, and resizing another splitter
   then threw `Cannot read properties of undefined (reading '_panelsLayout')`.
   ([#2372](https://github.com/IgniteUI/ignite-ui/issues/2372))
+- igUpload: `destroy` removes every handler the upload had bound to the document. The `mousemove` handler of a
+  browse button stayed until the next mouse move when the upload was destroyed after a file had uploaded or with
+  the pointer on the button, and the `dragenter`, `dragover` and `dragleave` handlers always stayed, which kept
+  every destroyed upload in memory. Changing the `mode` option no longer adds another set of these handlers.
+  ([#2391](https://github.com/IgniteUI/ignite-ui/issues/2391))
 
 ### Security
 
