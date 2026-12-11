@@ -1,7 +1,7 @@
 # Lints and builds the product (src, build) and runs its tests (tests/spec, Vitest in headless Chromium)
 # against every supported jQuery line. A known product bug is covered by a test that fails, so a red job
-# here can be intended: the failing test names the issue. On a pull request, the Coverage job fails
-# when the coverage of src/js falls below that of master.
+# here can be intended: the failing test names the issue. The coverage of src/js goes to Coveralls.
+# On a pull request, the Coverage job fails when it falls below that of master.
 #
 # No job uploads the product build: the artifacts of a public repository can be downloaded by anyone.
 name: igniteui CI
@@ -71,9 +71,6 @@ jobs:
     name: Tests (jQuery ${{ matrix.jquery }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: read
-      pull-requests: write # the coverage report comment
     strategy:
       fail-fast: false
       matrix:
@@ -121,16 +118,17 @@ jobs:
         run: npx playwright install-deps chromium
       - name: Run the tests
         run: npm run ${{ matrix.coverage && 'test:coverage' || 'test' }} -- --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/junit.xml
-      # Coverage of src/js as a pull request comment (totals and the files the pull request
-      # changes) and in the job summary. The Coverage job below compares it with master.
-      - name: Report coverage
-        if: ${{ !cancelled() && matrix.coverage }}
-        uses: davelosert/vitest-coverage-report-action@74c2d9210b4fc44c84d8213f61d7ec99837b7aa0 # v2.13.2
+      # The full coverage of src/js goes to coveralls.io, which shows it per file and line and reports
+      # the change on the pull request. The Coverage job below is what fails a pull request. Forks
+      # do not publish, and a run that wrote no report (a failed install) has nothing to send.
+      - name: Publish the coverage to coveralls.io
+        if: ${{ !cancelled() && matrix.coverage && github.repository == 'IgniteUI/ignite-ui' && hashFiles('coverage/lcov.info') != '' }}
+        uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
         with:
-          name: src/js
-          # The uncovered line ranges of the large modules make the comment too big to post; they
-          # are in the HTML report of the test-results-jquery-3 artifact.
-          show-uncovered-lines: false
+          file: coverage/lcov.info
+          format: lcov
+          # An outage of the service must not turn a required job red.
+          fail-on-error: false
       - name: Upload the test results and coverage
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
