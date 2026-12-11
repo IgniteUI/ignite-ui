@@ -114,8 +114,10 @@ jobs:
       - name: Run the tests
         run: npm run ${{ matrix.coverage && 'test:coverage' || 'test' }} -- --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/junit.xml
       # The full coverage of src/js goes to coveralls.io, which shows it per file and line and reports
-      # the change on the pull request. The Coverage job below is what fails a pull request. Forks
-      # do not publish, and a run that wrote no report (a failed install) has nothing to send.
+      # the change on the pull request. The Coverage job below is what fails a pull request.
+      # A fork's own runs do not publish. A pull request from a fork does, as it always did here: its
+      # token can only read, which is all Coveralls needs for a public repository. A run that wrote
+      # no report (a failed install) has nothing to send.
       - name: Publish the coverage to coveralls.io
         if: ${{ !cancelled() && matrix.coverage && github.repository == 'IgniteUI/ignite-ui' && hashFiles('coverage/lcov.info') != '' }}
         uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
