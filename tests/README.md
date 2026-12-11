@@ -69,6 +69,7 @@ The tests that are red for a known product bug:
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `SPLITTER-REGISTRY` | igSplitter: `destroy` finds the splitter in the page's list of splitters by its element's id. A splitter without an id removes the first entry without one, so the list keeps the destroyed element (a leak) and drops a splitter that is still there; with `resizeOtherSplitters` (the default), a resize of another splitter then throws `TypeError: Cannot read properties of undefined (reading '_panelsLayout')` | `splitter/destroy.spec.js` › *igSplitter destroy* › *leaves the page's list of splitters when its element has no id*, *resizes a splitter without an id after another one without an id is destroyed* | all | #2372 |
+| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -299,3 +300,9 @@ control's folder, or one test file of a large folder.
   lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
   (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
   the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
+  Playwright's headless Chromium does not have, so the product takes the code paths it has for other
+  browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
+  so the old tests' waits after focusing an editor are not needed (`focusSettled` in
+  `spec/editors/editors.js` still waits if the product would use the timer). Chrome-only branches get
+  no coverage.
