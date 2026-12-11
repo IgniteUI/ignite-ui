@@ -126,7 +126,6 @@ module.exports = function (config) {
       "tests/unit/common/simInteractions.js",
       "tests/test-patch.js",
       "tests/unit/splitter/jquery.simulate.js",
-      "tests/unit/upload/mockServerUpload.js",
 
       { pattern: "tests/unit/loader/empty.*", included: false, served: true, watched: false },
       { pattern: "tests/unit/tree/data/*", included: false, served: true, watched: false },

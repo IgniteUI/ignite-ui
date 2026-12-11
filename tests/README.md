@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `UPLOAD-MOUSEMOVE` | igUpload: when its browse button is enabled again (after each finished upload), igBrowseButton adds a `mousemove` handler to `document` that only a mouse move outside the button removes; `destroy` removes it from the button instead, so the handler keeps the destroyed upload until the mouse moves (a leak) | `upload/destroy.spec.js` › *igUpload destroy* › *removes its handlers from document after an upload* | all | #2391 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
