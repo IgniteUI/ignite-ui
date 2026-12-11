@@ -4,6 +4,12 @@ How a release of Ignite UI for jQuery is versioned, built and signed from this r
 classic Azure DevOps definitions: one build per product and volume (`ignite-ui-25.1`, `ignite-ui-mvc-25.1`),
 queued by hand after their variables had been edited for the release, and signed on an on-premises machine.
 
+> **Not in effect at present.** The release workflow this page describes, `.github/workflows/release.yml`, was
+> removed when the product moved into this repository (#2311). Its runs end with the built product as workflow
+> artifacts, and the artifacts of a public repository can be downloaded by anyone. The page describes the process
+> as it was designed; it applies again once releases are wired up for this repository (#2315). Until then,
+> publishing a GitHub release here starts nothing.
+
 Publishing is not wired up yet. A release run ends with workflow artifacts, which are kept for one day. Publishing
 to the feeds and the CDN will be added by #30, #31 and the CDN deployment.
 

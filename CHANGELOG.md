@@ -43,6 +43,10 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
+  fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
+  (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
+  ([#2341](https://github.com/IgniteUI/ignite-ui/issues/2341))
 - igDialog: setting `mainElement` or `imageClass` after the dialog is created throws the error that says the
   option cannot change at runtime again. Since 17.2 it threw `TypeError: this._getLoacleValue is not a function`.
   ([#2322](https://github.com/IgniteUI/ignite-ui/issues/2322))
