@@ -5017,7 +5017,7 @@
 				}
 					break;
 				case "int": {
-					var intMinValue = -2147483647, intMaxValue = 2147483647;
+					var intMinValue = -2147483648, intMaxValue = 2147483647;
 					this._setMinMaxValues(intMinValue, intMaxValue);
 				}
 					break;
@@ -5037,12 +5037,12 @@
 				}
 					break;
 				case "sbyte": {
-					var sbyteMinValue = -127, sbyteMaxValue = 127;
+					var sbyteMinValue = -128, sbyteMaxValue = 127;
 					this._setMinMaxValues(sbyteMinValue, sbyteMaxValue);
 				}
 					break;
 				case "byte": {
-					var byteMinValue = 0, byteMaxValue = 256;
+					var byteMinValue = 0, byteMaxValue = 255;
 					this._setMinMaxValues(byteMinValue, byteMaxValue);
 				}
 					break;

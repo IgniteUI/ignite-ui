@@ -201,6 +201,10 @@ adds an entry under "Unreleased" in the same pull request.
   loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
   UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
   script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: the `sbyte` and `int` data modes take the smallest value of
+  their type, -128 and -2147483648, and the `byte` data mode ends at 255. A typed -128 or -2147483648 became -127 or
+  -2147483647, with a warning that it was below the minimum, and a `byte` editor took and submitted 256, which a byte
+  cannot hold. ([#2385](https://github.com/IgniteUI/ignite-ui/issues/2385))
 
 ### Security
 
