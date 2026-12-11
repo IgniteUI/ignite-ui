@@ -52,6 +52,16 @@ describe('igCheckboxEditor destroy', () => {
         expect(handlers(cb.element[0])).toEqual([]);
     });
 
+    // While it is read-only, the checkbox has a click handler on its value input (#2364), which is the
+    // <input> it was created on.
+    it('leaves no handlers on the <input> it was created on when it is destroyed while read-only', () => {
+        const cb = createCheckbox({ readOnly: true });
+
+        cb.call('destroy');
+
+        expect(handlers(cb.element[0])).toEqual([]);
+    });
+
     // #2321: until it was fixed, the mousemove handler of every editor and the keyup and keypress
     // handlers of the checkbox stayed on a div it was created on, and kept the destroyed editor alive.
     it('leaves no handlers on the div it was created on', async () => {

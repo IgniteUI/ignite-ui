@@ -1,10 +1,10 @@
 // igCheckboxEditor read-only and disabled: the user cannot change it, the page still can, and a
 // disabled one is not submitted.
 import { describe, expect, it } from 'vitest';
-import { click } from '#harness';
+import { click, fixture, trigger } from '#harness';
 import { createCheckbox, loadCheckboxEditor } from './checkbox-editor.js';
 
-await loadCheckboxEditor();
+const $ = await loadCheckboxEditor();
 
 describe('igCheckboxEditor read-only', () => {
     it('stays as it is when it is clicked', async () => {
@@ -103,9 +103,8 @@ describe('igCheckboxEditor read-only or disabled, with the keyboard', () => {
 });
 
 describe('igCheckboxEditor read-only, with a label', () => {
-    // Known bug CHECKBOX-READONLY-LABEL, #2364 (tests/README.md): the browser toggles the value input
-    // when its label is clicked, and a read-only checkbox does not put it back, so its form submits
-    // what the checkbox does not show.
+    // #2364: until it was fixed, the browser toggled the value input when its label was clicked, and a
+    // read-only checkbox did not put it back, so its form submitted what the checkbox did not show.
     it.each([
         { with: 'without a value option', options: {}, submitted: [['agree', 'false']] },
         { with: 'with a value option', options: { value: 'acceptedRules' }, submitted: [] },
@@ -115,6 +114,92 @@ describe('igCheckboxEditor read-only, with a label', () => {
 
         await click(label);
 
+        expect(cb.state()).toBe('unchecked');
+        expect(cb.formData()).toEqual(submitted);
+    });
+
+    // A <label> around the checkbox labels the value input in the box, whatever element the checkbox
+    // was created on, and the browser passes a click anywhere in the label on to it: on its text, and
+    // on the box too.
+    it.each(['input', 'div', 'span'])('stays as it is, and so does what it submits, when a label around it is clicked, on its text or on its box (on <%s>)', async (tag) => {
+        const label = $('<label></label>').appendTo($('<form></form>').appendTo(fixture()));
+        const cb = createCheckbox({ checked: true, readOnly: true, inputName: 'agree' }, { tag, parent: label });
+        const text = $('<span>I agree</span>').appendTo(label);
+
+        await click(text);
+        expect(cb.state()).toBe('checked');
+        expect(cb.formData()).toEqual([['agree', 'true']]);
+
+        await cb.click();
+        expect(cb.state()).toBe('checked');
+        expect(cb.formData()).toEqual([['agree', 'true']]);
+    });
+
+    it('stays as it is, and so does what it submits, when the label of its input is clicked after readOnly was set', async () => {
+        const cb = createCheckbox({ checked: true, value: 'acceptedRules', inputName: 'agree' }, { form: true });
+        const label = cb.addLabel('I agree');
+
+        cb.option('readOnly', true);
+        await click(label);
+
+        expect(cb.state()).toBe('checked');
+        expect(cb.formData()).toEqual([['agree', 'acceptedRules']]);
+    });
+
+    it('toggles, and so does what it submits, when the label of its input is clicked once readOnly is set back to false', async () => {
+        const cb = createCheckbox({ readOnly: true, value: 'acceptedRules', inputName: 'agree' }, { form: true });
+        const label = cb.addLabel('I agree');
+
+        cb.option('readOnly', false);
+        await click(label);
+
+        expect(cb.state()).toBe('checked');
+        expect(cb.formData()).toEqual([['agree', 'acceptedRules']]);
+    });
+
+    it('stays as it is, and so does what it submits, when the label of its input is clicked once disabled is set back to false and it is still read-only', async () => {
+        const cb = createCheckbox({ readOnly: true, disabled: true, inputName: 'agree' }, { form: true });
+        const label = cb.addLabel('I agree');
+
+        cb.option('disabled', false);
+        await click(label);
+
+        expect(cb.state()).toBe('unchecked');
+        expect(cb.formData()).toEqual([['agree', 'false']]);
+    });
+
+    it('fires no input or change event when the label of its input is clicked', async () => {
+        const cb = createCheckbox({ readOnly: true, inputName: 'agree' }, { form: true });
+        const label = cb.addLabel('I agree');
+        const fired = [];
+        for (const type of ['click', 'input', 'change']) {
+            cb.box().closest('form')[0].addEventListener(type, (event) => {
+                if (event.target === cb.valueInput()[0]) {
+                    fired.push(type);
+                }
+            });
+        }
+
+        await click(label);
+
+        // The browser passed the click on to the value input, and nothing reported a change.
+        expect(fired).toEqual(['click']);
+    });
+
+    // A script can click the input too, with jQuery's .trigger("click") or the DOM's click(), which is
+    // what this test is about, so it does not use real input. jQuery 3.4 and later run the handlers of
+    // .trigger("click") with a copy of the click they make the browser dispatch.
+    it.each([
+        { with: 'without a value option', options: {}, submitted: [['agree', 'false']] },
+        { with: 'with a value option', options: { value: 'acceptedRules' }, submitted: [] },
+    ])('stays as it is, and so does what it submits, when a script clicks its input, $with', ({ options, submitted }) => {
+        const cb = createCheckbox({ ...options, readOnly: true, inputName: 'agree' }, { form: true });
+
+        trigger(cb.element, 'click');
+        expect(cb.state()).toBe('unchecked');
+        expect(cb.formData()).toEqual(submitted);
+
+        cb.element[0].click();
         expect(cb.state()).toBe('unchecked');
         expect(cb.formData()).toEqual(submitted);
     });
