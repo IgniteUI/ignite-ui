@@ -1,9 +1,9 @@
 // $.ig.MashupDataSource with a remote source: it waits for the response before it merges the
-// sources and calls its callback.
+// sources and calls its callback, and reports a failed request through its callback.
 import { describe, expect, it, vi } from 'vitest';
 import { fakeRemote, http, HttpResponse, loadIgnite } from '#harness';
 import { odataProducts } from '../data.js';
-import { mashupBound, orders } from './mashup.js';
+import { collectUncaughtErrors, mashupBound, orders } from './mashup.js';
 
 const $ = await loadIgnite({ modules: ['infragistics.datasource'], theme: false });
 
@@ -68,5 +68,28 @@ describe('$.ig.MashupDataSource with a remote source', () => {
             { ProductID: 1, OrderedBy: 'John', NutritionRank: '10', ID: 1, Name: 'Milk', Price: '3.5' },
             { ProductID: 2, OrderedBy: 'Jason', NutritionRank: '5', ID: 2, Name: 'Vint Soda', Price: '20.9' },
         ]);
+    });
+
+    // Known bug MASHUP-REMOTE-ERROR, #2386 (tests/README.md): when the request of a source fails,
+    // the source calls the mashup's handler without the mashup as `this`, which throws a TypeError
+    // in jQuery's handler of the response, and the mashup's callback is never called. The errors
+    // are collected here, so that only this test fails, not the file.
+    it('calls back with the error, and throws nothing, when the request of a remote source fails', async () => {
+        const errors = collectUncaughtErrors();
+        const requests = [];
+        await fakeRemote(http.get('/api/odata/Products', ({ request }) => {
+            requests.push(request);
+            return new HttpResponse('Not found', { status: 404, statusText: 'Not Found' });
+        }));
+        const callback = vi.fn();
+        const mashup = new $.ig.MashupDataSource({ dataSource: [{ dataSource: orders() }, remoteProducts()], callback });
+
+        mashup.dataBind();
+        await expect.poll(() => callback.mock.calls.length + errors.length).toBeGreaterThan(0);
+
+        expect(requests).toHaveLength(1);
+        expect(errors.map(String)).toEqual([]);
+        expect(callback).toHaveBeenCalledOnce();
+        expect(callback.mock.calls[0].slice(0, 2)).toEqual([false, expect.stringContaining('404')]);
     });
 });

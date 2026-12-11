@@ -64,10 +64,13 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `MASHUP-REMOTE-ERROR` | When the request of a remote source of a `$.ig.MashupDataSource` fails, the mashup throws a TypeError from jQuery's handler of the response and never calls its callback, so the page is not told that binding failed (an exception in normal use) | `datasource/mashup/remote.spec.js` › *calls back with the error, and throws nothing, when the request of a remote source fails* | all | #2386 |
+| `MASHUP-FK-BY-POSITION` | `$.ig.MashupDataSource`'s `setCellValue`, `updateRow`, `insertRow` and `addRow` take the related record of a new foreign key from that key's position in the related source, not by its primary key, so the record and the transaction get another record's fields (wrong data) | `datasource/mashup/editing.spec.js` › *editing a foreign key whose related records are not in key order*: the eight tests *setCellValue (updateRow, insertRow, addRow) finds the related record of a key (of an array of keys) by its primary key* | all | #2388 |
+| `MASHUP-FK-ARRAY-STALE` | `$.ig.MashupDataSource`'s `setCellValue` with a shorter array of foreign keys keeps values of the old related records in the record (wrong data) | `datasource/mashup/editing.spec.js` › *setCellValue replaces the related values when the foreign key array gets shorter* | all | #2389 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the

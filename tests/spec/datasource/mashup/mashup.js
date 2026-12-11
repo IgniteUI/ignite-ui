@@ -5,6 +5,7 @@
 // as $.ig.DataSource instances) into one view. Once every source is bound, it merges their
 // records: by primary key when every source has one, through a foreign key when a source also
 // names one, and record by record otherwise.
+import { onTestFinished } from 'vitest';
 import { odataProducts } from '../data.js';
 
 /**
@@ -107,4 +108,28 @@ export function mashupBound(options) {
         });
         mashup.dataBind();
     });
+}
+
+/**
+ * Collects the errors thrown outside the test until it ends (an exception in an event handler, a
+ * rejected promise nobody handles) into the array it returns, so that a test can assert on them
+ * instead of Vitest reporting them as unhandled errors of the whole file.
+ */
+export function collectUncaughtErrors() {
+    const errors = [];
+    const onError = (event) => {
+        errors.push(event.error ?? event.message);
+        event.preventDefault();
+    };
+    const onRejection = (event) => {
+        errors.push(event.reason);
+        event.preventDefault();
+    };
+    window.addEventListener('error', onError);
+    window.addEventListener('unhandledrejection', onRejection);
+    onTestFinished(() => {
+        window.removeEventListener('error', onError);
+        window.removeEventListener('unhandledrejection', onRejection);
+    });
+    return errors;
 }
