@@ -4521,6 +4521,13 @@
 			this._super();
 			this._setNumericType();
 
+			// #2408: the decimal places not set come from the regional settings, and changeRegional
+			// takes them again
+			this._regionalDecimals = {
+				minDecimals: this.options.minDecimals === null,
+				maxDecimals: this.options.maxDecimals === null
+			};
+
 			// D.P. 8th Aug 2017 #793 Should not initialize with wrong decimal values.
 			this._validateDecimalSettings();
 			this._validateRegionalSettings();
@@ -4803,6 +4810,9 @@
 					this.options[ option ] = prevValue;
 					throw e;
 				}
+
+				// #2408: decimal places set here stay when the regional settings change; null takes theirs
+				this._regionalDecimals[ option ] = value === null;
 				if (this.options[ option ] !== prevValue) {
 					this._validateDecimalMinMax();
 					this._processInternalValueChanging(this.value());
@@ -6043,6 +6053,23 @@
 				$(".selector").%%WidgetName%%("changeRegional");
 			```
 			*/
+			var maxDecimals = this.options.maxDecimals;
+
+			// #2408: the decimal places that came from the regional settings follow them, and the value is
+			// rounded to them as it is when maxDecimals is set
+			if (this._regionalDecimals.minDecimals || this._regionalDecimals.maxDecimals) {
+				if (this._regionalDecimals.minDecimals) {
+					this.options.minDecimals = null;
+				}
+				if (this._regionalDecimals.maxDecimals) {
+					this.options.maxDecimals = null;
+				}
+				this._validateDecimalSettings();
+				if (this.options.maxDecimals !== maxDecimals &&
+					this.value() !== null && this.value() !== "") {
+					this._processInternalValueChanging(this.value());
+				}
+			}
 			if (this._focused) {
 				this._enterEditMode();
 			} else {

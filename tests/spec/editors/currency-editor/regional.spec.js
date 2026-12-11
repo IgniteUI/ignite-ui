@@ -137,13 +137,13 @@ describe('igCurrencyEditor regional option', () => {
         expect(editor.text()).toBe(`1,234.567 ${arabicSymbol}`);
     });
 
-    // Known bug NUMERIC-REGIONAL-RUNTIME-DECIMALS, #2408 (tests/README.md): the editor reads its decimal
-    // places from the regional settings only when it is created, so a regional set at runtime keeps the
-    // old ones. (Arabic, not Japanese, because the yen's 0 decimal places also hit #2401.)
+    // #2408: until it was fixed, the editor read its decimal places from the regional settings only when
+    // it was created, so a regional set at runtime kept the old ones. (Arabic, so that the test does not
+    // also depend on the yen's 0 decimal places, #2401; Japanese is the next test.)
     it.each([
         ['from Arabic to en-US', 'ar', 'en-US', 1234.567, 2, '$1,234.57', '99.999', 100],
         ['from en-US to Arabic', 'en-US', 'ar', 1234.5, 3, `1,234.500 ${arabicSymbol}`, '1234.567', 1234.567],
-    ])('takes the decimal places of regional settings set at runtime, %s (NUMERIC-REGIONAL-RUNTIME-DECIMALS)', async (_, from, to, value, decimals, text, typed, typedValue) => {
+    ])('takes the decimal places of regional settings set at runtime, %s', async (_, from, to, value, decimals, text, typed, typedValue) => {
         const editor = createEditor('igCurrencyEditor', { regional: from, value });
 
         editor.option('regional', to);
@@ -153,6 +153,101 @@ describe('igCurrencyEditor regional option', () => {
 
         await enterText(editor, typed);
         expect(editor.value()).toBe(typedValue);
+    });
+
+    // #2408: to Japanese, which has no decimal places (and needs #2401 as well), while the editor has
+    // focus, and back to en-US.
+    it('takes the decimal places of the Japanese regional settings set at runtime, also in edit mode, and those of en-US again', async () => {
+        const editor = createEditor('igCurrencyEditor', { value: 1234.56 });
+        await editor.focus();
+
+        editor.option('regional', 'ja');
+        expect(editor.option('maxDecimals')).toBe(0);
+        expect(editor.value()).toBe(1235);
+        expect(editor.text()).toBe('1235');
+        await editor.blur();
+        expect(editor.text()).toBe('¥1,235');
+
+        editor.option('regional', 'en-US');
+        expect(editor.option('minDecimals')).toBe(2);
+        expect(editor.option('maxDecimals')).toBe(2);
+        expect(editor.value()).toBe(1235);
+        expect(editor.text()).toBe('$1,235.00');
+    });
+
+    // #2408: decimal places it is given keep their value; the others follow the regional settings.
+    it.each([
+        ['maxDecimals', { maxDecimals: 4 }, 3, `1,234.500 ${arabicSymbol}`],
+        ['minDecimals and maxDecimals', { minDecimals: 1, maxDecimals: 4 }, 1, `1,234.5 ${arabicSymbol}`],
+    ])('keeps the %s it is created with when regional changes at runtime', (_, options, minDecimals, text) => {
+        const editor = createEditor('igCurrencyEditor', { ...options, value: 1234.5 });
+
+        editor.option('regional', 'ar');
+
+        expect(editor.option('minDecimals')).toBe(minDecimals);
+        expect(editor.option('maxDecimals')).toBe(4);
+        expect(editor.value()).toBe(1234.5);
+        expect(editor.text()).toBe(text);
+    });
+
+    // #2408: the same for decimal places set at runtime; null takes the regional settings' again.
+    it('keeps maxDecimals set at runtime when regional changes, and takes the regional settings\' again after it is set to null', () => {
+        const editor = createEditor('igCurrencyEditor');
+        editor.option('maxDecimals', 4);
+        editor.value(1234.5678);
+
+        editor.option('regional', 'ar');
+        expect(editor.option('minDecimals')).toBe(3);
+        expect(editor.option('maxDecimals')).toBe(4);
+        expect(editor.value()).toBe(1234.5678);
+
+        editor.option('maxDecimals', null);
+        editor.option('regional', 'en-US');
+        expect(editor.option('maxDecimals')).toBe(2);
+        expect(editor.value()).toBe(1234.57);
+        expect(editor.text()).toBe('$1,234.57');
+    });
+
+    // #2408: an editor without a value stays empty; minValue does not give it one.
+    it('stays empty when regional changes at runtime, also with minValue above 0', () => {
+        const editor = createEditor('igCurrencyEditor', { regional: 'ar', allowNullValue: true, minValue: 10 });
+        expect(editor.value()).toBeNull();
+
+        editor.option('regional', 'en-US');
+
+        expect(editor.option('maxDecimals')).toBe(2);
+        expect(editor.value()).toBeNull();
+        expect(editor.text()).toBe('');
+        expect(editor.message()).toBeNull();
+    });
+
+    // #2408: the value is rounded again only when the decimal places change, so regional settings with the
+    // same ones leave a value outside its list (which the value method takes) as it is.
+    it('keeps a value outside its list when regional settings with the same decimal places are set at runtime', () => {
+        const editor = createEditor('igCurrencyEditor', { listItems: [1, 2, 3], isLimitedToListValues: true, revertIfNotValid: false, value: 1 });
+        editor.value(5);
+
+        editor.option('regional', 'de');
+
+        expect(editor.value()).toBe(5);
+        expect(editor.text()).toBe('5,00 €');
+    });
+});
+
+// #2408: igNumericEditor and igPercentEditor take their decimal places from the regional settings in the
+// same way, from the numeric… and percent… settings (which the regional files set alike: 0 to 2 and 2).
+describe('igNumericEditor and igPercentEditor decimal places from the regional option', () => {
+    it.each([
+        ['igNumericEditor', { numericMinDecimals: 4, numericMaxDecimals: 4 }, 1.5, '1.5000'],
+        ['igPercentEditor', { percentMinDecimals: 4, percentMaxDecimals: 4 }, 0.015, '1.5000%'],
+    ])('%s takes the decimal places of regional settings set at runtime', (widget, regional, value, text) => {
+        const editor = createEditor(widget, { value });
+
+        editor.option('regional', regional);
+
+        expect(editor.option('minDecimals')).toBe(4);
+        expect(editor.option('maxDecimals')).toBe(4);
+        expect(editor.text()).toBe(text);
     });
 });
 
@@ -183,5 +278,19 @@ describe('igCurrencyEditor and the regional settings of the page', () => {
         await enterText(editor, '-99.6');
         expect(editor.value()).toBe(-100);
         expect(editor.text()).toBe('-¥100');
+    });
+
+    // #2408: an editor without regional settings of its own takes the decimal places of the page's when
+    // they change.
+    it('takes the decimal places of the regional settings the page sets at runtime', () => {
+        const editor = createEditor('igCurrencyEditor', { value: 1234.5 });
+
+        $.ig.util.changeGlobalRegional('ar');
+        expect(editor.option('maxDecimals')).toBe(3);
+        expect(editor.text()).toBe(`1,234.500 ${arabicSymbol}`);
+
+        $.ig.util.changeGlobalRegional('en-US');
+        expect(editor.option('maxDecimals')).toBe(2);
+        expect(editor.text()).toBe('$1,234.50');
     });
 });

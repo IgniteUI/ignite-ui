@@ -240,6 +240,11 @@ adds an entry under "Unreleased" in the same pull request.
   places, so it showed the value 1234.5 as ¥1,234.50 and kept it, where the Japanese settings give ¥1,235. A setting
   of 0 in regional settings given as an object now counts for igNumericEditor and igPercentEditor as well.
   ([#2401](https://github.com/IgniteUI/ignite-ui/issues/2401))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: the decimal places that come from the regional settings follow
+  them when the `regional` option, or the page's regional settings, change at runtime, and the value is rounded to
+  them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
+  en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
+  editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
 
 ### Security
 

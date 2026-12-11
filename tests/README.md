@@ -69,7 +69,6 @@ The tests that are red for a known product bug:
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
-| `NUMERIC-REGIONAL-RUNTIME-DECIMALS` | igNumericEditor (and the currency and percent editors): the decimal places are read from the regional settings only when the editor is created, so after `regional` (or the page's regional settings) changes at runtime it keeps them: a currency editor switched from Arabic to en-US holds 1234.567 and takes a typed 99.999 (wrong data) | `editors/currency-editor/regional.spec.js` › *takes the decimal places of regional settings set at runtime, from Arabic to en-US / from en-US to Arabic…* (2 rows) | all | #2408 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
