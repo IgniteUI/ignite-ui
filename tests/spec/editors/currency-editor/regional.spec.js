@@ -58,14 +58,29 @@ describe('igCurrencyEditor regional option', () => {
         expect(editor.text()).toBe('EUR 1.234,50');
     });
 
-    // Known bug CURRENCY-REGIONAL-ZERO-DECIMALS, #2401 (tests/README.md): a regional value of 0 counts as
-    // not set, so the editor takes the page's two decimal places over the Japanese settings' none.
-    it('shows yen without decimal places with regional "ja" on a page with other regional settings (CURRENCY-REGIONAL-ZERO-DECIMALS)', () => {
+    // #2401: until it was fixed, a regional value of 0 counted as not set, so the editor took the page's
+    // two decimal places over the Japanese settings' none.
+    it('shows yen without decimal places with regional "ja" on a page with other regional settings', () => {
         const editor = createEditor('igCurrencyEditor', { regional: 'ja', value: 1234.5 });
         expect(editor.call('currencySymbol')).toBe('¥');
 
         expect(editor.option('maxDecimals')).toBe(0);
         expect(editor.value()).toBe(1235);
+        expect(editor.text()).toBe('¥1,235');
+    });
+
+    // #2401: the same for a typed amount, and for regional settings given as an object.
+    it.each([
+        ['"ja"', 'ja'],
+        ['given as an object', { currencySymbol: '¥', currencyMinDecimals: 0, currencyMaxDecimals: 0 }],
+    ])('rounds a typed amount to whole yen with the regional settings %s', async (_, regional) => {
+        const editor = createEditor('igCurrencyEditor', { regional });
+
+        await enterText(editor, '1234.56');
+
+        expect(editor.option('minDecimals')).toBe(0);
+        expect(editor.value()).toBe(1235);
+        expect(editor.hiddenInput().val()).toBe('1235');
         expect(editor.text()).toBe('¥1,235');
     });
 

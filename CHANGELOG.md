@@ -235,6 +235,11 @@ adds an entry under "Unreleased" in the same pull request.
   to the `value` method, to the `value` option or as the initial value is kept within `minValue` and `maxValue`, as
   a number is. Text with a currency or percent symbol, group separators or a decimal comma went past them, so an
   editor with `maxValue: 100` held and submitted 5000. ([#2400](https://github.com/IgniteUI/ignite-ui/issues/2400))
+- igCurrencyEditor: regional settings that give the currency no decimal places, such as `regional: "ja"` (and ko,
+  id and ms), give the editor none on a page with other regional settings too. It took the page's two decimal
+  places, so it showed the value 1234.5 as ¥1,234.50 and kept it, where the Japanese settings give ¥1,235. A setting
+  of 0 in regional settings given as an object now counts for igNumericEditor and igPercentEditor as well.
+  ([#2401](https://github.com/IgniteUI/ignite-ui/issues/2401))
 
 ### Security
 
