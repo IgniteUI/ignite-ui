@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `COMBO-SELECT-MULTIPLE-JQ4` | igCombo: on a `<select multiple>` the combo does not turn multiple selection on with jQuery 4, which gives the attribute's value (`""`) for `.attr("multiple")` where earlier lines gave `"multiple"` (a regression; pull request #2310 fixes it) | `combo/selection-api.spec.js` › *turns multiple selection on* | 4 | #2304 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
