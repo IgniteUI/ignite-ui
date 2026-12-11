@@ -68,6 +68,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 | `DATASOURCE-SCHEMA-OPTIONS` | igDataSource: a schema given as options cannot be applied to a table given by its id or as HTML text, or to a function: `dataBind` throws `unknown data source type: htmlTableId` (`htmlTableString`, `function`), and so does an igGrid with columns bound to such a source when it is created | `datasource/schemas/binding.spec.js` › *$.ig.DataSource with a schema given as options* › *reads a table given as the id of an element, typed*, *reads a table given as HTML text, typed*, *reads the records a function returns, typed* | all | #2353 |
 | `DATASOURCE-XML-ERROR-MESSAGE` | igDataSource: the error of an XML schema that cannot read its data has only the cause, without the message that says the XML could not be read (a regression since 17.2) | `datasource/schemas/errors.spec.js` › *$.ig.DataSchema errors* › *throws when it cannot read the XML: …* (both cases) | all | #2354 |
 
@@ -294,3 +295,15 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **Aim the mouse at the widget, not at a part a layer may cover.** Playwright clicks and hovers an
+  element only when it gets the pointer at that point, and otherwise waits until the action times out
+  (5 s). Widgets that show a layer when the pointer arrives cover their own parts: igRating's hover votes
+  lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
+  (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
+  the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
+  Playwright's headless Chromium does not have, so the product takes the code paths it has for other
+  browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
+  so the old tests' waits after focusing an editor are not needed (`focusSettled` in
+  `spec/editors/editors.js` still waits if the product would use the timer). Chrome-only branches get
+  no coverage.
