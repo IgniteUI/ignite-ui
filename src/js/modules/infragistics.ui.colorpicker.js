@@ -209,6 +209,11 @@
 				break;
             }
         },
+        _destroy: function () {
+            // Removing the table removes its click handler too.
+            this._colorTable.remove();
+            this.element.removeClass(this.css.baseClass);
+        },
 		colorTable: function () {
 			/* Gets a reference to the div element of the color table
             ```

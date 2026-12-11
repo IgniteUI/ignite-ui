@@ -68,6 +68,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 | `MASHUP-REMOTE-ERROR` | When the request of a remote source of a `$.ig.MashupDataSource` fails, the mashup throws a TypeError from jQuery's handler of the response and never calls its callback, so the page is not told that binding failed (an exception in normal use) | `datasource/mashup/remote.spec.js` › *calls back with the error, and throws nothing, when the request of a remote source fails* | all | #2386 |
 | `MASHUP-FK-BY-POSITION` | `$.ig.MashupDataSource`'s `setCellValue`, `updateRow`, `insertRow` and `addRow` take the related record of a new foreign key from that key's position in the related source, not by its primary key, so the record and the transaction get another record's fields (wrong data) | `datasource/mashup/editing.spec.js` › *editing a foreign key whose related records are not in key order*: the eight tests *setCellValue (updateRow, insertRow, addRow) finds the related record of a key (of an array of keys) by its primary key* | all | #2388 |
 | `MASHUP-FK-ARRAY-STALE` | `$.ig.MashupDataSource`'s `setCellValue` with a shorter array of foreign keys keeps values of the old related records in the record (wrong data) | `datasource/mashup/editing.spec.js` › *setCellValue replaces the related values when the foreign key array gets shorter* | all | #2389 |
@@ -295,3 +296,15 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **Aim the mouse at the widget, not at a part a layer may cover.** Playwright clicks and hovers an
+  element only when it gets the pointer at that point, and otherwise waits until the action times out
+  (5 s). Widgets that show a layer when the pointer arrives cover their own parts: igRating's hover votes
+  lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
+  (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
+  the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
+  Playwright's headless Chromium does not have, so the product takes the code paths it has for other
+  browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
+  so the old tests' waits after focusing an editor are not needed (`focusSettled` in
+  `spec/editors/editors.js` still waits if the product would use the timer). Chrome-only branches get
+  no coverage.
