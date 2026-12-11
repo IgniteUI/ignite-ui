@@ -65,6 +65,7 @@ export const rightButton = ($zoombar) => part($zoombar, 'buttons_right');
 export const thumb = ($zoombar) => part($zoombar, 'scrollbar_thumb');
 export const leftFade = ($zoombar) => part($zoombar, 'mask_left');
 export const rightFade = ($zoombar) => part($zoombar, 'mask_right');
+export const leftHandle = ($zoombar) => container($zoombar).find('.ui-igzoombar-window-handle-left');
 export const rightHandle = ($zoombar) => container($zoombar).find('.ui-igzoombar-window-handle-right');
 
 /** The width of the area the window moves in: the zoombar less its two buttons. */

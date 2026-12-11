@@ -201,6 +201,11 @@ adds an entry under "Unreleased" in the same pull request.
   loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
   UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
   script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
+- igZoombar: with `zoomAction: "deferred"`, dropping the zoom window or one of its handles zooms the chart to that
+  window, with `zoomChanging` and `zoomChanged`. The window used to go back to where the drag started, the chart was
+  not zoomed, and the zoombar then ignored the next zoom of the chart. A click anywhere on the page also no longer
+  throws `Cannot read properties of undefined (reading 'left')` before the first drag, or puts the window and the
+  chart back where the last drag started. ([#2379](https://github.com/IgniteUI/ignite-ui/issues/2379))
 
 ### Security
 
