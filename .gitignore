@@ -100,6 +100,7 @@ bootstrap3 theme samples/Data-visualization/chart-types.html
 # Dependencies
 node_modules/
 bower_components/
+npm-shrinkwrap.json
 
 # Build and test output
 dist/
@@ -119,6 +120,8 @@ TestResult.xml
 **/[Pp]ackages/*
 !/packages/*
 !**/[Pp]ackages/build/
+# The files of the old Bower package of the open-source controls, tracked until the Grunt build goes.
+!/build/packages/*
 *.nuget.props
 *.nuget.targets
 project.lock.json

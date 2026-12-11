@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `LOCAL-ISO-OFFSET` | `$.ig.toLocalISOString` writes the offset from UTC one hour off in time zones whose offset is negative and not a whole number of hours (Newfoundland, -03:30), so igDataSource's `saveChanges` (without `enableUTCDates`) and the date editors' form values send dates one hour late there (wrong data) | `datasource/dates/transactions.spec.js` › *sends the dates to the server as local times with the offset from UTC of each date* | all, but only in such a time zone (America/St_Johns); green in UTC, where CI runs | #2341 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
