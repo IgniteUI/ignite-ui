@@ -93,22 +93,60 @@ describe('igPercentEditor drag and drop', () => {
         expect(editor.value()).toBe(value);
     });
 
-    // Known bug PERCENT-PASTE-DECIMAL-SEPARATOR, #2402 (tests/README.md): the field shows the dropped (or
-    // pasted) number with a dot whatever the decimal separator, and where the dot is the group separator,
-    // the editor then drops it: 12,5 in German becomes 125%.
+    // #2402: until it was fixed, the field showed the dropped (or pasted) number with a dot whatever the
+    // decimal separator, and where the dot is the group separator, the editor then dropped it: 12,5 in
+    // German became 125%.
     it.each([
         // options, dropped, text, value, display text
         [{ regional: 'de' }, '12,5', '12,5', 0.125, '12,50%'],
         [{ decimalSeparator: ',', groupSeparator: '.' }, '1.234,5', '1234,5', 12.345, '1.234,50%'],
         // Where the dot is no separator, only the text is wrong.
         [{ displayFactor: 1, decimalSeparator: 'x' }, '1264x89%', '1264x89', 1264.89, '1,264x89%'],
-    ])('with %j, shows dropped %j with its decimal separator and takes it (PERCENT-PASTE-DECIMAL-SEPARATOR)', async (options, dropped, text, value, displayText) => {
+    ])('with %j, shows dropped %j with its decimal separator and takes it', async (options, dropped, text, value, displayText) => {
         const editor = createEditor('igPercentEditor', options);
 
         await dropText(editor, dropped, 0, '');
         expect(editor.text()).toBe(text);
 
         await editor.blur();
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(displayText);
+    });
+
+    // #2402: the field gets the dropped number in the rest of the edit text's format too: the negative
+    // sign, scientificFormat's E-notation (the editor's own edit text on focus), and the decimal
+    // separator with the display factor 1. Until the fix, "1,25e1" was "12.5", and German took it as 125.
+    it.each([
+        // options, dropped, shown while dragged, text, value, display text
+        [{ regional: 'de' }, '-12,5', '', '-12,5', -0.125, '-12,50%'],
+        [{ negativeSign: '~' }, '~12.5', '', '~12.5', -0.125, '~12.50%'],
+        [{ regional: 'de', scientificFormat: 'e', value: 0 }, '12,5', '0e0', '1,25e1', 0.125, '1,25e1%'],
+        [{ regional: 'de', displayFactor: 1 }, '1.234,5', '', '1234,5', 1234.5, '1.234,50%'],
+    ])('with %j, shows dropped %j in the format of its edit text and takes it', async (options, dropped, shown, text, value, displayText) => {
+        const editor = createEditor('igPercentEditor', options);
+
+        await dropText(editor, dropped, 0, shown);
+        expect(editor.text()).toBe(text);
+
+        await editor.blur();
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(displayText);
+    });
+
+    // #2402: in the int data mode, the number of text whose group separators or percent symbol the
+    // editor removes stays text with a dot, which the field then needs with the decimal separator too:
+    // until the fix, "%12,5" and "1.234,5" became 125% and 12.345% in German.
+    it.each([
+        // dropped, value, display text
+        ['12,5', 0.12, '12%'],
+        ['%12,5', 0.12, '12%'],
+        ['1.234,5', 12.34, '1.234%'],
+    ])('in the int data mode with the German separators, takes dropped %j as the value %d', async (dropped, value, displayText) => {
+        const editor = createEditor('igPercentEditor', { regional: 'de', dataMode: 'int', spinDelta: 1 });
+
+        await dropText(editor, dropped, 0, '');
+        await editor.blur();
+
         expect(editor.value()).toBe(value);
         expect(editor.text()).toBe(displayText);
     });

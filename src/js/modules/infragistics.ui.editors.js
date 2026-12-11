@@ -6192,9 +6192,12 @@
 		},
 		_insert: function (newValue, previousValue, selection) { // Percent Editor
 			var newLength = newValue.length,
-				displayFactor = this._getOptionOrRegionalValue("displayFactor"), diff;
+				displayFactor = this._getOptionOrRegionalValue("displayFactor"), diff, fromText;
 			if (!isNaN(newValue = this._parseNumericValueByMode(newValue,
 				this._numericType, this.options.dataMode))) {
+
+				// newValue is a number in the units of the text
+				fromText = true;
 				if (!isNaN(this.options.maxValue) &&
 					newValue / displayFactor > this.options.maxValue) {
 					newValue = this.options.maxValue * displayFactor;
@@ -6219,6 +6222,7 @@
 				if (!this._validateValue(newValue / displayFactor) &&
 					this.options.revertIfNotValid) {
 					newValue = previousValue;
+					fromText = false;
 				}
 			} else if (this.options.revertIfNotValid) {
 				newValue = previousValue;
@@ -6226,7 +6230,11 @@
 				newValue = "";
 			}
 			if (this._editMode) {
-				this._editorInput.val(newValue);
+
+				// #2402: the number goes into the field in the format of the edit text, with the decimal
+				// separator (in German a dot groups digits); the text it goes back to is the field's own
+				this._editorInput.val(fromText && newValue !== "" ?
+					$.ui.igNumericEditor.prototype._getEditModeValue.call(this, newValue) : newValue);
 				if (selection !== undefined) {
 					// Move the caret, account for cuts from number parsing:
 					diff = newLength - newValue.toString().length;

@@ -226,6 +226,11 @@ adds an entry under "Unreleased" in the same pull request.
   separator and changed 1.01 into 101 when it was focused and left; a refused `scientificFormat` was shown in the
   value and made the editor throw every time it got the focus.
   ([#2387](https://github.com/IgniteUI/ignite-ui/issues/2387))
+- igPercentEditor: a number pasted or dropped into the editor, or put in by `insert` while it has focus, is shown
+  with the editor's decimal separator and negative sign, as the editor shows its value while it has focus (in
+  E-notation with `scientificFormat`), and taken as such. It was written into the field with a dot, so where the
+  dot is the group separator, as in the German regional settings, 12,5 pasted became 125 % (the value 1.25 instead
+  of 0.125). ([#2402](https://github.com/IgniteUI/ignite-ui/issues/2402))
 
 ### Security
 

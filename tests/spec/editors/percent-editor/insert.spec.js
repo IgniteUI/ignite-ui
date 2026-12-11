@@ -22,6 +22,38 @@ describe('igPercentEditor insert', () => {
         expect(editor.value()).toBe(3);
     });
 
+    // #2402: until it was fixed, the field got the inserted number with a dot, which the editor then
+    // took for the group separator: 12,5 became 125%.
+    it('puts a number inserted while it has focus into the field with its decimal separator, and takes it', async () => {
+        const editor = createEditor('igPercentEditor', { decimalSeparator: ',', groupSeparator: '.', value: 0.5 });
+        await editor.focus();
+        editor.setCaret(0, editor.text().length);
+
+        editor.call('insert', '12,5');
+        expect(editor.text()).toBe('12,5');
+
+        await editor.blur();
+        expect(editor.value()).toBe(0.125);
+        expect(editor.text()).toBe('12,50%');
+    });
+
+    // #2402: the text the field goes back to is its own and stays as it is: put through the format of
+    // the edit text as a number, "1,25e1" would become "NaN".
+    it('keeps the text of its field for a number not in the list inserted while it has focus, in E-notation with a decimal comma', async () => {
+        const editor = createEditor('igPercentEditor', {
+            decimalSeparator: ',', groupSeparator: '.', scientificFormat: 'e', listItems: [0.125, 0.5], isLimitedToListValues: true, value: 0.125,
+        });
+        await editor.focus();
+        expect(editor.text()).toBe('1,25e1');
+        editor.setCaret(0, editor.text().length);
+
+        editor.call('insert', '7');
+        expect(editor.text()).toBe('1,25e1');
+
+        await editor.blur();
+        expect(editor.value()).toBe(0.125);
+    });
+
     // #287: insert did nothing without focus when the editor had a value.
     it('takes the inserted text as the number shown while it does not have focus (#287)', () => {
         const editor = createEditor('igPercentEditor', { buttonType: 'spin', value: 3, maxValue: 3, spinWrapAround: true });
