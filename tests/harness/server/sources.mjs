@@ -31,6 +31,11 @@ const LOCALE_FILE_NAMES = {
     'infragistics.ui.grid.framework': 'infragistics.ui.grid',
 };
 
+// Modules whose structure style sheet is named otherwise than the module.
+const STYLE_FILE_NAMES = {
+    'infragistics.ui.layoutmanager': 'infragistics.ui.layout',
+};
+
 // AMD dependency names that are not files of the product.
 const VENDOR = {
     jquery: 'jquery',
@@ -186,7 +191,8 @@ function localeKey(key, locale) {
 
 /** The structure style sheet of a module: `infragistics.ui.grid.paging` uses `infragistics.ui.grid.css`. */
 function styleFor(key) {
-    const match = path.posix.basename(key).match(/^infragistics\.ui\.([a-z]+)/);
+    const base = path.posix.basename(key);
+    const match = (STYLE_FILE_NAMES[base] ?? base).match(/^infragistics\.ui\.([a-z]+)/);
     if (!match) {
         return null;
     }
