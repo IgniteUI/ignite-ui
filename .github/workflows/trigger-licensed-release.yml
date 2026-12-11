@@ -1,0 +1,55 @@
+# Tells IgniteUI/igniteui-actions that a release was published here (docs/release-process.md). The licensed and
+# trial packages are built, signed and published there, from this repository at the release's tag: the artifacts
+# of a public repository can be downloaded by anyone, so no workflow here may hold the product build.
+#
+# The tag of a release is its version, without a leading "v": 25.2.3, 25.2.0-beta.1. Run by hand to send a tag
+# again, for example after a failed run on the other side.
+name: trigger licensed release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag to send, for example 25.2.3
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.release.tag_name || inputs.release_tag }}
+
+jobs:
+  dispatch:
+    name: Dispatch to igniteui-actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+    steps:
+      # The tag goes into another repository's workflow, so only a version gets through.
+      - name: Check the tag
+        run: |
+          if ! [[ "$RELEASE_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]; then
+            echo "::error::\"$RELEASE_TAG\" is not a version such as 25.2.3 or 25.2.0-beta.1."
+            exit 1
+          fi
+      # A token of the organization's GitHub App that can reach igniteui-actions and nothing else.
+      - name: Get an app token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.IGNITEUI_GITHUB_APP_ID }}
+          private-key: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}
+          owner: IgniteUI
+          repositories: igniteui-actions
+      - name: Send the repository dispatch
+        run: >-
+          gh api repos/IgniteUI/igniteui-actions/dispatches
+          -f event_type=ignite-ui-public-release-created
+          -f "client_payload[release_tag]=$RELEASE_TAG"
+          -f "client_payload[public_repo]=$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
