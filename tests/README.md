@@ -64,10 +64,12 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `EDITOR-DIV-HANDLER-LEAK` | igEditors: `destroy` of an editor created on a `<div>` leaves its `mousemove` handler on the div, which keeps the destroyed editor in memory and firing its `mousemove` event (a memory leak) | `editors/base-editor/destroy.spec.js` › *leaves no handlers on the div it was created on* | all | #2321 |
+| `POPOVER-RESIZE-LEAK` | igPopover, and igNotifier with it: `destroy` leaves the `resize` handler on `window`, which keeps every destroyed popover and notifier in memory (a memory leak) | `notifier/destroy.spec.js` › *removes its window resize handler* | all | #2308 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -292,3 +294,9 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
+  Playwright's headless Chromium does not have, so the product takes the code paths it has for other
+  browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
+  so the old tests' waits after focusing an editor are not needed (`focusSettled` in
+  `spec/editors/editors.js` still waits if the product would use the timer). Chrome-only branches get
+  no coverage.
