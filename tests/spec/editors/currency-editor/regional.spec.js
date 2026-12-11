@@ -7,10 +7,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { createEditor, loadEditors } from '../editors.js';
 import { enterText, retype } from '../numeric-editor/numeric-editor.js';
 
-// The German locale strings, and the German and Japanese regional settings. Each regional file makes
-// itself the page's regional settings when it loads; en-US is set back.
-const $ = await loadEditors({ modules: ['modules/i18n/infragistics.ui.editors-de'], regional: ['de', 'ja'] });
+// The German locale strings, and the German, Japanese and Arabic regional settings (Arabic gives the
+// currency three decimal places). Each regional file makes itself the page's regional settings when it
+// loads; en-US is set back.
+const $ = await loadEditors({ modules: ['modules/i18n/infragistics.ui.editors-de'], regional: ['de', 'ja', 'ar'] });
 $.ig.util.changeGlobalRegional('en-US');
+const arabicSymbol = $.ig.regional.ar.currencySymbol;
 
 describe('igCurrencyEditor regional option', () => {
     it('follows the language and the regional settings set at runtime', async () => {
@@ -80,6 +82,32 @@ describe('igCurrencyEditor regional option', () => {
         expect(editor.value()).toBe(1234.5);
         expect(editor.hiddenInput().val()).toBe('1234.5');
         expect(editor.text()).toBe('1.234,50 €');
+    });
+
+    it('takes three decimal places from the Arabic regional settings on creation', () => {
+        const editor = createEditor('igCurrencyEditor', { regional: 'ar', value: 1234.5671 });
+
+        expect(editor.option('maxDecimals')).toBe(3);
+        expect(editor.value()).toBe(1234.567);
+        expect(editor.text()).toBe(`1,234.567 ${arabicSymbol}`);
+    });
+
+    // Known bug NUMERIC-REGIONAL-RUNTIME-DECIMALS, #2408 (tests/README.md): the editor reads its decimal
+    // places from the regional settings only when it is created, so a regional set at runtime keeps the
+    // old ones. (Arabic, not Japanese, because the yen's 0 decimal places also hit #2401.)
+    it.each([
+        ['from Arabic to en-US', 'ar', 'en-US', 1234.567, 2, '$1,234.57', '99.999', 100],
+        ['from en-US to Arabic', 'en-US', 'ar', 1234.5, 3, `1,234.500 ${arabicSymbol}`, '1234.567', 1234.567],
+    ])('takes the decimal places of regional settings set at runtime, %s (NUMERIC-REGIONAL-RUNTIME-DECIMALS)', async (_, from, to, value, decimals, text, typed, typedValue) => {
+        const editor = createEditor('igCurrencyEditor', { regional: from, value });
+
+        editor.option('regional', to);
+        expect(editor.option('minDecimals')).toBe(decimals);
+        expect(editor.option('maxDecimals')).toBe(decimals);
+        expect(editor.text()).toBe(text);
+
+        await enterText(editor, typed);
+        expect(editor.value()).toBe(typedValue);
     });
 });
 
