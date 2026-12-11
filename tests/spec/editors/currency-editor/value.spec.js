@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { fixture } from '#harness';
 import { createEditor, loadEditors } from '../editors.js';
-import { enterText, retype } from '../numeric-editor/numeric-editor.js';
+import { enterText, MESSAGES, retype } from '../numeric-editor/numeric-editor.js';
 
 const $ = await loadEditors();
 
@@ -142,13 +142,13 @@ describe('igCurrencyEditor minValue and maxValue', () => {
         expect(editor.value()).toBe(10);
     });
 
-    // Known bug NUMERIC-TEXT-VALUE-LIMITS, #2400 (tests/README.md): the value method compares the text it
-    // is given, not its number, with minValue and maxValue. Text that is not a plain number (with the
-    // symbol, group separators or a decimal comma) never compares, so its number goes past them.
+    // #2400: until it was fixed, the value method compared the text it was given, not its number, with
+    // minValue and maxValue. Text that is not a plain number (with the symbol, group separators or a
+    // decimal comma) never compared, so its number went past them.
     it.each([
         ['above maxValue', { maxValue: 100 }, '$5,000.00', 100],
         ['below minValue', { minValue: 10 }, '$5.00', 10],
-    ])('keeps text with the symbol %s given to the value method within the limit (NUMERIC-TEXT-VALUE-LIMITS)', (_, options, text, limit) => {
+    ])('keeps text with the symbol %s given to the value method within the limit', (_, options, text, limit) => {
         const editor = createEditor('igCurrencyEditor', options);
 
         editor.value(text);
@@ -157,11 +157,48 @@ describe('igCurrencyEditor minValue and maxValue', () => {
         expect(editor.hiddenInput().val()).toBe(String(limit));
     });
 
-    // Known bug NUMERIC-TEXT-VALUE-LIMITS, #2400 (tests/README.md): the same for the initial value.
-    it('keeps an initial value given as text with the symbol within maxValue (NUMERIC-TEXT-VALUE-LIMITS)', () => {
+    // #2400: until it was fixed, the same for the initial value.
+    it('keeps an initial value given as text with the symbol within maxValue', () => {
         const editor = createEditor('igCurrencyEditor', { maxValue: 100, value: '$5,000.00' });
 
         expect(editor.value()).toBe(100);
         expect(editor.hiddenInput().val()).toBe('100');
+    });
+
+    // #2400: the same for the value option, with the warning a number above maxValue gives.
+    it('keeps text with the symbol set as the value option within maxValue, and says so', () => {
+        const editor = createEditor('igCurrencyEditor', { maxValue: 100 });
+
+        editor.option('value', '$5,000.00');
+
+        expect(editor.value()).toBe(100);
+        expect(editor.text()).toBe('$100.00');
+        expect(editor.message()).toBe(MESSAGES.maxExceededSet(100));
+    });
+
+    // #2400: text with "." between groups and a decimal comma, its own separators, also "1.234", which as
+    // a JavaScript number would be 1.234 but which the editor reads as 1234.
+    it.each([
+        ['5.000,5', { maxValue: 100 }, 100],
+        ['1.234', { maxValue: 100 }, 100],
+        ['0,5', { minValue: 10 }, 10],
+    ])('keeps the text %j given to the value method within %j, with "." between groups and a decimal comma', (text, limits, limit) => {
+        const editor = createEditor('igCurrencyEditor', { groupSeparator: '.', decimalSeparator: ',', ...limits });
+
+        editor.value(text);
+
+        expect(editor.value()).toBe(limit);
+        expect(editor.hiddenInput().val()).toBe(String(limit));
+    });
+
+    // #2400: the same for the initial value.
+    it.each([
+        ['$5.00', { minValue: 10 }, 10],
+        ['1.234', { groupSeparator: '.', decimalSeparator: ',', maxValue: 100 }, 100],
+    ])('keeps the initial value %j within the limit, with %j', (value, options, limit) => {
+        const editor = createEditor('igCurrencyEditor', { ...options, value });
+
+        expect(editor.value()).toBe(limit);
+        expect(editor.hiddenInput().val()).toBe(String(limit));
     });
 });

@@ -231,6 +231,10 @@ adds an entry under "Unreleased" in the same pull request.
   `value(null)` or, with `isLimitedToListValues`, a number that is not in the list, it read its last value without
   the decimal point, so 1234.5 became 12345 and 0.125 in an igPercentEditor became 125.
   ([#2399](https://github.com/IgniteUI/ignite-ui/issues/2399))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: a value given as text, such as `"$5,000.00"` or `"1.234,5"`,
+  to the `value` method, to the `value` option or as the initial value is kept within `minValue` and `maxValue`, as
+  a number is. Text with a currency or percent symbol, group separators or a decimal comma went past them, so an
+  editor with `maxValue: 100` held and submitted 5000. ([#2400](https://github.com/IgniteUI/ignite-ui/issues/2400))
 
 ### Security
 

@@ -4705,13 +4705,19 @@
 			}
 		},
 		_getValueBetweenMinMax: function(value) {
+			var number;
 
 			// N.A. 7 November 2018, Bug #1834, Initial value that is null, should not be overwritten by the min/max values.
 			if (!(this.options.allowNullValue && value === this.options.nullValue)) {
+
+				// #2400: text ("$5,000.00", "1.234,5") is compared as the number the editor reads from it
+				number = typeof value === "string" ? this._parseNumericValueByMode(value,
+					this._numericType, this.options.dataMode) : value;
+
 				// D.P. 6th Mar 2017 #777 'minValue/maxValue options are not respected at initialization'
-				if (!isNaN(this.options.minValue) && this.options.minValue > value) {
+				if (!isNaN(this.options.minValue) && this.options.minValue > number) {
 					value = this.options.minValue;
-				} else if (!isNaN(this.options.maxValue) && this.options.maxValue < value) {
+				} else if (!isNaN(this.options.maxValue) && this.options.maxValue < number) {
 					value = this.options.maxValue;
 				}
 			}
@@ -5887,10 +5893,14 @@
 				this._clearEditorNotifier();
 				if (newValue !== null && !isNaN(this._parseNumericValueByMode(newValue,
 					this._numericType, this.options.dataMode))) {
-					if (newValue !== "" && !isNaN(newValue)) {
+					if (newValue !== "") {
+
+						// #2400: text ("$5,000.00", "1.234,5") is compared as the number the editor reads from it
+						var number = typeof newValue === "string" ? this._parseNumericValueByMode(newValue,
+							this._numericType, this.options.dataMode) : newValue;
 
 						// I.G. 29/11/2016 #539 'If min/max value is set to 0 and the entered value is invalid, the editor's value is not reverted'
-						if (!isNaN((this.options.maxValue)) && newValue > this.options.maxValue) {
+						if (!isNaN((this.options.maxValue)) && number > this.options.maxValue) {
 							newValue = this.options.maxValue;
 
 							// Raise Warning level 2
@@ -5901,7 +5911,7 @@
 								});
 
 							// I.G. 29/11/2016 #539 'If min/max value is set to 0 and the entered value is invalid, the editor's value is not reverted'
-						} else if (!isNaN((this.options.minValue)) && newValue < this.options.minValue) {
+						} else if (!isNaN((this.options.minValue)) && number < this.options.minValue) {
 							newValue = this.options.minValue;
 
 							// Raise Warning level 2
