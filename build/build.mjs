@@ -5,10 +5,9 @@
 //
 // An empty or malformed --version fails the build instead of falling back to package.json.
 //
-// Assembles `dist/` from three sources:
-//   1. the open-source controls       node_modules/ignite-ui/src
-//   2. the licensed modules           Source/ClientUI
-//   3. the data visualization modules node_modules/@infragistics/ignite-ui-xplatform
+// Assembles `dist/` from two sources:
+//   1. the controls of this repository  src
+//   2. the data visualization modules   node_modules/@infragistics/ignite-ui-xplatform
 //
 // and produces:
 //   dist/RELEASE/debug   unminified files
@@ -24,13 +23,13 @@ import CleanCSS from 'clean-css';
 import { minify } from 'terser';
 import { createBundleConfig } from './bundles.mjs';
 import { copyFile, expand, readText, writeText } from './fs-utils.mjs';
+import { OPEN_SOURCE } from './open-source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
 
-const OSS = './node_modules/ignite-ui/src/';
+const SRC = './src/';
 const XPLAT = './node_modules/@infragistics/ignite-ui-xplatform/';
-const LICENSED = './Source/ClientUI/';
 const DEBUG = './dist/RELEASE/debug/';
 const PACKAGE_FILES = './build/package/';
 
@@ -205,8 +204,7 @@ function step(title, count, unit = 'files') {
 async function build() {
     const started = Date.now();
     version = resolveVersion();
-    requireSource(OSS, 'Run `npm install` in packages/igniteui.');
-    requireSource(XPLAT, 'Run `npm install` in packages/igniteui; the package comes from the private feed.');
+    requireSource(XPLAT, 'Run `npm ci`; the package comes from the private feed.');
     console.log(`Building Ignite UI for jQuery ${version}\n`);
 
     // 1. Start clean, then lay down the files each published package carries.
@@ -219,11 +217,14 @@ async function build() {
     }
 
     // 2. Unminified sources into dist/RELEASE/debug.
-    //    The data visualization modules are everything in the xplatform package that the
-    //    open-source repository does not provide itself.
-    const ossModules = new Set(expand('js/modules/**/*.js', { cwd: OSS }));
+    //    The data visualization modules are everything in the xplatform package that is not one
+    //    of the open-source modules. That leaves in the localization files of the grids, the
+    //    pivot controls, the scheduler and the barcode, which `src/` has too: the minified
+    //    outputs and the combined files get the ones of `src/`, and the debug folder ends up
+    //    with the package's, as it always has.
+    const openSource = new Set(expand(OPEN_SOURCE, { cwd: SRC }));
     const dvFiles = expand('js/modules/**/*.js', { cwd: XPLAT })
-        .filter((file) => !ossModules.has(file))
+        .filter((file) => !openSource.has(file))
         .concat('js/extensions/infragistics.ui.datachart.knockout-extensions.js');
     const copyDvDebug = () => copy({ cwd: `${XPLAT}Debug/`, src: dvFiles, dest: DEBUG, process: stamp });
 
@@ -231,18 +232,18 @@ async function build() {
     // The combined bundles are built from the package's regular modules, so these replace the
     // debug ones for now; step 5 puts the debug modules back.
     step('Data visualization modules', copy({ cwd: XPLAT, src: dvFiles, dest: DEBUG, process: stamp }));
-    step('Licensed modules', copy({ cwd: LICENSED, src: ['js/**/*.js', '!js/modules/licensing.js'], dest: DEBUG, process: stamp }));
-    step('Open-source modules', copy({ cwd: OSS, src: 'js/**/*.js', dest: DEBUG, process: stamp }));
+    // The licensing module goes only into the trial files, where the bundles add it.
+    step('Modules of this repository', copy({ cwd: SRC, src: ['js/**/*.js', '!js/modules/licensing.js'], dest: DEBUG, process: stamp }));
 
     // 3. Style sheets and images. Release builds leave out the licensing style sheet and the trial
     //    watermark; the Japanese trial build uses the Japanese watermark under the common name.
     const releaseCss = ['css/**', '!css/structure/images/trial*.png', '!css/structure/modules/licensing.css'];
-    copy({ cwd: OSS, src: releaseCss, dest: './dist/RELEASE/en' });
-    copy({ cwd: OSS, src: releaseCss, dest: './dist/RELEASE/ja' });
-    copy({ cwd: OSS, src: ['css/**', '!css/structure/images/trial_JP.png'], dest: './dist/TRIAL/en' });
-    copy({ cwd: OSS, src: ['css/**', '!css/structure/images/trial*.png'], dest: './dist/TRIAL/ja' });
-    copyFile(`${OSS}css/structure/images/trial_JP.png`, './dist/TRIAL/ja/css/structure/images/trial.png');
-    step('Style sheets and images', copy({ cwd: OSS, src: releaseCss, dest: DEBUG }));
+    copy({ cwd: SRC, src: releaseCss, dest: './dist/RELEASE/en' });
+    copy({ cwd: SRC, src: releaseCss, dest: './dist/RELEASE/ja' });
+    copy({ cwd: SRC, src: ['css/**', '!css/structure/images/trial_JP.png'], dest: './dist/TRIAL/en' });
+    copy({ cwd: SRC, src: ['css/**', '!css/structure/images/trial*.png'], dest: './dist/TRIAL/ja' });
+    copyFile(`${SRC}css/structure/images/trial_JP.png`, './dist/TRIAL/ja/css/structure/images/trial.png');
+    step('Style sheets and images', copy({ cwd: SRC, src: releaseCss, dest: DEBUG }));
 
     // 4. The scripts for each language, with the loader's default locale set.
     for (const [dest, locale] of [['./dist/RELEASE/en/js', 'en'], ['./dist/RELEASE/ja/js', 'ja'],

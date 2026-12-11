@@ -3,7 +3,7 @@
 // The product scripts are classic scripts (AMD wrappers that fall back to globals, some relying on
 // non-strict code), so they must not go through Vite's module transforms. This plugin serves them,
 // their style sheets and images, and the jQuery builds byte for byte from disk at their real paths,
-// for example `/Source/ClientUI/js/modules/infragistics.ui.grid.paging.js`. Keeping the real paths
+// for example `/src/js/modules/infragistics.ui.grid.paging.js`. Keeping the real paths
 // lets V8 coverage map what ran back to the files.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +31,7 @@ const CONTENT_TYPES = {
     '.eot': 'application/vnd.ms-fontobject',
 };
 
-/** URL prefixes served from disk as they are: the three sources, the jQuery builds and the libraries. */
+/** URL prefixes served from disk as they are: the sources, the jQuery builds and the libraries. */
 export const RAW_PREFIXES = [...new Set([
     ...SOURCES.map(({ dir }) => `/${dir}/`),
     ...Object.values(JQUERY_LINES).flatMap((line) => Object.values(line).map((file) => `/${path.posix.dirname(file)}/`)),

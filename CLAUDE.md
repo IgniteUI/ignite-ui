@@ -5,11 +5,20 @@ the repo is and how it is laid out.
 
 ## State of the repo
 
-This monorepo was assembled from several Azure DevOps repositories on 2026-11-17. The code is here, but
-**most builds are not wired to the new layout yet**. Concretely:
+This repository holds all of Ignite UI for jQuery. Until 2026-12-11 it held only the open-source controls; that
+day the rest of the product (the commercial controls, the wrappers, the apps and the samples) was merged in from
+a private repository, with its history (#2311). **Not everything is wired to the layout yet**; #2315 tracks what
+is left. Concretely:
 
-- `packages/igniteui` builds: `npm ci && npm run build` (see its README), lints with ESLint:
-  `npm run lint`, and runs its tests, Vitest specs in headless Chromium, with `npm test`.
+- The product builds at the root: the controls are in `src`, the build scripts in `build` and the tests in
+  `tests`. `npm ci && npm run build` builds it, `npm run lint` lints it with ESLint, and `npm test` runs its
+  tests, Vitest specs in headless Chromium. `npm ci` needs the private feed (see *Private feed*).
+  `packages/igniteui` holds only a README and a `.gitignore` that are still to be merged into the root ones.
+- The old tooling of the open-source controls is still in the tree and no longer installs: `Gruntfile.js`,
+  `karma.conf.js`, `bower.json`, `.travis.yml`, `.jshintrc`, `build/config`, `build/Reporter*.js` and the QUnit
+  tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes
+  when nothing needs it. Do not extend any of it.
+- `samples/host` and its workflow still expect the layout of the private repository and do not build yet.
 - `apps/samples-browser`, `apps/script-combiner` and `apps/theme-exporter` are ASP.NET Core apps on .NET 10 (see
   their READMEs), sharing the ig-chrome library in `apps/shared`. The script combiner fetches the product versions
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
@@ -21,7 +30,7 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
   samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
   `samples/host`) need the same, and load every sample in headless Chromium.
-- GitHub workflows: `igniteui-ci.yml` lints, builds and tests `packages/igniteui`. `mvc-ci.yml` builds, tests
+- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
   release (`docs/release-process.md`) when a GitHub release is published, and checks itself on pull requests that
@@ -36,7 +45,7 @@ This monorepo was assembled from several Azure DevOps repositories on 2026-11-17
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) updates the npm
-  dependencies of `packages/igniteui` and of the build scripts in `packages/mvc`, the NuGet dependencies of
+  dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet dependencies of
   the ASP.NET Core wrapper and of the MVC 5 tests, and the workflows' actions. Its pull requests get no
   Actions secrets, so the workflows that need the private feed fail on them or, like `release.yml`, skip
   them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
@@ -53,9 +62,10 @@ same pull request.
 1. **Never commit credentials.** No passwords, API keys, tokens or connection strings with passwords,
    in code, config, comments or commit messages. Old ones were redacted from history and show up as
    `***REMOVED***`; do not restore them. Use repository secrets and environment variables.
-2. **Keep the open-source boundary.** Open-source controls live in the public IgniteUI/ignite-ui repo.
-   Do not copy licensed code from this repo into it, and do not vendor its sources into this repo. A
-   fix to an open-source control is a pull request there.
+2. **Keep the license boundary.** `LICENSE` puts the open-source controls under Apache-2.0 and everything
+   else under the commercial license. `build/open-source.mjs` lists the open-source files of `src`; a file
+   is open source only when that list names it. Do not add to the list, and do not move code from a
+   commercial module into an open-source one, unless the issue says so.
 3. **Do not break consumers.** The shipped bundles are used directly through script tags. Do not rename
    or move files in the distribution, change public widget APIs, options or events, or change global
    names, unless the issue explicitly says so.
@@ -71,19 +81,19 @@ same pull request.
 8. **Stay inside the issue.** One issue per pull request. If you find something else that needs fixing,
    open or suggest a separate issue rather than widening the change.
 9. **Every bug fix and new feature gets a changelog entry.** A change that fixes a bug or adds a feature
-   in the JavaScript source (`packages/igniteui/Source`, including a bump of the pinned open-source
-   commit or the xplatform package that brings one) or in the MVC and ASP.NET Core wrappers
+   in the JavaScript source (`src`, including a bump of the xplatform package that brings one) or in
+   the MVC and ASP.NET Core wrappers
    (`packages/mvc`) always adds an entry under `Unreleased` in the root `CHANGELOG.md`, in the same
    pull request. See *Changelog* under Conventions.
 
 ## Things worth knowing
 
-- **Three-source product build.** `packages/igniteui/build/build.mjs` assembles the distribution from the
-  open-source controls (the `ignite-ui` dependency, pinned to a commit of the public repository), the
-  licensed modules in `packages/igniteui/Source/ClientUI`, and the data visualization modules in the npm
-  package `@infragistics/ignite-ui-xplatform` (private feed). When a file exists in both the open-source
-  source and the xplatform package, the open-source one wins. The bundle definitions in
-  `build/bundles.mjs` are order-sensitive.
+- **Two-source product build.** `build/build.mjs` assembles the distribution from the controls in `src`,
+  open-source and commercial, and the data visualization modules in the npm package
+  `@infragistics/ignite-ui-xplatform` (private feed). When a module exists in both, the one in `src` wins.
+  One exception is kept from the old build, so that the output does not change: in `dist/RELEASE/debug` the
+  localization files of the commercial controls are the xplatform package's (see the comment in
+  `build.mjs`). The bundle definitions in `build/bundles.mjs` are order-sensitive.
 - **Checking a build change.** The output for a released version can be compared with the published
   package: `npm run build -- --version <version>` and diff `dist/RELEASE` against
   `@infragistics/ignite-ui-full@<version>`. The file lists must match; unminified files must match
@@ -96,12 +106,12 @@ same pull request.
   `en` and `ja`, plus `dist/RELEASE/debug` with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
   release builds exclude them.
 - **Version stamping.** Source files carry `<build_number>` and `<year>` placeholders that the build
-  replaces. Keep the placeholders in source. The version in `packages/igniteui/package.json` is a
+  replaces. Keep the placeholders in source. The version in the root `package.json` is a
   placeholder too (`0.0.1`); release builds pass the real one with `--version`.
 - **Widgets are jQuery UI widgets.** Controls are defined with `$.widget(...)` inside AMD-style
   `define([...])` wrappers and use jQuery UI's widget factory, key codes and some interactions
   (draggable, droppable, resizable).
-- **Localization** lives in `Source/ClientUI/js/modules/i18n` (one file per control and language).
+- **Localization** lives in `src/js/modules/i18n` (one file per control and language).
 - **Dev samples.** Pages live in `samples/<control>/` or `samples/<control>/<feature>/`, named in lower case with
   hyphens; the navigation builds itself from the names. A page loads the product from `/ig/js/…` and `/ig/css/…` and
   jQuery, jQuery UI and jsRender from `/lib/…`, the URLs `samples/host` serves; any other library from a CDN over HTTPS
@@ -111,23 +121,23 @@ same pull request.
   sample that throws in the browser; a sample that cannot be fixed with reasonable effort is removed, not kept broken. A
   product defect a sample shows goes into `BrowserTests.KnownProductBugs` (and is logged if it is a regression). A
   wrapper sample is a controller action with `[Sample]` and its view in `samples/host/DevSamples`.
-- **Tests.** `packages/igniteui` uses Vitest in browser mode (Playwright, Chromium) against the sources,
+- **Tests.** The product uses Vitest in browser mode (Playwright, Chromium) against the sources,
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
   the jQuery line; the libraries the product works with (jsRender, Knockout) and the Knockout mapping
-  plugin some pages build their view models with are dev dependencies the harness loads. Specs are in `Tests/spec`, helpers in `Tests/harness` (imported as `#harness`), and
-  `Tests/README.md` has the conventions, the pitfalls found so far and the guide for porting QUnit tests
+  plugin some pages build their view models with are dev dependencies the harness loads. Specs are in `tests/spec`, helpers in `tests/harness` (imported as `#harness`), and
+  `tests/README.md` has the conventions, the pitfalls found so far and the guide for porting QUnit tests
   (every old test case must have a new test that checks it, or a written reason why it was dropped, while
   the assertion count need not match). Never change product code to make a test pass. Only a critical product
   defect, a regression (behaviour that used to work, for example on jQuery 3 but not on jQuery 4)
   or a memory leak (handlers, elements or timers a widget leaves behind when it is destroyed)
   gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is
-  logged as a Bug issue under #35 and listed in the *Known product bugs* table of `Tests/README.md`;
+  logged as a Bug issue and listed in the *Known product bugs* table of `tests/README.md`;
   regressions and leaks are always logged, however small. Bugs customers have not reported are fixed sparingly,
   to limit regressions: any other defect is not logged and gets no failing test; the pull request
-  lists it instead. CI measures coverage of `Source/ClientUI` on the jQuery 3 line and posts it on every pull
+  lists it instead. CI measures coverage of `src/js` on the jQuery 3 line and posts it on every pull
   request. The `Coverage` job fails a pull request whose coverage (lines, statements, functions or branches)
   falls more than 0.01 percentage points below that of the master commit it merges into: code a pull request
-  adds or changes in `Source/ClientUI` needs tests that keep coverage up. Do not add fixed thresholds, and do
+  adds or changes in `src/js` needs tests that keep coverage up. Do not add fixed thresholds, and do
   not raise the tolerance to get a change through.
   In `packages/mvc`, the ASP.NET Core wrapper has xUnit tests (#18):
   `dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests` (net10.0, no
@@ -178,9 +188,10 @@ same pull request.
 - Pull requests may be squash-merged, which keeps only the title as the commit message. Put the closing
   keywords (`Closes #12`, one per issue) in the pull request description, not only in commit messages.
   A pull request that does part of an issue says `Part of #10` instead.
-- JavaScript in `packages/igniteui` passes `npm run lint` (`eslint.config.mjs`). The shipped sources in
-  `Source/` are ES5 and follow the jQuery style; the build scripts, specs and harness are ES modules
-  with 4 spaces and single quotes. Indentation of the sources is not checked: match the file you are
+- The commercial modules in `src`, the build scripts, the specs and the harness pass `npm run lint`
+  (`eslint.config.mjs`). The open-source modules were checked with JSHint and JSCS and are not linted with
+  ESLint yet (#2315). The shipped sources in `src` are ES5 and follow the jQuery style; the build scripts,
+  specs and harness are ES modules with 4 spaces and single quotes. Indentation of the sources is not checked: match the file you are
   editing. Do not switch a rule off to get a change through; an `eslint-disable` comment says why.
 - `.editorconfig` records the indentation each area already uses and leaves mixed areas unset. Do not
   reformat code to match it.

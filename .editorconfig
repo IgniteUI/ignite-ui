@@ -24,28 +24,27 @@ indent_size = 2
 indent_style = space
 indent_size = 2
 
-# packages/igniteui: the controls use tabs, as the jQuery style in eslint.config.mjs expects.
-[packages/igniteui/Source/**.js]
+# The controls use tabs, as the jQuery style in eslint.config.mjs expects.
+[src/js/**.js]
 indent_style = tab
 indent_size = 4
 
-# packages/igniteui: the build scripts, the Vitest and ESLint configurations, specs, harness and test
-# data.
-[packages/igniteui/*.mjs]
+# The build scripts, the Vitest and ESLint configurations, specs, harness and test data.
+[/*.mjs]
 indent_style = space
 indent_size = 4
 charset = utf-8
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[packages/igniteui/build/**.mjs]
+[build/**.mjs]
 indent_style = space
 indent_size = 4
 charset = utf-8
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[packages/igniteui/Tests/{data,spec,harness}/**.{js,mjs}]
+[tests/{data,spec,harness}/**.{js,mjs}]
 indent_style = space
 indent_size = 4
 charset = utf-8

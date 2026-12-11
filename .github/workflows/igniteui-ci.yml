@@ -1,15 +1,35 @@
-# Lints and builds packages/igniteui and runs its tests (Vitest in headless Chromium) against every
-# supported jQuery line. A known product bug is covered by a test that fails, so a red job
+# Lints and builds the product (src, build) and runs its tests (tests/spec, Vitest in headless Chromium)
+# against every supported jQuery line. A known product bug is covered by a test that fails, so a red job
 # here can be intended: the failing test names the issue. On a pull request, the Coverage job fails
-# when the coverage of Source/ClientUI falls below that of master.
+# when the coverage of src/js falls below that of master.
+#
+# No job uploads the product build: the artifacts of a public repository can be downloaded by anyone.
 name: igniteui CI
 
 on:
   pull_request:
-    paths: ['packages/igniteui/**', '.github/workflows/igniteui-ci.yml']
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'build/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.npmrc'
+      - 'eslint.config.mjs'
+      - 'vitest.config.mjs'
+      - '.github/workflows/igniteui-ci.yml'
   push:
     branches: [master]
-    paths: ['packages/igniteui/**', '.github/workflows/igniteui-ci.yml']
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'build/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.npmrc'
+      - 'eslint.config.mjs'
+      - 'vitest.config.mjs'
+      - '.github/workflows/igniteui-ci.yml'
 
 permissions:
   contents: read
@@ -17,10 +37,6 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-
-defaults:
-  run:
-    working-directory: packages/igniteui
 
 env:
   NODE_VERSION: '26.x' # current LTS; Vitest needs 22.12 or later
@@ -38,7 +54,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: packages/igniteui/package-lock.json
+          cache-dependency-path: package-lock.json
       # npm ci installs the whole lock file, the private packages included.
       - name: Authenticate to the private feed
         run: |
@@ -61,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The lines defined in Tests/harness/server/jquery.mjs: latest 3.x, 4.x and the lowest supported.
+        # The lines defined in tests/harness/server/jquery.mjs: latest 3.x, 4.x and the lowest supported.
         jquery: ['3', '4', '1.9']
         # Coverage is measured on the default line only. The other lines differ in a few
         # jQuery-specific branches, and jQuery 4 still has tests that fail on purpose.
@@ -78,7 +94,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: packages/igniteui/package-lock.json
+          cache-dependency-path: package-lock.json
       # The committed .npmrc only maps the @infragistics scope to the feed. The token goes into a
       # temporary npm configuration outside the workspace.
       - name: Authenticate to the private feed
@@ -105,14 +121,13 @@ jobs:
         run: npx playwright install-deps chromium
       - name: Run the tests
         run: npm run ${{ matrix.coverage && 'test:coverage' || 'test' }} -- --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/junit.xml
-      # Coverage of Source/ClientUI as a pull request comment (totals and the files the pull request
+      # Coverage of src/js as a pull request comment (totals and the files the pull request
       # changes) and in the job summary. The Coverage job below compares it with master.
       - name: Report coverage
         if: ${{ !cancelled() && matrix.coverage }}
         uses: davelosert/vitest-coverage-report-action@74c2d9210b4fc44c84d8213f61d7ec99837b7aa0 # v2.13.2
         with:
-          working-directory: packages/igniteui
-          name: packages/igniteui
+          name: src/js
           # The uncovered line ranges of the large modules make the comment too big to post; they
           # are in the HTML report of the test-results-jquery-3 artifact.
           show-uncovered-lines: false
@@ -122,8 +137,8 @@ jobs:
         with:
           name: test-results-jquery-${{ matrix.jquery }}
           path: |
-            packages/igniteui/test-results/
-            packages/igniteui/coverage/
+            test-results/
+            coverage/
           retention-days: 14
       # The totals alone, kept longer: the baseline the Coverage job of later pull requests compares with.
       - name: Upload the coverage summary
@@ -131,14 +146,14 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-summary
-          path: packages/igniteui/coverage/coverage-summary.json
+          path: coverage/coverage-summary.json
           if-no-files-found: error
           retention-days: 90
 
-  # Fails a pull request whose coverage of Source/ClientUI falls more than 0.01 percentage points below
+  # Fails a pull request whose coverage of src/js falls more than 0.01 percentage points below
   # that of the master commit it merges into (lines, statements, functions or branches). The baseline is
   # the coverage summary of the latest master run whose commit that master commit contains: master runs
-  # only when packages/igniteui or this workflow changes, so that run measured the same code and tests.
+  # only when the product, its tests or this workflow change, so that run measured the same code and tests.
   # The search goes through every coverage summary of master that has not expired (90 days). Without a
   # baseline (none yet, or all expired) the job passes with a notice.
   coverage:
@@ -154,7 +169,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: packages/igniteui/build
+          sparse-checkout: build
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -209,7 +224,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: packages/igniteui/package-lock.json
+          cache-dependency-path: package-lock.json
       - name: Authenticate to the private feed
         run: |
           echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"

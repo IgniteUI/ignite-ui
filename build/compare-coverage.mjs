@@ -20,7 +20,7 @@ import { parseArgs } from 'node:util';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const METRICS = ['lines', 'statements', 'functions', 'branches'];
 // Allowance for floating-point error in the percentages (9000/10000 against 8999/10000 gives a change
-// of -0.010000000000005), so that a fall of exactly the tolerance passes. One line of Source/ClientUI
+// of -0.010000000000005), so that a fall of exactly the tolerance passes. One line of src/js
 // is about 0.003 percentage points, far above it.
 const EPSILON = 1e-9;
 // The files listed by how much their line coverage fell, at most this many.
@@ -53,7 +53,7 @@ const rows = METRICS.map((metric) => {
 const failed = rows.some((row) => row.failed);
 
 const lines = [
-    '### Coverage of `Source/ClientUI` against `master`',
+    '### Coverage of `src/js` against `master`',
     '',
     '| Metric | `master` | This pull request | Change |',
     '| --- | ---: | ---: | ---: |',
@@ -83,7 +83,7 @@ if (process.env.GITHUB_STEP_SUMMARY) {
 }
 if (failed && process.env.GITHUB_ACTIONS) {
     const fell = rows.filter((row) => row.failed).map((row) => `${row.metric} ${signed(row.change)}`).join(', ');
-    console.log(`::error title=Coverage fell::Coverage of Source/ClientUI fell below master (${fell} percentage points); the job summary lists the files.`);
+    console.log(`::error title=Coverage fell::Coverage of src/js fell below master (${fell} percentage points); the job summary lists the files.`);
 }
 process.exitCode = failed ? 1 : 0;
 

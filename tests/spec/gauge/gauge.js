@@ -35,7 +35,7 @@ export async function loadRadialGauge() {
     if (!$.ui.igRadialGauge) {
         const style = document.createElement('link');
         style.rel = 'stylesheet';
-        style.href = '/node_modules/ignite-ui/src/css/structure/modules/infragistics.ui.radialgauge.css';
+        style.href = '/src/css/structure/modules/infragistics.ui.radialgauge.css';
         await addToHead(style, style.href);
         const script = document.createElement('script');
         script.src = `${XPLATFORM_MODULES}/infragistics.ui.radialgauge.js`;

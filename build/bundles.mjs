@@ -54,7 +54,7 @@ export function coreBundle(rootPath, locale, trial) {
         files.push(`${rootPath}/js/modules/i18n/regional/infragistics.ui.regional-ja.js`);
     }
     if (trial) {
-        files.push('./Source/ClientUI/js/modules/licensing.js');
+        files.push('./src/js/modules/licensing.js');
     }
 
     return files;
@@ -130,7 +130,7 @@ function lobBundle(rootPath, trial) {
     ];
 
     if (trial) {
-        files.push('./Source/ClientUI/js/modules/licensing.js');
+        files.push('./src/js/modules/licensing.js');
     }
 
     return files;
@@ -212,7 +212,7 @@ export function dvBundle(rootPath, trial) {
     ];
 
     if (trial) {
-        files.push('./Source/ClientUI/js/modules/licensing.js');
+        files.push('./src/js/modules/licensing.js');
     }
 
     return files;
@@ -241,7 +241,7 @@ function excelBundle(rootPath, trial) {
     ];
 
     if (trial) {
-        files.push('./Source/ClientUI/js/modules/licensing.js');
+        files.push('./src/js/modules/licensing.js');
     }
 
     return files;
@@ -259,7 +259,7 @@ function spreadsheetBundle(rootPath, trial) {
     ];
 
     if (trial) {
-        files.push('./Source/ClientUI/js/modules/licensing.js');
+        files.push('./src/js/modules/licensing.js');
     }
 
     return files;
@@ -283,7 +283,7 @@ function schedulerBundle(rootPath, trial) {
     ];
 
     if (trial) {
-        files.push('./Source/ClientUI/js/modules/licensing.js');
+        files.push('./src/js/modules/licensing.js');
     }
 
     return files;
@@ -303,7 +303,7 @@ function allModuleTrialFiles(rootPath) {
         if (files[i].indexOf('licensing') === -1) {
             pairs[files[i]] = [
                 files[i],
-                './Source/ClientUI/js/modules/licensing.js',
+                './src/js/modules/licensing.js',
             ];
         }
     }
@@ -323,7 +323,7 @@ function allCSSTrialFiles(rootPath) {
         if (files[i].indexOf('licensing') === -1) {
             pairs[files[i]] = [
                 files[i],
-                './node_modules/ignite-ui/src/css/structure/modules/licensing.css',
+                './src/css/structure/modules/licensing.css',
             ];
         }
     }

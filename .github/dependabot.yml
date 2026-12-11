@@ -1,6 +1,7 @@
 # Dependabot version updates: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 #
-# Covered: the npm dependencies of packages/igniteui and of the build scripts of packages/mvc, the NuGet
+# Covered: the npm dependencies of the product build and tests (the root package.json) and of the build
+# scripts of packages/mvc, the NuGet
 # dependencies of the ASP.NET Core wrapper and of the MVC 5 wrapper's tests, and the GitHub Actions of the
 # workflows. Not covered:
 # - apps/: their builds are not wired to the monorepo yet, and their package.json files pin the
@@ -16,7 +17,7 @@ version: 2
 
 updates:
   - package-ecosystem: npm
-    directory: /packages/igniteui
+    directory: /
     schedule:
       interval: weekly
     cooldown:
@@ -33,12 +34,10 @@ updates:
           - patch
     ignore:
       # Moved deliberately in their own change, never by Dependabot: everything from the licensed feed
-      # (today the data visualization modules, @infragistics/ignite-ui-xplatform) and the open-source
-      # controls, pinned to a commit of IgniteUI/ignite-ui.
+      # (today the data visualization modules, @infragistics/ignite-ui-xplatform).
       - dependency-name: "@infragistics/*"
-      - dependency-name: "ignite-ui"
       # The tests run against fixed jQuery and jQuery UI lines, installed as aliases
-      # (Tests/harness/server/jquery.mjs). Each alias stays on its line.
+      # (tests/harness/server/jquery.mjs). Each alias stays on its line.
       - dependency-name: "jquery*"
         update-types:
           - "version-update:semver-major"
