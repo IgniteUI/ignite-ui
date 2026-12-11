@@ -68,7 +68,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `LOCAL-ISO-OFFSET` | `$.ig.toLocalISOString` writes the offset from UTC one hour off in time zones whose offset is negative and not a whole number of hours (Newfoundland, -03:30), so igDataSource's `saveChanges` (without `enableUTCDates`) and the date editors' form values send dates one hour late there (wrong data) | `datasource/dates/transactions.spec.js` › *sends the dates to the server as local times with the offset from UTC of each date* | all, but only in such a time zone (America/St_Johns); green in UTC, where CI runs | #2341 |
 | `SPLITTER-REGISTRY` | igSplitter: `destroy` finds the splitter in the page's list of splitters by its element's id. A splitter without an id removes the first entry without one, so the list keeps the destroyed element (a leak) and drops a splitter that is still there; with `resizeOtherSplitters` (the default), a resize of another splitter then throws `TypeError: Cannot read properties of undefined (reading '_panelsLayout')` | `splitter/destroy.spec.js` › *igSplitter destroy* › *leaves the page's list of splitters when its element has no id*, *resizes a splitter without an id after another one without an id is destroyed* | all | #2372 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
@@ -294,3 +293,9 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **Aim the mouse at the widget, not at a part a layer may cover.** Playwright clicks and hovers an
+  element only when it gets the pointer at that point, and otherwise waits until the action times out
+  (5 s). Widgets that show a layer when the pointer arrives cover their own parts: igRating's hover votes
+  lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
+  (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
+  the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.

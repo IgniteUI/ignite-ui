@@ -29,7 +29,9 @@ is left. Concretely:
   loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
   samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
   `samples/host`) need the same, and load every sample in headless Chromium.
-- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product. `mvc-ci.yml` builds, tests
+- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product, on every pull request: its jobs are
+  the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
+  rename its jobs without changing the branch protection. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. There is no release workflow at present:
   the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
