@@ -45,8 +45,8 @@ describe('igPopover destroy', () => {
         expect(targets.map(popoverHandlers).flat()).toEqual([]);
     });
 
-    // Known bug POPOVER-RESIZE-LEAK, #2308 (tests/README.md): destroy unbinds a different function
-    // from the one _create bound, so the window keeps a resize handler, and with it the popover.
+    // #2308: until it was fixed, destroy unbound a different function from the one _create had
+    // bound, so the window kept a resize handler, and with it the popover.
     it('removes its window resize handler', () => {
         const before = popoverHandlers(window).length;
         const $target = createPopover({ contentTemplate: 'The logo' });
