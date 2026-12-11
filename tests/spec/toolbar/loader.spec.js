@@ -9,9 +9,9 @@ await loadLoader();
 await callLoader({ resources: 'igToolbar' });
 
 describe('igToolbar loaded by the loader', () => {
-    // Known bug TOOLBAR-COMBO-SELECTOR, #2338 (tests/README.md): the toolbar binds a delegated handler
-    // with the selector ":ui-igCombo", which jQuery 3 and 4 check when it is bound; without igCombo on
-    // the page creating any toolbar throws "unsupported pseudo: ui-igCombo". jQuery 1.9 did not check.
+    // Until #2338 was fixed, the toolbar bound a delegated handler with the selector ":ui-igCombo",
+    // which jQuery 3 and 4 check when it is bound: without igCombo on the page, creating any toolbar
+    // threw "unsupported pseudo: ui-igCombo". jQuery 1.9 did not check.
     it('creates a toolbar when igCombo is not on the page', () => {
         expect(window.jQuery.ui.igCombo).toBeUndefined();
 
