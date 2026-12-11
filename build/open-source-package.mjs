@@ -117,8 +117,9 @@ const STRUCTURE = 'css/structure/infragistics.css';
 // outside ASCII are written as they are. The Grunt build asked for license comments and ASCII
 // output, but since 22.2 its minifier plugin no longer read those options. The style sheets lose
 // the declarations that only old versions of Internet Explorer read (filters, the `\9` hack).
-// All of this stays as it is so that the package does not change with its build. Without these
-// options the package is minified like the product.
+// All of this stays as it is so that the package does not change with its build. The product
+// build keeps license comments, writes every script but the localization files as ASCII, and
+// keeps those declarations (compatibility `ie9`).
 const SCRIPT_OPTIONS = { asciiOnly: false, comments: false };
 const STYLE_OPTIONS = { compatibility: '*' };
 

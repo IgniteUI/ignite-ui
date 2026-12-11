@@ -142,8 +142,7 @@ The files are minified the way the published package is, which is not the way of
 scripts carry no license comment and keep characters outside ASCII, and the style sheets lose the
 declarations that only old versions of Internet Explorer read. The scripts have been like that since 22.2,
 when the Grunt build's minifier stopped reading the options that asked for license comments and ASCII
-output. `SCRIPT_OPTIONS` and `STYLE_OPTIONS` in the script hold these settings; without them the package is
-minified like the product.
+output. `SCRIPT_OPTIONS` and `STYLE_OPTIONS` in the script hold these settings.
 
 To check a change to this build, build the sources of a released version and compare the output with the
 published package (`npm pack ignite-ui@<version>`). The file lists must match, and so must the bytes, apart
