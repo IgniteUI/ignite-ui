@@ -68,4 +68,16 @@ describe('igMaskEditor drag and drop', () => {
         // The drop gives the editor the focus.
         expect(editor.focused()).toBe(true);
     });
+
+    // #2375: until it was fixed, dropped text, like pasted text, turned every position it left empty
+    // into a typed "_", which went into the value.
+    it('takes the dropped text as its value, without the positions it leaves empty', async () => {
+        const editor = createEditor('igMaskEditor', {});
+
+        await dropText(editor, 'ab', 0, '__________');
+        expect(editor.text()).toBe('ab________');
+        await editor.blur();
+
+        expect(editor.value()).toBe('ab');
+    });
 });

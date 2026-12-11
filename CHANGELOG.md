@@ -204,6 +204,12 @@ adds an entry under "Unreleased" in the same pull request.
 - igMaskEditor: a period typed with the period key or the decimal key of the numeric keypad is typed where the mask
   takes it, such as at `C` and `&` positions. It used to be dropped, because the editor took its key press for the
   Delete key. ([#2371](https://github.com/IgniteUI/ignite-ui/issues/2371))
+- igMaskEditor: text pasted or dropped into the editor, or inserted with `insert` while it has focus, leaves the
+  positions it does not fill empty. In a mask with positions that take the prompt character (`C`, `&` and `#`
+  take `_`, so the default mask did), every empty position became a typed `_`: pasting `ab` into the default
+  mask gave the value `ab________` instead of `ab`, and a character typed into one of those positions afterwards
+  did not reach the value. A paste that leaves required positions (`&`) empty is now incomplete, as typed text
+  is, where the underscores used to fill them. ([#2375](https://github.com/IgniteUI/ignite-ui/issues/2375))
 
 ### Security
 

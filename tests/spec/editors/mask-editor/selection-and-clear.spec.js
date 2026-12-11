@@ -38,6 +38,24 @@ describe('igMaskEditor selection', () => {
         expect(editor.selection()).toEqual({ start: 0, end: 3 });
         expect(editor.call('getSelectedText')).toBe('abc');
     });
+
+    // #2375: until it was fixed, text inserted with focus, like pasted text, turned every position it
+    // left empty into a typed "_", which went into the value. A "_" it puts in itself fills its
+    // position, also after a literal it skips.
+    it.each([
+        // options, inserted, edit text, value
+        [{}, 'ab', 'ab________', 'ab'],
+        [{ inputMask: 'CC-CC' }, 'ab_', 'ab-__', 'ab-_'],
+    ])('with %j, takes %j inserted with focus as its value, without the positions it leaves empty', async (options, inserted, text, value) => {
+        const editor = createEditor('igMaskEditor', options);
+        await editor.focus();
+
+        editor.call('insert', inserted);
+        expect(editor.text()).toBe(text);
+        await editor.blur();
+
+        expect(editor.value()).toBe(value);
+    });
 });
 
 describe('igMaskEditor clear button', () => {

@@ -6573,7 +6573,8 @@
 				return this._maskedValue;
 			}
 		},
-		_insert: function (newValue, previousValue, selection) { // MaskEditor
+		_insert: function (newValue, previousValue, selection, inserted) { // MaskEditor
+			var typedPromptCharsIndices = this._promptCharsIndices;
 			if (this.options.toUpper) {
 				if (newValue) { newValue = newValue.toLocaleUpperCase(); }
 			} else if (this.options.toLower) {
@@ -6583,10 +6584,37 @@
 
 			if (this._editMode) {
 				this._insertEditMode(newValue, selection);
+
+				// #2375: In the edit text a prompt fills a position only where the inserted text put it
+				// (inserted.start to inserted.end) or where it was typed before; elsewhere it is empty.
+				if (inserted) {
+					this._promptCharsIndices = $.grep(this._promptCharsIndices, function (index) {
+						return (index >= inserted.start && index < inserted.end) ||
+							$.inArray(index, typedPromptCharsIndices) !== -1;
+					});
+				}
 			} else if (newValue !== previousValue) {
 				this._insertDisplayMode(newValue);
 			}
 			this._processTextChanged();
+		},
+		_insertHandler: function (string) { // MaskEditor
+			var selection, end, previousValue, newValue;
+			if (string && this._editMode) {
+
+				// #2375: The same as igTextEditor's, and it tells _insert the positions the string is put in:
+				// from the start of the selection on, and over the literals _replaceDisplayValue skips
+				selection = this._getSelection(this.field()[ 0 ]);
+				end = selection.end;
+				previousValue = this._editorInput.val();
+				newValue = this._replaceDisplayValue(selection, previousValue, string);
+				this._insert(newValue, previousValue, undefined, {
+					start: selection.start,
+					end: selection.start + string.toString().length + selection.end - end
+				});
+			} else {
+				this._super(string);
+			}
 		},
 		_insertEditMode: function(newValue, selection) { // MaskEditor
 			newValue = this._parseValueByMask(newValue);
@@ -6602,7 +6630,7 @@
 			this._exitEditMode();
 		},
 		_pasteHandler: function (e, drop) { // MaskEditor Handler
-			var self = this, previousValue = $(e.target).val(), newValue, data, selection,
+			var self = this, previousValue = $(e.target).val(), newValue, data, selection, inserted,
 				dtObj = drop ? e.originalEvent.dataTransfer :
 					(e.originalEvent && e.originalEvent.clipboardData) ||
 					window.clipboardData;
@@ -6617,16 +6645,21 @@
 
 			this._timeouts.push(setTimeout(function () {
 				selection = self._getSelection(e.target);
+
+				// _replaceDisplayValue moves the end of the selection over the literals it skips, so the
+				// pasted text is in the positions from the start of the selection to its end
 				if (selection.start === selection.end) {
 					selection.start -= data.length;
 					newValue = self._replaceDisplayValue(selection, previousValue, data);
+					inserted = { start: selection.start, end: selection.end };
 					selection.start = selection.end;
 				} else {
 					newValue = self._replaceDisplayValue(selection, previousValue, data);
+					inserted = { start: selection.start, end: selection.end };
 				}
 
 				if (self._validateValueAgainstMask(newValue)) {
-					self._insert(newValue, previousValue, selection);
+					self._insert(newValue, previousValue, selection, inserted);
 				} else {
 					if (self.options.revertIfNotValid) {
 						newValue = self._valueInput.val();

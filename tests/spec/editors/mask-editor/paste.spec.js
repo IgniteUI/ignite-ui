@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { press } from '#harness';
 import { createEditor, loadEditors } from '../editors.js';
-import { copyText, paste } from './mask-editor.js';
+import { MESSAGES, copyText, paste } from './mask-editor.js';
 
 await loadEditors();
 
@@ -117,15 +117,15 @@ describe('igMaskEditor pasted text in its value, and case conversion', () => {
     // as they are, with the literals C and ? (escaped flags).
     const mask = '\\C>CC>CC<CC<\\?>C<C>C&';
 
-    // Known bug MASK-PASTE-PROMPTS, #2375 (tests/README.md): a paste into a mask with C or &
-    // positions (the default mask is ten C) records every empty position as a typed "_", which then
-    // goes into the value and the display text.
+    // #2375: until it was fixed, a paste into a mask with C or & positions (the default mask is ten
+    // C) recorded every empty position as a typed "_", which then went into the value and the
+    // display text.
     it.each([
         // options, pasted, edit text, value, display text
         [{}, 'ab', 'ab________', 'ab', 'ab'],
         [{ toUpper: true }, 'nnAA', 'NNAA______', 'NNAA', 'NNAA'],
         [{ toLower: true }, 'nnAA', 'nnaa______', 'nnaa', 'nnaa'],
-    ])('with %j, turns pasted %s into %s, without the prompts in its value (MASK-PASTE-PROMPTS)', async (options, pasted, text, value, display) => {
+    ])('with %j, turns pasted %s into %s, without the prompts in its value', async (options, pasted, text, value, display) => {
         const editor = await editorToPasteInto(options, pasted);
 
         await paste();
@@ -136,6 +136,58 @@ describe('igMaskEditor pasted text in its value, and case conversion', () => {
 
         expect(editor.displayValue()).toBe(display);
         expect(editor.text()).toBe(display);
+    });
+
+    // #2375: a prompt character that the pasted text puts into a position fills it, as a typed one
+    // does, and so does one typed before the paste; the positions the paste leaves empty stay empty.
+    // Any flag that takes the prompt character had the bug: # takes "_", and the digit flags take a
+    // digit prompt.
+    it.each([
+        // options, typed before the paste, pasted, edit text, value
+        [{}, '', 'a_b', 'a_b_______', 'a_b'],
+        [{}, '_', 'ab', '_ab_______', '_ab'],
+        [{ inputMask: 'CC-CC' }, '', 'ab_', 'ab-__', 'ab-_'],
+        [{ inputMask: '###' }, '', '+2', '+2_', '+2'],
+        [{ inputMask: '099-999-99', unfilledCharsPrompt: '0' }, '', '012', '012-000-00', '012--'],
+    ])('with %j, after typing %j, turns pasted %j into %s and the value %j', async (options, typed, pasted, text, value) => {
+        const editor = await editorToPasteInto(options, pasted, 0);
+        if (typed) {
+            await editor.type(typed);
+        }
+
+        await paste();
+        expect(editor.text()).toBe(text);
+        await press('{Enter}');
+
+        expect(editor.value()).toBe(value);
+    });
+
+    // #2375: the positions the paste left empty held a typed "_" in the value, whatever was typed
+    // into them afterwards.
+    it('takes a character typed after the paste into a position the paste left empty', async () => {
+        const editor = await editorToPasteInto({}, 'ab', 0);
+
+        await paste();
+        await editor.type('z');
+        expect(editor.text()).toBe('abz_______');
+        await editor.blur();
+
+        expect(editor.value()).toBe('abz');
+    });
+
+    // #2375: the typed "_" a paste put into the positions it left empty also filled the required
+    // ones (&), so the editor took an incomplete paste with the underscores as its value. Such a
+    // paste is incomplete, as typed text is: the editor reverts it and says why.
+    it('reverts a paste that leaves required positions empty, as it does typed text', async () => {
+        const editor = await editorToPasteInto({ inputMask: '&&&&' }, 'ab');
+
+        await paste();
+        expect(editor.text()).toBe('ab__');
+        await press('{Enter}');
+
+        expect(editor.value()).toBe('');
+        expect(editor.text()).toBe('____');
+        expect(editor.message()).toBe(MESSAGES.reverted);
     });
 
     it.each([
