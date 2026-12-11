@@ -138,8 +138,8 @@ in the same pull request. The root `README.md` is the public face of the product
   logged as a Bug issue and listed in the *Known product bugs* table of `tests/README.md`;
   regressions and leaks are always logged, however small. Bugs customers have not reported are fixed sparingly,
   to limit regressions: any other defect is not logged and gets no failing test; the pull request
-  lists it instead. CI measures coverage of `src/js` on the jQuery 3 line and posts it on every pull
-  request. The `Coverage` job fails a pull request whose coverage (lines, statements, functions or branches)
+  lists it instead. CI measures coverage of `src/js` on the jQuery 3 line and publishes it to Coveralls
+  (coveralls.io/github/IgniteUI/ignite-ui). The `Coverage` job fails a pull request whose coverage (lines, statements, functions or branches)
   falls more than 0.01 percentage points below that of the master commit it merges into: code a pull request
   adds or changes in `src/js` needs tests that keep coverage up. Do not add fixed thresholds, and do
   not raise the tolerance to get a change through.
