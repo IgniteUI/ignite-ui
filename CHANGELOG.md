@@ -43,6 +43,10 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
+  fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
+  (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
+  ([#2341](https://github.com/IgniteUI/ignite-ui/issues/2341))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
