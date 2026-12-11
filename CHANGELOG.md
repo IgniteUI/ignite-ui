@@ -268,6 +268,11 @@ adds an entry under "Unreleased" in the same pull request.
   progress slider was dragged, it still moved its video to the dragged time; soon after its volume slider was used,
   it threw `Cannot read properties of undefined (reading 'handle')`.
   ([#2393](https://github.com/IgniteUI/ignite-ui/issues/2393))
+- igVideoPlayer: `destroy` of a player created on a `<video>` removes the video of its linked commercials, and keeps
+  what the page had in the `<video>`, such as its `<source>` and `<track>` elements. The commercials' video stayed in
+  the page with its handlers, which kept the destroyed player in memory; destroyed while a commercial played, the
+  commercial went on playing and threw `Cannot read properties of undefined (reading 'bookmarks')` at its end. The
+  page's own content of the `<video>` was removed. ([#2406](https://github.com/IgniteUI/ignite-ui/issues/2406))
 
 ### Security
 
