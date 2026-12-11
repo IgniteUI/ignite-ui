@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igToolbar: can be created with jQuery 3 and 4 on a page without igCombo, such as one where the loader loaded
+  only igToolbar. It threw `Syntax error, unrecognized expression: unsupported pseudo: ui-igCombo`.
+  ([#2338](https://github.com/IgniteUI/ignite-ui/issues/2338))
 - igToolbar: `getUpdatedProperties()` of a toolbar item lists only the properties updated on that item with
   `updateProperty`. It listed those of every item of every toolbar on the page, and kept them after their
   toolbars were destroyed. ([#2340](https://github.com/IgniteUI/ignite-ui/issues/2340))
