@@ -43,6 +43,16 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
+  fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
+  (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
+  ([#2341](https://github.com/IgniteUI/ignite-ui/issues/2341))
+- igPopover, igNotifier: `destroy` removes the handler the popover had bound to the window's `resize` event. It
+  used to stay, so every destroyed popover and notifier stayed in memory and was repositioned on each resize.
+  ([#2308](https://github.com/IgniteUI/ignite-ui/issues/2308))
+- Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
+  and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
+  memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
 - igToolbar: can be created with jQuery 3 and 4 on a page without igCombo, such as one where the loader loaded
   only igToolbar. It threw `Syntax error, unrecognized expression: unsupported pseudo: ui-igCombo`.
   ([#2338](https://github.com/IgniteUI/ignite-ui/issues/2338))
