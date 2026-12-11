@@ -55,8 +55,8 @@ describe('igDialog language', () => {
         expect(dialogButton($dialog, 'maximize').attr('title'), 'maximized').toBe(t('restoreButtonTitle'));
     });
 
-    // Known bug DIALOG-OPTION-ERROR, #2322 (tests/README.md): the dialog reads the message through a
-    // misspelled method, so it throws a TypeError instead.
+    // #2322: until it was fixed, the dialog read the message through a misspelled method, so it threw a
+    // TypeError instead.
     it('throws its error for an option that cannot change at runtime in the language it is in, however it got it', async () => {
         for (const { way, language, apply } of CHANGES) {
             const $dialog = await apply(createDialog);
