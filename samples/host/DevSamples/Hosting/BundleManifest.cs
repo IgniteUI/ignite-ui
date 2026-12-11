@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 namespace IgniteUI.DevSamples.Hosting;
 
 /// <summary>
-/// The modules each combined file of the product is made of, read from packages/igniteui/build/bundles.mjs with
+/// The modules each combined file of the product is made of, read from the repository's build/bundles.mjs with
 /// Node.js (bundles.mjs next to this project). Read on first use and again when build/bundles.mjs changes.
 /// </summary>
 public sealed class BundleManifest(ProductSources sources, IOptions<DevSamplesOptions> options, IWebHostEnvironment environment)

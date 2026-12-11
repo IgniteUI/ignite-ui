@@ -35,7 +35,6 @@ public sealed class BrowserTests
     private static readonly Dictionary<string, string> KnownProductBugs = new()
     {
         ["/samples/grid/filtering/basic.html"] = "#266: an igScroll created inside a grid with remote data runs the grid's igscrollrendered handler before the grid's own igScroll exists",
-        ["/samples/toolbar/basic.html"] = "#265: on jQuery 3 and 4, igToolbar throws \"unsupported pseudo: ui-igCombo\" when igCombo is not loaded",
     };
 
     private static WebApplicationFactory<Program> factory = null!;

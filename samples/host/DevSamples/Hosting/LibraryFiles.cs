@@ -3,7 +3,7 @@ using Microsoft.Extensions.FileProviders;
 namespace IgniteUI.DevSamples.Hosting;
 
 /// <summary>
-/// /lib: the third-party libraries the samples load, from packages/igniteui/node_modules, instead of copies in the tree
+/// /lib: the third-party libraries the samples load, from the repository's node_modules, instead of copies in the tree
 /// or CDNs. /lib/jquery and /lib/jquery-ui serve the viewer's jQuery line (<see cref="HostSettings"/>). /lib/jquery-ui
 /// is the package's dist folder over the package itself: jquery-ui.js and every theme's jquery-ui.css from dist, and the
 /// structure-only style sheets (themes/base/base.css, datepicker.css, …) that only the package has.
@@ -31,7 +31,7 @@ public static class LibraryFiles
     {
         if (!folders.All(Directory.Exists))
         {
-            logger.LogWarning("Not serving /lib{RequestPath}: {Folder} does not exist. Run `npm ci` in packages/igniteui.", requestPath, folders.First(f => !Directory.Exists(f)));
+            logger.LogWarning("Not serving /lib{RequestPath}: {Folder} does not exist. Run `npm ci` at the root of the repository.", requestPath, folders.First(f => !Directory.Exists(f)));
             return;
         }
         app.UseStaticFiles(options(requestPath, new LayeredFileProvider(folders)));

@@ -2,8 +2,8 @@
 
   <!--
     Tests of the dev samples host: its file layering, the running app through WebApplicationFactory against the real
-    tree, and every sample in headless Chromium (BrowserTests). They need packages/igniteui's node_modules (`npm ci`
-    there, with the private feed) and Node.js. `dotnet test` from this folder or on ../DevSamples.slnx.
+    tree, and every sample in headless Chromium (BrowserTests). They need the repository's node_modules (`npm ci`
+    at its root, with the private feed) and Node.js. `dotnet test` from this folder or on ../DevSamples.slnx.
   -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -20,7 +20,7 @@
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
     <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
-    <!-- The browser tests (BrowserTests.cs). The release of packages/igniteui's playwright, so they share a browser. -->
+    <!-- The browser tests (BrowserTests.cs). The release of the root package.json's playwright, so they share a browser. -->
     <PackageReference Include="Microsoft.Playwright" Version="1.65.1" />
   </ItemGroup>
 
