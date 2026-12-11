@@ -32,8 +32,8 @@ describe('igBaseEditor destroy', () => {
         expect(fixture().querySelector('.ui-igedit-container, input[type="hidden"]')).toBeNull();
     });
 
-    // Known bug EDITOR-DIV-HANDLER-LEAK, #2321 (tests/README.md): the mousemove handler the editor
-    // binds on its container stays on a div it was created on, and keeps the destroyed editor alive.
+    // #2321: until it was fixed, the mousemove handler the editor binds on its container stayed on a
+    // div it was created on, and kept the destroyed editor alive.
     it('leaves no handlers on the div it was created on', () => {
         const editor = createEditor('igTextEditor', { value: 'div value' }, { tag: 'div' });
 

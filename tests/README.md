@@ -68,8 +68,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `EDITOR-DIV-HANDLER-LEAK` | igEditors: `destroy` of an editor created on a `<div>` leaves its `mousemove` handler on the div, which keeps the destroyed editor in memory and firing its `mousemove` event (a memory leak) | `editors/base-editor/destroy.spec.js` › *leaves no handlers on the div it was created on* | all | #2321 |
-| `POPOVER-RESIZE-LEAK` | igPopover, and igNotifier with it: `destroy` leaves the `resize` handler on `window`, which keeps every destroyed popover and notifier in memory (a memory leak) | `notifier/destroy.spec.js` › *removes its window resize handler* | all | #2308 |
 | `MASK-CASE-KEYS` | igMaskEditor: at a position that `>` or `<` converts, a typed key skips the mask's filter flag and is turned into a character from its key code, so punctuation becomes other characters (`-` becomes `½`), digits go into letter positions, and a selection is not replaced (wrong data) | `editors/mask-editor/typing.spec.js` › the four *… like any other mask (MASK-CASE-KEYS)* | all | #2370 |
 | `MASK-PERIOD-KEY` | igMaskEditor: a typed period is dropped, also where the mask takes any character, because its char code is taken for the key code of Delete (lost data) | `editors/mask-editor/typing.spec.js` › *types a period where the mask takes any character (MASK-PERIOD-KEY)* | all | #2371 |
 | `MASK-PASTE-PROMPTS` | igMaskEditor: text pasted or dropped into a mask with `C` or `&` positions (the default mask) turns every position it leaves empty into a typed `_`, which goes into the value and the display text, and a character typed there afterwards does not reach the value (wrong data) | `editors/mask-editor/paste.spec.js` › the three *… without the prompts in its value (MASK-PASTE-PROMPTS)* | all | #2375 |
@@ -297,6 +295,12 @@ control's folder, or one test file of a large folder.
   (Knockout is there). Libraries a page only uses itself, such as the Knockout mapping plugin
   (`knockout.mapping`), need an entry too, and the spec asks for them with `libraries`; a plugin
   is listed in `PLUGIN_OF` there with the library it extends, which then loads before it.
+- **Aim the mouse at the widget, not at a part a layer may cover.** Playwright clicks and hovers an
+  element only when it gets the pointer at that point, and otherwise waits until the action times out
+  (5 s). Widgets that show a layer when the pointer arrives cover their own parts: igRating's hover votes
+  lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
+  (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
+  the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
 - **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
   Playwright's headless Chromium does not have, so the product takes the code paths it has for other
   browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
