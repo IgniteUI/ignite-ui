@@ -69,6 +69,8 @@ The tests that are red for a known product bug:
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `EDITOR-DIV-HANDLER-LEAK` | igEditors: `destroy` of an editor created on a `<div>` leaves its `mousemove` handler on the div, which keeps the destroyed editor in memory and firing its `mousemove` event (a memory leak) | `editors/base-editor/destroy.spec.js` › *leaves no handlers on the div it was created on* | all | #2321 |
+| `CHECKBOX-SPACE-HANDLER` | igCheckboxEditor: `readOnly` and `disabled` leave its keyup handler bound, so Space still toggles a read-only or disabled checkbox; setting them back to false binds a second one, so Space then toggles it twice and changes nothing | `editors/checkbox-editor/options.spec.js` › *stays as it is when Space is pressed on it while readOnly* (and *while disabled*), *toggles once on each Space once readOnly is set back to false* (and *disabled*) | all | #2321 |
+| `CHECKBOX-READONLY-LABEL` | igCheckboxEditor: clicking the label of a read-only checkbox toggles its hidden value input, so its form submits what the checkbox does not show | `editors/checkbox-editor/options.spec.js` › *stays as it is, and so does what it submits, when the label of its input is clicked, without a value option* (and *with a value option*) | all | #2364 |
 | `POPOVER-RESIZE-LEAK` | igPopover, and igNotifier with it: `destroy` leaves the `resize` handler on `window`, which keeps every destroyed popover and notifier in memory (a memory leak) | `notifier/destroy.spec.js` › *removes its window resize handler* | all | #2308 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
