@@ -221,6 +221,11 @@ adds an entry under "Unreleased" in the same pull request.
   the pointer on the button, and the `dragenter`, `dragover` and `dragleave` handlers always stayed, which kept
   every destroyed upload in memory. Changing the `mode` option no longer adds another set of these handlers.
   ([#2391](https://github.com/IgniteUI/ignite-ui/issues/2391))
+- igUpload: `destroy` of an upload created on a `<div>` removes the `drop` handler the upload had bound on the div. It
+  used to stay and keep the destroyed upload in memory: a file dropped on the div afterwards threw `Cannot read
+  properties of undefined (reading 'files')`, and an upload created again on the same div posted a dropped file
+  twice. Changing the `mode` option no longer binds another such handler, which made the upload add and post a
+  dropped file twice. ([#2458](https://github.com/IgniteUI/ignite-ui/issues/2458))
 
 ### Security
 

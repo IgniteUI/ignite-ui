@@ -1,17 +1,22 @@
 // igUpload destroy: the element gets its markup back, and nothing of the upload stays behind in
-// the page: no file inputs, and no handlers on document.
+// the page: no file inputs, and no handlers on document or on the element.
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import { click, fixture, hover, loadIgnite, track, uniqueId, waitForEvent } from '#harness';
-import { browseButton, choose, createUpload, fakeServer, file, initBrowseButton, isDisabled, startUploadButton } from './upload.js';
+import { click, fixture, hover, loadIgnite, recordEvents, track, uniqueId, waitForEvent } from '#harness';
+import {
+    PROGRESS_URL, UPLOAD_URL, browseButton, choose, createUpload, fakeServer, file, initBrowseButton, isDisabled, startUploadButton,
+} from './upload.js';
 
 const $ = await loadIgnite({ modules: ['igUpload'] });
 
 /** The handlers jQuery holds on document for `type`. */
 const handlers = (type) => ($._data(document, 'events')?.[type] ?? []).length;
 
-/** Every handler jQuery holds on document, by type: the functions themselves, so that a test can tell whose they are. */
-const documentHandlers = () => Object.fromEntries(Object.entries($._data(document, 'events') ?? {})
+/** Every handler jQuery holds on `target`, by type: the functions themselves, so that a test can tell whose they are. */
+const handlersOf = (target) => Object.fromEntries(Object.entries($._data(target, 'events') ?? {})
     .map(([type, list]) => [type, list.map(({ handler }) => handler)]));
+
+/** Every handler jQuery holds on document, by type. */
+const documentHandlers = () => handlersOf(document);
 
 /** Chooses `files` (one file by default) and waits until the first of them has uploaded. */
 async function upload($upload, ...files) {
@@ -260,5 +265,74 @@ describe('igUpload destroy', () => {
 
         expect(documentHandlers()).toEqual(before);
         expect($._data($button[0], 'events')?.mouseover?.map(({ handler }) => handler)).toEqual([page]);
+    });
+
+    // #2458: until it was fixed, an upload created on a <div> left the drop handler it binds on the div
+    // (its container), which kept the destroyed upload, and each change of mode bound one more.
+    it('leaves its div with the handlers the div had before', () => {
+        const $div = track($('<div></div>').attr('id', uniqueId('upload')).appendTo(fixture()), 'igUpload');
+        const page = vi.fn();
+        $div.on('drop', page);
+        const before = handlersOf($div[0]);
+        $div.igUpload({ uploadUrl: UPLOAD_URL, progressUrl: PROGRESS_URL, mode: 'single', autostartupload: true });
+        expect(handlersOf($div[0])).not.toEqual(before);
+
+        $div.igUpload('destroy');
+
+        expect(handlersOf($div[0])).toEqual(before);
+    });
+
+    // #2458: until it was fixed, the destroyed upload's drop handler threw "Cannot read properties of
+    // undefined (reading 'files')" on a file dropped on its div.
+    it('does nothing with a file dropped on its div after it is destroyed', async () => {
+        const server = await fakeServer();
+        const $upload = createUpload({ mode: 'single', autostartupload: true });
+        $upload.igUpload('destroy');
+        const errors = [];
+        const onError = (event) => {
+            errors.push(event.message);
+            event.preventDefault();
+        };
+        window.addEventListener('error', onError);
+        onTestFinished(() => window.removeEventListener('error', onError));
+        const events = recordEvents($upload, ['iguploadfileselected', 'iguploadonformdatasubmit']);
+
+        drop($upload, file());
+
+        expect(errors).toEqual([]);
+        expect(events).toHaveLength(0);
+        expect(server.posts).toEqual([]);
+        expect($upload.html()).toBe('');
+    });
+
+    // #2458: until it was fixed, each change of mode bound one more drop handler, and a dropped file
+    // was added and posted once per handler.
+    it('keeps one drop handler on its div when its mode changes, and adds a dropped file once', async () => {
+        await fakeServer();
+        const $upload = createUpload({ mode: 'multiple', autostartupload: true });
+
+        $upload.igUpload('option', 'mode', 'single');
+
+        expect($._data($upload[0], 'events').drop).toHaveLength(1);
+        const selected = recordEvents($upload, ['iguploadfileselected']);
+        drop($upload, file());
+        expect(selected).toHaveLength(1);
+    });
+
+    // #2458: until it was fixed, the destroyed upload's drop handler also took a file dropped on an
+    // upload created again on the same div, which then posted the file twice.
+    it('posts a dropped file once when an upload is created again on its div', async () => {
+        const server = await fakeServer();
+        const $upload = createUpload({ mode: 'single', autostartupload: true });
+        $upload.igUpload('destroy');
+        $upload.igUpload({ uploadUrl: UPLOAD_URL, progressUrl: PROGRESS_URL, mode: 'single', autostartupload: true });
+        const submitted = recordEvents($upload, ['iguploadonformdatasubmit']);
+        const uploaded = waitForEvent($upload, 'iguploadfileuploaded');
+
+        drop($upload, file());
+
+        expect(submitted).toHaveLength(1);
+        await uploaded;
+        expect(server.posts).toHaveLength(1);
     });
 });

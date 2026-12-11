@@ -1933,14 +1933,16 @@
 			this.css = $.extend({}, this.css, this.options.css);
 			this.allCancelled = false;
 			this.fileInfoData = data;
-			/* #2391: kept for _destroyMarkup, which removes the handlers bound on document below and no others;
-			set first, because off with an undefined function would remove every handler of its type */
+			/* #2391, #2458: kept for _destroyMarkup, which removes the handlers bound below on the container and
+			on document and no others; set first, because off with an undefined function would remove every
+			handler of its type */
+			this._dropHandler = this._dropFiles.bind(this);
 			this._docEnterHandler = this._docEnter.bind(this);
 			this._docOverHandler = this._docOver.bind(this);
 			this._docLeaveHandler = this._docLeave.bind(this);
 			this._renderStartupBrowseButton();
 			this.container()
-				.on("drop", this._dropFiles.bind(this))
+				.on("drop", this._dropHandler)
 				.width(this.options.width)
 				.height(this.options.height);
 			this._attachFakeIframe();
@@ -3668,6 +3670,9 @@
 			$(document).off("dragenter", this._docEnterHandler);
 			$(document).off("dragover", this._docOverHandler);
 			$(document).off("dragleave", this._docLeaveHandler);
+			/* #2458: the container is the element when it is a <div>, which stays; otherwise the wrapper,
+			still there at this point */
+			this.container().off("drop", this._dropHandler);
 			if (!this._isDivElement) {
 				this.originalElement.show().unwrap();
 			}
