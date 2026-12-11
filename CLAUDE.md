@@ -35,9 +35,10 @@ is left. Concretely:
   `samples/host`) need the same, and load every sample in headless Chromium.
 - GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
-  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. `release.yml` builds, signs and packs a
-  release (`docs/release-process.md`) when a GitHub release is published, and checks itself on pull requests that
-  change the release tooling. `samples-browser-ci.yml`
+  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. There is no release workflow at present:
+  the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
+  anyone can download from a public repository, so it was removed until releases are wired up for this
+  repository (#2315). Do not add a workflow that uploads the product build as an artifact. `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
@@ -50,8 +51,7 @@ is left. Concretely:
   (`.github/dependabot.yml`) updates the npm
   dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet dependencies of
   the ASP.NET Core wrapper and of the MVC 5 tests, and the workflows' actions. Its pull requests get no
-  Actions secrets, so the workflows that need the private feed fail on them or, like `release.yml`, skip
-  them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
+  Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
   for most of the .NET code. Bower is gone; do not add it back.
