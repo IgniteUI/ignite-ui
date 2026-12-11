@@ -4249,7 +4249,7 @@
 
 				// On paste input value is not updated
 				// We should wait after paste for input value to be populated
-				setTimeout(function () {
+				this._options.pasteTimeout = setTimeout(function () {
 					self._handleInputChange(!self._options.dropDownOpened, event);
 				}, 0);
 			}
@@ -7690,6 +7690,12 @@
 
 			_options.$window.off("resize", _handlers.windowResize);
 			$(document).off("mouseup", _handlers.documentMouseUp);
+
+			// Typed and pasted text is processed on timers. Left running, they would open the
+			// removed drop-down after destroy and start its reposition interval again.
+			clearTimeout(_options.keyUpTimeout);
+			clearTimeout(_options.dropDownModeSearchByResetTimeout);
+			clearTimeout(_options.pasteTimeout);
 			this._clearRepositionInterval();
 			_options.$dropDownCont.remove();
 

@@ -2,7 +2,7 @@
 // number for its data mode, and how it keeps the value within minValue and maxValue.
 import { describe, expect, it } from 'vitest';
 import { createEditor, loadEditors } from '../editors.js';
-import { enterText, MESSAGES, retype } from './numeric-editor.js';
+import { disabled, enterText, MESSAGES, retype } from './numeric-editor.js';
 
 await loadEditors();
 
@@ -142,14 +142,14 @@ describe('igNumericEditor minValue and maxValue', () => {
         expect(editor.value()).toBe(5);
     });
 
-    // Known bug NUMERIC-DATAMODE-LIMITS, #2385 (tests/README.md): the sbyte and int data modes start one
-    // above the smallest value of their type, and byte ends one above the largest, so a typed -128 or
-    // -2147483648 changes and 256 goes into a byte.
+    // #2385: until it was fixed, the sbyte and int data modes started one above the smallest value of
+    // their type, and byte ended one above the largest, so a typed -128 or -2147483648 changed and 256
+    // went into a byte.
     it.each([
         ['sbyte', -128, 127],
         ['byte', 0, 255],
         ['int', -2147483648, 2147483647],
-    ])('takes the smallest and the largest value of the %s data mode, %d and %d, and nothing above (NUMERIC-DATAMODE-LIMITS)', async (dataMode, min, max) => {
+    ])('takes the smallest and the largest value of the %s data mode, %d and %d, and nothing above', async (dataMode, min, max) => {
         const editor = createEditor('igNumericEditor', { dataMode });
 
         await enterText(editor, String(min));
@@ -160,5 +160,67 @@ describe('igNumericEditor minValue and maxValue', () => {
 
         await enterText(editor, String(max + 1));
         expect(editor.value()).toBe(max);
+    });
+
+    // #2385: the limits of the data mode also replace a minValue or maxValue beyond them, and come back
+    // when minValue and maxValue are set to null.
+    it.each([
+        ['sbyte', -128, 127],
+        ['byte', 0, 255],
+        ['int', -2147483648, 2147483647],
+    ])('keeps minValue and maxValue within the %s data mode, %d and %d', (dataMode, min, max) => {
+        const editor = createEditor('igNumericEditor', { dataMode, minValue: min - 1000, maxValue: max + 1000 });
+        expect(editor.option('minValue')).toBe(min);
+        expect(editor.option('maxValue')).toBe(max);
+
+        editor.option('minValue', min + 1);
+        editor.option('maxValue', max - 1);
+        editor.option('minValue', null);
+        editor.option('maxValue', null);
+
+        expect(editor.option('minValue')).toBe(min);
+        expect(editor.option('maxValue')).toBe(max);
+    });
+
+    // #2385
+    it.each([
+        ['sbyte', '-129', -128, MESSAGES.minExceededSet(-128)],
+        ['byte', '256', 255, MESSAGES.maxExceededSet(255)],
+        ['int', '-2147483649', -2147483648, MESSAGES.minExceededSet(-2147483648)],
+    ])('in the %s data mode, sets a typed %s to %d, and says so', async (dataMode, text, expected, message) => {
+        const editor = createEditor('igNumericEditor', { dataMode });
+
+        await enterText(editor, text);
+
+        expect(editor.value()).toBe(expected);
+        expect(editor.message()).toBe(message);
+    });
+
+    // #2385
+    it.each([
+        ['sbyte', -127, 'spinDown', -128, MESSAGES.minReached(-128), 'spinDownButton'],
+        ['byte', 254, 'spinUp', 255, MESSAGES.maxReached(255), 'spinUpButton'],
+    ])('in the %s data mode, spins from %d with %s to %d, says so, and disables the button', (dataMode, value, method, expected, message, button) => {
+        const editor = createEditor('igNumericEditor', { dataMode, value, buttonType: 'spin' }, { tag: 'div' });
+
+        editor.call(method);
+        expect(editor.value()).toBe(expected);
+        expect(editor.message()).toBe(message);
+        expect(disabled(editor[button]())).toBe(true);
+
+        editor.call(method);
+        expect(editor.value()).toBe(expected);
+    });
+
+    // #2385: igCurrencyEditor and igPercentEditor take the limits of the data mode from igNumericEditor.
+    // (igPercentEditor's spinDelta, 0.01, is refused in an integer data mode.)
+    it.each(['igCurrencyEditor', 'igPercentEditor'])('%s takes the smallest value of the sbyte data mode and keeps a byte at 255', (widget) => {
+        const sbyte = createEditor(widget, { dataMode: 'sbyte', spinDelta: 1 });
+        sbyte.value(-128);
+        expect(sbyte.value()).toBe(-128);
+
+        const byte = createEditor(widget, { dataMode: 'byte', spinDelta: 1 });
+        byte.value(256);
+        expect(byte.value()).toBe(255);
     });
 });

@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { press } from '#harness';
 import { createEditor, loadEditors } from '../editors.js';
-import { MESSAGES } from './numeric-editor.js';
+import { MESSAGES, retype } from './numeric-editor.js';
 
 await loadEditors();
 
@@ -45,9 +45,9 @@ describe('igNumericEditor scientificFormat', () => {
         expect(editor.text()).toBe('2.2E+1');
     });
 
-    // Known bug NUMERIC-REFUSED-OPTION-KEPT, #2387 (tests/README.md): the scientificFormat it refuses stays
-    // set; the display text then uses it, and the editor throws whenever it gets the focus.
-    it('keeps its scientificFormat when it refuses an unknown one, and can still be edited (NUMERIC-REFUSED-OPTION-KEPT)', async () => {
+    // #2387: until it was fixed, the scientificFormat it refused stayed set; the display text then used
+    // it, and the editor threw whenever it got the focus.
+    it('keeps its scientificFormat when it refuses an unknown one, and can still be edited', async () => {
         const editor = createEditor('igNumericEditor', { scientificFormat: 'E+', value: 22 });
         expect(() => editor.option('scientificFormat', 's')).toThrow(MESSAGES.scientificFormat);
 
@@ -56,6 +56,22 @@ describe('igNumericEditor scientificFormat', () => {
         expect(editor.text()).toBe('3.3E+1');
         await editor.focus();
         expect(editor.text()).toBe('3.3E1');
+    });
+
+    // #2387: the keys it takes stay those of its own format: its exponent character, and not the refused one.
+    it('takes the exponent character of its own scientificFormat after it refuses an unknown one', async () => {
+        const editor = createEditor('igNumericEditor', { scientificFormat: 'e', value: 22 });
+        expect(() => editor.option('scientificFormat', 's')).toThrow(MESSAGES.scientificFormat);
+        await editor.focus();
+
+        await retype(editor, '5s');
+        expect(editor.text()).toBe('5');
+        await editor.type('e2');
+        expect(editor.text()).toBe('5e2');
+        await editor.blur();
+
+        expect(editor.value()).toBe(500);
+        expect(editor.text()).toBe('5e2');
     });
 
     it.each(['e', 'e+', 'E', 'E+'])('with %s, spins up from 0 to 1', async (scientificFormat) => {
