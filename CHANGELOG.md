@@ -216,6 +216,11 @@ adds an entry under "Unreleased" in the same pull request.
   with the warning "All required positions should be filled", so such a cell could not be typed over; with
   `revertIfNotValid: false` the warning showed after every key. Also in igTreeGrid and igHierarchicalGrid.
   ([#2438](https://github.com/IgniteUI/ignite-ui/issues/2438))
+- igMaskEditor: at the positions of the mask that `>` and `<` convert to upper or lower case, a typed key is
+  checked against the mask and `excludeKeys` as everywhere else in the mask, and the character typed comes out in
+  upper or lower case. Punctuation used to turn into other characters (`-` into `½`), letter positions took digits,
+  a key typed over the selected text replaced only one of its characters, and a letter typed in front of a literal
+  was not converted. ([#2370](https://github.com/IgniteUI/ignite-ui/issues/2370))
 
 ### Security
 

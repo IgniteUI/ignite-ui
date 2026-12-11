@@ -71,6 +71,9 @@ describe('igGridUpdating mask columns', () => {
         // mask, record, text when editing starts, text after each key, saved value
         ['LL', 1, 'CA', ['u_', 'us'], 'us'],
         ['>LL', 2, '__', ['U_', 'US'], 'US'],
+        // #2370: until it was fixed, a key typed over the selected text at a position with > or <
+        // overwrote one character and kept the rest ("UA"), so such a column did not show #2438.
+        ['>LL', 1, 'CA', ['U_', 'US'], 'US'],
     ])('with the mask %s, saves what is typed over the value of record %i, with no warning while typing', async (mask, id, start, texts, saved) => {
         const $grid = await statesGrid(mask);
         const ending = recordEvents($grid, [updatingEvent('editCellEnding')]);

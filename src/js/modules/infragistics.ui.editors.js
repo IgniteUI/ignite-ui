@@ -7301,8 +7301,7 @@
 		},
 		_triggerKeyDown: function (event) { // MaskEditor
 			var key = !event.charCode ? event.which : event.charCode,
-				cursorStartPosition = this._getSelection(this._editorInput[ 0 ]).start,
-				ch, transformedChar, noCancel;
+				noCancel;
 
 			// N.A. 3/9/2016 Bug #215523: Cancel keyDown event in the derived editors.
 			noCancel = this._super(event);
@@ -7313,40 +7312,12 @@
 				} else if (key === 46) { // Delete
 					this._handleDeleteKey();
 					event.preventDefault();
-				} else if (($.inArray(cursorStartPosition, this._toUpperIndices) !== -1) &&
-					this._inComposition !== true) {
-					if (!event.ctrlKey && !event.altKey && ((key > 46 && key < 91) || (key > 145))) {
-
-						// Bug 207318. T.P. 4th Dec 2015 In case of webkit composition start is fired with different order and _inCompositio flag is not correctly set.
-						if (!$.ig.util.isWebKit || key !== 229) {
-							ch = String.fromCharCode(key);
-							transformedChar = ch.toLocaleUpperCase();
-							this._editorInput.val(this._replaceCharAt(this._editorInput.val(),
-								cursorStartPosition, transformedChar));
-							this._setCursorPosition(cursorStartPosition + 1);
-							event.preventDefault();
-						}
-					}
-				} else if (($.inArray(cursorStartPosition, this._toLowerIndices) !== -1) &&
-					this._inComposition !== true) {
-					if (!event.ctrlKey && !event.altKey && ((key > 46 && key < 91) || (key > 145))) {
-
-						// Bug 207318. T.P. 4th Dec 2015 In case of webkit composition start is fired with different order and _inCompositio flag is not correctly set.
-						if (!$.ig.util.isWebKit || key !== 229) {
-							ch = String.fromCharCode(key);
-							transformedChar = ch.toLocaleLowerCase();
-							this._editorInput.val(this._replaceCharAt(this._editorInput.val(),
-								cursorStartPosition, transformedChar));
-							this._setCursorPosition(cursorStartPosition + 1);
-							event.preventDefault();
-						}
-					}
 				}
 			}
 			return noCancel;
 		},
 		_triggerKeyPress: function (event) { // MaskEditor
-			var cursorPosition,
+			var cursorPosition, position, transformedChar,
 				key = !event.charCode ? event.which : event.charCode,
 				ch;
 			if (this._super(event)) {
@@ -7368,6 +7339,30 @@
 					if (ch === this.options.unfilledCharsPrompt &&
 						$.inArray(cursorPosition, this._promptCharsIndices) === -1) {
 						this._promptCharsIndices.push(cursorPosition);
+					}
+
+					// #2370: The > and < flags convert the case of a character typed at their positions here,
+					// after _validateKey has checked it against the mask and selected the position it fills.
+					// With toUpper or toLower, igTextEditor has typed it there already and moved the caret on.
+					if (!event.ctrlKey && !event.altKey && !this._validateNonCharacter(event)) {
+						position = this._getSelection(this._editorInput[ 0 ]).start;
+						if (this.options.toUpper || this.options.toLower) {
+							position--;
+							ch = this._editorInput.val().charAt(position);
+						}
+						if ($.inArray(position, this._toUpperIndices) !== -1) {
+							transformedChar = ch.toLocaleUpperCase();
+						} else if ($.inArray(position, this._toLowerIndices) !== -1) {
+							transformedChar = ch.toLocaleLowerCase();
+						}
+
+						// A character whose other case is longer than one character (such as ß) stays as it is
+						if (transformedChar && transformedChar.length === 1 && transformedChar !== ch) {
+							this._editorInput.val(this._replaceCharAt(this._editorInput.val(),
+								position, transformedChar));
+							this._setCursorPosition(position + 1);
+							event.preventDefault();
+						}
 					}
 				}
 			}

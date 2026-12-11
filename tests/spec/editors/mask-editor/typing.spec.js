@@ -140,16 +140,15 @@ describe('igMaskEditor case conversion', () => {
         expect(editor.displayValue()).toBe('NN12NN');
     });
 
-    // Known bug MASK-CASE-KEYS, #2370 (tests/README.md): at a position with > or <, the editor
-    // converts the key on keydown, from its key code and without the mask's filter, so punctuation
-    // turns into other characters (- into ½), digits go into letter positions, and a selection is
-    // not replaced.
+    // #2370: until it was fixed, the editor converted a key typed at a position with > or < on
+    // keydown, from its key code and without the mask's filter, so punctuation turned into other
+    // characters (- into ½), digits went into letter positions, and a selection was not replaced.
     it.each([
         ['>CCCC', '', 'a-b', 'A-B_', 3],
         ['>LLL', '', '1a', 'A__', 1],
         ['<AA', '', '-1', '1_', 1],
         ['>CCC', 'abc', 'x', 'X__', 1],
-    ])('with the mask %s and the value "%s", turns typed %s into %s like any other mask (MASK-CASE-KEYS)', async (mask, value, typed, text, caret) => {
+    ])('with the mask %s and the value "%s", turns typed %s into %s like any other mask', async (mask, value, typed, text, caret) => {
         const editor = createEditor('igMaskEditor', { inputMask: mask, value });
         await editor.focus();
 
@@ -157,6 +156,54 @@ describe('igMaskEditor case conversion', () => {
 
         expect(editor.text()).toBe(text);
         expect(editor.selection()).toEqual({ start: caret, end: caret });
+    });
+
+    // #2370: the conversion looked at the caret before the key skipped a literal, so a letter typed
+    // in front of a literal was not converted.
+    it('converts a letter typed in front of a literal', async () => {
+        const editor = await emptyEditor('>CC-CC');
+
+        await editor.type('abcd');
+
+        expect(editor.text()).toBe('AB-CD');
+        expect(editor.selection()).toEqual({ start: 5, end: 5 });
+    });
+
+    // #2370: excludeKeys was not checked for a key typed at a position with > or <.
+    it('keeps out the excluded keys at the positions it converts', async () => {
+        const editor = await emptyEditor('>CCC', { excludeKeys: 'x' });
+
+        await editor.type('axb');
+
+        expect(editor.text()).toBe('AB_');
+    });
+
+    // The flags of the mask win over the toUpper and toLower options, as they do for pasted text.
+    it.each([
+        [{ inputMask: '<CC>CC', toUpper: true }, 'aBcD', 'abCD'],
+        [{ inputMask: '>CC<CC', toLower: true }, 'aBcD', 'ABcd'],
+    ])('with %j, turns typed %s into %s', async (options, typed, text) => {
+        const editor = await emptyEditor(options.inputMask, options);
+
+        await editor.type(typed);
+
+        expect(editor.text()).toBe(text);
+        expect(editor.selection()).toEqual({ start: 4, end: 4 });
+    });
+
+    // The upper case of ß is SS, two characters, which would not fit the position. Playwright types
+    // a character that is not on the US layout without key events, so the test sends the key press
+    // itself; the browser types nothing for it, as it is not trusted, so what counts is that the
+    // editor leaves the key to the browser and puts nothing into the field.
+    it('leaves a character whose other case is two characters to the browser, as it is', async () => {
+        const editor = await emptyEditor('>CCC');
+        const keypress = new KeyboardEvent('keypress', { key: 'ß', charCode: 223, keyCode: 223, which: 223, bubbles: true, cancelable: true });
+
+        editor.field()[0].dispatchEvent(keypress);
+
+        expect(keypress.defaultPrevented).toBe(false);
+        expect(editor.text()).toBe('___');
+        expect(editor.selection()).toEqual({ start: 0, end: 1 });
     });
 });
 
