@@ -1088,9 +1088,11 @@
             // D.A. 3 Sep. 2013 Bug#150671 Custom combo handler is not called when clicked on the list item.
             // Bound to igcomboselectionchanged event instead of click, because
             // click was not fired when cliking on the list item's text node.
+            // :data matches the same elements as :ui-igCombo, but exists also when igCombo is not loaded:
+            // jQuery 3 and later check the selector here and threw for :ui-igCombo (#2338)
             this.element
-                .on("igcomboselectionchanged", ":ui-igCombo", this._onComboListItemClick.bind(this))
-                .on("igcombodropdownclosed", ":ui-igCombo", this._onComboDropDownClose.bind(this));
+                .on("igcomboselectionchanged", ":data('ui-igCombo')", this._onComboListItemClick.bind(this))
+                .on("igcombodropdownclosed", ":data('ui-igCombo')", this._onComboDropDownClose.bind(this));
 
             this.collapseBtn
                 .on("igtoolbarbuttonclick", this._onCollapse.bind(this));

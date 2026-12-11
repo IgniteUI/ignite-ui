@@ -68,7 +68,6 @@ No test is red for a known product bug at the moment. When one is, list it here:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `TOOLBAR-COMBO-SELECTOR` | igToolbar: creating a toolbar throws `unsupported pseudo: ui-igCombo` with jQuery 3 and 4 unless igCombo is on the page, which `$.ig.loader` does not load for igToolbar (a regression from jQuery 1.9) | `toolbar/loader.spec.js` › *igToolbar loaded by the loader* › *creates a toolbar when igCombo is not on the page* | 3, 4 | #2338 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
