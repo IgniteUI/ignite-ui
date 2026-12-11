@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style type="text/css">
+        #htmlEditor {
+            margin-bottom: 10px;
+        }
+
+        #text_collapseButton,
+        #formatting_collapseButton {
+            display: none;
+        }
+
+        #toolbarHolder {
+            z-index: 99999;
+        }
+
+        /* Override sample's browser styles */
+        #htmlEditor h1, #htmlEditor h2, #htmlEditor h3, #htmlEditor h4, #htmlEditor h5, #htmlEditor h6 {
+            margin: 0px;
+        }
+
+        #htmlEditor h1 {
+            font-size: 1.9em;
+        }
+
+        #sampleContainer {
+            overflow: visible;
+        }
+    </style>
+</head>
+<body>
+    <div id="htmlEditor">
+        $$(gridDescription)
+    </div>
+
+    <div id="toolbarHolder">
+        <div id="text"></div>
+    </div>
+    <script src="../../TypeScriptSamples/html-editor/typescript.js"></script>
+</body>
+</html>

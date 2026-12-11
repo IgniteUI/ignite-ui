@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.financialchart.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+
+    <script src="../../data-files/Data.js" type="text/javascript"></script>
+    
+    <style type="text/css">
+        .optionContainer {
+            width: 200px;
+            margin: 2px;
+            padding: 2px;
+            display: inline-block;
+            border: 1px solid #e0e0e0;
+            -moz-border-radius: 4px;
+            -webkit-border-radius: 4px;
+            border-radius: 4px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div id="chart" style="width:98%;height:500px"></div>
+
+    <div style="width:98%;height:200px;margin:10px">
+        <fieldset id="chartOptions">
+            <legend>$$(XFC_OptionsPanelHeader)</legend>
+
+            <div class="optionContainer">
+                <label><input type="checkbox" name="chkVisible" id="chkVisible" checked>$$(XFC_ToolbarVisible)</label>
+            </div>
+        </fieldset>
+    </div>
+
+    <script>
+        $(function () {
+            var data = PriceData.AMZN();
+            $("#chart").igFinancialChart({
+                dataSource: data,
+                isToolbarVisible: true,
+            });
+
+            $("#chkVisible").change(function(evt){
+                $("#chart").igFinancialChart("option", "isToolbarVisible", evt.target.checked);
+            });
+        });
+    </script>
+
+</body>
+</html>

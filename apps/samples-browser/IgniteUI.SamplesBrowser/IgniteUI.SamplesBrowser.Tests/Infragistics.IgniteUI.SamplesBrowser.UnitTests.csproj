@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Tests of the samples browser: unit tests of its own code (ODataQuery, entities) and tests of the running app
+    through WebApplicationFactory (the data service, search, sample pages). `dotnet test` from this folder or on
+    the solution.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>IgniteUI.SamplesBrowser.Tests</RootNamespace>
+    <AssemblyName>Infragistics.IgniteUI.SamplesBrowser.UnitTests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!--
+    -p:IgniteUIWrapperSource=package (see the web project) builds the app against the published wrapper package, which
+    still has the defects the wrapper source fixes: the tests of those fixes (WrapperTests) are left out of that build.
+  -->
+  <PropertyGroup Condition="'$(IgniteUIWrapperSource)' == 'package'">
+    <DefineConstants>$(DefineConstants);IGNITEUI_WRAPPER_PACKAGE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- ASP.NET Core, as in the web project, for the tests that run the app in memory. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\IgniteUI.SamplesBrowser\Infragistics.IgniteUI.SamplesBrowser.csproj" />
+    <ProjectReference Include="..\Infragistics.IgniteUI.SamplesBrowser.Shared\Infragistics.IgniteUI.SamplesBrowser.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,154 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace Infragistics.Web.Mvc
+{
+    /// <summary>
+    /// HTML Helper extension methods for the igSplitter control
+    /// </summary>
+    public partial class InfragisticsSuite<TModel>
+    {
+        #region IGSplitter Extensions
+
+        /// <summary>
+        /// Renders the specified splitter model.
+        /// </summary>
+        /// <param name="splitterModel">The splitter model.</param>
+        /// <returns></returns>
+        public MvcHtmlString Splitter(SplitterModel splitterModel)
+        {
+            if (splitterModel == null)
+                throw new ArgumentNullException("splitterModel");
+
+            SplitterRenderer renderer = new SplitterRenderer(this.Helper, splitterModel);
+            return MvcHtmlString.Create(renderer.Render());
+        }
+
+        /// <summary>
+        /// Renders the splitter with the specified splitter model and html attributes.
+        /// </summary>
+        /// <param name="splitterModel">The splitter model.</param>
+        /// <param name="htmlAttributes">The HTML attributes.</param>
+        /// <returns></returns>
+        public MvcHtmlString Splitter(SplitterModel splitterModel, IDictionary<string, object> htmlAttributes)
+        {
+            if (splitterModel == null)
+                throw new ArgumentNullException("splitterModel");
+
+            splitterModel.HtmlAttributes = htmlAttributes;
+            SplitterRenderer renderer = new SplitterRenderer(this.Helper, splitterModel);
+            return MvcHtmlString.Create(renderer.Render());
+        }
+
+        /// <summary>
+        /// Renders the splitter with the specified splitter model and html attributes.
+        /// </summary>
+        /// <param name="splitterModel">The splitter model.</param>
+        /// <param name="htmlAttributes">The HTML attributes.</param>
+        /// <returns></returns>
+        public MvcHtmlString Splitter(SplitterModel splitterModel, object htmlAttributes)
+        {
+            if (splitterModel == null)
+                throw new ArgumentNullException("splitterModel");
+
+            splitterModel.HtmlAttributes = Helper.AnonymousObjectToAttributes(htmlAttributes);
+
+            SplitterRenderer renderer = new SplitterRenderer(this.Helper, splitterModel);
+            return MvcHtmlString.Create(renderer.Render());
+        }
+
+        /// <summary>
+        /// Renders the splitter with the specified id and model.
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <param name="splitterModel">The splitter model.</param>
+        /// <returns></returns>
+        public MvcHtmlString Splitter(string id, SplitterModel splitterModel)
+        {
+            if (id == null)
+                throw new ArgumentNullException("id");
+            if (id == string.Empty)
+                throw new ArgumentException(SR.GetString("Common_IdCannotBeEmpty"));
+            if (splitterModel == null)
+                throw new ArgumentNullException("splitterModel");
+            splitterModel.ID = id;
+
+            return MvcHtmlString.Create(new SplitterRenderer(this.Helper, splitterModel).Render());
+        }
+
+        /// <summary>
+        /// Renders the splitter with the specified id, model and html attributes.
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <param name="splitterModel">The splitter model.</param>
+        /// <param name="htmlAttributes">The HTML attributes.</param>
+        /// <returns></returns>
+        public MvcHtmlString Splitter(string id, SplitterModel splitterModel, IDictionary<string, object> htmlAttributes)
+        {
+            if (id == null)
+                throw new ArgumentNullException("id");
+            if (id == string.Empty)
+                throw new ArgumentException(SR.GetString("Common_IdCannotBeEmpty"));
+            if (splitterModel == null)
+                throw new ArgumentNullException("splitterModel");
+            splitterModel.ID = id;
+            splitterModel.HtmlAttributes = htmlAttributes;
+
+            return MvcHtmlString.Create(new SplitterRenderer(this.Helper, splitterModel).Render());
+        }
+
+        /// <summary>
+        /// Renders the splitter with the specified id, model and html attributes.
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <param name="splitterModel">The splitter model.</param>
+        /// <param name="htmlAttributes">The HTML attributes.</param>
+        /// <returns></returns>
+        public MvcHtmlString Splitter(string id, SplitterModel splitterModel, object htmlAttributes)
+        {
+            if (id == null)
+                throw new ArgumentNullException("id");
+            if (id == string.Empty)
+                throw new ArgumentException(SR.GetString("Common_IdCannotBeEmpty"));
+            if (splitterModel == null)
+                throw new ArgumentNullException("splitterModel");
+            splitterModel.ID = id;
+            splitterModel.HtmlAttributes = Helper.AnonymousObjectToAttributes(htmlAttributes);
+
+            return MvcHtmlString.Create(new SplitterRenderer(this.Helper, splitterModel).Render());
+        }
+
+        /// <summary>
+        /// Creates a wrapper to chain initialization properties on for the igSplitter control.
+        /// </summary>
+        /// <returns>Splitter model wrapper</returns>
+        public SplitterWrapper Splitter()
+        {
+            return new SplitterWrapper(this.Helper);
+        }
+
+        /// <summary>
+        /// Creates a wrapper to chain initialization properties on for the igSplitter control and sets its html attributes.
+        /// </summary>
+        /// <param name="htmlAttributes">The HTML attributes.</param>
+        /// <returns></returns>
+        public SplitterWrapper Splitter(IDictionary<string, object> htmlAttributes)
+        {
+            return new SplitterWrapper(this.Helper).HtmlAttributes(htmlAttributes);
+        }
+
+        /// <summary>
+        /// Creates a wrapper to chain initialization properties on for the igSplitter control and sets its html attributes.
+        /// </summary>
+        /// <param name="htmlAttributes">The HTML attributes.</param>
+        /// <returns></returns>
+        public SplitterWrapper Splitter(object htmlAttributes)
+        {
+            return new SplitterWrapper(this.Helper).HtmlAttributes(Helper.AnonymousObjectToAttributes(htmlAttributes));
+        }
+        #endregion
+    }
+}

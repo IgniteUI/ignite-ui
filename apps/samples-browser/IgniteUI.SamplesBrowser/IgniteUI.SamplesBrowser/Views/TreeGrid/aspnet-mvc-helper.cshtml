@@ -1,0 +1,62 @@
+﻿@using Infragistics.Web.Mvc
+@using IgniteUI.SamplesBrowser.Models
+@model IQueryable<IgniteUI.SamplesBrowser.Models.FileExplorer>
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script>    
+
+    <style>
+        .ui-icon.ui-igtreegrid-expansion-indicator.ui-icon-minus {
+            background: url(../../images/samples/tree-grid/opened_folder.png) !important;
+            background-repeat: no-repeat;
+        }
+        .ui-icon.ui-igtreegrid-expansion-indicator.ui-icon-plus {
+            background: url(../../images/samples/tree-grid/folder.png) !important;
+            background-repeat: no-repeat;
+        }
+		.ui-icon-plus:before {
+		    content: '' !important;
+		}
+		.ui-icon-minus:before{
+		    content: '' !important;
+		}
+    </style>
+</head>
+<body>
+
+    @(Html.Infragistics().TreeGrid(Model)
+        .ID("treegrid1")
+        .Width("100%")
+        .AutoGenerateColumns(false)
+        .PrimaryKey("ID")
+        .ChildDataKey("Files")
+        .RenderExpansionIndicatorColumn(true)
+        .InitialExpandDepth(1)
+        .Columns(column =>
+            {
+                column.For(x => x.ID).Hidden(true);
+                column.For(x => x.Name).HeaderText("$$(name)").Width("30%");
+                column.For(x => x.DateModified).HeaderText("$$(date_modified)").Width("20%");
+                column.For(x => x.Type).HeaderText("$$(type)").Width("20%");
+                column.For(x => x.Size).HeaderText("$$(size)").Width("20%");
+            })
+        .DataBind()
+        .Render()
+    )
+</body>
+</html>

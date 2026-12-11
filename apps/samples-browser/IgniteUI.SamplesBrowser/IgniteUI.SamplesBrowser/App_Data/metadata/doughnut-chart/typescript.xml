@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Using TypeScript</Title>
+    <Description>
+      This sample demonstrates how to create Doughnut Chart with a legend in TypeScript.
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript の使用</Title>
+    <Description>
+      このサンプルでは、TypeScript で凡例を持つドーナツ型チャートを作成する方法を紹介します。
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

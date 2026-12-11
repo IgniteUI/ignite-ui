@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Selection</Title>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates the Selection feature for the igGrid and it's cell and row mode.
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      Cell mode allows you to select individual or multiple cells. Row mode allows you to select individual or multiple rows. Each mode can be configured for single or multiple selection by setting the multipleSelection to true.
+      The top grid is configured in single cell selection mode. The bottom grid is configured in multiple row selection mode.
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Selection Overview (igGrid)" TopicName="iggrid-selection-overview"/>
+      <HelpTopic Title="Multiple Cell Selection (igGrid)" TopicName="iggrid-multiple-cell-selection"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>選択</Title>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルでは、igGrid の選択機能およびそのセルと行選択モードを示します。
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      セル モードでは、単一のセルまたは複数のセルを選択できます。行モードでは、単一の行または複数の行を選択できます。multipleSelection を true に設定すると、各モードを単一または複数の選択用に構成できます。
+      上のグリッドは単一セル選択モードに構成されます。下のグリッドは複数行選択モードに構成されます。
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="選択の概要 (igGrid)" TopicName="iggrid-selection-overview"/>
+      <HelpTopic Title="セルの複数選択" TopicName="iggrid-multiple-cell-selection"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridSelection" LinkUrl="ui.igGridSelection" />
+  </ApiLinks>
+  <Tags>Selection</Tags>
+</Sample>

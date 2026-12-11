@@ -1,0 +1,153 @@
+﻿@using Infragistics.Web.Mvc
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="@Url.Content("~/igniteui/css/themes/infragistics/infragistics.theme.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+    <style>
+        h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .group-fields {
+            margin-bottom: 10px;
+        }
+
+        .group-fields label {
+            display: block;
+            line-height: 18px;
+        }
+
+        .group-fields .inline {
+            display: inline;
+        }
+
+        .group-fields .ui-igcheckbox-normal {
+            margin-right: 5px;
+            float: left;
+        }
+
+        .group-fields .ui-igedit-container {
+            width: 230px;
+        }
+
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .group-fields.clearfix > div {
+            float: left;
+            margin-right: 10px;
+        }
+    </style>
+
+    <script src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="@Url.Content("~/igniteui/js/infragistics.core.js")"></script>
+    <script src="@Url.Content("~/igniteui/js/infragistics.lob.js")"></script> 
+
+    <script src="@Url.Content("~/igniteui/js/modules/i18n/regional/infragistics.ui.regional-i18n.js")"></script>
+    
+</head>
+<body>
+    <h3>$$(book_flight)</h3>
+    <div class ="group-fields">
+        <label for="currentTime">$$(current_time)</label>
+         @(Html.Infragistics().DateEditor()
+        .ID("currentTime")
+        .DateInputFormat("dateTime")
+        .Value(DateTime.Now)
+        .Render()
+        )
+    </div>
+    <div class="group-fields clearfix">
+        <div>
+            <label for="departure">$$(departure)</label>
+            @(Html.Infragistics().DateEditor()
+            .ID("departure")
+            .DateInputFormat("$$(date_input_format)")
+            .Value(DateTime.Today)
+            .AddClientEvent(DateEditorClientEvents.ValueChanged, "valueChanged")
+            .Render()
+            )
+        </div>
+        <div>
+            <label for="departureTime">$$(around)</label>
+            @(Html.Infragistics().DateEditor()
+            .ID("departureTime")
+            .Width(100)
+            .DateInputFormat("hh:mm")
+            .Value(DateTime.Now)
+            .ButtonType(TextEditorButtonType.Spin)
+            .Render()
+            )
+        </div>
+    </div>
+    <div class="group-fields clearfix">
+        <div>
+            <label for="return">$$(return)</label>
+            @(Html.Infragistics().DateEditor()
+            .ID("return")
+            .DateInputFormat("$$(date_input_format)")
+            .Value(DateTime.Now.AddDays(1))
+            .Render()
+            )
+        </div>
+        <div>
+            <label for="returnTime">$$(around)</label>
+            @(Html.Infragistics().DateEditor()
+            .ID("returnTime")
+            .Width(100)
+            .DateInputFormat("hh:mm")
+            .Value(DateTime.Now)
+            .ButtonType(TextEditorButtonType.Spin)
+            .Render()
+            )
+        </div>
+    </div>
+    <div class="group-fields">
+        @(Html.Infragistics().CheckBoxEditor()
+        .ID("oneWayTicket")
+        .Checked(false)
+        .AddClientEvent(CheckBoxEditorClientEvents.ValueChanged, "oneWayTicket")
+        .Render()
+        )
+        <label for="oneWayTicket">$$(oneway_ticket)</label>
+    </div>
+
+    <script type="text/javascript">
+
+        function valueChanged(evt, ui) {
+            if (ui.newValue instanceof Date) {
+                var nextDay = new Date(ui.newValue.getTime() + 24 * 60 * 60 * 1000);
+                $("#return").igDateEditor("option", "value", nextDay);
+            }
+        }
+
+        function oneWayTicket(evt, ui) {
+            if (ui.newState == true) {
+                $("#return").igDateEditor("option", "disabled", true);
+                $("#returnTime").igDateEditor("option", "disabled", true);
+
+            }
+            else {
+                $("#return").igDateEditor("option", "disabled", false);
+                $("#returnTime").igDateEditor("option", "disabled", false);
+
+            }
+        }
+
+    </script>
+</body>
+</html>

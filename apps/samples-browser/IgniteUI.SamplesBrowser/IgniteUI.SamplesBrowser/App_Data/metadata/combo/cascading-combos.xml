@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Cascading</Title>
+    <Description>Imagine that you want to find the office of a multicultural company. By selecting the value in any previous combo the next control's values are automatically filtered by the selected value in the previous combo box. This sample shows how to bind each instance of the igCombo control with separate data source.</Description>
+    <ShortDescription>This sample demonstrates the use of three cascading combo controls. </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Binding to Individual Data Sources" TopicName="igcombo-data-binding" />
+      <HelpTopic Title="Binding to Cascading Data Sources" TopicName="igcombo-cascading" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カスケード</Title>
+    <Description>たとえば、多国籍企業のオフィスを検索します。前のコンボの値を選択すると、次のコントロールの値は前のコンボの値に基づいて自動的にフィルターされます。このサンプルでは、igCombo コントロールのインスタンスを別のデータ ソースにバインドし、igCombo をカスケード データ ソースにバインドする方法を紹介します。最初の 2 つの igCombo インスタンスの結果は同じです。カスケード igCombo のプロパティの詳細について、「カスケード コンボ」のトピックを参照するか、API ドキュメントを参照してください。</Description>
+    <ShortDescription>このサンプルでは、3 つのカスケードするコンボ コントロールの使用方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="特定のデータ ソースにバインド" TopicName="igcombo-data-binding" />
+      <HelpTopic Title="カスケード データ ソースにバインド" TopicName="igcombo-cascading" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/cascading-combos.html</OSSSampleUrl>
+  <Tags>Data Binding,Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="parentComboKey" LinkUrl="ui.igcombo#options:parentComboKey" />
+    <ApiLink Text="parentCombo" LinkUrl="ui.igcombo#options:parentCombo" />
+    <ApiLink Text="cascadingDataSources" LinkUrl="ui.igcombo#options:cascadingDataSources" />
+  </ApiLinks>
+</Sample>

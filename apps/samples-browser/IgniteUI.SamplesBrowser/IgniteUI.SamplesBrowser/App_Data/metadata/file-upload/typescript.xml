@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>TypeScript</Title>
+    <Description>
+			The getFileInfoData method is used to create upload statistics.
+
+Note: For demonstration purposes, uploaded files must be smaller than 1 MB. Any files you upload on this page are not retained on our servers.
+    </Description>
+		<ShortDescription>This sample demonstrates the use of TypeScript for instantiating file upload.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>TypeScript</Title>
+    <Description>
+      getFileInfoData メソッドはアップロード統計情報の作成で使用されます。
+
+      注: アップロードするファイルは 1 MB 未満にする必要があります。このページにアップロードしたファイルは弊社のサーバーには保持されません。
+    </Description>
+		<ShortDescription>このサンプルでは、ファイル アップロードのインスタンス化で TypeScript の使用を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <JsFiddle Exclude="true" Reason="igUpload sends the files to its upload URL, which is relative to the page: from jsFiddle they would go to jsFiddle." />
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+
+  <IsFullPostBack>False</IsFullPostBack>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>TypeScript</Tags>
+  <ApiLinks>
+  </ApiLinks>
+</Sample>

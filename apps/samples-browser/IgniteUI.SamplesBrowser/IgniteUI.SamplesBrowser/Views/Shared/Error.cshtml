@@ -1,0 +1,65 @@
+﻿@using Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
+@inject Infragistics.IgniteUI.IgChrome.IgChromeService IgChrome
+@model ICustomErrorViewModel
+@{
+    var chrome = IgChrome.For(Context);
+    bool notFound = Context.Response.StatusCode == 404;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>@Model.PageTitle</title>
+    @if (chrome != null)
+    {
+        <meta name="ig-chrome" content="@chrome.Contract build=@chrome.Build" />
+        @Html.Raw(chrome.Head)
+    }
+    <link href="@Url.Content("~/css/all.css")" rel="stylesheet" />
+
+    <script type="text/javascript" src="@Url.Content("~/js/modernizr.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/js/jquery-ui.min.js")"></script>
+
+    <script src="https://use.typekit.net/hgp6gkf.js"></script>
+    <script>try { Typekit.load({ async: true }); } catch (e) { }</script>
+</head>
+<body>
+    @if (chrome != null)
+    {
+        <div class="ig-chrome-header" style="position: sticky; top: 0; z-index: 50">
+            @Html.Raw(chrome.Header)
+        </div>
+    }
+
+    <div id="wrapperDiv">
+        <section class="igw-error-page-space">
+            <div class="error-section-overlay"></div>
+            <div class="igw-wrapper igw-error-wrapper">
+                <div id="sampleNavigation" class="ui-helper-clearfix">
+                    @if (notFound)
+                    {
+                        <h1 id="sample-title" class="pageTitle errorPageTitle">@Resources.Main.NotFound</h1>
+                        <h5 class="white_font">@Resources.Main.ErrMsg1</h5>
+                        <h6 class="white_font">@Resources.Main.ErrMsg2</h6>
+                        <p style="margin-bottom: 30px">@Resources.Main.ErrMsg3</p>
+                    }
+                    else
+                    {
+                        <h1 id="sample-title" class="pageTitle errorPageTitle">@Model.Heading</h1>
+                        <p style="margin-bottom: 30px">@Html.Raw(Model.Message)</p>
+                    }
+                    <ul class="list_style_none fifth clearfix" style="padding-bottom: 10px;">
+                        <li style="display: inline-block;"><a href="@Url.Content("~/grid/overview")" style="text-decoration:none">@Resources.Main.HomeButton</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        @if (chrome != null)
+        {
+            @Html.Raw(chrome.Footer)
+        }
+    </div>
+</body>
+</html>

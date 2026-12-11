@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC Helper</Title>
+    <Description>This sample demonstrates how to utilize the ASP.NET MVC helper to implement a file explorer with the igTreeGrid control. You can see how to customize the expand and collapse icons.</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC ヘルパー</Title>
+    <Description>このサンプルでは、ASP.NET MVC ヘルパーを使用し、igTreeGrid コントロールでファイル エクスプローラーを実装する方法を紹介します。展開アイコンおよび縮小アイコンをカスタマイズできます。</Description>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <Tags>ASP.NET MVC,Data Binding</Tags>
+  <ApiLinks>
+    <ApiLink Text="childDataKey" LinkUrl="ui.igtreegrid#options:childDataKey" />
+    <ApiLink Text="initialExpandDepth" LinkUrl="ui.igtreegrid#options:initialExpandDepth" />
+    <ApiLink Text="renderExpansionIndicatorColumn" LinkUrl="ui.igtreegrid#options:renderExpansionIndicatorColumn" />
+  </ApiLinks>
+</Sample>

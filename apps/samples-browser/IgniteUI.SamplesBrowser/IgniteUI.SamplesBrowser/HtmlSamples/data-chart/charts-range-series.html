@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Range Category Series</title>
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+      
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <script type="text/javascript" src="../../data-files/temperature.js"></script>
+
+    <script id="tooltipTemplate" type="text/x-jquery-tmpl">
+        <div>
+            <span id="tooltipValue">$$(Chart_lbl_philadelphia): ${item.PhiladelphiaTemp}</span><br />
+            <span id="Span1">$$(Chart_lbl_nyc): ${item.NewYorkCityTemp}</span>
+        </div>
+    </script>
+
+    <script type="text/javascript">
+
+        $(function () {
+            function CreateChart(selector, seriesType, title) {
+                $(selector).igDataChart({
+                    width: "250px",
+                    height: "250px",
+                    dataSource: data,
+                    title: title,
+                    subtitle: "$$(Chart_title_temperature)",
+                    horizontalZoomable: true,
+                    verticalZoomable: true,
+                    windowResponse: "immediate",
+                    axes: [{
+                        name: "xAxis",
+                        type: "categoryX",
+                        label: "Time"
+                    },
+                    {
+                        name: "yAxis",
+                        type: "numericY",
+                        title: "$$(Data_TemperatureUnits)",
+                    }],
+                    series: [{
+                        type: seriesType,
+                        name: "series1", 
+                        xAxis: "xAxis",
+                        yAxis: "yAxis",
+                        lowMemberPath: "NewYorkCityTemp",
+                        highMemberPath: "PhiladelphiaTemp",
+                        tooltipTemplate: "tooltipTemplate",
+                        showTooltip: true,
+                        isHighlightingEnabled: true,
+                        isTransitionInEnabled: true
+                    }]
+                });
+            }
+
+            CreateChart("#chartArea", "rangeArea", "$$(SeriesType_RangeArea)");
+            CreateChart("#chartColumn", "rangeColumn", "$$(SeriesType_RangeColumn)");
+        });
+    </script>
+
+    <style type="text/css"> 
+        .chart
+        {
+            display: inline-block; 
+        }
+    </style>
+
+    <div class="chartContainer">
+        <div> 
+            <div class="chart" id="chartArea"></div> 
+            <div class="chart" id="chartColumn"></div>
+        </div>
+        <div class="NOAAdata-attribution">
+            $$(Chart_lbl_weatherDataFrom):<br />
+            <a href="http://www.noaa.gov/" target="_blank">NOAA</a>
+        </div>
+    </div>
+
+</body>
+</html>

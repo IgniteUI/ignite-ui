@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Related Videos</Title>
+    <Description>
+      The video player can offer a choice of related videos to watch in the same video player control or on a separate page.
+
+      Note: When running this sample on a mobile device, the default device video player controls are rendered, unless the Modernizr JavaScript library is undefined. If for some reason you don't have the Modernizr library available on your page, the igVideoPlayer control is rendered, which in some cases may have fewer touch capabilities than the default device video player. That's why this sample uses the Modernizr library and in mobile contexts the igVideoPlayer falls back to the default device video player.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how to display a list of related videos for viewing in the jQuery video player.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>関連ビデオ</Title>
+    <Description>
+      ビデオ プレーヤーは、同じビデオ プレーヤー コントロールまたは他のページで関連ビデオを表示できます。
+      注: このサンプルをモバイル デバイスで実行する場合、Modernizr JavaScript ライブラリが未定義である以外、デフォルトのデバイス ビデオ プレーヤー コントロールを描画します。Modernizr ライブラリがページで利用できない場合、igVideoPlayer コントロールを描画します。この場合、デフォルト デバイス ビデオ プレーヤーよりタッチ機能が少ない場合があります。そのため、このサンプルでは Modernizr ライブラリを使用し、モバイル デバイスでは igVideoPlayer ではなくデフォルト デバイス ビデオ プレーヤーを使用します。
+    </Description>
+    <ShortDescription>このサンプルは、jQuery ビデオ プレーヤーで関連ビデオの一覧を表示する方法を紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>Remote</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/video-player/related-videos.html</OSSSampleUrl>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="relatedVideos" LinkUrl="ui.igvideoplayer#options:relatedVideos" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC</Title>
+		<ShortDescription>
+        <![CDATA[
+				This sample demonstrates how to use the ASP.NET MVC helper to implement remote features functionalities for the igHierarchicalGrid.
+      ]]>
+    </ShortDescription>
+		<Description>
+			<![CDATA[
+      The igHierarchicalGrid ASP.NET MVC helper contains a GridDataSourceAction attribute class that greatly simplifies server-side grid requests processing. Given an IEnumerable/IQueryable data source, a controller method decorated with this attribute will automatically process grid features requests and will return the transformed data back to the igHierarchicalGrid in JSON format.
+			Use the Paging, Sorting and Filtering features to experience the remote igHierarchicalGrid capabilities.
+      ]]>
+		</Description>
+    <HelpTopics>
+      <HelpTopic Title="Initializing igHierarchicalGrid" TopicName="ighierarchicalgrid-initializing"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC</Title>
+		<ShortDescription>
+			<![CDATA[
+      このサンプルでは、ASP.NET MVC ヘルパーを使用し、igHierarchicalGrid でリモート機能を実装する方法を紹介します。
+			]]>
+		</ShortDescription>
+    <Description>
+        <![CDATA[
+      igHierarchicalGrid ASP.NET MVC ヘルパーは、サーバー側のグリッド要求の処理を実行する GridDataSourceAction 属性クラスを含みます。IEnumerable/IQueryable データ ソースの場合、この属性を持つコントローラー メソッドは、グリッド機能の要求を自動的に処理し、変換されたデータを igHierarchicalGrid に JSON 形式で返します。<br/>
+      igHierarchicalGrid はリモートのページング、並べ替え、およびフィルタリング機能を提供します。
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igHierarchicalGrid の初期化" TopicName="ighierarchicalgrid-initializing"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>ASP.NET MVC,Data Binding</Tags>
+</Sample>
+

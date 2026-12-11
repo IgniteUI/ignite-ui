@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+
+</head>
+<body>
+    <div style="float: left; width: 70%;">
+        <div style="text-align: center; width: 100%; font: 16px Arial, Helvetica, sans-serif;">$$(ConfigureLegendTitle)</div>
+        <div style="text-align: center; width: 100%; margin: 10px 0; font: 12px Arial, Helvetica, sans-serif;">$$(ConfigureLegendSubtitle)*</div>
+
+        <!-- Target element for the igDoughnutChart -->
+        <div id="chart"></div>
+
+        <div style="margin: 10px 0; font: 12px Arial, Helvetica, sans-serif;">$$(ConfigureLegendMeasurement)</div>
+    </div>
+    <div id="legend" style="float: left"></div>
+    <script>
+
+        $(function () {
+
+            var data = [
+                { "CountryName": "$$(China)", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+                { "CountryName": "$$(India)", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+                { "CountryName": "$$(UnitedStates)", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+                { "CountryName": "$$(Indonesia)", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+                { "CountryName": "$$(Brazil)", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }
+            ];
+
+            $("#chart").igDoughnutChart({
+                width: "100%",
+                height: "550px",
+                innerExtent: 20,
+                series:
+                [
+                    {
+                        name: "Pop1990",
+                        labelMemberPath: "Pop1990",
+                        valueMemberPath: "Pop1990",
+                        dataSource: data,
+                        formatLabel: function (context) {
+                            return "(" + context.itemLabel + ")";
+                        }
+                    },
+                    {
+                        name: "Pop2008",
+                        labelMemberPath: "CountryName",
+                        valueMemberPath: "Pop2008",
+                        dataSource: data,
+                        legend: { element: "legend" },
+                        formatLabel: function (context) {
+                            return context.itemLabel + " (" + context.item.Pop2008 + ")";
+                        }
+                    }
+                ],
+                // the legend items get refreshed every time the doughnut is re-rendered
+                // use this event to update the legend items labels
+                holeDimensionsChanged: function () {
+                    updateLegendItems();
+                }
+            });
+
+            // the legend items have the value associated with the specific series in parentheses ()
+            // remove this text making the legend applicable for both series
+            function updateLegendItems() {
+                $(".ui-chart-legend-item-text > span").each(function () {
+                    var txt = $(this).text(),
+                    idx = txt.lastIndexOf("(");
+                    if (idx != -1) {
+                        $(this).text(txt.substr(0, idx));
+                    } else {
+                        return false;
+                    }
+                });
+            }
+
+            updateLegendItems();
+        });
+    </script>
+
+</body>
+</html>

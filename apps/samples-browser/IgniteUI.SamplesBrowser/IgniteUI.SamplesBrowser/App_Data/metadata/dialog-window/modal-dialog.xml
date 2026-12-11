@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Modal Dialog</Title>
+    <Description></Description>
+  <ShortDescription>
+    This sample shows you how to create a modal igDialog.
+  </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Modal State" TopicName="igdialog-modal-state" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>モーダル ダイアログ</Title>
+    <Description></Description>
+    <ShortDescription>
+      このサンプルでは、モーダル igDialog を作成する方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="モーダル状態" TopicName="igdialog-modal-state" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/dialog-window/modal-dialog.html</OSSSampleUrl>
+  <TOC>
+    <Sample>modal-dialog</Sample>
+  </TOC>
+  <IsFullPostBack>False</IsFullPostBack>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="modal" LinkUrl="ui.igDialog#options:modal" />
+  </ApiLinks>
+</Sample>

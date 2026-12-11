@@ -1,0 +1,126 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>KO Sample</title>
+		<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+
+    <link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+    <link type="text/css" href="/lib/jquery-ui/themes/base/datepicker.css" rel="stylesheet" />
+ 
+	<!--EN Localization-->
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+
+	<!--/EN Localization-->
+	
+	<!--JS Debug-->
+	
+
+
+   <script type='text/javascript' src="https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-debug.js" integrity="sha384-ZhVAvFbq3+TqnkvR5D4QDRKpEPYFHiwxkWgBbaxeB/Ab3gFmzDepK2K95M8hfYZY" crossorigin="anonymous"></script>
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/knockout.mapping/2.4.1/knockout.mapping.js" integrity="sha384-1EychrlnwSkS4Twa5AmQNzQIhx/APEO3rDnF4j4+NuvnxeA0W8HXlUjTdbivfNxh" crossorigin="anonymous"></script>
+	
+	<script type='text/javascript' src='data/adventureWorksCustomerSales.js'></script>
+	
+	<script type="text/javascript" src="/ig/js/extensions/infragistics.datasource.knockoutjs.js"></script>
+	<script type="text/javascript" src="/ig/js/extensions/infragistics.ui.grid.knockout-extensions.js"></script>
+	
+  <style type="text/css">
+  body {
+   font-size: 12px;
+  }
+ </style>
+ <script type="text/javascript">
+
+     var itemsModel;
+
+		function Item(id, name, age, title) {
+			return {
+			 id: ko.observable(id),
+			 name: ko.observable(name),
+			 age: ko.observable(age),
+			 title: ko.observable(title)
+			};
+		};
+		
+     $(document).ready(function () {
+	 
+		$("#commit").bind("click", function () {
+			$("#grid1").igGrid("commit");
+		});
+
+         // Overall viewmodel for this screen, along with initial state
+         function ItemsViewModel() {
+             var self = this;
+
+             // add some items manually
+             self.data = ko.observableArray([
+            new Item(1, "One description", 5, "Title 1"),
+            new Item(2, "Two description", 6, "Title 2"),
+            new Item(3, "Three description", 7, "Title 3"),
+            new Item(4, "Four description", 8, "Title 4"),
+            new Item(5, "Five description", 9, "Title 5"),
+            new Item(6, "Six description", 10, "Title 6")
+        ]);
+
+             //self.hierarchicalData = ko.observableArray(sourceData.Records);
+             for (var i = 0; i < 1000; i++) {
+                 self.data.push(new Item(i + 6, (i + 6) + " description", i + 10, "Title " + (i + 6)));
+             }
+         }
+         itemsModel = new ItemsViewModel();
+         ko.applyBindings(itemsModel);
+     });
+</script>
+</head>
+<body>
+	<!--
+	<table>
+    <thead><tr>
+    </tr></thead>
+		<tbody data-bind="foreach: data">
+		    <tr>
+				<td data-bind="text: id"></td>
+				<td data-bind="text: name"></td>
+				<td data-bind="text: age"></td>
+				<td data-bind="text: title"></td>
+			</tr>
+		</tbody>
+</table>
+-->
+<span data-bind="text: data()[0].id"></span>
+<table id="grid1" data-bind="igGrid: {dataSource: data, height: 400, primaryKey: 'id', autoCommit: false, 
+	features: [ {
+		name: 'Updating', editMode: 'row',
+		}
+	]
+
+ }"></table>
+ 
+ <input type="button" id="commit" value="commit"></input>
+ <!--
+ <table id="grid2" data-bind="igHierarchicalGrid: {dataSource: hierarchicalData, height: 400 ,
+	columns: [
+		{
+			key: 'ProjectId', headerText: 'Project ID', dataType: 'date'
+		},
+		{
+			key: 'StartDate', headerText: 'Start Date', dataType: 'date'
+		},
+		{
+			key: 'EndDate', headerText: 'End Date', dataType: 'date'
+		}
+	],
+	dataSourceType: 'json',
+	columnLayouts: [
+		{
+			key: 'Developers',
+			responseDataKey: 'Records'
+		}
+	]
+ }"></table>
+ -->
+</body>
+</html>

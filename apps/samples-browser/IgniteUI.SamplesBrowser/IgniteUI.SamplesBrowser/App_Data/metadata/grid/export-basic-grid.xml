@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Export Basic Grid to Excel</Title>
+    <Description>
+      Use this component on your page along with the igGrid, and with a few lines of code—boom!
+      You can export what users are looking at into an Excel file without any round-tripping to the server. This sample shows exporting a simple grid to Excel.
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter Overview" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel Library Overview" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="Using the JavaScript Excel Library" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本グリッドを Excel にエクスポート</Title>
+    <Description>
+      このコンポーネントは、最小限のコードで igGrid と使用できます。
+      サーバーとの送信なしで表示されるデータを Excel ファイルにエクスポートできます。このサンプルでは、簡易なグリッドを Excel へエクスポートする方法を紹介します。
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGridExcelExporter の概要" TopicName="iggridexcelexporter-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの概要" TopicName="javascript-excel-library-overview"/>
+      <HelpTopic Title="JavaScript Excel ライブラリの使用" TopicName="using-the-javascript-excel-library"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="igGridExcelExporter" LinkUrl="ig.gridexcelexporter" />
+  </ApiLinks>
+  <Tags>Exporting</Tags>
+</Sample>

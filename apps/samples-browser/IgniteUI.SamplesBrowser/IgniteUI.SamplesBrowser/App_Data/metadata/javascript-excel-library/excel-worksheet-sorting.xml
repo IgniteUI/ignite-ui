@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Excel Worksheet Sorting</Title>
+    <Description>
+    This sample demonstrate the Excel engine worksheet level sorting in descending order.   
+    </Description>
+    <ShortDescription>
+      This sample demonstrate the Excel engine worksheet level sorting in descending order.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Javascript Excel Worksheet Sorting" TopicName="JavaScript-Excel-Library-Worksheet-Level-Sorting"/>
+       </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>Excel ワークシートの並べ替え</Title>
+    <Description>
+      このサンプルは Excel エンジンのワークシート レベルで降順に並べ替える方法を紹介します。
+    </Description>
+    <ShortDescription>
+      このサンプルは Excel エンジンのワークシート レベルで降順に並べ替える方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="JavaScript Excel ワークシートの並べ替え" TopicName="JavaScript-Excel-Library-Worksheet-Level-Sorting"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grid Excel Exporter, Data Binding, Excel</Tags>
+</Sample>

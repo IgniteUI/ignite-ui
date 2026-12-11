@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Flat Data Binding</Title>
+    <ShortDescription>This sample demonstrates how to bind the igPivotGrid to an igOlapFlatDataSource using an igPivotDataSelector for data selection.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igPivotGrid to an HTML Page" TopicName="igpivotgrid-adding-to-an-html-page"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>フラット データ バインディング</Title>
+    <ShortDescription>このサンプルでは、igPivotGrid を igOlapFlatDataSource にバインドする方法を説明します。データ選択で igPivotDataSelector が使用されています。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igPivotGrid の HTML ページへの追加" TopicName="igpivotgrid-adding-to-an-html-page"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Tags>Data Binding,OLAP</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igPivotGrid#options:dataSource" />
+    <ApiLink Text="ig.OlapFlatDataSource" LinkUrl="ig.OlapFlatDataSource" />
+  </ApiLinks>
+</Sample>
+
+

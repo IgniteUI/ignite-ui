@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Remote Features</Title>
+    <Description>
+      <![CDATA[
+      Requests are handled by the Ignite UI for jQuery TreeGrid MVC Helper Wrapper, which automatically adds the sorting, filtering, and paging parameters to the request and returns the data in the appropriate format for the igTreeGrid. For this to work, the controller action method responsible for sorting, paging, and filtering should be decorated with TreeGridDataSourceAction attribute. Finally, IQuerable data provider should be passed as a view model.
+      ]]>
+    </Description>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates how to set up the remote features of the igTreeGrid: sorting, filtering, and paging.
+      ]]>
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>リモート機能</Title>
+    <Description>
+      <![CDATA[
+      要求は Ignite UI for jQuery TreeGrid MVC ヘルパー ラッパーによって処理されます。自動的に並べ替え、フィルター、ページング パラメーターを要求に追加し、igTreeGrid に適切な書式でデータを返します。並べ替え、ページング、およびフィルターを実行するコントローラー操作メソッドに TreeGridDataSourceAction 属性を含む必要があります。最後に IQueryable データ プロバイダーはビュー モデルとして渡される必要があります。
+      ]]>
+    </Description>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルでは、igTreeGrid のリモート機能 (並べ替え、フィルター、ページング) の設定を紹介します。
+      ]]>
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>ASP.NET MVC</Tags>
+  <ApiLinks>
+    <ApiLink Text="childDataKey" LinkUrl="ui.igtreegrid#options:childDataKey" />
+    <ApiLink Text="initialExpandDepth" LinkUrl="ui.igtreegrid#options:initialExpandDepth" />
+    <ApiLink Text="renderExpansionIndicatorColumn" LinkUrl="ui.igtreegrid#options:renderExpansionIndicatorColumn" />
+  </ApiLinks>
+</Sample>

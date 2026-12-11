@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+
+
+	<script type="text/javascript" src="/ig/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	
+	<script type="text/javascript">
+			window.onerror = function (errorMsg, url, lineNumber, column, errorObj) {
+				alert('Error: ' + errorMsg + ' Script: ' + url + ' Line: ' + lineNumber
+				+ ' Column: ' + column + ' StackTrace: ' +  errorObj);
+			}
+		$(document).ready(function () {
+			/* 
+			 * General
+			 */
+			$('#successEditor').igNumericEditor({ placeHolder: "focus me" });
+			$('#successEditor').igNotifier({ showOn: "focus", state: "success" });
+			
+			$('#successEditor1').igNumericEditor();
+			$("#successEditor1").igNotifier({
+				direction: "right",
+				messages: {
+					info: "Heads up! This alert needs your attention, but it's not super important.",
+					success: "Well done! You successfully read this important alert message.",
+					warning: "Warning! Better check yourself, you're not looking too good.",
+					error: "Oh snap! Change a few things up and try submitting again."
+				}
+			}).igNotifier("notify", "success");
+			
+			$("#state").on("change", function myfunction() {
+				var state = $(this).find("option:selected").text();
+
+				$("#successEditor1").igNotifier("option", "state", state);
+			});
+			
+			$("#mode").on("change", function myfunction() {
+				var mode = $(this).find("option:selected").text();
+
+				$("#successEditor1").igNotifier("option", "mode", mode);
+			});
+			
+			$("#show").on("click", function myfunction() {
+				$("#successEditor1").igNotifier("show");
+			});
+			$("#hide").on("click", function myfunction() {
+				$("#successEditor1").igNotifier("hide");
+			});
+			
+			$('#infoEditor').igNumericEditor({ placeHolder: "focus me" });
+			$("#infoEditor").igNotifier({
+				direction: "right",
+				messages: {
+					info: "Heads up! This alert needs your attention, but it's not super important.",
+					success: "Well done! You successfully read this important alert message.",
+					warning: "Warning! Better check yourself, you're not looking too good.",
+					error: "Oh snap! Change a few things up and try submitting again."
+				}
+			}).igNotifier("notify", "info");
+			
+			$('#warningEditor').igNumericEditor({ placeHolder: "focus me" });
+			$("#warningEditor").igNotifier({ showOn: "focus"});
+			
+			$('#warningEditor2').igNumericEditor();
+			$("#warningEditor2")
+				.igNotifier({ direction: "right" })
+				.igNotifier("notify", "warning", "Warning! Better check yourself, you're not looking too good.");
+			
+			$('#errorEditor').igNumericEditor({ placeHolder: "focus me" });
+			$("#errorEditor").igNotifier({ direction: "bottom", showOn: "focus", state: "error", mode: "popover" });
+			
+			$('#errorEditor1').igNumericEditor();
+			$("#errorEditor1").igNotifier({
+			    direction: "right",
+			    mode: "popover",
+				messages: {
+					info: "Heads up! This alert needs your attention, but it's not super important.",
+					success: "Well done! You successfully read this important alert message.",
+					warning: "Warning! Better check yourself, you're not looking too good.",
+					error: "Oh snap! Change a few things up and try submitting again."
+				}
+			}).igNotifier("notify", "error");
+			
+			/* 
+			 * Inline
+			 */
+			
+			$("#sSuccessEditor").igTextEditor().igNotifier({ mode: "inline" })
+				.igNotifier("notify", "success", "Well done! You successfully read this important alert message.");
+				
+		    $("#sInfoEditor").igTextEditor().igNotifier({ mode: "inline" })
+				.igNotifier("notify", "info", "No idea why anyone would use this for info....");
+		    $("#sWarningEditor").igTextEditor().igNotifier({ mode: "inline" })
+				.igNotifier("notify", "warning", "Warning! Better check yourself, you're not looking too good.");
+		    $("#sErrorEditor").igTextEditor().igNotifier({ mode: "inline" })
+				.igNotifier("notify", "error", "Oh snap! Change a few things up and try submitting again.");	
+			/* 
+			 * Auto
+			 */
+			$('#textEditor').igTextEditor({
+				maxLength: 2
+			});
+			
+			$('#textEditor1').igTextEditor({listItems: [ 1, 2 ], isLimitedToListValues: true});
+			
+			$('#textEditor2').igNumericEditor({ minValue: 0,  maxValue: 2,});
+			
+			$('#spinEditor').igNumericEditor({ 
+				dataMode: 'int', 
+				buttonType: 'spin', 
+				spinDelta: 1, 
+				minValue: 0, 
+				maxValue: 2,
+				spinWrapAround: true
+			});
+			
+			$('#spinEditor1').igNumericEditor({ 
+				dataMode: 'int', 
+				buttonType: 'spin', 
+				spinDelta: 1, minValue: 0, 
+				maxValue: 2, 
+				spinWrapAround: false
+			});
+		});
+		
+	</script>
+</head>
+<body>
+	<h1>General States: </h1>
+	<h3>success messages</h3>
+	<div id="successEditor"></div>
+	<div id="successEditor1"></div>
+	<div>
+		<select id="state">
+			<option value="success" selected>success</option>
+			<option value="info">info</option>
+			<option value="warning">warning</option>
+			<option value="error">error</option>
+		</select>
+		<label>Mode:</label>
+        <select id="mode">
+            <option value="auto" selected>auto</option>
+            <option value="popover">popover</option>
+            <option value="inline">inline</option>
+        </select>
+		<button id="show"> show</button>
+		<button id="hide"> hide</button>
+	</div>
+	<h3>right positioned info message</h3>
+	<div id="infoEditor"></div>
+	<h3>warning messages</h3>
+	<p>direction on first set to "left", should revert to top because of position:</p>
+	<div id="warningEditor"></div>
+	<div id="warningEditor2"></div>	
+	<h3>error messages</h3>
+	<p>direction on first set to "bottom"</p>
+	<div id="errorEditor"></div>	
+	<div id="errorEditor1"></div>	
+	
+	<h1>Inline States: </h1>
+	<h3>success messages</h3>
+	<div id="sSuccessEditor"></div>
+	<h3>right positioned info message</h3>
+	<div id="sInfoEditor"></div>
+	<h3>warning messages</h3>
+	<div id="sWarningEditor"></div>
+	<h3>error messages</h3>
+	<div id="sErrorEditor"></div>	
+	
+	<br />
+	
+	<h1>Auto warnings: </h1>
+	<h3>Max value warnings:</h3>
+	<p> paste this text below:</p>
+	<div id="textEditor"></div>
+	<p> type anything other than 1,2 in the editor:</p>
+	<div id="textEditor1"></div>
+	<p> values between 0 and 2:</p>
+	<div id="textEditor2"></div>
+	<h3>spin-over messages</h3>
+	<p> spinWrapAround active, 0 - 2:</p>
+	<div id="spinEditor"></div>
+	<p> spin down and up to 2:</p>
+	<div id="spinEditor1"></div>
+	
+</body>
+</html>

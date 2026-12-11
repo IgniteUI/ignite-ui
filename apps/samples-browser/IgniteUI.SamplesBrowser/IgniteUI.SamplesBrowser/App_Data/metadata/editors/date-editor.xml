@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Date Editor</Title>
+    <Description></Description>
+<ShortDescription>The sample shows a basic use of igDateEditor control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring" TopicName="configuring-igeditors-at-runtime" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>日付エディター</Title>
+    <Description></Description>
+<ShortDescription>このサンプルは、igDateEditor コントロールの基本的な使用方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="構成" TopicName="configuring-igeditors-at-runtime" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/editors/date-editor.html</OSSSampleUrl>
+  <Tags></Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igDateEditor" LinkUrl="ui.igdateeditor" />
+    <ApiLink Text="dateInputFormat" LinkUrl="ui.igdateeditor#options:dateInputFormat" />
+    <ApiLink Text="dataMode" LinkUrl="ui.igdateeditor#options:dataMode" />
+    <ApiLink Text="buttonType" LinkUrl="ui.igdateeditor#options:buttonType" />
+  </ApiLinks>
+</Sample>
+

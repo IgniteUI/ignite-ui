@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Tests of the ASP.NET Core wrappers (Infragistics.Web.AspNetCore, #18): the markup and scripts the helpers render,
+    the data the models and action filters answer with, and the upload middleware, against in-memory data and an
+    in-memory server (TestServer). They run on net10.0 against the wrapper's net10.0 build:
+      dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Infragistics.Web.AspNetCore.Tests</RootNamespace>
+    <AssemblyName>Infragistics.Web.AspNetCore.Tests</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- xUnit1051: the tests pass no cancellation token; they are short and use an in-memory server. -->
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <!-- 3.x: xUnit v3 4.x runs only on Microsoft.Testing.Platform, which `dotnet test` on the .NET 10 SDK needs a
+         global.json to opt into; these tests run through VSTest, like the samples browser's. -->
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Infragistics.Web.AspNetCore\Infragistics.Web.AspNetCore.csproj" />
+  </ItemGroup>
+
+</Project>

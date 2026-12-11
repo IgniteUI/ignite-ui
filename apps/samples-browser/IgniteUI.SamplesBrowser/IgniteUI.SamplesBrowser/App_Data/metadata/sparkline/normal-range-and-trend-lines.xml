@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Range and Trend Lines</Title>
+    <Description>
+			To set a normal range, provide values for normalRangeMinimum and normalRangeMaximum and set the normalRangeVisibility. There are many styles of trend lines to choose from. To enable the trend line, choose the trend line type that is best for your application and set the trendLineType option.
+		</Description>
+		<ShortDescription>This sample shows the normal range and trend line functionality.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igsparkline-overview" />
+      <HelpTopic Title="Visual Elements" TopicName="igsparkline-visual-elements" />
+      <HelpTopic Title="Configuring" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>範囲およびトレンドライン</Title>
+    <Description>
+      標準範囲を設定するには、normalRangeMinimum および normalRangeMaximum 値を設定し、normalRangeVisibility を設定します。トレンドラインにはさまざまなスタイルがあります。トレンドラインを有効にするには、アプリケーションに適切なトレンドライン タイプを選択して trendLineType オプションを設定します。
+    </Description>
+<ShortDescription>
+  このサンプルは標準範囲およびトレンドライン機能を紹介します。
+</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igsparkline-overview" />
+      <HelpTopic Title="視覚要素" TopicName="igsparkline-visual-elements" />
+      <HelpTopic Title="構成" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="normalRangeVisibility" LinkUrl="ui.igsparkline#options:normalRangeVisibility" />
+    <ApiLink Text="normalRangeMinimum" LinkUrl="ui.igsparkline#options:normalRangeMinimum" />
+    <ApiLink Text="normalRangeMaximum" LinkUrl="ui.igsparkline#options:normalRangeMaximum" />
+    <ApiLink Text="trendLineType" LinkUrl="ui.igsparkline#options:trendLineType" />
+  </ApiLinks>
+</Sample>

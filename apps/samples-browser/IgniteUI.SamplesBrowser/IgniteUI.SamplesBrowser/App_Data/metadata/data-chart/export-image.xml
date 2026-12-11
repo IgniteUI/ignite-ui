@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Export image</Title>
+    <ShortDescription>
+      This sample demonstrates how to export the chart as a JPG image by using exportImage method. 
+    </ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Series Types (igDataChart)" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="Binding igDataChart to Data" TopicName="igdatachart-databinding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>画像のエクスポート</Title>
+    <ShortDescription>このサンプルは、exportImage メソッドを使用してチャートを JPG 画像としてエクスポートする方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="シリーズ タイプ" TopicName="igdatachart-series-types" />
+      <HelpTopic Title="データ バインド (igDataChart)" TopicName="igdatachart-databinding" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <Tags>Export image</Tags>
+  <ApiLinks>
+    <ApiLink Text="axes" LinkUrl="ui.igDataChart#methods:exportImage" />
+    <ApiLink Text="dataSource" LinkUrl="ui.igDataChart#options:dataSource" />
+  </ApiLinks>
+</Sample>

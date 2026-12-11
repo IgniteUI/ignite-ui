@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Icons and Styles</Title>
+    <Description>Since the igHtmlEditor control doesn't support the jQuery UI CSS Framework for styling, the standard Infragistics theme and the Windows UI themes are supported by default. </Description>
+    <ShortDescription>This sample demonstrates how to customize igHtmlEditor look and feel by using CSS styles.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Styling and Theming" TopicName="ightmleditor-styling-and-theming"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>アイコンとスタイル</Title>
+    <Description>スタイル設定で igHtmlEditor コントロールは jQuery UI CSS フレームワークをサポートしません。標準の Infragistics テーマおよび Windows UI テーマはサポートされます。</Description>
+<ShortDescription>このサンプルは、CSS スタイルを使用して igHtmlEditor のルック アンド フィールをカスタマイズする方法を示します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="スタイル設定とテーマ設定" TopicName="ightmleditor-styling-and-theming"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/html-editor/custom-icons-and-styles.html</OSSSampleUrl>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>Styling</Tags>
+</Sample>
+

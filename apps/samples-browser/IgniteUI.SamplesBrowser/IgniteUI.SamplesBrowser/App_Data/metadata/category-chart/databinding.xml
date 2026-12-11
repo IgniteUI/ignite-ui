@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Data Binding</Title>
+    <Description>This is a basic example showing databinding in the category chart.</Description>
+<ShortDescription>This is a basic example showing databinding in the category chart.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>データ バインディング</Title>
+    <Description>このサンプルでは、カテゴリ チャートでデータ バインディングを紹介します。</Description>
+<ShortDescription>このサンプルでは、カテゴリ チャートでデータ バインディングを紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>
+

@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+    <script src="../../js/angular.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <script src="../../igniteui/js/extensions/igniteui-angularjs.js"></script>
+    
+    <script src="../../data-files/northwind.js"></script>
+    <script type="text/javascript">
+        var sampleApp = angular.module('sampleApp', ['igniteui-directives']);
+        sampleApp.controller('hierarchicalGridController', function ($scope) {
+            $scope.data = northwind.results;
+        });
+    </script>
+
+</head>
+<body>
+    <div ng-app="sampleApp" ng-controller="hierarchicalGridController">
+        <div>
+            <ig-hierarchical-grid id="grid1"
+                                    data-source="data"
+                                    width="100%"
+                                    height="400px"
+                                    auto-commit="true"
+                                    auto-generate-columns="false"
+                                    auto-generate-layouts="false">
+                <columns>
+                    <column key="FirstName" header-text="$$(Northwind_Employees_FirstName)" width="25%" data-type="string"></column>
+                    <column key="LastName" header-text="$$(Northwind_Employees_LastName)" width="25%" data-type="string"></column>
+                    <column key="Title" header-text="$$(Northwind_Employees_Title)" width="25%" data-type="string"></column>
+                    <column key="BirthDate" header-text="$$(Northwind_Employees_BirthDate)" width="25%" data-type="date"></column>
+                </columns>
+                <column-layouts>
+                    <column-layout key="Orders" primary-key="OrderID" auto-generate-columns="false" width="100%">
+                        <columns>
+                            <column key="OrderID" header-text="$$(Northwind_Orders_OrderID)" width="25%" data-type="string"></column>
+                            <column key="Freight" header-text="$$(Northwind_Orders_Freight)" width="25%" data-type="string"></column>
+                            <column key="ShipName" header-text="$$(Northwind_Orders_ShipName)" width="25%" data-type="string"></column>
+                            <column key="ShipAddress" header-text="$$(Northwind_Orders_ShipAddress)" width="25%" data-type="string"></column>
+                        </columns>
+                        <features>
+                            <feature name="Paging" page-size="10"></feature>
+                            <feature name="Sorting"></feature>
+                        </features>
+                    </column-layout>
+                </column-layouts>
+            </ig-hierarchical-grid>
+
+        </div>
+    </div>
+</body>
+</html>

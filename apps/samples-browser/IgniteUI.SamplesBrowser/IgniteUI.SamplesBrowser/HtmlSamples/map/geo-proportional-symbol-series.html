@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+ <title></title>
+ 
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+<script id="geoSymbolTooltip" type="text/x-jquery-tmpl">
+        <table id="tooltipTable" >
+            <tr><th colspan="2">${item.City}, ${item.Country}</th></tr>
+            <tr>
+                <td>Population:</td>
+                <td>${item.Population}</td>
+            </tr>
+        </table>
+    </script>
+</head>
+
+
+<body>
+    
+    <script type="text/javascript">
+$(function () {
+
+		function CreateEarthquakes(count) {
+		count = count || 50; 
+		var data = [];
+			for (i = 0; i < count; i++)
+			{
+				var x = Math.floor((Math.random() * 360) - 180);
+				var y = Math.floor((Math.random() * 180) - 90);
+				var m = Math.floor((Math.random() * 10) + 1);
+				var point = { "Magnitude": m, "Longitude": x, "Latitude": y };
+				data.push(point);
+			}
+			return data;
+        }
+        var data = CreateEarthquakes(100);
+             
+        function createMap() {
+
+            $("#map").igMap({
+                width: "700px",
+                height: "500px", 
+                 
+                series: [{
+                    name: "series1",
+                    type: "geographicProportionalSymbol", 
+                    dataSource: data,
+                    markerType: "circle", 
+                    markerOutline: "black",
+                    longitudeMemberPath: "Longitude",
+                    latitudeMemberPath: "Latitude",
+                    radiusMemberPath: "Magnitude",					
+                    radiusScale: {
+                        minimumValue: 10,
+                        maximumValue: 40, 
+                    },
+                    fillMemberPath: "Magnitude",
+                    fillScale: {
+                         type: "value",
+                         brushes: ["red", "yellow"],
+                         minimumValue: 1,
+                         maximumValue: 12,
+						 
+                     }
+                }, 
+                ]
+            });
+        };
+		
+		createMap();
+
+    });
+	
+	</script>
+	<div>
+        <div id="map"></div>
+        
+    </div>
+</body>
+</html>

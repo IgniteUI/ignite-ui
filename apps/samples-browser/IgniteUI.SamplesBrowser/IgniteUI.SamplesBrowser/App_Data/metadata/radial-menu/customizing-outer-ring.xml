@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Customizing Outer Ring</Title>
+    <Description>This sample demonstrates how to style the outer ring of the control.</Description>
+<ShortDescription>This sample demonstrates how to style the outer ring of the control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Tick Marks (igRadialGauge)" TopicName="igradialgauge-configuring-tick-marks" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>外部リングのカスタマイズ</Title>
+    <Description>このサンプルは、コントロールの外部リングをスタイル設定する方法を紹介します。</Description>
+<ShortDescription>このサンプルは、コントロールの外部リングをスタイル設定する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="目盛りの構成 (igRadialGauge)" TopicName="igradialgauge-configuring-tick-marks" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>new</Status>
+</Sample>

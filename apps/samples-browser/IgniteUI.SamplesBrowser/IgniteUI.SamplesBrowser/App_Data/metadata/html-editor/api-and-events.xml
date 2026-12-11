@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>API and Events</Title>
+    <Description>This sample demonstrates how to handle events in the Html Editor control and API usage.</Description>
+    <HelpTopics>
+      <HelpTopic Title="Modifying Contents Programmatically" TopicName="ightmleditor-modifying-contents-programmatically"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>API およびイベント</Title>
+    <Description>このサンプルでは、HTML エディター コントロールのイベントを処理する方法を紹介し、API を使用する方法を紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="プログラムによるコンテンツの変更" TopicName="ightmleditor-modifying-contents-programmatically"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/html-editor/api-and-events.html</OSSSampleUrl>
+  <MinSampleSize>TabletPortrait</MinSampleSize>
+  <Tags>API</Tags>
+  <ApiLinks>
+    <ApiLink Text="rendering" LinkUrl="ui.igHtmlEditor#events:rendering" />
+    <ApiLink Text="rendered" LinkUrl="ui.igHtmlEditor#events:rendered" />
+    <ApiLink Text="actionExecuting" LinkUrl="ui.igHtmlEditor#events:actionExecuting" />
+    <ApiLink Text="actionExecuted" LinkUrl="ui.igHtmlEditor#events:actionExecuted" />
+    <ApiLink Text="toolbarCollapsing" LinkUrl="ui.igHtmlEditor#events:toolbarCollapsing" />
+    <ApiLink Text="toolbarCollapsed" LinkUrl="ui.igHtmlEditor#events:toolbarCollapsed" />
+    <ApiLink Text="toolbarExpanding" LinkUrl="ui.igHtmlEditor#events:toolbarExpanding" />
+    <ApiLink Text="toolbarExpanded" LinkUrl="ui.igHtmlEditor#events:toolbarExpanded" />
+    <ApiLink Text="cut" LinkUrl="ui.igHtmlEditor#events:cut" />
+    <ApiLink Text="copy" LinkUrl="ui.igHtmlEditor#events:copy" />
+    <ApiLink Text="paste" LinkUrl="ui.igHtmlEditor#events:paste" />
+    <ApiLink Text="undo" LinkUrl="ui.igHtmlEditor#events:undo" />
+    <ApiLink Text="redo" LinkUrl="ui.igHtmlEditor#events:redo" />
+    <ApiLink Text="getContent" LinkUrl="ui.igHtmlEditor#methods:getContent" />
+    <ApiLink Text="setContent" LinkUrl="ui.igHtmlEditor#methods:setContent" />
+    <ApiLink Text="executeAction" LinkUrl="ui.igHtmlEditor#methods:executeAction" />
+  </ApiLinks>
+</Sample>

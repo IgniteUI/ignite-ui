@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html style="height:100%;">
+<head>
+	<title>Area Series</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=9" >
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+	<script type="text/javascript">
+	var funnel, data = [
+		{ Label: "Slice0", ID: 0, Value: 5, ValStr: "5" },
+		{ Label: "Slice1", ID: 1, Value: 2.3, ValStr: "2.3" },
+		{ Label: "Slice2", ID: 2, Value: -3, ValStr: "-3" },
+		{ Label: "Slice3", ID: 3, Value: 1.5, ValStr: "1.5" },
+		{ Label: "Slice4", ID: 4, Value: 15.35, ValStr: "15.35" },
+		{ Label: "Slice5", ID: 5, Value: 6.4, ValStr: "6.4" },
+		{ Label: "Slice6", ID: 6, Value: 0, ValStr: "0" },
+		{ Label: "Slice7", ID: 7, Value: -1.3, ValStr: "-1.3" },
+		{ Label: "Slice8", ID: 8, Value: 18, ValStr: "18" },
+		{ Label: "Slice9", ID: 9, Value: 9.5, ValStr: "9.5" },
+		{ Label: "Slice10", ID: 10, Value: -9.25, ValStr: "-9.25" },
+		{ Label: "Slice11", ID: 11, Value: 4.2, ValStr: "4.2" }
+	];
+	function getStyle (str) {
+		if (!str || str.length < 6) {
+			return null;
+		}
+		str = str.split(",");
+		var v, key, i = str.length, style = {};
+		while (i-- > 0) {
+			v = str[i].split(":");
+			if (v[0] === "opacity") {
+				style.opacity = parseFloat(v[1]);
+			} else {
+				style[v[0]] = v[1];
+			}
+		}
+		return style;
+	}
+
+  	$.ig.loader({
+  		scriptPath: "/ig/js/",
+  		cssPath: "/ig/css/",
+  		resources: "igFunnelChart",
+  		ready: function () {
+			var funnel = $("#chart").igFunnelChart({
+				dataSource: data,
+				valueMemberPath: "Value",
+				innerLabelMemberPath: "Label",
+				tooltipTemplate: "<span>ID:${ID}<br>Value:${Value}</span>"
+			});
+			$("#width").change(function (e, ui) {
+				funnel.igFunnelChart("option", "width", $(this).val());
+			});
+			$("#height").change(function (e, ui) {
+				funnel.igFunnelChart("option", "height", $(this).val());
+			});
+			
+			$("#display").change(function (e, ui) {
+				funnel.igFunnelChart("option", "funnelSliceDisplay", $(this).attr("checked") ? "weighted" : "uniform");
+			});
+			$("#isInverted").change(function (e, ui) {
+				funnel.igFunnelChart("option", "isInverted", $(this).attr("checked"));
+			});
+			$("#useBezierCurve").change(function (e, ui) {
+				funnel.igFunnelChart("option", "useBezierCurve", $(this).attr("checked"));
+			});
+			$("#bezierPoints").change(function (e, ui) {
+				var val = $(this).val();
+				funnel.igFunnelChart("option", "bezierPoints", val === "[Default]" ? null : val);
+			});
+
+			$("#innerLabelVisibility").change(function (e, ui) {
+				funnel.igFunnelChart("option", "innerLabelVisibility", $(this).attr("checked") ? "visible" : "collapsed");
+			});
+			$("#innerLabelMemberPath").change(function (e, ui) {
+				funnel.igFunnelChart("option", "innerLabelMemberPath", $(this).val());
+			});
+
+
+			$("#outerLabelVisibility").change(function (e, ui) {
+				funnel.igFunnelChart("option", "outerLabelVisibility", $(this).attr("checked") ? "visible" : "collapsed");
+			});
+			$("#outerLabelAlignment").change(function (e, ui) {
+				funnel.igFunnelChart("option", "outerLabelAlignment", $(this).val());
+			});
+			$("#outerLabelMemberPath").change(function (e, ui) {
+				funnel.igFunnelChart("option", "outerLabelMemberPath", $(this).val());
+			});
+
+			$("#bottomEdgeWidth").change(function (e, ui) {
+				funnel.igFunnelChart("option", "bottomEdgeWidth", parseFloat($(this).val()));
+			});
+
+			$("#outlineThickness").change(function (e, ui) {
+				funnel.igFunnelChart("option", "outlineThickness", parseFloat($(this).val()));
+			});
+
+			$("#outlines").change(function (e, ui) {
+				funnel.igFunnelChart("option", "outlines", eval($(this).val()));
+			});
+
+			$("#brushes").change(function (e, ui) {
+				funnel.igFunnelChart("option", "brushes", eval($(this).val()));
+			});
+
+			$("#transitionDuration").change(function (e, ui) {
+				funnel.igFunnelChart("option", "transitionDuration", parseFloat($(this).val()));
+			});
+
+			$("#allowSliceSelection").change(function (e, ui) {
+				funnel.igFunnelChart("option", "allowSliceSelection", $(this).attr("checked"));
+			});
+
+			$("#selectedSliceStyle").change(function (e, ui) {
+				funnel.igFunnelChart("option", "selectedSliceStyle", getStyle($(this).val()));
+			});
+
+			$("#useUnselectedStyle").change(function (e, ui) {
+				funnel.igFunnelChart("option", "useUnselectedStyle", $(this).attr("checked"));
+			});
+			$("#unselectedSliceStyle").change(function (e, ui) {
+				funnel.igFunnelChart("option", "unselectedSliceStyle", getStyle($(this).val()));
+			});
+			$("#tooltipTemplate").change(function (e, ui) {
+				funnel.igFunnelChart("option", "tooltipTemplate", $(this).val());
+			});
+			$("#destroy").click(function (e, ui) {
+				funnel.igFunnelChart("destroy");
+			});
+			$("#create").click(function (e, ui) {
+				funnel.igFunnelChart({
+				dataSource: data,
+				valueMemberPath: "Value",
+				innerLabelMemberPath: "Label",
+				tooltipTemplate: "<span>ID:${ID}<br>Value:${Value}</span>"
+				});
+			});
+		}
+	});
+	</script>
+</head>
+<body style="height:100%;">
+	<div id="chart" style="width:400px; height:400px;"></div>
+	<br />
+	<table style="border-collapse:collapse;margin-bottom:5px;" border="1" cellpadding="5">
+		<tr>
+			<td>
+				<select id="width">
+					<option></option>
+					<option>500</option>
+					<option>200px</option>
+					<option>100px</option>
+					<option>10cm</option>
+					<option>20em</option>
+					<option>20%</option>
+					<option>50%</option>
+					<option>90%</option>
+				</select>width
+				<br />
+				<select id="height">
+					<option></option>
+					<option>500</option>
+					<option>200px</option>
+					<option>100px</option>
+					<option>10cm</option>
+					<option>20em</option>
+					<option>20%</option>
+					<option>50%</option>
+					<option>80%</option>
+				</select>height
+			</td>
+			<td>
+				<input type="checkbox" id="display" />weightDisplay
+				<input type="checkbox" id="isInverted" />isInverted
+				<br />
+				<input type="checkbox" id="useBezierCurve" />useBezier
+				<select id="bezierPoints">
+					<option>[Default]</option>
+					<option>0.5 0 0.5 1</option>
+					<option>0.5 0.2 0.5 0.8</option>
+					<option>0.3 0.2 0.6 0.8</option>
+					<option>0.6 0.2 0.3 0.8</option>
+					<option>0 0.3 0.7 1</option>
+				</select>
+			</td>
+			<td>
+				<input type="checkbox" id="innerLabelVisibility" checked="checked" />innerLabelVisibility
+				<br />
+				<select id="innerLabelMemberPath">
+					<option>Label</option>
+					<option>ValStr</option>
+					<option>Value</option>
+					<option>ID</option>
+				</select>
+			</td>
+			<td>
+				<input type="checkbox" id="outerLabelVisibility" />outerLabel
+				<select id="outerLabelAlignment">
+					<option>left</option>
+					<option>right</option>
+				</select>
+				<br />
+				<select id="outerLabelMemberPath">
+					<option></option>
+					<option>ValStr</option>
+					<option>Value</option>
+					<option>Label</option>
+					<option>ID</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				bottomEdgeWidth
+				<br />
+				<select id="bottomEdgeWidth">
+					<option>0.35</option>
+					<option>0.15</option>
+					<option>0.7</option>
+				</select>
+			</td>
+			<td>
+				outlines&nbsp;&nbsp;
+				<select id="outlineThickness" style="width:70px;">
+					<option selected="selected">1</option>
+					<option>2</option>
+					<option>3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>0</option>
+				</select>
+				<br />
+				<select id="outlines">
+					<option>null</option>
+					<option>["#a00000","#00a000","#0000a0"]</option>
+					<option>["blue","red","yellow","black"]</option>
+					<option>["#800000","#008000","#800080"]</option>
+					<option>["#808000"]</option>
+				</select>
+			</td>
+			<td>
+				<input type="checkbox" id="allowSliceSelection" />allowSliceSelection
+			</td>
+			<td>
+				<input type="checkbox" id="useUnselectedStyle" />useUnselectedStyle
+			</td>
+		</tr>
+		<tr>
+			<td>
+				transitionDuration
+				<br />
+				<select id="transitionDuration">
+					<option>0</option>
+					<option>200</option>
+					<option>400</option>
+					<option>800</option>
+				</select>
+			</td>
+			<td>
+				brushes
+				<br />
+				<select id="brushes">
+					<option>null</option>
+					<option>["#ff0000","#00ff00","#0000ff"]</option>
+					<option>["pink","red","yellow","cyan"]</option>
+					<option>["#80f000","#f08000","#f000f0"]</option>
+					<option>["#f0f000"]</option>
+				</select>
+			</td>
+			<td>
+				selectedSliceStyle<br />
+				<!--fill, stroke, strokeThickness, opacity-->
+				<select id="selectedSliceStyle">
+					<option>null</option>
+					<option>opacity:0.6</option>
+					<option>stroke:red,opacity:0.6</option>
+					<option>stroke:red,fill:cyan</option>
+					<option>fill:cyan</option>
+				</select>
+			</td>
+			<td>
+				unselectedSliceStyle
+				<br />
+				<!--fill, stroke, strokeThickness, opacity-->
+				<select id="unselectedSliceStyle">
+					<option>null</option>
+					<option>opacity:0.3</option>
+					<option>stroke:yellow,opacity:0.3</option>
+					<option>stroke:yellow,fill:orange</option>
+					<option>fill:orange</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="4">
+				tooltipTemplate
+				<select id="tooltipTemplate">
+					<option></option>
+					<option>tool tip</option>
+					<option>&lt;span>Label:${Label}&lt;br&gt;Value:${Value}&lt;/span&gt;</option>
+					<option>${Value}</option>
+					<option>${ID}</option>
+					<option>${Value}&lt;br&gt;${ValStr}&lt;br&gt;${Label}</option>
+					<option>Value:&nbsp;&lt;span style='font-style:italic;background:cyan;'&gt;${ValStr}&lt;/span&gt;</option>
+				</select>
+			</td>
+		</tr>
+	</table>
+	<input type="button" value="destroy" id="destroy" />
+	<input type="button" value="create" id="create" />
+</body>
+</html>

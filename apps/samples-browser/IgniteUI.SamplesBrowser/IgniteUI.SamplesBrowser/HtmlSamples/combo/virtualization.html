@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <div id="comboIG"></div>
+
+    <script>
+
+        $(function () {
+
+            $("#comboIG").igCombo({
+                virtualization: true,
+                filteringType: "remote",
+                renderMatchItems: "contains",
+                responseDataKey: "d.results",
+                valueKey: "OrderID",
+                textKey: "ShipName",
+                itemTemplate: "${ShipName} (ID: ${OrderID})",
+                width: "370px",
+                dataSourceUrl: 'https://www.igniteui.com/api/orders?&$top=1500&callback=?',
+                responseDataType: "json"
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Chart Title and Subtitle</title>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!--CSS file specific for chart styling -->
+    <link href="../../igniteui/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <script type="text/javascript" src="../../data-files/world-energy-production.js">    </script>
+
+    <script type="text/javascript">
+        $(function () {
+            $("#columnChart").igDataChart({
+                width: "800px",
+                height: "400px",
+                dataSource: lastFiveYears,
+                title: "$$(Chart_title_energy_production)",
+                subtitle: "$$(Chart_subtitle_energy_production)",
+                horizontalZoomable: true,
+                verticalZoomable: true,                
+                axes: [{
+                    name: "xAxis",
+                    type: "categoryX",
+                    label: "Year",
+                    title: "$$(Data_Year)"
+                }, {
+                    name: "yAxis",
+                    type: "numericY",
+                    title: "$$(Data_EnergyUnits)",
+                }],
+                series: [{                
+                    name: "series1",
+                    title: "Russia",
+                    type: "column",
+                    isHighlightingEnabled: true,
+                    isTransitionInEnabled: true,
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    valueMemberPath: "Russia",
+                    tooltipTemplate: "Russia",
+                    showTooltip: true
+                },
+                {
+                    name: "series2",
+                    title: "United States",
+                    type: "column",
+                    isHighlightingEnabled: true,
+                    isTransitionInEnabled: true,
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    valueMemberPath: "UnitedStates",
+                    tooltipTemplate: "United States",
+                    showTooltip: true
+                },
+                {
+                    name: "series3",
+                    title: "China",
+                    type: "column",
+                    isHighlightingEnabled: true,
+                    isTransitionInEnabled: true,
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    valueMemberPath: "China",
+                    tooltipTemplate: "China",
+                    showTooltip: true
+                }]
+            });   
+                        
+            $("#dataLegend").igDataLegend({
+                target: $("#columnChart").igDataChart()
+            });
+        });
+    </script>
+
+    <style type="text/css">
+        td { vertical-align: top; }
+        .chartElement {
+            padding-bottom: 20px;
+        }
+    </style>
+
+    <div id="dataLegend"></div>
+
+    <div id="columnChart"></div>
+
+    <!-- <table>
+        <tr>
+            <td id="dataLegend"></td>
+            <td id="columnChart" class="chartElement"></td>            
+        </tr>
+    </table> -->
+     
+    <div class="EIA-attribution">
+    $$(Chart_lbl_energyDataFrom):<br />
+    <a href="http://www.eia.gov" target="_blank">U.S. Energy Information Administration (September 2012) </a>
+    </div>
+
+</body>
+</html>

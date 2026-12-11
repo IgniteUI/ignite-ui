@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Editing</Title>
+    <ShortDescription>
+      <![CDATA[
+      This sample demonstrates how the igGrid Updating feature can communicate with the Grid MVC Helper wrapper to persist the changes on the server.
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      Transactions used to log any changes made to the grid are kept locally in the browser until the igGrid.saveChanges API method is called to send a POST request to the Url indicated by the igGrid.updateUrl option. The Grid MVC Helper wrapper greatly simplifies the task of parsing and processing these changes on the server.
+      The OrdersSaveData controller method uses a GridModel.LoadTransactions<T>(string postdata) to deserialize the changes from the grid and processes them. Use the grid to add, edit, or delete single or multiple records. Press the "Save Changes" to send the changes to the server with an Ajax call.
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Updating Overview (igGrid)" TopicName="iggrid-updating"/>
+      <HelpTopic Title="Working with igCombo editor provider" TopicName="working-with-combo-editor-provider"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>編集</Title>
+    <ShortDescription>
+      <![CDATA[
+      このサンプルは、igGrid の更新機能が Grid MVC ヘルパー ラッパーと通信して、サーバー上の変更を永続化する方法を示しています。
+      ]]>
+    </ShortDescription>
+    <Description>
+      <![CDATA[
+      グリッドに対する変更を記録するトランザクションは、igGrid.saveChanges API メソッドが呼び出され igGrid.updateUrl オプションで指定された URL に POST 要求を送信するまで、ブラウザーにローカルに保持されます。Grid MVC ヘルパー ラッパーは、サーバー上でこの変更を解析して処理する作業を大幅に簡略化します。
+      OrdersSaveData コントローラー メソッドは、GridModel.LoadTransactions<T>(string postdata) を使用してグリッドの変更を逆シリアル化し、処理します。グリッドを使用して単一コードまたは複数のレコードを追加、編集、削除します。[変更の保存] ボタンを押して Ajax 呼び出しでサーバーに変更を送信します。
+      ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="igGrid の更新" TopicName="iggrid-updating"/>
+      <HelpTopic Title="igCombo エディター プロバイダーの操作" TopicName="working-with-combo-editor-provider"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Editing,Editor Provider Combo</Tags>
+  <ApiLinks>
+    <ApiLink Text="igGridUpdating" LinkUrl="ui.iggridupdating" />
+    <ApiLink Text="igCombo" LinkUrl="ui.igcombo" />
+    <ApiLink Text="igGrid.columns.formatter" LinkUrl="ui.iggrid#options:columns.formatter" />
+    <ApiLink Text="igGridUpdating.columnSettings.editorType" LinkUrl="ui.iggridupdating#options:columnSettings.editorType" />
+    <ApiLink Text="igGridUpdating.columnSettings.editorOptions" LinkUrl="ui.iggridupdating#options:columnSettings.editorOptions" />
+  </ApiLinks>
+</Sample>

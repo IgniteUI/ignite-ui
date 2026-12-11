@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Bar and Column Series</title>
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+    <script type="text/javascript" src="../../data-files/world-energy-production.js">    </script>
+
+    <script type="text/javascript">
+        $(function () {
+            $("#columnChart").igCategoryChart({
+                width: "99%",
+                height: "350px",
+                dataSource: lastFiveYears,
+                chartType: "column",
+                legend: { element: "columnLegend" },
+                title: "$$(Chart_title_energy_production)",
+                subtitle: "$$(Chart_subtitle_energy_production)",
+                yAxisTitle: "$$(Data_EnergyUnits)",
+                isTransitionInEnabled: true,
+                transitionInDuration: 500
+            });
+        });
+    </script>
+
+    <style type="text/css">
+        td {
+            vertical-align: top;
+        }
+
+        .chartElement {
+            padding-bottom: 10px;
+        }
+    </style>
+
+    <div style="display: table">
+
+        <div id="columnChart" class="chartElement" style="display: table-cell; width: auto; padding-right: 10px"></div>
+        <div id="columnLegend" style="width: 100px; display: table-cell;"></div>
+
+    </div>
+
+    <div class="EIA-attribution">
+    $$(Chart_lbl_energyDataFrom):<br />
+    <a href="http://www.eia.gov" target="_blank">U.S. Energy Information Administration (September 2012) </a>
+    </div>
+</body>
+</html>

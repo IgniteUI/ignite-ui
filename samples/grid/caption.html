@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Option caption</title> 
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+	<link type="text/css" href="../shared/samples.css" rel="stylesheet" />
+
+	<script type="text/javascript">
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igGrid.*'});
+		$.ig.loader(function () {
+			var i, data = [], options, defaultOptions;
+			// generate data source
+			for (i = 0; i < 100; i++) {
+				data.push({
+					"ProductID": i, 
+					"UnitsInStock": i + 1000, 
+					"ProductDescription": "Laptop " + i, 
+					"UnitPrice": "$ " + (i + 100)
+				});
+			}
+			defaultOptions = {
+				autoGenerateColumns: false,
+				caption: "<strong>Products</strong><br />Product details",
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", width: "200px", dataType: "string" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", width: "250px", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", width: "350px", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", width: "400px", dataType: "integer" }
+				],
+				dataSource: data,
+				width: 300,
+				height: 300
+			};
+
+			/* with fixed headers */
+			options = $.extend({}, defaultOptions, {
+				fixedHeaders: true,
+				dataSource: data,
+				width: 300
+			});
+			$("#grid_fixed_headers").igGrid(options);
+			
+			/* without fixed headers */
+			options = $.extend({}, defaultOptions, {
+				fixedHeaders: false
+			});
+			$("#grid_without_fixed_headers").igGrid(options);
+			/* virtual grid */
+			options = $.extend({}, defaultOptions, {
+				//rowVirtualization: true,
+				//virtualizationMode: "continuous",
+				height: 500,
+				width: 500,
+				features: [
+					{
+						name: "Paging"
+					},
+					{
+						name: "GroupBy"
+					}
+				]
+			});
+			$("#grid_virtual").igGrid(options);
+		});
+	</script>
+</head>
+<body>
+	<h1>Grid with fixed headers</h1>
+	<div id="grid_fixed_headers"></div>
+	<hr />
+	<h1>Grid without fixed headers</h1>
+	<table id="grid_without_fixed_headers"></table>
+	<hr />
+	<h1>Grid with paging and groupby</h1>
+	<table id="grid_virtual"></table>
+</body>
+</html>
+

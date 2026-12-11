@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Date Editor MVC</Title>
+    <Description>This sample shows basic options of the igDateEditor using MVC wrapper.</Description>
+    <HelpTopics>
+      <helptopic title="api" topicname="igdateeditor-jquery-api" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>日付エディター MVC</Title>
+    <Description>このサンプルは、MVC ラッパーを使用した igDateEditor の基本オプションを紹介します。</Description>
+    <HelpTopics>
+      <HelpTopic Title="API" TopicName="igdateeditor-jquery-api" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>ASP.NET MVC</Tags>
+</Sample>

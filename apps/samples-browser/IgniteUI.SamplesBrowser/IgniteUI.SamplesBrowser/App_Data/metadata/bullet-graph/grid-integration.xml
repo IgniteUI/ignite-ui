@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grid Integration</Title>
+    <Description>This sample demonstrates how to use the igBulletGraph control in a grid.</Description>
+<ShortDescription>This sample demonstrates how to use the igBulletGraph control in a grid.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Creating a Basic Column Template (igGrid)" TopicName="creating-a-basic-column-template-in-the-iggrid"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>グリッドの結合</Title>
+    <Description>このサンプルは、igBulletGraph コントロールをグリッドで使用する方法を紹介します。</Description>
+<ShortDescription>このサンプルは、igBulletGraph コントロールをグリッドで使用する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="基本的な列テンプレートの作成 (igGrid)" TopicName="creating-a-basic-column-template-in-the-iggrid"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>Templating</Tags>
+  <ApiLinks>
+    <ApiLink Text="igGrid.columns.template" LinkUrl="ui.iggrid#options:columns.template" />
+    <ApiLink Text="igGrid.rowsRendered" LinkUrl="ui.iggrid#events:rowsRendered" />
+  </ApiLinks>
+</Sample>

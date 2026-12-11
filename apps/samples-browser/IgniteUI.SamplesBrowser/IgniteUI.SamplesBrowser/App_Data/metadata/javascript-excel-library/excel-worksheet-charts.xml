@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Worksheet Charts</Title>
+    <Description>      
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how to create charts within a worksheet using the Infragistics Excel Engine.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ワークシート チャート</Title>
+    <Description>
+    このサンプルは、Infragistics Excel エンジンを使用してワークシートにを作成する方法を紹介します。
+    </Description>
+    <ShortDescription>
+	このサンプルは、Infragistics Excel エンジンを使用してワークシートにを作成する方法を紹介します。
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Grid Excel Exporter, Data Binding, Excel, Charts</Tags>
+</Sample>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Ignite UI for jQuery Tile Manager - databinding</title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+    
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<script type="text/javascript" src="dataSource.js"></script>
+	<style type="text/css">
+		#dashboard {
+			width: 75%;
+			height: 600px;
+			position: absolute;
+			top: 100px;
+			border: 1px solid #000;
+			left: 50%;
+			margin-left: -37.5%;
+		}
+	
+		img {
+			width: 150px;
+			height: 100px;
+		}
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$('#dashboard').igTileManager({
+				columnWidth: 200,
+				columnHeight: 200,
+				marginLeft: 20,
+				marginTop: 20,
+				dataSource: dataSource,
+				minimizedState: '<h3>Minimized State ${header}</h3><p></p><p>${text}</p>',
+				maximizedState: '<h3>Maximized State ${header}</h3><p></p><p>${text}</p>'
+			});
+		});
+	</script>
+</head>
+
+<body class="gradient">
+	<div id="dashboard">
+	</div>
+</body>
+
+</html>

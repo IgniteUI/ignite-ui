@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grid Layout with Custom Size</Title>
+    <ShortDescription>This sample demonstrates the layout manager control’s grid layout having specific width and height for each column.</ShortDescription>
+    <Description>The control allows you to position items arbitrarily in a grid with a predefined size. Also the layout manager gives you an opportunity to set specific width/height for each column by px, percent or * (fills the remaining space).</Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring igLayoutManager" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カスタム サイズのグリッド レイアウト</Title>
+    <ShortDescription>このサンプルは、レイアウト マネージャー コントロールのグリッド レイアウトで各列に特定の幅および高さを指定する機能を紹介します。</ShortDescription>
+    <Description>コントロールは、前定義サイズのグリッドに項目を配置する機能があります。レイアウト マネージャーで各列に特定の幅および高さをピクセル、パーセント、または * (残りの領域に引き伸ばし) によって設定できます。</Description>
+    <HelpTopics>
+      <HelpTopic Title="igLayoutManager の構成" TopicName="iglayoutmanager-configuring-layouts"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <IsOSS>True</IsOSS>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="layoutMode" LinkUrl="ui.iglayoutmanager#options:layoutMode" />
+    <ApiLink Text="gridLayout" LinkUrl="ui.iglayoutmanager#options:gridLayout" />
+    <ApiLink Text="items.columnWidth" LinkUrl="ui.iglayoutmanager#options:items.columnWidth" />
+    <ApiLink Text="items.columnHeight" LinkUrl="ui.iglayoutmanager#options:items.columnHeight" />
+  </ApiLinks>
+</Sample>
+

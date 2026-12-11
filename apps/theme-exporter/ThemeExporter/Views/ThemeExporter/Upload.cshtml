@@ -1,0 +1,48 @@
+@model UploadModel
+@{
+    // A visitor's Bootstrap variables.less: "Upload & Finish" compiles it and offers the downloads, "Upload & Customize"
+    // opens it in the customize page. A plain file input; the file is posted and parsed, never stored.
+    ViewData["Title"] = Strings.UploadPageTitle;
+}
+<div id="uploadPage">
+    <div>
+        <div id="backButton" data-href="@Url.Content("~/")">
+            <h1 id="headerText" class="pageTitle">@Strings.HeaderUpload</h1>
+        </div>
+        <p>@Strings.GetStartedByUpload</p>
+    </div>
+
+    <div>
+        <p class="bg-danger" id="errorMessage">@Model.Error</p>
+    </div>
+
+    <div class="clearfix">
+        <form method="post" enctype="multipart/form-data" action="@Url.Content("~/theme/upload")" class="upload-theme-form">
+            <input type="hidden" name="mode" value="finish" />
+            <label class="upload-theme-button" id="uploadFinishButton">
+                <input type="file" name="file" accept=".less" data-autosubmit="true" class="upload-theme-input" />
+                <span class="upload-line"><img src="@Url.Content("~/images/upload-n.png")" alt="" /><strong>@Strings.ButtonUploadLabelTop</strong></span>
+                <span class="upload-line">@Strings.ButtonUploadLabelBottom</span>
+            </label>
+        </form>
+
+        @if (Model.HasResult)
+        {
+            <form id="themeForm" method="post" action="@Url.Content("~/theme/download")" class="dropdown clearfix" style="margin-top:40px;">
+                <input type="hidden" name="theme" value="@ProductThemes.CustomTheme" />
+                <input type="hidden" name="lessContent" value="@Model.LessContent" />
+                <input type="hidden" name="kind" value="" />
+                <partial name="_VariablesDownloadMenu" model="@("downloadPrecompiledButton")" />
+            </form>
+        }
+
+        <form method="post" enctype="multipart/form-data" action="@Url.Content("~/theme/upload")" class="upload-theme-form">
+            <input type="hidden" name="mode" value="customize" />
+            <label class="upload-theme-button" id="uploadCustomizeButton">
+                <input type="file" name="file" accept=".less" data-autosubmit="true" class="upload-theme-input" />
+                <span class="upload-line"><img src="@Url.Content("~/images/settings-n.png")" alt="" /><strong>@Strings.ButtonUploadCustomizeLabelTop</strong></span>
+                <span class="upload-line">@Strings.ButtonUploadCustomizeLabelBottom</span>
+            </label>
+        </form>
+    </div>
+</div>

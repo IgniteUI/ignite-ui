@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>HTML Binding</Title>
+    <Description></Description>
+    <ShortDescription>
+      This sample demonstrates how to data bind the igTree control to a static markup structure.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Data Binding igTree" TopicName="igtree-data-binding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>HTML のバインド</Title>
+    <Description></Description>
+    <ShortDescription>
+      このサンプルは igTree コントロールを静的なマークアップ構造にデータ バインドする方法を紹介します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="データ バインディング igTree" TopicName="igtree-data-binding"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tree/html-binding.html</OSSSampleUrl>
+  <Tags>Data Binding</Tags>
+</Sample>
+

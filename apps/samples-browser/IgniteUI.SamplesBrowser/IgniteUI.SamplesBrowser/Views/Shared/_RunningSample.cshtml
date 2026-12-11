@@ -1,0 +1,38 @@
+﻿@using IgniteUI.SamplesBrowser.Application.Model
+@using Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
+@model SampleViewModel
+
+<div class="igsb-running-sample @Model.MinSampleSizeCssClass">
+    @if (Model.Sample.Control.IsJQueryUI)
+    {
+        if (Model.Sample.Control.PathID == "dock-manager")
+        {
+            <iframe id="dock-manager" style="width:100%;height:620px" src="@Url.Content("~/HtmlSamples/dock-manager/dock-manager.html")"></iframe>
+        }
+        else
+        {
+            @Html.Raw(Model.Sample.Code.RunningSampleBody)
+        }
+
+    }
+</div>
+@if (Model.Sample.Control.IsJQueryUI)
+{
+    <div class="igsb-width-msg @Model.MinSampleSizeCssClass">
+        <div class="igsb-width-msg-inner">
+            <p>@Resources.Main.Screen_Size_Message</p>
+            @* The resource string holds the links' markup; the URLs going into its href attributes are encoded. *@
+            <p>@Html.Raw(string.Format(Resources.Main.Other_Viewing_Options_Format, Html.Encode(Url.Content(Model.NativeSampleRelativeUrl)), Html.Encode(Model.EmailSampleUrl)))</p>
+        </div>
+    </div>
+
+    if (Model.Sample.Control.PathID == "dialog-window")
+    {
+        <script>
+            $("body").on("igdialogcreate", function (e, ui) {
+                var fallbackClass = $("#sbRunningSample").attr("class");
+                $(".ui-igdialog").addClass(fallbackClass);
+            });
+        </script>
+    }
+}

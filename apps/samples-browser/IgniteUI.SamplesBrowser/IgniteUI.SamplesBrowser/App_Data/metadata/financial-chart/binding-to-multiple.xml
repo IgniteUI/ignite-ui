@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Binding to Multiple Sets</Title>
+    <ShortDescription>This sample demonstrates binding the Financial Chart control to a datasource with multiple data sets.</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>複数のデータ セットへのバインド</Title>
+    <ShortDescription>このサンプルは、ファイナンシャル チャート コントロールを複数のデータ セットを含むデータ ソースにバインドする方法を紹介します。</ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Needle Dragging</Title>
+    <Description>This sample demonstrates how you can drag the Radial Gauge control's needle by setting the new isNeedleDraggingEnabled option.</Description>
+<ShortDescription>This sample demonstrates how you can drag the Radial Gauge control's needle by setting the new isNeedleDraggingEnabled option.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Needles (igRadialGauge)" TopicName="igradialgauge-configuring-needles" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>針のドラッグ</Title>
+    <Description>このサンプルは、新しい isNeedleDraggingEnabled オプションを設定してラジアル ゲージ コントロールの針をドラッグする方法を紹介します。</Description>
+<ShortDescription>このサンプルは、新しい isNeedleDraggingEnabled オプションを設定してラジアル ゲージ コントロールの針をドラッグする方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="針の構成 (igRadialGauge)" TopicName="igradialgauge-configuring-needles" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Editing</Tags>
+  <ApiLinks>
+    <ApiLink Text="needleContainsPoint" LinkUrl="ui.igradialgauge#methods:needleContainsPoint" />
+    <ApiLink Text="getValueForPoint" LinkUrl="ui.igradialgauge#methods:getValueForPoint" />
+    <ApiLink Text="minimumValue" LinkUrl="ui.igradialgauge#options:minimumValue" />
+    <ApiLink Text="maximumValue" LinkUrl="ui.igradialgauge#options:maximumValue" />
+    <ApiLink Text="value" LinkUrl="ui.igradialgauge#options:value" />
+  </ApiLinks>
+</Sample>

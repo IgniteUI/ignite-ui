@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>ASP.NET MVC XMLA Data Binding</Title>
+    <ShortDescription>This sample demonstrates how to use the ASP.NET MVC Helper for the igPivotGrid with igOlapXmlaDataSource.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Adding igPivotGrid to an ASP.NET MVC Application" TopicName="igpivotgrid-adding-using-the-mvc-helper"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ASP.NET MVC XMLA データ バインディング</Title>
+    <ShortDescription>このサンプルでは、ASP.NET MVC ヘルパーを使用して igOlapXmlaDataSource と igPivotGrid を使用する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igPivotGrid の ASP.NET MVC アプリケーションへの追加" TopicName="igpivotgrid-adding-using-the-mvc-helper"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>ASPNETMVC</ServerRuntime>
+  <MinSampleSize>Desktop</MinSampleSize>
+  <Tags>ASP.NET MVC,Data Binding,OLAP</Tags>
+</Sample>

@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/modules/encoding/infragistics.encoding.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+    <div id="barcode"></div>
+
+    <table class="options">
+        <tr>
+                <td>$$(Data):</td>
+                <td>
+                    <div id="dataInput" style="width:70%" ></div>
+                </td>
+                <td>
+                    <input id="setButton" type="button" value="$$(Set)" style="width:50px; float: left;" />
+                </td>
+        </tr>
+        <tr>
+            <td>$$(EncodingMode):</td>
+            <td>
+                <div class="comboContainer">
+                    <select id="encodingMode">
+                        <option value="undefined">$$(Undefined)</option>
+                        <option value="numeric">$$(Numeric)</option>
+                        <option value="alphanumeric">$$(Alphanumeric)</option>
+                        <option value="byte" selected="selected">$$(Byte)</option>
+                        <option value="anji">$$(Kanji)</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>$$(EciHeaderDisplayMode):</td>
+            <td>
+                <div class="comboContainer">
+                    <select id="eciHeaderDisplayMode">
+                        <option value="hide" selected="selected">$$(Hide)</option>
+                        <option value="show">$$(Show)</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <script src="../../TypeScriptSamples/barcode/typescript.js"></script>
+</body>
+</html>

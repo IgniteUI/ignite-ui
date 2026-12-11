@@ -1,0 +1,5 @@
+@{
+    ViewData["Title"] = Strings.NeedHelpHeader + " - " + Strings.PageSEOTitle;
+}
+<div id="backButton" data-href="@Url.Content("~/")"><h3 id="headerText">@Strings.NeedHelpHeader</h3></div>
+<div>@Html.Raw(Strings.HelpInformation)</div>

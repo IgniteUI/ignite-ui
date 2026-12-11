@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+     <button id="openDialog">	
+	 </button>
+    <!--igDialog target element-->
+	<div id="dialog">
+        <p>
+            <img style="width: 100%" src="../../images/samples/dialog-window/content.jpg" />
+        </p>
+	</div>
+
+    <script>
+
+        $(function () {
+            // Initialize the open button with igButton
+            $("#openDialog").igButton({ labelText: "$$(open)" });
+
+            $("#dialog").igDialog({
+                imageClass: "ui-icon ui-icon-flag",
+                closeButtonTitle: "$$(closeButtonTitle)",
+                minimizeButtonTitle: "$$(minimizeButtonTitle)",
+                maximizeButtonTitle: "$$(maximizeButtonTitle)",
+                pinButtonTitle: "$$(pinButtonTitle)",
+                unpinButtonTitle: "$$(unpinButtonTitle)",
+                restoreButtonTitle: "$$(restoreButtonTitle)",
+                showMinimizeButton: true,
+                showMaximizeButton: true,
+                showPinButton: true,
+                zIndex: 100005,
+                height: "300px",
+                width: "280px"
+            });
+
+            $('#openDialog').on({
+                click: function () {
+                    // Open the igDialog
+                    $("#dialog").igDialog("open");
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

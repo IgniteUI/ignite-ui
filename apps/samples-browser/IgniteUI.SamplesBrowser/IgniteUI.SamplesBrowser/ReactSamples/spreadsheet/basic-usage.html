@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Ignite UI for jQuery Required Combined CSS Files -->
+	<link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+	<link href="../../igniteui/css/structure/modules/infragistics.ui.spreadsheet.css" rel="stylesheet" />
+	<!-- 1. Load libraries -->
+	<script src="../../js/modernizr.min.js"></script>
+	<script src="../../js/jquery.min.js"></script>
+	<script src="../../js/jquery-ui.min.js"></script>
+	<!-- ReactJS library -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/react/15.3.2/react-dom.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.16/browser.js"></script>
+	<!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+
+	<script src="../../igniteui/js/infragistics.core.js"></script>
+	<script src="../../igniteui/js/infragistics.lob.js"></script>
+	<script src="../../igniteui/js/infragistics.excel-bundled.js"></script>
+	<script src="../../igniteui/js/infragistics.spreadsheet-bundled.js"></script>
+
+	<!-- Ignite UI for jQuery ReactJS Files -->
+	<script src="https://unpkg.com/igniteui-react@1.2.0/igniteui-react.js"></script>
+	<script src="https://unpkg.com/igniteui-react@1.2.0/ui/igSpreadsheet.js"></script>
+</head>
+<body>
+	<div id="app">
+		<script type="text/babel">
+			var App= React.createClass({
+				render: function() {
+					var spreadsheet = {
+						width: "75%",
+						height: "600"
+					};
+						return (
+							<IgSpreadsheet id="spreadsheet" width={spreadsheet.width} height={spreadsheet.height} />
+						)
+					}
+				});
+				ReactDOM.render(
+				<App />,
+				document.getElementById("app")
+				);
+
+				fetch('../../data-files/statistic.xlsx', {
+					method: 'GET'
+				})
+				.then((response) => response.arrayBuffer())
+				.then((response) => {
+					$.ig.excel.Workbook.load(new Uint8Array(response), function () {
+						var workbook = arguments[0];
+						$("#spreadsheet").igSpreadsheet("option", "workbook", workbook);
+				}, function () {
+					console.log("fail");
+				})
+			})
+		</script>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Conditional Templates</Title>
+    <Description>
+      In this sample, cells under the Unit Price column have an image arrow up/down. For the purpose of this sample, the Delta Price column is created dynamically and is hidden from the user. The Infragistics Templating Engine compares the values in the Delta Price and Unit Price columns. If the value in the Delta Price column is greater than the Unit Price value, a green up arrow is rendered; if the value in the Unit Price column is greater, a red down arrow is rendered in the grid.
+    </Description>
+    <ShortDescription>This sample demonstrates how conditional cell templates are used in a grid using the Infragistics Templating Engine.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Creating a Basic Conditional Template" TopicName="creating-basic-conditional-template"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>条件付きテンプレート</Title>
+    <Description>「単位価格」列のセルは上矢印または下矢印の画像を含みます。このサンプルは、「デルタ価格」 列が動的に作成されてユーザーに非表示になります。Infragistics テンプレート エンジンは「デルタ価格」列と「単位価格」列の値を比較します。「差分価格」列の値が「単位価格」値より大きい場合、赤色の上矢印を描画します。単価列の値がより大きい場合、ブリッドに赤色の下矢印を描画します。</Description>
+    <ShortDescription>このサンプルは、Infragistics テンプレート エンジンを使用して条件付きのセル テンプレートをグリッドで使用する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="基本的な条件付きテンプレートの作成 (igTemplating)" TopicName="creating-basic-conditional-template"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Templating</Tags>
+</Sample>

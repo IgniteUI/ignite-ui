@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Common Features</Title>
+    <Description>
+      You can learn about the HTML5 video support of the various browsers by running this sample in each of them.
+
+      Note: When running this sample on a mobile device, the default device video player controls are rendered, unless the Modernizr JavaScript library is undefined. If for some reason you don't have the Modernizr library available on your page, the igVideoPlayer control is rendered, which in some cases may have fewer touch capabilities than the default device video player. That's why this sample uses the Modernizr library and in mobile contexts the igVideoPlayer falls back to the default device video player.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates some of the basic features of the jQuery video player, including out-of-the-box playback and volume control, the ability to create a screenshot of the currently displayed video frame, and browser compatibility detection.
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Working with HTML5 Video (igVideoPlayer)" TopicName="igvideoplayer-working-with-html5-video"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>共通機能</Title>
+    <Description>
+      ブラウザー毎の HTML5 ビデオ サポートを確認するには、このサンプルを各ブラウザーで実行してみてください。
+      注: このサンプルをモバイル デバイスで実行する場合、Modernizr JavaScript ライブラリが未定義である以外、デフォルトのデバイス ビデオ プレーヤー コントロールを描画します。Modernizr ライブラリがページで利用できない場合、igVideoPlayer コントロールを描画します。この場合、デフォルト デバイス ビデオ プレーヤーよりタッチ機能が少ない場合があります。そのため、このサンプルでは Modernizr ライブラリを使用し、モバイル デバイスでは igVideoPlayer ではなくデフォルト デバイス ビデオ プレーヤーを使用します。
+    </Description>
+    <ShortDescription>このサンプルでは jQuery ビデオ プレイヤーの標準機能を紹介します。再生、ボリューム、フレームのスクリーンショット、ブラウザー互換性の検出など、多数の機能が含まれます。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igVideoPlayer と HTML5 ビデオ" TopicName="igvideoplayer-working-with-html5-video"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>Remote</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/video-player/common-features.html</OSSSampleUrl>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="posterUrl" LinkUrl="ui.igvideoplayer#options:posterUrl" />
+    <ApiLink Text="fullscreen" LinkUrl="ui.igvideoplayer#options:fullscreen" />
+    <ApiLink Text="browserControls" LinkUrl="ui.igvideoplayer#options:browserControls" />
+    <ApiLink Text="autoplay" LinkUrl="ui.igvideoplayer#options:autoplay" />
+    <ApiLink Text="title" LinkUrl="ui.igvideoplayer#options:title" />
+    <ApiLink Text="muted" LinkUrl="ui.igvideoplayer#options:muted" />
+    <ApiLink Text="autohide" LinkUrl="ui.igvideoplayer#options:autohide" />
+    <ApiLink Text="bookmarks" LinkUrl="ui.igvideoplayer#options:bookmarks" />
+  </ApiLinks>
+</Sample>

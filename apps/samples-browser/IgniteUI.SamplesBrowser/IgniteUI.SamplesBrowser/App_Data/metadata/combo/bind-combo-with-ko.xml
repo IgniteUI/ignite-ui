@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>KnockoutJS Binding</Title>
+    <Description>
+      <![CDATA[
+        <b>Note: </b>The Knockout extensions do not work with the ASP.NET MVC Helpers.<br/>
+        This sample demonstrates how to bind igCombo to data managed by KO data bindings. Binding an array to combo's drop-down and model property to the combo selected items is implemented.
+          ]]>
+        </Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring Knockout Support" TopicName="igcombo-knockoutjs-support" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>KnockoutJS のバインド</Title>
+    <Description>
+       <![CDATA[
+      <b>注: </b>Knockout 拡張機能は ASP.NET MVC ヘルパーとは動作しません。<br/>
+      このサンプルでは、KnockoutJS データ バインディングによって処理されるデータを igCombo にバインドする方法を紹介します。コンボのドロップダウンに配列をバインドし、model プロパティをコンボの選択項目にバインドします。
+         ]]>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Knockout サポートの構成" TopicName="igcombo-knockoutjs-support" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/bind-combo-with-ko.html</OSSSampleUrl>
+  <Tags>Data Binding,Knockout</Tags>
+</Sample>
+

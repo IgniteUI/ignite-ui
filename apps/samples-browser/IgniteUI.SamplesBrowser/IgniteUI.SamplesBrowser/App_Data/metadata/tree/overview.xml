@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">tree/json-binding</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>
+      <![CDATA[
+      The igTree supports these features:
+      <ul>
+        <li><a href="~/tree/drag-and-drop-single-tree">Checkboxes</a></li>
+        <li><a href="~/tree/drag-and-drop-single-tree">Node Images</a></li>
+        <li><a href="~/tree/drag-and-drop-multiple-trees">Drag-and-Drop</a></li>
+        <li><a href="~/tree/aspnet-mvc-load-on-demand">Load on Demand</a></li>
+        <li><a href="~/tree/bind-tree-with-ko">KnockoutJS Binding</a></li>
+        <li>More features are listed in the menu.</li>
+      </ul>
+    ]]>
+    </Description>
+    <ShortDescription>
+		<![CDATA[
+		The igTree control is a jQuery tree control that binds to <a href="~/tree/html-binding">UL HTML elements</a>, <a href="~/tree/json-binding">JSON</a>, <a href="~/tree/xml-binding">XML</a>, <a href="~/tree/aspnet-mvc-helper">.NET collections</a>, and remote data sources. 
+		]]>
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>
+      <![CDATA[
+     igTree の機能:
+      <ul>
+        <li><a href="~/tree/drag-and-drop-single-tree">チェックボックス</a></li>
+        <li><a href="~/tree/drag-and-drop-single-tree">ノードの画像</a></li>
+        <li><a href="~/tree/drag-and-drop-multiple-trees">ドラッグ アンド ドロップ</a></li>
+        <li><a href="~/tree/aspnet-mvc-load-on-demand">ロードオンデマンド</a></li>
+        <li><a href="~/tree/bind-tree-with-ko">KnockoutJS のバインド</a></li>
+        <li>その他の機能はメニューに示されます。</li>
+      </ul>
+    ]]>
+    </Description>
+    <ShortDescription>
+    <![CDATA[
+       igTree コントロールは jQuery ツリー コントロールです。<a href="~/tree/html-binding">UL HTML 要素</a>、<a href="~/tree/json-binding">JSON</a>、<a href="~/tree/xml-binding">XML</a>、<a href="~/tree/aspnet-mvc-helper">.NET コレクション</a>、その他のリモート データソースをバインドします。
+      ]]>
+    </ShortDescription>
+  </LocalizedContent>
+</Sample>

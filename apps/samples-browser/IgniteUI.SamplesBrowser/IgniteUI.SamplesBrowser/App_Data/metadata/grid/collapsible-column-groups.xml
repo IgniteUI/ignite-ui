@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Collapsible Columns</Title>
+    <ShortDescription>
+      Collapsible Column Groups is a part of the multi-column headers feature that provides a way to collapse or expand a column group to show a smaller set of data. This sample has three multi-column header columns with collapsible groups. "Company Information" and "Phone Information" have two levels, while "Address Information" has three levels.
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="Multi-Column Headers Overview (igGrid)" TopicName="iggrid-multicolumnheaders-multicolumnheaders"/>
+      <HelpTopic Title="Configuring Multi-Column Headers (igGrid)" TopicName="iggrid-multicolumnheaders-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>縮小可能な列</Title>
+    <ShortDescription>
+      縮小可能な列グループは複数列ヘッダー機能の一部で、列グループをより小さいデータ セットに縮小/展開する方法を提供します。このサンプルは 3 つの縮小可能なグループを持つ複数列ヘッダーの列があります。「会社情報」および「電話情報」は 2 つのレベルがあり、「連絡先情報」は 3 つのレベルがあります。
+    </ShortDescription>
+    <Description>
+    </Description>
+    <HelpTopics>
+      <HelpTopic Title="複数列ヘッダーの概要 (igGrid)" TopicName="iggrid-multicolumnheaders-multicolumnheaders"/>
+      <HelpTopic Title="複数列ヘッダーの構成 (igGrid)" TopicName="iggrid-multicolumnheaders-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Collapsible Column Groups</Tags>
+  <ApiLinks>
+    <ApiLink Text="ui.igGridMultiColumnHeaders" LinkUrl="ui.iggridmulticolumnheaders" />
+  </ApiLinks>
+</Sample>

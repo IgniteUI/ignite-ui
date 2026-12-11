@@ -1,0 +1,188 @@
+﻿import { Component, NgModule, OnChanges  } from '@angular/core';
+import { IgCurrencyEditorComponent, IgDateEditorComponent, IgMaskEditorComponent, IgNumericEditorComponent,
+	IgPercentEditorComponent, IgTextEditorComponent, IgDatePickerComponent,  IgValidatorComponent, IgCheckboxEditorComponent } from "../../src/igniteui.angular2";
+import { FormsModule } from '@angular/forms';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+@Component({
+	selector: 'my-app',
+	template: `
+        <style>
+            #container {
+                width: 100%;
+                min-width: 900px;
+                max-width: 900px;
+                display: inline-block;
+            }
+
+            #formContainer {
+                top: 0px;
+                left: 0px;
+                height: 500px;
+                width: 750px;
+                padding-top: 15px;
+                float: left;
+                margin-left: 20px;
+            }
+
+            .element {
+                width: 200px;
+                margin-right: 40px;
+                float: left;
+                height: 3.75em;
+            }
+
+                .element.mid {
+                    margin-left: 240px;
+                    margin-top: 20px;
+                }
+
+            p.inline {
+                display: inline-block;
+            }
+
+            #total {
+                font-weight: bold;
+                font-size: large;
+                text-align: right;
+            }
+
+            #successMessageDiv {
+                position: relative;
+                bottom: 0;
+                text-align: center;
+                font-size: larger;
+                color: green;
+            }
+
+            #client {
+                margin-top: 85px;
+            }
+
+            #delivery {
+                margin-top: 145px;
+            }
+
+            #submitPurchase {
+                float: right;
+                margin-right: 75px;
+                margin-top: 10px;
+            }
+
+            #mainInfo {
+                margin-bottom: 80px;
+                margin-top: 25px;
+            }
+        </style>
+        <div id="formContainer">
+
+            <div id="mainInfo">
+                <div class="element" style="margin-right: 40px;">
+                    <label for="client">$$(Client)</label>
+                    <ig-text-editor [(ngModel)]="clientvalue" [options]="{placeHolder: '$$(Company_Name)'}"></ig-text-editor>
+                </div>
+
+                <div class="element" style="margin-right: 40px;">
+                    <label for="address">$$(Delivery_Address)</label>
+                    <ig-text-editor [(ngModel)]="editors.address" [options]="{placeHolder: '$$(Street_Address)'}"></ig-text-editor>
+                </div>
+                <div class="element">
+                    <label for="pricem3">$$(Price_Cubic_Meter)</label>
+                    <ig-currency-editor [(ngModel)]="editors.price"></ig-currency-editor>
+                </div>
+            </div>
+
+            <div id="client">
+                <div class="element" style="margin-right: 40px;">
+                    <label for="mail">$$(Contact_Email)</label>
+
+                    <ig-text-editor widgetId="email" [(ngModel)]="editors.email" [options]="editors.emailEditor"></ig-text-editor>
+                </div>
+
+                <div class="element" style="margin-right: 40px;">
+                    <label for="date">$$(Delivery_Date)</label>
+                    <ig-date-editor [(ngModel)]="editors.date"></ig-date-editor>
+                </div>
+                <div class="element">
+                    <label for="amountm3">$$(Ammount_Cubic_Meter)</label>
+                    <ig-numeric-editor [(ngModel)]="editors.amount" [options]="{buttonType:'clear,spin'}"></ig-numeric-editor>
+                </div>
+            </div>
+
+            <div id="delivery">
+                <div class="element mid">
+                    <ig-checkbox-editor [(ngModel)]="editors.freedelivery"></ig-checkbox-editor>
+                    <label for="freeDelivery">$$(Free_Delivery)</label>
+                </div>
+                <div class="element">
+                    <label for="applyDiscount">$$(Apply_Discount)</label>
+                    <ig-percent-editor [(ngModel)]="editors.discount"></ig-percent-editor>
+                </div>
+            </div>
+
+            <div id="priceContainer">
+                <div id="submitPurchase">
+                    <p id="total">$$(Total): {{this.total}}</p>
+                    <input type="button" id="createOrder" value="$$(Create_Order)" style="height: 25px; width: 200px;" (click)="clickHandler()" />
+
+                    <div id="successMessageDiv">
+                        <p id="successMessage" style="display: inline-block;">{{this.editors.successMessage}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>`
+})
+export class AppComponent {
+	public editors: any;
+	public today: Date;
+
+	get total() {
+		this.editors.total = this.editors.amount * (this.editors.price - this.editors.discount * this.editors.price);
+		if (!this.editors.freedelivery) {
+			this.editors.total += 20;
+		}
+		return this.editors.total;
+	}
+
+
+	clickHandler() {
+		this.editors.successMessage = "$$(Order_Created)";
+	}
+	constructor() {
+		this.today = new Date();
+		this.editors = {
+			client: '',
+			email: '',
+			emailEditor: {
+				placeHolder: 'someone@example.com',
+				validatorOptions: {
+					email: true,
+					onblur: true,
+				  	notificationOptions: {
+						  direction: "bottom",
+						  mode: "popover"
+					}
+				}
+			},
+			address: '',
+			freedelivery: false,
+			price: 79,
+			amount: 1,
+			discount: 0.06,
+			date:  new Date(this.today.getFullYear(), this.today.getMonth(), this.today.getDate() + 1),
+			total: 0
+		};
+	}
+}
+
+@NgModule({
+	imports:	  [ BrowserModule, FormsModule ],
+	declarations: [ AppComponent, IgCurrencyEditorComponent, IgDateEditorComponent, IgMaskEditorComponent, IgNumericEditorComponent,
+	IgPercentEditorComponent, IgTextEditorComponent, IgDatePickerComponent, IgCheckboxEditorComponent, IgValidatorComponent ],
+	bootstrap:	[ AppComponent ]
+})
+export class AppModule {}
+
+platformBrowserDynamic().bootstrapModule(AppModule);

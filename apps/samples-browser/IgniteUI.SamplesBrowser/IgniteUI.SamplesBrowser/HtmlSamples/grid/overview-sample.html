@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body>
+
+    <table id="grid"></table>
+
+    <script src="../../data-files/nw-products.js"></script>
+    <script>
+        $(function () {
+            for (var i = 0; i < northwindProducts.length; i++) {
+                northwindProducts[i].ImageUrl = "../images/samples/grid/" + (i % 10) + ".jpg";
+            }
+            $("#grid").igGrid({
+            	primaryKey: "ProductID",
+            	caption : "<span> <img src=\"//www.infragistics.com/media/441501/horz_logo.png\" alt=\"Infragistics\"></span>",
+                width: '100%',
+                columns: [
+                    { headerText: "$$(Northwind_Products_ProductID)", key: "ProductID", dataType: "number", width: "15%", hidden: true },
+                    { headerText: "$$(Northwind_Products_Image)", key: "ImageUrl", dataType: "string", width: "15%", template: "<img style=\"height:50px;\" src=\"${ImageUrl}\"/>" },
+                    { headerText: "$$(Northwind_Products_ProductName)", key: "ProductName", dataType: "string", width: "25%" },
+                    { headerText: "$$(Northwind_Products_Category)", key: "CategoryName", dataType: "string", width: "25%" },
+                    { headerText: "$$(Northwind_Products_UnitsInStock)", key: "InStock", dataType: "number", width: "35%" }
+                ],
+                autofitLastColumn: false,
+                autoGenerateColumns: false,
+                dataSource: northwindProducts,
+                responseDataKey: "results",
+                autoCommit: true,
+                features: [
+                    {
+                        name: "Sorting",
+                        sortingDialogContainment: "window"
+                    },
+                    {
+                        name: "Filtering",
+                        type: "local",
+                        columnSettings: [
+                            {
+                                columnKey: "ImageUrl",
+                                allowFiltering: false
+                            },
+                            {
+                                columnKey: "InStock",
+                                condition: "greaterThan"
+                            }
+                        ]
+                    },
+                    {
+                        name: "GroupBy",
+                        columnSettings: [
+                            {
+                                columnKey: "CategoryName",
+                                isGroupBy: true
+                            }
+                        ]
+                    },
+                    {
+                        name: "Selection"
+                    },
+                    {
+                        name: "Paging",
+                        pageSize: 10
+                    },
+                    {
+                        name: "Resizing"
+                    },
+                    {
+                        name: "Updating",
+                        editMode: "dialog",
+                        enableAddRow: false,
+                        columnSettings: [
+                            {
+                                columnKey: "ImageUrl",
+                                readOnly: false
+                            }
+                        ]
+                    }
+                ]
+            });
+        });
+     </script>
+</body>
+</html>

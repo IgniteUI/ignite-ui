@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Basic Use</Title>
+    <Description></Description>
+<ShortDescription>This is a basic sample showing the notifier widget.</ShortDescription>
+    <HelpTopics></HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本使用</Title>
+    <Description></Description>
+<ShortDescription>これは Notifier ウィジェットの基本的なサンプルです。</ShortDescription>
+    <HelpTopics></HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/notifier/basic-usage.html</OSSSampleUrl>
+  <Tags>Getting Started</Tags>
+</Sample>

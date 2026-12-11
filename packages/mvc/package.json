@@ -1,0 +1,19 @@
+{
+  "name": "igniteui-mvc-build",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Builds, packs and archives the ASP.NET MVC and ASP.NET Core wrappers of Ignite UI for jQuery",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IgniteUI/igniteui-jquery.git",
+    "directory": "packages/mvc"
+  },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "pack:nuget": "node build/pack.mjs",
+    "pack:archives": "node build/archives.mjs"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.3"
+  }
+}

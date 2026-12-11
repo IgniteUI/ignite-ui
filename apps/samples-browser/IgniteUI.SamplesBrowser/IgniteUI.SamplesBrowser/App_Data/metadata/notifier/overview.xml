@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">notifier/basic-usage</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description>The widget can be bound to the igValidator and the igEditors widgets. It has four different message states: success, error, warning and info. These can be shown in either inline or popover mode, while auto mode chooses those automatically. The popover mode also can be shown in four directions: top, left, right, or bottom. If there is not enough room for it to be shown in the chosen direction, it will be shown in the next available direction, following the order of top > left > right > bottom.</Description>
+		<ShortDescription>The notification widget offers more informative feedback about system state.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description>ウィジェットは igValidator および igEditors ウィジェットにバインドできます。4 つのメッセージ状態 success、error、warning、info があります。インラインまたはポップオーバー モードで表示できます。自動モードは自動的にモードが選択されます。ポップオーバー モードは上下左右の 4 つの方向を示すこともできます。選択した方向で表示するスペースがない場合、次の方向に表示されます。順序は 上 > 左 > 右 > 下となります。</Description>
+    <ShortDescription>通知ウィジェットはシステム状態についてより有益なフィードバックを提供します。</ShortDescription>
+  </LocalizedContent>
+</Sample>

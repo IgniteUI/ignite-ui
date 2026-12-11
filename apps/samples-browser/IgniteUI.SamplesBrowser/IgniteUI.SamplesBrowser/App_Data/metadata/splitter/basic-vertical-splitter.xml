@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Vertical Splitter</Title>
+    <Description>The first container contains a Tree control with continents and countries. The left vertical panel has maximum and minimum ranges that a user can resize the panel. When a node is clicked, the description for the selected item is in the right panel.</Description>
+<ShortDescription>This sample demonstrates how to use the Splitter control to manage a page's vertical layout. </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Adding igSplitter" TopicName="adding-igsplitter"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>垂直スプリッター</Title>
+    <Description>最初のコンテナーは大陸および国を含むツリー コントロールを表示します。左の垂直パネルはサイズ変更の最大値および最小値があります。ノードをクリックすると、選択した項目の説明が右パネルに表示されます。</Description>
+<ShortDescription>このサンプルでは、スプリッター コントロールを使用してページの垂直レイアウトを管理する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="igSplitter の追加" TopicName="adding-igsplitter"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/splitter/basic-vertical-splitter.html</OSSSampleUrl>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="height" LinkUrl="ui.igsplitter#options:height" />
+    <ApiLink Text="panels" LinkUrl="ui.igsplitter#options:panels" />
+  </ApiLinks>
+</Sample>
+

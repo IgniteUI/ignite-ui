@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grouping</Title>
+    <Description>
+      <![CDATA[
+        Grouping functionality allows certain items to be grouped and distinguished by category, such an employee and the department that he belongs to.
+      ]]>
+    </Description>
+    <ShortDescription>
+      This sample demonstrates grouping functionality in the igCombo control.
+    </ShortDescription>
+    <PageKeywords>igCombo</PageKeywords>
+    <HelpTopics>
+      <HelpTopic Title="Keyboard Navigation" TopicName="igcombo-keyboard-navigation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>グループ化</Title>
+    <Description>
+      <![CDATA[
+        グループ化機能は、特定の項目をカテゴリで識別し、グループ化できます。たとえば、従業員を部署別にグループ化して表示できます。
+      ]]>
+    </Description>
+    <ShortDescription>
+      このサンプルは、igCombo コントロールのグループ化機能を紹介します。
+    </ShortDescription>
+    <PageKeywords>igCombo</PageKeywords>
+    <HelpTopics>
+      <HelpTopic Title="キーボード ナビゲーション" TopicName="igcombo-keyboard-navigation" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/combo/grouping.html</OSSSampleUrl>
+  <Tags>Combo Grouping</Tags>
+  <ApiLinks>
+    <ApiLink Text="dataSource" LinkUrl="ui.igcombo#options:dataSource" />
+    <ApiLink Text="multiSelection" LinkUrl="ui.igcombo#options:multiSelection" />
+  </ApiLinks>
+</Sample>

@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <!--Ignite UI for jQuery Required Combined CSS Files-->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!--Ignite UI for jQuery Required Combined JavaScript Files-->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+    <style>
+        #main
+        {
+            border: solid 1px black;
+            height: 270px;
+        }
+
+        #main > img
+        {
+            height: 250px;
+            float: left;
+        }
+
+        #shoeInfo
+        {
+            margin-left: 190px;
+        }
+
+        #brand
+        {
+            color: #ccc;
+        }
+
+        #shoeInfo p
+        {
+            margin-top: 20px;
+        }
+
+        #cost
+        {
+            border: solid 1px black;
+            border-top: 0px;
+            height: 100px;
+            padding-top: 20px;
+        }
+
+        #promo
+        {
+            float: left;
+            margin-left: 20px;
+        }
+
+        #promo > p
+        {
+            margin-bottom: 5px;
+        }
+
+        #cost > p
+        {
+            float: right;
+            margin-right: 20px;
+            font-size: 16px;
+        }
+
+        .info
+        {
+           
+            color: #808080;
+            vertical-align: top;
+        }
+        .tip
+        {
+            height:16px;
+            width:16px;                
+            vertical-align: top;
+            margin:0 2px 0 5px;
+        }
+		.notifier-message 
+		{
+			float: right;
+			width: 400px;
+		}
+
+        @media only screen and (max-width:480px)
+        {
+            #main
+            {
+                height: 30%;
+            }
+            #shoeSize, #shoeColor, #quantity, #promoCode
+            {
+                width: 150px;
+
+            }
+            #cost
+            {
+                    height: 120px;
+            }
+            #cost > p
+            {
+                font-size: 14px;
+                margin-top:20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>$$(order_details)</h2>
+    <div id="main">
+        <img src="../images/shoe.jpg" />
+        <div id="shoeInfo">
+            <h3>$$(product)<span id="brand">$$(shoe_brand)</span></h3>
+            <div>
+                <p>$$(size_label)</p>
+                <div id="shoeSize"></div>
+                <img class="tip" id="tip1" src="../../images/helpnav/help.png" />
+				<div class="notifier-message">
+					<span class="info" id="info1">$$(size_info)</span>
+				</div>
+            </div>
+            <div>
+                <p>$$(color_label)</p>
+                <div id="shoeColor"></div>
+                <img class="tip" id="tip2" src="../../images/helpnav/help.png" />
+				<div class="notifier-message">
+					<span class="info" id="info2">$$(color_info)</span>
+				</div>
+            </div>
+            <div>
+                <p>$$(quantity_label)</p>
+                <div id="quantity"></div>
+                <img class="tip" id="tip3" src="../../images/helpnav/help.png" />
+				<div class="notifier-message">
+					<span class="info" id="info3">$$(quantity_info)</span>
+				</div>
+			</div>
+    </div>
+    </div>
+    <div id="cost">
+        <div id="promo">
+            <p>$$(code_label)</p>
+            <div id="promoCode"></div>
+            <img class="tip" id="tip4" src="../../images/helpnav/help.png" />
+            <span class="info" id="info4">$$(promo_code_info)</span>
+        </div>
+        <p>$$(shipping_price)</p>
+    </div>
+
+	<script>
+        $(function () {
+            var colors = ["$$(Color_Blue)", "$$(Color_Red)", "$$(Color_Brown)"];
+
+            $("#shoeSize").igNumericEditor({
+                minValue: 37,
+                maxValue: 46
+            });
+
+            $("#shoeColor").igTextEditor({
+                listItems: colors,
+                isLimitedToListValues: true
+            });
+
+            $("#quantity").igNumericEditor({
+                dataMode: 'int',
+                buttonType: "spin",
+                minValue: 1,
+                maxValue: 3,
+                spinDelta: 1,
+                spinWrapAround: true
+            });
+
+            $("#promoCode").igTextEditor({
+                maxLength: 6
+            });
+
+            $(".info").hide();
+
+            $("#tip1").click(function () { $("#info1").toggle(); });
+            $("#tip2").click(function () { $("#info2").toggle(); });
+            $("#tip3").click(function () { $("#info3").toggle(); });
+            $("#tip4").click(function () { $("#info4").toggle(); });
+
+        });
+	</script>
+</body>
+</html>

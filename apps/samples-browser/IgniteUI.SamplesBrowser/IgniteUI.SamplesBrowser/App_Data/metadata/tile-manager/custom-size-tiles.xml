@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Custom Size Tiles</Title>
+    <ShortDescription>This sample demonstrates instantiating the Tile Manager with specific width and height for each column.</ShortDescription>
+    <Description>The tile manager gives you an opportunity to set specific width/height for each column by px, percent or * (fills the remaining space).</Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>カスタム サイズ タイル</Title>
+    <ShortDescription>このサンプルは、各列に特定の幅および高さを指定してタイル マネージャーをインスタンス化する方法を紹介します。</ShortDescription>
+    <Description>タイル マネージャーで各列に特定の幅および高さをピクセル、パーセント、または * (残りの領域に引き伸ばし) で設定できます。</Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+  <IsOSS>True</IsOSS>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="columnWidth" LinkUrl="ui.igtilemanager#options:columnWidth" />
+    <ApiLink Text="columnHeight" LinkUrl="ui.igtilemanager#options:columnHeight" />
+  </ApiLinks>
+</Sample>

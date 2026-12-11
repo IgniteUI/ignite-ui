@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">shape-chart/chart-types</RedirectToSample>
+  <LocalizedContent Language="en">
+    <ShortDescription>
+      <![CDATA[
+        The igShapeChart is an HTML5 control that is a simplified version of the igDataChart and. This lightweight and highly performant chart can be easily configured to display scatter data or shape data using an extremely simple and intuitive API. All you need to do is bind your data (an array of data objects or an array of arrays of data objects) and the chart takes care of everything else. Also this chart has many more features listed in the menu.
+      ]]>
+    </ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <ShortDescription>
+      <![CDATA[
+        igShapeChart は、igDataChart を簡素化した HTML5 コントロールです。 チャートは、シンプルで直感的な API を使用したカテゴリ データの表示を簡単に設定できます。 データ (データ オブジェクトの配列またはデータ オブジェクトの配列の配列) をバインドすると後の処理はチャートがすべて行います。このチャートには多数の機能が含まれます。
+      ]]>
+    </ShortDescription>
+    <Description></Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>
+

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Tiles Settings</Title>
+    <ShortDescription>This sample demonstrates configuring the tiles inside the Tile Manager in terms of position and size.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Configuring igTileManager" TopicName="igtilemanager-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>タイル設定</Title>
+    <ShortDescription>このサンプルでは、igTileManager の各項目の位置およびサイズを構成する方法を紹介します。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="igTileManager の構成" TopicName="igtilemanager-configuring"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/tile-manager/item-configurations.html</OSSSampleUrl>
+  <IsResponsive>True</IsResponsive>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Layouts</Tags>
+  <ApiLinks>
+    <ApiLink Text="columnWidth" LinkUrl="ui.igtilemanager#options:columnWidth" />
+    <ApiLink Text="items" LinkUrl="ui.igtilemanager#options:items" />
+  </ApiLinks>
+</Sample>

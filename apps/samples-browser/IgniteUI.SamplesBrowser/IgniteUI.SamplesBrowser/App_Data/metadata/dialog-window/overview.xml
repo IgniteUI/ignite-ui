@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <RedirectToSample CopyTargetTitleAndDescription="none">dialog-window/basic-usage</RedirectToSample>
+  <LocalizedContent Language="en">
+    <Description></Description>
+    <ShortDescription>
+      <![CDATA[
+      The igDialogWindow is a configurable dialog window that <a href="~/dialog-window/icons">supports customized icons</a>, and a <a href="~/dialog-window/modal-dialog">modal dialog view</a>. Behaviors like close, pin, maximize, and minimize are available for each dialog.
+      ]]>
+  </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Description></Description>
+    <ShortDescription>
+      <![CDATA[
+      igDialogWindow は構成可能なダイアログウィンドウで<a href="~/dialog-window/icons">カスタム アイコンをサポート</a>および<a href="~/dialog-window/modal-dialog">モーダル ダイアログ ビュー</a>がサポートされます。閉じる、ピン固定、最大化、最小化などの動作を各ダイアログで使用できます。
+      ]]>
+    </ShortDescription>
+  </LocalizedContent>
+</Sample>

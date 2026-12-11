@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+    
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+    <!-- REMOVE: Remove any product script references that aren't
+        required for this sample and remove this comment -->
+            
+    <!-- Used to add markup and provide logging 
+        functionality for the API Explorer and API Viewer UI -->
+    <script src="../../js/apiviewer.js"></script>   
+</head>
+<body>
+
+    <!-- REMOVE: Sample HTML goes here -->
+
+    <!-- Begin: API UI -->
+    <div class="api-explorer">
+        <!--    ** REMOVE **
+                All buttons should have a 
+                corresponding click handler under 'Method & Option Examples. 
+                The code snippet should come directly from the source code 
+                within the click handler
+        -->
+        <button id="btnDoSomething"><!-- {Behavior Description} --></button><span><!-- {Single-line code snippet} --></span><br />
+        <button id="btnDoSomethingElse"><!-- {Behavior Description} --></button><span><!-- {Single-line code snippet} --></span>
+    </div>
+
+    <div class="api-viewer"></div>
+    <!-- End: API UI -->
+    
+    <script>
+
+        $(function () {
+
+            // Used to show output in the API Viewer at runtime, 
+            // defined in external script 'apiviewer.js'           
+            var apiViewer = new $.ig.apiViewer(); 
+
+            
+            /*----------------- Method & Option Examples -------------------------*/
+
+            // {Button Label} button click handler
+            $("#btnDoSomething").click(function (e) {
+                //  ** REMOVE ** Add your api calls here
+
+
+                // ** REMOVE ** show any output at runtime using:
+                // apiViewer.log("outputstring");
+            });
+
+            // {Button Label} button click handler
+            $("#btnDoSomethingElse").click(function (e) {
+                //  ** REMOVE ** Add your api calls here
+
+
+                // ** REMOVE ** show any output at runtime using:
+                // apiViewer.log("outputstring");
+            });
+
+
+            /*----------------- Event Examples -------------------------*/
+
+            $(".selector").on("eventtype", function (e, ui) {
+                // ** REMOVE ** log event data here, show output at runtime using 
+                // apiViewer.log("eventtype: [ " + "EventArg Label: " +  ui.eventArg + "]");
+            });
+
+
+            /*----------------- Instantiation -------------------------*/
+
+            // ** REMOVE ** Provide code to instantiate and configure the component here
+
+        });
+
+    </script>  
+</body>
+</html>

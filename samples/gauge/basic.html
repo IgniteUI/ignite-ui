@@ -1,0 +1,446 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>TestSL</title>
+    <style type="text/css">
+    html, body {
+	    height: 100%;
+	    overflow: auto;
+    }
+    body {
+	    padding: 0;
+	    margin: 0;
+    }
+    #silverlightControlHost {
+	    height: 100%;
+	    text-align:center;
+    }
+    </style>	
+	
+	<script type="text/javascript"src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript"src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+		
+    <script type="text/javascript">
+    	$.ig.loader({
+    		scriptPath: "/ig/js/",
+    		cssPath: "/ig/css/",
+    		resources: "igRadialGauge",
+    		ready: function () {
+
+    			var gauge = $("#gauge").igRadialGauge({
+    				interval: 1,
+    				value: -5,
+    				centerX: 0.5,
+    				centerY: 0.5,
+    				minimumValue: -5,
+    				maximumValue: 10,
+    				backingOutline: "black",
+    				backingStrokeThickness: 1,
+                    backingOversweep: 4,
+    				scaleBrush: "lightblue",
+    				scaleStartAngle: 135,
+    				scaleEndAngle: 45,
+    				scaleStartExtent: 0.45,
+    				scaleEndExtent: 0.8,
+    				scaleOversweep: 4,   				
+    				needleStartExtent: 0,
+    				needleEndExtent: 0.7,
+                    tickBrush: "black",
+    				tickStartExtent: 0.64,
+    				tickEndExtent: 0.71,
+    				minorTickBrush: "black",
+    				minorTickStartExtent: 0.67,
+    				minorTickEndExtent: 0.71,
+                    minorTickStrokeThickness: 0.6,
+    				labelExtent: 0.75,
+    				fontBrush: "black",
+    				needleBrush: "red",
+    				needleOutline: "maroon",
+    				needleShape: "rectangle",
+    				needleBaseFeatureExtent: -0.2,
+    				needlePointFeatureExtent: 0.65,
+    				needlePivotWidthRatio: 0.01,
+    				needlePivotShape: "none",
+    				needlePointFeatureWidthRatio: 0.07,
+    				needleBaseFeatureWidthRatio: 0.07,
+    				transitionDuration: 0,
+    				scaleSweepDirection: "clockwise",
+    				ranges: [
+    						{
+    							name: "range1",
+    							startValue: -5,
+    							endValue: 0,
+    							outerStartExtent: .46,
+    							outerEndExtent: .52,
+    							innerStartExtent: 0.46,
+    							innerEndExtent: 0.46,
+    							strokeThickness: 0.8,
+    							outline: "black",
+    							brush: "green"
+    						},
+    		    			{
+    		    				name: "range2",
+    		    				startValue: 0,
+    		    				endValue: 6.5,
+    		    				outerStartExtent: .52,
+    		    				outerEndExtent: .58,
+    		    				innerStartExtent: 0.46,
+    		    				innerEndExtent: 0.46,
+    		    				strokeThickness: 0,
+    		    				outline: "black",
+    		    				brush: "yellow"
+    		    			},
+							{
+								name: "range3",
+								startValue: 6.5,
+								endValue: 10,
+								outerStartExtent: .58,
+								outerEndExtent: .64,
+								innerStartExtent: 0.46,
+								innerEndExtent: 0.46,
+								strokeThickness: 0,
+								outline: "black",
+								brush: "purple"
+							}
+    					]
+    			});
+				
+    			$("#needleShape").change(function (e) {
+    				gauge.igRadialGauge("option", "needleShape", $(this).val());
+    			});
+
+    			$("#needlePivotShape").change(function (e) {
+    				gauge.igRadialGauge("option", "needlePivotShape", $(this).val());
+    			});
+
+    			$("#valueSlider").slider({
+    			    min: gauge.igRadialGauge("option", "minimumValue"),
+    				max: gauge.igRadialGauge("option", "maximumValue"),
+    				value: -5,
+    				step: 1,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "value", val);
+    				}
+    			});
+
+    			$("#transitionDuration").slider({
+    				min: 0,
+    				max: 8000,
+    				value: 2000,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "transitionDuration", val);
+    				}
+    			});
+
+    			$("#scaleStartSlider").slider({
+    				min: 0,
+    				max: 360,
+    				value: 135,
+    				step: 1,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "scaleStartAngle", val);
+    				}
+    			});
+
+    			$("#scaleEndSlider").slider({
+    				min: 0,
+    				max: 360,
+    				value: 45,
+    				step: 1,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "scaleEndAngle", val);
+    				}
+    			});
+
+    			$('#sweepDirection').click(function () {
+    				var thisCheck = $(this), s = null;
+
+    				if (thisCheck.is(':checked'))
+    					gauge.igRadialGauge("option", "scaleSweepDirection", "counterclockwise");
+
+    				else
+    					gauge.igRadialGauge("option", "scaleSweepDirection", "clockwise");
+    			});
+
+    			$("#needleStartSlider").slider({
+    				min: -1,
+    				max: 1,
+    				value: 0,
+    				step: .01,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "needleStartExtent", val);
+    				}
+    			});
+
+    			$("#needleEndSlider").slider({
+    				min: -1,
+    				max: 1,
+    				value: .7,
+    				step: .01,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "needleEndExtent", val);
+    				}
+    			});
+
+
+    			$("#needlePointFeatureSlider").slider({
+    				min: -1,
+    				max: 1,
+    				value: .65,
+    				step: .01,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "needlePointFeatureExtent", val);
+    				}
+    			});
+
+
+    			$("#needleBaseFeatureSlider").slider({
+    				min: -1,
+    				max: 1,
+    				value: -0.2,
+    				step: .01,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "needleBaseFeatureExtent", val);
+    				}
+    			});
+
+    			$("#needlePivotWidthSlider").slider({
+    				min: 0,
+    				max: 1,
+    				value: .1,
+    				step: .01,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "needlePivotWidthRatio", val);
+    				}
+    			});
+
+    			$("#needlePointFeatureWidthSlider").slider({
+    				min: 0,
+    				max: 1,
+    				value: .07,
+    				step: .01,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "needlePointFeatureWidthRatio", val);
+    				}
+    			});
+
+    			$("#needleBaseFeatureWidthSlider").slider({
+    				min: 0,
+    				max: 1,
+    				value: .07,
+    				step: .01,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "needleBaseFeatureWidthRatio", val);
+    				}
+    			});
+
+    			$("#minValueSlider").slider({
+    				min: -5,
+    				max: -2,
+    				value: -5,
+    				step: 1,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "minimumValue", val);
+    				}
+    			});
+
+    			$("#maxValueSlider").slider({
+    				min: 10,
+    				max: 100,
+    				value: 10,
+    				step: 10,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "maximumValue", val);
+    				}
+    			});
+
+    			$("#intervalSlider").slider({
+    				min: 1,
+    				max: 5,
+    				value: 1,
+    				step: 1,
+    				slide: function (e, ui) {
+    					var val = parseFloat(ui.value);
+    					gauge.igRadialGauge("option", "interval", val);
+    				}
+    			});
+
+    			$("#updateScaleColor").click(function (e, ui) {
+    				gauge.igRadialGauge("option", "scaleBrush", $("#scaleColor").val());
+    			});
+
+    			$("#updateNeedleColor").click(function (e, ui) {
+    				gauge.igRadialGauge("option", "needleBrush", $("#needleColor").val());
+    			});
+
+    			$("#updateOutlineColor").click(function (e, ui) {
+    				gauge.igRadialGauge("option", "needleOutline", $("#needleOutline").val());
+    			});
+
+    			$("#updateTickColor").click(function (e, ui) {
+    				gauge.igRadialGauge("option", "tickBrush", $("#tickColor").val());
+    			});
+
+    			$("#scaleValue").click(function (e, ui) {
+    				var number = $("#gaugeValue").val().trim() * 1;
+    				var angleRadians = gauge.igRadialGauge("scaleValue", number);
+    				alert("Scaled value = " + angleRadians + " radians"); // (" + (angleRadians * 57.2957795) % 360 + " degrees)");
+    			});
+
+    			$("#unscaleValue").click(function (e, ui) {
+    				var angle = $("#gaugeAngle").val().trim() * 1;
+    				//    				if (angle.toString().indexOf("radians") > -1)
+    				//    					angle = angle.replace("radians", "").trim() * 1;
+    				//    				if (angle.toString().indexOf("degrees") > -1) {
+    				//    					angle = angle.replace("degrees", "").trim();
+    				//    					angle = angle / 57.2957795;
+    				//    				}
+
+    				var value = gauge.igRadialGauge("unscaleValue", angle);
+    				alert("Unscaled value = " + value);
+    			});
+
+    			$("#getValueForPoint").click(function (e, ui) {
+    				var coordinates = $("#gaugePoint").val().replace("(", "").replace(")", "").split(',');
+    				if (coordinates.length != 2)
+    					alert("Incorrect format. Correct format is X,Y");
+
+    				var Xcoord = coordinates[0];
+    				var Ycoord = coordinates[1];
+					    				
+    				var value = gauge.igRadialGauge("getValueForPoint", Xcoord, Ycoord);
+    				alert("Value for Point(" + Xcoord + "," + Ycoord + ") is " + value);
+    			});
+
+
+    			$("#gauge").mousemove(function (e) {
+    				var Xcoord = e.pageX;
+    				var Ycoord = e.pageY;    				
+    				$("#xCoordinate").text(Xcoord);
+    				$("#yCoordinate").text(Ycoord);    				
+    			});
+    		}
+    	});
+    </script>
+</head>
+<body>
+    <form id="form2" runat="server" style="height:100%">
+<div id="gauge" style="float: left; width: 50%; height: 50%;"></div>
+
+<div style="clear: both;"></div>
+
+<table>
+<tr>
+        <td style="padding: 0 30px 40px 40px;">
+		Minimum Value:
+		<div id="minValueSlider" style="width: 200px"></div>
+		</td>
+		<td style="padding: 0 30px 40px 40px;">
+		Maximum Value:
+		<div id="maxValueSlider" style="width: 200px"></div>
+		</td>
+		<td style="padding: 0 30px 40px 40px;">
+		Value:
+		<div id="valueSlider" style="width: 200px"></div>
+		</td>
+		<td style="padding: 0 30px 40px 40px;">
+		Interval:
+		<div id="intervalSlider" style="width: 200px"></div>
+		</td>
+		</tr>
+		
+		<tr>
+		<td style="padding: 0 30px 40px 40px;">
+		Scale Start:
+        <div id="scaleStartSlider" style="width: 200px"></div>
+        </td>
+		<td style="padding: 0 30px 40px 40px;">
+		Scale End:
+        <div id="scaleEndSlider" style="width: 200px"></div>
+		</td>
+		<td style="padding: 0 30px 40px 40px;">
+		Needle Start:
+        <div id="needleStartSlider" style="width: 200px"></div>
+		</td>
+		<td style="padding: 0 30px 40px 40px;">
+        Needle End:
+        <div id="needleEndSlider" style="width: 200px"></div>
+        </td>		        
+		</tr>
+				
+		<tr>
+		<td style="padding: 0 30px 40px 40px;">Scale Color: <br /><input type="text" id="scaleColor" value="lightblue" /> <input type="button" value="Update" id="updateScaleColor" /></td>
+        <td style="padding: 0 30px 40px 40px;">Needle Color:<br />       <input type="text" id="needleColor" value="red" /> <input type="button" value="Update" id="updateNeedleColor" /></td>
+		<td style="padding: 0 30px 40px 40px;">Needle Outline Color:<br /> <input type="text" id="needleOutline" value="maroon" /><input type="button" value="Update" id="updateOutlineColor" /></td>
+		<td style="padding: 0 30px 40px 40px;">Tick Color:<br />         <input type="text" id="tickColor" value="black" /> <input type="button" value="Update" id="updateTickColor" /></td>	
+		</tr>
+
+		<tr>        
+		<td style="padding: 0 30px 40px 40px;">
+		Needle Shape:
+        <select id="needleShape">
+                <option value="none">none</option>
+                <option value="rectangle" selected="selected">rectangle</option>
+                <option value="triangle">triangle</option>
+                <option value="needle">needle</option>
+                <option value="trapezoid">trapezoid</option>
+                <option value="rectangleWithBulb">rectangleWithBulb</option>
+                <option value="needleWithBulb">needleWithBulb</option>
+                <option value="trapezoidWithBulb">trapezoidWithBulb</option>
+                <option value="triangleWithBulb">triangleWithBulb</option>
+        </select>
+		</td>
+		<td style="padding: 0 30px 40px 40px;">
+		Needle Pivot Shape:
+        <select id="needlePivotShape">
+                <option value="none" selected="selected">none</option>
+                <option value="circle" >circle</option>
+                <option value="circleOverlay">circleOverlay</option>
+                <option value="circleUnderlay">circleUnderlay</option>
+                <option value="circleWithHole">circleWithHole</option>
+        </select>
+		</td>
+		<td style="padding: 0 30px 40px 40px;">
+		Needle Pivot Width:
+        <div id="needlePivotWidthSlider" style="width: 200px"></div>
+		</td>
+		<td style="padding: 0 30px 40px 40px;">
+		Transition Duration:
+        <div id="transitionDuration" style="width: 200px"></div>
+        </td>		
+		</tr>
+
+		<tr>        
+		<td style="padding: 0 30px 40px 40px;">Enter Value: <br /><input type="text" id="gaugeValue" value="1" style="width:60px" /> <input type="button" value="Scale Value" id="scaleValue" /></td>
+        <td style="padding: 0 30px 40px 40px;">Enter Angle (in radians): <br />       <input type="text" id="gaugeAngle" value="4.25" style="width:60px" /> <input type="button" value="Unscale Value" id="unscaleValue" /></td>
+		<td style="padding: 0 30px 40px 40px;">Enter Point( Format: X,Y ): <br /> <input type="text" id="gaugePoint" value="485,215" style="width:60px" /><input type="button" value="Get Value For Point" id="getValueForPoint" /></td>
+		<td style="padding: 0 30px 40px 40px;">
+		Sweep Direction:    <input type="checkbox" id="sweepDirection" /><br />
+		</td>
+		</tr>
+		
+		<tr>
+		<td style="padding: 0 30px 40px 40px;">Gauge co-ordinates: <label id="xCoordinate">X</label><label id="delimiter">,</label><label id="yCoordinate">Y</label>
+		</td>
+		</tr>	
+		</table>
+    </form>
+</body>
+</html>
+
+
+

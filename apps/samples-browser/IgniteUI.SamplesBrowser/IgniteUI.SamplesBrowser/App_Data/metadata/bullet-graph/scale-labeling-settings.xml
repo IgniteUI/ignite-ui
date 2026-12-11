@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Label Settings</Title>
+    <Description>This sample demonstrates the supported label configurations of the igBulletGraph control.</Description>
+<ShortDescription>This sample demonstrates the supported label configurations of the igBulletGraph control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Configuring the Scale (igBulletGraph)" TopicName="igbulletgraph-configuring-the-scale"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ラベル設定</Title>
+    <Description>このサンプルでは、igBulletGraph コントロールのサポートされるラベル構成を紹介します。</Description>
+<ShortDescription>このサンプルでは、igBulletGraph コントロールのサポートされるラベル構成を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="スケールの構成 (igBulletGraph)" TopicName="igbulletgraph-configuring-the-scale"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Labels,Styling</Tags>
+  <ApiLinks>
+    <ApiLink Text="formatLabel" LinkUrl="ui.igbulletgraph#events:formatLabel" />
+    <ApiLink Text="alignLabel" LinkUrl="ui.igbulletgraph#events:alignLabel" />
+    <ApiLink Text="labelInterval" LinkUrl="ui.igbulletgraph#options:labelInterval" />
+    <ApiLink Text="labelsPostInitial" LinkUrl="ui.igbulletgraph#options:labelsPostInitial" />
+    <ApiLink Text="labelsPreTerminal" LinkUrl="ui.igbulletgraph#options:labelsPreTerminal" />
+    <ApiLink Text="labelExtent" LinkUrl="ui.igbulletgraph#options:labelExtent" />
+    <ApiLink Text="fontBrush" LinkUrl="ui.igbulletgraph#options:fontBrush" />
+    <ApiLink Text="font" LinkUrl="ui.igbulletgraph#options:font" />
+  </ApiLinks>
+</Sample>

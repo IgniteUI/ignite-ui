@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
+    <metadata>
+        <id>IgniteUI.JP</id>
+        <version>0.0.1</version>
+        <title>IgniteUI.JP</title>
+        <authors>Infragistics</authors>
+        <owners>Infragistics, Inc</owners>
+        <projectUrl>http://jp.igniteui.com/</projectUrl>
+        <requireLicenseAcceptance>false</requireLicenseAcceptance>
+        <license type="file">LicenseJA.txt</license>
+        <description>
+          応答の速い Web アプリケーションをあらゆるデバイスで
+        </description>
+        <summary>最高の HTML5 アプリケーションは、優れたデータ ビジュアライゼーションと高パフォーマンスを必要とします。 Ignite UI for jQuery $TitleConfig$ はあらゆるブラウザー、プラットフォーム、デバイス間で統一した UI、パフォーマンスを実現します。最小限のコードで高機能なアプリケーションの作成が可能なため、開発工数の大幅な削減が可能となります。</summary>
+        <releaseNotes>http://jp.infragistics.com/community/blogs/engineering/archive/tags/Release+Notes/jQuery/17.2/default.aspx</releaseNotes>
+        <references></references>
+        <tags>Infragistics IgniteUI Ignite UI for jQuery asp.net mvc controls components html 5 javascript jquery web applications mobile hybrid NetAdvantage jQuery client-side JavaScript HTML5 grid GroupBy rich HTML editor charts</tags>
+        <copyright>Copyright Infragistics 2017</copyright>
+        <dependencies>
+          <group targetFramework=".NETFramework4.0">
+            <dependency id="Newtonsoft.Json" version="4.5.8" />
+            <dependency id="jQuery.UI.Combined" version="1.12.0" />
+            <dependency id="jQuery" version="3.0.0" />
+          </group>
+        </dependencies>
+    </metadata>
+    <files>
+	  <file src="dist\$Config$\ja\js\" target="content\Scripts\Infragistics\js" />
+	  <file src="dist\$Config$\ja\css\" target="content\Content\Infragistics\css" />
+      <file src="IgniteUI.targets" target="build" />
+       <file src="LicenseJA.txt" target="" />
+    </files>
+</package>

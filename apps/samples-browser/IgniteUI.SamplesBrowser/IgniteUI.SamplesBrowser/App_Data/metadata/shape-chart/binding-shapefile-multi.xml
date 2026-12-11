@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>  
+  <LocalizedContent Language="en">
+    <Title>Binding Multiple Shapefiles</Title>
+    <Description></Description>
+    <ShortDescription>This is a basic example showing the shape chart binding to multiple shapefiles.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>複数のシェープファイルをバインド</Title>
+    <Description></Description>
+    <ShortDescription>このサンプルは、複数のシェープファイルにバインドされたシェープ チャートを表示します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>

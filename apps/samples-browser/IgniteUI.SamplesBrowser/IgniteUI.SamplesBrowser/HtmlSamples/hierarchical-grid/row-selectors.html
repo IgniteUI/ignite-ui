@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI for jQuery Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI for jQuery Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.lob.js"></script>
+
+</head>
+<body class="samplePage">
+    <h3>$$(default_row_selectors)</h3>  
+    <!-- Target element for the Default RowSelectors igHierarchicalGrid -->
+    <table id="defaultRowSelectors">
+    </table>
+    <br />
+    <h3>$$(row_selectors_with_checkboxes)</h3>
+    <!-- Target element for the Checkboxes RowSelectors igHierarchicalGrid -->
+    <table id="cbRowSelectors">
+    </table>
+    <br />
+    <h3>$$(row_numbering)</h3>
+    <!-- Target element for the RowNumbering igHierarchicalGrid -->
+    <table id="rowNumbering">
+    </table>
+
+    <!--Sample JSON Data-->
+    <script src="../../data-files/northwind.js"></script>
+  
+    <script type="text/javascript">
+
+        $(function () {
+            /*----------------- Instantiation -------------------------*/
+            createDefaultSelectorsGrid();
+            createCboxSelectorsGrid();
+            createRowNumberingGrid();
+        });
+
+        function createDefaultSelectorsGrid()
+        {
+            $( "#defaultRowSelectors" ).igHierarchicalGrid( {
+                width: "100%",
+                autoGenerateColumns: false,
+                dataSource: northwind,
+                responseDataKey: "results",
+                dataSourceType: "json",
+                features: [
+                    {
+                        name: "Responsive",
+                        enableVerticalRendering: false,
+                        columnSettings: [
+                            {
+                                columnKey: "Title",
+                                classes: "ui-hidden-phone"
+                            },
+                            {
+                                columnKey: "Address",
+                                classes: "ui-hidden-phone"
+                            }
+                        ]
+                    },
+                    {
+                        name: "RowSelectors",
+                        inherit: true,
+                        enableRowNumbering: false
+                    },
+                    {
+                        name: "Selection"
+                    },
+                    {
+                        name: "Paging",
+                        pageSize: 5,
+                        type: "local",
+                        inherit: true
+                    }
+                ],
+                columns: [
+                   { key: "EmployeeID", headerText: "Employee ID", dataType: "number", width: "0%", hidden: true },
+                   { key: "LastName", headerText: "Last Name", dataType: "string", width: "20%" },
+                   { key: "FirstName", headerText: "First Name", dataType: "string", width: "20%" },
+                   { key: "Title", headerText: "Title", dataType: "string", width: "20%" },
+                   { key: "Address", headerText: "Address", dataType: "string", width: "25%" },
+                   { key: "City", headerText: "City", dataType: "string", width: "15%" }
+                ],
+                autoGenerateLayouts: false,
+                columnLayouts: [
+                    {
+                        key: "Orders",
+                        width: "100%",
+                        autoGenerateColumns: false,
+                        primaryKey: "OrderID",
+                        columns: [
+                            { key: "OrderID", headerText: "Order ID", dataType: "number", width: "0%", hidden: true },
+                            { key: "CustomerID", headerText: "Customer ID", dataType: "string", width: "0%", hidden: true },
+                            { key: "Freight", headerText: "Freight", dataType: "string", width: "20%" },
+                            { key: "ShipName", headerText: "Ship Name", dataType: "string", width: "20%" },
+                            { key: "ShipAddress", headerText: "Ship Address", dataType: "string", width: "20%" },
+                            { key: "ShipCity", headerText: "Ship City", dataType: "string", width: "20%" },
+                            { key: "ShipCountry", headerText: "Ship Country", dataType: "string", width: "20%" }
+                        ],
+                        features: [
+                             {
+                                 name: "Responsive",
+                                 enableVerticalRendering: false,
+                                 columnSettings: [
+                                     {
+                                         columnKey: "ShipAddress",
+                                         classes: "ui-hidden-phone"
+                                     },
+                                     {
+                                         columnKey: "ShipCity",
+                                         classes: "ui-hidden-phone"
+                                     }
+                                 ]
+                             }
+                        ]
+                    }
+                ]
+            } );
+        }
+        function createCboxSelectorsGrid()
+        {
+            $( "#cbRowSelectors" ).igHierarchicalGrid( {
+                width: "100%",
+                autoGenerateColumns: false,
+                dataSource: northwind,
+                responseDataKey: "results",
+                dataSourceType: "json",
+                features: [
+                    {
+                        name: "Responsive",
+                        enableVerticalRendering: false,
+                        columnSettings: [
+                            {
+                                columnKey: "Title",
+                                classes: "ui-hidden-phone"
+                            },
+                            {
+                                columnKey: "Address",
+                                classes: "ui-hidden-phone"
+                            }
+                        ]
+                    },
+                    {
+                        name: "RowSelectors",
+                        inherit: true,
+                        enableCheckBoxes: true,
+                        enableRowNumbering: false
+                    },
+                    {
+                        name: "Selection",
+                        mode: "row",
+                        multipleSelection: true
+                    },
+                    {
+                        name: "Paging",
+                        pageSize: 5,
+                        type: "local",
+                        inherit: true
+                    }
+                ],
+                columns: [
+                   { key: "EmployeeID", headerText: "Employee ID", dataType: "number", width: "0%", hidden: true },
+                   { key: "LastName", headerText: "Last Name", dataType: "string", width: "20%" },
+                   { key: "FirstName", headerText: "First Name", dataType: "string", width: "20%" },
+                   { key: "Title", headerText: "Title", dataType: "string", width: "20%" },
+                   { key: "Address", headerText: "Address", dataType: "string", width: "25%" },
+                   { key: "City", headerText: "City", dataType: "string", width: "15%" }
+                ],
+                autoGenerateLayouts: false,
+                columnLayouts: [
+                    {
+                        key: "Orders",
+                        width: "100%",
+                        autoGenerateColumns: false,
+                        primaryKey: "OrderID",
+                        columns: [
+                            { key: "OrderID", headerText: "Order ID", dataType: "number", width: "0%", hidden: true },
+                            { key: "CustomerID", headerText: "Customer ID", dataType: "string", width: "0%", hidden: true },
+                            { key: "Freight", headerText: "Freight", dataType: "string", width: "20%" },
+                            { key: "ShipName", headerText: "Ship Name", dataType: "string", width: "20%" },
+                            { key: "ShipAddress", headerText: "Ship Address", dataType: "string", width: "20%" },
+                            { key: "ShipCity", headerText: "Ship City", dataType: "string", width: "20%" },
+                            { key: "ShipCountry", headerText: "Ship Country", dataType: "string", width: "20%" }
+                        ],
+                        features: [
+                             {
+                                 name: "Responsive",
+                                 enableVerticalRendering: false,
+                                 columnSettings: [
+                                     {
+                                         columnKey: "ShipAddress",
+                                         classes: "ui-hidden-phone"
+                                     },
+                                     {
+                                         columnKey: "ShipName",
+                                         classes: "ui-hidden-phone"
+                                     }
+                                 ]
+                             }
+                        ]
+                    }
+                ]
+            } );
+        }
+        function createRowNumberingGrid()
+        {
+            $( "#rowNumbering" ).igHierarchicalGrid( {
+                width: "100%",
+                autoGenerateColumns: false,
+                dataSource: northwind,
+                responseDataKey: "results",
+                dataSourceType: "json",
+                features: [
+                    {
+                        name: "Responsive",
+                        enableVerticalRendering: false,
+                        columnSettings: [
+                            {
+                                columnKey: "Title",
+                                classes: "ui-hidden-phone"
+                            },
+                            {
+                                columnKey: "Address",
+                                classes: "ui-hidden-phone"
+                            }
+                        ]
+                    },
+                    {
+                        name: "RowSelectors",
+                        inherit: true,
+                        enableRowNumbering: true
+                    },
+                    {
+                        name: "Selection",
+                        mode: "row",
+                        inherit: true,
+                        multipleSelection: true
+                    },
+                    {
+                        name: "Paging",
+                        pageSize: 5,
+                        type: "local",
+                        inherit: true
+                    }
+                ],
+                columns: [
+                   { key: "EmployeeID", headerText: "Employee ID", dataType: "number", width: "0%", hidden: true },
+                   { key: "LastName", headerText: "Last Name", dataType: "string", width: "20%" },
+                   { key: "FirstName", headerText: "First Name", dataType: "string", width: "20%" },
+                   { key: "Title", headerText: "Title", dataType: "string", width: "20%" },
+                   { key: "Address", headerText: "Address", dataType: "string", width: "25%" },
+                   { key: "City", headerText: "City", dataType: "string", width: "15%" }
+                ],
+                autoGenerateLayouts: false,
+                columnLayouts: [
+                    {
+                        key: "Orders",
+                        width: "100%",
+                        autoGenerateColumns: false,
+                        primaryKey: "OrderID",
+                        columns: [
+                            { key: "OrderID", headerText: "Order ID", dataType: "number", width: "0%", hidden: true },
+                            { key: "CustomerID", headerText: "Customer ID", dataType: "string", width: "0%", hidden: true },
+                            { key: "Freight", headerText: "Freight", dataType: "string", width: "20%" },
+                            { key: "ShipName", headerText: "Ship Name", dataType: "string", width: "20%" },
+                            { key: "ShipAddress", headerText: "Ship Address", dataType: "string", width: "20%" },
+                            { key: "ShipCity", headerText: "Ship City", dataType: "string", width: "20%" },
+                            { key: "ShipCountry", headerText: "Ship Country", dataType: "string", width: "20%" }
+                        ],
+                        features: [
+                             {
+                                 name: "Responsive",
+                                 enableVerticalRendering: false,
+                                 columnSettings: [
+                                     {
+                                         columnKey: "ShipAddress",
+                                         classes: "ui-hidden-phone"
+                                     },
+                                     {
+                                         columnKey: "ShipCity",
+                                         classes: "ui-hidden-phone"
+                                     }
+                                 ]
+                             }
+                        ]
+                    }
+                ]
+            } );
+        }
+        </script>
+</body>
+</html>

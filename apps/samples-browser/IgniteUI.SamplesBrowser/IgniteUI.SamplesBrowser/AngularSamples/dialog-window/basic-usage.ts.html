@@ -1,0 +1,27 @@
+﻿import { Component, NgModule } from '@angular/core';
+import { IgDialogComponent } from 'igniteui-angular-wrappers';
+import { BrowserModule } from '@angular/platform-browser';
+import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
+
+declare var jQuery: any;
+
+@Component({
+    selector: 'my-app',
+    template: `<ig-dialog widgetId="dialog" [(options)]="config"><img src="https://staging.igniteui.local/17-1/images/samples/dialog-window/content.jpg" /></ig-dialog>`
+})
+
+export class AppComponent {
+
+    public config = {
+        height: 250
+    };
+}
+
+@NgModule({
+    bootstraps: [AppComponent],
+    declarations: [AppComponent, IgDialogComponent],
+    imports: [BrowserModule]
+})
+export class AppModule { }
+
+platformBrowserDynamic().bootstrapModule(AppModule);

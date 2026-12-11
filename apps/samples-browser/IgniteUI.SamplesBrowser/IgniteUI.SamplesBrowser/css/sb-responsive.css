@@ -1,0 +1,2908 @@
+body
+{
+	background  : #fff !important; /*Bootstrap overrides the background of the sb*/
+	color       : #666;
+	font        : 16px "aktiv-grotesk", sans-serif;
+	line-height : 24px;
+}
+
+a
+{
+	text-decoration : none;
+	color           : #09f;
+}
+
+a:hover
+{
+	text-decoration : underline;
+}
+
+p
+{
+	font-size : 16px !important;
+	color     : #888 !important;
+}
+
+html, body, h1, h2, h3, h4, p, ul, span, dl
+{
+	padding : 0;
+	margin  : 0;
+}
+
+/* Getting Started Page */
+
+article.help-content section.igsb-help
+{
+	padding-bottom : 20px;
+}
+
+article.help-content h2
+{
+	font-size   : 36px;
+	line-height : 62px;
+	font-weight : 300;
+}
+
+article.help-content h3
+{
+	color       : #f8653a;
+	font-size   : 24px;
+	line-height : 36px;
+	font-weight : 400;
+	margin-top  : 20px;
+}
+
+article.help-content h4
+{
+	font-size   : 18px;
+	line-height : 32px;
+	font-weight : 600;
+}
+
+article.help-content dt
+{
+	margin-top  : 5px;
+	font-weight : 600;
+}
+
+.igw-error-page-space
+{
+	position   : relative;
+	padding    : 150px 0;
+	background : #333 url(../images/404_hero.jpg) no-repeat scroll left center;
+}
+
+.error-section-overlay
+{
+	position   : absolute;
+	top        : 0;
+	left       : 0;
+	width      : 100%;
+	height     : 100%;
+	z-index    : 2;
+	background : #000;
+	opacity    : 0.8;
+	-ms-filter : "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+	filter     : alpha(opacity=80);
+}
+
+.igw-error-wrapper .pageTitle
+{
+	color : #fff;
+}
+
+.igw-error-wrapper
+{
+	text-align : center;
+	color      : #fff;
+	padding    : 200px 0;
+	position   : relative;
+	z-index    : 10;
+}
+
+.navbar.navbar--with-second-nav,
+.sticky-wrapper
+{
+	max-height : 76px;
+}
+
+.igsb-highlight
+{
+	color : #222;
+}
+        
+#gettingStartedFooter
+{
+	background-color : #fff;
+	padding-top      : 20px;
+    }
+
+.prodNavContainer
+{
+    }
+
+.help-content
+{
+	margin-right : 50px;
+	padding-top  : 10px;
+    }
+
+.prodNavTabs
+{
+	position : relative;
+	width    : 60%;
+}
+
+.headerIcon
+{
+	display   : block;
+	margin    : 12px auto 8px;
+	max-width : 450px;
+}
+
+.headerIcon img
+{
+	width  : 100%;
+	border : none;
+}
+
+.headerIcon:hover
+{
+	cursor : pointer;
+}
+
+.tablet-size-logo,
+.phone-size-logo
+{
+	display : none;
+}
+
+table.headerArea
+{
+	margin-left    : 33%;
+	margin-right   : 33%;
+	display        : inline-block !important;
+	width          : 33%;
+	height         : 100px;
+	text-transform : uppercase;
+}
+
+.headerDesc
+{
+	font-family : Verdana;
+	font-size   : 9px !important;
+	width       : 100%;
+	text-align  : left;
+}
+
+.headerTitle
+{
+	font-size : 30px !important;
+	width     : 100%;
+}
+
+.footerIcon img
+{
+	width  : 100%;
+	border : none;
+    }
+
+.footerIcon
+{
+	text-align : center;
+	display    : block !important;
+	margin     : 0 auto 20px;
+	max-width  : 250px !important;
+        }
+
+.footerNav
+{
+	text-align : center;
+        }
+
+#sampleBrowserContainer
+{
+	margin   : 0 auto;
+	overflow : hidden;
+    /*D.P Bug 238645: Relative container so the side nav can be absolute to the bottom when needed */
+	position : relative;
+    }
+
+/* Min-width for OldIE */
+.OldIE body
+{
+	min-width : 1100px !important;
+}
+
+.sbContainerError
+{
+	width : 80%;
+}
+
+.showcaseSamplesLink
+{
+	color       : #f8653a;
+	font-weight : bold;
+}
+
+.showcaseSamplesLink:hover
+{
+	text-decoration : underline;
+}
+
+.loaderCss
+{
+	position   : fixed;
+	width      : 880px;
+	/* 123px under the Infragistics header (--sb-chrome-height, see sb-sample.css): the product bar and the title */
+	height     : calc(100% - var(--sb-chrome-height, 71px) - 123px);
+	background : #fff url(../images/loading.gif) center center no-repeat;
+	top        : calc(var(--sb-chrome-height, 71px) + 123px);
+	z-index    : 9;
+}
+
+/* --- ShowCase Sample Page*/
+#showCaseSampleList
+{
+	margin-top : 50px;
+}
+
+.showCaseSampleDiv
+{
+	width          : 100%;
+	display        : inline-block;
+	padding-bottom : 40px;
+}
+
+.showCaseSampleImg
+{
+    /*width: 37%; 
+    padding-left: 2%;
+    padding-right: 1%;*/
+	float        : left;
+	display      : inline-block;
+	max-width    : 420px;
+	margin-left  : -5px;
+	margin-right : 20px;
+}
+
+.scSampleTitle
+{
+	font-weight : 400;
+	font-size   : 18px;
+	line-height : 36px;
+}
+
+.showCaseSampleDetails
+{
+    /*width: 38%; 
+    padding-left: 2%;*/
+	max-width     : 380px;
+	display       : inline-block;
+	float         : left;
+	border-right  : 1px solid #d2d6d5;
+	padding-right : 15px;
+	margin-right  : 15px;
+	margin-bottom : 20px;
+}
+
+.showCaseSampleDetails .appSamplesDesc
+{
+	font-size     : 13px;
+	font-weight   : 400;
+	line-height   : 20px;
+	margin-bottom : 20px;
+}
+
+.scSampleDetailsLinks
+{
+	float   : left;
+	display : inline-block;
+}
+
+.scSampleDetailsQR
+{
+	width     : 170px;
+	font-size : 12px;
+	float     : right;
+	display   : inline-block;
+}
+
+.scSampleQRText
+{
+	margin-left : 10px;
+	float       : left;
+	width       : 80px;
+}
+
+.scSampleDetailsLinksUL
+{
+	list-style-type : none;
+}
+
+.showcase-QRcode,
+.scSampleQRText
+{
+	float : left;
+}
+
+img[id*='scSampleQRZone_Image']
+{
+	width  : 70px !important;
+	height : 70px !important;
+	border : 0;
+}
+
+.scSampleControls
+{
+	max-width : 160px;
+	float     : left;
+	display   : inline-block;
+}
+
+.scSampleControls .scSampleTitle
+{
+	line-height : 24px;
+}
+
+.scSampleControlsUL
+{
+	list-style-type : none;
+}
+
+.scSampleControlsUL a
+{
+	color       : #495555;
+	font-size   : 13px;
+	line-height : 26px;
+}
+
+.scSampleControlsUL a:hover
+{
+	color : #f8653a;
+}
+
+/* --- END ShowCase Sample Page*/
+
+/* BEGIN Theme Selector Section*/
+
+/*#igsb-mobileThemes {
+    text-align: center;
+}*/
+
+#igsb-themeButton
+{
+	width       : 300px;
+	height      : 44px;
+	background  : none #fff;
+	border      : 1px solid #e1e1e1;
+	padding     : 0;
+	margin      : 0;
+	font-size   : 20px;
+	line-height : 44px;
+	color       : #555;
+	text-align  : left;
+	position    : relative;
+	overflow    : hidden;
+}
+
+.igsb-mobileThemes-dropdown
+{
+	float               : right;
+	height              : 44px;
+	width               : 44px;
+	background-image    : url(../images/OtherIcons-lowres.png);
+	background-size     : 240px 300px;
+	background-position : -176px -196px;
+	position            : absolute;
+	top                 : 0;
+	right               : 0;
+}
+
+.igsb-themeName
+{
+	margin-left : 10px;
+}
+
+#igsb-themeSelector
+{
+	width       : 851px;
+	white-space : nowrap;
+	overflow-x  : auto;
+	overflow-y  : hidden;
+	border      : 1px solid #e1e1e1;
+	margin-top  : -1px;
+	display     : none;
+}
+
+.igsb-themeItem
+{
+	display   : block;
+	float     : left;
+	height    : 44px;
+	font-size : 14px;
+	color     : #555;
+	padding   : 0 15px 0 0;
+}
+
+.igsb-themeItem:hover
+{
+	color  : #f8653a;
+	cursor : pointer;
+    }
+
+.igsb-themeSelected
+{
+	color : #111a19;
+    }
+
+.igsb-list-image
+{
+	height           : 44px;
+	width            : 44px;
+	background-image : url(../images/OtherIcons-lowres.png);
+	background-size  : 240px 300px;
+	float            : left;
+}
+
+.igsb-list-image.ios
+{
+	background-position : 0 -196px;
+}
+
+.igsb-list-image.android-hololight
+{
+	background-position : -44px -196px;
+}
+
+.igsb-list-image.android-hololightdark
+{
+	background-position : -88px -196px;
+}
+
+.igsb-list-image.android-holodark
+{
+	background-position : -132px -196px;
+}
+
+.igsb-list-image.wp7-light
+{
+	background-position : 0 -240px;
+}
+
+.igsb-list-image.wp7-dark
+{
+	background-position : -44px -240px;
+}
+
+.mobileTheme
+{
+	float  : left;
+	margin : 0 0 0 10px;
+}
+
+.igsb-list-text
+{
+	display : block;
+	float   : none;
+}
+
+.igsb-list-version
+{
+	display : block;
+}
+
+/* END Theme Selector Section*/
+
+/* BEGIN Hamburger Section */
+
+/* OldIE */
+.no-cssgradients #hamburger
+{
+	background : #da542d;
+}
+
+.no-cssgradients #hamburger:hover
+{
+	background : #b7352d;
+}
+
+#hamburger img
+{
+	height : 36px;
+	margin : 10px 0 0;
+	width  : 55px;
+}
+
+.hamburgerMenu
+{
+	width                      : 100%;
+	min-width                  : 236px;
+	max-width                  : 280px;
+	position                   : fixed;
+	/* Under the Infragistics header (--sb-chrome-height, see sb-sample.css) and the 53px product bar */
+	top                        : calc(var(--sb-chrome-height, 71px) + 53px);
+	z-index                    : 9;
+	-webkit-box-sizing         : border-box;
+	-moz-box-sizing            : border-box;
+	box-sizing                 : border-box;
+	overflow-x                 : hidden;
+	overflow-y                 : hidden;
+	background                 : #f5f5f5;
+	-webkit-overflow-scrolling : touch;
+}
+
+.hamburgerMenu.bottom
+	{
+		top      : auto;
+		bottom   : 0;
+		position : absolute;
+	}
+
+.hamburgerMenu .navCategoryTitle a[href*="download"]
+{
+	display : none;
+}
+
+.no-svg .hamburgerMenu
+{
+	background : #1a2424; /*OldIE*/
+}
+
+.hamburgerMenu ul
+{
+	list-style : none;
+	width      : 100%;
+	padding    : 0;
+}
+
+.hamburgerMenu .navCategory
+{
+	font-size   : 14px;
+	font-weight : 400;
+}
+
+.hamburgerMenu .navCategoryTitle
+{
+	line-height  : 51px;
+	padding-left : 10px;
+}
+
+.hamburgerMenu .navCategory a
+{
+	color       : #666;
+	cursor      : pointer;
+	display     : block;
+	line-height : 30px;
+	padding     : 5px 35px 3px 20px;
+    font-weight:bold;
+	}
+
+.hamburgerMenu .navCategory a:hover
+{
+	text-decoration : none;
+	color           : #09f;
+    }
+
+.hamburgerMenu .navCategory a:hover::after
+{
+	border-color    : #09f;
+    }
+
+.navSample {
+    padding-left:25px;
+    margin-bottom:3px;
+}
+
+.hamburgerMenu .navSample a {
+   font-size:13px;
+   line-height:20px; 
+   font-weight:normal;
+   position:relative;
+}
+
+.navSampleGroupsList .navSample:last-of-type {
+    margin-bottom:10px;
+}
+
+.hamburgerMenu .navCategory .link-level-2
+{
+	font-weight    : normal;
+	color          : #666;
+	line-height    : 18px;
+	padding        : 8px 40px 12px 30px;
+	text-transform : capitalize;
+    background:#f5f5f5;
+   }
+
+.hamburgerMenu ul.igw-tabs {
+	display: none;
+}
+
+.igw-arrow-dd
+{
+	position : relative;
+    }
+
+
+.igw-arrow-dd:hover:after,
+.link-level-2:hover::after
+
+{
+	border-color : #666;
+    }
+
+.js-current .igw-arrow-dd:after,
+.link-level-2.js-expanded:after
+{
+	border-color      : #666;
+	-webkit-transform : translateY(-60%) rotate(-135deg);
+	-ms-transform     : translateY(-60%) rotate(-135deg);
+	transform         : translateY(-60%) rotate(-135deg);
+   
+ }
+
+.igw-arrow-dd::after,
+.link-level-2::after
+{
+	content            : '';
+	background         : transparent;
+	width              : 6px;
+	height             : 6px;
+	position           : absolute;
+	top                : 45%;
+	right              : 20px;
+	border-top         : 2px solid #ccc;
+	border-left        : 2px solid #ccc;
+	-webkit-transform  : translateY(-60%) rotate(-45deg);
+	-ms-transform      : translateY(-60%) rotate(-45deg);
+	transform          : translateY(-60%) rotate(-45deg);
+	-webkit-transition : all ease 224ms; 
+	transition         : all ease 224ms;
+     }
+
+.link-level-2::after {
+    right              : 20px;
+}
+
+
+
+.navSamplesList a::after {
+    background: transparent;
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    border-radius: 50%;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
+
+.navSamplesList a:hover::after {
+   background: #ccc;
+}
+
+.navSamplesList .current a::after {
+   background: #0099ff;
+}
+
+.navSamplesList .current a:hover::after {
+   background: #0099ff;
+}
+
+.navControl {
+    position:relative
+}
+
+.hamburgerMenu .navSampleGroupTitle {
+    cursor: pointer;
+    font-size: 13px;
+    padding-left: 30px;
+    font-weight: 500;
+}
+
+.igsb-expanded .nav-icon
+{
+	float               : right;
+	margin              : 15px 15px 0 0;
+	background-position : -88px -108px;
+         }
+
+.igsb-collapsed .nav-icon
+{
+	background-position : -88px -130px;
+        }
+
+
+.navCategoryFeature:first-of-type {
+    padding-top:8px;
+}
+
+
+
+.link-level-2
+{
+	position : relative;
+}
+
+.searchContainer
+{
+	padding       : 20px;
+	position      : relative;
+	border-bottom : 1px solid #ddd;
+}
+
+.searchFieldContainer
+{
+	display     : block;
+	position    : relative;
+	width       : 100%;
+	white-space : nowrap;
+	background  : #f8f8f8;
+	height      : 38px;
+	box-sizing  : border-box;
+}
+
+#searchField:focus
+{
+	background : #fff;
+}
+
+#searchField
+{
+	display     : block;
+	color       : #666;
+	background  : transparent;
+	font-size   : 1em;
+	line-height : 38px;
+	height      : 38px;
+	padding     : 0 40px 0 15px;
+	outline     : none;
+	position    : relative;
+	border      : 1px solid #ddd;
+	transition  : all ease 128ms;
+	box-sizing  : border-box;
+}
+
+#searchField::-ms-clear
+ {
+	display : none;
+}
+
+#searchField:focus
+{
+	outline : none;
+        }
+
+.searchHint
+{
+	color       : #999;
+	background  : transparent;
+	position    : absolute;
+	border      : 0 none;
+	font-size   : 1em;
+	top         : 0;
+	left        : 15px;
+	padding     : 0;
+	line-height : 38px;
+     }
+
+.searchIcon
+{
+	background-image    : url(../images/OtherIcons-lowres.png);
+	background-size     : 240px 300px;
+	background-position : -110px -108px;
+	display             : inline-block;
+	position            : absolute;
+	width               : 22px;
+	height              : 22px;
+	left                : 5px;
+	top                 : 10px;
+	border              : 0 none;
+     }
+
+.searchClearIcon
+{
+	background-image    : url(../images/OtherIcons-lowres.png);
+	background-size     : 240px 300px;
+	background-position : -110px -130px;
+	display             : none;
+	position            : absolute;
+	width               : 22px;
+	height              : 22px;
+	right               : 5px;
+	top                 : 10px;
+	border              : 0 none;
+     }
+
+.searchClearIcon:hover
+{
+	opacity : 0.8;
+	cursor  : pointer;
+    }
+
+.searchClearIconValue
+{
+	display : inline-block;
+    }
+
+.searchToggleContainer
+{
+	font-size   : 12px;
+	width       : 100%;
+	padding     : 10px 0;
+	box-sizing  : border-box;
+	white-space : nowrap;
+	text-align  : center;
+    }
+
+.searchToggleLabel
+{
+	display   : inline-block;
+	font-size : 13px;
+	color     : #a0a0a0;
+        }
+
+.searchButtonContainer
+{
+	display        : inline-block;
+	font-size      : 12px;
+	margin-left    : 3px;
+	white-space    : nowrap;
+	text-transform : uppercase;
+    }
+
+.searchToggleButton
+{
+	border-bottom  : 2px solid transparent;
+	color          : #444;
+	display        : inline-block;
+	letter-spacing : 1px;
+	line-height    : 24px;
+	margin-left    : 7px;
+	padding        : 0 5px;
+	text-align     : center;
+        }
+
+.searchToggleButton:hover
+{
+	cursor     : pointer;
+	background : transparent;
+	color      : #09f;
+        }
+
+.searchToggleSelected
+{
+	border-bottom : 2px solid #09f;
+}
+
+.searchHighlightItem, .searchHighlightItem a
+{
+	background : #09f !important;
+}
+
+.displayNone
+{
+	display : none;
+    }
+
+.displayBlock
+{
+	display : block !important;
+    }
+
+.sampleCtpLabel
+{
+	color      : #c0c0c0;
+	font-style : italic;
+        }
+
+.igsb-grids .nav-icon
+{
+	background-position : 0 -108px;
+        }
+
+.igsb-data-grids .nav-icon
+{
+	background-position : 0 -108px;
+            }
+
+.igsb-olap-pivot .nav-icon
+    {
+	background-position : -22px -108px;
+    }
+
+.igsb-data-visualization .nav-icon
+{
+	background-position : -44px -108px;
+    }
+
+.igsb-layout .nav-icon
+{
+	background-position : -66px -108px;
+}
+
+.igsb-editors .nav-icon
+{
+	background-position : 0 -130px;
+}
+
+.igsb-frameworks .nav-icon
+{
+	background-position : -22px -130px;
+}
+
+.igsb-interactions .nav-icon
+{
+	background-position : -44px -130px;
+}
+
+.igsb-mobile-phone .nav-icon
+{
+	background-position : -66px -130px;
+}
+
+.igsb-theming .nav-icon
+{
+	background-position : -132px -108px;
+}
+
+/*
+The Layer that will be layed over the content
+so that the content is unclickable while menu is shown
+*/
+.content-layer
+{
+	display    : none;
+	cursor     : pointer;
+	height     : 100% !important;
+	width      : 100% !important;
+	background : rgba(0, 0, 0, 0.4);
+	position   : absolute;
+	z-index    : 100002;
+	top        : 0 !important;
+	left       : 0 !important;
+    }
+
+/* END Hamburger Section */
+
+/* --- PRODUCT NAV jQuery UI Tab Overrides --- */
+
+#prodNav section
+{
+	min-height  : 360px;
+	min-width   : 287px;
+	padding-top : 10px;
+}
+
+#prodNav section,
+.help-content .pageTitle
+{
+	margin-left : 55px;
+}
+
+#prodNav section.igsb-help
+{
+	min-height : 0;
+}
+
+#prodNav section.igsb-help ul
+{
+	margin-top : 20px;
+	list-style : none;
+    }
+
+.control-group0
+{
+	margin-left : 64px;
+    }
+
+.tempContainer
+{
+	min-width   : 1100px;
+	width       : 1100px; /* sync this with 'width' css of #mainContainer since it is used in sb.js */
+	line-height : 30px; /* sync this with 'line-height' css of .hamburgerMenu .navSample since it is used in sb.js */
+	display     : none;
+    }
+
+.downloadButton
+{
+	background    : #09f none repeat scroll 0 0;
+	border-radius : 3px;
+	border        : 1px solid transparent;
+	cursor        : pointer;
+	float         : right;
+	margin        : 8px;
+	padding       : 0 !important;
+	text-align    : center;
+        }
+
+.downloadButton:hover
+{
+	background : transparent;
+	border     : 1px solid #fff;
+            }
+
+.downloadButton a
+{
+	color           : #fff;
+	display         : block;
+	font-size       : 14px;
+	letter-spacing  : 2px;
+	line-height     : 18px;
+	padding         : 10px 12px;
+	text-transform  : uppercase;
+	text-decoration : none;
+}
+
+.downloadButton span
+{
+	color       : #f8bb49;
+	font-size   : 18px;
+	font-weight : 600;
+	margin-top  : -34px;
+	display     : block;
+	text-align  : left;
+	text-indent : 15px;
+	text-shadow : 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.downloadButton > input
+{
+	height     : 81px;
+	width      : 280px;
+	font-size  : 1em;
+	background : transparent;
+	border     : none;
+	margin     : -7px 0 0 -12px;
+}
+
+/* --- END PRODUCT NAV jQuery UI Tab Overrides --- */
+
+.row
+{
+	min-width : 280px;
+}
+
+.sampleContainer
+{
+	position      : relative;
+	border        : 1px solid #ddd;
+	box-sizing    : border-box;
+	border-radius : 2px;
+	background    : #fff;
+	padding       : 15px;
+	height        : auto !important;
+	margin-bottom : 30px;
+	line-height   : normal; /* S.K. Bug 234998 If not reset when editing a row in igGrid it shrinks and editors are misaligned */
+}
+
+#controlNav
+{
+	margin  : 20px 20px 0;
+	padding : 20px;
+}
+
+#sampleNav
+{
+	margin-top : 20px;
+}
+
+#sampleNav > nav
+{
+	margin-left : 20px;
+	padding     : 0 20px 0;
+}
+
+.hamburger_click
+{
+	display : none;
+}
+
+.sample-page
+{
+	padding : 0 0 30px 0;
+}
+
+#controlInfo
+{
+	color          : #333;
+	margin-top     : 25px;
+	text-transform : uppercase;
+	font-weight    : 600;
+}
+
+#control-title
+{
+	line-height : 30px;
+	padding     : 0;
+	float       : left;
+	margin-top  : 10px;
+}
+
+.version-oss:hover
+{
+	background-color : #63b63f;
+	background-image : -webkit-linear-gradient(#63b63f, #438a24);
+	background-image : linear-gradient(#63b63f, #438a24);
+	border           : 1px solid #5eac3c;
+}
+
+.version-oss
+{
+	border-radius    : 2px;
+	display          : inline-block;
+	margin-left      : 7px;
+	text-align       : center;
+	font-size        : 12px;
+	font-weight      : 400;
+	float            : right;
+	text-transform   : uppercase;
+	color            : #fff;
+	text-shadow      : 0 -1px 0 rgba(0, 0, 0, 0.15);
+	background-color : #6cc644;
+	background-image : -webkit-linear-gradient(#91dd70, #55ae2e);
+	background-image : linear-gradient(#91dd70, #55ae2e);
+	border           : 1px solid #5aad35;
+	transition       : all 600ms;
+}
+
+.version-oss a
+{
+	color           : #fff;
+	text-decoration : none;
+	padding         : 0 5px 0 7px;
+}
+
+.version-full
+{
+	display : none;
+}
+
+/* making the sample's font-size smaller */
+.igsb-running-sample,
+.ui-iggrid-filterdd,
+.ui-igedit-dropdown,
+.ui-igpivot-metadatadropdown,
+.ui-igpivot-filterdropdown,
+.ui-iggrid-summaries-dialog,
+.ui-iggrid-hiding-dropdown-dialog,
+.ui-dialog
+{
+	font-size : 12px;
+}
+
+#sampleContainer fieldset
+{
+	border : none;
+	margin : 1em;
+}
+
+#sampleContainer fieldset legend
+{
+	color       : #5f6564;
+	font-weight : 300;
+}
+
+#sampleContainer fieldset label
+{
+	display : block;
+	margin  : 0.5em 0;
+    }
+
+#sampleContainer fieldset select
+{
+	margin-bottom : 0.5em;
+}
+
+#sampleContainer .api-explorer fieldset span.ui-igedit
+{
+	margin-left : 0;
+}
+
+/* Control Icons in Sample page */
+.igsb-sampleControlIcon
+{
+	display          : none;
+	float            : left;
+	background-image : url(../images/SB-icons-lowres.png);
+	background-size  : 480px 360px;
+	height           : 30px;
+	width            : 30px;
+}
+
+.no-backgroundsize .igsb-sampleControlIcon
+{
+	background-image : url(../images/SB-icons-lowres-small.png);
+}
+
+.igsb-sampleControlIcon.igsb-grid
+{ background-position : 0 0; }
+
+.igsb-sampleControlIcon.igsb-hierarchicalgrid
+{ background-position : -30px 0; }
+
+.igsb-sampleControlIcon.igsb-treegrid
+{ background-position : -213px -273px; }
+
+.igsb-sampleControlIcon.igsb-pivotdataselector
+{ background-position : -60px 0; }
+
+.igsb-sampleControlIcon.igsb-pivotgrid
+{ background-position : -120px 0; }
+
+.igsb-sampleControlIcon.igsb-pivotview
+{ background-position : -90px 0; }
+
+.igsb-sampleControlIcon.igsb-datachart
+{ background-position : -150px 0; }
+
+.igsb-sampleControlIcon.igsb-piechart
+{ background-position : -180px 0; }
+
+.igsb-sampleControlIcon.igsb-doughnutchart
+{ background-position : -210px 0; }
+
+.igsb-sampleControlIcon.igsb-funnelchart
+{ background-position : -240px 0; }
+
+.igsb-sampleControlIcon.igsb-radialgauge
+{ background-position : -270px 0; }
+
+.igsb-sampleControlIcon.igsb-sparkline
+{ background-position : -300px 0; }
+
+.igsb-sampleControlIcon.igsb-bulletgraph
+{ background-position : -330px 0; }
+
+.igsb-sampleControlIcon.igsb-lineargauge
+{ background-position : -360px 0; }
+
+.igsb-sampleControlIcon.igsb-map
+{ background-position : -390px 0; }
+
+.igsb-sampleControlIcon.igsb-barcode
+{ background-position : -420px 0; }
+
+.igsb-sampleControlIcon.igsb-layoutmanager
+{ background-position : -450px 0; }
+
+.igsb-sampleControlIcon.igsb-splitter
+{ background-position : 0 -90px; }
+
+.igsb-sampleControlIcon.igsb-tilemanager
+{ background-position : -30px -90px; }
+
+.igsb-sampleControlIcon.igsb-combo
+{ background-position : -60px -90px; }
+
+.igsb-sampleControlIcon.igsb-datepicker
+{ background-position : -90px -90px; }
+
+.igsb-sampleControlIcon.igsb-editors
+{ background-position : -120px -90px; }
+
+.igsb-sampleControlIcon.igsb-htmleditor
+{ background-position : -150px -90px; }
+
+.igsb-sampleControlIcon.igsb-loader
+{ background-position : -180px -90px; }
+
+.igsb-sampleControlIcon.igsb-datasource
+{ background-position : -210px -90px; }
+
+.igsb-sampleControlIcon.igsb-tree
+{ background-position : -240px -90px; }
+
+.igsb-sampleControlIcon.igsb-dialogwindow
+{ background-position : -270px -90px; }
+
+.igsb-sampleControlIcon.igsb-fileupload
+{ background-position : -300px -90px; }
+
+.igsb-sampleControlIcon.igsb-popover
+{ background-position : -360px -180px; }
+
+.igsb-sampleControlIcon.igsb-rating
+{ background-position : -330px -90px; }
+
+.igsb-sampleControlIcon.igsb-videoplayer
+{ background-position : -360px -90px; }
+
+.igsb-sampleControlIcon.igsb-mobilelistview
+{ background-position : -390px -90px; }
+
+.igsb-sampleControlIcon.igsb-mobilerating
+{ background-position : -330px -90px; }
+
+.igsb-sampleControlIcon.igsb-mobilebutton
+{ background-position : -420px -90px; }
+
+.igsb-sampleControlIcon.igsb-mobilecheckbox
+{ background-position : 0 -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilecheckboxgroup
+{ background-position : 0 -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilecollapsible
+{ background-position : -30px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilecollapsibleset
+{ background-position : -60px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobileradiobuttongroup
+{ background-position : -90px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobileselectmenu
+{ background-position : -120px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobileslider
+{ background-position : -150px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobiletoggleswitch
+{ background-position : -180px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobiletextbox
+{ background-position : -210px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilepage
+{ background-position : -240px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilepagecontent
+{ background-position : -270px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilepagefooter
+{ background-position : -300px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilepageheader
+{ background-position : -330px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilepopup
+{ background-position : -360px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilelink
+{ background-position : -390px -180px; }
+
+.igsb-sampleControlIcon.igsb-mobilenavbar
+{ background-position : -420px -180px; }
+
+.igsb-sampleControlIcon.igsb-templatingengine
+{ background-position : -30px -270px; }
+
+.igsb-sampleControlIcon.igsb-infragisticsdocuments
+{ background-position : 0 -270px; }
+
+.igsb-sampleControlIcon.igsb-infragisticsexcel
+{ background-position : -60px -270px; }
+
+.igsb-sampleControlIcon.igsb-infragisticsword
+{ background-position : -90px -270px; }
+
+.igsb-sampleControlIcon.igsb-zoombar
+{ background-position : -120px -270px; }
+
+.igsb-sampleControlIcon.igsb-radialmenu
+{ background-position : -150px -270px; }
+
+.igsb-sampleControlIcon.igsb-themes
+{ background-position : -180px -270px; }
+
+.igsb-sample-desc
+{
+	margin-bottom : 20px;
+}
+
+.igsb-bold
+{
+	font-weight : bold;
+	margin      : 12px 0;
+}
+
+.igsb-bold a
+{
+	color : #f60;
+}
+
+.igsb-bold a:hover
+{
+	text-decoration : underline;
+}
+
+.igsb-code-snippet
+{
+	margin-top    : 5px;
+	margin-bottom : 5px;
+	padding       : 5px;
+	border        : 1px solid rgb(193, 200, 199);
+	overflow      : auto;
+}
+
+.featuredControlsList
+{
+}
+
+.allControlsList
+{
+	display : none;
+}
+
+.featuredControlsTitle
+{
+	cursor      : default;
+	color       : #5f6564;
+	font-size   : 44px;
+	line-height : 60px;
+	font-weight : 300;
+	font-style  : normal;
+}
+
+.featuredControlsTitle a
+{
+	color : #5f6564;
+}
+
+.allControlsTitle
+{
+	display     : none;
+	cursor      : pointer;
+	color       : #f09a50;
+	font-size   : 1.2em;
+	font-family : Verdana;
+}
+
+#sampleFeatures
+{
+	padding     : 3px 5px;
+	margin-left : -10px;
+	position    : relative;
+}
+
+#samplesList
+{
+	position                       : absolute;
+	display                        : none;
+	border                         : 1px solid #a0a0a0;
+	background                     : #f8f8f8;
+	width                          : 230px;
+	overflow                       : auto;
+	z-index                        : 1000001; /*get around 1000000 used by fallback CSS*/
+	margin-top                     : -1px;
+	-moz-border-radius             : 6px;
+	-webkit-border-radius          : 6px;
+	border-radius                  : 6px;
+	border-top-left-radius         : 0px;
+	-moz-border-top-left-radius    : 0px;
+	-webkit-border-top-left-radius : 0px;
+}
+
+#samplesList ul
+{
+	list-style : none;
+	margin     : 0;
+	padding    : 0;
+}
+
+#samplesList img
+{
+	border : none;
+}
+
+#sampleFeaturesDropDownButton
+{
+	display : inline-block;
+	padding : 0px 0px 0px 10px;
+}
+
+.sampleFeaturesButton
+{
+	background            : #f0f0f0;
+	padding               : 1px 3px 1px 4px;
+	border                : 1px solid #d0d0d0;
+	cursor                : pointer;
+	-moz-border-radius    : 6px;
+	-webkit-border-radius : 6px;
+	border-radius         : 6px;
+}
+
+.sampleFeaturesButtonSelected
+{
+	border-color                       : #a0a0a0;
+	border-bottom-left-radius          : 0px;
+	-moz-border-bottom-left-radius     : 0px;
+	-webkit-border-bottom-left-radius  : 0px;
+	border-bottom-right-radius         : 0px;
+	-moz-border-bottom-right-radius    : 0px;
+	-webkit-border-bottom-right-radius : 0px;
+}
+
+#sampleFeaturesButton:hover
+{
+	background : #e0e0e0;
+}
+
+.listItem
+{
+    /* white-space: nowrap; */
+	margin    : 2px 0 2px;
+	padding   : 8px 0 8px 5px;
+	font-size : 0.9em;
+}
+
+.navSample:hover, 
+.navSample a:hover, 
+.navSampleApp:hover, 
+.navSampleApp a:hover, 
+.navCategory .navCategoryTitle:hover
+{
+	text-decoration : none;
+}
+
+.js-listItemSelected,
+.js-listItemSelected a
+{
+	
+    background:#fff;
+}
+
+.code-example
+{
+	overflow : auto;
+}
+
+/* --- JsFiddle: the code viewer's "Show in jsFiddle" (Views/Shared/_CodeViewer.cshtml) --- */
+#JSFiddle a
+{
+	background  : url(../images/JSFiddle-img.png) no-repeat 10px center #09f;
+	color       : #fff;
+	border      : none;
+	padding     : 0 10px 0 50px;
+	position    : relative;
+	float       : right;
+	line-height : 40px;
+	font-size   : 16px;
+}
+
+#JSFiddle a:hover
+{
+	text-decoration : none;
+	background      : url(../images/JSFiddle-img.png) no-repeat 10px center #0083db;
+}
+/* --- End JsFiddle --- */
+
+.learning-section ul
+{
+	list-style : none;
+    }
+
+.learning-section h3,
+.igsb-control-apps h3
+{
+	font-weight : normal;
+    }
+
+/*Anchors and lists in help pages and overview */
+
+.igsb-control-apps ul li:before,
+.igsb-sample-desc ul li:before
+{
+	content      : "■";
+	font-size    : 10px;
+	margin-right : 8px;
+	color        : #666;
+}
+
+.igsb-control-apps
+{
+	background    : #f5f5f5;
+	border        : 1px solid #ddd;
+	padding       : 30px;
+	margin-bottom : 30px;
+}
+
+.igsb-control-apps ul,
+.igsb-sample-desc ul
+{
+	list-style  : none outside none;
+	margin-left : 1.6em;
+	margin-top  : 10px;
+}
+
+.contents-list-control
+{
+	word-wrap : break-word;
+}
+
+.contents-list-control a,
+.igsb-control-apps a
+{
+	color       : #09f;
+	font-size   : 15px;
+	line-height : 26px;
+}
+
+.contents-list-control a:hover,
+.igsb-control-apps a:hover
+{
+	text-decoration : underline;
+}
+
+.left
+{
+	float : left;
+}
+
+.sb-layout .row
+{
+	width : 100%;
+}
+
+#prodNavCollapse
+{
+	display   : none;
+	color     : black;
+	margin    : 12px 0;
+	max-width : 300px;
+}
+
+.controlsTitleMajor
+{
+	color       : #050505;
+	font-size   : 1.4em;
+	font-family : Verdana;
+	text-align  : center;
+}
+
+.controlsTitleMinor
+{
+	font-size : 0.65em;
+	width     : 350px;
+	display   : inline-block;
+}
+
+.controlListHeader
+{
+	margin-top : 20px;
+    }
+
+.controlItem
+{
+	color          : #626c6b;
+	font-size      : 16px;
+	line-height    : 26px;
+	font-weight    : 300;
+	white-space    : nowrap;
+	display        : inline;
+	text-transform : capitalize;
+}
+
+.controlItem:hover
+{
+	color : #111a19;
+}
+
+.controlItemStatus
+{
+	color          : #fff;
+	font-size      : 9px;
+	line-height    : 13px;
+	padding        : 0 3px;
+	display        : inline-block;
+	vertical-align : text-top;
+	font-weight    : bold;
+	text-transform : uppercase;
+	border-radius  : 1px;
+}
+
+.igsb-status-upd
+{
+	background-color : #aaa;
+}
+
+.igsb-status-ctp
+{
+	background-color : #822d5c;
+}
+
+.igsb-status-new
+{
+	background-color : #f60;
+}
+
+.controlItemStatusLegend
+{
+	margin    : 5px;
+	overflow  : hidden;
+	display   : none;
+	font-size : 0.7em;
+}
+
+.controlIcon
+{
+	width            : 24px !important;
+	height           : 24px !important;
+	min-height       : 24px !important;
+	margin           : 0px 5px 0px 0px !important;
+	display          : inline-block !important;
+	background-image : url("../images/sprite.png");
+}
+
+.controlGroupIcon
+{
+	width            : 24px;
+	height           : 24px;
+	display          : inline-block !important;
+	background-image : url("../images/spritesheet.png");
+}
+
+.controlGroupIcon2
+{
+	width            : 24px;
+	height           : 24px;
+	min-height       : 24px !important;
+	margin           : 0px 5px 0px 0px !important;
+	display          : inline-block !important;
+	background-image : url("../images/spritesheet.png");
+}
+
+.control-group0,
+.control-group1
+{
+	width          : 215px;
+	display        : inline-block;
+	vertical-align : top;
+}
+
+.OldIE .control-group0,
+.OldIE .control-group1
+{
+	display : block;
+	float   : left;
+}
+
+.OldIE .controlListHeader
+{
+	clear : both;
+}
+
+.control-group0 > ul,
+.control-group1 > ul
+{
+	display    : inline-block;
+	list-style : none;
+}
+
+.control-group0 > ul > li,
+.control-group1 > ul > li
+{
+	line-height : 26px;
+}
+
+.control-group1 > ul > li > a
+{
+	line-height : 26px;
+    /*padding: 3px 10px 3px 10px !important;*/
+}
+
+.pageTitle
+{
+	font-size     : 28px;
+	font-weight   : normal;
+	color         : #333;
+	margin-bottom : 20px;
+	line-height   : 30px;
+}
+
+.pageTitle span
+{
+	font-weight : 300;
+}
+
+.pageDesc
+{
+	color        : #6d7776;
+	font-weight  : 300;
+	font-size    : 16px;
+	line-height  : 26px;
+	margin-right : 25px;
+}
+
+.pageDesc a
+{
+	font-weight : 600;
+	color       : #f8653a;
+}
+
+.pageDesc a:hover
+{
+	text-decoration : underline;
+}
+
+span.combobox
+{ background-position : 0 -0px; }
+
+span.datachart
+{ background-position : 0 -24px; }
+
+span.datasource
+{ background-position : 0 -48px; }
+
+span.datepicker
+{ background-position : 0 -72px; }
+
+span.dialogwindow
+{ background-position : 0 -96px; }
+
+span.editors
+{ background-position : 0 -120px; }
+
+span.fileupload
+{ background-position : 0 -144px; }
+
+span.funnelchart
+{ background-position : 0 -168px; }
+
+span.grid
+{ background-position : 0 -192px; }
+
+span.hierarchicalgrid
+{ background-position : 0 -216px; }
+
+span.htmleditor
+{ background-position : 0 -240px; }
+
+span.map
+{ background-position : 0 -264px; }
+
+span.piechart
+{ background-position : 0 -288px; }
+
+span.pivotdataselector
+{ background-position : 0 -312px; }
+
+span.pivotgrid
+{ background-position : 0 -336px; }
+
+span.pivotview
+{ background-position : 0 -936px; }
+
+span.rating
+{ background-position : 0 -360px; }
+
+span.sparkline
+{ background-position : 0 -384px; }
+
+span.splitter
+{ background-position : 0 -408px; }
+
+span.tree
+{ background-position : 0 -432px; }
+
+span.videoplayer
+{ background-position : 0 -456px; }
+
+span.radialgauge
+{ background-position : 0 -960px }
+
+span.tilemanager
+{ background-position : 0 -1008px; }
+
+span.infragisticsloader
+{ background-position : 0 -1056px; }
+
+span.layoutmanager
+{ background-position : 0 -1032px; }
+
+span.doughnutchart
+{ background-position : 0 -1080px; }
+
+span.mobilebutton
+{ background-position : 0 -480px; }
+
+span.mobilecheckbox
+{ background-position : 0 -504px; }
+
+span.mobilecheckboxgroup
+{ background-position : 0 -528px; }
+
+span.mobilecollapsible
+{ background-position : 0 -552px; }
+
+span.mobilecollapsibleset
+{ background-position : 0 -576px; }
+
+span.mobilelink
+{ background-position : 0 -600px; }
+
+span.mobilelistview
+{ background-position : 0 -624px; }
+
+span.mobilenavbar
+{ background-position : 0 -648px; }
+
+span.mobilepage
+{ background-position : 0 -672px; }
+
+span.mobilepagecontent
+{ background-position : 0 -696px; }
+
+span.mobilepagefooter
+{ background-position : 0 -720px; }
+
+span.mobilepageheader
+{ background-position : 0 -744px; }
+
+span.mobilepopup
+{ background-position : 0 -768px; }
+
+span.mobileradiobuttongroup
+{ background-position : 0 -792px; }
+
+span.mobilerating
+{ background-position : 0 -816px; }
+
+span.mobileselectmenu
+{ background-position : 0 -840px; }
+
+span.mobileslider
+{ background-position : 0 -864px; }
+
+span.mobiletextbox
+{ background-position : 0 -888px; }
+
+span.mobiletoggleswitch
+{ background-position : 0 -912px; }
+
+.homeControlsList .controlGroupIcon
+{
+	width            : 60px;
+	height           : 60px;
+	background-image : url(../images/SB-icons-lowres.png);
+	background-size  : 960px 720px;
+}
+
+.igsb-data-grids
+{
+	background-position : 0 0;
+}
+
+.igsb-olap-pivot
+{
+	background-position : -180px 0;
+}
+
+.igsb-data-visualization
+{
+	background-position : -300px 0;
+}
+
+.igsb-layout
+{
+	background-position : -900px 0;
+}
+
+.igsb-editors
+{
+	background-position : -120px -180px;
+}
+
+.igsb-frameworks
+{
+	background-position : -420px -180px;
+}
+
+.igsb-interactions
+{
+	background-position : -540px -180px;
+}
+
+.igsb-mobile-phone
+{
+	background-position : -900px -360px;
+}
+
+.igsb-theming
+{
+	background-position : -360px -540px;
+}
+
+ /* getting started */
+
+#gettingStartedFooter
+{
+}
+     
+#gettingStartedFooter .help-item
+{
+	margin : 20px 40px 40px 0;
+	float  : left;
+	width  : 300px;
+}
+
+#gettingStartedFooter .help-item:first-child
+{
+	margin-left : 50px;
+ }
+
+ #gettingStartedFooter .pageTitle,
+ #gettingStartedFooter .pageDesc
+  {
+	margin-left : 55px;
+ }
+
+.helpNavTitle
+{
+	font-weight    : 300;
+	font-size      : 44px;
+	text-transform : lowercase;
+}
+
+.help-item a
+{
+	color : #5f6564;
+}
+
+.helpNavDesc
+{
+	color       : #5f6564;
+	font-size   : 14px;
+	line-height : 21px;
+	font-weight : 300;
+	margin-left : 70px;
+	display     : block;
+}
+
+.sprite-apiicon,
+.sprite-forumicon,
+.sprite-blogsicon
+{
+	margin-right     : 10px;
+	width            : 60px;
+	height           : 60px;
+	background-image : url(../images/OtherIcons-lowres.png);
+	background-size  : 240px 300px;
+}
+
+.sprite-apiicon
+{
+	background-position : -60px 0;
+}
+
+.sprite-blogsicon
+ {
+	background-position : -180px 0;
+}
+
+.sprite-forumicon
+{
+	background-position : -120px 0;
+}
+
+/* third party frameworks */
+
+#ExternalJS
+{
+	padding      : 15px 0 5px;
+	width        : 100%;
+	background   : #c1c8c7;
+	border       : 1px solid #b3b9b8;
+	border-width : 1px 0;
+	margin-top   : 20px;
+}
+
+.JSFrameworksInfo,
+#ExternalJS a
+{
+	color       : #f60;
+	font-weight : 300;
+}
+
+.JSFrameworksInfo
+{
+	margin-left : 55px;
+	font-size   : 18px;
+	display     : block;
+}
+
+.framework-links
+{
+	margin-left : 55px;
+	margin-top  : 10px;
+}
+
+.externalSites
+{
+	font-size      : 14px;
+	line-height    : 24px;
+	display        : inline-block;
+	white-space    : nowrap;
+	text-transform : uppercase;
+	margin-right   : 30px;
+	margin-bottom  : 10px;
+}
+
+.sprite-knockouticon, 
+.sprite-backboneicon, 
+.sprite-angularicon, 
+.sprite-ember, 
+.sprite-twittericon,
+.sprite-zurb
+{
+	width            : 24px;
+	height           : 24px;
+	background-image : url(../images/OtherIcons-lowres.png);
+	background-size  : 240px 300px;
+	margin-right     : 10px;
+}
+
+.sprite-twittericon
+{
+	background-position : 0 -84px;
+}
+
+.externalSites:hover .sprite-twittericon
+{
+	background-position : 0 -60px;
+}
+
+.sprite-zurb
+{
+	background-position : -24px -84px;
+}
+
+.externalSites:hover .sprite-zurb
+{
+	background-position : -24px -60px;
+}
+
+.sprite-angularicon
+{
+	background-position : -48px -84px;
+}
+
+.externalSites:hover .sprite-angularicon
+{
+	background-position : -48px -60px;
+}
+
+.sprite-backboneicon
+{
+	background-position : -72px -84px;
+}
+
+.externalSites:hover .sprite-backboneicon
+{
+	background-position : -72px -60px;
+}
+
+.sprite-knockouticon
+{
+	background-position : -96px -84px;
+}
+
+.externalSites:hover .sprite-knockouticon
+{
+	background-position : -96px -60px;
+}
+
+.sprite-ember
+{
+	position            : relative;
+	width               : 62px;
+	top                 : -5px;
+	background-position : 120px -84px;
+}
+
+.externalSites:hover .sprite-ember
+{
+	width               : 62px;
+	background-position : 120px -60px;
+}
+
+/* Showcases */
+    
+.sprite-launchicon,
+.sprite-downloadicon,
+.sprite-giticon
+{
+	width            : 30px;
+	height           : 30px;
+	background-image : url(../images/OtherIcons-lowres.png);
+	background-size  : 240px 300px;
+}
+
+.sprite-giticon
+{
+	background-position : -182px -60px;
+}
+
+.sprite-downloadicon
+{
+	background-position : 0 0;
+}
+
+.appDownloadLink:hover .sprite-downloadicon
+{
+	background-position : 0 -30px;
+}
+
+.sprite-launchicon
+{
+	background-position : -30px 0;
+}
+
+.appLaunchLink:hover .sprite-launchicon
+{
+	background-position : -30px -30px;
+}
+
+.banner-img
+{
+	width : 100%;
+    }
+
+.row35
+{
+	/* height: 30%;
+    padding: 10px 30px 1px 10px;*/
+    }
+
+.appSamplesTitle
+{
+	color       : #333;
+	font-weight : 400;
+	font-size   : 18px;
+	line-height : 20px;
+	margin-top  : 20px;
+}
+
+.appSamplesDesc
+{
+	color         : #888;
+	font-weight   : 400;
+	font-size     : 14px;
+	line-height   : 26px;
+	margin-bottom : 40px;
+}
+
+.appSamplesImage img
+{
+	width      : 100%;
+	box-sizing : border-box;
+	display    : block;
+    }
+
+.appSamplesImage
+{
+	width      : 100%;
+	box-sizing : border-box;
+	border     : none;
+    }
+
+.appLaunchLink,
+.appDownloadLink,
+.appGitLink
+{
+	color       : #2c3437;
+	font-size   : 15px;
+	line-height : 30px;
+}
+
+.homeControlsList
+{
+	width              : 500px;
+	float              : left;
+	display            : block;
+	-moz-box-sizing    : border-box;
+	-webkit-box-sizing : border-box;
+	box-sizing         : border-box;
+}
+
+.homeAppSamples
+{
+	width        : 420px;
+	float        : right;
+	margin-right : 50px;
+	padding      : 0;
+}
+
+.homeAppSamples .appSamplesImage img
+{
+	max-width   : 420px;
+	margin-left : -5px;
+}
+
+.appSamplesImage a,
+.appSamplesImage img
+{
+	outline : none;
+	border  : none;
+}
+
+.gs-row
+{
+	margin : 0px 0 0;
+    }
+    
+.gs-row .vid-container
+{
+	position       : relative;
+	padding-bottom : 75%;
+	padding-top    : 30px;
+}
+
+.gs-row iframe
+{
+	position     : absolute;
+	top          : 0;
+	left         : 0;
+	width        : 100%;
+	height       : 100%;
+	border-width : 0;
+	border-style : none;
+    }
+
+.igsb-gs-tog
+{
+	float          : right;
+	font-size      : 14px;
+	letter-spacing : 1px;
+	margin-right   : 55px;
+	margin-top     : 60px;
+	text-transform : uppercase;
+    }
+
+.igsb-gs-tog a
+{
+	color : #444;
+}
+
+.igsb-gs-tog-btn, .igsb-gs-tog-btn-active
+{
+	display     : inline;
+	padding     : 5px 10px;
+	margin-left : -5px;
+	color       : #444;
+    }
+
+.igsb-gs-tog-btn
+{
+	background : transparent;
+    }
+
+.igsb-gs-tog-btn:hover
+{
+	color : #444;
+    }
+
+.igsb-gs-tog-btn-active
+{
+	background-color : #822d5c;
+	border-color     : #888;
+	color            : #fff;
+}
+
+.igsb-lft-bord-rnd
+{
+	border-radius : 3px;
+    }
+
+.igsb-rgt-bord-rnd
+{
+	border-radius : 3px;
+    }
+
+/*Responsive Sample CSS*/
+.igsb-width-msg
+{
+	display    : none;
+	visibility : hidden;
+	/*background-repeat: no-repeat;*/
+	/* IE9 SVG, needs conditional override of 'filter' to 'none' */
+	background : url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjQiLz4KICAgIDxzdG9wIG9mZnNldD0iMjUlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjEiLz4KICAgIDxzdG9wIG9mZnNldD0iNzUlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjEiLz4KICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjQiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9InVybCgjZ3JhZC11Y2dnLWdlbmVyYXRlZCkiIC8+Cjwvc3ZnPg==);
+	background : -moz-linear-gradient(top, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 0.4) 100%); /* FF3.6+ */
+	background : -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(255, 255, 255, 0.4)), color-stop(25%, rgba(255, 255, 255, 1)), color-stop(75%, rgba(255, 255, 255, 1)), color-stop(100%, rgba(255, 255, 255, 0.4))); /* Chrome,Safari4+ */
+	background : -webkit-linear-gradient(top, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 0.4) 100%); /* Chrome10+,Safari5.1+ */
+	background : -o-linear-gradient(top, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 0.4) 100%); /* Opera 11.10+ */
+	background : -ms-linear-gradient(top, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 0.4) 100%); /* IE10+ */
+	background : linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 0.4) 100%); /* W3C */
+	filter     : progid:DXImageTransform.Microsoft.gradient(startColorstr='#66ffffff', endColorstr='#66ffffff', GradientType=0); /* IE6-8 */
+	padding    : 100px 0;
+	z-index    : 1000000; /* gets around 999999 used by igSplitter*/
+	position   : absolute;
+	top        : 0;
+	left       : 0;
+	width      : 100%;
+	height     : 120px;
+}
+
+.igsb-width-msg-inner
+{
+	background-color : #fff;
+	width            : 100%;
+    }
+
+.igsb-width-msg p
+{
+	width       : 280px;
+	margin      : 0 auto;
+	line-height : 26px;
+    }
+
+.igsb-width-msg p a
+{
+	color : #4b956b;
+    }
+
+.igsb-width-msg p a:hover
+{
+	color : #f8653a;
+}
+
+.infragistics-header
+{
+	background    : #ddd;
+	position      : fixed;
+	width         : 100%;
+	z-index       : 20;
+	text-align    : center;
+	padding       : 28px 0;
+	height        : 76px;
+	border-bottom : 1px solid #ddd;
+	box-sizing    : border-box;
+    }
+
+.infragistics-footer
+{
+	background    : #ddd;
+	position      : relative;
+	width         : 100%;
+	z-index       : 20;
+	text-align    : center;
+	padding       : 28px 0;
+	height        : 76px;
+	border-bottom : 1px solid #ddd;
+	box-sizing    : border-box;
+    }
+
+
+.igw-mainContainer
+{
+	width      : 100%;
+	max-width  : 100%;
+	min-height : 768px;
+}
+
+.searchContainer.igw-mainContainer
+    {
+	padding : 0;
+    }
+
+.hamburgerMenu + .igw-mainContainer,
+.igw-mainContainer.searchContainer
+{
+	max-width   : 850px;
+	width       : 850px;
+	position    : relative;
+	float       : right;
+	padding-top : 52px;
+    }
+
+.infragistics-header h1
+{
+	font-size : 16px;
+    }
+    
+.infragistics-header span
+{
+	display     : none;
+	font-weight : bold;
+    }
+
+.igw-wrapper
+{
+	max-width : 1170px;
+	margin    : 0 auto;
+    }
+
+.igw-main-nav a:hover
+{
+	text-decoration : none;
+    }
+
+.sampleContainer,
+.igsb-running-sample {
+	width: 100% !important;
+	height: auto;
+}
+
+.sample-title
+{
+	line-height : 33px;
+        }
+
+/* START New breakpoint form infragistics.com*/
+
+@media screen and (max-width : 1279px)
+{
+
+	.igw-main-nav
+	{
+		padding : 0 2%;
+    }
+
+	.igw-wrapper
+	{
+		max-width : 960px;
+		margin    : 0 auto;
+    }
+    
+	.tabs-fixed-top,
+	.loaderCss
+	{
+		max-width : 680px !important;
+		width     : 680px !important;
+    }
+
+	.hamburgerMenu + .igw-mainContainer,
+	.igw-mainContainer.searchContainer
+	{
+		max-width : 650px;
+		width     : 650px;
+    }
+
+	.special-for-controls
+    {
+		left : 2% !important;
+    }
+    }
+
+.mobile-menu-holder
+{
+	display : none;
+    }
+
+@media screen and (max-width : 960px)
+{
+	.hamburgerMenu
+	{
+		z-index : 100006;
+		top     : 0;
+		height  : 100%;
+    }
+
+	.content-layer
+	{
+		z-index : 100005;
+    }
+
+	.hamburgerMenu + .igw-mainContainer,
+	.igw-mainContainer.searchContainer
+	{
+		padding    : 15px 15px 15px 15px;
+		box-sizing : border-box;
+     }
+
+	.hamburgerMenu
+	{
+		position          : absolute;
+		transition        : transform ease 600ms;
+		-ms-transform     : translate(-280px, 0); /* IE 9 */
+		-webkit-transform : translate(-280px, 0); /* Safari */
+		transform         : translate(-280px, 0);
+    }
+
+	.igw-menu-open .hamburgerMenu
+	{
+		transition        : transform ease 600ms;
+		-ms-transform     : translate(0, 0); /* IE 9 */
+		-webkit-transform : translate(0, 0); /* Safari */
+		transform         : translate(0, 0);
+        }
+    
+	.igw-mainContainer
+	{
+		padding-top : 0;
+    }
+
+	.hamburger_icon-main
+	{
+		display : block !important;
+    }
+   
+	.hamburger_icon
+	{
+		display : block !important;
+}
+
+	.hamburger_click
+	{
+		width      : 100%;
+		padding    : 12px 15px 8px 15px;
+		margin     : 20px auto -15px;
+		z-index: 1; /* D.P. TEMP! negative bottom margin and a bit of z-index to overlap the top content */
+		box-sizing : border-box;
+		display    : block;
+		position   : relative;
+		max-width  : 60%;
+		border     : 1px solid #ddd;
+		cursor     : pointer;
+    }
+
+	.igw-tabs
+	{
+		margin-left : 15px;
+		width       : calc(100% - 30px) !important;
+     }
+
+	.pageTitle
+    {
+		font-size : 20px;
+     }
+
+	.igw-mainContainer
+	{
+		float : none;
+     }
+     
+	.tabs-fixed-top
+	{
+		width      : 100% !important;
+		max-width  : 100% !important;
+		position   : relative !important;
+		top        : 0 !important;
+		text-align : center;
+		text-align : -webkit-center;
+		text-align : -moz-center;
+		text-align : ms-center;
+     }
+
+	.infragistics-header,
+	.igw-main-header
+	{
+		position : relative !important;
+		top      : 0 !important;
+    }
+
+	.igw-mainContainer
+	{
+		max-width : 100% !important;
+		width     : 100% !important;
+    }
+     
+	.igw-main-logo
+	{
+		position   : absolute;
+		left       : 0;
+		right      : 0;
+		float      : none !important;
+		text-align : center;
+		max-width  : 176px;
+		margin     : 0 auto;
+}
+
+	.igw-logo
+	{
+		display : block !important;
+		margin  : 0 !important;
+    }
+
+	body.igw-menu-open
+	{
+		overflow : hidden;
+    }
+    
+	.igw-menu-open .content-layer
+	{
+		display : block !important;
+    }
+    
+	.hamburgerMenu + .igw-mainContainer .sample-page
+	{
+		padding : 0 15px 20px 15px;
+    }
+
+	/* D.P. Add search results top padding due to diff layout */
+	.igw-mainContainer.searchContainer .sample-page
+	{
+		padding : 20px 15px 20px 15px;
+    }
+    
+	.igw-mainContainer
+	{
+		width : 100%;
+    }
+    
+	.igw-wrapper
+	{
+		max-width : 100% !important;
+    }
+    
+	.igw-mobile-hidden
+	{
+		display : none !important;
+    }
+    
+	.loaderCss
+	{
+		left      : 0;
+		top       : 0;
+		height    : 100%;
+		max-width : 100% !important;
+		width     : 100% !important;
+    }
+
+	.igw-tabs
+	{
+		margin  : 0 !important;
+		width   : 100% !important;
+    }
+    
+	.igw-tabs .current:before
+	{
+		bottom : -11px !important;
+    }
+
+	.igw-tabs .current:after
+	{
+		bottom : -9px !important;
+    }
+
+	.sampleContainer
+	{
+		border  : none;
+		padding : 0;
+    }
+
+	.pageTitle
+	{
+		text-align : center;
+}    
+
+	.version-oss
+	{
+		display   : block;
+		float     : none;
+		margin    : 0 auto 30px;
+		max-width : 80%;
+    }
+
+	.learning-section > div
+	{
+		width         : 100% !important;
+		text-align    : left;
+		background    : #fff !important;
+		padding       : 0 !important;
+		display       : block !important;
+		border        : none !important;
+		margin-bottom : 30px !important;
+    }
+}
+
+@media screen and (max-width : 600px)
+{
+	.mobile-nav-ul a:hover
+    {
+		text-decoration : none;
+    }
+
+	.mobile-nav-ul a
+	{
+		padding    : 15px 5px;
+		box-sizing : border-box;
+		margin     : 10px;
+		display    : block;
+		text-align : center;
+		background : #fff;
+		border     : 1px solid #ddd;
+    }
+
+	.mobile-menu-holder
+	{
+		display : block;
+    }
+
+	.igw-header-nav
+	{
+		display : none;
+    }
+
+	.codeViewerCollapsed
+	{
+		display : inline-block;
+    }
+
+	.igsb-tabs.ui-tabs
+	{
+		display : none;
+    }
+
+	.codeViewerButton
+	{
+		display : block !important;
+    }
+    
+	.hamburger_click
+	{
+		max-width : 80%;
+    }
+}
+
+@media screen and (max-width : 480px)
+{
+	.version-oss,
+	.hamburger_click
+	{
+		max-width : 93%;
+}
+
+	.igw-wrapper
+	{
+		max-width : 100%;
+		margin    : 0 auto;
+    }
+
+    }
+
+.themeButtonContainer
+{
+	text-align : center;
+	margin-top : 20px;
+    }
+
+.themeButton span
+{
+	padding       : 12px 15px 8px 15px;
+	border-radius : 2px;
+	text-align    : center;
+	color         : #fff;
+	display       : inline-block;
+	font-size     : 18px;
+	background    : #09f;
+	transition    : all 600ms;
+	border        : 1px solid transparent;
+    }
+
+.themeButton span:hover
+{
+	background   : transparent;
+	border-color : #09f;
+	color        : #09f;
+}
+
+.white_font
+{
+	font-family    : "aktiv-grotesk", sans-serif;
+	font-weight    : 400;
+	line-height    : 1.5em;
+	letter-spacing : normal;
+	text-transform : none;
+  }
+ 
+h5.white_font
+{
+	font-size     : 1.25rem;
+	margin-bottom : 20px;
+}
+
+h6.white_font
+{
+	font-size     : 1rem;
+	margin-bottom : 10px;
+}
+
+.errorPageTitle
+{
+	font-family   : 'aktiv-grotesk-thin', sans-serif;
+	font-size     : 3.438rem;
+	margin-bottom : 15px;
+	float         : none;
+}
+
+/*
+	Sample Browser breakpoints form infragistics website
+	Marin Popov 02.20.2017
+*/

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Tooltips and Markers</Title>
+    <Description></Description>
+<ShortDescription>To enable tooltips and markers, set the tooltipTemplate and markerVisibility option to visible.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igsparkline-overview" />
+      <HelpTopic Title="Visual Elements" TopicName="igsparkline-visual-elements" />
+      <HelpTopic Title="Configuring" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>ツールチップとマーカー</Title>
+    <Description></Description>
+<ShortDescription>
+      ツールチップおよびマーカーを有効にするには、tooltipTemplate および markerVisibility オプションを visible に設定します。
+    </ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igsparkline-overview" />
+      <HelpTopic Title="視覚要素" TopicName="igsparkline-visual-elements" />
+      <HelpTopic Title="構成" TopicName="igsparkline-configuring" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Tooltips,Data Presentation</Tags>
+  <ApiLinks>
+    <ApiLink Text="markerVisibility" LinkUrl="ui.igsparkline#options:markerVisibility" />
+    <ApiLink Text="tooltipTemplate" LinkUrl="ui.igBaseChart#options:tooltipTemplate" />
+  </ApiLinks>
+</Sample>

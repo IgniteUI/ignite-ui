@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Handling Complex Objects</Title>
+    <Description>
+      <![CDATA[
+      This sample demonstrates how to handle complex data objects via the column's mapper function. <br/>
+      The mapper function can be used for complex data extraction from the data record, whose return value will be used for all data operations associated with the specific column. 
+      Sorting and Filtering operations will be executed based on the values returned by the mapper function. 
+      Updating via a combo editor provider will allow updating the whole complex object with the selected combo item's record data. 
+]]>
+
+    </Description>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>複合オブジェクトの処理</Title>
+    <Description>
+        <![CDATA[
+      このサンプルは、列のマッパー関数により複合データ オブジェクトを処理する方法を紹介します。 <br/>
+      マッパー関数は、戻り値が特定の列に関連するすべてのデータ操作で使用されるデータ レコードからの複合データ抽出のために使用できます。 
+      並べ替えおよびフィルタリング操作は、マッパー関数から返された値に基づいて実行されます。
+      コンボ エディターによる更新は、選択したコンボ項目のレコード データと複合オブジェクト全体を更新します。
+      ]]>
+    </Description>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <ApiLinks>
+    <ApiLink Text="columns.mapper" LinkUrl="ui.igGrid#options:columns.mapper" />
+  </ApiLinks>
+  <Tags>Complex Objects</Tags>
+</Sample>

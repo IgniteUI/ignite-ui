@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grid Integration</Title>
+    <Description>This allows the user to visually analyze the grid data.</Description>
+<ShortDescription>This sample demonstrates binding certain data of a grid to an igSparkline chart.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Overview" TopicName="igsparkline-overview" />
+      <HelpTopic Title="Configuring" TopicName="igsparkline-configuring" />
+      <HelpTopic Title="Creating a Basic Column Template (igGrid)" TopicName="creating-a-basic-column-template-in-the-iggrid"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>グリッドの結合</Title>
+    <Description>ユーザーはグリッド データを視覚的に分析できます。</Description>
+<ShortDescription>このサンプルでは、グリッドのデータを igSparkline チャートにバインドする方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="概要" TopicName="igsparkline-overview" />
+      <HelpTopic Title="構成" TopicName="igsparkline-configuring" />
+      <HelpTopic Title="基本的な列テンプレートの作成" TopicName="creating-a-basic-column-template-in-the-iggrid"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <MinSampleSize>PhoneLandscape</MinSampleSize>
+  <Tags>Templating</Tags>
+  <ApiLinks>
+    <ApiLink Text="igGrid.columns.template" LinkUrl="ui.iggrid#options:columns.template" />
+    <ApiLink Text="igGrid.rowsRendered" LinkUrl="ui.iggrid#events:rowsRendered" />
+  </ApiLinks>
+</Sample>
+

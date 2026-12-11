@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Marker Types</Title>
+    <Description>This is a basic example showing the types of marker which can be displayed on a category chart.</Description>
+<ShortDescription>This is a basic example showing the types of marker which can be displayed on a category chart.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>マーカー タイプ</Title>
+    <Description>このサンプルは、カテゴリ チャートで表示できるマーカー タイプを紹介します。</Description>
+<ShortDescription>このサンプルは、カテゴリ チャートで表示できるマーカー タイプを紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>
+

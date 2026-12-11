@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open-source controls (IgniteUI/ignite-ui)
+    url: https://github.com/IgniteUI/ignite-ui/issues
+    about: Bugs and changes in the open-source controls belong in the public repository.

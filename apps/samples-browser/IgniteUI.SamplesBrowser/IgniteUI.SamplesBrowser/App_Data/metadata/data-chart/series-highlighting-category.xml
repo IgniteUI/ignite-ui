@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Series Highlighting (Category)</Title>
+    <ShortDescription>This sample demonstrates the series highlighting feature which allows you to highlight either an entire series or individual items within a series.</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="Series Highlighting" TopicName="igdatachart-series-highlighting" />
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>シリーズのハイライト (Category)</Title>
+    <ShortDescription>このサンプルはシリーズの機能を紹介します。シリーズ全体またはシリーズの項目をハイライトできます。</ShortDescription>
+    <Description></Description>
+    <HelpTopics>
+      <HelpTopic Title="シリーズのハイライトの構成 (igDataChart)" TopicName="igdatachart-series-highlighting" />
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <Tags>Highlighting</Tags>
+  <ApiLinks>
+    <ApiLink Text="series.isHighlightingEnabled" LinkUrl="ui.igDataChart#options:series.isHighlightingEnabled" />
+  </ApiLinks>
+</Sample>

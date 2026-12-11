@@ -1,0 +1,77 @@
+@model StartPageModel
+@{
+    // The start page: the four themes, the selected one previewed below, its starter downloads (GET, no state).
+    string title = Model.Theme.Substring(0, 1).ToUpperInvariant() + Model.Theme.Substring(1) + " - " + Strings.PageSEOTitle;
+    ViewData["Title"] = title;
+    string Label(string theme) => theme switch
+    {
+        "superhero" => Strings.SuperheroThemeTitle,
+        "flatly" => Strings.FlatlyThemeTitle,
+        "yeti" => Strings.YetiThemeTitle,
+        _ => Strings.DefaultThemeTitle,
+    };
+    string Description(string theme) => theme switch
+    {
+        "superhero" => Strings.SuperheroThemeDescription,
+        "flatly" => Strings.FlatlyThemeDescription,
+        "yeti" => Strings.YetiThemeDescription,
+        _ => Strings.DefaultThemeDescription,
+    };
+}
+<div class="bs-docs-container" id="startPage" data-theme="@Model.Theme" data-title-suffix="@Strings.PageSEOTitle">
+    <div id="themeContainer" class="theme-style-wrapper">
+        <h3 class="pageTitle">@Strings.GettingStartedTitle</h3>
+        <div class="clearfix">
+            @foreach (string theme in ProductThemes.Names)
+            {
+                <div class="theme-option">
+                    <a class="thumbnail@(theme == Model.Theme ? " active" : "")" href="@Url.Content("~/" + theme + "/")" data-theme="@theme">
+                        <h3>@Label(theme)</h3>
+                        <p>@Description(theme)</p>
+                        <img alt="@theme" src="@Url.Content("~/images/theme-thumbnail/" + theme + ".png")" />
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="theme-exporter-options">
+        <div class="clearfix">
+            <div class="download-box-holder">
+                <h3 class="pageTitle" id="themeNameHeader">@Model.Theme</h3>
+                <div class="clearfix">
+                    <div class="dropdown costumeThemeDownload">
+                        <button id="downloadPrecompiledButton" data-toggle="dropdown" type="button">
+                            @Strings.DownloadButtonLabel
+                            <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu" role="menu" aria-labelledby="downloadPrecompiledButton">
+                            <li role="presentation"><a role="menuitem" tabindex="-1" data-starter-kind="theme" href="@Url.Content("~/theme/download")?theme=@Model.Theme&amp;kind=theme">@Strings.LessCssAndImages <span style="font-size:.65em;">- @Strings.WholeTheme</span></a></li>
+                            <li role="presentation"><a role="menuitem" tabindex="-1" data-starter-kind="less" href="@Url.Content("~/theme/download")?theme=@Model.Theme&amp;kind=less">@Strings.JustLess</a></li>
+                            <li role="presentation"><a role="menuitem" tabindex="-1" data-starter-kind="css" href="@Url.Content("~/theme/download")?theme=@Model.Theme&amp;kind=css">@Strings.JustCss</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <span class="customize-theme">@Html.Raw(string.Format(Strings.CustomizeText, Html.Encode(Strings.CustomizeButtonLabel)))</span>
+            </div>
+            <div class="upload-box-holder">
+                <div class="upload-your-own">
+                    <div class="top-tittle">@Strings.OwnBootstrapthemeQuestion</div>
+                    <a href="@Url.Content("~/theme/upload")">
+                        <div id="toUploadButton">@Strings.UploadLinkButtonLabel</div>
+                    </a>
+                </div>
+                <div class="need-some-help">
+                    <div class="top-tittle">@Strings.NeedHelpLabel</div>
+                    <a href="@Url.Content("~/Help")"><div id="needHelpButton">@Strings.NeedHelp</div></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="headerPar">
+        <h3 class="pageTitle">@Strings.HeaderPreview:</h3>
+        <p class="preview-desc">@Strings.PreviewDescription</p>
+    </div>
+    <div id="iframeDivContainer" class="iframeDivContainer preview-loading" style="background: url('@Url.Content("~/Content/loader-large.gif")') no-repeat center 40px">
+        <iframe id="iframeContainer" class="preview-frame" src="@Url.Content("~/theme/widgets")?theme=@Model.Theme" scrolling="no" title="@Strings.HeaderPreview"></iframe>
+    </div>
+</div>

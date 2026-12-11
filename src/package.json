@@ -1,0 +1,18 @@
+{
+  "name": "ignite-ui-full",
+  "version": "0.0.0",
+  "description": "Ignite UI for jQuery by Infragistics",
+  "homepage": "http://www.igniteui.com/",
+  "keywords": [
+    "igniteui",
+    "Ignite UI for jQuery",
+    "infragistics",
+    "jquery controls",
+    "jquery widgets"
+  ],
+  "license": "Infragistics(R) Ultimate license (http://www.infragistics.com/legal/ultimate/license/)",
+  "optionalDependencies": {
+    "jquery": ">=1.9.1",
+    "jquery-ui": ">=1.10.5"
+  }
+}

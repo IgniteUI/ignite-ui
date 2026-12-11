@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Grid Integration</Title>
+    <Description>When using the igCombo control as an editor in the igGrid control, a formatter function is necessary to show the display text of the combo control. 
+    For performance reasons, the grid uses only one instance of the combo. During editing, the igCombo control commits its selected value to the grid and a JavaScript function is used to persist the selected text when the combo is no longer editing a cell.</Description>
+    <ShortDescription>This sample demonstrates the use of the igCombo control as an editor in the igGrid control.</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="Updating Overview (igGrid)" TopicName="iggrid-updating"/>
+      <HelpTopic Title="Working with igCombo editor provider" TopicName="working-with-combo-editor-provider"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>グリッドの結合</Title>
+    <Description>
+      igGrid コントロールで igCombo コントロールをエディターとして使用する場合、コンボ コントロールにテキストを表示するにはフォーマッター関数が必要です。
+      パフォーマンスを維持するために、グリッドのコンボでは 1 インスタンスのみ使用します。編集時に igCombo コントロールは選択された値をグリッドに保存し、コンボでセルの編集が終了したときに、選択されたテキストを保持する JavaScript 関数を使用します。
+    </Description>
+    <ShortDescription>このサンプルは、igCombo コントロールを igGrid コントロールのエディターとして使用する方法を紹介します。</ShortDescription>
+    <HelpTopics>
+      <HelpTopic Title="更新の概要 (igGrid)" TopicName="iggrid-updating"/>
+      <HelpTopic Title="igCombo エディター プロバイダーの操作" TopicName="working-with-combo-editor-provider"/>
+    </HelpTopics>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <MinSampleSize>PhonePortrait</MinSampleSize>
+  <Tags>Editing,Editor Provider Combo</Tags>
+  <ApiLinks>
+    <ApiLink Text="igGridUpdating" LinkUrl="ui.iggridupdating" />
+    <ApiLink Text="igGridUpdating.columnSettings.editorType" LinkUrl="ui.iggridupdating#options:columnSettings.editorType" />
+    <ApiLink Text="igGridUpdating.columnSettings.editorOptions" LinkUrl="ui.iggridupdating#options:columnSettings.editorOptions" />
+  </ApiLinks>
+</Sample>

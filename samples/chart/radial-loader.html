@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Series demo</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+
+    <script id="tooltipTemplate" type="text/x-jquery-tmpl">
+        <div class="shadow ui-widget-content ui-corner-all">
+        <table>
+            <tr>
+                <td>
+                    <div>
+                        <span style="font-family: Arial; font-size: 11px">Value: ${item.Value}</span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        </div>
+    </script>
+
+    <script type="text/javascript">
+var _once, _bugE;
+function _bug(v) {
+	if (!_bugE) {
+		_bugE = document.createElement('DIV');
+		document.body.insertBefore(_bugE, document.body.firstChild);
+		var s = _bugE.style;
+		s.position = 'absolute';
+		s.background = 'yellow';
+		s.zIndex = 10000;
+		s.left = s.top = '0px';
+		s.border = '1px dotted red';
+		s.fontSize = '12px';
+		s.fontFamily = 'courier';
+		s.left = '500px';
+		s.top = '0px';
+	}
+	_bugE.innerHTML += v + '<br />';
+}
+  	$.ig.loader({
+  		scriptPath: "/ig/js/",
+  		cssPath: "/ig/css/",
+  		resources: "igDataChart.Radial,igChartLegend,igOverviewPlusDetailPane",
+  		ready: function () {
+            var currData = null;
+            var doGeneration = function () {
+                var num = parseInt($("#dataSize").val())
+                //alert(num);
+                var data = [];
+                var curr = 10;
+                for (var i = 0; i < num; i++) {
+                    if (Math.random() > .5) {
+                        curr += Math.random() * 2.0;
+                    } else {
+                        curr -= Math.random() * 2.0;
+                    }
+                    data[i] = { Value: i, Value2: curr };
+                }
+                currData = data;
+                return data;
+            }
+
+            doGeneration();
+            $("#container").igDataChart({
+                width: "500px",
+                height: "500px",
+					 legend: { element: "legend" },
+                dataSource: currData,
+                axes: [{
+                    name: "xAxis",
+                    type: "categoryAngle",
+                    label: "Value"
+                },
+                {
+                    name: "yAxis",
+                    type: "numericRadius"
+                }],
+                series: [{
+                    name: "series1",
+                    title: "Test Series",
+                    type: "radialLine",
+                    angleAxis: "xAxis",
+                    valueAxis: "yAxis",
+                    valueMemberPath: "Value2",
+                    showTooltip: true,
+                    tooltipTemplate: "tooltipTemplate"
+                }],
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                windowResponse: "immediate",
+                overviewPlusDetailPaneVisibility: "visible"
+            });
+
+            $("#generateData").click(function () {
+                $("#container").igDataChart({
+                    dataSource: doGeneration()
+                });
+            });
+
+            var isInverted = false;
+
+            $("#invertY").click(function () {
+                isInverted = !isInverted;
+                $("#container").igDataChart({
+                    axes: [{ name: "yAxis", isInverted: isInverted}]
+                });
+            });
+
+            $("#seriesType").change(function (e) {
+                $("#container").igDataChart("option", "series", [{ name: "series1", remove: true}]);
+                $("#container").igDataChart("option", "series", [{
+                    name: "series1",
+                    title: "Test Series",
+                    type: $(this).val(),
+                    angleAxis: "xAxis",
+                    valueAxis: "yAxis",
+                    valueMemberPath: "Value2",
+                    showTooltip: true,
+                    tooltipTemplate: "tooltipTemplate"
+                }]);
+            });
+		}
+	});
+    </script>
+
+</head>
+<body>
+	<table>
+		<tr>
+			<td>
+		      <div id="container"></div>
+			</td>
+			<td>
+		      <div id="legend" style="width: 100px; height: 200px;"></div>
+			</td>
+		</tr>
+	</table>
+      <input type="text" id="dataSize" value="10" />
+      <input type="button" id="generateData" value="generate data" />
+      <input type="button" id="invertY" value="invert y" />
+
+      <select id="seriesType">
+          <option value="radialLine" selected="selected">radial line</option>
+          <option value="radialArea">radial area</option>
+          <option value="radialColumn">radial column</option>
+          <option value="radialPie">radial pie</option>
+      </select>
+</body>
+</html>

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Basic Use</Title>
+    <Description>
+      You can change the shape of the three figures with the split button, or change their color with the colorpickersplitbutton.
+    </Description>
+    <ShortDescription>
+      This sample demonstrates how a user can combine the split button and the color picker.
+    </ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>基本使用</Title>
+    <Description>
+      3 つの図形の形を分割ボタンで変更、またはカラー ピッカーで色を変更できます。
+    </Description>
+    <ShortDescription>
+      このサンプルでは、分割ボタンとカラー ピッカーを組み合わせて使用する方法を紹介します。
+    </ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status></Status>
+  <IsOSS>True</IsOSS>
+  <OSSSampleUrl>/tree/master/demos/split-button/change-shapes.html</OSSSampleUrl>
+  <MinSampleSize>TabletLandscape</MinSampleSize>
+  <Tags>Getting Started</Tags>
+  <ApiLinks>
+    <ApiLink Text="items" LinkUrl="ui.igsplitbutton#options:items" />
+    <ApiLink Text="defaultItemName" LinkUrl="ui.igsplitbutton#options:defaultItemName" />
+    <ApiLink Text="swapDefaultEnabled" LinkUrl="ui.igsplitbutton#options:swapDefaultEnabled" />
+  </ApiLinks>
+</Sample>

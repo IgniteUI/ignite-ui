@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Titles</Title>
+    <Description>This is a basic example showing the category chart title and subtitle.</Description>
+<ShortDescription>This is a basic example showing the category chart title and subtitle.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>タイトル</Title>
+    <Description>このサンプルでは、カテゴリ チャートのタイトルおよびサブタイトルを紹介します。</Description>
+<ShortDescription>このサンプルでは、カテゴリ チャートのタイトルおよびサブタイトルを紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>
+

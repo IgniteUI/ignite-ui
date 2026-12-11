@@ -1,0 +1,460 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Basic example </title> 
+	<link type="text/css" href="/lib/jquery-ui/themes/base/base.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+<!--
+	<script type="text/javascript" src="/ig/js/jquery-1.5.1.js"></script>
+	<script type="text/javascript" src="/ig/js/jquery.ui.core.js"></script>
+	<script type="text/javascript" src="/ig/js/jquery.ui.widget.js"></script>
+	<script type="text/javascript" src="/ig/js/jquery-ui.js"></script>
+	<script type="text/javascript" src="/ig/js/jquery.tmpl.js"></script>
+-->
+
+	<script type="text/javascript" src="/ig/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../../shared/samples.css" rel="stylesheet" />
+<style type="text/css">
+	.ui-iggrid-editingcell {background: red !important;}
+	.ui-iggrid-editor {margin:2px; background:blue;}
+</style>
+	<script type="text/javascript">
+
+		// generate some test JSON data
+		var autoData = new Array();
+		var namedData = new Array();
+		var primariKeyData = new Array();
+		var customLocale1 = {
+			done: 'Update',
+			doneTitle: 'Do update',
+			cancel: 'Stop and Cancel',
+			cancelTitle: 'Stop editing and do not update',
+			addRow: 'Click to Add New Row',
+			addRowTitle: 'Click to start adding new row'
+		};
+		var customLocale2 = {
+			done: 'OK',
+			doneTitle: '',
+			cancel: 'Throw away',
+			cancelTitle: '',
+			addRow: 'Can add new row'
+		};
+
+		autoData[0] = ["1", "100", "Laptop", "$1000"];
+		autoData[1] = ["2", "15", "Hamburger", "$10"];
+		autoData[2] = ["3", "4356", "Beer", "$345"];
+		autoData[3] = ["4", "32", "mobile phone", "$555"];
+		autoData[4] = ["5", "65", "trainers", "$10,100"];
+		autoData[5] = ["6", "25", "coffee cup", "$5"];
+		autoData[6] = ["7", "98", "BMW 323 CI", "$70,000"];
+		autoData[7] = ["8", "998", "mouse", "$25"];
+		autoData[8] = ["9", "43", "keyboard", "$100"];
+		autoData[9] = ["10", "69", "fish", "$88"];
+
+		namedData[0] = { "ProductID": 1, "UnitsInStock": 100, "ProductDescription": "Laptop", "UnitPrice": "$1000", "DateCol": "1/1/3333" };
+		namedData[1] = { "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger" };
+		namedData[2] = { "ProductID": 3, "UnitsInStock": 4.356, "ProductDescription": "Beer", "UnitPrice": "$1000" };
+		namedData[3] = { "ProductID": null, "UnitsInStock": null, "ProductDescription": null, "UnitPrice": null };
+		namedData[4] = { "ProductID": null, "UnitsInStock": "65", "ProductDescription": "item2", "UnitPrice": "$1000", "DateCol": "1/1/2222" };
+		namedData[5] = { "ProductID": "6", "UnitsInStock": null, "ProductDescription": "item1", "UnitPrice": "$1000" };
+		namedData[6] = { "ProductID": "", "UnitsInStock": "", "ProductDescription": "", "UnitPrice": "$1000" };
+		namedData[7] = { "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$1000" };
+		namedData[8] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000", "DateCol": "3/3/2011" };
+		namedData[9] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000" };
+		namedData[10] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000" };
+		namedData[11] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000" };
+		namedData[12] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$1000" };
+		namedData[13] = { "ProductID": 2, "UnitsInStock": 13, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[14] = { "ProductID": 2, "UnitsInStock": 14, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[15] = { "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[16] = { "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[17] = { "ProductID": 2, "UnitsInStock": 16, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[18] = { "ProductID": 2, "UnitsInStock": 17, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[19] = { "ProductID": 2, "UnitsInStock": 18, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[20] = { "ProductID": 2, "UnitsInStock": 19, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[21] = { "ProductID": 2, "UnitsInStock": 20, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[22] = { "ProductID": 2, "UnitsInStock": 21, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		namedData[23] = { "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$1000" };
+
+		primariKeyData[0] = { "KeyCol": "key1", "ProductID": 1, "UnitsInStock": 100, "ProductDescription": "Laptop", "UnitPrice": "$1000" };
+		primariKeyData[1] = { "KeyCol": "key2", "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": "$10" };
+		primariKeyData[2] = { "KeyCol": "key3", "ProductID": 3, "UnitsInStock": 25, "ProductDescription": "Descr3", "UnitPrice": "$10" };
+		primariKeyData[3] = { "KeyCol": "key4", "ProductID": 4, "UnitsInStock": 35, "ProductDescription": "Descr4", "UnitPrice": "$20", "DateCol": new Date(2000, 10, 10) };
+		primariKeyData[4] = { "KeyCol": "key5", "ProductID": 5, "UnitsInStock": 45, "ProductDescription": "Descr5", "UnitPrice": "$30", "DateCol": "1/1/2222" };
+		primariKeyData[5] = { "KeyCol": "key6", "ProductID": 6, "UnitsInStock": 55, "ProductDescription": "Descr6", "UnitPrice": "$40" };
+		primariKeyData[6] = { "KeyCol": "key7", "ProductID": 7, "UnitsInStock": 65, "ProductDescription": "Descr7", "UnitPrice": "$50" };
+		primariKeyData[7] = { "KeyCol": "key8", "ProductID": 8, "UnitsInStock": 75, "ProductDescription": "Descr8", "UnitPrice": "$60" };
+
+		$.ig.loader({
+			scriptPath: '/ig/js/',
+			cssPath: '/ig/css/',
+			resources: 'igGrid.Updating.Selection,igEditors,igCombo,igValidator,igRating',
+			ready: function () {
+
+				// Create a couple of igGrids 
+				$("#grid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: true,
+					jQueryTemplating: false,
+					primaryKey: "1",
+					//width: 400,
+					dataSource: autoData,
+					//				tabIndex: 1,
+					features: [{
+						name: 'Updating',
+						enableAddRow: false,
+						editMode: 'cell',
+						columnSettings: [{
+							columnKey: "0",
+							validation: true,
+							editorOptions: { required: true }
+						}, {
+							columnKey: "1",
+							readOnly: true
+						}, {
+							columnKey: "3",
+							validation: true,
+							editorOptions: { required: true }
+						}]
+					}]
+				});
+
+				$("#grid2").igGrid({
+					virtualization: true, primaryKey: "ProductID", virtualizationMode: "continuous", autoCommit: true,
+					//				virtualization: false,
+					autoGenerateColumns: false,
+					//				autoCommit: true,
+					tabIndex: 2,
+					columns: [
+				{ headerText: "Product ID", key: "ProductID", width: "80px" },
+				{ headerText: "Units in Stock", key: "UnitsInStock", hidden0: true, width: "80px", dataType: "number" },
+				{ headerText: "Product Description", key: "ProductDescription", width: "150px", dataType: "string" },
+				{ headerText: "Date", key: "DateCol", width: "80px", dataType: "date" },
+				{ headerText: "Unit Price", key: "UnitPrice", width: "70px", dataType0: "integer" }
+				],
+					dataSource: namedData,
+					scrollbars: true,
+					validation: true,
+					width: '400px',
+					height: '300px',
+					features: [{
+						name: 'Updating',
+						editRowStarting: function (evt, ui) {
+							showEvnts('rowStarting:' + ui.rowID, evt);
+							//						if(ui.rowID === 1) {
+							//							return false;
+							//						}
+						},
+						editRowStarted: function (evt, ui) {
+							showEvnts('rowStarted:' + ui.rowID);
+						},
+						editRowEnding: function (evt, ui) {
+							//debugger;
+							showEvnts('rowEnding:' + ui.rowID, evt);
+							//						if (ui.rowID === 2 && evt.originalEvent && evt.originalEvent.type === 'mousedown') {
+							//							ui.keepEditing = true;
+							//						}
+						},
+						editRowEnded: function (evt, ui) {
+							showEvnts('rowEnded:' + ui.rowID + ':' + ui.columnKey, evt);
+						},
+						editCellStarting: function (evt, ui) {
+							showEvnts('cellStarting:' + ui.rowID + ':' + ui.columnKey, evt);
+							//						if(ui.rowID === 2 && ui.columnKey === 1) {
+							//							return false;
+							//						}
+						},
+						editCellStarted: function (evt, ui) {
+							showEvnts('cellStarted:' + ui.rowID + ':' + ui.columnKey, evt);
+						},
+						editCellEnding: function (evt, ui) {
+							showEvnts('cellEnding:' + ui.rowID + ':' + ui.columnKey, evt);
+						},
+						editCellEnded: function (evt, ui) {
+							showEvnts('cellEnded:' + ui.rowID + ':' + ui.columnKey, evt);
+						},
+						rowAdding: function (evt, ui) {
+							var i, val = '';
+							for (i in ui.values) {
+								if (i) {
+									if (val) {
+										val += ', ';
+									}
+									val += i + '=' + ui.values[i];
+								}
+							}
+							showEvnts('rowAdding:' + val, evt);
+						},
+						rowAdded: function (evt, ui) {
+							var i, val = '';
+							for (i in ui.values) {
+								if (i) {
+									if (val) {
+										val += ', ';
+									}
+									val += i + '=' + ui.values[i];
+								}
+							}
+							showEvnts('rowAdded:' + val, evt);
+						},
+						columnSettings: [{
+							columnKey: "ProductID",
+							editorType: 'numeric',
+							//						editorOptions: {button: 'spin', maxValue: 99, required: true},
+							//						validation: true,
+							defaultValue: 12
+						}, {
+							//						editorProvider: new $.ig.EditorProviderRating(),
+							columnKey: "UnitsInStock"
+						}, {
+							columnKey: "ProductDescription",
+							editorType: 'combo',
+							//						required: true,
+							editorOptions: {
+								//readOnly: true,
+								//dropDownOnReadOnly: true,
+								dataSource: [
+								{ col1: 'Hamburger2', col2: 'Hamburger' },
+								{ col1: 'Laptop2', col2: 'Laptop' },
+								{ col1: 'keyboard2', col2: 'keyboard' },
+								{ col1: 'item12', col2: 'item1' },
+								{ col1: 'item22', col2: 'item2' },
+								{ col1: 'item32', col2: 'item3' }
+							],
+								textKey: 'col1',
+								valueKey: 'col2'
+							}
+						}, {
+							editorType: 'datepicker',
+							//						validation: true,
+							//						editorOptions: {required: true},
+							columnKey: "DateCol"
+						}, {
+							editorType: 'currency',
+							//						validation: true,
+							//						editorOptions: {button: 'spin', required: true},
+							columnKey: "UnitPrice"
+						}]
+					}]
+				});
+
+				$("#grid3").igGrid({
+					//				virtualization: true,
+					//				autoCommit: true,
+					autoGenerateColumns: false,
+					primaryKey: "KeyCol",
+					tabIndex: 3,
+					columns: [
+				{ headerText: "KeyC", key: "KeyCol", width: "80px" },
+				{ headerText: "Product ID", key: "ProductID", width: "80px" },
+				{ headerText: "Units in Stock", key: "UnitsInStock", width: "80px", dataType: "number" },
+				{ headerText: "Product Description", key: "ProductDescription", width: "50px", dataType: "string" },
+				{ headerText: "Date", key: "DateCol", width: "200px", dataType: "date", format: 'yyyy-MM-dd hh:mm' },
+				{ headerText: "Unit Price", key: "UnitPrice", width: "80px" }
+				],
+					dataSource: primariKeyData,
+					scrollbars: true,
+					validation: true,
+					width: '550px',
+					height: '250px',
+					features: [{
+						name: 'Selection'
+					}, {
+						name: 'Updating',
+						generatePrimaryKeyValue: function (evt, ui) {
+							ui.value += 'key';
+						},
+						//					enableAddRow: false,
+						columnSettings: [{
+							readOnly: true,
+							//						editorOptions: {readOnly: true},
+							columnKey: "KeyCol"
+						}, {
+							columnKey: "ProductID",
+							editorType: 'numeric',
+							validation: true,
+							defaultValue: 77,
+							editorOptions: { button: 'spin', maxValue: 99, required: true }
+						}, {
+							columnKey: "ProductDescription",
+							defaultValue: 'ok',
+							readOnly: true
+						}, {
+							columnKey: "DateCol",
+							editorType: 'datepicker',
+							validation: true,
+							editorOptions: { required: true, dateInputFormat: 'yyyy-MM-dd hh:mm' }
+						}, {
+							columnKey: "UnitPrice",
+							editorType: 'currency',
+							validation: true,
+							editorOptions: { button: 'spin', required: true }
+						}]
+					}]
+				});
+				$('#editMode').change(function () {
+					var editMode = $(this).val();
+					$('#grid1').igGridUpdating('option', 'editMode', editMode);
+					$('#grid2').igGridUpdating('option', 'editMode', editMode);
+					$('#grid3').igGridUpdating('option', 'editMode', editMode);
+				});
+				$('#startEditTriggers').change(function () {
+					var startEditTriggers = $(this).val();
+					$('#grid1').igGridUpdating('option', 'startEditTriggers', startEditTriggers);
+					$('#grid2').igGridUpdating('option', 'startEditTriggers', startEditTriggers);
+					$('#grid3').igGridUpdating('option', 'startEditTriggers', startEditTriggers);
+				});
+				$('#localeChange').change(function () {
+					var locale = $(this).val();
+					if (locale === 'custom1') {
+						locale = customLocale1;
+					} else if (locale === 'custom2') {
+						locale = customLocale2;
+					} else {
+						locale = null;
+					}
+					$('#grid2').igGridUpdating('option', 'locale', locale);
+				});
+				$('#enableAddRow').bind({
+					click: function (e) {
+						$('#grid1').igGridUpdating('option', 'enableAddRow', $('#enableAddRow').attr('checked'));
+						$('#grid2').igGridUpdating('option', 'enableAddRow', $('#enableAddRow').attr('checked'));
+						$('#grid3').igGridUpdating('option', 'enableAddRow', $('#enableAddRow').attr('checked'));
+					}
+				});
+				$('#checkShow').bind({
+					click: function (e) {
+						$('#showEvts').attr('innerHTML', '');
+					}
+				});
+				$('#startEdit').bind({
+					click: function (e) {
+						$('#grid2').igGridUpdating('startEdit', 2, 0);
+					}
+				});
+				$('#findInvalid').click(function () {
+					//$('#grid2').igGridUpdating('setCellValue', 2, 'ProductID', 33);
+					//$('#grid3').igGridUpdating('setCellValue', 'key2', 'ProductID', 33);
+					//$('#grid2').igGridUpdating('updateRow', 2, {'ProductID': 44});
+					//$('#grid3').igGridUpdating('updateRow', 'key2', {'ProductID': 44});
+					//$('#grid2').igGridUpdating('addRow', {'ProductID': 44});
+					//$('#grid3').igGridUpdating('addRow', {'KeyCol': 'newCol', 'ProductID': 44});
+					//$('#grid2').igGridUpdating('deleteRow', 2);
+					//$('#grid3').igGridUpdating('deleteRow', 'key2');
+					alert('grid1:' + $('#grid1').igGridUpdating('findInvalid') + ' 2:' + $('#grid2').igGridUpdating('findInvalid') + ' 3:' + $('#grid3').igGridUpdating('findInvalid'));
+				});
+				/*
+				$("#grid2").live("iggridupdatingrowdeleting", function (event, ui) {
+				var ok = confirm('Do you want to delete row ' + ui.rowID);
+				if (!ok) {
+				return false;
+				}
+				});
+				$("#grid2").live("iggridupdatingeditrowending", function (event, ui) {
+				if (ui.update) {
+				var ok = confirm('Do you want to update row ' + ui.rowID);
+				if (!ok) {
+				return false;
+				}
+				}
+				});
+				*/
+			}
+		});
+		function showEvnts (txt, evt) {
+			var div = $('#showEvts');
+			if ($('#checkShow').attr('checked')) {
+				evt = evt ? evt.originalEvent : null;
+				evt = evt ? evt.type : 'none';
+				div.attr('innerHTML', div.attr('innerHTML') + txt + ':' + evt + '<br />');
+			}
+		}
+/*
+		_formatData: function (ds0) {
+			var key, j, v0, v, r, col, rows, cols = this.options.columns, ds = this._ds;
+			if (!this._formatDataOn) {
+				return ds0;
+			}
+			if (!ds) {
+				ds = this._ds = [];
+			}
+			rows = ds0 ? ds0.length : 0;
+			ds.length = rows;
+			for (col in cols) {
+				if (cols.hasOwnProperty(col)) {
+					col = cols[col];
+					key = col.key;
+					for (r = 0; r < rows; r++) {
+						v0 = ds0[r];
+						if (!(v = ds[r])) {
+							v = ds[r] = {};
+						}
+						v[key] = this._renderCell(v0[key], col);
+					}
+				}
+			}
+			return ds;
+		},
+*/
+var _once, _bugE;
+function _bug4(v) {
+	if (!_bugE) {
+		_bugE = document.createElement('DIV');
+		document.body.insertBefore(_bugE, document.body.firstChild);
+		var s = _bugE.style;
+		s.position = 'absolute';
+		s.background = 'yellow';
+		s.zIndex = 10000;
+		s.left = s.top = '0px';
+		s.border = '1px dotted red';
+		s.fontSize = '12px';
+		s.fontFamily = 'courier';
+		s.left = '500px';
+		s.top = '0px';
+	}
+	_bugE.innerHTML += v + '<br />';
+}
+	</script>
+</head>
+<body>
+<input type="button" id="findInvalid" value="findInvalid" />
+<select id="editMode">
+	<option selected="selected">row</option>
+	<option>cell</option>
+	<option>none</option>
+</select><label for="editMode">editMode</label>
+<br />
+<select id="startEditTriggers">
+	<option selected="selected">click</option>
+	<option>dblclick</option>
+	<option>F2</option>
+	<option>Enter</option>
+	<option>F2,enter</option>
+	<option>dblclick,enter</option>
+	<option>click,F2</option>
+	<option>none</option>
+</select><label for="startEditTriggers">startEditTriggers</label>
+<br />
+<select id="localeChange">
+	<option selected="selected">defaults</option>
+	<option>custom1</option>
+	<option>custom2</option>
+</select><label for="localeChange">localeChange</label>
+<br />
+<input type="checkbox" id="enableAddRow" checked="checked" /><label for="enableAddRow">enableAddRow</label>
+<br />
+<input id="startEdit" type="button" value="starEdit" />
+<table id="grid2"></table>
+<br />
+<table id="grid3"></table>
+<br />
+<table id="grid1"></table>
+<input type="checkbox" id="checkShow" style="background:yellow;position:absolute;left:400px;top:10px;" /><span style="position:absolute;left:420px;top:10px;">show events</span>
+<div id="showEvts" style="background:yellow;position:absolute;left:400px;top:30px;"></div>
+</body>
+</html>
+

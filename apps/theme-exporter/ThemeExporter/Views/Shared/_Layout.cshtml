@@ -1,0 +1,89 @@
+@using Infragistics.ThemeExporter.Application
+@inject Infragistics.IgniteUI.IgChrome.IgChromeService IgChrome
+@inject SiteSettings Settings
+@{
+    // The Infragistics header and footer (ig-chrome), shared with the samples browser and the script combiner. The
+    // page's scripts and styles (jQuery, jQuery UI, prettify, the site's styles) come from the samples browser of the
+    // same language, as for the MVC 5 app: ThemeExporter:SamplesBrowserRoot. "~/…" is this app (local runs).
+    var chrome = IgChrome.For(Context);
+    var site = Settings.Current;
+    string samplesBrowser = site.SamplesBrowserRoot ?? "";
+    if (samplesBrowser.StartsWith("~/", StringComparison.Ordinal))
+    {
+        samplesBrowser = Url.Content(samplesBrowser);
+    }
+    samplesBrowser = samplesBrowser.TrimEnd('/');
+    string title = ViewData["Title"] as string;
+}
+<!DOCTYPE html>
+<html class="no-js" lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta charset="utf-8">
+    <title>@(string.IsNullOrEmpty(title) ? Strings.PageSEOTitle : title)</title>
+    <meta name="description" content="@Strings.PageSEODescription" />
+    <meta name="keywords" content="@Strings.PageSEOKeywords" />
+    @if (!string.IsNullOrEmpty(site.CanonicalUrl))
+    {
+        <link rel="canonical" href="@site.CanonicalUrl" />
+    }
+    @if (chrome != null)
+    {
+        <meta name="ig-chrome" content="@chrome.Contract build=@chrome.Build" />
+        @Html.Raw(chrome.Head)
+    }
+    <link href="@samplesBrowser/css/all.css" rel="stylesheet" />
+    <script src="@samplesBrowser/js/all.js"></script>
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/ThemeExporter.css")" rel="stylesheet" asp-append-version="true" />
+    <link href="@Url.Content("~/igniteui/css/structure/infragistics.css")" rel="stylesheet" />
+    <script src="@Url.Content("~/Scripts/bootstrap.min.js")"></script>
+    @await Html.PartialAsync("_Analytics")
+    <script src="https://use.typekit.net/hgp6gkf.js"></script>
+    <script>try { Typekit.load({ async: true }); } catch (e) { }</script>
+</head>
+<body class="sticky-header">
+    @if (chrome != null)
+    {
+        <div class="ig-chrome-header">
+            @Html.Raw(chrome.Header)
+        </div>
+    }
+    <div id="wrapperDiv">
+        <div id="sampleBrowserContainer" class="sbContainer igw-wrapper clearfix">
+            @* The product bar under the Infragistics header, as on the samples browser. *@
+            <div class="igw-main-header">
+                <section class="igw-main-nav igw-wrapper">
+                    <div class="igw-main-navbar clearfix">
+                        <h3 class="special-for-controls">
+                            <a class="headerIcon_click" href="@site.NavigationAssetsPath/products/ignite-ui">@Strings.SiteName</a>
+                            <span>| @Strings.ProductBarTitle</span>
+                        </h3>
+                        <nav class="igw-nav-wrapper">
+                            <ul class="igw-header-nav">
+                                <li><a href="@site.SamplesUrl">@Strings.Samples</a></li>
+                                <li><a href="@site.ScriptCombinerUrl">@Strings.CustomBuild</a></li>
+                                <li><a href="@site.HelpDocUrl">@Strings.HelpTopics</a></li>
+                                <li><a href="@site.MainApiUrl">@Strings.ApiReference</a></li>
+                                <li><a class="igw-mobile-hidden igw-header-btn igw-btn" href="@site.NavigationAssetsPath/products/ignite-ui/download"><span>@Strings.DownloadTrial</span></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </section>
+            </div>
+            <div id="mainContainer" class="igw-mainContainer sb-layout">
+                <div class="sample-page main-content">
+                    <div class="page theme-exporter" id="themeExporterApp" data-app-root="@Url.Content("~/")">
+                        @RenderBody()
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (chrome != null)
+        {
+            @Html.Raw(chrome.Footer)
+        }
+    </div>
+    <script src="@Url.Content("~/Scripts/ThemeExporter.js")" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	<title>Ignite UI for jQuery Layout Manager - border layout - initialize from JavaScript </title>
+	<link type="text/css" href="/ig/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="/ig/css/structure/infragistics.css" rel="stylesheet" />
+	<script type="text/javascript" src="/lib/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/lib/jquery-ui/jquery-ui.js"></script>
+	<script src="/ig/js/infragistics.core.js"></script>
+	<script src="/ig/js/infragistics.lob.js"></script>
+	<style type="text/css">
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			// attach to events so that we can add the items content
+			$('#layout').on("iglayoutmanageritemrendered", function (event, args) {
+				if (args.region === "left") {
+					args.element.text("left text");
+					args.element.css("background-color", "lightgray");
+				} else if (args.region === "right") {
+					args.element.text("right text");
+					args.element.css("background-color", "#FFA72D");
+				} else if (args.region === "center") {
+					args.element.text("center text");
+				} else if (args.region === "header") {
+					args.element.text("HEADER - some text here");
+					args.element.css("background-color", "#2CBDF9");
+				} else if (args.region === "footer") {
+					args.element.text("FOOTER - some text here");
+					args.element.css("background-color", "#2CBDF9");
+				}
+			});
+			$('#layout').igLayoutManager({
+				layoutMode: "border",
+				borderLayout: {
+					leftWidth: "10%",
+					rightWidth:"20%"
+				}
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="layout" style="width:100%; height: 600px;">
+	</div>
+</body>
+</html>

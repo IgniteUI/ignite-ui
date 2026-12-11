@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Sample>
+  <LocalizedContent Language="en">
+    <Title>Chart Types</Title>
+    <Description>This is a basic example showing the types of chart which can be created with the category chart.</Description>
+<ShortDescription>This is a basic example showing the types of chart which can be created with the category chart.</ShortDescription>
+  </LocalizedContent>
+  <LocalizedContent Language="ja">
+    <Title>チャート タイプ</Title>
+    <Description>このサンプルは、カテゴリ チャートで作成できるチャート タイプを紹介します。</Description>
+<ShortDescription>このサンプルは、カテゴリ チャートで作成できるチャート タイプを紹介します。</ShortDescription>
+  </LocalizedContent>
+  <ServerRuntime>File</ServerRuntime>
+  <Status>New</Status>
+</Sample>
+
