@@ -298,3 +298,9 @@ control's folder, or one test file of a large folder.
   lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
   (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
   the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
+  Playwright's headless Chromium does not have, so the product takes the code paths it has for other
+  browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
+  so the old tests' waits after focusing an editor are not needed (`focusSettled` in
+  `spec/editors/editors.js` still waits if the product would use the timer). Chrome-only branches get
+  no coverage.
