@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igColorPicker: `destroy` removes the colours it rendered and its class from the element. Until now they stayed,
+  and a click on a colour of the destroyed picker still selected it and fired `colorSelected`.
+  ([#2343](https://github.com/IgniteUI/ignite-ui/issues/2343))
 - igSplitButton: destroying a split button while its list is open, or right after its arrow lost the focus, no
   longer throws `Cannot read properties of undefined (reading 'hide')` 150 ms later and no longer fires
   `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
