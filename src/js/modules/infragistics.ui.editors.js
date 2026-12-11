@@ -4731,6 +4731,14 @@
 			switch (option) {
 			case "scientificFormat":
 
+				// #2387: an unknown format is refused, and the previous one is kept
+				try {
+					this._getScientificFormat();
+				} catch (e) {
+					this.options[ option ] = prevValue;
+					throw e;
+				}
+
 				// M.S. 3/16/2017 Issue 745 - When we set scientificFormat runtime, we cannot write 'e' or 'E' in edit mode.
 				if (this._getScientificFormat() || value === null) {
 					if (prevValue) {
@@ -4808,6 +4816,7 @@
 
 				// A.M. April 12, 2017 #852 Don't allow groupSeparator and groupSeparator to use the same symbol
 				if (this.options[ option ] === this._getOptionOrRegionalValue("groupSeparator")) {
+					this.options[ option ] = prevValue;
 					throw new Error(this._getLocaleValue("decimalSeparatorEqualsGroupSeparatorErrorMsg"));
 				}
 				break;
@@ -4820,6 +4829,7 @@
 
 				// A.M. April 12, 2017 #852 Don't allow groupSeparator and groupSeparator to use the same symbol
 				if (this.options[ option ] === this._getOptionOrRegionalValue("decimalSeparator")) {
+					this.options[ option ] = prevValue;
 					throw new Error(this._getLocaleValue("decimalSeparatorEqualsGroupSeparatorErrorMsg"));
 				}
 				break;
@@ -5018,7 +5028,7 @@
 				}
 					break;
 				case "int": {
-					var intMinValue = -2147483647, intMaxValue = 2147483647;
+					var intMinValue = -2147483648, intMaxValue = 2147483647;
 					this._setMinMaxValues(intMinValue, intMaxValue);
 				}
 					break;
@@ -5038,12 +5048,12 @@
 				}
 					break;
 				case "sbyte": {
-					var sbyteMinValue = -127, sbyteMaxValue = 127;
+					var sbyteMinValue = -128, sbyteMaxValue = 127;
 					this._setMinMaxValues(sbyteMinValue, sbyteMaxValue);
 				}
 					break;
 				case "byte": {
-					var byteMinValue = 0, byteMaxValue = 256;
+					var byteMinValue = 0, byteMaxValue = 255;
 					this._setMinMaxValues(byteMinValue, byteMaxValue);
 				}
 					break;
@@ -11921,6 +11931,25 @@
 				}
 			});
 		},
+		_setReadOnly: function (activate) {
+			var self = this;
+			this._super(activate);
+
+			// #2364: a click on the value input, which a <label> of it passes on, toggles it in the
+			// browser, and the container's click handler that puts it back is not bound while read-only.
+			// Cancel the click: the browser undoes the toggle and fires no change event. Put the state
+			// back as well, for jQuery 3.4+, which runs the handlers of .trigger("click") with a copy of
+			// the browser's click.
+			this._valueInput.off("click.readonly");
+			if (activate) {
+				this._valueInput.on("click.readonly", function (event) {
+					self._valueInput[ 0 ].checked = self._inputValue !== undefined ?
+						self.options.checked :
+						true;
+					event.preventDefault();
+				});
+			}
+		},
 		_triggerValueChanging: function (event, newState, newValue) {
 			var args = {
 				owner: this,
@@ -12028,6 +12057,8 @@
 			if (this.element.is("div")) {
 				this.element.empty();
 			} else if (this.element.is("input") && this._editorInput) {
+				// The element is the value input: take off the handler of _setReadOnly (#2364)
+				this._valueInput.off("click.readonly");
 				this._editorInput.remove();
 				this.element.unwrap();
 			} else if (this.element.is("span") && this._valueInput) {

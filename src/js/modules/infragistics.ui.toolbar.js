@@ -54,8 +54,9 @@
                 }
             }
         },
-        _updatedProperties: [  ],
         init: function (item) {
+            // Each item keeps its own list: one on the prototype was shared by all items (#2340)
+            this._updatedProperties = [  ];
             this.settings = $.extend(true, {}, this.settings, item);
             this.name = item.name;
             this.type = item.type;
@@ -1088,15 +1089,18 @@
             // D.A. 3 Sep. 2013 Bug#150671 Custom combo handler is not called when clicked on the list item.
             // Bound to igcomboselectionchanged event instead of click, because
             // click was not fired when cliking on the list item's text node.
+            // :data matches the same elements as :ui-igCombo, but exists also when igCombo is not loaded:
+            // jQuery 3 and later check the selector here and threw for :ui-igCombo (#2338)
             this.element
-                .on("igcomboselectionchanged", ":ui-igCombo", this._onComboListItemClick.bind(this))
-                .on("igcombodropdownclosed", ":ui-igCombo", this._onComboDropDownClose.bind(this));
+                .on("igcomboselectionchanged", ":data('ui-igCombo')", this._onComboListItemClick.bind(this))
+                .on("igcombodropdownclosed", ":data('ui-igCombo')", this._onComboDropDownClose.bind(this));
 
             this.collapseBtn
                 .on("igtoolbarbuttonclick", this._onCollapse.bind(this));
 
             // D.U. 30.04.2014 Implementing resizing functionality on window resize
-            $(window).on("resize", this._onResize.bind(this));
+            // Bound through _on, so that destroy unbinds it (#2339)
+            this._on(true, this.window, { resize: "_onResize" });
         },
         _onToolbarItemInteraction: function (e, ui) {
             var selectedItemValue,
