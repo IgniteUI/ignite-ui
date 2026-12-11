@@ -83,12 +83,12 @@ describe('igNumericEditor separators', () => {
         expect(() => editor.option(option, '/')).toThrow(MESSAGES.sameSeparators);
     });
 
-    // Known bug NUMERIC-REFUSED-OPTION-KEPT, #2387 (tests/README.md): the separator it refuses stays set, and
-    // it then reads its decimal separator as a group separator (1.01 becomes 101).
+    // #2387: until it was fixed, the separator it refused stayed set, and it then read its decimal
+    // separator as a group separator (1.01 became 101).
     it.each([
         ['decimal', { decimalSeparator: ',', groupSeparator: '/' }, 'decimalSeparator', ','],
         ['group', { decimalSeparator: '/', groupSeparator: ',' }, 'groupSeparator', ','],
-    ])('keeps its %s separator when it refuses one equal to the other, and its value (NUMERIC-REFUSED-OPTION-KEPT)', async (_, options, option, kept) => {
+    ])('keeps its %s separator when it refuses one equal to the other, and its value', async (_, options, option, kept) => {
         const editor = createEditor('igNumericEditor', { ...options, value: 1.01 });
         expect(() => editor.option(option, '/')).toThrow(MESSAGES.sameSeparators);
 
@@ -96,5 +96,36 @@ describe('igNumericEditor separators', () => {
         await editor.focus();
         await editor.blur();
         expect(editor.value()).toBe(1.01);
+    });
+
+    // #2387: null stands for the regional group separator, which is refused when it is the decimal
+    // separator; the editor keeps its own.
+    it('keeps its group separator when it refuses null for a regional one equal to the decimal separator', async () => {
+        const editor = createEditor('igNumericEditor', { decimalSeparator: ',', groupSeparator: ' ', value: 1234.5 });
+        expect(() => editor.option('groupSeparator', null)).toThrow(MESSAGES.sameSeparators);
+
+        expect(editor.option('groupSeparator')).toBe(' ');
+        expect(editor.text()).toBe('1 234,5');
+        await editor.focus();
+        expect(editor.text()).toBe('1234,5');
+        await editor.blur();
+        expect(editor.value()).toBe(1234.5);
+        expect(editor.text()).toBe('1 234,5');
+    });
+
+    // #2387: igCurrencyEditor and igPercentEditor refuse the separators through igNumericEditor.
+    it.each([
+        ['igCurrencyEditor', 1.01, '$1,01'],
+        ['igPercentEditor', 0.0101, '1,01%'],
+    ])('%s keeps its decimal separator when it refuses one equal to the group separator, and its value', async (widget, value, text) => {
+        const editor = createEditor(widget, { decimalSeparator: ',', groupSeparator: '/', value });
+        expect(() => editor.option('decimalSeparator', '/')).toThrow(MESSAGES.sameSeparators);
+
+        expect(editor.option('decimalSeparator')).toBe(',');
+        await editor.focus();
+        expect(editor.text()).toBe('1,01');
+        await editor.blur();
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(text);
     });
 });
