@@ -43,6 +43,10 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
+  fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
+  (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
+  ([#2341](https://github.com/IgniteUI/ignite-ui/issues/2341))
 - igPopover, igNotifier: `destroy` removes the handler the popover had bound to the window's `resize` event. It
   used to stay, so every destroyed popover and notifier stayed in memory and was repositioned on each resize.
   ([#2308](https://github.com/IgniteUI/ignite-ui/issues/2308))
