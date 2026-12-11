@@ -46,9 +46,6 @@ describe('igSplitButton with the mouse', () => {
         for (const { ui } of fired) {
             expect(ui.owner).toBe(instance);
         }
-
-        // Closed before the cleanup destroys it: destroyed open, it throws later (SPLITBUTTON-DESTROY-TIMER).
-        $button.igSplitButton('collapse');
     });
 
     it('closes the list when the arrow is clicked again, firing collapsing before and collapsed after', async () => {

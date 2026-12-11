@@ -68,7 +68,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `SPLITBUTTON-DESTROY-TIMER` | igSplitButton, and igColorPickerSplitButton with it: `destroy` leaves the 150 ms timer that closes the list after the arrow loses the focus, and destroying an open split button starts it; it then runs on the destroyed widget and throws a `TypeError` (a memory leak) | `splitbutton/destroy.spec.js` › *igSplitButton destroy* › *does not go on to close the list when it is destroyed while the list is open*, *… right after the focus left the arrow* | all | #2337 |
 | `COLORPICKER-DESTROY-LEAK` | igColorPicker: `destroy` leaves the colour table, its `click` handler and the `ui-igColorPicker` class; the handler keeps the destroyed widget in memory, and a click on a swatch still selects it and fires `colorSelected` (a memory leak) | `colorpicker/destroy.spec.js` › *igColorPicker destroy* › *removes its table, with its handlers, and its class* | all | #2343 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example

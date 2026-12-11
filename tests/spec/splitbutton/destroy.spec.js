@@ -7,7 +7,7 @@ const $ = await loadIgnite({ modules: ['igSplitButton'] });
 
 /**
  * An open split button and a count of the `collapsing` events it fires. The handler cancels the
- * collapse: a collapse that runs after destroy throws a TypeError (SPLITBUTTON-DESTROY-TIMER).
+ * collapse, so that a collapse that runs after destroy fails the test instead of throwing.
  */
 async function openSplitButton() {
     const collapsing = { count: 0 };
@@ -35,9 +35,10 @@ describe('igSplitButton destroy', () => {
         expect($button.igSplitButton('instance')).toBeUndefined();
     });
 
-    // Known bug SPLITBUTTON-DESTROY-TIMER, #2337 (tests/README.md): when the focus leaves the arrow of
-    // an open list, a 150 ms timer starts that closes the list, and destroy leaves it running. Destroy
-    // itself takes the focus from the arrow, so destroying an open split button starts the timer too.
+    // #2337: when the focus leaves the arrow of an open list, a 150 ms timer starts that closes the
+    // list. Until it was fixed, destroy left that timer running, and destroying an open split button
+    // started it too, since destroy takes the focus from the arrow. The timer then collapsed the
+    // destroyed widget, which threw a TypeError.
     it('does not go on to close the list when it is destroyed while the list is open', async () => {
         const { $button, collapsing } = await openSplitButton();
 
@@ -47,7 +48,7 @@ describe('igSplitButton destroy', () => {
         expect(collapsing.count).toBe(0);
     });
 
-    // Known bug SPLITBUTTON-DESTROY-TIMER, #2337 (tests/README.md): see above.
+    // #2337: see above.
     it('does not go on to close the list when it is destroyed right after the focus left the arrow', async () => {
         const { $button, collapsing } = await openSplitButton();
         const $field = $('<input type="text">').appendTo(fixture());
