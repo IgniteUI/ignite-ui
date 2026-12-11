@@ -73,6 +73,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igToolbar: `destroy` removes the toolbar's `resize` handler from `window`. The handler stayed, so every
   destroyed toolbar, also the toolbars of a destroyed igHtmlEditor, stayed in memory and kept handling window
   resizes. ([#2339](https://github.com/IgniteUI/ignite-ui/issues/2339))
+- igDialog: setting `mainElement` or `imageClass` after the dialog is created throws the error that says the
+  option cannot change at runtime again. Since 17.2 it threw `TypeError: this._getLoacleValue is not a function`.
+  ([#2322](https://github.com/IgniteUI/ignite-ui/issues/2322))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
