@@ -70,6 +70,7 @@ The tests that are red for a known product bug:
 |---|---|---|---|---|
 | `EDITOR-DIV-HANDLER-LEAK` | igEditors: `destroy` of an editor created on a `<div>` leaves its `mousemove` handler on the div, which keeps the destroyed editor in memory and firing its `mousemove` event (a memory leak) | `editors/base-editor/destroy.spec.js` › *leaves no handlers on the div it was created on* | all | #2321 |
 | `POPOVER-RESIZE-LEAK` | igPopover, and igNotifier with it: `destroy` leaves the `resize` handler on `window`, which keeps every destroyed popover and notifier in memory (a memory leak) | `notifier/destroy.spec.js` › *removes its window resize handler* | all | #2308 |
+| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
