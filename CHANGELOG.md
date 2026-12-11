@@ -225,6 +225,10 @@ adds an entry under "Unreleased" in the same pull request.
   breaks the other splitters of the page. The destroyed splitter stayed in memory, and resizing another splitter
   then threw `Cannot read properties of undefined (reading '_panelsLayout')`.
   ([#2372](https://github.com/IgniteUI/ignite-ui/issues/2372))
+- igCheckboxEditor: a click on the `<label>` of a read-only checkbox no longer changes what its form submits. The
+  checkbox kept its state, but its hidden input was toggled, so the form sent a value the checkbox did not show, or
+  left out the one it showed. A script that clicked the input did the same.
+  ([#2364](https://github.com/IgniteUI/ignite-ui/issues/2364))
 
 ### Security
 
