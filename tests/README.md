@@ -68,6 +68,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `LOCAL-ISO-OFFSET` | `$.ig.toLocalISOString` writes the offset from UTC one hour off in time zones whose offset is negative and not a whole number of hours (Newfoundland, -03:30), so igDataSource's `saveChanges` (without `enableUTCDates`) and the date editors' form values send dates one hour late there (wrong data) | `datasource/dates/transactions.spec.js` › *sends the dates to the server as local times with the offset from UTC of each date* | all, but only in such a time zone (America/St_Johns); green in UTC, where CI runs | #2341 |
 | `SPLITTER-REGISTRY` | igSplitter: `destroy` finds the splitter in the page's list of splitters by its element's id. A splitter without an id removes the first entry without one, so the list keeps the destroyed element (a leak) and drops a splitter that is still there; with `resizeOtherSplitters` (the default), a resize of another splitter then throws `TypeError: Cannot read properties of undefined (reading '_panelsLayout')` | `splitter/destroy.spec.js` › *igSplitter destroy* › *leaves the page's list of splitters when its element has no id*, *resizes a splitter without an id after another one without an id is destroyed* | all | #2372 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
