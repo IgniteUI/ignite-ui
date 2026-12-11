@@ -309,3 +309,8 @@ control's folder, or one test file of a large folder.
   `click` on checkboxes) on an element that once had such handlers, after every `.off()`. They have
   `namespace: false` in `$._data(element, 'events')`; leave them out before calling anything left
   there a leak (`spec/combo/rendering.spec.js` does).
+- **Pointer positions are measured inside the border.** Playwright takes `position`, `sourcePosition`
+  and `targetPosition` from the top left corner inside the element's border, not from
+  `getBoundingClientRect()`. A drag by an exact number of pixels from an element with a border (the
+  igDialog header has 1px) lands off by the border's width unless the drop point adds `clientLeft` and
+  `clientTop` (see `dragBy` in `spec/dialog/dialog.js`).
