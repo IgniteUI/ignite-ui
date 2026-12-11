@@ -69,7 +69,6 @@ The tests that are red for a known product bug:
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
-| `VALIDATOR-GROUP-DESTROY` | igValidator: `destroy` of a validator on a checkbox or a radio that shares its name with others cleans only that element, so the other checkboxes or radios of the group keep the validator's handlers, its field data and its class; they hold the destroyed validator (a leak), and a blur on one of them throws a TypeError | `validator/create-destroy.spec.js` › *igValidator destroy* › *clears every checkbox of its group*, *clears every radio of its group* | all | #2421 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
