@@ -64,10 +64,12 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `DATASOURCE-SCHEMA-OPTIONS` | igDataSource: a schema given as options cannot be applied to a table given by its id or as HTML text, or to a function: `dataBind` throws `unknown data source type: htmlTableId` (`htmlTableString`, `function`), and so does an igGrid with columns bound to such a source when it is created | `datasource/schemas/binding.spec.js` › *$.ig.DataSource with a schema given as options* › *reads a table given as the id of an element, typed*, *reads a table given as HTML text, typed*, *reads the records a function returns, typed* | all | #2353 |
+| `DATASOURCE-XML-ERROR-MESSAGE` | igDataSource: the error of an XML schema that cannot read its data has only the cause, without the message that says the XML could not be read (a regression since 17.2) | `datasource/schemas/errors.spec.js` › *$.ig.DataSchema errors* › *throws when it cannot read the XML: …* (both cases) | all | #2354 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
