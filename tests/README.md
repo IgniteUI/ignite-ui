@@ -64,10 +64,11 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
-No test is red for a known product bug at the moment. When one is, list it here:
+The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `SPLITTER-REGISTRY` | igSplitter: `destroy` finds the splitter in the page's list of splitters by its element's id. A splitter without an id removes the first entry without one, so the list keeps the destroyed element (a leak) and drops a splitter that is still there; with `resizeOtherSplitters` (the default), a resize of another splitter then throws `TypeError: Cannot read properties of undefined (reading '_panelsLayout')` | `splitter/destroy.spec.js` › *igSplitter destroy* › *leaves the page's list of splitters when its element has no id*, *resizes a splitter without an id after another one without an id is destroyed* | all | #2372 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
