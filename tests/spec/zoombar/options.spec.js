@@ -80,8 +80,6 @@ describe.skipIf(chartBlockedByXplatformDefect())('igZoombar options', () => {
         expectWindow(zoomWindow($zoombar), { left: 35, width: 30 });
     });
 
-    // Known bug ZOOMBAR-BUTTONS, #2304 (tests/README.md): on jQuery UI 1.14 (the jQuery 3 and 4
-    // lines) the scroll buttons have no icon, and the click handler needs it to tell left from right.
     it('shows an arrow on each scroll button', async () => {
         const $chart = await areaChart();
         const $zoombar = createZoombar({ target: $chart });
@@ -90,7 +88,6 @@ describe.skipIf(chartBlockedByXplatformDefect())('igZoombar options', () => {
         expect(rightButton($zoombar).find('.ui-icon.ui-icon-triangle-1-e')).toHaveLength(1);
     });
 
-    // Known bug ZOOMBAR-BUTTONS, #2304 (tests/README.md).
     it('moves the window by zoomWindowMoveDistance when its buttons are clicked', async () => {
         const $chart = await areaChart();
         const $zoombar = createZoombar({ target: $chart, zoomWindowMoveDistance: 20, defaultZoomWindow: { left: 40, width: 20 }, windowPanDuration: 0 });
@@ -105,7 +102,6 @@ describe.skipIf(chartBlockedByXplatformDefect())('igZoombar options', () => {
         expectWindow(chartWindow($chart), { left: 20, width: 20 });
     });
 
-    // Known bug ZOOMBAR-BUTTONS, #2304 (tests/README.md).
     it('moves the window by 10% per click by default, and not beyond the end', async () => {
         const $chart = await areaChart();
         const $zoombar = createZoombar({ target: $chart, defaultZoomWindow: { left: 60, width: 30 }, windowPanDuration: 0 });
