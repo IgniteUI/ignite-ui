@@ -256,6 +256,13 @@ adds an entry under "Unreleased" in the same pull request.
   places, so it showed the value 1234.5 as ¥1,234.50 and kept it, where the Japanese settings give ¥1,235. A setting
   of 0 in regional settings given as an object now counts for igNumericEditor and igPercentEditor as well.
   ([#2401](https://github.com/IgniteUI/ignite-ui/issues/2401))
+- igPercentEditor: an editor with `allowNullValue` whose value is null no longer throws
+  `TypeError: Cannot read properties of null (reading 'toString')` when it sets the state of its spin buttons. It
+  could not be created with spin buttons and no value, and in igGrid, editing a percent column with spin buttons
+  threw as editing started and showed no editor, whatever the record's value. Setting `spinWrapAround`, `minValue`,
+  `maxValue`, `minDecimals` or `maxDecimals` at runtime, or leaving the field empty with `isLimitedToListValues`,
+  threw too while the value was null. The value stays null and both spin buttons are enabled, as in igNumericEditor.
+  ([#2465](https://github.com/IgniteUI/ignite-ui/issues/2465))
 - igNumericEditor, igCurrencyEditor, igPercentEditor: the decimal places that come from the regional settings follow
   them when the `regional` option, or the page's regional settings, change at runtime, and the value is rounded to
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
