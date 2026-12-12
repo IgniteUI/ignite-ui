@@ -13,10 +13,14 @@ is left. Concretely:
 - The product builds at the root: the controls are in `src`, the build scripts in `build` and the tests in
   `tests`. `npm ci && npm run build` builds it, `npm run lint` lints it with ESLint, and `npm test` runs its
   tests, Vitest specs in headless Chromium. `npm ci` needs the private feed (see *Private feed*).
+- The open-source npm package, `ignite-ui`, builds with `npm run build:open-source`
+  (`build/open-source-package.mjs`) into `dist/ignite-ui`. The build uses no private package. No workflow
+  builds or publishes the package yet (#2315).
 - The old tooling of the open-source controls is still in the tree and no longer installs: `Gruntfile.js`,
   `karma.conf.js`, `bower.json`, `.travis.yml`, `.jshintrc`, `build/config`, `build/Reporter*.js` and the QUnit
   tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes
-  when nothing needs it. Do not extend any of it.
+  when nothing needs it. Do not extend any of it. Two of its files are still read, as the manifests of the
+  `ignite-ui` package: `bower.json` and `build/packages/package.json`. Keep them until they have moved.
 - `samples/host` and its workflow still expect the layout of the private repository and do not build yet.
 - `apps/samples-browser`, `apps/script-combiner` and `apps/theme-exporter` are ASP.NET Core apps on .NET 10 (see
   their READMEs), sharing the ig-chrome library in `apps/shared`. The script combiner fetches the product versions
@@ -69,7 +73,9 @@ in the same pull request. The root `README.md` is the public face of the product
 2. **Keep the license boundary.** `LICENSE` puts the open-source controls under Apache-2.0 and everything
    else under the commercial license. `build/open-source.mjs` lists the open-source files of `src`; a file
    is open source only when that list names it. Do not add to the list, and do not move code from a
-   commercial module into an open-source one, unless the issue says so.
+   commercial module into an open-source one, unless the issue says so. The `ignite-ui` package is built
+   from that list alone, and its build fails when any other file of `src` would get into it. Do not
+   loosen those checks.
 3. **Do not break consumers.** The shipped bundles are used directly through script tags. Do not rename
    or move files in the distribution, change public widget APIs, options or events, or change global
    names, unless the issue explicitly says so.
@@ -108,7 +114,20 @@ in the same pull request. The root `README.md` is the public face of the product
   package generates incorrectly; do not add files to it to get a build through.
 - **Output shape.** `dist/` is generated, never committed: `dist/RELEASE` and `dist/TRIAL`, each with
   `en` and `ja`, plus `dist/RELEASE/debug` with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
-  release builds exclude them.
+  release builds exclude them. `dist/ignite-ui` is the open-source package. Each build removes and writes
+  only its own folders, so neither undoes the other, and the pack scripts' output stays too.
+- **Open-source package.** `build/open-source-package.mjs` builds `ignite-ui` from the scripts and the
+  `css` folder among the files `build/open-source.mjs` lists, the manifests `build/packages/package.json`
+  and `bower.json`, and the root `LICENSE` and `README.md`. It shares its steps with the product build
+  through `build/steps.mjs`; it must not import `build/build.mjs`, which runs the product build and
+  needs the private package. The package must not change for its users. Its combined files
+  (`infragistics.core-lite.js`, `infragistics.lob-lite.js`, a text file per language) and its minifier
+  settings (`SCRIPT_OPTIONS`, `STYLE_OPTIONS`: no license comments, non-ASCII characters kept, no
+  declarations for old Internet Explorer) are those of the published package, not the product build's. To check a
+  change, build the sources of a released version and compare with the published package
+  (`npm pack ignite-ui@<version>`): the file lists and the bytes must match, apart from the few places
+  where a newer minifier writes the same code differently. The packages up to 25.1.3 have `0.0.1` in
+  their scripts and `bower.json`; compare with a build made with `--version 0.0.1`.
 - **Version stamping.** Source files carry `<build_number>` and `<year>` placeholders that the build
   replaces. Keep the placeholders in source. The version in the root `package.json` is a
   placeholder too (`0.0.1`); release builds pass the real one with `--version`.

@@ -450,7 +450,7 @@ function removeStrictStatements(src) {
  * @param {boolean} skipLineRemove Skip removing lines marked for removal in combined files
  * @returns {string} The processed text
  */
-function replaceAMDWraps(src, filepath, skipLineRemove) {
+export function replaceAMDWraps(src, filepath, skipLineRemove) {
     src = src.replace(/\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{/g, '(function ($1) {');
     src = src.replace(/\}\)\);\s*\/\/\s*REMOVE_FROM_COMBINED_FILE.*/g, '})($);');
     if (!skipLineRemove) {
