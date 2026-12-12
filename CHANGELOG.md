@@ -265,6 +265,13 @@ adds an entry under "Unreleased" in the same pull request.
   places, so it showed the value 1234.5 as ¥1,234.50 and kept it, where the Japanese settings give ¥1,235. A setting
   of 0 in regional settings given as an object now counts for igNumericEditor and igPercentEditor as well.
   ([#2401](https://github.com/IgniteUI/ignite-ui/issues/2401))
+- igPercentEditor: an editor with `allowNullValue` whose value is null no longer throws
+  `TypeError: Cannot read properties of null (reading 'toString')` when it sets the state of its spin buttons. It
+  could not be created with spin buttons and no value, and in igGrid, editing a percent column with spin buttons
+  threw as editing started and showed no editor, whatever the record's value. Setting `spinWrapAround`, `minValue`,
+  `maxValue`, `minDecimals` or `maxDecimals` at runtime, or leaving the field empty with `isLimitedToListValues`,
+  threw too while the value was null. The value stays null and both spin buttons are enabled, as in igNumericEditor.
+  ([#2465](https://github.com/IgniteUI/ignite-ui/issues/2465))
 - igNumericEditor, igCurrencyEditor, igPercentEditor: the decimal places that come from the regional settings follow
   them when the `regional` option, or the page's regional settings, change at runtime, and the value is rounded to
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
@@ -283,6 +290,16 @@ adds an entry under "Unreleased" in the same pull request.
   destroyed validator in memory, and leaving one of them threw `Cannot read properties of undefined (reading
   '_currentText')`. Each `updateField` also added another set of handlers to them, so the field was checked once
   more on each event there. ([#2421](https://github.com/IgniteUI/ignite-ui/issues/2421))
+- igUpload: `destroy` removes every handler the upload had bound to the document. The `mousemove` handler of a
+  browse button stayed until the next mouse move when the upload was destroyed after a file had uploaded or with
+  the pointer on the button, and the `dragenter`, `dragover` and `dragleave` handlers always stayed, which kept
+  every destroyed upload in memory. Changing the `mode` option no longer adds another set of these handlers.
+  ([#2391](https://github.com/IgniteUI/ignite-ui/issues/2391))
+- igUpload: `destroy` of an upload created on a `<div>` removes the `drop` handler the upload had bound on the div. It
+  used to stay and keep the destroyed upload in memory: a file dropped on the div afterwards threw `Cannot read
+  properties of undefined (reading 'files')`, and an upload created again on the same div posted a dropped file
+  twice. Changing the `mode` option no longer binds another such handler, which made the upload add and post a
+  dropped file twice. ([#2458](https://github.com/IgniteUI/ignite-ui/issues/2458))
 
 ### Security
 
