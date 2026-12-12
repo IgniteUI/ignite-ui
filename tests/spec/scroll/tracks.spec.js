@@ -98,12 +98,6 @@ describe('igScroll scrollbar tracks', () => {
     // parked outside the igScroll: after a real press the pointer stays over the track, and when the
     // thumb slides under it the browser sends mouseout and mousemove at times of its own, which end the
     // hold or move the point igScroll compares with, so that the thumb's own check is not what stops it.
-    //
-    // Known bug SCROLL-TRACK-HOLD, #2498 (tests/README.md): since 32b290f69 (17.2) igScroll keeps the
-    // thumbs' lengths (_vDragHeight, _hDragWidth) in percent of their tracks, and _scrollTimeoutY and
-    // _scrollTimeoutX still add them to the thumb's offset in px to tell whether the thumb has reached
-    // the pointer: the check almost never holds, and the content scrolls on past the pointer, here to
-    // the end.
     it.each([
         { axis: 'vertical', track: 'vTrack', way: 'below', options: { scrollHeight: 5000 }, at: { offsetY: 113 } },
         { axis: 'horizontal', track: 'hTrack', way: 'right of', options: { scrollWidth: 5000 }, at: { offsetX: 108 } },
@@ -125,5 +119,26 @@ describe('igScroll scrollbar tracks', () => {
         const pointer = at.offsetY ?? at.offsetX;
         expect(thumbStart, `the thumb, ${Math.round(thumbStart)} to ${Math.round(thumbEnd)}px along the track, starts before the pointer`).toBeLessThan(pointer);
         expect(thumbEnd, `the thumb, ${Math.round(thumbStart)} to ${Math.round(thumbEnd)}px along the track, ends after the pointer`).toBeGreaterThan(pointer);
+    });
+
+    // A thumb is narrower than its track (9px of 15px with the mouse over the scrollbar, 5px without),
+    // so a press can land on the track beside the thumb, level with it: the thumb is at the pointer
+    // already, and there is no page to scroll. With the same 5000px content, the points are 1px from
+    // the track's edge, 10px down the vertical track (its thumb 0–25px) and 30px along the horizontal
+    // one (its thumb 0–62px).
+    it.each([
+        { axis: 'vertical', track: 'vTrack', options: { scrollHeight: 5000 }, at: { x: 1, y: 10 } },
+        { axis: 'horizontal', track: 'hTrack', options: { scrollWidth: 5000 }, at: { x: 30, y: 1 } },
+    ])('does not scroll when the mouse button is held on the $axis track beside the thumb, level with it', async ({ track, options, at }) => {
+        const $scroll = mountScroll(options);
+        const record = recordSteps($scroll);
+
+        await pressAt(pointIn(parts($scroll)[track](), at));
+        // The first page would come at once, the hold timer (_holdTimeoutID) more from 250ms on.
+        await delay(250 + HOLD_STEP * 4);
+        await release();
+
+        expect(record.steps()).toEqual([]);
+        expect(scrolled($scroll)).toEqual({ top: 0, left: 0 });
     });
 });

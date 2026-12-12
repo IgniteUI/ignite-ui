@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `SCROLL-TRACK-HOLD` | Holding the mouse button on the track of an igScroll custom scrollbar beside the thumb scrolls on past the pointer, to the end of the content: since 32b290f69 (17.2) `_vDragHeight` and `_hDragWidth` are the thumbs' lengths in percent of their tracks, and `_scrollTimeoutY`, `_scrollTimeoutX`, `_onMouseDownVTrack` and `_onMouseDownHTrack` still add them to the thumb's offset in px (regression) | `scroll/tracks.spec.js` › *stops scrolling with the thumb under the pointer when the mouse button is held on the $axis track $way the thumb* (both rows) | all | #2498 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
