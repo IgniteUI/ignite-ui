@@ -3,6 +3,7 @@
 //
 // The split bar is 4px wide (or high) with a 1px transparent border on each side, so it takes 6px:
 // a 600px splitter with a 400px first panel leaves 194px for the second.
+import { expect } from 'vitest';
 import { dragAndDrop, fixture, track, uniqueId } from '#harness';
 
 const jq = () => window.jQuery;
@@ -50,6 +51,17 @@ export function panelSizes($splitter) {
 /** The copies of a split bar that a drag shows under the pointer; they are appended to <body>. */
 export function barCopies() {
     return jq()('body > .ui-igsplitter-splitbar-vertical, body > .ui-igsplitter-splitbar-horizontal');
+}
+
+/**
+ * Checks that the split bar spans the splitter: its length across, border included, is `size` (the
+ * splitter's height when vertical, its width when horizontal). It is 2px longer (its border comes on
+ * top of the splitter's size; noticed, not logged), so up to 2px more passes, as the old page allowed.
+ */
+export function expectBarAcross($splitter, size) {
+    const length = isVertical($splitter) ? bar($splitter).outerHeight() : bar($splitter).outerWidth();
+    expect(length, 'the bar is shorter than the splitter').toBeGreaterThanOrEqual(size);
+    expect(length, 'the bar is longer than the splitter').toBeLessThanOrEqual(size + 2);
 }
 
 function isVertical($splitter) {

@@ -27,7 +27,7 @@ describe('igSplitter collapse buttons', () => {
 
         await hover(collapseButton($splitter, 1));
 
-        expect(collapseButton($splitter, 1)[0]).toHaveClass('ui-igsplitter-collapse-button-hover', 'ui-state-hover');
+        expect(collapseButton($splitter, 1)[0]).toHaveClass('ui-igsplitter-collapse-button-hover', 'ui-state-hover', 'ui-state-default');
         expect(bar($splitter)[0]).not.toHaveClass('ui-igsplitter-splitbar-hover');
     });
 
@@ -39,7 +39,7 @@ describe('igSplitter collapse buttons', () => {
         // The first panel takes the room, less the bar.
         expect(panelSizes($splitter)).toEqual([600 - BAR_SIZE, 0]);
         expect(bar($splitter)[0]).toHaveClass('ui-igsplitter-splitbar-collapsed');
-        expect(collapseButton($splitter, 1)[0]).toHaveClass('ui-igsplitter-collapse-button-pressed', 'ui-igsplitter-collapse-button-vertical-right');
+        expect(collapseButton($splitter, 1)[0]).toHaveClass('ui-igsplitter-collapse-button-pressed', 'ui-igsplitter-collapse-button-vertical-right', 'ui-state-default');
         expect(arrow($splitter, 1)[0]).toHaveClass('ui-icon', 'ui-icon-triangle-1-w');
         expect(arrow($splitter, 1)[0]).not.toHaveClass('ui-icon-triangle-1-e');
     });
@@ -53,6 +53,7 @@ describe('igSplitter collapse buttons', () => {
         expect(panelSizes($splitter)).toEqual([400, 600 - 400 - BAR_SIZE]);
         expect(bar($splitter)[0]).not.toHaveClass('ui-igsplitter-splitbar-collapsed');
         expect(collapseButton($splitter, 1)[0]).not.toHaveClass('ui-igsplitter-collapse-button-pressed');
+        expect(collapseButton($splitter, 1)[0]).toHaveClass('ui-state-default');
         expect(arrow($splitter, 1)[0]).toHaveClass('ui-icon', 'ui-icon-triangle-1-e');
         expect(arrow($splitter, 1)[0]).not.toHaveClass('ui-icon-triangle-1-w');
     });
