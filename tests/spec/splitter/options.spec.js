@@ -4,7 +4,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 import { fixture, loadIgnite, recordEvents } from '#harness';
-import { BAR_SIZE, LOREM, bar, createSplitter, firstPanel, secondPanel } from './splitter.js';
+import { BAR_SIZE, LOREM, bar, createSplitter, expectBarAcross, firstPanel, secondPanel } from './splitter.js';
 
 const $ = await loadIgnite({ modules: ['igSplitter'] });
 
@@ -78,6 +78,7 @@ describe('igSplitter sizes in percentages', () => {
         expectNear([firstPanel($splitter).width()], [width * 0.3]);
         expectNear([secondPanel($splitter).width()], [width * 0.7 - BAR_SIZE]);
         expect(bar($splitter).width()).toBe(4);
+        expectBarAcross($splitter, 400);
         for (const $part of [firstPanel($splitter), secondPanel($splitter)]) {
             expect($part.outerHeight()).toBe(400);
         }
@@ -91,6 +92,8 @@ describe('igSplitter sizes in percentages', () => {
 
         expectNear([firstPanel($splitter).width(), secondPanel($splitter).width()], [width * 0.1, width * 0.9 - BAR_SIZE]);
         expectNear([$splitter.width()], [width]);
+        expect(bar($splitter).width()).toBe(4);
+        expectBarAcross($splitter, 400);
     });
 
     it('sets the size of the second panel in percentages with setSecondPanelSize', () => {
@@ -100,6 +103,8 @@ describe('igSplitter sizes in percentages', () => {
         $splitter.igSplitter('setSecondPanelSize', '20%');
 
         expectNear([firstPanel($splitter).width(), secondPanel($splitter).width()], [width * 0.8, width * 0.2 - BAR_SIZE]);
+        expect(bar($splitter).width()).toBe(4);
+        expectBarAcross($splitter, 400);
     });
 
     it('sets the size of a panel in pixels with setFirstPanelSize', () => {

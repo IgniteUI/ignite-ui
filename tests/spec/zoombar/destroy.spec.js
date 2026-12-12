@@ -36,6 +36,17 @@ describe.skipIf(chartBlockedByXplatformDefect())('igZoombar destroy', () => {
         expectWindow(chartWindow($chart), { left: 20, width: 30 });
     });
 
+    it('is destroyed after its target chart was', async () => {
+        const $chart = await areaChart();
+        const $zoombar = createZoombar({ target: $chart });
+        $chart.igDataChart('destroy');
+
+        $zoombar.igZoombar('destroy');
+
+        expect($zoombar.data('igZoombar')).toBeUndefined();
+        expect($zoombar.children()).toHaveLength(0);
+    });
+
     it('removes what it rendered from its element', async () => {
         const $chart = await areaChart();
         const $zoombar = createZoombar({ target: $chart });

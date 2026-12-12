@@ -2,9 +2,9 @@
 // window, the narrowest window, a zoombar without a copy of the chart (clone: "none"), the provider
 // that connects it to its target, and the options that cannot change once it is created.
 import { describe, expect, it } from 'vitest';
-import { click, loadIgnite } from '#harness';
-import { CHART_MODULES, chartBlockedByXplatformDefect, innerChart } from '../chart/chart.js';
-import { areaChart, chartWindow, clone, createZoombar, expectWindow, leftButton, rightButton, zoomWindow } from './zoombar.js';
+import { click, fixture, loadIgnite } from '#harness';
+import { CHART_MODULES, chartBlockedByXplatformDefect, createChart, innerChart } from '../chart/chart.js';
+import { areaChart, chartWindow, clone, createZoombar, expectWindow, leftButton, records, rightButton, zoomWindow } from './zoombar.js';
 
 const $ = await loadIgnite({ modules: [...CHART_MODULES, 'igZoombar'] });
 
@@ -15,6 +15,47 @@ describe.skipIf(chartBlockedByXplatformDefect())('igZoombar options', () => {
         const $zoombar = createZoombar({ target: $chart });
 
         expect([$zoombar.outerWidth(), $zoombar.outerHeight()]).toEqual([500, 70]);
+    });
+
+    it('finds its target by a selector', async () => {
+        const $chart = await areaChart();
+        $chart.addClass('zoombar-target');
+        const $zoombar = createZoombar({ target: '.zoombar-target' });
+
+        expect($zoombar.outerWidth()).toBe(500);
+        expect(clone($zoombar).data('igDataChart')).toBeDefined();
+        $zoombar.igZoombar('zoom', 10, 50);
+        expectWindow(chartWindow($chart), { left: 10, width: 50 });
+    });
+
+    it('is as wide as a target that has no width option', async () => {
+        const $chart = await createChart({
+            height: '200px',
+            horizontalZoomable: true,
+            dataSource: records(),
+            axes: [{ name: 'xAxis', type: 'categoryX', label: 'Label' }, { name: 'yAxis', type: 'numericY' }],
+            series: [{ name: 'series1', type: 'area', xAxis: 'xAxis', yAxis: 'yAxis', valueMemberPath: 'Value3', showTooltip: false }],
+        });
+        expect($chart.igDataChart('option', 'width')).toBeFalsy();
+
+        const $zoombar = createZoombar({ target: $chart });
+
+        // The chart's own width (igDataChart's default, 500px), not the width of the page.
+        expect($zoombar.outerWidth()).toBe($chart.outerWidth());
+        expect($zoombar.outerWidth()).toBeLessThan($(fixture()).width());
+    });
+
+    it('takes the default size and a clone when it is created again on the same element', async () => {
+        const $chart = await areaChart();
+        const $zoombar = createZoombar({ target: $chart, clone: 'none', width: '600px', height: '300px' });
+        $zoombar.igZoombar('destroy');
+
+        $zoombar.igZoombar({ target: $chart, defaultZoomWindow: { left: 40, width: 20 } });
+
+        expect([$zoombar.outerWidth(), $zoombar.outerHeight()]).toEqual([500, 70]);
+        expect(clone($zoombar).data('igDataChart')).toBeDefined();
+        expectWindow(zoomWindow($zoombar), { left: 40, width: 20 });
+        expectWindow(chartWindow($chart), { left: 40, width: 20 });
     });
 
     it('takes the width and height it is given', async () => {

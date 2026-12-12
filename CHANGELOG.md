@@ -43,6 +43,12 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- Editors' Knockout bindings (igTextEditor, igNumericEditor, igCurrencyEditor, igPercentEditor, igMaskEditor,
+  igDateEditor, igDatePicker, igTimePicker, igCheckboxEditor): an editor that is destroyed, also by jQuery's
+  `remove`, no longer stays in memory through the view model. The binding kept its subscription to the bound
+  observable and its handlers on the element, and changing the observable afterwards, or Knockout removing the
+  element, threw `cannot call methods on igTextEditor prior to initialization`.
+  ([#2466](https://github.com/IgniteUI/ignite-ui/issues/2466))
 - igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
   (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
@@ -76,6 +82,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igDialog: setting `mainElement` or `imageClass` after the dialog is created throws the error that says the
   option cannot change at runtime again. Since 17.2 it threw `TypeError: this._getLoacleValue is not a function`.
   ([#2322](https://github.com/IgniteUI/ignite-ui/issues/2322))
+- igDataSource: when an XML schema cannot read its data, the error says so again ("There was an error parsing
+  the XML data and applying the defined data schema: ", in Japanese with the Japanese resources) before the
+  cause. Since 17.2 the error had only the cause. ([#2354](https://github.com/IgniteUI/ignite-ui/issues/2354))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
@@ -266,6 +275,13 @@ adds an entry under "Unreleased" in the same pull request.
   not zoomed, and the zoombar then ignored the next zoom of the chart. A click anywhere on the page also no longer
   throws `Cannot read properties of undefined (reading 'left')` before the first drag, or puts the window and the
   chart back where the last drag started. ([#2379](https://github.com/IgniteUI/ignite-ui/issues/2379))
+- igCombo: setting `enableClearButton` to `false` at runtime hides the clear button when it is shown. Since 17.2 the
+  button stayed on screen, and a click on it still cleared the selection.
+  ([#2444](https://github.com/IgniteUI/ignite-ui/issues/2444))
+- igCombo: an item whose text is empty, `null` or missing is blank in the drop-down list again. Since 16.2 it showed
+  the text `&nbsp;`. ([#2446](https://github.com/IgniteUI/ignite-ui/issues/2446))
+- igCombo: the placeholder comes back when an item whose text is empty is deselected. Since 17.2 the empty field
+  showed no placeholder from then on. ([#2447](https://github.com/IgniteUI/ignite-ui/issues/2447))
 
 ### Security
 
