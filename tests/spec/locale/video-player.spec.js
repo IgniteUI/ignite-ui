@@ -48,6 +48,16 @@ describe('igVideoPlayer language', () => {
         expect(shownTexts($player)).toEqual(expectedTexts(language));
     });
 
+    // The language the old page created its player in.
+    it('titles its controls and shows its message for a missing video in Bulgarian, and then in Spanish', () => {
+        const $player = createPlayer({ language: 'bg' });
+        expect(shownTexts($player)).toEqual(expectedTexts('bg'));
+
+        $player.igVideoPlayer('option', 'language', 'es');
+
+        expect(shownTexts($player)).toEqual(expectedTexts('es'));
+    });
+
     it('titles the play button of a player that plays by itself with the text for playing, in Japanese and then in Spanish', () => {
         const $player = createPlayer({ language: 'ja', autoplay: true });
         expect(playerParts($player).playButton().attr('title')).toBe(texts('ja', 'VideoPlayer')('playing'));

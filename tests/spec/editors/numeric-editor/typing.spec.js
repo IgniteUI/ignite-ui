@@ -49,13 +49,15 @@ describe('igNumericEditor typing', () => {
     it.each([
         ['', { value: 10, numericMaxDecimals: 5, numericMinDecimals: 4 }, '12', 12, '12.0000'],
         [' rounded to maxDecimals', { value: '123.6548', numericMaxDecimals: 7, dataMode: 'float' }, '12.321654987', 12.321655, '12.321655'],
-    ])('takes the typed number as its value when the focus leaves%s', async (_, options, typed, value, text) => {
+    ])('takes the typed number as its value when the focus leaves%s, and fires valueChanged with it', async (_, options, typed, value, text) => {
         const editor = createEditor('igNumericEditor', options);
+        const events = recordEvents(editor.element, ['ignumericeditorvaluechanged']);
 
         await enterText(editor, typed);
 
         expect(editor.value()).toBe(value);
         expect(editor.text()).toBe(text);
+        expect(events.map((event) => event.ui.newValue)).toEqual([value]);
     });
 
     it('takes digits beyond maxLength, which it ignores', async () => {
@@ -117,6 +119,37 @@ describe('igNumericEditor typing', () => {
 
         expect(editor.text()).toBe('25');
         expect(editor.value()).toBe(25);
+    });
+
+    // An IME wraps the text it inserts in composition events. Real input cannot produce them (the
+    // full-width digits above arrive without), so the test dispatches them around the typed text.
+    it('takes full-width digits as digits when an IME composition ends, before the focus leaves', async () => {
+        const editor = createEditor('igNumericEditor');
+        await editor.focus();
+        const field = editor.field()[0];
+
+        field.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' }));
+        await editor.type('２５');
+        field.dispatchEvent(new CompositionEvent('compositionupdate', { bubbles: true, data: '２５' }));
+        field.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '２５' }));
+
+        // The editor takes the composed text on a timer.
+        await expect.poll(() => editor.text()).toBe('25');
+        expect(editor.focused()).toBe(true);
+        await editor.blur();
+
+        expect(editor.value()).toBe(25);
+    });
+
+    it('fires no keypress for a key it does not take', async () => {
+        const editor = createEditor('igNumericEditor');
+        await editor.focus();
+        const events = recordEvents(editor.element, ['ignumericeditorkeypress']);
+
+        await editor.type('1a.2.');
+
+        expect(editor.text()).toBe('1.2');
+        expect(events.map((event) => event.ui.key)).toEqual([49, 46, 50]);
     });
 });
 

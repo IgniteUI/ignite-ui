@@ -35,6 +35,31 @@ describe('igDialog animations', () => {
         expect($dialog[0]).not.toBeVisible();
     });
 
+    it('fires animationEnded for the close animation when a stateChanged handler removes the dialog on close', async () => {
+        const ended = [];
+        const $dialog = createDialog({
+            modal: true,
+            height: '400px',
+            width: '600px',
+            openAnimation: { effect: 'scale', duration: 200 },
+            closeAnimation: { effect: 'explode', duration: 200 },
+            stateChanged: (event, ui) => {
+                if (ui.action === 'close') {
+                    $dialog.remove();
+                }
+            },
+            animationEnded: (event, ui) => {
+                ended.push(ui.action);
+            },
+        }, { content: '<h1>Hello World!</h1>' });
+        await expect.poll(() => ended).toEqual(['open']);
+
+        $dialog.igDialog('close');
+        expect(document.body.contains($dialog[0])).toBe(false);
+
+        await expect.poll(() => ended).toEqual(['open', 'close']);
+    });
+
     // #1391: a dialog destroyed while it animated stayed a dialog.
     it('is destroyed while its open animation runs and leaves its content as it was', () => {
         const $dialog = createDialog({

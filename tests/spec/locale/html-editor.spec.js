@@ -116,6 +116,21 @@ describe('igHtmlEditor language', () => {
         expect(fonts()).toEqual(fontNames('ja'));
     });
 
+    it('lists the Japanese font names in its font drop-down when it is created in Japanese', () => {
+        const $editor = createHtmlEditor({ language: 'ja' });
+
+        expect(comboParts(htmlEditorParts($editor).dropDown('fontFamily')).itemTexts()).toEqual(fontNames('ja'));
+    });
+
+    // The font sizes are the same in every language loaded here: the check is that the list is there.
+    // The drop-down shows the value of each size ("7.5 pt").
+    it.each(CHANGES)('$way: keeps the font sizes in its font size drop-down', async ({ language, apply }) => {
+        const $editor = await apply(createHtmlEditor);
+
+        expect(comboParts(htmlEditorParts($editor).dropDown('fontSize')).itemTexts())
+            .toEqual($.ig.locale[language].HtmlEditor.fontSizes.map((size) => size.value));
+    });
+
     it('leaves an editor created with the language option in its language, and creates new editors in the global language', () => {
         const $japanese = createHtmlEditor({ language: 'ja' });
 
