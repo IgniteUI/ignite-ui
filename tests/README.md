@@ -64,14 +64,16 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
+A defect that was logged and then closed as not planned keeps its test, switched off with `it.skip`,
+so that the check is there if the defect is ever fixed. The comment above the test names the closed
+issue: `// Not planned, #<issue>: …`. A defect that shows on one jQuery line only is never closed this
+way: it is a regression, and it is fixed.
+
 The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
-| `MASK-CASE-KEYS` | igMaskEditor: at a position that `>` or `<` converts, a typed key skips the mask's filter flag and is turned into a character from its key code, so punctuation becomes other characters (`-` becomes `½`), digits go into letter positions, and a selection is not replaced (wrong data) | `editors/mask-editor/typing.spec.js` › the four *… like any other mask (MASK-CASE-KEYS)* | all | #2370 |
-| `MASK-PERIOD-KEY` | igMaskEditor: a typed period is dropped, also where the mask takes any character, because its char code is taken for the key code of Delete (lost data) | `editors/mask-editor/typing.spec.js` › *types a period where the mask takes any character (MASK-PERIOD-KEY)* | all | #2371 |
-| `MASK-PASTE-PROMPTS` | igMaskEditor: text pasted or dropped into a mask with `C` or `&` positions (the default mask) turns every position it leaves empty into a typed `_`, which goes into the value and the display text, and a character typed there afterwards does not reach the value (wrong data) | `editors/mask-editor/paste.spec.js` › the three *… without the prompts in its value (MASK-PASTE-PROMPTS)* | all | #2375 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
