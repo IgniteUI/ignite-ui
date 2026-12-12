@@ -73,6 +73,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `TILEMANAGER-OPTION-MESSAGE` | igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` at runtime throws an error with an empty message: it reads `errorSettingOption` from its own resources, which do not have it (a regression since 17.2, when it read the splitter's text) | `tilemanager/splitter.spec.js` › *igTileManager splitterOptions after create* › *says why it refuses to change collapsible* | all | #2398 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
