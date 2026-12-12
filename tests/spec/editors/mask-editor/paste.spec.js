@@ -146,6 +146,9 @@ describe('igMaskEditor pasted text in its value, and case conversion', () => {
         // An unknown dataMode is taken as allText.
         [{ inputMask: mask, dataMode: 'nonExisting' }, 'nnAAMMfRuu', 'CNNAAmm?FrUU', 'CNNAAmm?FrUU', 'CNNAAmm?FrUU'],
         [{ inputMask: '>LLL00' }, 'asd15', 'ASD15', 'ASD15', 'ASD15'],
+        // toUpper and toLower, with a mask of letters (no C or &, so not through #2375).
+        [{ inputMask: 'LLLL', toUpper: true }, 'nnAA', 'NNAA', 'NNAA', 'NNAA'],
+        [{ inputMask: 'LLLL', toLower: true }, 'nnAA', 'nnaa', 'nnaa', 'nnaa'],
     ])('with %j, turns pasted %s into %s', async (options, pasted, text, value, display) => {
         const editor = await editorToPasteInto(options, pasted);
 
