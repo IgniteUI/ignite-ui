@@ -23,7 +23,8 @@
 	$.ig.locale.da.TileManager = {
 			renderDataError: "Data blev ikke hentet eller parset.",
 		    setOptionItemsLengthError: "Længden af elementkonfigurationerne svarer ikke til antallet af felter.",
-			setOptionError: "Kørselsændringer er ikke tilladt for denne tilstand."
+			setOptionError: "Kørselsændringer er ikke tilladt for denne tilstand.",
+			errorSettingOption: "Fejlindstillingsmulighed."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.da.TileManager;

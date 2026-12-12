@@ -23,7 +23,8 @@
 	$.ig.locale.nb.TileManager = {
 			renderDataError: "Dataene ble ikke hentet eller analysert.",
 		    setOptionItemsLengthError: "Lengden på elementkonfigurasjonene stemmer ikke overens med antall fliser.",
-			setOptionError: "Kjøretidsendringer er ikke tillatt for dette alternativet."
+			setOptionError: "Kjøretidsendringer er ikke tillatt for dette alternativet.",
+			errorSettingOption: "Feil ved innstilling."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.nb.TileManager;

@@ -23,7 +23,8 @@
 	$.ig.locale['zh-Hans'].TileManager = {
 			renderDataError: "未成功检索或解析数据。",
 		    setOptionItemsLengthError: "项目配置的长度与图块的数量不匹配。",
-			setOptionError: "此选项不允许运行时更改。"
+			setOptionError: "此选项不允许运行时更改。",
+			errorSettingOption: "设置选项时出错。"
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale['zh-Hans'].TileManager;

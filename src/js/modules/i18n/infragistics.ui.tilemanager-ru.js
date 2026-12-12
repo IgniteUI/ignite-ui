@@ -22,7 +22,8 @@
 
 	$.ig.locale.ru.TileManager = {
 		    renderDataError: "Данные получены или проанализированы безуспешно.",
-		    setOptionItemsLengthError: "The length of the items configurations does not match the number of the tiles."
+		    setOptionItemsLengthError: "The length of the items configurations does not match the number of the tiles.",
+		    errorSettingOption: "Ошибочное значение опции."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.ru.TileManager;

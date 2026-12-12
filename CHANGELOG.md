@@ -267,6 +267,10 @@ adds an entry under "Unreleased" in the same pull request.
   is set. With `useSingleRequest`, the event had the ids of the files as its `errorMessage` and the message as its
   `fileId`; it now has the message as `errorMessage` and the ids as `fileId`.
   ([#2397](https://github.com/IgniteUI/ignite-ui/issues/2397))
+- igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` after the tile manager is created throws
+  "Error setting option." again, in the tile manager's language. Since 17.2 the error had an empty message, unless
+  the `locale` option gave it one, which it still does.
+  ([#2398](https://github.com/IgniteUI/ignite-ui/issues/2398))
 
 ### Security
 
