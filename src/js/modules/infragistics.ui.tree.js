@@ -4042,7 +4042,7 @@
 							self._triggerNodeCollapsed(event, nodeObject);
 						}
 					});
-					expander.removeClass(css.collapseIcon).addClass(css.expandIcon).attr("data-exp", false);
+					expander.removeClass(css.collapseIcon).addClass(css.expandIcon).attr("data-exp", "false");
 					nodeObject.data[ nodeObject.binding.expandedKey ] = false;
 				}
 			}

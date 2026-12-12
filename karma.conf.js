@@ -63,8 +63,7 @@ module.exports = function (config) {
       // http://karma-runner.github.io/1.0/config/files.html
       // serve resources
       { pattern: "node_modules/jquery/dist/jquery.min.js", included: true, watched: false },
-      // TODO: because.. jquery-ui package has no bundle
-      { pattern: `http://code.jquery.com/ui/1.13.0/jquery-ui${config.singleRun ? ".min" : ""}.js`, included: true, watched: false },
+      { pattern: `node_modules/jquery-ui/dist/jquery-ui${config.singleRun ? ".min" : ""}.js`, included: true, watched: false },
       { pattern: "node_modules/jquery-mockjax/dist/jquery.mockjax.min.js", included: true, watched: false },
       { pattern: "node_modules/knockout/build/output/knockout-latest.js", included: true, watched: false },
 
@@ -93,12 +92,9 @@ module.exports = function (config) {
       "src/js/modules/i18n/regional/infragistics.ui.regional-bg.js",
       "src/js/modules/i18n/regional/infragistics.ui.regional-es.js",
       "src/js/modules/i18n/regional/infragistics.ui.regional-en.js", // Must be last so EN can stay default
-      "http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js",
       "tests/unit/common/test-util.js",
-      "tests/unit/videoplayer/mockVideo.js",
       "tests/unit/common/simInteractions.js",
       "tests/test-patch.js",
-      "tests/unit/upload/mockServerUpload.js",
 
       { pattern: "tests/unit/loader/empty.*", included: false, served: true, watched: false },
       { pattern: "tests/unit/tree/data/*", included: false, served: true, watched: false },
