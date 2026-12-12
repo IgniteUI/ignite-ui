@@ -82,6 +82,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igDialog: setting `mainElement` or `imageClass` after the dialog is created throws the error that says the
   option cannot change at runtime again. Since 17.2 it threw `TypeError: this._getLoacleValue is not a function`.
   ([#2322](https://github.com/IgniteUI/ignite-ui/issues/2322))
+- igDataSource: when an XML schema cannot read its data, the error says so again ("There was an error parsing
+  the XML data and applying the defined data schema: ", in Japanese with the Japanese resources) before the
+  cause. Since 17.2 the error had only the cause. ([#2354](https://github.com/IgniteUI/ignite-ui/issues/2354))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
