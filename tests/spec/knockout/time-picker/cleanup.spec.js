@@ -28,7 +28,7 @@ describe('igTimePicker Knockout binding cleanup', () => {
         expect(handlersOn(picker[0])).toEqual([]);
     });
 
-    // Known bug KO-TIMEPICKER-DESTROY-LEAK, #2466 (tests/README.md): nothing disposes the binding when
+    // #2466 (fixed): nothing disposes the binding when
     // the picker is destroyed, so its subscription to the observable and its valueChanged handler stay.
     it('leaves no subscription and no handler when the time picker is destroyed', () => {
         const model = { timeValue: ko.observable(today('10:00')) };
@@ -40,7 +40,7 @@ describe('igTimePicker Knockout binding cleanup', () => {
         expect(handlersOn(picker[0])).toEqual([]);
     });
 
-    // Known bug KO-TIMEPICKER-DESTROY-LEAK, #2466 (tests/README.md): the binding outlives the destroyed
+    // #2466 (fixed): the binding outlives the destroyed
     // picker and calls a method of it when the observable changes, which throws.
     it('does not call the destroyed time picker when the observable changes', () => {
         const model = { timeValue: ko.observable(today('10:00')) };
@@ -50,7 +50,7 @@ describe('igTimePicker Knockout binding cleanup', () => {
         expect(() => model.timeValue(today('11:00'))).not.toThrow();
     });
 
-    // Known bug KO-TIMEPICKER-DESTROY-LEAK, #2466 (tests/README.md): the binding's dispose callback
+    // #2466 (fixed): the binding's dispose callback
     // destroys the picker again, which throws.
     it('lets Knockout clean the node of a time picker that was destroyed', () => {
         const model = { timeValue: ko.observable(today('10:00')) };
