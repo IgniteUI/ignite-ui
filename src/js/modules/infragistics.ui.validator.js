@@ -1784,6 +1784,16 @@ $.widget("ui.igValidator",  $.ui.igWidget, {
 			}
 		}
 		element.removeClass(this.css.target);
+
+		// A checkbox or a radio is set up on every input of its group, see _initializeField (#2421).
+		// _type, _control and _ignored are set whenever the field is set up, _group only for a
+		// checkbox or a radio, so after updateField with another selector _group can be outdated.
+		if (!options._ignored && !options._control && (options._type === "checkbox" ||
+				options._type === "checkboxrange" || options._type === "radio")) {
+			options._group.off(".validator")
+				.removeData("igValidatorField")
+				.removeClass(this.css.target);
+		}
 	},
 	_addGlobalSettings: function (options) {
 		if (options === this.options) {

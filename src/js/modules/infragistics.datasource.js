@@ -8617,7 +8617,9 @@
 			this._noContentHandler = this._responseNoContent.bind(this);
 			this._httpHandlers = {
 				"POST": {
-					"201": this._createdHandler
+					"200": this._okHandler,
+					"201": this._createdHandler,
+					"204": this._noContentHandler
 				},
 				"PUT": {
 					"200": this._okHandler,
