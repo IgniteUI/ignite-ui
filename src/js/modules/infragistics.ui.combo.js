@@ -2051,7 +2051,7 @@
 			this._triggerRendered();
 		},
 		_itemInnerMarkup: function (data) {
-			var unwrappedData, dataItem, unwrappedDataItem;
+			var unwrappedData, dataItem, unwrappedDataItem, isEmpty;
 
 			// If the data or the data item are observables, we need to unwrap them.
 			unwrappedData = this._unwrapData(data);
@@ -2059,8 +2059,11 @@
 			unwrappedDataItem = this._unwrapData(dataItem);
 
 			// A.k August 15, 2016 Fixing Bug #223071 - [igCombo] Text from list items is not escaped.
+			// The formatter gives "&nbsp;" for an empty text: keep it as markup, so that the item is blank.
+			isEmpty = !unwrappedDataItem && unwrappedDataItem !== 0 && unwrappedDataItem !== false;
 			unwrappedDataItem = this._formatItem(unwrappedDataItem);
-			unwrappedDataItem = $.ig.encode(unwrappedDataItem);
+			unwrappedDataItem = isEmpty && unwrappedDataItem === "&nbsp;" ?
+				unwrappedDataItem : $.ig.encode(unwrappedDataItem);
 
 			return this.options.itemTemplate ?
 				$.ig.tmpl(this.options.itemTemplate, data) : unwrappedDataItem;
@@ -2515,7 +2518,7 @@
 			if (_options.inputVal === "" && _options.selectedData.length === 0 &&
 				(typeof placeholderAttr === typeof undefined || placeholderAttr === false)) {
 				_options.$input.attr({
-					"placeholder": this.options.placeHolder,
+					"placeholder": this._getLocaleValue("placeHolder"),
 					"data-localeid": "placeHolder",
 					"data-localeattr": "placeholder"
 				});
@@ -5046,7 +5049,8 @@
 						if (value === true) {
 							this._showClearButton(true);
 						} else {
-							this._hideClearButton();
+							// The option is already off here, so _hideClearButton would do nothing
+							_options.$clearCont.hide();
 						}
 					}
 					break;
