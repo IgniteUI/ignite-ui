@@ -33,6 +33,7 @@ aliases in `package.json`, installed side by side.
 | `3` (default) | 3.8.x | 1.14.x |
 | `4` | 4.1.x | 1.14.x |
 | `1.9` | 1.9.1 | 1.13.x |
+| `4-esm` | 4.1.x as an ES module | 1.14.x, converted to ES modules by the build |
 | `3,4` or `all` | each line as its own Vitest project (`jquery-3`, `jquery-4`, …) | |
 
 ```bash
@@ -41,6 +42,27 @@ $env:JQUERY = 'all'; npm test         # PowerShell
 ```
 
 For what each line is expected to report today, see [Known product bugs](#known-product-bugs).
+
+`4-esm` is a prototype and differs from the other lines: it runs the specs against the ES module build
+in `dist/RELEASE/en/esm` (`build/esm.mjs`), so it needs `npm run build` first, it is not part of `all`,
+and CI does not run it. The page has no global jQuery while the product is loaded; `loadIgnite` sets
+`window.jQuery` afterwards, because the helpers and the specs use it. The specs in `spec/esm` run on
+this line only and never have a global jQuery. `spec/esm/entry-points.spec.js` imports every entry point
+of the controls by its short path (`@infragistics/ignite-ui-full/grid`), each in a frame of its own with an
+import map made from the `exports` of `dist/RELEASE/package.json`.
+
+The line leaves out the specs it cannot run (`NOT_FOR_ES_MODULES` in
+[`harness/server/jquery.mjs`](harness/server/jquery.mjs)):
+
+- `spec/knockout`, and the Knockout test in `spec/harness/harness.spec.js`. The Knockout extensions import
+  Knockout, which is published as a script only: a bundler can import it, a page cannot.
+- `spec/loader`, `spec/toolbar/loader.spec.js` and `spec/bundles`. The loader and the combined files are classic
+  scripts and need jQuery UI as a file.
+- `spec/gauge/radial-gauge.spec.js`, `spec/olap/base/sorting.spec.js` and `spec/olap/flatdata/provider.spec.js`.
+  They read the data visualization modules by names only the unminified files have; the other lines run
+  against those files, this line against the built ones.
+
+A new spec that cannot run on this line for one of these reasons goes into that list.
 
 ## Known product bugs
 

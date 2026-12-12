@@ -66,6 +66,7 @@ empty or malformed `--version` fails the build.
 |---|---|
 | `build/build.mjs` | The build, step by step |
 | `build/bundles.mjs` | Which modules go into which combined file, in order, and how each is prepared |
+| `build/esm.mjs` | The ES modules of each output (prototype) |
 | `build/open-source.mjs` | The open-source files of `src` |
 | `build/fs-utils.mjs` | File and glob helpers |
 | `build/package/` | The `package.json` and readme files of the two published packages |
@@ -90,6 +91,51 @@ empty or malformed `--version` fails the build.
 | `dist/TRIAL/en`, `dist/TRIAL/ja` | The same with the licensing module added; published as `@infragistics/ignite-ui-trial` |
 
 The build stamps the version into the sources (`<build_number>`) and into `dist/*/package.json`.
+
+### ES modules (prototype)
+
+The build also writes every script again as an ES module, to `esm/` next to the classic `js/` folder of
+each output (`dist/RELEASE/en/esm`, …). The classic files are not changed.
+
+| In `esm/` | What it is |
+|---|---|
+| `modules/`, `extensions/`, `i18n/` | The scripts of `js/`, each as an ES module that imports `jquery` and the modules it depends on |
+| `infragistics.core.js`, `infragistics.lob.js`, … | Import the modules that the combined file of that name combines |
+| `controls/` | An entry point for every control: `grid.js` imports igGrid, all its features and what they depend on |
+| `vendor/jquery-ui/` | jQuery UI (MIT), converted the same way, with its license. `jquery-ui.js` imports all of it |
+| `package.json` | `{ "type": "module" }`, so that Node and bundlers read the `.js` files of the folder as ES modules |
+
+```js
+import $ from 'jquery'; // jQuery 4, which is published as an ES module
+import '@infragistics/ignite-ui-full/grid';      // en/esm/controls/grid.js
+// import '@infragistics/ignite-ui-full/ja/grid';  the same with the Japanese resources
+
+$('#grid').igGrid({ /* … */ });
+```
+
+No global `jQuery` or `$` is needed, and none is set. The modules add the controls to the jQuery they
+import, as the scripts do, and every module exports that jQuery as its default export.
+
+**Entry points.** They come from the loader's table of resources (`$.ig.dependencies` in
+`infragistics.loader.js`): an entry point imports what the loader loads for the control, in the same
+order. A control that has features gets all of them, like the loader resource `igGrid.*`, because the
+features are found by name when the control is created. The name of the path is the control's name without
+`ig`, in lower case with hyphens: `tree-grid`, `data-chart`, `qr-code-barcode`. To load less, or a combined
+file, import the modules by their path: `@infragistics/ignite-ui-full/en/esm/infragistics.lob.js`.
+
+**`exports`.** The short paths are `exports` in the `package.json` of the built packages
+(`dist/*/package.json`; the one in `build/package` has none): `./grid` for English, `./en/grid` and
+`./ja/grid` by language. With `exports`, Node and the bundlers resolve only the paths the map lists, so it
+also lists everything the package had before: `./*` for every file by its path, and the script folders
+(`en/js`, `ja/js`, `debug/js`) once more without the `.js`, as `require` and the bundlers found them. The
+build fails when a short path would take the place of an existing file or folder. There is no entry for
+the package itself: one module with every control could not leave out the unused ones.
+
+A page without a bundler maps `jquery`, and the short paths it uses, with an import map.
+
+[`build/esm.mjs`](../build/esm.mjs) describes the conversion: only the UMD wrapper of a script is replaced, the
+code inside is the minified code of the classic file. The build fails when a module would still read
+jQuery from a global. `infragistics.loader.js` and the unminified `debug` output have no ES modules.
 
 The build fails when:
 
@@ -135,6 +181,7 @@ npm run test:watch                # re-run on change, browser visible
 npm run test:coverage             # with V8 coverage of src/js in coverage/
 npm run coverage:compare -- --base <summary.json>   # compare coverage/ with another run's summary
 JQUERY=4 npm test                 # another jQuery line: 3 (default), 4, 1.9, a list, or all
+JQUERY=4-esm npm test             # the ES module build with jQuery 4's ES module; needs `npm run build` first
 ```
 
 A test that covers a known critical product bug stays red until the bug is fixed.

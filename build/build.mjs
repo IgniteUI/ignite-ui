@@ -22,6 +22,7 @@ import { parseArgs } from 'node:util';
 import CleanCSS from 'clean-css';
 import { minify } from 'terser';
 import { createBundleConfig } from './bundles.mjs';
+import { buildEsModules } from './esm.mjs';
 import { copyFile, expand, readText, writeText } from './fs-utils.mjs';
 import { OPEN_SOURCE } from './open-source.mjs';
 
@@ -175,6 +176,21 @@ async function minifyScripts(files, { cwd, asciiOnly }) {
     return files.length;
 }
 
+/** Minifies an ES module the way the scripts are minified. */
+async function minifyModule(code, file) {
+    try {
+        const result = await minify(code, {
+            module: true,
+            compress: false,
+            mangle: false,
+            format: { ascii_only: true, comments: KEPT_COMMENTS },
+        });
+        return result.code;
+    } catch (error) {
+        throw new Error(`Could not minify ${file}: ${error.message}`, { cause: error });
+    }
+}
+
 /** Minifies style sheets into `dest`. More than one source is combined in the order given. */
 function minifyStyles(dest, sources, { rebase = false, level = 1 } = {}) {
     const input = {};
@@ -294,6 +310,19 @@ async function build() {
         minifyStyles(dest, sources);
     }
     step('Minified style sheets', styles.length + 5 + Object.keys(trialModuleStyles).length);
+
+    // 8. ES modules: the finished scripts of each output again as ES modules, in `esm/` next to
+    //    `js/`, with jQuery UI converted the same way, and an entry point for every control. The
+    //    packages get short paths to the entry points ("exports" in package.json). See build/esm.mjs.
+    const esModules = await buildEsModules({
+        packages: ['./dist/RELEASE/', './dist/TRIAL/'],
+        languages: ['en', 'ja'],
+        bundles,
+        skip: KNOWN_UNPARSABLE,
+        minify: minifyModule,
+    });
+    step('ES modules', esModules.files);
+    step('Short paths to the controls', esModules.paths, 'paths');
 
     const total = expand('**/*', { cwd: './dist/' }).length;
     console.log(`\nDone: ${total} files in dist/, ${((Date.now() - started) / 1000).toFixed(1)} s`);

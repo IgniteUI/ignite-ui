@@ -7,7 +7,8 @@ const $ = await loadIgnite({ modules: ['igGrid'] });
 describe('test harness', () => {
     it('loads the jQuery line the project asks for', () => {
         const line = inject('jquery');
-        expect($.fn.jquery.startsWith(`${line}.`)).toBe(true);
+        // The ES module line is named after its jQuery too: `4-esm`.
+        expect($.fn.jquery.startsWith(`${line.replace(/-esm$/, '')}.`)).toBe(true);
         expect($.ui.version).toBeTruthy();
     });
 
@@ -51,7 +52,8 @@ describe('test harness', () => {
         await expect(loadIgnite({ modules: ['igGrid'], libraries: ['handlebars'] })).rejects.toThrow('Unknown library "handlebars"');
     });
 
-    it('loads a library a module names in its AMD wrapper without being asked', async () => {
+    // Not on the ES module line: a page cannot import Knockout (NOT_FOR_ES_MODULES in jquery.mjs).
+    it.skipIf(inject('jquery').endsWith('-esm'))('loads a library a module names in its AMD wrapper without being asked', async () => {
         // The Knockout extensions depend on "knockout".
         expect(window.ko).toBeUndefined();
         await loadIgnite({ modules: ['extensions/infragistics.datasource.knockoutjs'] });
