@@ -11,13 +11,15 @@ const PRODUCT_IDS = ['product-003', 'product-001', 'product-004', 'product-002']
 /**
  * A service at /api/products that answers with four products, sorted by ProductID in the direction
  * of the request's $orderby (in their stored order without one), in the shape
- * `{ status, data: { results } }`. Returns the $orderby of each request.
+ * `{ status, data: { results } }`. Returns the query parameters of each request, as name-value pairs,
+ * without the `_` that jQuery adds for the data source's `cache: false`.
  */
 async function productsService() {
-    const orderBys = [];
+    const queries = [];
     await fakeRemote(http.get('/api/products', ({ request }) => {
-        const orderBy = new URL(request.url).searchParams.get('$orderby');
-        orderBys.push(orderBy);
+        const { searchParams } = new URL(request.url);
+        const orderBy = searchParams.get('$orderby');
+        queries.push([...searchParams].filter(([name]) => name !== '_'));
         let ids = PRODUCT_IDS;
         if (orderBy) {
             ids = [...PRODUCT_IDS].sort();
@@ -27,7 +29,7 @@ async function productsService() {
         }
         return HttpResponse.json({ status: 'success', data: { results: ids.map((ProductID) => ({ ProductID })) } });
     }));
-    return orderBys;
+    return queries;
 }
 
 describe('$.ig.RemoteDataSource remote sorting', () => {
@@ -35,7 +37,7 @@ describe('$.ig.RemoteDataSource remote sorting', () => {
         ['asc', ['product-001', 'product-002', 'product-003', 'product-004']],
         ['desc', ['product-004', 'product-003', 'product-002', 'product-001']],
     ])('asks the server for the records sorted %s and shows them in its order', async (dir, expected) => {
-        const orderBys = await productsService();
+        const queries = await productsService();
         const dataSource = new $.ig.RemoteDataSource({
             responseDataType: 'json',
             sorting: { expressions: [{ fieldName: 'ProductID', dir }] },
@@ -45,7 +47,8 @@ describe('$.ig.RemoteDataSource remote sorting', () => {
 
         await dataBound(dataSource);
 
-        expect(orderBys).toEqual([`ProductID ${dir}`]);
+        // $orderby and nothing else.
+        expect(queries).toEqual([[['$orderby', `ProductID ${dir}`]]]);
         expect(values(dataSource, 'ProductID')).toEqual(expected);
     });
 });
