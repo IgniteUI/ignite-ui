@@ -169,4 +169,25 @@ describe('igTimePicker spin with focus', () => {
         // The day did not change.
         expect(editor.value()).toEqual(new Date(2018, 7, 2, 0, 15));
     });
+
+    it('with limitSpinToCurrentField, keeps the minutes when a spin down would go into the previous hour', async () => {
+        const editor = createEditor('igTimePicker', {
+            value: new Date(2018, 7, 2, 10, 10),
+            spinDelta: { hours: 1, minutes: 15 },
+            limitSpinToCurrentField: true,
+            timeInputFormat: 'HH:mm',
+            timeDisplayFormat: 'HH:mm',
+            buttonType: 'spin',
+        }, { tag: 'div' });
+        await editor.focus();
+        editor.setCaret(5);
+
+        await press('{ArrowDown}');
+        expect(editor.text()).toBe('10:10');
+        await editor.spinDown();
+        expect(editor.text()).toBe('10:10');
+
+        await editor.blur();
+        expect(editor.value()).toEqual(new Date(2018, 7, 2, 10, 10));
+    });
 });
