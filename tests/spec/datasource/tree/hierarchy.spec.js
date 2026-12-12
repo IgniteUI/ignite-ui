@@ -92,25 +92,39 @@ describe('$.ig.TreeHierarchicalDataSource with initialFlatDataView', () => {
         expect(ids(dataSource.data()[0].Products, 'ID')).toEqual([15]);
     });
 
+    /** A bound data source of the flat `records` with initialFlatDataView and a schema of three untyped fields. */
+    const flatView = (records) => bound(new $.ig.TreeHierarchicalDataSource({
+        dataSource: records,
+        primaryKey: 'employeeID',
+        schema: { fields: [{ name: 'employeeID' }, { name: 'PID' }, { name: 'firstName' }] },
+        treeDS: {
+            initialFlatDataView: true, foreignKey: 'PID', foreignKeyRootValue: -1, childDataKey: 'childData',
+            propertyDataLevel: 'dataLevel', propertyExpanded: 'expanded', initialExpandDepth: 3,
+        },
+    }));
+
     // A service sends such a flat view with the level and expansion of each record already set.
     it('applies only the schema to flat records, with the level and expansion fields added to it', () => {
-        const dataSource = bound(new $.ig.TreeHierarchicalDataSource({
-            dataSource: [
-                { employeeID: 0, PID: -1, firstName: 'Andrew', lastName: 'Fuller', dataLevel: 0, expanded: true },
-                { employeeID: 4, PID: 0, firstName: 'Janet', lastName: 'Leverling', dataLevel: 1, expanded: false },
-            ],
-            primaryKey: 'employeeID',
-            schema: { fields: [{ name: 'employeeID' }, { name: 'PID' }, { name: 'firstName' }] },
-            treeDS: {
-                initialFlatDataView: true, foreignKey: 'PID', foreignKeyRootValue: -1, childDataKey: 'childData',
-                propertyDataLevel: 'dataLevel', propertyExpanded: 'expanded', initialExpandDepth: 3,
-            },
-        }));
+        const dataSource = flatView([
+            { employeeID: 0, PID: -1, firstName: 'Andrew', lastName: 'Fuller', dataLevel: 0, expanded: true },
+            { employeeID: 4, PID: 0, firstName: 'Janet', lastName: 'Leverling', dataLevel: 1, expanded: false },
+        ]);
 
         expect(dataSource.data()).toEqual([
             { employeeID: 0, PID: -1, firstName: 'Andrew', dataLevel: 0, expanded: true },
             { employeeID: 4, PID: 0, firstName: 'Janet', dataLevel: 1, expanded: false },
         ]);
         expect(dataSource.flatDataView()).toBe(dataSource.data());
+    });
+
+    // The old test's record: the schema's expansion field, a boolean, makes the missing value false,
+    // and its level field, a number, makes it null. (toEqual, like the old comparison of the JSON
+    // text, leaves out the child data property, which is undefined.)
+    it('gives a flat record without a level and an expansion of its own the expansion false and the level null', () => {
+        const dataSource = flatView([
+            { employeeID: 0, PID: -1, firstName: 'Andrew', lastName: 'Fuller', reportsTo: '-', Date: new Date(2011, 0, 1) },
+        ]);
+
+        expect(dataSource.data()).toEqual([{ employeeID: 0, PID: -1, firstName: 'Andrew', expanded: false, dataLevel: null }]);
     });
 });
