@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `TREE-JQ4-DATA-EXP` | igTree collapses a node with `.attr("data-exp", false)`, which jQuery 4 turned into removing the attribute, so a collapsed node's expander loses `data-exp="false"` (regression) | `tree/rendering.spec.js` › *marks the expander of a node collapsed again with data-exp="false"* | 4 | #2431 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the

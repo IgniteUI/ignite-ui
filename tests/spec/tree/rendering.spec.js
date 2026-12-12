@@ -91,8 +91,8 @@ describe('igTree rendering', () => {
         await expect.poll(() => t.childrenShown('0')).toBe(true);
     });
 
-    // Known bug TREE-JQ4-DATA-EXP, #2431 (tests/README.md): the tree collapses a node with
-    // .attr("data-exp", false), which jQuery 4 turned into removing the attribute.
+    // #2431: until it was fixed, the tree collapsed a node with .attr("data-exp", false), which
+    // jQuery 4 turned into removing the attribute.
     it('marks the expander of a node collapsed again with data-exp="false"', async () => {
         const $tree = createTree({ animationDuration: 0 }, { markup: bigTreeMarkup() });
         const t = treeParts($tree);
