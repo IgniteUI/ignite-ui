@@ -24,6 +24,24 @@ describe('igLoader with several locales', () => {
         expect(Object.keys($.ig.locale).toSorted()).toEqual(LANGUAGES.toSorted());
     });
 
+    it('adds the modules and their style sheets once', () => {
+        expect(loaded.scripts).toEqual(expect.arrayContaining([
+            'modules/infragistics.templating.js',
+            'modules/infragistics.ui.shared.js',
+            'modules/infragistics.datasource.js',
+        ]));
+        expect(loaded.styles).toEqual(expect.arrayContaining([
+            'themes/infragistics/infragistics.theme.css',
+            'structure/modules/infragistics.ui.shared.css',
+            'structure/modules/infragistics.ui.rating.css',
+            'structure/modules/infragistics.ui.layout.css',
+            'structure/modules/infragistics.ui.splitter.css',
+            'structure/modules/infragistics.ui.tilemanager.css',
+            'structure/modules/infragistics.ui.zoombar.css',
+        ]));
+        expect(duplicates(loaded.styles)).toEqual([]);
+    });
+
     it('adds the localization files of a module before the module', () => {
         const position = (file) => loaded.scripts.indexOf(file);
 
