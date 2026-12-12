@@ -22,6 +22,15 @@ adds an entry under "Unreleased" in the same pull request.
 
 ## Unreleased
 
+### Added
+
+- jQuery 4: the controls, the loader and the Knockout extensions support jQuery 4, with jQuery UI 1.14, which
+  jQuery 4 needs. They no longer use what jQuery 4 removed, such as `jQuery.trim`, `jQuery.camelCase`,
+  `jQuery.type`, `jQuery.support.cors` and the array methods of jQuery objects, and they handle boolean attributes
+  as jQuery 4 reads and sets them. Pages on earlier versions of jQuery work as before.
+  ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))
+  (#73) (#90) (#94) (#97) (#103) (#133)
+
 ### Changed
 
 - ASP.NET MVC, ASP.NET Core: the wrapper assemblies (`Infragistics.Web.Mvc`, `Infragistics.Web.AspNetCore` and their
@@ -76,9 +85,6 @@ adds an entry under "Unreleased" in the same pull request.
 - igDialog: setting `mainElement` or `imageClass` after the dialog is created throws the error that says the
   option cannot change at runtime again. Since 17.2 it threw `TypeError: this._getLoacleValue is not a function`.
   ([#2322](https://github.com/IgniteUI/ignite-ui/issues/2322))
-- igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
-  `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
-  of jQuery objects. (#94)
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
 - igGridFiltering: with the Japanese resources, the aria-label of each filter editor names its column
   instead of reading `${columName}`. (#131)
@@ -99,12 +105,6 @@ adds an entry under "Unreleased" in the same pull request.
   `showPagerRecordsLabel` or `visiblePageCount` after initialization still throws, but no longer
   changes the option's value. A refused change of `type` to `"remote"` no longer stops local paging at
   the next data bind. (#72)
-- igGridResizing: no longer throws `ths.push is not a function` with jQuery 4 in a grid with fixed
-  columns, so such a grid can be created and `fixColumn` works again. jQuery 4 removed the array
-  methods of jQuery objects. (#103)
-- igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
-  which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
-  bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
 - igGridHiding: `hideMultiColumns` and `showMultiColumns` hide or show every listed column when the
   list contains the key of a multi-column header followed by other keys. The keys after the header were
   ignored, and when the header came later in the list than it has columns, the call never returned and
@@ -129,24 +129,12 @@ adds an entry under "Unreleased" in the same pull request.
 - igGrid Knockout extension: the bridge the `igGrid` binding adds to the grid's table is destroyed with the grid
   and leaves none of its event handlers behind. `igGrid("destroy")` left it on the table with all its
   handlers, and its own `destroy` left one of them, which kept it in memory. (#245)
-- igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
-  the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
-  with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
 - igGridColumnMoving: loaded through an AMD loader, the module also loads `infragistics.templating.advanced`,
   which its moving dialog needs. Without it the dialog showed its template's markup and its Move up and Move
   down buttons threw. Pages that load the combined files or the scripts with script tags are not affected. (#238)
-- igGridHiding: no longer throws `fHCells.push is not a function` with jQuery 4 in a grid with
-  multi-column headers and fixed columns, which broke fixing, unfixing, hiding, showing and moving
-  columns there. (#97)
 - igGridExcelExporter: every export starts from the default `gridFeatureOptions`. An export turned on the
   options of its grid's features (for example `hiding: "applied"`) for every later export on the page, so
   the same grid could export differently depending on which grids were exported before it. (#235)
-- igGridMultiColumnHeaders, igGridRowSelectors, knockout extensions: work with jQuery 4, whose
-  `.attr(name, false)` removes the attribute instead of setting it to "false". With jQuery 4 the
-  collapse button of a multi-column header kept the "Expand" tooltip after its group was expanded
-  again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
-  igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
-  (#133)
 - igGridExcelExporter: dates an igHierarchicalGrid holds as `"/Date(…)/"` strings, as the ASP.NET MVC wrapper
   sends them, are exported as dates again instead of the text `NaN`. (#231)
 - igGridUpdating: with `templatingEngine: "jsRender"` and jQuery 1.9, the row edit dialog opens when the
@@ -261,6 +249,9 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igZoombar: with jQuery UI 1.14 the left and right scroll buttons of the zoombar's scrollbar show their arrows
+  again. jQuery UI 1.14 ignores the `icons` and `text` options the zoombar gave the buttons, so they were empty.
+  ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))
 
 ### Security
 
