@@ -288,6 +288,12 @@ adds an entry under "Unreleased" in the same pull request.
   the text `&nbsp;`. ([#2446](https://github.com/IgniteUI/ignite-ui/issues/2446))
 - igCombo: the placeholder comes back when an item whose text is empty is deselected. Since 17.2 the empty field
   showed no placeholder from then on. ([#2447](https://github.com/IgniteUI/ignite-ui/issues/2447))
+- igValidator: `destroy` of a validator on a checkbox or a radio that shares its name with others clears every
+  checkbox or radio of the group, and so do `removeField` and `updateField` for such a field. They used to clear
+  only the input of the validator or field: the others kept its event handlers, data and class, which kept the
+  destroyed validator in memory, and leaving one of them threw `Cannot read properties of undefined (reading
+  '_currentText')`. Each `updateField` also added another set of handlers to them, so the field was checked once
+  more on each event there. ([#2421](https://github.com/IgniteUI/ignite-ui/issues/2421))
 - igUpload: `destroy` removes every handler the upload had bound to the document. The `mousemove` handler of a
   browse button stayed until the next mouse move when the upload was destroyed after a file had uploaded or with
   the pointer on the button, and the `dragenter`, `dragover` and `dragleave` handlers always stayed, which kept
