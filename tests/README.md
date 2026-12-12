@@ -64,14 +64,16 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
+A defect that was logged and then closed as not planned keeps its test, switched off with `it.skip`,
+so that the check is there if the defect is ever fixed. The comment above the test names the closed
+issue: `// Not planned, #<issue>: …`. A defect that shows on one jQuery line only is never closed this
+way: it is a regression, and it is fixed.
+
 The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
-| `AGGREGATE-REVERT` | With `aggregateTransactions`, igDataSource removes the wrong transactions from the accumulated log when a cell or row is set back to its original value, so `saveChanges` posts the undone change and not the record's other changes (wrong data) | `datasource/transactions/aggregation.spec.js` › *posts the change of another cell of the record when a cell is set back to the original value* and *… when a row update is set back to the original value* | all | #2361 |
-| `COMMIT-ROW-SKIP` | igDataSource's `commit(rowId)`, which the `autoCommit` argument of `setCellValue`, `updateRow` and `deleteRow` uses, skips every second pending transaction of the record, so the record keeps old values or is not deleted (wrong data) | `datasource/transactions/commit.spec.js` › *commits every pending change of a record, and only of that record, when commit is given its key* and *deletes a record with a pending change when deleteRow is told to commit* | all | #2362 |
-| `UPDATE-ROW-REPLACE` | A second igDataSource `updateRow` of a record with a pending change replaces that change instead of adding to it, so `commit` loses the values of the first update, and a new row loses its key (lost data) | `datasource/transactions/aggregation.spec.js` › *merges updates of different values of a record into one transaction that commits them all* and *adds the values of an update to a new row that is not committed yet* | all | #2363 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the

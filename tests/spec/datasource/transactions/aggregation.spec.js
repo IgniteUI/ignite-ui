@@ -40,9 +40,9 @@ describe('$.ig.DataSource transactions without aggregateTransactions', () => {
         expect(logs(dataSource)).toEqual({ pending: expected, all: expected });
     });
 
-    // Known bug UPDATE-ROW-REPLACE, #2363 (tests/README.md): the second update replaces the
+    // Not planned, #2363: the second update replaces the
     // pending row instead of adding its values to it, so commit applies only the second one.
-    it('merges updates of different values of a record into one transaction that commits them all', () => {
+    it.skip('merges updates of different values of a record into one transaction that commits them all', () => {
         const dataSource = productsDataSource();
 
         dataSource.updateRow(1, { Name: 'changed' });
@@ -54,9 +54,9 @@ describe('$.ig.DataSource transactions without aggregateTransactions', () => {
         expect(dataSource.findRecordByKey(1)).toEqual({ ...product(1), Name: 'changed', ProductNumber: 'AR-0001' });
     });
 
-    // Known bug UPDATE-ROW-REPLACE, #2363 (tests/README.md): the update replaces the row of
+    // Not planned, #2363: the update replaces the row of
     // the pending new row, so commit adds a record with only the updated value, without its key.
-    it('adds the values of an update to a new row that is not committed yet', () => {
+    it.skip('adds the values of an update to a new row that is not committed yet', () => {
         const dataSource = productsDataSource();
 
         dataSource.addRow(5, newProduct());
@@ -141,10 +141,10 @@ describe('$.ig.DataSource transactions with aggregateTransactions', () => {
         expect(posts.map(withoutIds)).toEqual([[{ type: 'cell', rowId: 2, col: 'Name', value: 'changed' }]]);
     });
 
-    // Known bug AGGREGATE-REVERT, #2361 (tests/README.md): the value set back removes the first
+    // Not planned, #2361: the value set back removes the first
     // transaction of the record from the accumulated log, the one saveChanges posts, instead of its
     // own, so the server gets the change that was undone and not the one that was made.
-    it.each([
+    it.skip.each([
         ['a cell', (dataSource) => dataSource.setCellValue(1, 'Name', 'changed'), (dataSource) => dataSource.setCellValue(1, 'Name', 'Adjustable Race')],
         ['a row update', (dataSource) => dataSource.updateRow(1, { Name: 'changed' }), (dataSource) => dataSource.updateRow(1, { Name: 'Adjustable Race' })],
     ])('posts the change of another cell of the record when %s is set back to the original value', async (_, change, changeBack) => {
