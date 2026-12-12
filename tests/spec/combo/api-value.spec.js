@@ -152,12 +152,26 @@ describe('igCombo item with an empty text', () => {
         return createCombo({ dataSource: members(), textKey: 'Name', valueKey: 'ID', dropDownAttachedToBody: false });
     }
 
-    // Known bug COMBO-EMPTY-TEXT-NBSP, #2446 (tests/README.md): since 16.2 the list escapes the "&nbsp;"
-    // the formatter gives for an empty text, and the item shows the six characters "&nbsp;".
     it('shows the item as blank', async () => {
         const $combo = await membersCombo();
 
         expect(comboParts($combo).items().eq(0).text().trim()).toBe('');
+    });
+
+    it('shows the item as blank with format "none", which leaves its text unformatted', async () => {
+        const $combo = await createCombo({ dataSource: members(), textKey: 'Name', valueKey: 'ID', format: 'none' });
+
+        expect(comboParts($combo).items().eq(0).text().trim()).toBe('');
+    });
+
+    // Only an empty text is shown blank: other texts are escaped, also 0 and a text that reads "&nbsp;".
+    it.each([
+        { text: 0, shown: '0' },
+        { text: '&nbsp;', shown: '&nbsp;' },
+    ])('shows the text $text of an item as it is', async ({ text, shown }) => {
+        const $combo = await createCombo({ dataSource: [{ ID: 1, Name: text }, { ID: 2, Name: 'John' }], textKey: 'Name', valueKey: 'ID' });
+
+        expect(comboParts($combo).itemTexts()).toEqual([shown, 'John']);
     });
 
     it('shows an empty field without the placeholder while the item is selected, and holds its value', async () => {

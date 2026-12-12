@@ -264,6 +264,8 @@ adds an entry under "Unreleased" in the same pull request.
 - igCombo: setting `enableClearButton` to `false` at runtime hides the clear button when it is shown. Since 17.2 the
   button stayed on screen, and a click on it still cleared the selection.
   ([#2444](https://github.com/IgniteUI/ignite-ui/issues/2444))
+- igCombo: an item whose text is empty, `null` or missing is blank in the drop-down list again. Since 16.2 it showed
+  the text `&nbsp;`. ([#2446](https://github.com/IgniteUI/ignite-ui/issues/2446))
 
 ### Security
 
