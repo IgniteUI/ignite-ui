@@ -12,16 +12,45 @@ export const JQUERY_LINES = {
     4: { jquery: 'node_modules/jquery-4/dist/jquery.js', jqueryUi: 'node_modules/jquery-ui-1.14/dist/jquery-ui.js' },
     // The lowest supported release. jQuery UI 1.14 needs jQuery 1.12 or later, so 1.13 is used.
     '1.9': { jquery: 'node_modules/jquery-1.9/jquery.js', jqueryUi: 'node_modules/jquery-ui-1.13/dist/jquery-ui.js' },
+    // Prototype: jQuery 4 as an ES module with the product's ES module build (build/esm.mjs), which
+    // carries its own jQuery UI. Unlike the other lines it runs against dist/, so it needs
+    // `npm run build` first, and it is not part of `all`.
+    '4-esm': { jquery: 'node_modules/jquery-4/dist-module/jquery.module.js', esm: 'dist/RELEASE/en/esm' },
 };
 
 export const DEFAULT_JQUERY = '3';
+
+// Specs an ES module line leaves out, as globs relative to the package root: what they check is not
+// in the ES module build, or cannot be reached in it.
+const NOT_FOR_ES_MODULES = [
+    // The Knockout extensions import Knockout, which is published as a script only. A bundler can
+    // import that; a page, as the tests are, cannot.
+    'tests/spec/knockout/**',
+    // The loader, which adds script elements, and the combined files as the scripts they are made
+    // of. Both are classic scripts and need jQuery UI as a file.
+    'tests/spec/loader/**',
+    'tests/spec/toolbar/loader.spec.js',
+    'tests/spec/bundles/**',
+    // Specs that read the data visualization modules by names only the unminified files have. The
+    // other lines run against those files, an ES module line against the built ones.
+    'tests/spec/gauge/radial-gauge.spec.js',
+    'tests/spec/olap/base/sorting.spec.js',
+    'tests/spec/olap/flatdata/provider.spec.js',
+];
+
+/** The specs a line does not run, as globs relative to the package root. */
+export function excludedSpecs(line) {
+    return jqueryFiles(line).esm ? NOT_FOR_ES_MODULES : [];
+}
 
 /** Parses the JQUERY environment variable into a list of lines. */
 export function selectJQueryLines(value = process.env.JQUERY) {
     if (!value) {
         return [DEFAULT_JQUERY];
     }
-    const lines = value.trim() === 'all' ? Object.keys(JQUERY_LINES) : value.split(',').map((line) => line.trim());
+    const lines = value.trim() === 'all'
+        ? Object.keys(JQUERY_LINES).filter((line) => !JQUERY_LINES[line].esm)
+        : value.split(',').map((line) => line.trim());
     for (const line of lines) {
         if (!JQUERY_LINES[line]) {
             throw new Error(`Unknown jQuery line "${line}" in JQUERY. Known: ${Object.keys(JQUERY_LINES).join(', ')}, all.`);

@@ -53,6 +53,47 @@ async function loadScripts(urls) {
     }
 }
 
+// The browser's own import(). Vite rewrites an import() it sees and adds a query to the URL, which
+// would make the jQuery the specs get another module instance than the one the product imports.
+const nativeImport = new Function('url', 'return import(url)');
+
+let esmJQuery;
+
+/**
+ * Loads the ES module build (the `4-esm` line): jQuery 4 as an ES module, which the modules find
+ * through an import map, as a page without a bundler would set it up. There is no global jQuery
+ * while the product modules are set up, so a module that still needs one fails here.
+ */
+async function loadEsModules({ jquery, libraries, imports }, global) {
+    if (!esmJQuery) {
+        const map = document.createElement('script');
+        map.type = 'importmap';
+        map.textContent = JSON.stringify({ imports: { jquery } });
+        document.head.appendChild(map);
+        esmJQuery = (await nativeImport(jquery)).default;
+    }
+    const $ = esmJQuery;
+    const fresh = (url) => !loaded.has(url) && loaded.add(url);
+    const scripts = libraries.filter(fresh);
+    if (scripts.length) {
+        // The libraries are classic scripts that extend a global jQuery. A page built with a
+        // bundler hands them jQuery instead (`require('jsrender')($)`).
+        window.jQuery = $;
+        await loadScripts(scripts);
+    }
+    delete window.jQuery;
+    delete window.$;
+    for (const url of imports.filter(fresh)) {
+        await nativeImport(url);
+    }
+    // The helpers and the specs reach jQuery through the global, so it is there once the product
+    // is loaded. tests/spec/esm checks the build with no global jQuery at all (`global: false`).
+    if (global) {
+        window.jQuery = window.$ = $;
+    }
+    return $;
+}
+
 /**
  * Loads widgets or modules with everything they depend on.
  *
@@ -63,12 +104,17 @@ async function loadScripts(urls) {
  * @param {string[]} [request.regional] Extra regional settings to load (`ja`, `de`, …).
  * @param {string[]} [request.libraries] Third-party libraries to load after jQuery (`jsrender`).
  * @param {string|false} [request.theme="infragistics"] Theme under css/themes, or false for none.
+ * @param {boolean} [request.global=true] On the ES module line only: false leaves the page without
+ *   a global jQuery after loading too. The helpers that use `window.jQuery` do not work then.
  * @returns {Promise<JQueryStatic>} The page's jQuery.
  */
-export async function loadIgnite(request) {
-    const { scripts, styles } = await commands.igResolve({ ...request, jquery: inject('jquery') });
+export async function loadIgnite({ global = true, ...request } = {}) {
+    const { scripts, styles, esm } = await commands.igResolve({ ...request, jquery: inject('jquery') });
     const fresh = (url) => !loaded.has(url) && loaded.add(url);
     await Promise.all(styles.filter(fresh).map(loadStyle));
+    if (esm) {
+        return loadEsModules(esm, global);
+    }
     await loadScripts(scripts.filter(fresh));
     return window.jQuery;
 }

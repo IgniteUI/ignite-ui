@@ -194,6 +194,43 @@ function styleFor(key) {
     return fs.existsSync(path.join(ROOT, file)) ? file : null;
 }
 
+/** The style sheets of the modules in `ordered`, with the theme first. */
+function stylesFor(ordered, theme) {
+    const styles = [];
+    if (theme) {
+        styles.push(`${CSS_ROOT}/themes/${theme}/infragistics.theme.css`);
+    }
+    for (const key of ordered) {
+        const style = styleFor(key);
+        if (style && !styles.includes(style)) {
+            styles.push(style);
+        }
+    }
+    return styles.map((file) => `/${file}`);
+}
+
+/**
+ * The ES module line: what to import from the ES module build. Only the requested modules are
+ * named; each module imports what it depends on, jQuery UI included.
+ */
+function resolveEsModules({ lib, requested, ordered, locale, libraries, theme }) {
+    // A module of the build has the same path under esm/ as its source has under js/.
+    const url = (key) => `/${lib.esm}/${scriptIndex().get(key).file.replace(/^.*?\/js\//, '')}`;
+    // The build puts the English resources into each module. Those of another locale are imported
+    // first, as a page does that loads a localization file before the product.
+    const localeKeys = locale === 'en' ? [] : ordered.map((key) => localeKey(key, locale)).filter(Boolean);
+    return {
+        esm: {
+            jquery: `/${lib.jquery}`,
+            libraries: libraries.map((name) => `/${LIBRARIES[name]}`),
+            imports: [...new Set([...localeKeys, ...requested])].map(url),
+        },
+        scripts: [],
+        styles: stylesFor(ordered, theme),
+        modules: ordered.map((key) => scriptIndex().get(key)),
+    };
+}
+
 /**
  * Resolves the lists of combined files (build/bundles.mjs) into the scripts to load, in the order they
  * list them and with no dependency resolution: the page has only what the bundles carry, the way a
@@ -288,8 +325,12 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
     ];
     requested.forEach(visit);
 
-    // jQuery always comes first; jQuery UI when any module in the set asks for it.
     const lib = jqueryFiles(jquery);
+    if (lib.esm) {
+        return resolveEsModules({ lib, requested, ordered, locale, libraries: [...neededLibraries], theme });
+    }
+
+    // jQuery always comes first; jQuery UI when any module in the set asks for it.
     const scripts = [lib.jquery];
     if (vendors.has('jquery-ui')) {
         scripts.push(lib.jqueryUi);
@@ -303,20 +344,9 @@ export function resolve({ modules, locale = 'en', regional = [], libraries = [],
     const files = [...new Set([...localeKeys, ...ordered])].map((key) => scriptIndex().get(key));
     scripts.push(...files.map(({ file }) => file));
 
-    const styles = [];
-    if (theme) {
-        styles.push(`${CSS_ROOT}/themes/${theme}/infragistics.theme.css`);
-    }
-    for (const key of ordered) {
-        const style = styleFor(key);
-        if (style && !styles.includes(style)) {
-            styles.push(style);
-        }
-    }
-
     return {
         scripts: scripts.map((file) => `/${file}`),
-        styles: styles.map((file) => `/${file}`),
+        styles: stylesFor(ordered, theme),
         modules: files,
     };
 }
