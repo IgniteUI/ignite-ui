@@ -277,6 +277,11 @@ adds an entry under "Unreleased" in the same pull request.
   the text `&nbsp;`. ([#2446](https://github.com/IgniteUI/ignite-ui/issues/2446))
 - igCombo: the placeholder comes back when an item whose text is empty is deselected. Since 17.2 the empty field
   showed no placeholder from then on. ([#2447](https://github.com/IgniteUI/ignite-ui/issues/2447))
+- igDataSource, igGrid: `commit(rowId)` commits every pending change of the record. It skipped every second one, so
+  of two pending changes the second stayed pending. The `autoCommit` argument of `setCellValue`, `updateRow`,
+  `addRow`, `insertRow` and `deleteRow` commits the same way: for a record that already had a pending change,
+  `deleteRow(rowId, true)` did not delete it, and `setCellValue` and `updateRow` could leave their own change pending.
+  ([#2362](https://github.com/IgniteUI/ignite-ui/issues/2362))
 
 ### Security
 
