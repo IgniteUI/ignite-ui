@@ -33,11 +33,12 @@ const views = [];
  * way a page does. Returns the elements of the markup that have a `data-ref` attribute, by its value,
  * plus `root`, the <div>; they are found before binding, since an editor wraps its element in markup
  * of its own. Each of them gets a unique id unless it has one (an editor derives the ids of its parts
- * from it). `cleanViews` cleans the bindings up after the test.
+ * from it). `cleanViews` cleans the bindings up after the test, unless `clean` is false (for a test
+ * that cleans them itself, or destroys the editor, after which Knockout's cleanup throws: #2466).
  *
  *   const { editor } = bindView(model, `<input data-ref="editor" data-bind="igCheckboxEditor: { checked: isChecked }">`);
  */
-export function bindView(model, html) {
+export function bindView(model, html, { clean = true } = {}) {
     const $ = window.jQuery;
     const $root = $('<div></div>').html(html).appendTo(fixture());
     const refs = { root: $root };
@@ -48,7 +49,9 @@ export function bindView(model, html) {
         }
         refs[name] = $(element);
     });
-    views.push($root[0]);
+    if (clean) {
+        views.push($root[0]);
+    }
     window.ko.applyBindings(model, $root[0]);
     return refs;
 }

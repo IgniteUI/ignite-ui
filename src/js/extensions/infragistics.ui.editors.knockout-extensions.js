@@ -44,10 +44,11 @@
 	// #2466: the key under which an editor's element keeps the observable that says whether its binding is alive.
 	var ALIVE_KEY = "igEditorKnockoutBindingAlive";
 
-	// #2466: ends the binding of the editor `widgetName` on `element` with the editor. When the editor is
-	// destroyed, the binding's update stops reading the view model's observable, which drops its subscription,
-	// and the binding's handlers are unbound; Knockout's cleanup of the node destroys the editor only if it is
-	// still there. Returns the function the binding binds its handlers to the editor with.
+	// #2466: ends the binding of the editor `widgetName` on `element` with the editor. Once the editor's own
+	// destroy has run (which can still commit a value the user typed), the binding's handlers are unbound and
+	// its update stops reading the view model's observable, which drops its subscription; Knockout's cleanup
+	// of the node destroys the editor only if it is still there. Returns the function the binding binds its
+	// handlers to the editor with.
 	function bindEditorLifetime(element, widgetName) {
 		var editor = $(element),
 			instance = editor.data(widgetName),
@@ -57,13 +58,14 @@
 
 		ko.utils.domData.set(element, ALIVE_KEY, alive);
 		instance.destroy = function () {
-			var handler;
-			alive(false);
+			var result = destroy.apply(this, arguments),
+				handler;
 			while (handlers.length) {
 				handler = handlers.pop();
 				editor.off(handler.type, handler.fn);
 			}
-			return destroy.apply(this, arguments);
+			alive(false);
+			return result;
 		};
 		ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
 			if (editor.data(widgetName)) {
