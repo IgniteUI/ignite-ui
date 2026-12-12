@@ -46,6 +46,16 @@ adds an entry under "Unreleased" in the same pull request.
 - igDateEditor, igDatePicker, igTimePicker: `getSelectedDate` returns `null` when the editor is empty. It threw
   `TypeError: Cannot read properties of null (reading 'getTime')`, for example when a form read the date of an
   optional field the user had left empty or cleared. ([#2418](https://github.com/IgniteUI/ignite-ui/issues/2418))
+- igDataSource: `$.ig.RESTDataSource`, which igGrid uses when it has `restSettings`, takes a new record as saved
+  when the server answers its POST with 200 OK or 204 No Content, as it already did with 201 Created. The record
+  stayed in the transaction log, so the next `saveChanges` sent it again and the server created it twice.
+  ([#2416](https://github.com/IgniteUI/ignite-ui/issues/2416))
+- Editors' Knockout bindings (igTextEditor, igNumericEditor, igCurrencyEditor, igPercentEditor, igMaskEditor,
+  igDateEditor, igDatePicker, igTimePicker, igCheckboxEditor): an editor that is destroyed, also by jQuery's
+  `remove`, no longer stays in memory through the view model. The binding kept its subscription to the bound
+  observable and its handlers on the element, and changing the observable afterwards, or Knockout removing the
+  element, threw `cannot call methods on igTextEditor prior to initialization`.
+  ([#2466](https://github.com/IgniteUI/ignite-ui/issues/2466))
 - igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
   (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
@@ -79,6 +89,9 @@ adds an entry under "Unreleased" in the same pull request.
 - igDialog: setting `mainElement` or `imageClass` after the dialog is created throws the error that says the
   option cannot change at runtime again. Since 17.2 it threw `TypeError: this._getLoacleValue is not a function`.
   ([#2322](https://github.com/IgniteUI/ignite-ui/issues/2322))
+- igDataSource: when an XML schema cannot read its data, the error says so again ("There was an error parsing
+  the XML data and applying the defined data schema: ", in Japanese with the Japanese resources) before the
+  cause. Since 17.2 the error had only the cause. ([#2354](https://github.com/IgniteUI/ignite-ui/issues/2354))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
@@ -259,11 +272,41 @@ adds an entry under "Unreleased" in the same pull request.
   places, so it showed the value 1234.5 as ¥1,234.50 and kept it, where the Japanese settings give ¥1,235. A setting
   of 0 in regional settings given as an object now counts for igNumericEditor and igPercentEditor as well.
   ([#2401](https://github.com/IgniteUI/ignite-ui/issues/2401))
+- igPercentEditor: an editor with `allowNullValue` whose value is null no longer throws
+  `TypeError: Cannot read properties of null (reading 'toString')` when it sets the state of its spin buttons. It
+  could not be created with spin buttons and no value, and in igGrid, editing a percent column with spin buttons
+  threw as editing started and showed no editor, whatever the record's value. Setting `spinWrapAround`, `minValue`,
+  `maxValue`, `minDecimals` or `maxDecimals` at runtime, or leaving the field empty with `isLimitedToListValues`,
+  threw too while the value was null. The value stays null and both spin buttons are enabled, as in igNumericEditor.
+  ([#2465](https://github.com/IgniteUI/ignite-ui/issues/2465))
 - igNumericEditor, igCurrencyEditor, igPercentEditor: the decimal places that come from the regional settings follow
   them when the `regional` option, or the page's regional settings, change at runtime, and the value is rounded to
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igCombo: setting `enableClearButton` to `false` at runtime hides the clear button when it is shown. Since 17.2 the
+  button stayed on screen, and a click on it still cleared the selection.
+  ([#2444](https://github.com/IgniteUI/ignite-ui/issues/2444))
+- igCombo: an item whose text is empty, `null` or missing is blank in the drop-down list again. Since 16.2 it showed
+  the text `&nbsp;`. ([#2446](https://github.com/IgniteUI/ignite-ui/issues/2446))
+- igCombo: the placeholder comes back when an item whose text is empty is deselected. Since 17.2 the empty field
+  showed no placeholder from then on. ([#2447](https://github.com/IgniteUI/ignite-ui/issues/2447))
+- igValidator: `destroy` of a validator on a checkbox or a radio that shares its name with others clears every
+  checkbox or radio of the group, and so do `removeField` and `updateField` for such a field. They used to clear
+  only the input of the validator or field: the others kept its event handlers, data and class, which kept the
+  destroyed validator in memory, and leaving one of them threw `Cannot read properties of undefined (reading
+  '_currentText')`. Each `updateField` also added another set of handlers to them, so the field was checked once
+  more on each event there. ([#2421](https://github.com/IgniteUI/ignite-ui/issues/2421))
+- igUpload: `destroy` removes every handler the upload had bound to the document. The `mousemove` handler of a
+  browse button stayed until the next mouse move when the upload was destroyed after a file had uploaded or with
+  the pointer on the button, and the `dragenter`, `dragover` and `dragleave` handlers always stayed, which kept
+  every destroyed upload in memory. Changing the `mode` option no longer adds another set of these handlers.
+  ([#2391](https://github.com/IgniteUI/ignite-ui/issues/2391))
+- igUpload: `destroy` of an upload created on a `<div>` removes the `drop` handler the upload had bound on the div. It
+  used to stay and keep the destroyed upload in memory: a file dropped on the div afterwards threw `Cannot read
+  properties of undefined (reading 'files')`, and an upload created again on the same div posted a dropped file
+  twice. Changing the `mode` option no longer binds another such handler, which made the upload add and post a
+  dropped file twice. ([#2458](https://github.com/IgniteUI/ignite-ui/issues/2458))
 
 ### Security
 

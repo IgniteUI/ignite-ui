@@ -2,7 +2,7 @@
 // orientation, nested splitters, missing panels, and sizes taken from a border-box container.
 import { describe, expect, it } from 'vitest';
 import { fixture, loadIgnite, track, uniqueId } from '#harness';
-import { BAR_SIZE, LOREM, arrow, bar, collapseButton, createSplitter, firstPanel, panelSizes, secondPanel } from './splitter.js';
+import { BAR_SIZE, LOREM, arrow, bar, collapseButton, createSplitter, expectBarAcross, firstPanel, panelSizes, secondPanel } from './splitter.js';
 
 const $ = await loadIgnite({ modules: ['igSplitter'] });
 
@@ -32,16 +32,16 @@ describe('igSplitter rendering', () => {
         // The bar spans the splitter. (It is 2px taller than the splitter: its height is the splitter's
         // and its border comes on top. Noticed, not logged.)
         expect($bar.width()).toBe(4);
-        expect($bar.outerHeight()).toBeGreaterThanOrEqual(480);
+        expectBarAcross($splitter, 480);
         expect($bar.attr('tabindex')).toBe('0');
     });
 
     it('renders the collapse buttons of a vertical splitter with arrows to the left and to the right', () => {
         const $splitter = createSplitter({ width: 600, height: 480, panels: [{ collapsible: true }, { collapsible: true }] });
 
-        expect(collapseButton($splitter, 0)[0]).toHaveClass('ui-igsplitter-collapse-button-vertical-left');
+        expect(collapseButton($splitter, 0)[0]).toHaveClass('ui-igsplitter-collapse-button-vertical-left', 'ui-state-default');
         expect(arrow($splitter, 0)[0]).toHaveClass('ui-icon', 'ui-icon-triangle-1-w');
-        expect(collapseButton($splitter, 1)[0]).toHaveClass('ui-igsplitter-collapse-button-vertical-right');
+        expect(collapseButton($splitter, 1)[0]).toHaveClass('ui-igsplitter-collapse-button-vertical-right', 'ui-state-default');
         expect(arrow($splitter, 1)[0]).toHaveClass('ui-icon', 'ui-icon-triangle-1-e');
         for (const index of [0, 1]) {
             expect(collapseButton($splitter, index).css('position')).toBe('relative');
@@ -66,7 +66,7 @@ describe('igSplitter rendering', () => {
         expect($bar[0]).toHaveClass('ui-igsplitter-splitbar-horizontal', 'ui-igsplitter-splitbar-default');
         expect($bar.css('float')).toBe('none');
         expect($bar.height()).toBe(4);
-        expect($bar.outerWidth()).toBeGreaterThanOrEqual(600);
+        expectBarAcross($splitter, 600);
         expect(collapseButton($splitter, 0)[0]).toHaveClass('ui-igsplitter-collapse-button-horizontal-left');
         expect(arrow($splitter, 0)[0]).toHaveClass('ui-icon', 'ui-icon-triangle-1-n');
         expect(collapseButton($splitter, 1)[0]).toHaveClass('ui-igsplitter-collapse-button-horizontal-right');
@@ -106,7 +106,13 @@ describe('igSplitter rendering', () => {
             expect(secondPanel($inner)[0]).toHaveClass(`ui-igsplitter-panel-${orientation}`, 'ui-widget-content');
         }
         expect(collapseButton($horizontal, 0)[0]).not.toBeVisible();
-        expect(collapseButton($horizontal, 1)[0]).toHaveClass('ui-igsplitter-collapse-button-horizontal-right');
+        // The collapse buttons and their arrows on the outer bar and on the inner ones.
+        for (const [$splitter, orientation, arrows] of [[$outer, 'vertical', 'we'], [$vertical, 'vertical', 'we'], [$horizontal, 'horizontal', 'ns']]) {
+            expect(collapseButton($splitter, 0)[0]).toHaveClass(`ui-igsplitter-collapse-button-${orientation}-left`);
+            expect(arrow($splitter, 0)[0]).toHaveClass('ui-icon', `ui-icon-triangle-1-${arrows[0]}`);
+            expect(collapseButton($splitter, 1)[0]).toHaveClass(`ui-igsplitter-collapse-button-${orientation}-right`);
+            expect(arrow($splitter, 1)[0]).toHaveClass('ui-icon', `ui-icon-triangle-1-${arrows[1]}`);
+        }
     });
 
     it('adds the second panel when its element has one child', () => {
