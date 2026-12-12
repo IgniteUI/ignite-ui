@@ -56,6 +56,27 @@ describe('igValidator field events', () => {
     });
 });
 
+describe('igValidator form submit', () => {
+    // The test dispatches the submit event itself and reads it afterwards, so the result does not
+    // depend on the order of the handlers. (A submit event that a script dispatches does not send
+    // the form.)
+    const submit = ($form) => {
+        const event = new Event('submit', { bubbles: true, cancelable: true });
+        $form[0].dispatchEvent(event);
+        return event.defaultPrevented;
+    };
+
+    it('prevents the submit while a field is invalid, and not once every field is valid', () => {
+        const $form = validate(fieldsForm(), { required: true, onsubmit: true, fields: fields() });
+
+        expect(submit($form)).toBe(true);
+
+        $('#grpEdit1').val('a');
+        $('#igCheckboxEditor').igCheckboxEditor('option', 'checked', true);
+        expect(submit($form)).toBe(false);
+    });
+});
+
 describe('igValidator form events', () => {
     it('fires formValidating, validated for each field, formValidated and formError on a submit with errors', async () => {
         const $form = validate(fieldsForm(), { required: true, onsubmit: true, successMessage: 'Thanks!', fields: fields() });
@@ -181,6 +202,26 @@ describe('igValidator message events', () => {
 
         expect(types(events)).toEqual(['successhiding', 'successhidden', 'errorshowing', 'errorshown']);
         expect(message($input)).toEqual({ state: 'error', text: EMAIL_MESSAGE });
+    });
+
+    it('gives each of the eight message events the validator, the field options, the message and the target, and nothing else', async () => {
+        const $input = emailInput();
+        const events = recordEvents($input, MESSAGE_EVENTS);
+
+        await enter($input, 'not email');
+        await enter($input, 'email@email');
+        await enter($input, 'not email');
+
+        expect(types(events)).toEqual(['errorshowing', 'errorshown', 'errorhiding', 'errorhidden', 'successshowing', 'successshown',
+            'successhiding', 'successhidden', 'errorshowing', 'errorshown']);
+        for (const { type, ui } of events) {
+            expect(Object.keys(ui).sort(), type).toEqual(['fieldOptions', 'message', 'owner', 'target']);
+            expect(ui.owner, type).toBe($input.data('igValidator'));
+            // A validator on one field has no field options.
+            expect(ui.fieldOptions, type).toBeNull();
+            expect(ui.target[0], type).toBe($input[0]);
+            expect(ui.message, type).toBe(type.includes('success') ? 'Yay' : EMAIL_MESSAGE);
+        }
     });
 
     // Bug 216717: successShowing fired even when there was no success message.

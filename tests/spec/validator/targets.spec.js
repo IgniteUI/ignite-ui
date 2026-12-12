@@ -38,6 +38,25 @@ describe('igValidator checkboxes and radios', () => {
         await clickOutside();
     });
 
+    // The second box is checked without an event between the keydown of Tab, which moves the focus to
+    // it, and the keyup, which it gets: a check on that keyup would find two boxes and clear the error.
+    it('does not check a group of checkboxes on the keyup of Tab', async () => {
+        html('<form action=""><input type="checkbox" name="checkboxname" value="check1" id="check1">'
+            + '<input type="checkbox" name="checkboxname" value="check2" id="check2"></form>');
+        const $check2 = validate($('#check2'), { required: true, onchange: true, lengthRange: [2] });
+        await click($('#check1'));
+        expect($check2.igValidator('getErrorMessages')).toHaveLength(1);
+
+        await press('{Tab>}');
+        expect(document.activeElement).toBe($check2[0]);
+        $check2[0].checked = true;
+        await press('{/Tab}');
+
+        expect($check2.igValidator('getErrorMessages')).toHaveLength(1);
+        await clickOutside();
+        expect($check2.igValidator('getErrorMessages')).toEqual([]);
+    });
+
     it('takes the value of the checked radio of the group', async () => {
         html('<div><input type="radio" id="radioOption1" name="options" value="Option 1">'
             + '<input type="radio" id="radioOption2" name="options" value="Option 2"></div>');

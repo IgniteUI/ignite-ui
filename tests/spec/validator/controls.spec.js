@@ -83,6 +83,18 @@ describe('igValidator on editors', () => {
         expect(values(events)).toEqual(['', '5']);
     });
 
+    it('reports an empty igDateEditor as invalid by the editor\'s own check when it gets the focus', async () => {
+        const editor = createEditor('igDateEditor', {
+            validatorOptions: { date: true, required: true, onchange: true, valueRange: [new Date(2015, 10, 25), new Date(2015, 10, 27)] },
+        }, { tag: 'div' });
+        const events = recordEvents(editor.element, ['igvalidatorvalidated']);
+
+        await editor.focus();
+
+        expect(events).toHaveLength(1);
+        expect(events[0].ui).toMatchObject({ valid: false, rule: 'control' });
+    });
+
     it('checks the date typed into an igDateEditor against its valueRange', async () => {
         const editor = createEditor('igDateEditor', {
             validatorOptions: { date: true, required: true, onchange: true, valueRange: [new Date(2015, 10, 25), new Date(2015, 10, 27)] },
