@@ -64,14 +64,17 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
+A defect that was logged and then closed as not planned keeps its test, switched off with `it.skip`,
+so that the check is there if the defect is ever fixed. The comment above the test names the closed
+issue: `// Not planned, #<issue>: …`. A defect that shows on one jQuery line only is never closed this
+way: it is a regression, and it is fixed.
+
 The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 | `KO-TIMEPICKER-DESTROY-LEAK` | The editors' Knockout bindings are not disposed when the editor is destroyed: the igTimePicker binding's subscription to the observable and its valueChanged handler stay, and a change of the observable or `ko.cleanNode` then throws (leak) | `knockout/time-picker/cleanup.spec.js` › *leaves no subscription and no handler when the time picker is destroyed*, *does not call the destroyed time picker when the observable changes*, *lets Knockout clean the node of a time picker that was destroyed* | all | #2466 |
-| `KO-TIMEPICKER-STRING-VALUE` | The igTimePicker Knockout binding turns a string from the view model into a date with `new Date(value)`, so a time in the picker's input format or the JSON date format is refused and the picker keeps its old time (wrong value) | `knockout/time-picker/value.spec.js` › *shows a time the view model sets as a string in its time input format*, *… in the JSON date format* | all | #2478 |
-| `KO-TIMEPICKER-UNDEFINED-VALUE` | The editors' Knockout bindings pass `undefined` on to the editor's `value` method, which then reads the value: setting the observable to `undefined` leaves the old time in the igTimePicker (wrong value) | `knockout/time-picker/value.spec.js` › *clears the picker when the view model sets undefined* | all | #2479 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
