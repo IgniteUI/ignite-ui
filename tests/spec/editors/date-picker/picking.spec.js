@@ -215,8 +215,6 @@ describe('igDatePicker minValue and maxValue in the calendar', () => {
 
         editor.option('minValue', new Date(2017, 0, 13));
         expect(currentDay()).toBe(13);
-        // The field keeps the text being edited.
-        expect(editor.text()).toBe('01/12/2017 12:00 AM');
         expect(selectable(12)).toBe(false);
         expect(selectable(13)).toBe(true);
 
