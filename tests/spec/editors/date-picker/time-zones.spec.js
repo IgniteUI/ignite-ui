@@ -42,6 +42,21 @@ describe('igDatePicker with displayTimeOffset', () => {
         expect(editor.displayValue()).toBe(nextText);
     });
 
+    // TODAY is noon of 12 April 2017 in local time, the same day in UTC in every time zone.
+    it('takes a time typed into it while empty as that time of today at displayTimeOffset 0', async () => {
+        const editor = createEditor('igDatePicker', {
+            buttonType: 'spin', displayTimeOffset: 0, dateDisplayFormat: 'time', dateInputFormat: 'time', dataMode: 'date',
+        });
+        await editor.focus();
+
+        await editor.type('1212a');
+        await editor.blur();
+
+        // Seconds come from the clock, which runs on from TODAY.
+        expect(editor.value().toISOString().slice(0, 16)).toBe('2017-04-12T00:12');
+        expect(editor.displayValue()).toBe('12:12 AM');
+    });
+
     it('keeps its value when the calendar opens and closes without a pick', async () => {
         const value = utc(2017, 11, 8);
         const editor = createEditor('igDatePicker', { value, dateDisplayFormat: 'dateTime', enableUTCDates: true, displayTimeOffset: 240 });
