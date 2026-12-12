@@ -18,7 +18,7 @@ Then, at the root of the repository:
 |---|---|
 | `npm test` | Runs every spec once, headless. Exits non-zero when a test fails. |
 | `npm run test:watch` | Watch mode with the browser visible: re-runs on change; the Vitest UI shows each spec's page. |
-| `npm run test:coverage` | Runs once and reports coverage of `src/js`, without the locale files (text summary, `coverage/index.html`, `coverage/lcov.info`, and the JSON reports CI posts on pull requests). |
+| `npm run test:coverage` | Runs once and reports coverage of `src/js`, without the locale files (text summary, `coverage/index.html`, `coverage/lcov.info`, which CI publishes to Coveralls, and the JSON summary its `Coverage` job compares). |
 | `npx vitest run tests/spec/grid/paging` | Runs one folder or file. |
 | `npx vitest run -t "page drop-down"` | Runs the tests whose name matches. |
 
@@ -64,11 +64,15 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
+A defect that was logged and then closed as not planned keeps its test, switched off with `it.skip`,
+so that the check is there if the defect is ever fixed. The comment above the test names the closed
+issue: `// Not planned, #<issue>: …`. A defect that shows on one jQuery line only is never closed this
+way: it is a regression, and it is fixed.
+
 The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -83,9 +87,10 @@ CI (`.github/workflows/igniteui-ci.yml`) runs the same three jQuery versions as 
 a known bug for its line. To tell an intended red job from a broken one, compare the job's failure
 annotations with the table. Each job uploads `test-results-jquery-<version>` with the JUnit report.
 
-`Tests (jQuery 3)` also measures coverage. It posts a comment on the pull request with the totals and
-the coverage of the files the pull request changes, writes the same report to the job summary, and adds
-the full report to its artifact. The report is written even when tests fail.
+`Tests (jQuery 3)` also measures coverage. It publishes the full report to
+[Coveralls](https://coveralls.io/github/IgniteUI/ignite-ui), which shows the coverage of every file
+line by line and reports the change on the pull request, and adds the HTML report to its artifact.
+The report is written even when tests fail. A problem on the Coveralls side does not fail the job.
 
 The `Coverage` job then compares the totals with those of the master commit the pull request merges
 into, from the `coverage-summary` artifact of the latest master run of that commit or an ancestor of it
@@ -309,3 +314,8 @@ control's folder, or one test file of a large folder.
   `click` on checkboxes) on an element that once had such handlers, after every `.off()`. They have
   `namespace: false` in `$._data(element, 'events')`; leave them out before calling anything left
   there a leak (`spec/combo/rendering.spec.js` does).
+- **Pointer positions are measured inside the border.** Playwright takes `position`, `sourcePosition`
+  and `targetPosition` from the top left corner inside the element's border, not from
+  `getBoundingClientRect()`. A drag by an exact number of pixels from an element with a border (the
+  igDialog header has 1px) lands off by the border's width unless the drop point adds `clientLeft` and
+  `clientTop` (see `dragBy` in `spec/dialog/dialog.js`).
