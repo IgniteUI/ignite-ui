@@ -3559,7 +3559,7 @@
 	});
 
 	$.ig.SelectedRowsCollection = $.ig.SelectedRowsCollection || $.ig.SelectionCollection.extend({
-		/* override */
+		// override
 		isSelected: function (identifier, forOwner) {
 			if (forOwner && this.settings.owner !== forOwner) {
 				return false;
@@ -3652,7 +3652,7 @@
 	});
 
 	$.ig.SelectedCellsCollection = $.ig.SelectedCellsCollection || $.ig.SelectionCollection.extend({
-		/* override */
+		// override
 		isSelected: function (identifier, forOwner) {
 			if (forOwner && this.settings.owner !== forOwner) {
 				return false;

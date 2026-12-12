@@ -30,7 +30,7 @@
 
     $.ig = $.ig || {};
     $.ig.OlapXmlaDataSource = $.ig.OlapXmlaDataSource || Class.extend({
-        /* A javascript object containing the data souce configuration options as properties */
+        /* type="object" A javascript object containing the data souce configuration options as properties */
         options: {
             /* type="string" optional="false" The URL of the XMLA server.
             */
@@ -372,7 +372,7 @@
     /* An olap data source that interoperates with array of java script objects.
     Behind the scenes $.ig.FlatdataSource creates and operates with $.ig.DataSource object. */
     $.ig.OlapFlatDataSource = $.ig.OlapFlatDataSource || Class.extend({
-        /* A javascript object containing the data souce configuration options as properties */
+        /* type="object" A javascript object containing the data souce configuration options as properties */
         options: {
             /* type="object" optional="true" Specifies any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.
             */
@@ -870,12 +870,12 @@
         columnSortDirections: function (columnSortDirections) {
             /* Gets or sets the column sort direction items, which will be applied when the $.ig.OlapTableView is initialized.
             paramType="array" optional="true" an array of objects, which have the following properties:
-            - tupleIndex (number): specifies the index of the tuple, which corresponds to a column in the column axis.
-            - sortDirection (string: ascending|descending): indicates the sort direction for the column. The allowed values are 'ascending' (default) and 'descending'.
-            - comparer (function): an optional function, which will be used to compare the cells from the column. The function should return a number:
-            1. If Cell1 <  Cell2, return a value lower than 0.
-            2. If Cell1 == Cell2, return 0.
-            3. If Cell1 > Cell2, return a value greater than 0.
+                - tupleIndex (number): specifies the index of the tuple, which corresponds to a column in the column axis.
+                - sortDirection (string: ascending|descending): indicates the sort direction for the column. The allowed values are 'ascending' (default) and 'descending'.
+                - comparer (function): an optional function, which will be used to compare the cells from the column. The function should return a number:
+                1. If Cell1 <  Cell2, return a value lower than 0.
+                2. If Cell1 == Cell2, return 0.
+                3. If Cell1 > Cell2, return a value greater than 0.
 
             returnType="array" an array of objects, which hold information for the column sort directions that will be applied when the $.ig.OlapTableView is initialized.
             */
@@ -888,9 +888,9 @@
         levelSortDirections: function (levelSortDirections) {
             /* Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is
             paramType="array" optional="true" an array of objects, which have the following properties:
-            - levelUniqueName (string): the name of the level to be sorted.
-            - sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.
-            - sortBehavior (string:alphabetical|system): indicates the type of sorting to be applied. The allowed values are 'alphabetical' (default) and 'system'.
+                - levelUniqueName (string): the name of the level to be sorted.
+                - sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.
+                - sortBehavior (string:alphabetical|system): indicates the type of sorting to be applied. The allowed values are 'alphabetical' (default) and 'system'.
             returnType="array" an array of objects, which hold information for the level sort directions that will be applied when the $.ig.OlapTableView is initialized.
             */
         },

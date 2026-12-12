@@ -2124,8 +2124,7 @@
 			*/
 			childGridRendered: "childGridRendered",
 			/*
-				event fired before a child grid is going to be created, allows the developer to override the child grid creation
-				cancel="true"
+				cancel="true" event fired before a child grid is going to be created, allows the developer to override the child grid creation
 				eventArgument="evt" argType="event" jQuery event object.
 				```
 				 //Bind after initialization
@@ -2157,8 +2156,7 @@
 			*/
 			childGridCreating: "igchildgridcreating",
 			/*
-				event fired after a child grid is created
-				cancel="false"
+				cancel="false" event fired after a child grid is created
 				eventArgument="evt" argType="event" jQuery event object.
 			```
 			//Bind after initialization
