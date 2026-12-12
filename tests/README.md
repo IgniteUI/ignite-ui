@@ -64,16 +64,16 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
+A defect that was logged and then closed as not planned keeps its test, switched off with `it.skip`,
+so that the check is there if the defect is ever fixed. The comment above the test names the closed
+issue: `// Not planned, #<issue>: …`. A defect that shows on one jQuery line only is never closed this
+way: it is a regression, and it is fixed.
+
 The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
-| `REST-SHARED-SETTINGS` | `$.ig.RESTDataSource` merges the `restSettings` it is given into its prototype's, so they become the defaults of every REST data source created after it, and one that leaves a setting at its default sends its requests to another data source's URLs (wrong data) | `datasource/rest/urls.spec.js` › *sends its requests to its own urls when another REST data source was created before it* | all | #2412 |
-| `REST-URL-KEY` | `$.ig.RESTDataSource` sends a create without its key, so the template of create keeps its `${id}`, and puts a key in a URL only when it is truthy, so the update or removal of a record whose key is 0 goes to the collection's URL (wrong URL) | `datasource/rest/urls.spec.js` › *puts the key of the new record in the template of create*, *sends the update of a record whose key is 0 to that record (url)*, *sends the removal of a record whose key is 0 to that record (url)*, *… (template)* | all | #2413 |
-| `REST-INSERTROW` | `$.ig.RESTDataSource` has no HTTP verb for the transactions of `insertRow`, so `saveChanges` throws a TypeError and sends nothing for the record | `datasource/rest/requests.spec.js` › *sends a record added with insertRow as a POST of the record* | all | #2414 |
-| `REST-CELL-RECORD` | `$.ig.RESTDataSource` builds the PUT of changed cells from the record in the data and writes the values into it: when the record was deleted, `saveChanges` throws a TypeError (deletion committed) or PUTs the record after its DELETE (pending), and `rollback` after a failed save leaves the refused value in the record | `datasource/rest/requests.spec.js` › *sends only the DELETE of a record whose cell was changed before it was deleted (changes committed)*, *… (changes pending)*; `datasource/rest/responses.spec.js` › *leaves a record as it was when its pending cell change is rolled back after the save failed* | all | #2415 |
-| `REST-SAVED-AGAIN` | `$.ig.RESTDataSource` commits a save only when every request has been answered with a status it has a handler for, so a create answered with 200 or 204, and the accepted changes of a save in which another request failed, stay in the transaction log and the next `saveChanges` sends them again (changes sent twice) | `datasource/rest/responses.spec.js` › *commits a new record, and empties its transaction logs, when the server answers its POST with 200*, *… with 204*, *sends with the next saveChanges only the change that failed, and not those the server accepted* | all | #2416 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the

@@ -51,7 +51,7 @@ let shippedDefaults;
  * Gives $.ig.RESTDataSource back the restSettings defaults it was loaded with. Each spec file calls
  * it in beforeEach, so that every test starts from them: a REST data source merges the restSettings
  * it is given into its prototype's, so they become the defaults of every REST data source created
- * after it (known bug REST-SHARED-SETTINGS, #2412, tests/README.md). The defaults are taken at the
+ * after it (#2412, closed as not planned). The defaults are taken at the
  * first call, before the file has created a REST data source.
  */
 export function restoreRestDefaults() {
