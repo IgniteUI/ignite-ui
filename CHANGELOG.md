@@ -275,6 +275,19 @@ adds an entry under "Unreleased" in the same pull request.
 - igZoombar: with jQuery UI 1.14 the left and right scroll buttons of the zoombar's scrollbar show their arrows
   again. jQuery UI 1.14 ignores the `icons` and `text` options the zoombar gave the buttons, so they were empty.
   ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))
+- igVideoPlayer: `destroy` stops the player's timers. A player destroyed less than 200 ms after it was created kept
+  checking its video five times a second, and one with a `height` whose `bookmarks` had been set again kept resizing
+  its video, as long as the page was open, which kept the destroyed player in memory. Destroyed while a banner with
+  `autohide` showed, it still fired `bannerHidden` afterwards, and right after a click or drag on its progress
+  slider, it still moved its video to that time. ([#2393](https://github.com/IgniteUI/ignite-ui/issues/2393))
+- igVideoPlayer: `destroy` of a player created on a `<video>` removes the video of its linked commercials. It stayed
+  in the page, next to the `<video>`, with its handlers, which kept the destroyed player in memory.
+  ([#2406](https://github.com/IgniteUI/ignite-ui/issues/2406))
+- igVideoPlayer: a click on the progress or volume slider no longer leaves a `mouseup` handler on the page. Each
+  click that did not drag left one on `document`, which `destroy` did not remove either, so it kept the destroyed
+  player in memory. On every later mouseup anywhere on the page, each of them fired the slider's `stop` event again,
+  without a handle, and stopped the event, so that `mouseup` handlers on `window` no longer got it.
+  ([#2482](https://github.com/IgniteUI/ignite-ui/issues/2482))
 - igCombo: setting `enableClearButton` to `false` at runtime hides the clear button when it is shown. Since 17.2 the
   button stayed on screen, and a click on it still cleared the selection.
   ([#2444](https://github.com/IgniteUI/ignite-ui/issues/2444))

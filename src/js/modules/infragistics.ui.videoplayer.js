@@ -2440,6 +2440,9 @@
 				this._attachEvents(video);
 				this._renderSources(o.sources, video);
 				this._analyzeSource(video);
+
+				// #2393: the id is kept, so that destroy cancels the first check too
+				this._onVideoStateChangeId =
 				setTimeout(this._onVideoStateChange.bind(this), this._const.VIDEO_STATE_TIMEOUT);
 
 				this._createBigPlayButton();
@@ -4568,6 +4571,9 @@
 				});
 				if (this.options.height) {
 					this.currentVideo.css("height", this.container.height() - bookmarkArea.height());
+
+					// #2393: bookmarks set again would start a second loop, which destroy cannot stop
+					clearTimeout(this._resizeBookmarkAreaTimeoutId);
 					this._resizeBookmarkAreaTimeoutId = setTimeout(this._onPlayerResize.bind(this), 500);
 				}
 			}
@@ -5384,6 +5390,11 @@
 			clearTimeout(this._onVideoStateChangeId);
 			clearTimeout(this._resizeBookmarkAreaTimeoutId);
 
+			// #2393: these ran after destroy too: the ad message's and the banner's hide, and the seek after a slide
+			clearTimeout(this._adHideTimeout);
+			clearTimeout(this._bannerHideTimeout);
+			clearTimeout(this._slideTimeout);
+
 			if (this._oldWidth) {
 				this.element.css("width", this._oldWidth);
 			}
@@ -5426,6 +5437,9 @@
 				this.element.removeClass(css.videoClass);
 				this._restoreExistingVideoProperties(this.element);
 				$(":not(video)", this.container).remove();
+
+				// #2406: the line above keeps every <video>, the one of the linked commercials too
+				this.container.children().not(this.element).remove();
 				this.element.unwrap();
 			} else {
 				this.container.children().remove();
