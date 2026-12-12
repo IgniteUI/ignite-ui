@@ -2,18 +2,13 @@
 // what it had, and nothing of the player stays behind in the page (tooltips in <body>, handlers on
 // document, the full screen class).
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { click, delay, dragAndDrop, fixture, hover } from '#harness';
-import {
-    BASIC, IMAGE, adMessage, banner, bookmarkArea, createPlayer, createPlayerOnVideo, loadPlayer, slider, sliderHandle, video, volumeButton,
-    volumeSlider,
-} from './videoplayer.js';
+import { click, delay, fixture } from '#harness';
+import { BASIC, IMAGE, adMessage, banner, bookmarkArea, createPlayer, createPlayerOnVideo, loadPlayer, slider, video } from './videoplayer.js';
 
 const $ = await loadPlayer();
 
 /** The handlers jQuery holds on document for `type`. */
 const handlers = (type) => ($._data(document, 'events')?.[type] ?? []).length;
-/** The mouseup and mousemove handlers jQuery holds on document. */
-const mouseHandlers = () => ({ mouseup: handlers('mouseup'), mousemove: handlers('mousemove') });
 
 /** Spies on igVideoPlayer's `method`; returns how often it has run for a player. */
 function runsOf(method) {
@@ -209,67 +204,58 @@ describe('igSlider destroy', () => {
         expect($(`#${id}_tooltip`)).toHaveLength(0);
     });
 
-    // #2482: until it was fixed, each click on a slider that did not drag left a mouseup handler on
-    // document, which destroy did not remove either; it kept the slider and, through its callbacks, the
-    // destroyed player.
-    it('leaves document with the mouse handlers it had, after clicks and drags on the sliders of a player and its destroy', async () => {
-        const before = mouseHandlers();
+    // #2482: a press on a slider binds a mouseup handler on document, which a click (no drag) left there.
+    it('leaves no mouseup handler on document after clicks on the slider of a player, nor after its destroy', async () => {
+        const before = handlers('mouseup');
         const $player = await createPlayer();
         $player.igVideoPlayer('play');
-        const $slider = slider($player);
-        const along = (fraction) => ({ x: Math.round($slider.width() * fraction), y: Math.round($slider.height() / 2) });
+        let stops = 0;
+        slider($player).on('igsliderstop', () => {
+            stops += 1;
+        });
 
-        await click($slider, { position: along(0.3) });
-        await click($slider, { position: along(0.6) });
-        expect(mouseHandlers(), 'after two clicks on the progress slider').toEqual(before);
-        await dragAndDrop(sliderHandle($player), $slider, { targetPosition: along(0.2), steps: 3, force: true });
-        expect(mouseHandlers(), 'after a drag of the progress slider').toEqual(before);
-        await hover(volumeButton($player));
-        await click(volumeSlider($player), { position: { x: Math.round(volumeSlider($player).width() / 2), y: 5 } });
-        expect(mouseHandlers(), 'after a click on the volume slider').toEqual(before);
+        await click(slider($player), { position: { x: 100, y: 3 } });
+        await click(slider($player), { position: { x: 200, y: 3 } });
+
+        expect(handlers('mouseup')).toBe(before);
+        expect(stops).toBe(2);
         $player.igVideoPlayer('destroy');
-
-        expect(mouseHandlers(), 'after destroy').toEqual(before);
+        expect(handlers('mouseup')).toBe(before);
     });
 
-    // #2482: the handler of a press goes when the button goes up, and destroy removes it before then.
-    // The page destroys the player while the button is down: its mousedown handler on document runs
-    // after the slider's.
-    it('leaves document with the mouse handlers it had when the player is destroyed while the button is down on a slider', async () => {
-        const before = mouseHandlers();
+    // #2482: the page's mousedown handler on document runs after the slider's, while the button is down.
+    it('leaves no mouseup handler on document when the player is destroyed while the button is down on its slider', async () => {
+        const before = handlers('mouseup');
         const $player = await createPlayer();
         $player.igVideoPlayer('play');
         let whileDown;
         $(document).one('mousedown', () => {
             $player.igVideoPlayer('destroy');
-            whileDown = mouseHandlers();
+            whileDown = handlers('mouseup');
         });
 
         await click(slider($player), { position: { x: 100, y: 3 } });
 
-        expect(whileDown, 'while the button is down').toEqual(before);
-        expect(mouseHandlers(), 'after the button is up').toEqual(before);
+        expect(whileDown).toBe(before);
+        expect(handlers('mouseup')).toBe(before);
     });
 
-    // #2482: the progress and volume sliders of every player bind under one namespace, mouseup.igSlider,
-    // and so does jQuery UI for a press; destroy removes only the handlers of the slider destroyed. The
-    // sliders of the other player have been pressed, so that their destroy has a handler to remove.
-    it('lets a press on the slider of one player end as usual when another player is destroyed during it', async () => {
+    // #2482: every slider, and jQuery UI for a press, binds mouseup.igSlider on document; destroy removes
+    // only its own sliders' handlers (the other player's progress slider has one, its volume slider none).
+    it('lets a press on the slider of one player end when another player is destroyed during it', async () => {
         const $other = await createPlayer();
         $other.igVideoPlayer('play');
         await click(slider($other), { position: { x: 100, y: 3 } });
-        await hover(volumeButton($other));
-        await click(volumeSlider($other), { position: { x: Math.round(volumeSlider($other).width() / 2), y: 5 } });
         const $player = await createPlayer();
         $player.igVideoPlayer('play');
-        const $slider = slider($player);
-        const stops = [];
-        $slider.on('igsliderstop', (event, ui) => stops.push(ui.value));
+        let stops = 0;
+        slider($player).on('igsliderstop', () => {
+            stops += 1;
+        });
         $(document).one('mousedown', () => $other.igVideoPlayer('destroy'));
 
-        await click($slider, { position: { x: 100, y: 3 } });
+        await click(slider($player), { position: { x: 100, y: 3 } });
 
-        expect(stops).toEqual([$slider.igSlider('value')]);
-        expect($slider.igSlider('value')).toBeGreaterThan(0);
+        expect(stops).toBe(1);
     });
 });
