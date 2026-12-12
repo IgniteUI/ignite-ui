@@ -73,6 +73,8 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `VIDEOPLAYER-COMMERCIAL-VIDEO` | igVideoPlayer: `destroy` of a player created on a `<video>` removes what it added around it except other `<video>` elements, so the `<video>` of the linked commercials stays in the page with its handlers, which hold the destroyed player (a leak) | `videoplayer/destroy.spec.js` › *igVideoPlayer destroy* › *takes away the video of its linked commercials when it is on a <video>* | all | #2406 |
+| `VIDEOPLAYER-STATE-TIMER` | igVideoPlayer: destroyed less than 200 ms after it is created, the player keeps checking its video every 200 ms (its first check is scheduled without keeping the timer, so `destroy` cannot cancel it), a leak | `videoplayer/destroy.spec.js` › *igVideoPlayer destroy* › *does not check its video any more when it is destroyed right after it is created* | all | #2393 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
