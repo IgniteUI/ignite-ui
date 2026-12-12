@@ -273,6 +273,11 @@ adds an entry under "Unreleased" in the same pull request.
   the page with its handlers, which kept the destroyed player in memory; destroyed while a commercial played, the
   commercial went on playing and threw `Cannot read properties of undefined (reading 'bookmarks')` at its end. The
   page's own content of the `<video>` was removed. ([#2406](https://github.com/IgniteUI/ignite-ui/issues/2406))
+- igVideoPlayer: a click on the progress or volume slider no longer leaves a `mouseup` handler on the page. Each
+  click that did not drag left one on `document`, which `destroy` did not remove either, so it kept the destroyed
+  player in memory. On every later mouseup anywhere on the page, each of them fired the slider's `stop` event again,
+  without a handle, and stopped the event, so that `mouseup` handlers on `window` no longer got it.
+  ([#2482](https://github.com/IgniteUI/ignite-ui/issues/2482))
 
 ### Security
 
