@@ -141,6 +141,29 @@ describe('igUpload single mode', () => {
         server.release();
     });
 
+    it('cancels the next file while it uploads, after the first one finished, and keeps both in its data', async () => {
+        const server = await fakeServer({ hold: true });
+        const $upload = autoUpload();
+        const first = waitForEvent($upload, 'iguploadfileuploaded');
+        await choose($upload, file('first.xml'));
+        await expect.poll(() => server.posts.length).toBe(1);
+        server.release();
+        await first;
+        const aborted = waitForEvent($upload, 'iguploadfileuploadaborted');
+        await choose($upload, file('second.xml'));
+        await expect.poll(() => server.posts.length).toBe(2);
+
+        await click(fileCancelButton($upload, 1));
+        const { ui } = await aborted;
+
+        expect(ui).toMatchObject({ fileId: 1, filePath: 'second.xml' });
+        expect(fileProgressBar($upload, 1)).toHaveLength(0);
+        expect(fileCancelButton($upload, 1)).toHaveLength(0);
+        expect(isDisabled(browseButton($upload))).toBe(false);
+        expect(filesData($upload).filesInfo).toHaveLength(2);
+        server.release();
+    });
+
     it('waits for the Upload button without autostartupload, and uploads on a click on it', async () => {
         const server = await fakeServer({ hold: true });
         const $upload = createUpload({ mode: 'single', autostartupload: false });
