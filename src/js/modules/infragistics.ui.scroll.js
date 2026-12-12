@@ -1327,7 +1327,8 @@
 				var elemObject = $(inElement);
 
 				if (elemObject.length) {
-					elemObject.on({
+					/* The same handler each time, kept so that destroy can unbind it */
+					this._linkedHBarEvts = this._linkedHBarEvts || {
 						scroll: function (e) {
 							var ignoreSync = self._ignoreHScrollBarEvents;
 							self._ignoreHScrollBarEvents = false;
@@ -1344,7 +1345,8 @@
 								}
 							}
 						}
-					});
+					};
+					elemObject.on(this._linkedHBarEvts);
 
 					if (this._linkedHBar && this._linkedHBar[ 0 ] !== elemObject[ 0 ]) {
 						//make sure if there ware prviously linked another scrollbar to not scroll
@@ -1366,7 +1368,8 @@
 				var elemObject = $(inElement);
 
 				if (elemObject.length) {
-					elemObject.on({
+					/* The same handler each time, kept so that destroy can unbind it */
+					this._linkedVBarEvts = this._linkedVBarEvts || {
 						scroll: function (e) {
 							var ignoreSync = self._ignoreVScrollBarEvents;
 							self._ignoreVScrollBarEvents = false;
@@ -1385,7 +1388,8 @@
 							}
 						}
 
-					});
+					};
+					elemObject.on(this._linkedVBarEvts);
 
 					if (this._linkedVBar && this._linkedVBar[ 0 ] !== elemObject[ 0 ]) {
 						//make sure if there ware prviously linked another scrollbar to not scroll
@@ -4039,8 +4043,14 @@
 				this._observer.disconnect();
 			}
 			if (this._evts) {
-				this.element.off(this._evts);
+				this._container.off(this._evts);
 				delete this._evts;
+				if (this._linkedHBar && this._linkedHBarEvts) {
+					this._linkedHBar.off(this._linkedHBarEvts);
+				}
+				if (this._linkedVBar && this._linkedVBarEvts) {
+					this._linkedVBar.off(this._linkedVBarEvts);
+				}
 
 				if (this._hBarDrag) {
 					this._hBarDrag.remove();
