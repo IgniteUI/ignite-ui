@@ -423,6 +423,10 @@
 				.removeData("slider")
 				.off(".slider");
 
+			// #2482: a press that has not ended yet leaves its handler on document; only this slider's goes
+			if (this._mouseUpHandler) {
+				$(document).off("mouseup." + this.widgetName, this._mouseUpHandler);
+			}
 			this._mouseDestroy();
 
 			return this;
@@ -515,6 +519,10 @@
 			this._slide(event, index, normValue);
 			this._animateOff = true;
 
+			// #2482: the handler of a press whose mouseup never reached it (the page stopped it) goes before the next is bound
+			if (this._mouseUpHandler) {
+				$(document).off("mouseup." + this.widgetName, this._mouseUpHandler);
+			}
 			this._mouseUpHandler = function (event) {
 				return self._mouseStop(event);
 			};
@@ -547,6 +555,9 @@
 
 		_mouseStop: function (event) {
 			var self = this;
+
+			// #2482: the handler _mouseCapture bound on document for this press goes with the release that ends it
+			$(document).off("mouseup." + this.widgetName, this._mouseUpHandler);
 			this.handles.removeClass("ui-state-active");
 
 			// S.S. November 22, 2011, Bug #76208 If mouseSliding is set to false right away a sync issue appears because the

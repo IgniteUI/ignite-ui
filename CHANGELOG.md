@@ -261,6 +261,19 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igVideoPlayer: `destroy` stops the player's timers. A player destroyed less than 200 ms after it was created kept
+  checking its video five times a second, and one with a `height` whose `bookmarks` had been set again kept resizing
+  its video, as long as the page was open, which kept the destroyed player in memory. Destroyed while a banner with
+  `autohide` showed, it still fired `bannerHidden` afterwards, and right after a click or drag on its progress
+  slider, it still moved its video to that time. ([#2393](https://github.com/IgniteUI/ignite-ui/issues/2393))
+- igVideoPlayer: `destroy` of a player created on a `<video>` removes the video of its linked commercials. It stayed
+  in the page, next to the `<video>`, with its handlers, which kept the destroyed player in memory.
+  ([#2406](https://github.com/IgniteUI/ignite-ui/issues/2406))
+- igVideoPlayer: a click on the progress or volume slider no longer leaves a `mouseup` handler on the page. Each
+  click that did not drag left one on `document`, which `destroy` did not remove either, so it kept the destroyed
+  player in memory. On every later mouseup anywhere on the page, each of them fired the slider's `stop` event again,
+  without a handle, and stopped the event, so that `mouseup` handlers on `window` no longer got it.
+  ([#2482](https://github.com/IgniteUI/ignite-ui/issues/2482))
 
 ### Security
 
