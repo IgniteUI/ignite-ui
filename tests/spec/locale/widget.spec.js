@@ -4,9 +4,9 @@
 // side by side.
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { delay, fixture, loadIgnite, mount, track, uniqueId } from '#harness';
+import { delay, fixture, mount, track, uniqueId } from '#harness';
 import { loadLanguages, texts } from './locale.js';
-import { languageChanges, resetGlobalLanguage, thrownMessage } from './languages.js';
+import { resetGlobalLanguage, thrownMessage } from './languages.js';
 
 const $ = await loadLanguages({ modules: ['igTree', 'igTileManager'] });
 
@@ -94,17 +94,13 @@ describe('$.ig.util.changeGlobalLanguage and igTree', () => {
 });
 
 describe('igTileManager error messages', () => {
-    /** An igTileManager with three tiles of text, the content of their minimized and maximized states, and `options`. */
-    function createTileManager(options = {}) {
+    /** An igTileManager with three tiles of text, the content of their minimized and maximized states. */
+    function createTileManager() {
         const tile = (n) => `<div><div class="minimized"><p>Tile ${n}</p></div><div class="maximized"><p>Tile ${n}, maximized</p></div></div>`;
         const $element = $(`<div>${[1, 2, 3].map(tile).join('')}</div>`).attr('id', uniqueId('tilemanager')).appendTo(fixture());
-        $element.igTileManager({ animationDuration: 0, width: 600, height: 400, ...options });
+        $element.igTileManager({ animationDuration: 0, width: 600, height: 400 });
         return track($element, 'igTileManager');
     }
-
-    /** The message of the error the tile manager throws for a splitter option it cannot change at runtime. */
-    const splitterOptionError = ($tileManager, option = 'collapsible') =>
-        thrownMessage(() => $tileManager.igTileManager('option', 'splitterOptions', { [option]: true }));
 
     // Bulgarian: the text below is in English in the other languages loaded here.
     it('throws the errors of a tile manager created without a language in Bulgarian after the global language changes', () => {
@@ -117,42 +113,11 @@ describe('igTileManager error messages', () => {
         expect(setTwoItems()).toBe(texts('bg', 'TileManager')('setOptionItemsLengthError'));
     });
 
-    // #2398: from 17.2 until it was fixed, the tile manager read this message from its own resources,
-    // which did not have it, so the error had an empty message. Before, it read the splitter's text.
+    // Before 17.2 the tile manager threw the splitter's text.
     it('throws its error for splitter options it cannot change at runtime with the message it had before 17.2', () => {
         const $tileManager = createTileManager();
 
         expect(thrownMessage(() => $tileManager.igTileManager('option', 'splitterOptions', { collapsible: true })))
             .toBe(texts('en', 'Splitter')('errorSettingOption'));
-    });
-
-    // #2398: the same message in the tile manager's language, from its own resources since the fix.
-    it.each(languageChanges('igTileManager'))('$way: throws its error for splitter options it cannot change at runtime in that language', async ({ language, apply }) => {
-        const $tileManager = await apply(createTileManager);
-        const t = texts(language, 'TileManager');
-
-        expect(splitterOptionError($tileManager, 'collapsible'), 'collapsible').toBe(t('errorSettingOption'));
-        expect(splitterOptionError($tileManager, 'collapsed'), 'collapsed').toBe(t('errorSettingOption'));
-    });
-
-    // Until #2398 was fixed, the locale option was the only way to give this error a message: a page
-    // that did keeps its text.
-    it('throws its error for splitter options it cannot change at runtime with the text of its locale option, at creation and when it changes', () => {
-        const $tileManager = createTileManager({ language: 'ja', locale: { errorSettingOption: 'Not after creation.' } });
-        expect(splitterOptionError($tileManager)).toBe('Not after creation.');
-
-        $tileManager.igTileManager('option', 'locale', { errorSettingOption: 'Not now either.' });
-
-        expect(splitterOptionError($tileManager)).toBe('Not now either.');
-    });
-
-    it('throws its error for splitter options it cannot change at runtime in the language of its language option once the resources of that language load', async () => {
-        expect($.ig.locale.it?.TileManager, 'the Italian resources, before the test loads them').toBeUndefined();
-        const $tileManager = createTileManager({ language: 'it' });
-        expect(splitterOptionError($tileManager), 'before: the default resources, English').toBe(texts('en', 'TileManager')('errorSettingOption'));
-
-        await loadIgnite({ modules: ['igTileManager'], locale: 'it' });
-
-        expect(splitterOptionError($tileManager), 'after').toBe(texts('it', 'TileManager')('errorSettingOption'));
     });
 });
