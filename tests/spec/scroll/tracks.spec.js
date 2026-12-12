@@ -121,6 +121,57 @@ describe('igScroll scrollbar tracks', () => {
         expect(thumbEnd, `the thumb, ${Math.round(thumbStart)} to ${Math.round(thumbEnd)}px along the track, ends after the pointer`).toBeGreaterThan(pointer);
     });
 
+    // The default page (bigIncrementStep null: the element's height or width) moves each thumb here
+    // 10px farther than its length: a 2000px content gives the vertical track (355px) a 63px thumb that
+    // a page moves 73px, a 3000px content gives the horizontal track (555px) a 103px thumb that a page
+    // moves 113px. The points, 214px and 334px along the tracks, are in the middle of the gap between
+    // the thumb after the second page and after the third (209–219px, 329–339px), 5px from either side
+    // on jQuery 1.9, 3 and 4 alike (1.9 rounds the thumb's length, and places the thumb with it). The
+    // press is triggered at the point, with the mouse parked outside, for the reason given above.
+    //
+    // The hold is to end with the thumb at the pointer: on the last page before the thumb would pass
+    // the pointer, or on the page with which it reaches or passes it. Either leaves the thumb less than
+    // a page's move from the pointer, and the content short of its end; a hold that scrolls on leaves
+    // the thumb a page or more past the pointer.
+    //
+    // Known bug SCROLL-TRACK-HOLD-PAGE, #2507 (tests/README.md): since 647946ccd (18.1) a thumb is
+    // track² / content px long (at least minThumbSize) and is placed over the track less the thumb,
+    // so a page of the element's length moves it farther than its length (before, it was track ×
+    // element / content px, and a page moved it exactly its length). The thumb jumps the pointer, the
+    // check in _scrollTimeoutY and _scrollTimeoutX (the pointer inside the thumb) never holds, and the
+    // content scrolls on to the end.
+    it.each([
+        { axis: 'vertical', track: 'vTrack', options: { scrollHeight: 2000 }, at: { offsetY: 214 } },
+        { axis: 'horizontal', track: 'hTrack', options: { scrollWidth: 3000 }, at: { offsetX: 334 } },
+    ])('stops scrolling with the thumb at the pointer when the mouse button is held on the $axis track and a page moves the thumb farther than its length', async ({ axis, track, options, at }) => {
+        await hover(outside());
+        const $scroll = mountScroll(options);
+        const $track = parts($scroll)[track]();
+        const record = recordSteps($scroll);
+
+        trigger($track, 'mousedown', at);
+        // The first page at once, the next ones from 250ms on, a page every 50ms (HOLD_STEP).
+        await expect.poll(() => record.steps().length).toBeGreaterThanOrEqual(2);
+        await untilStill($scroll, { interval: HOLD_STEP * 6 });
+        trigger($track, 'mouseup');
+
+        const vertical = axis === 'vertical';
+        const [start, length] = vertical ? ['top', 'height'] : ['left', 'width'];
+        const { at: thumbStart } = thumbPlace($scroll, axis);
+        const thumbLength = (vertical ? parts($scroll).vThumb() : parts($scroll).hThumb())[0].getBoundingClientRect()[length];
+        const thumbEnd = thumbStart + thumbLength;
+        const trackLength = $track[0].getBoundingClientRect()[length];
+        // The page is the element's length; the thumb moves as far along the track's free length (the
+        // track less the thumb) as the content along the length it can scroll (thumbPlace).
+        const room = $scroll[0].getBoundingClientRect()[length];
+        const scrollable = (vertical ? options.scrollHeight : options.scrollWidth) - room;
+        const pageMove = room / scrollable * (trackLength - thumbLength);
+        const pointer = at.offsetY ?? at.offsetX;
+        const away = Math.max(thumbStart - pointer, pointer - thumbEnd, 0);
+        expect(away, `the thumb, ${Math.round(thumbStart)} to ${Math.round(thumbEnd)}px along the track, is no more than a page's move (${Math.round(pageMove)}px) from the pointer at ${pointer}px`).toBeLessThanOrEqual(pageMove);
+        expect(scrolled($scroll)[start], 'the content stops short of its end').toBeLessThan(scrollable);
+    });
+
     // A thumb is narrower than its track (9px of 15px with the mouse over the scrollbar, 5px without),
     // so a press can land on the track beside the thumb, level with it: the thumb is at the pointer
     // already, and there is no page to scroll. With the same 5000px content, the points are 1px from

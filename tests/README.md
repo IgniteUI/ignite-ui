@@ -73,6 +73,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `SCROLL-TRACK-HOLD-PAGE` | Holding the mouse button on the track of an igScroll custom scrollbar, with the default page (`bigIncrementStep` null), can scroll on past the pointer to the end of the content: since 647946ccd (18.1) a thumb is `track² / content` px long (at least `minThumbSize`) and placed over `track − thumb` for `content − element`, so a page moves it farther than its length and it can jump the pointer, which the check in `_scrollTimeoutY` and `_scrollTimeoutX` (the pointer inside the thumb) never catches; before, a thumb was `track × element / content` px and a page moved it exactly its length (regression) | `scroll/tracks.spec.js` › *stops scrolling with the thumb at the pointer when the mouse button is held on the $axis track and a page moves the thumb farther than its length* (both rows) | all | #2507 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
