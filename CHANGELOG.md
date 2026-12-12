@@ -45,9 +45,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 - igCombo Knockout binding: a combo that is destroyed, or removed by Knockout (an `if` that turns false, a
   `foreach` item that is removed), no longer stays in memory through the view model. Its drop-down and items kept
-  their bindings to the data source and to the records, and a destroyed combo kept them all, together with its
-  `selectionChanged` handler, and changing `selectedItems` or the observables of `igComboVisible` and
-  `igComboDisable` afterwards threw `cannot call methods on igCombo prior to initialization`.
+  their bindings to the data source and to the records, and a destroyed combo kept them all, together with the
+  binding's `selectionChanged` handler, and changing `selectedItems` afterwards threw
+  `cannot call methods on igCombo prior to initialization`.
   ([#2461](https://github.com/IgniteUI/ignite-ui/issues/2461))
 - igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
