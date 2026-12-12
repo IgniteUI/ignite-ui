@@ -264,6 +264,13 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igDataSource, igGrid: a data source with a schema given as options (`schema: { fields: [...] }`), such as the one
+  igGrid and igHierarchicalGrid make from their columns, reads a table given by its id or as HTML text, and the
+  records a function returns. It threw `unknown data source type: htmlTableId` (`htmlTableString`, `function`), so
+  a grid with columns could not be created on such a source, and a grid that generated its columns from a table id
+  or HTML threw when it was bound again. What a function returns is read by its type: an array, a JSON object, an
+  XML document, or a table, list or select element.
+  ([#2353](https://github.com/IgniteUI/ignite-ui/issues/2353))
 
 ### Security
 

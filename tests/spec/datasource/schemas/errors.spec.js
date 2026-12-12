@@ -2,8 +2,9 @@
 // bind one. A schema's error starts with what it was reading (the localized messages of
 // infragistics.datasource-en.js) and ends with the cause.
 import { describe, expect, it } from 'vitest';
-import { loadIgnite } from '#harness';
-import { trackFields, tracksXml, xmlDocument } from './sources.js';
+import { loadIgnite, uniqueId } from '#harness';
+import { productTable } from '../data.js';
+import { productTableHtml, trackFields, tracksXml, xmlDocument } from './sources.js';
 
 const $ = await loadIgnite({ modules: ['infragistics.datasource'], theme: false });
 
@@ -87,5 +88,38 @@ describe('$.ig.DataSource errors', () => {
         expect(() => dataSource.dataBind()).toThrow(new Error(
             'The supplied data source is an xml document, but there is no defined data schema ($.IgDataSchema) ',
         ));
+    });
+
+    // #2353: a schema given as options reads what a function returns by its own type. Text is not
+    // parsed and an id is not looked up: the data source cannot tell what they are, as it cannot for
+    // such a source without a type, and a scalar is invalid, as it is as a source.
+    it.each([
+        ['JSON text', () => JSON.stringify([{ ProductID: 1 }])],
+        ['XML text', () => tracksXml()],
+        ['the id of a table', () => {
+            const table = productTable();
+            table.id = uniqueId('table');
+            return table.id;
+        }],
+        ['a table as HTML text', () => productTableHtml()],
+        ['a jQuery object', () => $(productTable())],
+        ['an HTML document', () => document],
+        ['an XML element, not a document', () => xmlDocument(tracksXml()).documentElement],
+        ['a function', () => () => [{ ProductID: 1 }]],
+    ])('throws that it cannot tell what a function returns with a schema given as options: %s', (_, value) => {
+        const dataSource = new $.ig.DataSource({ dataSource: () => value(), schema: { fields: PRODUCT_FIELDS } });
+
+        expect(() => dataSource.dataBind())
+            .toThrow(new Error('Cannot determine the data source type. Please specify if it is JSON or XML data.'));
+    });
+
+    it.each([
+        ['a date', new Date(2024, 0, 1)],
+        ['a number', 5],
+        ['a boolean', true],
+    ])('throws when a function with a schema given as options returns %s', (_, value) => {
+        const dataSource = new $.ig.DataSource({ dataSource: () => value, schema: { fields: PRODUCT_FIELDS } });
+
+        expect(() => dataSource.dataBind()).toThrow(new Error('The supplied data source is invalid. It happens to be a scalar.'));
     });
 });

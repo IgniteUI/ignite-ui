@@ -1973,6 +1973,10 @@
 					} else {
 						this._schema = new $.ig.DataSchema(this._runtimeType, this.settings.schema);
 					}
+					/* #2353: dataBind reads a table given by its id or as HTML text as the table element */
+					if (this._schema._type === "htmlTableId" || this._schema._type === "htmlTableString") {
+						this._schema._type = "htmlTableDom";
+					}
 					this._schema._pk = this.settings.primaryKey;
 				}
 
@@ -3982,7 +3986,7 @@
 			*/
 			/* think about when would this._data be different than null at all? in which scenarios ? */
 			var table, tableObj, dsObj, ds, s, p = this.settings, args,
-				resKey, noCancel = true, callDataBound = true, f, fApplied;
+				resKey, noCancel = true, callDataBound = true, f, fApplied, dataType, nodeName;
 			this._transactionLog = [];
 			this._accumulatedTransactionLog = [];
 
@@ -4023,6 +4027,36 @@
 						/* determine context and pass parameters */
 						this._data = p.dataSource(); // this.dataSource is a function
 						if (this.schema() && this.settings.localSchemaTransform) {
+							/* #2353: a schema given as options is made with the type "function", which no schema
+							reads. Read what the function returned by its own type: an array, a JSON object, an XML
+							document, or a table, list or select element. Anything else (text, a scalar) is not
+							parsed or looked up, and throws as a data source of unknown or scalar type does.
+							A $.ig.DataSchema the page made is used as it is */
+							if (this.schema()._type === "function" && this.schema() !== this.settings.schema) {
+								dataType = $.ig.util.getType(this._data);
+								nodeName = this._data && this._data.nodeName ? this._data.nodeName.toLowerCase() : "";
+								if (dataType === "null" || dataType === "undefined") {
+									/* no records, as for an empty data source */
+									this._data = [];
+									break;
+								} else if (dataType === "array") {
+									this.schema()._type = "array";
+								} else if ($.isPlainObject(this._data)) {
+									this.schema()._type = "json";
+								} else if (this._data.nodeType === 9 && $.isXMLDoc(this._data)) {
+									this.schema()._type = "xml";
+								} else if (nodeName === "table") {
+									this.schema()._type = "htmlTableDom";
+								} else if (nodeName === "ul" || nodeName === "ol") {
+									this.schema()._type = "htmlListDom";
+								} else if (nodeName === "select") {
+									this.schema()._type = "htmlSelectDom";
+								} else if (dataType === "number" || dataType === "boolean" || dataType === "date") {
+									throw new Error($.ig.util.getLocaleValue("DataSourceLocale", "invalidDataSource"));
+								} else {
+									throw new Error($.ig.util.getLocaleValue("DataSourceLocale", "unknownDataSource"));
+								}
+							}
 							this._data = this.schema().transform(this._data); // Q: do we store the normalized data in this._data, or in this._dataView ?
 						}
 						break;
