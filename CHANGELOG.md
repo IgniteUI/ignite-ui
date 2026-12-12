@@ -43,6 +43,10 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDataSource: `$.ig.RESTDataSource`, which igGrid uses when it has `restSettings`, takes a new record as saved
+  when the server answers its POST with 200 OK or 204 No Content, as it already did with 201 Created. The record
+  stayed in the transaction log, so the next `saveChanges` sent it again and the server created it twice.
+  ([#2416](https://github.com/IgniteUI/ignite-ui/issues/2416))
 - igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
   (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
