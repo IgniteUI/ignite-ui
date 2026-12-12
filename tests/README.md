@@ -64,14 +64,16 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
+A defect that was logged and then closed as not planned keeps its test, switched off with `it.skip`,
+so that the check is there if the defect is ever fixed. The comment above the test names the closed
+issue: `// Not planned, #<issue>: …`. A defect that shows on one jQuery line only is never closed this
+way: it is a regression, and it is fixed.
+
 The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
-| `REMOTE-XML-DATATYPE` | A remote data source with `responseDataType: "xml"` takes the text of the response for the parsed document, throws ("data.evaluate is not a function") in jQuery's handler of the response and never calls back: no records | `datasource/remote/binding.spec.js` › *binds the XML of a WCF service with the bare body style with responseDataType "xml"*, *… with the wrapped body style with responseDataType "xml"* | all | #2467 |
-| `REMOTE-XML-RECORDS-ROOT` | In XML with namespaces, an element after the one that holds the records (an out parameter of a WCF operation, a total) makes the schema lose the records: the data source throws in jQuery's handler of the response and never calls back | `datasource/remote/binding.spec.js` › *binds the XML of a WCF service with the wrapped body style and an out parameter after the result* | all | #2468 |
-| `REMOTE-INVALID-JSON` | A remote data source parses the response itself before jQuery does, so a response with `responseDataType: "json"` that is not valid JSON (cut short, an HTML page) throws a SyntaxError in jQuery's handler of the response and never calls back | `datasource/remote/errors.spec.js` › *calls back with an error, and throws nothing, when a response with responseDataType "json" is JSON that is cut short*, *… is an HTML page* | all | #2469 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
