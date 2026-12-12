@@ -101,8 +101,6 @@ describe('igCombo on a <select multiple>', () => {
         return createCombo({ dataSource: people(), textKey: 'Name', valueKey: 'ID', ...options }, { html: '<select multiple></select>' });
     }
 
-    // Known bug COMBO-SELECT-MULTIPLE-JQ4, #2304 (tests/README.md): jQuery 4 gives the attribute's value
-    // ("") for .attr("multiple"), and the combo compares it with "multiple".
     it('turns multiple selection on', async () => {
         const $select = await selectCombo();
 
