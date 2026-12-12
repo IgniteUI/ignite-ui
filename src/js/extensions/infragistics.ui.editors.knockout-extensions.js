@@ -39,12 +39,58 @@
 			}
 		}
 	}
+
+	// #2466: the key under which an editor's element keeps the observable that says whether its binding is alive.
+	var ALIVE_KEY = "igEditorKnockoutBindingAlive";
+
+	// #2466: ends the binding of the editor `widgetName` on `element` with the editor. Once the editor's own
+	// destroy has run (which can still commit a value the user typed), the binding's handlers are unbound and
+	// its update stops reading the view model's observable, which drops its subscription; Knockout's cleanup
+	// of the node destroys the editor only if it is still there. Returns the function the binding binds its
+	// handlers to the editor with.
+	function bindEditorLifetime(element, widgetName) {
+		var editor = $(element),
+			instance = editor.data(widgetName),
+			destroy = instance.destroy,
+			alive = ko.observable(true),
+			handlers = [];
+
+		ko.utils.domData.set(element, ALIVE_KEY, alive);
+		instance.destroy = function () {
+			var result = destroy.apply(this, arguments),
+				handler;
+			while (handlers.length) {
+				handler = handlers.pop();
+				editor.off(handler.type, handler.fn);
+			}
+			alive(false);
+			return result;
+		};
+		ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
+			if (editor.data(widgetName)) {
+				editor[ widgetName ]("destroy");
+			}
+		});
+		return function (type, fn) {
+			editor.on(type, fn);
+			handlers.push({ type: type, fn: fn });
+		};
+	}
+
+	// #2466: whether the editor of the binding on `element` is still there. The binding's update calls it
+	// first, so that it depends on it and stops depending on anything else once the editor is destroyed.
+	function editorIsAlive(element) {
+		var alive = ko.utils.domData.get(element, ALIVE_KEY);
+		return !alive || alive();
+	}
+
 	ko.bindingHandlers.igTextEditor = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.value = ko.utils.unwrapObservable(options.value);
 			editor.igTextEditor(options);
+			on = bindEditorLifetime(element, "igTextEditor");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onChange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -54,7 +100,7 @@
 			if (options.updateMode.toLowerCase() === "onchange") {
 
 				//In that case the model is updated on valueChanged event
-				editor.on("igtexteditorvaluechanged", function (event, args) {
+				on("igtexteditorvaluechanged", function (event, args) {
 					if (ko.isObservable(valueAccessor().value)) {
 						valueAccessor().value(args.newValue);
 					} else {
@@ -64,7 +110,7 @@
 			} else {
 
 				//In that case the model is updated on textChanged event
-				editor.on("igtexteditortextchanged", function (event, args) {
+				on("igtexteditortextchanged", function (event, args) {
 					// N.A. December 9th, 2016 #577 Don't update editor value, while typing. It is updated only on blur.
 					editor.data("igTextEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
@@ -76,7 +122,7 @@
 				if (options.listItems !== undefined) {
 
 					//In that case the model is updated dropDownItemSelecting event
-					editor.on("igtexteditordropdownitemselecting", function (event, args) {
+					on("igtexteditordropdownitemselecting", function (event, args) {
 						if (ko.isObservable(valueAccessor().value) && args.item !== undefined) {
 							valueAccessor().value(args.item.innerText);
 						} else if (args.item !== undefined) {
@@ -85,12 +131,12 @@
 					});
 				}
 			}
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igTextEditor("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element);
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			value = ko.utils.unwrapObservable(valueAccessor().value);
 			current = editor.igTextEditor("value");
 			if (current !== value && !editor.data("igTextEditor")._doNotUpdate) {
@@ -101,10 +147,11 @@
 	};
 	ko.bindingHandlers.igDatePicker = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.value = ko.utils.unwrapObservable(options.value);
 			editor.igDatePicker(options);
+			on = bindEditorLifetime(element, "igDatePicker");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onchange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -114,7 +161,7 @@
 			if (options.updateMode.toLowerCase() === "onchange") {
 
 				//In that case the model is updated on valueChanged event
-				editor.on("igdatepickervaluechanged", function (event, args) {
+				on("igdatepickervaluechanged", function (event, args) {
 					if (ko.isObservable(valueAccessor().value)) {
 
 						//T.P. #153479 Fix to use value instead of text, because editor sets date value and we should rely on that date, but not text.
@@ -126,12 +173,12 @@
 			} else {
 				throw new Error($.ig.Editor.locale.updateModeNotSupported);
 			}
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igDatePicker("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element), parsedDate, val;
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			value = ko.utils.unwrapObservable(valueAccessor().value);
 
 			//T.P. fix for bug #147833 When the value is null on initial state the extension should work correclty. #190615 When observable is created without value it's undefined
@@ -173,10 +220,11 @@
 	};
 	ko.bindingHandlers.igDateEditor = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.value = ko.utils.unwrapObservable(options.value);
 			editor.igDateEditor(options);
+			on = bindEditorLifetime(element, "igDateEditor");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onchange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -186,7 +234,7 @@
 			if (options.updateMode.toLowerCase() === "onchange") {
 
 				//In that case the model is updated on valueChanged event
-				editor.on("igdateeditorvaluechanged", function (event, args) {
+				on("igdateeditorvaluechanged", function (event, args) {
 					if (ko.isObservable(valueAccessor().value)) {
 
 						//T.P. #153479 Fix to use value instead of text, because editor sets date value and we should rely on that date, but not text.
@@ -198,12 +246,12 @@
 			} else {
 				throw new Error($.ig.Editor.locale.updateModeNotSupported);
 			}
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igDateEditor("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element), parsedDate, val;
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			value = ko.utils.unwrapObservable(valueAccessor().value);
 
 			//T.P. fix for bug #147833 When the value is null on initial state the extension should work correclty. #190615 When observable is created without value it's undefined
@@ -245,10 +293,11 @@
 	};
 	ko.bindingHandlers.igNumericEditor = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.value = ko.utils.unwrapObservable(options.value);
 			editor.igNumericEditor(options);
+			on = bindEditorLifetime(element, "igNumericEditor");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onchange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -258,7 +307,7 @@
 			if (options.updateMode.toLowerCase() === "onchange") {
 
 				//In that case the model is updated on valueChanged event
-				editor.on("ignumericeditorvaluechanged", function (event, args) {
+				on("ignumericeditorvaluechanged", function (event, args) {
 					if (ko.isObservable(valueAccessor().value)) {
 						valueAccessor().value(args.newValue);
 					} else {
@@ -268,7 +317,7 @@
 			} else {
 
 				//In that case the model is updated on textChanged event
-				editor.on("ignumericeditortextchanged", function (event, args) {
+				on("ignumericeditortextchanged", function (event, args) {
 					args.owner._processValueChanging(args.text);
 					editor.data("igNumericEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
@@ -278,12 +327,12 @@
 					}
 				});
 			}
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igNumericEditor("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element);
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			value = ko.utils.unwrapObservable(valueAccessor().value);
 
 			// Related to #695. Editors should allow empty string.
@@ -307,10 +356,11 @@
 	};
 	ko.bindingHandlers.igCurrencyEditor = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.value = ko.utils.unwrapObservable(options.value);
 			editor.igCurrencyEditor(options);
+			on = bindEditorLifetime(element, "igCurrencyEditor");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onchange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -320,7 +370,7 @@
 			if (options.updateMode.toLowerCase() === "onchange") {
 
 				//In that case the model is updated on valueChanged event
-				editor.on("igcurrencyeditorvaluechanged", function (event, args) {
+				on("igcurrencyeditorvaluechanged", function (event, args) {
 					if (ko.isObservable(valueAccessor().value)) {
 						valueAccessor().value(args.newValue);
 					} else {
@@ -330,7 +380,7 @@
 			} else {
 
 				//In that case the model is updated on textChanged event
-				editor.on("igcurrencyeditortextchanged", function (event, args) {
+				on("igcurrencyeditortextchanged", function (event, args) {
 					args.owner._processValueChanging(args.text);
 					editor.data("igCurrencyEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
@@ -340,12 +390,12 @@
 					}
 				});
 			}
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igCurrencyEditor("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element);
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			value = ko.utils.unwrapObservable(valueAccessor().value);
 
 			// Related to #695. Editors should allow empty string.
@@ -367,10 +417,11 @@
 	};
 	ko.bindingHandlers.igPercentEditor = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.value = ko.utils.unwrapObservable(options.value);
 			editor.igPercentEditor(options);
+			on = bindEditorLifetime(element, "igPercentEditor");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onChange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -380,7 +431,7 @@
 			if (options.updateMode.toLowerCase() === "onchange") {
 
 				//In that case the model is updated on valueChanged event
-				editor.on("igpercenteditorvaluechanged", function (event, args) {
+				on("igpercenteditorvaluechanged", function (event, args) {
 					if (ko.isObservable(valueAccessor().value)) {
 						valueAccessor().value(args.newValue);
 					} else {
@@ -390,7 +441,7 @@
 			} else {
 
 				//In that case the model is updated on textChanged event
-				editor.on("igpercenteditortextchanged", function (event, args) {
+				on("igpercenteditortextchanged", function (event, args) {
 					args.owner._processValueChanging(args.text);
 					editor.data("igPercentEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
@@ -400,12 +451,12 @@
 					}
 				});
 			}
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igPercentEditor("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element);
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			value = ko.utils.unwrapObservable(valueAccessor().value);
 
 			// Related to #695. Editors should allow empty string.
@@ -427,10 +478,11 @@
 	};
 	ko.bindingHandlers.igMaskEditor = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.value = ko.utils.unwrapObservable(options.value);
 			editor.igMaskEditor(options);
+			on = bindEditorLifetime(element, "igMaskEditor");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onChange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -440,7 +492,7 @@
 			if (options.updateMode.toLowerCase() === "onchange") {
 
 				//In that case the model is updated on valueChanged event
-				editor.on("igmaskeditorvaluechanged", function (event, args) {
+				on("igmaskeditorvaluechanged", function (event, args) {
 					if (ko.isObservable(valueAccessor().value)) {
 						valueAccessor().value(args.newValue);
 					} else {
@@ -452,12 +504,12 @@
 				//In that case the model is updated on textChanged event
 				throw new Error($.ig.Editor.locale.updateModeNotSupported);
 			}
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igMaskEditor("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element);
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			value = ko.utils.unwrapObservable(valueAccessor().value);
 			current = editor.igMaskEditor("value");
 			if (current !== value) {
@@ -467,10 +519,11 @@
 	};
 	ko.bindingHandlers.igCheckboxEditor = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.checked = ko.utils.unwrapObservable(options.checked);
 			editor.igCheckboxEditor(options);
+			on = bindEditorLifetime(element, "igCheckboxEditor");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onchange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -479,19 +532,19 @@
 			}
 
 			//In that case the model is updated on valueChanged event
-			editor.on("igcheckboxeditorvaluechanged", function (event, args) {
+			on("igcheckboxeditorvaluechanged", function (event, args) {
 				if (ko.isObservable(valueAccessor().checked)) {
 					valueAccessor().checked(args.newState);
 				} else {
 					updatePropertyValue(element, "igCheckboxEditor", viewModel, args.newState, "checked");
 				}
 			});
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igCheckboxEditor("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element);
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			if (ko.isObservable(valueAccessor().checked)) {
 				value = ko.utils.unwrapObservable(valueAccessor().checked());
 			} else {
@@ -508,10 +561,11 @@
 	};
 	ko.bindingHandlers.igTimePicker = {
 		init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-			var editor = $(element), options;
+			var editor = $(element), options, on;
 			options = $.extend({}, valueAccessor());
 			options.value = ko.utils.unwrapObservable(options.value);
 			editor.igTimePicker(options);
+			on = bindEditorLifetime(element, "igTimePicker");
 			if (options.updateMode === undefined) {
 				options.updateMode = "onchange";
 			} else if (options.updateMode.toLowerCase() !== "onchange" &&
@@ -521,7 +575,7 @@
 			if (options.updateMode.toLowerCase() === "onchange") {
 
 				//In that case the model is updated on valueChanged event
-				editor.on("igtimepickervaluechanged", function (event, args) {
+				on("igtimepickervaluechanged", function (event, args) {
 					if (ko.isObservable(valueAccessor().value)) {
 						valueAccessor().value(args.owner.value());
 					} else {
@@ -531,12 +585,12 @@
 			} else {
 				throw new Error($.ig.Editor.locale.updateModeNotSupported);
 			}
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igTimePicker("destroy");
-			});
 		},
 		update: function (element, valueAccessor) {
 			var value, current, editor = $(element), parsedDate;
+			if (!editorIsAlive(element)) {
+				return;
+			}
 			value = ko.utils.unwrapObservable(valueAccessor().value);
 
 			if (value === null || value === undefined || value === "") {

@@ -8119,7 +8119,7 @@
 					}
 				}
 			} catch (e) {
-				throw new Error($.ig.util.getLocaleValue("DataSourceLocale", ".errorParsingXml") + e.message);
+				throw new Error($.ig.util.getLocaleValue("DataSourceLocale", "errorParsingXml") + e.message);
 			}
 			return out;
 		},
