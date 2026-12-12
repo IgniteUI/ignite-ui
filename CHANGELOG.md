@@ -64,6 +64,21 @@ adds an entry under "Unreleased" in the same pull request.
   `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
   prior to initialization` when destroyed with its colour picker open, is fixed with it.
   ([#2337](https://github.com/IgniteUI/ignite-ui/issues/2337))
+- igCombo: `destroy` stops the timers that process typed and pasted text. A combo destroyed within a quarter of a
+  second of a key press used to open its removed drop-down afterwards and start a timer that never stopped, which
+  kept the combo in memory. ([#2329](https://github.com/IgniteUI/ignite-ui/issues/2329))
+- igToolbar: can be created with jQuery 3 and 4 on a page without igCombo, such as one where the loader loaded
+  only igToolbar. It threw `Syntax error, unrecognized expression: unsupported pseudo: ui-igCombo`.
+  ([#2338](https://github.com/IgniteUI/ignite-ui/issues/2338))
+- igToolbar: `getUpdatedProperties()` of a toolbar item lists only the properties updated on that item with
+  `updateProperty`. It listed those of every item of every toolbar on the page, and kept them after their
+  toolbars were destroyed. ([#2340](https://github.com/IgniteUI/ignite-ui/issues/2340))
+- igToolbar: `destroy` removes the toolbar's `resize` handler from `window`. The handler stayed, so every
+  destroyed toolbar, also the toolbars of a destroyed igHtmlEditor, stayed in memory and kept handling window
+  resizes. ([#2339](https://github.com/IgniteUI/ignite-ui/issues/2339))
+- igDialog: setting `mainElement` or `imageClass` after the dialog is created throws the error that says the
+  option cannot change at runtime again. Since 17.2 it threw `TypeError: this._getLoacleValue is not a function`.
+  ([#2322](https://github.com/IgniteUI/ignite-ui/issues/2322))
 - igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
   `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
   of jQuery objects. (#94)
@@ -212,6 +227,43 @@ adds an entry under "Unreleased" in the same pull request.
   loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
   UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
   script tags are not affected. ([#2291](https://github.com/IgniteUI/ignite-ui/issues/2291))
+- igSplitter: destroying a splitter whose element has no id, such as the one igPivotView creates, no longer
+  breaks the other splitters of the page. The destroyed splitter stayed in memory, and resizing another splitter
+  then threw `Cannot read properties of undefined (reading '_panelsLayout')`.
+  ([#2372](https://github.com/IgniteUI/ignite-ui/issues/2372))
+- igCheckboxEditor: a click on the `<label>` of a read-only checkbox no longer changes what its form submits. The
+  checkbox kept its state, but its hidden input was toggled, so the form sent a value the checkbox did not show, or
+  left out the one it showed. A script that clicked the input did the same.
+  ([#2364](https://github.com/IgniteUI/ignite-ui/issues/2364))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: the `sbyte` and `int` data modes take the smallest value of
+  their type, -128 and -2147483648, and the `byte` data mode ends at 255. A typed -128 or -2147483648 became -127 or
+  -2147483647, with a warning that it was below the minimum, and a `byte` editor took and submitted 256, which a byte
+  cannot hold. ([#2385](https://github.com/IgniteUI/ignite-ui/issues/2385))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: a `decimalSeparator` or `groupSeparator` equal to the other
+  separator, or an unknown `scientificFormat`, set after initialization still throws, but no longer changes the
+  option's value. The refused separator stayed set, so the editor then read its own decimal separator as a group
+  separator and changed 1.01 into 101 when it was focused and left; a refused `scientificFormat` was shown in the
+  value and made the editor throw every time it got the focus.
+  ([#2387](https://github.com/IgniteUI/ignite-ui/issues/2387))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: with "." as the group separator (the German regional settings
+  and many others), an editor that goes back to its last value keeps it. After text that is not a number,
+  `value(null)` or, with `isLimitedToListValues`, a number that is not in the list, it read its last value without
+  the decimal point, so 1234.5 became 12345 and 0.125 in an igPercentEditor became 125.
+  ([#2399](https://github.com/IgniteUI/ignite-ui/issues/2399))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: a value given as text, such as `"$5,000.00"` or `"1.234,5"`,
+  to the `value` method, to the `value` option or as the initial value is kept within `minValue` and `maxValue`, as
+  a number is. Text with a currency or percent symbol, group separators or a decimal comma went past them, so an
+  editor with `maxValue: 100` held and submitted 5000. ([#2400](https://github.com/IgniteUI/ignite-ui/issues/2400))
+- igCurrencyEditor: regional settings that give the currency no decimal places, such as `regional: "ja"` (and ko,
+  id and ms), give the editor none on a page with other regional settings too. It took the page's two decimal
+  places, so it showed the value 1234.5 as ¥1,234.50 and kept it, where the Japanese settings give ¥1,235. A setting
+  of 0 in regional settings given as an object now counts for igNumericEditor and igPercentEditor as well.
+  ([#2401](https://github.com/IgniteUI/ignite-ui/issues/2401))
+- igNumericEditor, igCurrencyEditor, igPercentEditor: the decimal places that come from the regional settings follow
+  them when the `regional` option, or the page's regional settings, change at runtime, and the value is rounded to
+  them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
+  en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
+  editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
 
 ### Security
 

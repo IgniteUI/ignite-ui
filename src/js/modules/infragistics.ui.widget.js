@@ -126,7 +126,9 @@
 			if (typeof regional === "string") {
 				regional = $.ig.regional[ regional ];
 			}
-			if (regional && regional[ key ]) {
+
+			// #2401: a setting of 0 (the yen's decimal places) is a value, not a setting left out
+			if (regional && (regional[ key ] || regional[ key ] === 0)) {
 				return regional[ key ];
 			} else {
 				// return defaults
