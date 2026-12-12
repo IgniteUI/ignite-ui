@@ -72,6 +72,15 @@ describe('igLayoutManager grid layout', () => {
         await settled($layout);
     });
 
+    it('takes away the items it rendered from items on destroy', () => {
+        const $layout = fiveItems();
+        expect($layout.children()).toHaveLength(5);
+
+        $layout.igLayoutManager('destroy');
+
+        expect($layout.children()).toHaveLength(0);
+    });
+
     it('renders rows times cols items without items, and takes them away on destroy', () => {
         const $layout = createLayoutManager({ layoutMode: 'grid', height: 600, width: 900, gridLayout: { rows: 3, cols: 3 } });
 

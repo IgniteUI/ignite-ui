@@ -376,6 +376,7 @@ export async function walkThroughMaximizedTileIndex($element, given) {
     const maximizedIndex = config.maximizedTileIndex;
     expectLayoutConfig($element, config);
     expect($element.igTileManager('layoutManager').options.items, 'layout items').toHaveLength(config.count);
+    expect(parts.tiles(), 'tiles').toHaveLength(config.count);
     // Inside its scroll bars (jQuery 1.9's width() counts them).
     expect([$element[0].clientWidth, $element[0].clientHeight], 'element size').toEqual([config.width, config.height]);
     expect($element[0], 'element').toHaveClass('ui-widget', 'ui-igtilemanager', 'ui-widget-content');
