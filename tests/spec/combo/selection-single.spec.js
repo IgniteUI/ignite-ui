@@ -323,6 +323,14 @@ describe('igCombo single selection by typing', () => {
     });
 });
 
+// Not planned, #2445: under single selection, value() gives a custom value in an array (["w"]). This
+// takes a single value either way, as the old page's loose comparison did; nothing, or another value,
+// still fails.
+function singleValue($combo) {
+    const value = $combo.igCombo('value');
+    return Array.isArray(value) && value.length <= 1 ? (value[0] ?? '') : value;
+}
+
 // Bug #236423 (#986): the field took the clicked item's text even when selectionChanging canceled the selection.
 describe('igCombo allowCustomValue', () => {
     it('keeps typed text as the value, also when selectionChanging cancels a click on an item', async () => {
@@ -350,6 +358,7 @@ describe('igCombo allowCustomValue', () => {
         expect(changing).toEqual(['test1']);
         expect(p.text()).toBe('w');
         expect(p.value()).toBe('w');
+        expect(singleValue($combo)).toBe('w');
         expect(selectedTexts($combo)).toEqual([]);
 
         await clickItem($combo, 'test');
