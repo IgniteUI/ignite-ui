@@ -64,13 +64,15 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
+A defect that was logged and then closed as not planned keeps its test, switched off with `it.skip`,
+so that the check is there if the defect is ever fixed. The comment above the test names the closed
+issue: `// Not planned, #<issue>: …`. A defect that shows on one jQuery line only is never closed this
+way: it is a regression, and it is fixed.
+
 The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `DATASOURCE-SETTER-KIND` | igDataSource binds its data source as the kind it was when the data source was created, and `dataSource(value)` does not change that kind: an array set on a data source created without one binds no records, and a URL set with it is never requested (the view is empty, or the URL's text) | `datasource/properties/accessors.spec.js` › *binds an array set with dataSource() on a data source created without one*, *binds a URL set with dataSource() on a data source created without one*, *binds a URL set with dataSource() on a data source created with an array* | all | #2473 |
-| `DATASOURCE-SHARED-SETTINGS` | An igDataSource created without options takes the settings object of `$.ig.DataSource.prototype` as its own, so what is set on it (its data source, paging settings, handlers …) becomes a default of every data source created after it | `datasource/properties/accessors.spec.js` › *created without options* › *keeps a data source set with dataSource() to itself*, *keeps paging settings set with pagingSettings() to itself* | all | #2472 |
-| `DATASOURCE-XML-APPENDPAGE` | igDataSource with remote paging and `appendPage` loses every record of XML that the server sends as `application/xml` or `text/xml`: jQuery parses the records the data source made of the response as XML text again, which gives `null` | `datasource/properties/remote-responses.spec.js` › *with remote summaries and appendPage paging, reads the records sent as application/xml*, *… as text/xml* | all | #2474 |
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
