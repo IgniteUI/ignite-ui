@@ -43,6 +43,12 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- Editors' Knockout bindings (igTextEditor, igNumericEditor, igCurrencyEditor, igPercentEditor, igMaskEditor,
+  igDateEditor, igDatePicker, igTimePicker, igCheckboxEditor): an editor that is destroyed, also by jQuery's
+  `remove`, no longer stays in memory through the view model. The binding kept its subscription to the bound
+  observable and its handlers on the element, and changing the observable afterwards, or Knockout removing the
+  element, threw `cannot call methods on igTextEditor prior to initialization`.
+  ([#2466](https://github.com/IgniteUI/ignite-ui/issues/2466))
 - igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
   (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
