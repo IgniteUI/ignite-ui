@@ -99,8 +99,18 @@ describe('igVideoPlayer on a <video> element', () => {
         expect($(`#${id}_seek_tooltip`)[0]).toHaveClass('ui-widget', 'ui-igpopover', 'ui-igplayer-tooltip', 'ui-igplayer-seektooltip');
     });
 
-    it('can be created without options', () => {
-        expect(() => createPlayerOnVideo()).not.toThrow();
+    it('can be created without options, and renders around the <video>', () => {
+        let $video;
+        expect(() => {
+            $video = createPlayerOnVideo();
+        }).not.toThrow();
+        const id = $video.attr('id');
+
+        expect($video[0]).toHaveClass('ui-igplayer-video');
+        expect($(`#${id}_container`)[0]).toHaveClass('ui-widget', 'ui-igplayer');
+        expect($(`#${id}_play`)[0]).toHaveClass('ui-state-default', 'ui-igplayer-centerplaybutton-play');
+        expect($(`#${id}_waiting`)[0]).toHaveClass('ui-state-default', 'ui-igplayer-waiting');
+        expect($(`#${id}_seek_tooltip`)[0]).toHaveClass('ui-widget', 'ui-igpopover', 'ui-igplayer-tooltip', 'ui-igplayer-seektooltip');
     });
 });
 

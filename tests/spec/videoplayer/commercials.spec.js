@@ -126,4 +126,20 @@ describe('igVideoPlayer linked commercials', () => {
 
         expect(video($player).paused).toBe(false);
     });
+
+    it('shows the ad message with its close button while the commercial plays, with the default adMessage', async () => {
+        const $player = await createPlayer({ muted: true, commercials: { linkedCommercials: LINKED } });
+        $player.igVideoPlayer('play');
+        video($player).advanceTo(150);
+        const commercial = part($player, '_com_video')[0];
+        await commercial.loaded();
+        expect(adMessage($player)[0]).not.toBeVisible();
+
+        commercial.advanceTo(5);
+
+        // It slides in (for a second, the default animationDuration).
+        await expect.poll(() => adMessage($player).is(':visible') && !adMessage($player).is(':animated'), { timeout: 3000 }).toBe(true);
+        expect(adMessage($player)[0]).toHaveClass('ui-igplayer-ad-msg-container');
+        expect(part($player, '_ad_msg_close_picn')[0]).toBeVisible();
+    });
 });
