@@ -71,6 +71,20 @@ function supplier($suppliers, id) {
 const brief = (log) => log.map(({ layoutKey, type, rowId, col, value }) => ({ ...(layoutKey ? { layoutKey } : {}), type, rowId, col, value }));
 
 describe('igHierarchicalGrid child grid transactions', () => {
+    // #2362: until it was fixed, commit of the record left every second change of it pending.
+    it('writes every changed cell of a record of a child grid, and no other, to its records with commit of the record', async () => {
+        const { $suppliers } = await suppliersGrid();
+        $suppliers.igGridUpdating('setCellValue', 1, 'Capacity', 150);
+        $suppliers.igGridUpdating('setCellValue', 1, 'Country', 'Ireland');
+        $suppliers.igGridUpdating('setCellValue', 2, 'Capacity', 250);
+
+        $suppliers.igGrid('commit', 1);
+
+        expect(brief($suppliers.igGrid('pendingTransactions'))).toEqual([{ type: 'cell', rowId: 2, col: 'Capacity', value: 250 }]);
+        expect(supplier($suppliers, 1)).toEqual({ SupplierID: 1, Capacity: 150, Country: 'Ireland' });
+        expect(supplier($suppliers, 2)).toEqual({ SupplierID: 2, Capacity: 200, Country: 'USA' });
+    });
+
     // #2361: until it was fixed, the cell set back removed the change of the other cell from the
     // transactions saveChanges posts, and kept its own.
     it('posts the change of a cell of a child record whose other cell was set back to its value, with aggregateTransactions', async () => {

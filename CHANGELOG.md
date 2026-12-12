@@ -265,6 +265,12 @@ adds an entry under "Unreleased" in the same pull request.
   `saveChanges` post the wrong changes. The data source took the record's other changes, also those committed
   before, out of the transactions it posts and kept the change that was taken back, so the server saved a value the
   user had undone and missed the ones they made. ([#2361](https://github.com/IgniteUI/ignite-ui/issues/2361))
+- igDataSource, igGrid: `commit` with the key of a record commits every pending change of that record, also in igGrid,
+  igTreeGrid and the child grids of igHierarchicalGrid. It skipped every second one, so after two cells of a row were
+  edited and the row was committed, one change stayed pending and the record kept its old value. The `autoCommit`
+  argument of the data source's `setCellValue`, `updateRow` and `deleteRow` commits the same way: `deleteRow(key,
+  true)` did not delete a record with a pending change, and `setCellValue` and `updateRow` left their own change
+  pending. ([#2362](https://github.com/IgniteUI/ignite-ui/issues/2362))
 
 ### Security
 

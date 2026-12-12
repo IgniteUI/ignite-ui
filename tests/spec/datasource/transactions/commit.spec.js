@@ -37,9 +37,8 @@ describe('$.ig.DataSource commit and rollback', () => {
         expect(dataSource.data()).toEqual([product(1), { ...product(2), ProductNumber: 'BA-0001' }, product(4), { ...newProduct(), Name: 'changed' }]);
     });
 
-    // Known bug COMMIT-ROW-SKIP, #2362 (tests/README.md): committing a transaction removes it from
-    // the pending log while commit walks that log forwards, so the next transaction of the record is
-    // skipped.
+    // #2362: until it was fixed, committing a transaction removed it from the pending log while
+    // commit walked that log forwards, so the next transaction of the record was skipped.
     it('commits every pending change of a record, and only of that record, when commit is given its key', () => {
         const dataSource = productsDataSource();
         dataSource.setCellValue(1, 'Name', 'changed');
@@ -53,8 +52,8 @@ describe('$.ig.DataSource commit and rollback', () => {
         expect(withoutIds(dataSource.pendingTransactions())).toEqual([{ type: 'cell', rowId: 2, col: 'Name', value: 'changed' }]);
     });
 
-    // Known bug COMMIT-ROW-SKIP, #2362 (tests/README.md): deleteRow commits the record's pending
-    // transactions with commit(key), which skips the deletion after the change.
+    // #2362: until it was fixed, deleteRow committed the record's pending transactions with
+    // commit(key), which skipped the deletion after the change.
     it('deletes a record with a pending change when deleteRow is told to commit', () => {
         const dataSource = productsDataSource();
         dataSource.setCellValue(1, 'Name', 'changed');
@@ -63,6 +62,34 @@ describe('$.ig.DataSource commit and rollback', () => {
 
         expect(ids(dataSource.data())).toEqual([2, 3, 4]);
         expect(dataSource.pendingTransactions()).toEqual([]);
+    });
+
+    // #2362, as above for setCellValue and updateRow: until the fix, the earlier change was
+    // committed and the one made with autoCommit stayed pending.
+    it.each([
+        ['setCellValue', (dataSource) => dataSource.setCellValue(1, 'ProductNumber', 'AR-0001', true)],
+        ['updateRow', (dataSource) => dataSource.updateRow(1, { ProductNumber: 'AR-0001' }, true)],
+    ])('commits a pending change of a record together with the change %s is told to commit', (_, change) => {
+        const dataSource = productsDataSource();
+        dataSource.setCellValue(2, 'Name', 'changed');
+        dataSource.setCellValue(1, 'Name', 'changed');
+
+        change(dataSource);
+
+        expect(dataSource.findRecordByKey(1)).toEqual({ ...product(1), Name: 'changed', ProductNumber: 'AR-0001' });
+        expect(withoutIds(dataSource.pendingTransactions())).toEqual([{ type: 'cell', rowId: 2, col: 'Name', value: 'changed' }]);
+    });
+
+    // #2362: the transactions of the record are committed in the order they were made.
+    it('adds and then removes a new record that was deleted before commit was given its key', () => {
+        const dataSource = productsDataSource();
+        dataSource.addRow(5, newProduct());
+        dataSource.deleteRow(5);
+
+        dataSource.commit(5);
+
+        expect(ids(dataSource.data())).toEqual([1, 2, 3, 4]);
+        expect(logs(dataSource)).toEqual({ pending: [], all: [{ type: 'newrow', rowId: 5, row: newProduct() }, { type: 'deleterow', rowId: 5 }] });
     });
 
     it('drops the pending changes on rollback, and keeps the committed ones', () => {
