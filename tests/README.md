@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 | `KO-COMBO-BINDING-LEAK` | The igCombo Knockout binding's bindings on the drop-down and on the items of observable records stay subscribed to the view model after `ko.cleanNode`; after `destroy` all its subscriptions and its handler stay, and a change of `selectedItems` throws (leak) | `knockout/combo/cleanup.spec.js` › *leaves no subscription to the view model when Knockout cleans its node*, *leaves no subscription to the view model and no handler when the combo is destroyed*, *does not call the destroyed combo when the view model changes the selection* | all | #2461 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
