@@ -77,8 +77,6 @@ describe('igCombo enableClearButton', () => {
         expect(comboParts($combo).clearButton()[0]).not.toBeVisible();
     });
 
-    // Known bug COMBO-CLEAR-BUTTON-OPTION, #2444 (tests/README.md): since 17.2 _setOption hides the button
-    // only after the option is already false, and _hideClearButton does nothing when the option is false.
     it('hides the clear button when turned off at runtime', async () => {
         const $combo = await createCombo({ dataSource: mixedRecords(), textKey: 'Name', valueKey: 'ID', enableClearButton: false });
         const p = comboParts($combo);

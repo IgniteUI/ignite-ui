@@ -5045,7 +5045,8 @@
 						if (value === true) {
 							this._showClearButton(true);
 						} else {
-							this._hideClearButton();
+							// The option is already off here, so _hideClearButton would do nothing
+							_options.$clearCont.hide();
 						}
 					}
 					break;
