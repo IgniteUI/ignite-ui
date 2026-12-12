@@ -42,7 +42,7 @@
     $.ig = $.ig || {};
 
 	$.ig.GridExcelExporter = $.ig.GridExcelExporter || Class.extend({
-	    /* Callback for the exporter events */
+	    /* type="object" Callback for the exporter events */
 	    callbacks: {
 	        /* type="function" A function to call after the cell is exported.
 			Function takes arguments sender and args.

@@ -1,14 +1,15 @@
 # Lints and builds the product (src, build) and runs its tests (tests/spec, Vitest in headless Chromium)
-# against every supported jQuery line. A known product bug is covered by a test that fails, so a red job
-# here can be intended: the failing test names the issue. The coverage of src/js goes to Coveralls.
+# against every supported jQuery line, and the tests of the API extractor (tools/api-extract). A known
+# product bug is covered by a test that fails, so a red job here can be intended: the failing test names
+# the issue. The coverage of src/js goes to Coveralls.
 # On a pull request, the Coverage job fails when it falls below that of master.
 #
 # No job uploads the product build: the artifacts of a public repository can be downloaded by anyone.
 #
 # The jobs are required status checks on master (Lint, Product build, Coverage and the three Tests
-# jobs), so the workflow runs on every pull request, whatever it changes: a required check that never
-# starts keeps a pull request from merging. Renaming a job here means renaming it in the branch
-# protection of master too.
+# jobs; the API extractor job is not one of them), so the workflow runs on every pull request, whatever
+# it changes: a required check that never starts keeps a pull request from merging. Renaming a job here
+# means renaming it in the branch protection of master too.
 name: igniteui CI
 
 on:
@@ -19,6 +20,7 @@ on:
       - 'src/**'
       - 'tests/**'
       - 'build/**'
+      - 'tools/**'
       - 'package.json'
       - 'package-lock.json'
       - '.npmrc'
@@ -228,3 +230,24 @@ jobs:
           NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
       - run: npm ci
       - run: npm run build
+
+  # The API extractor is self-contained (its own package.json, public dependencies only), so it needs
+  # no private feed. Its tests run over fixtures; the lint job above covers its scripts.
+  api-extract:
+    name: API extractor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/api-extract
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: tools/api-extract/package-lock.json
+      - run: npm ci
+      - run: npm test

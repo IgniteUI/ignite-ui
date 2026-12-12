@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/IgniteUI/ignite-ui/tools/api-extract/schema/ignite-ui.api.schema.json",
+  "title": "Ignite UI for jQuery API model",
+  "description": "The API of the Ignite UI for jQuery widgets and classes, read from the doc comments of their modules by tools/api-extract. Descriptions are Markdown. The widget name tokens (%%WidgetName%%, %%WidgetNameLowered%%, %%ParentWidgetName%%) are replaced.",
+  "type": "object",
+  "required": ["schemaVersion", "generator", "productVersion", "inputs", "types", "excluded", "diagnostics"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1, "description": "Raised when a change to this schema breaks its readers." },
+    "generator": { "type": "string", "description": "The tool and its version." },
+    "productVersion": { "type": ["string", "null"], "description": "The product version the modules are of, as given to the tool." },
+    "inputs": {
+      "type": "array",
+      "description": "The folders and files read.",
+      "items": {
+        "type": "object",
+        "required": ["path", "files", "parsed"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "files": { "type": "integer", "description": "The .js files found." },
+          "parsed": { "type": "integer", "description": "The files that could hold a definition and were parsed." }
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "description": "The documented widgets and classes, ordered by full name, ignoring case first; the order does not depend on the locale.",
+      "items": { "$ref": "#/$defs/type" }
+    },
+    "excluded": {
+      "type": "object",
+      "description": "What was read but left out.",
+      "required": ["types", "members"],
+      "additionalProperties": false,
+      "properties": {
+        "types": {
+          "type": "array",
+          "description": "Definitions without any documentation, their own or inherited.",
+          "items": {
+            "type": "object",
+            "required": ["fullName", "kind", "reason", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "fullName": { "type": "string" },
+              "kind": { "enum": ["widget", "class"] },
+              "reason": { "const": "undocumented" },
+              "source": { "$ref": "#/$defs/source" }
+            }
+          }
+        },
+        "members": {
+          "type": "array",
+          "description": "Members marked @Removed@ or @Ignored@. A member a widget marks so is also left out of the widgets that derive from it, and an inherited member a widget marks so is not inherited.",
+          "items": {
+            "type": "object",
+            "required": ["type", "kind", "name", "reason", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "description": "The full name of the type that marks it." },
+              "kind": { "enum": ["options", "events", "methods", "css"] },
+              "name": { "type": "string", "description": "The member's name; for a nested option, its dotted path." },
+              "reason": { "enum": ["removed", "ignored"] },
+              "source": { "$ref": "#/$defs/source" }
+            }
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "description": "Problems found in the sources: files that do not parse, lines that look like the grammar but are not read (unparsed-line: unknown attributes, grammar keywords not written as the grammar, lines of a kind the member does not have), duplicate definitions, tokens without a value, names that collide.",
+      "items": {
+        "type": "object",
+        "required": ["code", "file", "line", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": ["parse-error", "widget-prototype", "unparsed-line", "extra-parameters", "comment-before-method", "nested-definition", "duplicate-definition", "unknown-token", "name-collision", "stub-body"]
+          },
+          "file": { "type": "string" },
+          "line": { "type": ["integer", "null"] },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "description": "Where a definition or member is, relative to the input folder it was found in.",
+      "required": ["file", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string" },
+        "line": { "type": "integer" }
+      }
+    },
+    "markdown": { "type": "string", "description": "Markdown, without the code samples, which are in `examples`. Line breaks are kept as written." },
+    "examples": {
+      "type": "array",
+      "description": "The fenced code samples, in order.",
+      "items": {
+        "type": "object",
+        "required": ["code", "language"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "description": "Without the fences and the indentation all lines share." },
+          "language": { "type": ["string", "null"], "description": "The fence's language, when it names one." },
+          "unclosed": { "const": true, "description": "The fence is not closed; the sample runs to the end of the comment." }
+        }
+      }
+    },
+    "inheritedFrom": { "type": "string", "description": "The full name of the base type the member, or its documentation, comes from. Absent on the type's own members." },
+    "type": {
+      "type": "object",
+      "required": ["kind", "name", "fullName", "namespace", "origin", "base", "inheritance", "enum", "description", "examples", "deprecated", "constructors", "options", "properties", "methods", "events", "css", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["widget", "class"], "description": "A jQuery UI widget, or any other documented type." },
+        "name": { "type": "string", "description": "The name without its namespace, as source spells it: igGrid, DataSource, Workbook. Unique within the model." },
+        "fullName": { "type": "string", "description": "ui.igGrid, ig.DataSource, ig.excel.Workbook; a plugin's pluginName (loader)." },
+        "namespace": { "type": ["string", "null"], "description": "ui, ig, ig.excel, …; null for a plugin." },
+        "origin": { "enum": ["comments", "intellisense"], "description": "The widget and class comment format, or an IntelliSense stub (*.intellisense.js)." },
+        "plugin": { "const": true, "description": "Documented as a plugin of $.ig (pluginName), not as a class." },
+        "base": { "type": ["string", "null"], "description": "The full name of the base type, documented or not (ui.igWidget, ui.mouse, ig.excel.Sheet)." },
+        "inheritance": { "type": "array", "items": { "type": "string" }, "description": "The base types, nearest first, as far as they are known." },
+        "parentWidget": { "type": ["string", "null"], "description": "Widgets only: the widget a feature plugs into (igGridPaging: igGrid), from parentWidgetName." },
+        "enum": { "type": "boolean", "description": "An enumeration: its values are its static properties." },
+        "description": { "$ref": "#/$defs/markdown" },
+        "examples": { "$ref": "#/$defs/examples" },
+        "deprecated": { "type": "boolean" },
+        "constructors": { "type": "array", "items": { "$ref": "#/$defs/signature" }, "description": "Classes only. A class with comments has one (its init method); a stub can have overloads." },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" }, "description": "The widget options. For a class, its settings objects (settings, options, callbacks …), each an option with nested options." },
+        "properties": { "type": "array", "items": { "$ref": "#/$defs/property" }, "description": "Stub classes only: fields, and the values of an enumeration." },
+        "methods": { "type": "array", "items": { "$ref": "#/$defs/method" }, "description": "Public methods: those whose name does not start with an underscore." },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+        "css": { "type": "array", "items": { "$ref": "#/$defs/cssClass" }, "description": "The theming classes (the css object of a widget)." },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": ["name", "type", "default", "description", "examples", "choices", "deprecated", "documented", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "The option's own name; the path of a nested option is the names of its ancestors and its own, joined with dots (columns.headerText)." },
+        "type": { "type": ["string", "null"], "description": "As written in type=\"…\": a type (bool, number, string, object, array, function, date, dom, …), alternatives separated by | (string|number|null), or enumerated values (date|time|number). Without one, an option with nested options is object, or array for an array of objects; any other is null." },
+        "default": { "type": "string", "description": "The default value's source text (null, 25, \"date\", false). An option with nested options has {} or []." },
+        "elementType": { "const": "object", "description": "An array option whose items are objects with the nested options (columns)." },
+        "description": { "$ref": "#/$defs/markdown" },
+        "examples": { "$ref": "#/$defs/examples" },
+        "choices": { "type": "array", "items": { "$ref": "#/$defs/choice" } },
+        "deprecated": { "type": "boolean" },
+        "documented": { "type": "boolean", "description": "False when the option has no comment, its own or inherited." },
+        "inheritedFrom": { "$ref": "#/$defs/inheritedFrom" },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" }, "description": "Nested options." },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "description": "One value or type an option accepts, with what it does: `date type=\"string\" formats only Date columns`, or `string The width in pixels.` under type=\"string|number\" (type is then null).",
+      "required": ["name", "type", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": ["string", "null"] },
+        "description": { "$ref": "#/$defs/markdown" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["name", "description", "examples", "cancelable", "arguments", "deprecated", "documented", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "The option name of the handler (cellClick); the jQuery event name is the widget name and this, lower-cased (iggridcellclick)." },
+        "description": { "$ref": "#/$defs/markdown" },
+        "examples": { "$ref": "#/$defs/examples" },
+        "cancelable": { "type": ["boolean", "null"], "description": "From cancel=\"true|false\"; null when the comment does not say." },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "description": "evt, ui.rowIndex, …" },
+              "type": { "type": ["string", "null"] },
+              "description": { "$ref": "#/$defs/markdown" }
+            }
+          }
+        },
+        "deprecated": { "type": "boolean" },
+        "documented": { "type": "boolean" },
+        "inheritedFrom": { "$ref": "#/$defs/inheritedFrom" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "method": {
+      "type": "object",
+      "required": ["name", "signatures", "deprecated", "documented", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "static": { "type": "boolean", "description": "Stub classes only: a member of the class itself, not of its instances." },
+        "signatures": { "type": "array", "items": { "$ref": "#/$defs/signature" }, "description": "One for a method with comments; one per overload in a stub." },
+        "deprecated": { "type": "boolean" },
+        "documented": { "type": "boolean" },
+        "inheritedFrom": { "$ref": "#/$defs/inheritedFrom" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "required": ["description", "examples", "parameters", "returns"],
+      "additionalProperties": false,
+      "properties": {
+        "description": { "$ref": "#/$defs/markdown" },
+        "examples": { "$ref": "#/$defs/examples" },
+        "parameters": { "type": "array", "items": { "$ref": "#/$defs/parameter" } },
+        "returns": {
+          "type": ["object", "null"],
+          "required": ["type", "description"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "type": ["string", "null"] },
+            "description": { "$ref": "#/$defs/markdown" },
+            "integer": { "const": true },
+            "elementType": { "type": "string" }
+          }
+        },
+        "documented": { "type": "boolean", "description": "Constructors of classes with comments only." },
+        "inheritedFrom": { "$ref": "#/$defs/inheritedFrom" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "description": "With comments, the method's parameters in order, each with the paramType line at its position.",
+      "required": ["name", "type", "optional", "description", "documented"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "As the function declares it; param1, param2 … for a paramType line beyond its parameters." },
+        "type": { "type": ["string", "null"] },
+        "optional": { "type": ["boolean", "null"], "description": "From optional=\"true|false\"; null when not said." },
+        "excluded": { "const": true, "description": "Marked excluded=\"true\": internal, not part of the API." },
+        "rest": { "const": true, "description": "Stubs: a parameter array." },
+        "integer": { "const": true },
+        "elementType": { "type": "string" },
+        "attributes": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Other attributes on the paramType line." },
+        "description": { "$ref": "#/$defs/markdown" },
+        "documented": { "type": "boolean", "description": "Whether a paramType line (or a stub's param element) describes it." }
+      }
+    },
+    "property": {
+      "type": "object",
+      "required": ["name", "static", "type", "description", "deprecated", "documented", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "static": { "type": "boolean" },
+        "type": { "type": ["string", "null"] },
+        "integer": { "const": true },
+        "elementType": { "type": "string" },
+        "description": { "$ref": "#/$defs/markdown" },
+        "deprecated": { "type": "boolean" },
+        "documented": { "type": "boolean" },
+        "inheritedFrom": { "$ref": "#/$defs/inheritedFrom" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "cssClass": {
+      "type": "object",
+      "required": ["name", "value", "description", "deprecated", "documented", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "The key in the css object (baseClass)." },
+        "value": { "type": "string", "description": "The classes it applies (ui-widget ui-helper-clearfix), or the source text of a value that is not a string." },
+        "description": { "$ref": "#/$defs/markdown" },
+        "deprecated": { "type": "boolean" },
+        "documented": { "type": "boolean" },
+        "inheritedFrom": { "$ref": "#/$defs/inheritedFrom" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    }
+  }
+}

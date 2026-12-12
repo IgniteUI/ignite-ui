@@ -114,6 +114,9 @@ TestResult.xml
 [Bb]uild[Ll]og.*
 *.nupkg
 *.snupkg
+# The API model and report, when the extractor is run from its folder as its README shows
+/tools/api-extract/ignite-ui.api.json
+/tools/api-extract/report.md
 
 # NuGet packages folders (packages.config restore). The top-level packages/ folder holds the
 # repository's own packages and stays tracked.

@@ -15,8 +15,9 @@
 # below apply to version updates only; the versions rules also hold back security updates.
 #
 # Areas:
-# - npm: the product build and its tests (the root package.json) and the wrappers' build scripts
-#   (packages/mvc).
+# - npm: the product build and its tests (the root package.json), the API extractor
+#   (tools/api-extract, its own package.json with public dependencies only) and the wrappers' build
+#   scripts (packages/mvc).
 # - NuGet, wrappers: the ASP.NET Core wrapper, its tests and the MVC 5 wrapper's tests.
 # - NuGet, apps: the samples browser, the script combiner, the theme exporter, their shared library and
 #   the dev samples host (samples/host).
@@ -41,6 +42,7 @@ updates:
     directories:
       - /
       - /packages/mvc
+      - /tools/api-extract
     schedule:
       interval: cron
       cronjob: "0 6 1 2,5,8,11 *"
