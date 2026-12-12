@@ -134,6 +134,20 @@ describe('$.ig.RESTDataSource URLs', () => {
         expect(await targetsOf(restSettings, 'create')).toEqual(['POST /api/create/products(1001)/']);
     });
 
+    // What takes the place of ${id} is left open here: the skipped test above checks it (#2413).
+    it('sends a create that is not batched to the template of create rather than to its url', async () => {
+        const restSettings = {
+            create: { url: '/api/create/', template: '/api/create/products(${id})/' },
+            update: { url: '/api/update/' },
+            remove: { url: '/api/remove/' },
+        };
+
+        const sent = await targetsOf(restSettings, 'create');
+
+        expect(sent).toHaveLength(1);
+        expect(sent[0]).toMatch(/^POST \/api\/create\/products\(.*\)\/$/);
+    });
+
     // Not planned, #2413: the url or template gets the key only when
     // the key is truthy, so the requests of a record whose key is 0 go to the url of the collection,
     // or to the template with its ${id}.
