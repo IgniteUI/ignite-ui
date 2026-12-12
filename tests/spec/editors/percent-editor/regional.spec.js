@@ -63,12 +63,12 @@ describe('igPercentEditor language and regional settings', () => {
         expect(editor.text()).toBe('123450');
     });
 
-    // Known bug NUMERIC-REVERT-GROUP-SEPARATOR, #2399 (tests/README.md): to go back to its value, the
-    // editor reads the hidden input ("0.125") with its own separators, where "." groups digits.
+    // #2399 (fixed): to go back to its value, the editor used to read the hidden input ("0.125") with
+    // its own separators, where "." groups digits.
     it.each([
         ['text that is not a number is entered', (editor) => enterText(editor, '-')],
         ['the value method is given null', (editor) => editor.value(null)],
-    ])('keeps its value when %s, with the German separators (NUMERIC-REVERT-GROUP-SEPARATOR)', async (_, act) => {
+    ])('keeps its value when %s, with the German separators', async (_, act) => {
         const editor = createEditor('igPercentEditor', { regional: 'de', value: 0.125 });
 
         await act(editor);

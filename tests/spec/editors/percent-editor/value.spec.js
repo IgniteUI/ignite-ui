@@ -57,13 +57,12 @@ describe('igPercentEditor minValue and maxValue', () => {
         expect(editor.text()).toBe(text);
     });
 
-    // Known bug NUMERIC-TEXT-VALUE-LIMITS, #2400 (tests/README.md): the value method and the initial value
-    // compare the text they are given, not its number, with minValue and maxValue, so text with the
-    // percent symbol goes past them.
+    // #2400 (fixed): the value method and the initial value used to compare the text they are given,
+    // not its number, with minValue and maxValue, so text with the percent symbol went past them.
     it.each([
         ['given to the value method', { value: 0.5 }, (editor) => editor.value('500%')],
         ['as the initial value', { value: '500%' }, () => {}],
-    ])('keeps text with the percent symbol %s within maxValue (NUMERIC-TEXT-VALUE-LIMITS)', (_, options, act) => {
+    ])('keeps text with the percent symbol %s within maxValue', (_, options, act) => {
         const editor = createEditor('igPercentEditor', { maxValue: 1, ...options });
 
         act(editor);
