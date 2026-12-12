@@ -1,0 +1,88 @@
+// igPercentEditor: the insert method. While the editor has focus it puts text into the field at the
+// caret, like a paste; without focus it takes the text as the number shown, which it divides by the
+// display factor for the value. The method's documentation shows it in a blur handler.
+import { describe, expect, it } from 'vitest';
+import { createEditor, loadEditors } from '../editors.js';
+import { LIMIT_WARNINGS } from './percent-editor.js';
+
+await loadEditors();
+
+describe('igPercentEditor insert', () => {
+    it('puts maxValue in the units of the text into the field for an insert above it while it has focus, and says so', async () => {
+        const editor = createEditor('igPercentEditor', { buttonType: 'spin', value: 3, maxValue: 3, spinWrapAround: true });
+        await editor.focus();
+        expect(editor.text()).toBe('300');
+
+        editor.call('insert', '301');
+
+        expect(editor.text()).toBe('300');
+        expect(editor.message()).toMatch(LIMIT_WARNINGS.maxExceededSet);
+        expect(editor.container().hasClass('ui-ignotify-warn')).toBe(true);
+        await editor.blur();
+        expect(editor.value()).toBe(3);
+    });
+
+    // #287: insert did nothing without focus when the editor had a value.
+    it('takes the inserted text as the number shown while it does not have focus (#287)', () => {
+        const editor = createEditor('igPercentEditor', { buttonType: 'spin', value: 3, maxValue: 3, spinWrapAround: true });
+
+        editor.call('insert', '2');
+
+        expect(editor.text()).toBe('2.00%');
+        expect(editor.value()).toBe(0.02);
+    });
+
+    it('takes minValue for an inserted number below it, and says so', () => {
+        const editor = createEditor('igPercentEditor', { minValue: 10 });
+
+        editor.call('insert', '9');
+
+        expect(editor.value()).toBe(10);
+        expect(editor.text()).toBe('1,000.00%');
+        expect(editor.message()).toMatch(LIMIT_WARNINGS.minExceededSet);
+    });
+
+    it.each([
+        // case, options, inserted, value, text
+        ['keeps its value for text that is not a number, with revertIfNotValid', { value: 12, revertIfNotValid: true }, 'abc', 12, '1,200.00%'],
+        ['keeps its value for a number not in the list, with isLimitedToListValues', { revertIfNotValid: true, displayFactor: 1, listItems: [10, 20, 30], value: 10, isLimitedToListValues: true }, 15, 10, '10.00%'],
+        ['becomes 0 for text that is not a number, without revertIfNotValid and allowNullValue', { revertIfNotValid: false }, 'null', 0, '0.00%'],
+    ])('%s, when a blur handler inserts it', async (_, options, inserted, value, text) => {
+        const editor = createEditor('igPercentEditor', { ...options, blur: (event, ui) => ui.owner.insert(inserted) });
+        await editor.focus();
+
+        await editor.blur();
+
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(text);
+    });
+
+    it('keeps its value for a number not in the list without focus, with isLimitedToListValues', () => {
+        const editor = createEditor('igPercentEditor', { listItems: [0.1, 0.5], isLimitedToListValues: true, value: 0.5 });
+
+        editor.call('insert', '15');
+
+        expect(editor.value()).toBe(0.5);
+        expect(editor.text()).toBe('50.00%');
+    });
+
+    // Not planned, #2404: without focus, insert divides by the display
+    // factor whatever it ends up with, also the previous value it keeps (12 becomes 0.12, then 0.0012)
+    // and the empty value of text that is not a number (null becomes 0).
+    it.skip.each([
+        // case, options, value, text
+        ['keeps its value, with revertIfNotValid', { value: 12, revertIfNotValid: true }, 12, '1,200.00%'],
+        ['keeps its value within minValue, with revertIfNotValid', { value: 0.5, minValue: 0.1 }, 0.5, '50.00%'],
+        ['becomes null, with allowNullValue', { value: 0.5, allowNullValue: true, revertIfNotValid: false }, null, ''],
+    ])('%s, when text that is not a number is inserted without focus', (_, options, value, text) => {
+        const editor = createEditor('igPercentEditor', options);
+
+        editor.call('insert', 'abc');
+        expect(editor.value()).toBe(value);
+        expect(editor.text()).toBe(text);
+        expect(editor.message()).toBeNull();
+
+        editor.call('insert', 'abc');
+        expect(editor.value()).toBe(value);
+    });
+});

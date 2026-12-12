@@ -142,6 +142,13 @@ describe('$.ig.DataSource filterByText with formatters', () => {
         expect(search(productsDataSource({ fields: formattedNameFields() }), text)).toEqual(expected);
     });
 
+    it('does not search the formatted text of a field it is not given', () => {
+        const dataSource = productsDataSource({ fields: formattedNameFields() });
+
+        expect(search(dataSource, 'milk1', [{ name: 'Description', type: 'string' }])).toEqual([]);
+        expect(search(dataSource, 'milk1', [{ name: 'Name', type: 'string' }])).toEqual(['Milk']);
+    });
+
     it.each([
         ['of the first field with a formatter', '"Funky Milk :)"', ['Milk']],
         ['of the second field with a formatter', '"Formatted Low fat milk !"', ['Milk']],
