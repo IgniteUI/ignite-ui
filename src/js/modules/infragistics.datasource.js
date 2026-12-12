@@ -3360,7 +3360,7 @@
 		},
 		/* END Transactions for igTree */
 		_addTransaction: function (t) {
-			var exists = false, i = 0, prop, globalt, j, dirty = true,
+			var exists = false, i = 0, prop, globalt, j, dirty = true, row,
 				shouldAggregateTransactions = this.settings.autoCommit === false &&
 					this.settings.aggregateTransactions === true,
 				isSameAsOrigValue = false,
@@ -3409,11 +3409,13 @@
 				for (i = 0; i < this._transactionLog.length; i++) {
 					if (this._transactionLog[ i ].rowId === t.rowId && this._transactionLog[ i ].type !== "cell") {
 						exists = true;
+						/* the values of the update are added to those of the pending transaction */
+						row = this._mergeTransactionRow(this._transactionLog[ i ].row, t.row);
 						if (shouldAggregateTransactions) {
 							dirty = false;
 							/* now verify all values in the row correspond to the original ones */
-							for (prop in t.row) {
-								if (rec && t.row.hasOwnProperty(prop) && t.row[ prop ] !== rec[ prop ]) {
+							for (prop in row) {
+								if (rec && row.hasOwnProperty(prop) && row[ prop ] !== rec[ prop ]) {
 									dirty = true;
 									break;
 								}
@@ -3423,17 +3425,19 @@
 							if (this._transactionLog[ j ].type === "newrow" &&
 								this._transactionLog[ j ].rowId === t.rowId) {
 								/* copy the t.row into newrow's row */
-								this._transactionLog[ j ].row = t.row;
-								/* we need to find and sync the global transaction */
-								this._syncGlobalTransaction(this._transactionLog[ j ]);
+								this._transactionLog[ j ].row =
+									this._mergeTransactionRow(this._transactionLog[ j ].row, t.row);
+								/* we need to find and sync the global transaction, with the values of this update */
+								this._syncGlobalTransaction($.extend({}, this._transactionLog[ j ], { row: t.row }));
 								/* don't add "t" */
 								return;
 							}
 						}
 					}
 						if (dirty) {
-							this._transactionLog[ i ].row = t.row;
-							this._syncGlobalTransaction(this._transactionLog[ i ]);
+							this._transactionLog[ i ].row = row;
+							/* the accumulated log gets the values of this update, as its copy has the earlier ones */
+							this._syncGlobalTransaction($.extend({}, this._transactionLog[ i ], { row: t.row }));
 						} else {
 							/* remove the transaction because the last entered value is the same as the first one,
 							from both logs: its copy in the accumulated log has the same id */
@@ -3492,6 +3496,26 @@
 					}
 				}
 			}
+		},
+		_mergeTransactionRow: function (row, values) {
+			// returns a copy of the row of a pending transaction with the values of an update added
+			// to it. Records in array form carry all their values in every update, and a transaction
+			// without a row (deleterow) has nothing to add them to: these take the values as they are.
+			var merged = {}, prop;
+			if ($.ig.util.getType(row) !== "object" || $.ig.util.getType(values) !== "object") {
+				return values;
+			}
+			for (prop in row) {
+				if (row.hasOwnProperty(prop)) {
+					merged[ prop ] = row[ prop ];
+				}
+			}
+			for (prop in values) {
+				if (values.hasOwnProperty(prop)) {
+					merged[ prop ] = values[ prop ];
+				}
+			}
+			return merged;
 		},
 		_serializeDate: function (date) {
 			if ($.ig.util.getType(date) !== "date") {

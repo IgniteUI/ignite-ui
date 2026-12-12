@@ -32,4 +32,35 @@ describe('igTreeGrid transactions without autoCommit', () => {
         expect(record($grid, 9)).toEqual({ tasks: 'Preliminary Design', start: '6/17/2014', duration: '2d' });
         expect(cell($grid, row($grid, 2), 'duration').text()).toBe('4d');
     });
+
+    it('keeps one transaction with the latest values of a record updated twice in row edit mode, which commit of the record writes to it', async () => {
+        const $grid = await tasksTreeGrid({ width: '800px', features: [{ name: 'Updating' }] });
+        $grid.igTreeGridUpdating('updateRow', 9, { tasks: 'Draft' });
+        $grid.igTreeGridUpdating('updateRow', 9, { duration: '3d' });
+
+        const transactions = treeGridOf($grid).pendingTransactions();
+        expect(transactions).toHaveLength(1);
+        expect(transactions[0]).toMatchObject({ type: 'row', rowId: 9, row: { id: 9, tasks: 'Draft', duration: '3d' } });
+
+        treeGridOf($grid).commit(9);
+
+        expect(pending($grid)).toEqual([]);
+        expect(record($grid, 9)).toEqual({ tasks: 'Draft', start: '6/17/2014', duration: '3d' });
+    });
+
+    it('adds a child added with addChild with the values of an update made to it before commit', async () => {
+        const $grid = await tasksTreeGrid({ width: '800px', features: [{ name: 'Updating' }] });
+        $grid.igTreeGridUpdating('addChild', { id: 100, tasks: 'Support', start: '6/20/2014', finish: '6/30/2014', duration: '8d', progress: '0%' }, 4);
+        $grid.igTreeGridUpdating('updateRow', 100, { duration: '9d' });
+
+        const transactions = treeGridOf($grid).pendingTransactions();
+        expect(transactions).toHaveLength(1);
+        expect(transactions[0]).toMatchObject({ type: 'insertnode', rowId: 100, parentRowId: 4, row: { id: 100, tasks: 'Support', duration: '9d' } });
+
+        treeGridOf($grid).commit(100);
+
+        expect(pending($grid)).toEqual([]);
+        expect(record($grid, 100)).toEqual({ tasks: 'Support', start: '6/20/2014', duration: '9d' });
+        expect(treeGridOf($grid).dataSource.findRecordByKey(4).products.map(({ id }) => id)).toEqual([100]);
+    });
 });

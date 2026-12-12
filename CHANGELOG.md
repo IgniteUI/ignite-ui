@@ -271,6 +271,11 @@ adds an entry under "Unreleased" in the same pull request.
   argument of the data source's `setCellValue`, `updateRow` and `deleteRow` commits the same way: `deleteRow(key,
   true)` did not delete a record with a pending change, and `setCellValue` and `updateRow` left their own change
   pending. ([#2362](https://github.com/IgniteUI/ignite-ui/issues/2362))
+- igDataSource: a second `updateRow` of a record whose change is not committed yet adds its values to that change.
+  It replaced them, so after `commit`, or a successful `saveChanges`, the record lacked the values of the earlier
+  update, and a record added with `addRow` or `insertRow` and updated before it was committed was added with only the
+  updated values, without its key. With `aggregateTransactions`, an update that brought only some of the changed
+  values back dropped the other changes too. ([#2363](https://github.com/IgniteUI/ignite-ui/issues/2363))
 
 ### Security
 

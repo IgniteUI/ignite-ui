@@ -69,7 +69,6 @@ The tests that are red for a known product bug:
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
-| `UPDATE-ROW-REPLACE` | A second igDataSource `updateRow` of a record with a pending change replaces that change instead of adding to it, so `commit` loses the values of the first update, and a new row loses its key (lost data) | `datasource/transactions/aggregation.spec.js` › *merges updates of different values of a record into one transaction that commits them all* and *adds the values of an update to a new row that is not committed yet* | all | #2363 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the

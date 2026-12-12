@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { fakeRemote, http, HttpResponse, loadIgnite } from '#harness';
 import { changesSaved, saveService } from '../dates/events.js';
-import { logs, newProduct, product, productsDataSource, withoutIds } from './products.js';
+import { ids, logs, newProduct, product, productsDataSource, withoutIds } from './products.js';
 
 await loadIgnite({ modules: ['infragistics.datasource'], theme: false });
 
@@ -40,8 +40,8 @@ describe('$.ig.DataSource transactions without aggregateTransactions', () => {
         expect(logs(dataSource)).toEqual({ pending: expected, all: expected });
     });
 
-    // Known bug UPDATE-ROW-REPLACE, #2363 (tests/README.md): the second update replaces the
-    // pending row instead of adding its values to it, so commit applies only the second one.
+    // #2363: until it was fixed, the second update replaced the pending row instead of adding its
+    // values to it, so commit applied only the second one.
     it('merges updates of different values of a record into one transaction that commits them all', () => {
         const dataSource = productsDataSource();
 
@@ -54,8 +54,8 @@ describe('$.ig.DataSource transactions without aggregateTransactions', () => {
         expect(dataSource.findRecordByKey(1)).toEqual({ ...product(1), Name: 'changed', ProductNumber: 'AR-0001' });
     });
 
-    // Known bug UPDATE-ROW-REPLACE, #2363 (tests/README.md): the update replaces the row of
-    // the pending new row, so commit adds a record with only the updated value, without its key.
+    // #2363: until it was fixed, the update replaced the row of the pending new row, so commit
+    // added a record with only the updated value, without its key.
     it('adds the values of an update to a new row that is not committed yet', () => {
         const dataSource = productsDataSource();
 
@@ -66,6 +66,80 @@ describe('$.ig.DataSource transactions without aggregateTransactions', () => {
         expect(logs(dataSource)).toEqual({ pending: expected, all: expected });
         dataSource.commit();
         expect(dataSource.findRecordByKey(5)).toEqual({ ...newProduct(), Name: 'changed' });
+    });
+
+    // #2363, as above for a row inserted at an index.
+    it('adds the values of an update to a row inserted with insertRow that is not committed yet', () => {
+        const dataSource = productsDataSource();
+
+        dataSource.insertRow(5, newProduct(), 1);
+        dataSource.updateRow(5, { Name: 'changed' });
+
+        const expected = [{ type: 'insertrow', rowId: 5, rowIndex: 1, row: { ...newProduct(), Name: 'changed' } }];
+        expect(logs(dataSource)).toEqual({ pending: expected, all: expected });
+        dataSource.commit();
+        expect(ids(dataSource.data())).toEqual([1, 5, 2, 3, 4]);
+        expect(dataSource.findRecordByKey(5)).toEqual({ ...newProduct(), Name: 'changed' });
+    });
+
+    // #2363: the pending transaction takes a copy of the values, so the objects given to updateRow
+    // stay as they were, and a value set to undefined by the later update is undefined.
+    it('takes the last value of each field of a record updated twice, and leaves the objects given to updateRow as they were', () => {
+        const dataSource = productsDataSource();
+        const first = { Name: 'changed', ProductNumber: 'AR-0001' };
+        const second = { ProductNumber: undefined, MakeFlag: true };
+
+        dataSource.updateRow(1, first);
+        dataSource.updateRow(1, second);
+
+        expect(dataSource.pendingTransactions()[0].row).toStrictEqual({ Name: 'changed', ProductNumber: undefined, MakeFlag: true });
+        expect(first).toStrictEqual({ Name: 'changed', ProductNumber: 'AR-0001' });
+        expect(second).toStrictEqual({ ProductNumber: undefined, MakeFlag: true });
+        dataSource.commit();
+        expect(dataSource.findRecordByKey(1)).toStrictEqual({ ProductID: 1, Name: 'changed', ProductNumber: undefined, MakeFlag: true });
+    });
+
+    // Records in array form are updated with every value, so the later update replaces the earlier
+    // one, as before #2363 was fixed.
+    it('takes the values of the later update of a record in array form as they are', () => {
+        const dataSource = new window.jQuery.ig.DataSource({ dataSource: [[1, 'Adjustable Race', 'AR-5381'], [2, 'Bearing Ball', 'BA-8327']] }).dataBind();
+
+        dataSource.updateRow(0, [1, 'changed', 'AR-5381']);
+        dataSource.updateRow(0, [1, 'Adjustable Race', 'AR-0001']);
+
+        const expected = [{ type: 'row', rowId: 0, row: [1, 'Adjustable Race', 'AR-0001'] }];
+        expect(logs(dataSource)).toEqual({ pending: expected, all: expected });
+        dataSource.commit();
+        expect(dataSource.data()).toEqual([[1, 'Adjustable Race', 'AR-0001'], [2, 'Bearing Ball', 'BA-8327']]);
+    });
+
+    it('posts a change and then the deletion of a record changed before it was deleted, and removes the record', async () => {
+        const posts = await saveService();
+        const dataSource = productsDataSource({ updateUrl: '/api/save' });
+        dataSource.updateRow(2, { Name: 'changed' });
+        dataSource.deleteRow(2);
+
+        const expected = [{ type: 'row', rowId: 2, row: { Name: 'changed' } }, { type: 'deleterow', rowId: 2 }];
+        expect(logs(dataSource)).toEqual({ pending: expected, all: expected });
+        await changesSaved(dataSource);
+
+        expect(posts.map(withoutIds)).toEqual([expected]);
+        expect(ids(dataSource.data())).toEqual([1, 3, 4]);
+    });
+
+    // #2363: saveChanges posts the accumulated log, which merged the updates already, and then
+    // commits the pending log; until the fix, the record kept only the values of the last update.
+    it('leaves a record updated twice with the values the server got, after saveChanges', async () => {
+        const posts = await saveService();
+        const dataSource = productsDataSource({ updateUrl: '/api/save' });
+        dataSource.updateRow(1, { Name: 'changed' });
+        dataSource.updateRow(1, { ProductNumber: 'AR-0001' });
+
+        await changesSaved(dataSource);
+
+        expect(posts.map(withoutIds)).toEqual([[{ type: 'row', rowId: 1, row: { Name: 'changed', ProductNumber: 'AR-0001' } }]]);
+        expect(dataSource.findRecordByKey(1)).toEqual({ ...product(1), Name: 'changed', ProductNumber: 'AR-0001' });
+        expect(logs(dataSource)).toEqual({ pending: [], all: [] });
     });
 });
 
@@ -217,6 +291,34 @@ describe('$.ig.DataSource transactions with aggregateTransactions', () => {
 
         expect(logs(dataSource)).toEqual({ pending: [], all: [] });
         expect(dataSource.findRecordByKey(1)).toEqual(product(1));
+    });
+
+    // #2363: until it was fixed, an update was dropped as a change back to the record's values when
+    // its own values were the record's, with the values of the earlier update still pending.
+    it('keeps the update of a value when a later update sets another value to the one the record has', () => {
+        const dataSource = productsDataSource({ aggregateTransactions: true });
+
+        dataSource.updateRow(1, { Name: 'changed' });
+        dataSource.updateRow(1, { ProductNumber: 'AR-5381' });
+
+        const expected = [{ type: 'row', rowId: 1, row: { Name: 'changed', ProductNumber: 'AR-5381' } }];
+        expect(logs(dataSource)).toEqual({ pending: expected, all: expected });
+        dataSource.updateRow(1, { Name: 'Adjustable Race' });
+        expect(logs(dataSource)).toEqual({ pending: [], all: [] });
+    });
+
+    // #2363: until it was fixed, the update replaced the row of the pending new row, as without
+    // aggregateTransactions.
+    it('adds the values of an update to a new row that is not committed yet', () => {
+        const dataSource = productsDataSource({ aggregateTransactions: true });
+
+        dataSource.addRow(5, newProduct());
+        dataSource.updateRow(5, { Name: 'changed' });
+
+        const expected = [{ type: 'newrow', rowId: 5, row: { ...newProduct(), Name: 'changed' } }];
+        expect(logs(dataSource)).toEqual({ pending: expected, all: expected });
+        dataSource.commit();
+        expect(dataSource.findRecordByKey(5)).toEqual({ ...newProduct(), Name: 'changed' });
     });
 
     it('does not aggregate the changes when autoCommit is true', () => {

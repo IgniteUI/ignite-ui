@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { clickExactly, loadIgnite, renderedRecordIds, waitForEvent } from '#harness';
 import { productsGrid } from '../../grid/updating/data.js';
-import { cell, doneButton, editCell, replaceText, startEdit, updatingEvent } from '../../grid/updating/updating.js';
+import { cancelButton, cell, doneButton, editCell, replaceText, startEdit, updatingEvent } from '../../grid/updating/updating.js';
 import { saveService } from '../dates/events.js';
 
 await loadIgnite({ modules: ['igGridUpdating'] });
@@ -52,6 +52,64 @@ function logs($grid) {
 const isModified = ($grid, id) => $grid.igGrid('rowById', id).hasClass('ui-iggrid-modifiedrecord');
 
 describe('igGrid row edit mode without autoCommit', () => {
+    const edited = { type: 'row', rowId: 2, Units: 200, Description: 'Kiwi' };
+
+    it('keeps one transaction with the latest values of a record edited twice, which commit of the record writes to it', async () => {
+        const $grid = await productsGrid({ editMode: 'row' });
+        await editRow($grid, 2, 'Units', '200');
+        await editRow($grid, 2, 'Description', 'Kiwi');
+
+        expect(logs($grid)).toEqual({ pending: [edited], all: [edited] });
+        expect([cell($grid, 2, 'Units').text(), cell($grid, 2, 'Description').text()]).toEqual(['200', 'Kiwi']);
+        expect(record($grid, 2)).toEqual({ ID: 2, Units: 15, Description: 'Hamburger' });
+
+        $grid.igGrid('commit', 2);
+
+        expect(logs($grid)).toEqual({ pending: [], all: [edited] });
+        expect(record($grid, 2)).toEqual({ ID: 2, Units: 200, Description: 'Kiwi' });
+        expect(isModified($grid, 2)).toBe(false);
+    });
+
+    it('keeps the transaction of a record as it was when a later edit of it is cancelled', async () => {
+        const $grid = await productsGrid({ editMode: 'row' });
+        await editRow($grid, 2, 'Units', '200');
+        await startEdit($grid, 2, 'Description');
+        await replaceText($grid, 'Description', 'Kiwi');
+
+        const ended = waitForEvent($grid, updatingEvent('editRowEnded'));
+        await clickExactly(cancelButton($grid));
+        await ended;
+
+        const pending = { type: 'row', rowId: 2, Units: 200, Description: 'Hamburger' };
+        expect(logs($grid)).toEqual({ pending: [pending], all: [pending] });
+        expect([cell($grid, 2, 'Units').text(), cell($grid, 2, 'Description').text()]).toEqual(['200', 'Hamburger']);
+    });
+
+    it('restores a record edited twice with rollback of the record', async () => {
+        const $grid = await productsGrid({ editMode: 'row' });
+        await editRow($grid, 2, 'Units', '200');
+        await editRow($grid, 2, 'Description', 'Kiwi');
+
+        $grid.igGrid('rollback', 2, true);
+
+        expect(logs($grid)).toEqual({ pending: [], all: [] });
+        expect([cell($grid, 2, 'Units').text(), cell($grid, 2, 'Description').text()]).toEqual(['15', 'Hamburger']);
+        expect(record($grid, 2)).toEqual({ ID: 2, Units: 15, Description: 'Hamburger' });
+    });
+
+    it('posts one transaction with both changes of a record edited twice, and commits it, with saveChanges', async () => {
+        const posts = await saveService();
+        const $grid = await productsGrid({ editMode: 'row' }, { updateUrl: UPDATE_URL });
+        await editRow($grid, 2, 'Units', '200');
+        await editRow($grid, 2, 'Description', 'Kiwi');
+
+        await saved($grid);
+
+        expect(posts.map(brief)).toEqual([[edited]]);
+        expect(logs($grid)).toEqual({ pending: [], all: [] });
+        expect(record($grid, 2)).toEqual({ ID: 2, Units: 200, Description: 'Kiwi' });
+    });
+
     // #2362: until it was fixed, commit of the record committed the change and left the deletion
     // pending.
     it('commits the change and then the deletion of a record changed before it was deleted', async () => {
@@ -65,6 +123,20 @@ describe('igGrid row edit mode without autoCommit', () => {
         expect(logs($grid).pending).toEqual([]);
         expect($grid.data('igGrid').dataSource.findRecordByKey(2)).toBeNull();
         expect(renderedRecordIds($grid)).toEqual(['1', '3', '4', '5']);
+    });
+
+    it('adds to the record it adds the values of an edit made before it was committed', async () => {
+        const $grid = await productsGrid({ editMode: 'row' });
+        $grid.igGridUpdating('addRow', { ID: 6, Units: 213, Description: 'Orange', Date: null, Price: 0.6 });
+        await editRow($grid, 6, 'Units', '1');
+
+        expect(logs($grid).pending).toEqual([{ type: 'newrow', rowId: 6, Units: 1, Description: 'Orange' }]);
+
+        $grid.igGrid('commit', 6);
+
+        expect(logs($grid).pending).toEqual([]);
+        expect(record($grid, 6)).toEqual({ ID: 6, Units: 1, Description: 'Orange' });
+        expect(renderedRecordIds($grid)).toEqual(['1', '2', '3', '4', '5', '6']);
     });
 });
 
@@ -133,5 +205,33 @@ describe('igGrid with aggregateTransactions', () => {
 
         expect(posts.map(brief)).toEqual([left]);
         expect(record($grid, 2)).toEqual({ ID: 2, Units: 200, Description: 'Hamburger' });
+    });
+
+    // The Date column is read-only here: the date editor gives a new Date object, which the data
+    // source compares with the record's by identity, so a record whose date was edited never counts
+    // as set back to its values.
+    it('keeps the transaction of a record while one of its values differs from the record, and drops it once all are back, in row edit mode', async () => {
+        const posts = await saveService();
+        const $grid = await productsGrid(
+            { editMode: 'row', columnSettings: [{ columnKey: 'Date', readOnly: true }] },
+            { aggregateTransactions: true, updateUrl: UPDATE_URL },
+        );
+        await editRow($grid, 2, 'Units', '200');
+        await editRow($grid, 3, 'Units', '40');
+        await editRow($grid, 2, 'Description', 'Kiwi');
+        await editRow($grid, 2, 'Description', 'Hamburger');
+
+        const record3 = { type: 'row', rowId: 3, Units: 40, Description: 'Beer' };
+        let expected = [{ type: 'row', rowId: 2, Units: 200, Description: 'Hamburger' }, record3];
+        expect(logs($grid)).toEqual({ pending: expected, all: expected });
+
+        await editRow($grid, 2, 'Units', '15');
+
+        expected = [record3];
+        expect(logs($grid)).toEqual({ pending: expected, all: expected });
+        expect(isModified($grid, 2)).toBe(true);
+        await saved($grid);
+        expect(posts.map(brief)).toEqual([expected]);
+        expect([record($grid, 2), record($grid, 3)]).toEqual([{ ID: 2, Units: 15, Description: 'Hamburger' }, { ID: 3, Units: 40, Description: 'Beer' }]);
     });
 });
