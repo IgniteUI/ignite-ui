@@ -14,6 +14,7 @@ wired to the layout yet; #2315 tracks what is left.
 | [`src`](../src) | The controls: scripts in `js`, style sheets and themes in `css`. Open-source and commercial modules sit side by side (see [Licenses](#licenses)) | npm `ignite-ui` (open-source controls); npm `@infragistics/ignite-ui-full` and `@infragistics/ignite-ui-trial`, NuGet `IgniteUI` and `IgniteUI.JP`, and the CDN (the whole product) |
 | [`build`](../build) | The product build, plain Node scripts | |
 | [`tests`](../tests) | The tests: Vitest specs in `spec`, their helpers in `harness`, and the QUnit tests of the open-source controls in `unit` until they are ported | |
+| [`tools`](../tools) | Tools around the product: `api-extract` reads the API doc comments into a JSON model (see [API model](#api-model)) | |
 | [`packages/mvc`](../packages/mvc) | Server-side wrappers: `Infragistics.Web.Mvc` (MVC 4 and 5) and `Infragistics.Web.AspNetCore` | NuGet `Infragistics.Web.Mvc.4`, `Infragistics.Web.Mvc.5`, `Infragistics.Web.AspNetCore` (each with a `.JP` variant) |
 | [`apps/samples-browser`](../apps/samples-browser) | The samples browser site (ASP.NET Core on .NET 10, English and Japanese) | Website |
 | [`apps/script-combiner`](../apps/script-combiner) | The "download a custom build" page, which combines scripts on demand from the published packages | Website |
@@ -101,10 +102,23 @@ The build fails when:
 
 The `ignite-ui` npm package, with the open-source controls only, is not built by these scripts yet (#2315).
 
+## API model
+
+The API reference is built from the doc comments of the modules. [`tools/api-extract`](../tools/api-extract)
+reads them, from a build or a published package, into one JSON model; its README has the comment grammar
+and the model's schema. It has its own `package.json`, with public dependencies only, and its own tests:
+
+```bash
+cd tools/api-extract
+npm ci
+node src/cli.mjs ../../dist/RELEASE/debug/js --out ignite-ui.api.json --report report.md
+npm test
+```
+
 ## Lint
 
 ```bash
-npm run lint             # ESLint over the commercial modules, the build scripts, the specs and the harness
+npm run lint             # ESLint over the commercial modules, the build scripts, the specs and the harness (and tools/)
 npm run lint -- --fix    # also fixes what can be fixed automatically
 ```
 

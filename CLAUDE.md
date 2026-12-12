@@ -31,7 +31,8 @@ is left. Concretely:
   `samples/host`) need the same, and load every sample in headless Chromium.
 - GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product, on every pull request: its jobs are
   the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
-  rename its jobs without changing the branch protection. `mvc-ci.yml` builds, tests
+  rename its jobs without changing the branch protection. It also runs the tests of the API extractor
+  (`tools/api-extract`), in a job that is not a required check. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. There is no release workflow at present:
   the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
@@ -47,7 +48,8 @@ is left. Concretely:
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
-  updates: the npm dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet
+  updates: the npm dependencies of the root `package.json`, of the API extractor (`tools/api-extract`) and of
+  the build scripts in `packages/mvc`, the NuGet
   dependencies of the ASP.NET Core wrapper, the wrappers' tests, the apps and `samples/host`, and the workflows'
   actions. It skips releases that only raise the patch version; security updates still come at once. A new .NET
   project is added to the list of its area in that file. Its pull requests get no
@@ -116,6 +118,17 @@ in the same pull request. The root `README.md` is the public face of the product
   `define([...])` wrappers and use jQuery UI's widget factory, key codes and some interactions
   (draggable, droppable, resizable).
 - **Localization** lives in `src/js/modules/i18n` (one file per control and language).
+- **API doc comments.** The API reference is built from the doc comments of the modules (`type="…"`,
+  `paramType="…"`, `eventArgument="…"`, the `@Removed@` / `@Ignored@` / `@Deprecated@` / `@Inherited@`
+  markers, the `%%WidgetName%%` tokens). `tools/api-extract` reads them into a JSON model;
+  its README has the grammar, `schema/ignite-ui.api.schema.json` the model. It is self-contained, so
+  IgniteUI/api-docs runs it from a checkout of that folder: `npm ci`, then, from that folder,
+  `node src/cli.mjs ../../dist/RELEASE/debug/js --out ignite-ui.api.json --report report.md` over a local
+  build (or the `debug/js` of a published `@infragistics/ignite-ui-full`), and `npm test`. Code is never
+  changed for the extractor. A comment it cannot read is a diagnostic in its report, and the fix is to
+  repair the comment in its source rather than to special-case it in the tool: in `src` for the modules
+  of this repository, open-source and commercial, by an issue for the cross-platform ones. Packages
+  published before the repair keep the diagnostic.
 - **Dev samples.** Pages live in `samples/<control>/` or `samples/<control>/<feature>/`, named in lower case with
   hyphens; the navigation builds itself from the names. A page loads the product from `/ig/js/…` and `/ig/css/…` and
   jQuery, jQuery UI and jsRender from `/lib/…`, the URLs `samples/host` serves; any other library from a CDN over HTTPS
@@ -192,7 +205,7 @@ in the same pull request. The root `README.md` is the public face of the product
 - Pull requests may be squash-merged, which keeps only the title as the commit message. Put the closing
   keywords (`Closes #12`, one per issue) in the pull request description, not only in commit messages.
   A pull request that does part of an issue says `Part of #10` instead.
-- The commercial modules in `src`, the build scripts, the specs and the harness pass `npm run lint`
+- The commercial modules in `src`, the build scripts, the tools, the specs and the harness pass `npm run lint`
   (`eslint.config.mjs`). The open-source modules were checked with JSHint and JSCS and are not linted with
   ESLint yet (#2315). The shipped sources in `src` are ES5 and follow the jQuery style; the build scripts,
   specs and harness are ES modules with 4 spaces and single quotes. Indentation of the sources is not checked: match the file you are
