@@ -18,7 +18,7 @@ Then, at the root of the repository:
 |---|---|
 | `npm test` | Runs every spec once, headless. Exits non-zero when a test fails. |
 | `npm run test:watch` | Watch mode with the browser visible: re-runs on change; the Vitest UI shows each spec's page. |
-| `npm run test:coverage` | Runs once and reports coverage of `src/js`, without the locale files (text summary, `coverage/index.html`, `coverage/lcov.info`, and the JSON reports CI posts on pull requests). |
+| `npm run test:coverage` | Runs once and reports coverage of `src/js`, without the locale files (text summary, `coverage/index.html`, `coverage/lcov.info`, which CI publishes to Coveralls, and the JSON summary its `Coverage` job compares). |
 | `npx vitest run tests/spec/grid/paging` | Runs one folder or file. |
 | `npx vitest run -t "page drop-down"` | Runs the tests whose name matches. |
 
@@ -83,9 +83,10 @@ CI (`.github/workflows/igniteui-ci.yml`) runs the same three jQuery versions as 
 a known bug for its line. To tell an intended red job from a broken one, compare the job's failure
 annotations with the table. Each job uploads `test-results-jquery-<version>` with the JUnit report.
 
-`Tests (jQuery 3)` also measures coverage. It posts a comment on the pull request with the totals and
-the coverage of the files the pull request changes, writes the same report to the job summary, and adds
-the full report to its artifact. The report is written even when tests fail.
+`Tests (jQuery 3)` also measures coverage. It publishes the full report to
+[Coveralls](https://coveralls.io/github/IgniteUI/ignite-ui), which shows the coverage of every file
+line by line and reports the change on the pull request, and adds the HTML report to its artifact.
+The report is written even when tests fail. A problem on the Coveralls side does not fail the job.
 
 The `Coverage` job then compares the totals with those of the master commit the pull request merges
 into, from the `coverage-summary` artifact of the latest master run of that commit or an ancestor of it
@@ -309,3 +310,8 @@ control's folder, or one test file of a large folder.
   `click` on checkboxes) on an element that once had such handlers, after every `.off()`. They have
   `namespace: false` in `$._data(element, 'events')`; leave them out before calling anything left
   there a leak (`spec/combo/rendering.spec.js` does).
+- **Pointer positions are measured inside the border.** Playwright takes `position`, `sourcePosition`
+  and `targetPosition` from the top left corner inside the element's border, not from
+  `getBoundingClientRect()`. A drag by an exact number of pixels from an element with a border (the
+  igDialog header has 1px) lands off by the border's width unless the drop point adds `clientLeft` and
+  `clientTop` (see `dragBy` in `spec/dialog/dialog.js`).
