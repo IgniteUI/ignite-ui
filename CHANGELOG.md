@@ -43,6 +43,10 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDataSource: `$.ig.RESTDataSource`, which igGrid uses when it has `restSettings`, takes a new record as saved
+  when the server answers its POST with 200 OK or 204 No Content, as it already did with 201 Created. The record
+  stayed in the transaction log, so the next `saveChanges` sent it again and the server created it twice.
+  ([#2416](https://github.com/IgniteUI/ignite-ui/issues/2416))
 - Editors' Knockout bindings (igTextEditor, igNumericEditor, igCurrencyEditor, igPercentEditor, igMaskEditor,
   igDateEditor, igDatePicker, igTimePicker, igCheckboxEditor): an editor that is destroyed, also by jQuery's
   `remove`, no longer stays in memory through the view model. The binding kept its subscription to the bound

@@ -1,6 +1,6 @@
 // $.ig.RESTDataSource responses: a save is complete when every request it sent has been answered with
-// a success status (201 Created for a POST; 200 OK, 201 Created or 204 No Content for a PUT; 200 OK
-// or 204 No Content for a DELETE). The data source then commits the changes and empties its
+// a success status (200 OK, 201 Created or 204 No Content for a POST or a PUT; 200 OK or 204 No
+// Content for a DELETE). The data source then commits the changes and empties its
 // transaction log. A request that fails calls the error callback, and the changes stay in the log
 // for the next save.
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -57,10 +57,9 @@ describe('$.ig.RESTDataSource responses', () => {
         expect(dataSource.allTransactions()).toEqual([]);
     });
 
-    // Not planned, #2416: only 201 Created completes a POST, so
-    // a create the server answers with another success status stays in the transaction log, and the
-    // next saveChanges sends it again.
-    it.skip.each([200, 204])('commits a new record, and empties its transaction logs, when the server answers its POST with %i', async (status) => {
+    // Many services answer a create with 200 OK or 204 No Content instead of 201 Created. The create
+    // is complete then too: it leaves the transaction log, and the next saveChanges sends nothing.
+    it.each([200, 204])('commits a new record, and empties its transaction logs, when the server answers its POST with %i', async (status) => {
         const service = await restService({ status: { POST: status } });
         const dataSource = restDataSource(urls());
         dataSource.addRow(1001, newProduct());
@@ -124,7 +123,7 @@ describe('$.ig.RESTDataSource responses', () => {
         expect(service.requests).toEqual([put, put]);
     });
 
-    // Not planned, #2416: the data source commits the changes of
+    // Not planned, #2416 (the half that was not fixed): the data source commits the changes of
     // a save only when every request has succeeded, so when one fails, the changes the server accepted
     // stay in the transaction log and the next saveChanges sends them again.
     it.skip('sends with the next saveChanges only the change that failed, and not those the server accepted', async () => {
