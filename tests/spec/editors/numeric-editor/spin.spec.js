@@ -53,6 +53,17 @@ describe('igNumericEditor spin buttons at minValue and maxValue', () => {
         expect(editor.container().hasClass('ui-ignotify-warn')).toBe(true);
     });
 
+    it('hide the warning they show when suppressNotifications is set at runtime', async () => {
+        const editor = createEditor('igNumericEditor', { minValue: 10, maxValue: 99, value: 98, buttonType: 'spin' }, { tag: 'div' });
+        await editor.spinUp();
+        expect(editor.message()).toBe(MESSAGES.maxReached(99));
+
+        editor.option('suppressNotifications', true);
+
+        await expect.poll(editor.message).toBeNull();
+        expect(editor.value()).toBe(99);
+    });
+
     it('stop at the limits in edit mode, with another decimal separator, and say so', async () => {
         const editor = createEditor('igNumericEditor', { buttonType: 'spin', maxValue: 15, minValue: 5, value: 14.7, decimalSeparator: ',', groupSeparator: '.' });
         await editor.focus();
