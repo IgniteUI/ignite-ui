@@ -31,6 +31,31 @@ async function moveMouseAway() {
     await hover($('<div style="height: 20px"></div>').appendTo(fixture()));
 }
 
+describe('igTree width and height', () => {
+    it('sets the width and height it is created with on its element', () => {
+        const $tree = createTree({ width: 800, height: 600, dataSource: [{ Text: 'a', Value: 0 }] });
+
+        expect($tree[0].style.width).toBe('800px');
+        expect($tree[0].style.height).toBe('600px');
+    });
+});
+
+describe('igTree created again', () => {
+    it('renders its data again, with drag and drop, when it is destroyed and created again on the same element', () => {
+        const $tree = createTree({ dataSource: foods() });
+        const t = treeParts($tree);
+        const texts = t.texts();
+        expect(texts.length).toBeGreaterThan(1);
+        $tree.igTree('destroy');
+
+        $tree.igTree({ dataSource: foods(), dragAndDrop: true });
+
+        expect(t.texts()).toEqual(texts);
+        expect($tree.droppable('instance')).toBeDefined();
+        expect(t.node('0').draggable('instance')).toBeDefined();
+    });
+});
+
 describe('igTree options at runtime', () => {
     it.each(REFUSED)('refuses a change of $option at runtime with an error', ({ option, value }) => {
         const $tree = createTree();
