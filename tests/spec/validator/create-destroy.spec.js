@@ -1,11 +1,12 @@
 // igValidator create and destroy: on a field, through an editor's validatorOptions, on an empty
-// element or form, with a fields collection, on a checkbox group; what destroy leaves; and the
-// internal check other controls call.
+// element or form, with a fields collection, on a checkbox group; what destroy leaves, also on the
+// inputs of a checkbox or radio group; and the internal check other controls call.
 import { describe, expect, it } from 'vitest';
-import { click, fixture, track } from '#harness';
+import { click, fixture, recordEvents, track } from '#harness';
 import { createEditor } from '../editors/editors.js';
 import {
-    TARGET, clickOutside, enter, fields, fieldsForm, html, message, recordSubmits, validate, validatedInput, validatorHandlers, loadValidator,
+    TARGET, clickOutside, enter, fields, fieldsForm, focusAndBlur, html, message, recordSubmits, validate, validatedInput, validatorHandlers,
+    loadValidator,
 } from './validator.js';
 
 const $ = await loadValidator(['igTextEditor']);
@@ -63,7 +64,7 @@ describe('igValidator create', () => {
         await click($('#check1'));
 
         expect($check2.igValidator('getErrorMessages')).toEqual(['At least 2 item(s) should be selected']);
-        // A blur on #check1 after the validator is destroyed throws (VALIDATOR-GROUP-DESTROY below).
+        // Until #2421 was fixed, a blur on #check1 after the validator was destroyed threw.
         await clickOutside();
     });
 
@@ -125,9 +126,9 @@ describe('igValidator destroy', () => {
         expect(validatorHandlers($input[0])).toEqual([]);
     });
 
-    // Known bug VALIDATOR-GROUP-DESTROY, #2421 (tests/README.md): destroy cleans only the element the
-    // validator was created on, so the other checkboxes or radios of its group keep its handlers, its
-    // field data and its class. They hold the destroyed validator, and a blur on one of them throws.
+    // #2421: until it was fixed, destroy cleaned only the element the validator was created on, so the
+    // other checkboxes or radios of its group kept its handlers, its field data and its class. They
+    // held the destroyed validator, and a blur on one of them threw.
     it.each(['checkbox', 'radio'])('clears every %s of its group', (type) => {
         html(`<form action=""><input type="${type}" name="group" value="1" id="first">`
             + `<input type="${type}" name="group" value="2" id="second"></form>`);
@@ -149,6 +150,170 @@ describe('igValidator destroy', () => {
         $input.igValidator('destroy');
 
         expect(fixture().querySelectorAll('.ui-igvalidator-required-indication')).toHaveLength(0);
+    });
+});
+
+// A validator on a checkbox or a radio checks the inputs of its name in its form (in the page, when it
+// is in no form) as one group: it puts its handlers, its field data and its class on each of them.
+// Taking it away clears exactly those inputs, and nothing that is not the validator's (#2421).
+describe('igValidator destroy on a group of checkboxes or radios', () => {
+    /** The events a validator handles on each input of a group, in the order `handlersOn` lists them. */
+    const GROUP_HANDLERS = ['blur', 'change', 'cut', 'dragend', 'drop', 'keyup', 'paste'];
+    const NOTHING = { handlers: [], field: false, target: false };
+
+    /** A form with two inputs of `type` named group, #first and #second, and `more` markup after them. */
+    function groupForm(type, more = '') {
+        return html(`<form action=""><input type="${type}" name="group" value="1" id="first">`
+            + `<input type="${type}" name="group" value="2" id="second">${more}</form>`);
+    }
+
+    /** The events a validator handles on `$input`, sorted: their order depends on what was bound there before. */
+    function handlersOn($input) {
+        return validatorHandlers($input[0]).sort();
+    }
+
+    /** What a validator left on `$input`: the events it handles there, whether it has field data, its class. */
+    function leftOn($input) {
+        return { handlers: handlersOn($input), field: $input.data('igValidatorField') !== undefined, target: $input.hasClass(TARGET) };
+    }
+
+    /** Expects `$input` to have the handlers, the field data and the class of the validator on `$validated`. */
+    function expectKept($input, $validated) {
+        expect(handlersOn($input)).toEqual(GROUP_HANDLERS);
+        expect($input.data('igValidatorField')).toBe($validated.data('igValidator').options);
+        expect($input[0]).toHaveClass(TARGET);
+    }
+
+    it.each(['checkbox', 'radio'])('clears every %s of the group of a field of its fields collection', (type) => {
+        const $form = validate(groupForm(type, '<input type="text" id="text">'), {
+            required: true, fields: [{ selector: '#text' }, { selector: '#second' }],
+        });
+        expect(handlersOn($('#first'))).toEqual(GROUP_HANDLERS);
+
+        $form.igValidator('destroy');
+
+        for (const selector of ['#first', '#second', '#text']) {
+            expect(leftOn($(selector)), selector).toEqual(NOTHING);
+        }
+    });
+
+    it('clears the group of a field that removeField takes away, and checks the other fields still', async () => {
+        const $form = validate(groupForm('checkbox', '<input type="text" id="text">'), {
+            required: true, fields: [{ selector: '#second' }, { selector: '#text' }],
+        });
+
+        $form.igValidator('removeField', '#second');
+
+        expect(leftOn($('#first'))).toEqual(NOTHING);
+        expect(leftOn($('#second'))).toEqual(NOTHING);
+        await focusAndBlur($('#text'));
+        expect(message($form, '#text')).toEqual({ state: 'error', text: 'This field is required' });
+    });
+
+    it('sets a field on a group up again with updateField, and checks it once on each blur', async () => {
+        const $form = validate(groupForm('checkbox'), { fields: [{ selector: '#second', required: true }] });
+        const validated = recordEvents($form, ['igvalidatorvalidated']);
+
+        $form.igValidator('updateField', 0);
+        await focusAndBlur($('#first'));
+
+        expect(handlersOn($('#first'))).toEqual(GROUP_HANDLERS);
+        expect(validated).toHaveLength(1);
+    });
+
+    // A field that updateField moves from a group to another element keeps the group in its options.
+    it.each([
+        ['a text input', '<input type="text" id="moved">', () => {}],
+        ['an editor', '<div id="moved"></div>', () => track($('#moved'), 'igTextEditor').igTextEditor()],
+        ['a selector that finds nothing', '', () => {}],
+    ])('leaves the group to the validator that checks it now after updateField moved a field from it to %s', (target, markup, setUp) => {
+        const $form = validate(groupForm('checkbox', markup), { fields: [{ selector: '#second', required: true }] });
+        setUp();
+        $form.igValidator('updateField', 0, { selector: '#moved' });
+        expect(leftOn($('#first'))).toEqual(NOTHING);
+        const $second = validate($('#second'), { required: true });
+
+        $form.igValidator('destroy');
+
+        expectKept($('#first'), $second);
+        for (const moved of $('#moved').get()) {
+            expect(leftOn($(moved))).toEqual(NOTHING);
+        }
+    });
+
+    it('leaves the inputs of its name in another form, and the validator that checks them', async () => {
+        groupForm('checkbox');
+        html('<form action=""><input type="checkbox" name="group" value="1" id="other1">'
+            + '<input type="checkbox" name="group" value="2" id="other2"></form>');
+        const $second = validate($('#second'), { required: true });
+        const $other2 = validate($('#other2'), { required: true, lengthRange: [2] });
+
+        $second.igValidator('destroy');
+
+        expect(leftOn($('#first'))).toEqual(NOTHING);
+        expectKept($('#other1'), $other2);
+        await focusAndBlur($('#other1'));
+        expect($other2.igValidator('getErrorMessages')).toEqual(['At least 2 item(s) should be selected']);
+    });
+
+    it('leaves the other validator of its form, which still stops the submit', async () => {
+        const $form = groupForm('checkbox', '<input type="radio" name="choice" value="1" id="yes">'
+            + '<input type="radio" name="choice" value="2" id="no"><input type="submit" value="Submit">');
+        const $second = validate($('#second'), { required: true });
+        const $no = validate($('#no'), { required: true });
+        const submits = recordSubmits($form);
+
+        $second.igValidator('destroy');
+
+        expect(leftOn($('#first'))).toEqual(NOTHING);
+        expectKept($('#yes'), $no);
+        await click($form.find('input[type=submit]'));
+        expect(submits).toEqual([true]);
+        expect(message($no)?.state).toBe('error');
+    });
+
+    it('leaves the handlers the page bound to the inputs of its group', async () => {
+        groupForm('checkbox');
+        const calls = [];
+        $('#first').on('blur', () => calls.push('blur')).on('change.page', () => calls.push('change'));
+        const $second = validate($('#second'), { required: true });
+
+        $second.igValidator('destroy');
+        await focusAndBlur($('#first'));
+
+        expect(leftOn($('#first'))).toEqual(NOTHING);
+        expect(calls).toEqual(['change', 'blur']);
+    });
+
+    it('clears an input of its group that was taken off the page', () => {
+        groupForm('checkbox');
+        const $second = validate($('#second'), { required: true });
+        const $first = $('#first').detach();
+
+        $second.igValidator('destroy');
+
+        expect(leftOn($first)).toEqual(NOTHING);
+    });
+
+    it('clears the rest of its group when the first input of the group was removed from the page', () => {
+        groupForm('checkbox', '<input type="checkbox" name="group" value="3" id="third">');
+        const $third = validate($('#third'), { required: true });
+        $('#first').remove();
+
+        $third.igValidator('destroy');
+
+        expect(leftOn($('#second'))).toEqual(NOTHING);
+    });
+
+    it('leaves an input that got the name of its group after it was created to the validator that checks it', () => {
+        const $form = groupForm('checkbox');
+        const $second = validate($('#second'), { required: true });
+        const $added = validate($('<input type="text" name="group" id="added">').appendTo($form), { required: true });
+
+        $second.igValidator('destroy');
+
+        expect(validatorHandlers($added[0])).toContain('blur');
+        expect($added.data('igValidatorField')).toBe($added.data('igValidator').options);
     });
 });
 

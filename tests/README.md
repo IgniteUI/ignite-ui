@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `VALIDATOR-GROUP-DESTROY` | igValidator: `destroy` of a validator on a checkbox or a radio that shares its name with others cleans only that element, so the other checkboxes or radios of the group keep the validator's handlers, its field data and its class; they hold the destroyed validator (a leak), and a blur on one of them throws a TypeError | `validator/create-destroy.spec.js` › *igValidator destroy* › *clears every checkbox of its group*, *clears every radio of its group* | all | #2421 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the

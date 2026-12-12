@@ -261,6 +261,12 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igValidator: `destroy` of a validator on a checkbox or a radio that shares its name with others clears every
+  checkbox or radio of the group, and so do `removeField` and `updateField` for such a field. They used to clear
+  only the input of the validator or field: the others kept its event handlers, data and class, which kept the
+  destroyed validator in memory, and leaving one of them threw `Cannot read properties of undefined (reading
+  '_currentText')`. Each `updateField` also added another set of handlers to them, so the field was checked once
+  more on each event there. ([#2421](https://github.com/IgniteUI/ignite-ui/issues/2421))
 
 ### Security
 
