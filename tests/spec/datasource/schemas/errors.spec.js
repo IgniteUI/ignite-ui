@@ -57,8 +57,8 @@ describe('$.ig.DataSchema errors', () => {
             .toThrow(/^There was an error parsing the JSON data and applying the defined data schema: \S/);
     });
 
-    // Known bug DATASOURCE-XML-ERROR-MESSAGE, #2354 (tests/README.md): since 17.2 the error of an XML
-    // schema has only the cause; the message that says the XML could not be read is missing.
+    // #2354: from 17.2 until it was fixed, the error of an XML schema had only the cause, without the
+    // message that says the XML could not be read (a stray dot in its localization key).
     it.each([
         ['XML text, not a parsed document', () => tracksXml(), '//Track'],
         ['a search field that is not an XPath expression', () => xmlDocument(tracksXml()), '//['],
