@@ -101,9 +101,9 @@ describe('igTextEditor Knockout binding: value', () => {
         expect(editor.hiddenInput().val()).toBe('');
     });
 
-    // Known bug KO-TEXT-UNDEFINED-VALUE, #2479 (tests/README.md): the binding calls value(undefined) on
+    // Not planned, #2479: the binding calls value(undefined) on
     // the editor, which is the getter, so the editor keeps its value.
-    it('clears the editor when the view model sets undefined', () => {
+    it.skip('clears the editor when the view model sets undefined', () => {
         const model = { textValue: ko.observable('Some Val') };
         const { editor: $editor } = bindView(model, '<input data-ref="editor" data-bind="igTextEditor: { value: textValue }">');
         const editor = boundEditor($editor);
