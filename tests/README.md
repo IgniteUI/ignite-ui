@@ -64,11 +64,15 @@ bug's key in its name or in a comment directly above it, and the key is listed h
 Any other defect gets no issue and no failing test, and no test that locks in the wrong behaviour
 either: leave that check out and list it in the pull request under *Noticed, not logged*.
 
+A defect that was logged and then closed as not planned keeps its test, switched off with `it.skip`,
+so that the check is there if the defect is ever fixed. The comment above the test names the closed
+issue: `// Not planned, #<issue>: …`. A defect that shows on one jQuery line only is never closed this
+way: it is a regression, and it is fixed.
+
 The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `TIMEPICKER-LIST-OFFSET` | igTimePicker looks its value up in its list of today's times by `Date#toTimeString`, which includes the offset from UTC, so in a time zone with daylight saving time a value on a day with another offset is never found: the list selects no item, and with `isLimitedToListValues` the value is refused and cleared (lost data) | `editors/time-picker/drop-down.spec.js` › *selects the item of a value on a day whose offset from UTC is not today's*, *with isLimitedToListValues, keeps a value on a day whose offset from UTC is not today's when its time is in the list* | all, but only in a time zone with daylight saving time (Europe/Sofia); green in UTC, where CI runs | #2394 |
 | `COMBO-SELECT-MULTIPLE-JQ4` | igCombo: on a `<select multiple>` the combo does not turn multiple selection on with jQuery 4, which gives the attribute's value (`""`) for `.attr("multiple")` where earlier lines gave `"multiple"` (a regression; pull request #2310 fixes it) | `combo/selection-api.spec.js` › *turns multiple selection on* | 4 | #2304 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
