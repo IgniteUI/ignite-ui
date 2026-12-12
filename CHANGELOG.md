@@ -22,6 +22,14 @@ adds an entry under "Unreleased" in the same pull request.
 
 ## Unreleased
 
+### Added
+
+- npm packages: the scripts are also published as ES modules, in `esm` next to `js` (`en/esm`, `ja/esm`), for pages
+  and bundles that import jQuery 4 as an ES module and have no global `jQuery`. Every control has a short path:
+  `import '@infragistics/ignite-ui-full/grid'` loads igGrid with its features, `…/ja/grid` the same with the Japanese
+  resources. jQuery UI is included as ES modules. The files in `js` and the paths to them are unchanged.
+  (IgniteUI/igniteui-jquery#14)
+
 ### Changed
 
 - ASP.NET MVC, ASP.NET Core: the wrapper assemblies (`Infragistics.Web.Mvc`, `Infragistics.Web.AspNetCore` and their
