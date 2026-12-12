@@ -51,6 +51,11 @@ describe('$.ig.RemoteDataSource remote filtering with OData', () => {
         { cond: 'lessThan', fieldName: 'UnitPrice', expr: 19, filter: 'UnitPrice lt 19' },
         { cond: 'greaterThanOrEqualTo', fieldName: 'UnitPrice', expr: 19, filter: 'UnitPrice ge 19' },
         { cond: 'lessThanOrEqualTo', fieldName: 'UnitPrice', expr: 19, filter: 'UnitPrice le 19' },
+        // A number given as text is compared unquoted too.
+        { cond: 'greaterThan', fieldName: 'UnitPrice', expr: '5', filter: 'UnitPrice gt 5' },
+        { cond: 'lessThan', fieldName: 'UnitPrice', expr: '2', filter: 'UnitPrice lt 2' },
+        { cond: 'greaterThanOrEqualTo', fieldName: 'UnitPrice', expr: '4', filter: 'UnitPrice ge 4' },
+        { cond: 'lessThanOrEqualTo', fieldName: 'UnitPrice', expr: '7', filter: 'UnitPrice le 7' },
         { cond: 'null', fieldName: 'ProductName', filter: 'ProductName eq null' },
         { cond: 'notNull', fieldName: 'ProductName', filter: 'ProductName ne null' },
         { cond: 'empty', fieldName: 'ProductName', filter: 'length(ProductName) eq 0' },

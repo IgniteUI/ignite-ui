@@ -36,7 +36,8 @@ async function filterOf(expressions) {
 
 describe('$.ig.RemoteDataSource remote filtering by dates with OData', () => {
     // igGridFiltering gives today and yesterday the date they stand for (_editorValueForCondition),
-    // and the data source asks for that day.
+    // and the data source asks for that day. Today is another day, so a filter built from the clock
+    // instead of the expression fails.
     it.each([
         { cond: 'on', filter: 'day(ReleaseDate) eq 5 and month(ReleaseDate) eq 3 and year(ReleaseDate) eq 2026' },
         { cond: 'notOn', filter: 'day(ReleaseDate) ne 5 or month(ReleaseDate) ne 3 or year(ReleaseDate) ne 2026' },
@@ -45,7 +46,7 @@ describe('$.ig.RemoteDataSource remote filtering by dates with OData', () => {
         { cond: 'today', filter: 'day(ReleaseDate) eq 5 and month(ReleaseDate) eq 3 and year(ReleaseDate) eq 2026' },
         { cond: 'yesterday', filter: 'day(ReleaseDate) eq 5 and month(ReleaseDate) eq 3 and year(ReleaseDate) eq 2026' },
     ])('encodes $cond 5 March 2026 in the OData filter', async ({ cond, filter }) => {
-        vi.setSystemTime(new Date(2026, 2, cond === 'yesterday' ? 6 : 5, 10, 30));
+        vi.setSystemTime(new Date(2026, 6, 20, 10, 30));
 
         expect(await filterOf([{ fieldName: 'ReleaseDate', cond, expr: new Date(2026, 2, 5, 10, 30) }])).toBe(filter);
     });
