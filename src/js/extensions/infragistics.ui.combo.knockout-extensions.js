@@ -84,16 +84,18 @@
                 options = valueAccessor(),
                 dataSource = options.dataSource,
                 selectedItems = options.selectedItems,
-                dataSourceSubscription;
+                dataSourceSubscription, selectionBinding, destroy;
 
             combo.igCombo(options);
 
             // Attach the different custom binding handlers
-            ko.applyBindingsToNode(element, {
-                igComboSelection: {
-                    selectedItems: selectedItems
-                }
-            }, selectedItems);
+            // #2461: the selection's update runs in a computed of its own, as Knockout runs it for a binding,
+            // so that the combo's destroy can dispose it.
+            selectionBinding = ko.computed(function () {
+                ko.bindingHandlers.igComboSelection.update(element, function () {
+                    return { selectedItems: selectedItems };
+                });
+            }, null, { disposeWhenNodeIsRemoved: element });
 
             if (ko.isObservable(dataSource)) {
                 dataSourceSubscription = dataSource.subscribe(function() {
@@ -113,7 +115,8 @@
                 }
             }, dataSource);
 
-            ko.utils.registerEventHandler(element, "igcomboselectionchanged", function (evt, ui) {
+            // #2461: Knockout binds the handler with jQuery; its namespace lets the combo's destroy unbind it alone.
+            ko.utils.registerEventHandler(element, "igcomboselectionchanged.igComboKnockout", function (evt, ui) {
                 var valueKey = ui.owner.options.valueKey,
 					items = ui.items,
 					selectedItems = valueAccessor().selectedItems,
@@ -171,6 +174,25 @@
                     valueAccessor().selectedItems(selectedValues);
                 }
             });
+
+            // #2461: when the combo is destroyed (also by Knockout's cleanup of the element and by jQuery's remove,
+            // which destroy it), release what the binding added, or the view model keeps the removed combo: the
+            // selection's computed, the subscription to the data source, the handler, and the bindings of the
+            // drop-down and its items, which are outside the element. The drop-down is cleaned once the combo has
+            // removed it.
+            destroy = combo.data("igCombo").destroy;
+            combo.data("igCombo").destroy = function () {
+                var dropDownContainer = this._options.$dropDownCont[ 0 ],
+                    result = destroy.apply(this, arguments);
+
+                selectionBinding.dispose();
+                if (dataSourceSubscription) {
+                    dataSourceSubscription.dispose();
+                }
+                ko.cleanNode(dropDownContainer);
+                combo.off("igcomboselectionchanged.igComboKnockout");
+                return result;
+            };
         }
     };
 
@@ -189,13 +211,20 @@
 				options = valueAccessor().options,
                 dataSource = ko.utils.unwrapObservable(valueAccessor().dataSource),
                 dropDownScroller = combo.data("igCombo")._options.$dropDownScrollCont,
-                lastScrollTop = dropDownScroller ? dropDownScroller.scrollTop() : 0;
+                lastScrollTop = dropDownScroller ? dropDownScroller.scrollTop() : 0,
+                renderedItems;
 
             // N.A. 12 December 2018 Bug #1840 (https://github.com/IgniteUI/ignite-ui/issues/1840)
             // We want to dataBind only when dataSource() observable is invoked.
             if (!!combo.data("dataSourceUpdating")) {
                 combo.removeData("dataSourceUpdating");
+                renderedItems = combo.igCombo("listItems");
                 combo.one("igcomboitemsrendered", function () {
+                    // #2490: the rendering replaced the items; release the bindings of the old ones, which
+                    // stay subscribed to their records.
+                    renderedItems.each(function () {
+                        ko.cleanNode(this);
+                    });
                     applyListItemsBindings(valueAccessor);
                     selectItems(combo, valueAccessor().selectedItems);
                 });

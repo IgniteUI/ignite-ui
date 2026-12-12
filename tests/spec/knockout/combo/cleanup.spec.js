@@ -35,9 +35,6 @@ describe('igCombo Knockout binding cleanup', () => {
         expect(handlersOn($combo[0])).toEqual([]);
     });
 
-    // Known bug KO-COMBO-BINDING-LEAK, #2461 (tests/README.md): the bindings the combo binding puts on
-    // its drop-down and on the items of observable records are outside the cleaned node, so they stay
-    // subscribed to the data source and to the records until these change.
     it('leaves no subscription to the view model when Knockout cleans its node', async () => {
         const { observables, $combo, $root } = bindCombo();
         await pickItem($combo, 'name2');
@@ -48,8 +45,24 @@ describe('igCombo Knockout binding cleanup', () => {
         expect(subscriptionCounts(observables)).toEqual(NONE);
     });
 
-    // Known bug KO-COMBO-BINDING-LEAK, #2461 (tests/README.md): nothing disposes the bindings when the
-    // combo is destroyed, so its subscriptions and its handler of igcomboselectionchanged stay.
+    // A change of the data source renders the list items again, and the binding binds the new items
+    // of observable records.
+    it('adds no subscription to an observable record each time the data source changes, and leaves none after Knockout cleans its node', () => {
+        const { model, observables, $root } = bindCombo();
+        model.data.push(ko.observable({ value: 5, name: 'name5' }));
+        const records = { 'the observable record': model.data()[0], 'the pushed record': model.data()[5] };
+        const afterOneChange = subscriptionCounts(records);
+
+        model.data.push({ value: 6, name: 'name6' });
+        model.data.push({ value: 7, name: 'name7' });
+
+        expect(subscriptionCounts(records)).toEqual(afterOneChange);
+
+        ko.cleanNode($root[0]);
+
+        expect(subscriptionCounts({ ...observables, ...records })).toEqual({ ...NONE, 'the pushed record': 0 });
+    });
+
     it('leaves no subscription to the view model and no handler when the combo is destroyed', () => {
         const { observables, $combo } = bindCombo();
 
@@ -59,8 +72,6 @@ describe('igCombo Knockout binding cleanup', () => {
         expect(handlersOn($combo[0])).toEqual([]);
     });
 
-    // Known bug KO-COMBO-BINDING-LEAK, #2461 (tests/README.md): the binding of the selection outlives
-    // the destroyed combo and calls a method of it, which throws.
     it('does not call the destroyed combo when the view model changes the selection', () => {
         const { model, $combo } = bindCombo();
         $combo.igCombo('destroy');

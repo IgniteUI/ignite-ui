@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `KO-COMBO-BINDING-LEAK` | The igCombo Knockout binding's bindings on the drop-down and on the items of observable records stay subscribed to the view model after `ko.cleanNode`; after `destroy` all its subscriptions and its handler stay, and a change of `selectedItems` throws (leak) | `knockout/combo/cleanup.spec.js` › *leaves no subscription to the view model when Knockout cleans its node*, *leaves no subscription to the view model and no handler when the combo is destroyed*, *does not call the destroyed combo when the view model changes the selection* | all | #2461 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
