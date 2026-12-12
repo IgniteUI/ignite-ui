@@ -116,6 +116,17 @@ describe('igCombo load on demand with virtualization and a small page size', () 
         expect(pages(requests)).toEqual(['0/5']);
     });
 
+    it('calls the callback given to openDropDown once the list is open', async () => {
+        const $combo = await smallPageCombo([]);
+        const p = comboParts($combo);
+        const calls = [];
+
+        $combo.igCombo('openDropDown', () => calls.push({ open: p.dropDown().is(':visible'), items: p.itemTexts() }));
+
+        await expect.poll(() => calls).toHaveLength(1);
+        expect(calls[0]).toEqual({ open: true, items: ITEMS.slice(0, 5) });
+    });
+
     it('loads the next page when the mouse wheel turns over the items, and scrolls into it', async () => {
         const requests = [];
         const $combo = await smallPageCombo(requests);
