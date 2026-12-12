@@ -258,4 +258,30 @@ describe('igSlider destroy', () => {
 
         expect(stops).toBe(1);
     });
+
+    // #2482: a press whose mouseup the page stopped left its handler on document, which every later
+    // mouseup ran, even after destroy. The second click is on the same point: a move in between starts
+    // a drag, which removes it. jQuery UI keeps its own handlers of the press it missed.
+    it('leaves no mouseup handler on document after a click whose mouseup the page stopped', async () => {
+        const mouseStop = vi.spyOn($.ui.igSlider.prototype, '_mouseStop');
+        const $player = await createPlayer();
+        $player.igVideoPlayer('play');
+        let stops = 0;
+        slider($player).on('igsliderstop', () => {
+            stops += 1;
+        });
+        $(document).one('mouseup', (event) => event.stopImmediatePropagation());
+        try {
+            await click(slider($player), { position: { x: 100, y: 3 } });
+            await click(slider($player), { position: { x: 100, y: 3 } });
+
+            expect(stops).toBe(1);
+            $player.igVideoPlayer('destroy');
+            const calls = mouseStop.mock.calls.length;
+            $(document).trigger('mouseup');
+            expect(mouseStop.mock.calls.length).toBe(calls);
+        } finally {
+            $(document).off('.igSlider');
+        }
+    });
 });

@@ -519,6 +519,10 @@
 			this._slide(event, index, normValue);
 			this._animateOff = true;
 
+			// #2482: the handler of a press whose mouseup never reached it (the page stopped it) goes before the next is bound
+			if (this._mouseUpHandler) {
+				$(document).off("mouseup." + this.widgetName, this._mouseUpHandler);
+			}
 			this._mouseUpHandler = function (event) {
 				return self._mouseStop(event);
 			};
