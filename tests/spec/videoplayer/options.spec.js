@@ -69,6 +69,16 @@ describe('igVideoPlayer volume', () => {
         await expect.poll(() => volumeSlider($player).is(':visible')).toBe(true);
         expect(volumeButton($player)[0]).toHaveClass('ui-state-hover');
     });
+
+    it('takes the highlight off the volume button when the pointer leaves it', async () => {
+        const $player = await playing();
+        await hover(volumeButton($player));
+        expect(volumeButton($player)[0]).toHaveClass('ui-state-hover');
+
+        await unhover(volumeButton($player));
+
+        expect(volumeButton($player)[0]).not.toHaveClass('ui-state-hover');
+    });
 });
 
 describe('igVideoPlayer autohide', () => {
@@ -81,6 +91,24 @@ describe('igVideoPlayer autohide', () => {
 
         await unhover(video($player));
         await expect.poll(() => $bar.hasClass('ui-igplayer-controls-hide')).toBe(true);
+    });
+
+    it('hides the control bar while the pointer is away once autohide is turned on, and shows it when it is turned off', async () => {
+        const $player = await createPlayer({ autoplay: true, muted: true, autohide: false });
+        const $bar = controls($player).parent();
+
+        $player.igVideoPlayer('option', 'autohide', true);
+        await hover(video($player));
+        await unhover(video($player));
+        await expect.poll(() => $bar.hasClass('ui-igplayer-controls-hide')).toBe(true);
+        await hover(video($player));
+        await expect.poll(() => $bar.hasClass('ui-igplayer-controls-hide')).toBe(false);
+        await unhover(video($player));
+        await expect.poll(() => $bar.hasClass('ui-igplayer-controls-hide')).toBe(true);
+
+        $player.igVideoPlayer('option', 'autohide', false);
+
+        expect($bar[0]).not.toHaveClass('ui-igplayer-controls-hide');
     });
 
     it('keeps the control bar without autohide', async () => {

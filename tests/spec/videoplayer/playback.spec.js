@@ -2,7 +2,7 @@
 // what the control bar shows as the video plays (the time, the slider, the buffer bar); the end, the
 // waiting indicator and loop; and seeking with the slider, by mouse and by keyboard.
 import { describe, expect, it, vi } from 'vitest';
-import { click, dragAndDrop, press, recordEvents } from '#harness';
+import { click, dragAndDrop, hover, press, recordEvents } from '#harness';
 import {
     DURATION, bigPlayButton, createPlayer, loadPlayer, playButton, playIcon, progressLabel, slider, sliderHandle, titleBar, titlePlayButton,
     video, waitingIndicator,
@@ -114,6 +114,29 @@ describe('igVideoPlayer while the video plays', () => {
         expect($player.igVideoPlayer('ended')).toBe(true);
     });
 
+    it('plays again on a click on the big play button at the end', async () => {
+        const $player = await createPlayer({ autoplay: true, muted: true });
+        video($player).advanceTo(DURATION);
+        expect($player.igVideoPlayer('paused')).toBe(true);
+
+        await click(bigPlayButton($player));
+
+        expect(video($player).paused).toBe(false);
+        expect($player.igVideoPlayer('paused')).toBe(false);
+        expect(playIcon($player)[0]).toHaveClass('ui-icon-pause');
+    });
+
+    it('says that it is not seeking and has not ended while it plays, and gives the duration', async () => {
+        const $player = await createPlayer();
+        $player.igVideoPlayer('play');
+
+        video($player).advanceTo(10);
+
+        expect($player.igVideoPlayer('seeking')).toBe(false);
+        expect($player.igVideoPlayer('ended')).toBe(false);
+        expect($player.igVideoPlayer('duration')).toBe(DURATION);
+    });
+
     it('shows the waiting indicator while the video waits for data', async () => {
         const $player = await createPlayer({ autoplay: true, muted: true });
         video($player).advanceTo(10);
@@ -175,6 +198,18 @@ describe('igVideoPlayer seeking', () => {
         await expect.poll(() => video($player).currentTime).toBeGreaterThan(0);
         expect(video($player).currentTime).toBeCloseTo(DURATION / 2, -1);
         expect(handlePercent($player)).toBeCloseTo(50, -1);
+        // It stays paused.
+        expect(video($player).paused).toBe(true);
+    });
+
+    it('highlights the slider handle under the pointer', async () => {
+        const $player = await createPlayer();
+        $player.igVideoPlayer('togglePlay');
+        $player.igVideoPlayer('togglePlay');
+
+        await hover(sliderHandle($player));
+
+        expect(sliderHandle($player)[0]).toHaveClass('ui-state-hover');
     });
 
     it('seeks to the end with End on the slider handle', async () => {

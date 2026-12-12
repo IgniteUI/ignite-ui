@@ -54,6 +54,19 @@ describe('igVideoPlayer related videos', () => {
         expect($first.children('div').css('display')).toBe('none');
     });
 
+    it.each([
+        ['55px', '55px', 48],
+        ['40px', '40px', 32],
+        ['80px', '30px', 24],
+    ])('sizes the play icon over a related video of %s by %s to %i pixels', async (width, height, size) => {
+        const $player = await createPlayer({ relatedVideos: [{ ...related(0), width, height }] });
+        const overlay = () => items($player).first().children('div');
+
+        // It is sized when the image has loaded.
+        await expect.poll(() => overlay().hasClass(`ui-igplayer-related-video-hover-x${size}`)).toBe(true);
+        expect(overlay().width()).toBe(size);
+    });
+
     it('highlights the scroll button under the pointer when there are more videos than fit', async () => {
         const $player = await endedPlayer(10);
         const $right = part($player, '_rv_right');

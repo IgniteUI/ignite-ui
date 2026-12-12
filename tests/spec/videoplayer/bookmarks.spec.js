@@ -22,6 +22,15 @@ async function bookmarksPlayer() {
 }
 
 describe('igVideoPlayer bookmarks', () => {
+    it('puts the tooltip of the slider\'s bookmarks in <body>, hidden', async () => {
+        const $player = await bookmarksPlayer();
+
+        const $tooltip = $('body').children(`#${slider($player).attr('id')}_tooltip`);
+
+        expect($tooltip).toHaveLength(1);
+        expect($tooltip[0]).not.toBeVisible();
+    });
+
     it('marks each bookmark on the slider at its time, and a disabled one as disabled', async () => {
         const $player = await bookmarksPlayer();
         const $marks = slider($player).find('.ui-igslider-bookmark, .ui-igslider-bookmark-disabled');
