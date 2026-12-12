@@ -322,7 +322,11 @@
 				$(".selector").igUpload("destroy");
 			*/
 			this.element.off(this._internalEvents);
-			this.element.off(this.mouseMoveEvent);
+			/* #2391: the mousemove handler is on document, not on the button. mouseMoveEvent is not set when
+			_create threw before _attachBrowseButtonEvents, and off(undefined) would remove every handler of the document */
+			if (this.mouseMoveEvent) {
+				this._attachMouseMove(false);
+			}
 			this._superApply(arguments);
 			/* M.H. 10 May 2011 - fix bug 75039: remove unnecessary comment and unnecessary line of code */
 			$.ui.igButton.prototype.destroy.apply(this);
@@ -1926,18 +1930,25 @@
 			this.css = $.extend({}, this.css, this.options.css);
 			this.allCancelled = false;
 			this.fileInfoData = data;
+			/* #2391, #2458: kept for _destroyMarkup, which removes the handlers bound below on the container and
+			on document and no others; set first, because off with an undefined function would remove every
+			handler of its type */
+			this._dropHandler = this._dropFiles.bind(this);
+			this._docEnterHandler = this._docEnter.bind(this);
+			this._docOverHandler = this._docOver.bind(this);
+			this._docLeaveHandler = this._docLeave.bind(this);
 			this._renderStartupBrowseButton();
 			this.container()
-				.on("drop", this._dropFiles.bind(this))
+				.on("drop", this._dropHandler)
 				.width(this.options.width)
 				.height(this.options.height);
 			this._attachFakeIframe();
 			/* M.H. 27 Jul 2011 - fix bug 77162 - analyze file extension icons array */
 			this._analyzeFileExtensionIcons();
 			/* M.H. 12 Dec 2012 Fix for bug #129351 */
-			$(document).on("dragenter." + this.element[ 0 ].id, this._docEnter.bind(this));
-			$(document).on("dragover." + this.element[ 0 ].id, this._docOver.bind(this));
-			$(document).on("dragleave." + this.element[ 0 ].id, this._docLeave.bind(this));
+			$(document).on("dragenter." + this.element[ 0 ].id, this._docEnterHandler);
+			$(document).on("dragover." + this.element[ 0 ].id, this._docOverHandler);
+			$(document).on("dragleave." + this.element[ 0 ].id, this._docLeaveHandler);
 		},
 		_dropFiles: function (e) {
 			var isInit = $("#" + this._id("_ibb")).is(":visible"),
@@ -3651,6 +3662,14 @@
 				browseButton = $("#" + this._id("_bb")),
 				baseMainContainer = $("#" + this._id("_bmncntr"));
 
+			/* #2391: the handlers _create bound on document, which it binds again when the mode changes; by
+			type and function only, as jQuery 1.9 overflows the stack on "dragenter." (an element without id) */
+			$(document).off("dragenter", this._docEnterHandler);
+			$(document).off("dragover", this._docOverHandler);
+			$(document).off("dragleave", this._docLeaveHandler);
+			/* #2458: the container is the element when it is a <div>, which stays; otherwise the wrapper,
+			still there at this point */
+			this.container().off("drop", this._dropHandler);
 			if (!this._isDivElement) {
 				this.originalElement.show().unwrap();
 			}
