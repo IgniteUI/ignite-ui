@@ -211,13 +211,20 @@
 				options = valueAccessor().options,
                 dataSource = ko.utils.unwrapObservable(valueAccessor().dataSource),
                 dropDownScroller = combo.data("igCombo")._options.$dropDownScrollCont,
-                lastScrollTop = dropDownScroller ? dropDownScroller.scrollTop() : 0;
+                lastScrollTop = dropDownScroller ? dropDownScroller.scrollTop() : 0,
+                renderedItems;
 
             // N.A. 12 December 2018 Bug #1840 (https://github.com/IgniteUI/ignite-ui/issues/1840)
             // We want to dataBind only when dataSource() observable is invoked.
             if (!!combo.data("dataSourceUpdating")) {
                 combo.removeData("dataSourceUpdating");
+                renderedItems = combo.igCombo("listItems");
                 combo.one("igcomboitemsrendered", function () {
+                    // #2490: the rendering replaced the items; release the bindings of the old ones, which
+                    // stay subscribed to their records.
+                    renderedItems.each(function () {
+                        ko.cleanNode(this);
+                    });
                     applyListItemsBindings(valueAccessor);
                     selectItems(combo, valueAccessor().selectedItems);
                 });

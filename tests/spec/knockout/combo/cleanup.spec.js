@@ -45,6 +45,24 @@ describe('igCombo Knockout binding cleanup', () => {
         expect(subscriptionCounts(observables)).toEqual(NONE);
     });
 
+    // A change of the data source renders the list items again, and the binding binds the new items
+    // of observable records.
+    it('adds no subscription to an observable record each time the data source changes, and leaves none after Knockout cleans its node', () => {
+        const { model, observables, $root } = bindCombo();
+        model.data.push(ko.observable({ value: 5, name: 'name5' }));
+        const records = { 'the observable record': model.data()[0], 'the pushed record': model.data()[5] };
+        const afterOneChange = subscriptionCounts(records);
+
+        model.data.push({ value: 6, name: 'name6' });
+        model.data.push({ value: 7, name: 'name7' });
+
+        expect(subscriptionCounts(records)).toEqual(afterOneChange);
+
+        ko.cleanNode($root[0]);
+
+        expect(subscriptionCounts({ ...observables, ...records })).toEqual({ ...NONE, 'the pushed record': 0 });
+    });
+
     it('leaves no subscription to the view model and no handler when the combo is destroyed', () => {
         const { observables, $combo } = bindCombo();
 
