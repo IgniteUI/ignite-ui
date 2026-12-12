@@ -321,13 +321,10 @@
 			/*
 				$(".selector").igUpload("destroy");
 			*/
-			/* #2391: both are set in _attachBrowseButtonEvents, which a _create that threw may not have
-			reached, and off(undefined) would remove every handler of the button or of the document */
-			if (this._internalEvents) {
-				this.element.off(this._internalEvents);
-			}
+			this.element.off(this._internalEvents);
+			/* #2391: the mousemove handler is on document, not on the button. mouseMoveEvent is not set when
+			_create threw before _attachBrowseButtonEvents, and off(undefined) would remove every handler of the document */
 			if (this.mouseMoveEvent) {
-				/* the mousemove handler is on document, not on the button */
 				this._attachMouseMove(false);
 			}
 			this._superApply(arguments);
