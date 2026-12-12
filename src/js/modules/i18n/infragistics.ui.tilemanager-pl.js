@@ -23,7 +23,8 @@
 	$.ig.locale.pl.TileManager = {
 			renderDataError: "Dane nie zostały pomyślnie pobrane lub przeanalizowane.",
 		    setOptionItemsLengthError: "Długość konfiguracji elementów nie odpowiada liczbie fragmentów.",
-			setOptionError: "W przypadku tej opcji zmiany w czasie wykonywania nie są dozwolone."
+			setOptionError: "W przypadku tej opcji zmiany w czasie wykonywania nie są dozwolone.",
+			errorSettingOption: "Błąd ustawienia opcji."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.pl.TileManager;

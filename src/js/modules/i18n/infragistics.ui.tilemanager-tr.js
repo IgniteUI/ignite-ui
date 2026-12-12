@@ -23,7 +23,8 @@
 	$.ig.locale.tr.TileManager = {
 			renderDataError: "Veriler başarıyla alınmadı veya ayrıştırılmadı.",
 		    setOptionItemsLengthError: "Öğe yapılandırmalarının uzunluğu, kutucuk sayısıyla eşleşmiyor.",
-			setOptionError: "Bu seçenek için çalışma zamanı değişikliklerine izin verilmez."
+			setOptionError: "Bu seçenek için çalışma zamanı değişikliklerine izin verilmez.",
+			errorSettingOption: "Hata ayar seçeneği."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.tr.TileManager;

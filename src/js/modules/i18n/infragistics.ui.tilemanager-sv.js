@@ -23,7 +23,8 @@
 	$.ig.locale.sv.TileManager = {
 			renderDataError: "Data hämtades inte eller analyserades inte.",
 		    setOptionItemsLengthError: "Objektkonfigurationernas längd matchar inte antalet brickor.",
-			setOptionError: "Runtime-ändringar är inte tillåtna för det här alternativet."
+			setOptionError: "Runtime-ändringar är inte tillåtna för det här alternativet.",
+			errorSettingOption: "Felinställningsalternativ."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.sv.TileManager;

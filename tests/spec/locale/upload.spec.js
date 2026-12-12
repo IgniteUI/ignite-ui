@@ -167,9 +167,6 @@ describe('igUpload language', () => {
 
     it.each(ERRORS)('reports $what ("$key") in the language it is in, however it got it', expectReportedInItsLanguage);
 
-    // Known bug UPLOAD-FILE-SIZE-MESSAGE, #2397 (tests/README.md): since 17.2 the upload reads this
-    // message as errorMessageMaxFileSizeExceeded, which the resources do not have, so it reports an empty
-    // one; when it sends all files in one request, it also passes the file ids as the message.
     it.each(FILE_SIZE_ERRORS)('reports $what ("$key") in the language it is in, however it got it', expectReportedInItsLanguage);
 
     it('leaves an upload created with the language option in its language, and creates new uploads in the global language', () => {
@@ -193,5 +190,22 @@ describe('igUpload locale option', () => {
         $upload.igUpload('option', 'locale', { labelUploadButton: 'Custom Upload Button text 2' });
 
         expect(buttonLabel(uploadParts($upload).startButton())).toEqual({ text: 'Custom Upload Button text 2', title });
+    });
+
+    // From 17.2 until #2397 was fixed the upload read this message only as errorMessageMaxFileSizeExceeded,
+    // which no resources have, so that name in the locale option was the way to give it one; it still is.
+    it.each(FILE_SIZE_ERRORS)('reports $what with the text its locale option has under errorMessageMaxFileSizeExceeded', async ({ options, server, act }) => {
+        if (server) {
+            fakeRemote(...server());
+        }
+        const reported = [];
+        const onError = (event, ui) => {
+            reported.push(ui.errorMessage);
+        };
+        const $upload = createUpload({ ...options, language: 'ja', locale: { errorMessageMaxFileSizeExceeded: 'Too big for this page.' }, onError });
+
+        await act(uploadParts($upload), $upload);
+
+        await expect.poll(() => reported).toEqual(['Too big for this page.']);
     });
 });

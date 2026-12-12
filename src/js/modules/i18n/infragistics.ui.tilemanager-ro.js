@@ -23,7 +23,8 @@
 	$.ig.locale.ro.TileManager = {
 			renderDataError: "Datele nu au fost recuperate sau analizate cu succes.",
 		    setOptionItemsLengthError: "Lungimea configurațiilor articolelor nu se potrivește cu numărul de dale.",
-			setOptionError: "Modificările în timpul rulării nu sunt permise pentru această opțiune."
+			setOptionError: "Modificările în timpul rulării nu sunt permise pentru această opțiune.",
+			errorSettingOption: "Opțiunea de setare a erorii."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.ro.TileManager;
