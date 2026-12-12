@@ -1296,7 +1296,7 @@
 			}
 		},
 		_dragEnd: function (evt) {
-			var noCancel, args;
+			var noCancel, args, nl, nw;
 			if (this._draggedElement) {
 				if (this._draggedElement.hasClass("ui-igzoombar-window-handle")) {
 					$("body").css("cursor", "");
@@ -1314,9 +1314,18 @@
 				}
 			}
 			this._draggedElement = null;
-			if (!this._immediate) {
-				if (!this._zoom(this._cw.left, this._cw.width, true, false)) {
-					this._zoom(this._defStore.left, this._defStore.width, false, true);
+			/* _defStore is only set while a deferred drag is in progress */
+			if (!this._immediate && this._defStore) {
+				/* the target still shows the window the drag started from: zoom from that window,
+				so that the check for issue #454 in _zoom compares the new window with it */
+				nl = this._cw.left;
+				nw = this._cw.width;
+				this._cw.left = this._defStore.left;
+				this._cw.width = this._defStore.width;
+				delete this._defStore;
+				if (!this._zoom(nl, nw, true, false)) {
+					/* the drag ended where it started, or zoomChanging was cancelled */
+					this._refreshWindow();
 				}
 			}
 			return true;

@@ -270,6 +270,11 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igZoombar: with `zoomAction: "deferred"`, dropping the zoom window or one of its handles zooms the chart to that
+  window, with `zoomChanging` and `zoomChanged`. The window used to go back to where the drag started, the chart was
+  not zoomed, and the zoombar then ignored the next zoom of the chart. A click anywhere on the page also no longer
+  throws `Cannot read properties of undefined (reading 'left')` before the first drag, or puts the window and the
+  chart back where the last drag started. ([#2379](https://github.com/IgniteUI/ignite-ui/issues/2379))
 - igCombo: setting `enableClearButton` to `false` at runtime hides the clear button when it is shown. Since 17.2 the
   button stayed on screen, and a click on it still cleared the selection.
   ([#2444](https://github.com/IgniteUI/ignite-ui/issues/2444))
