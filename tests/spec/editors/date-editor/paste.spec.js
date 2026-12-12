@@ -3,8 +3,9 @@
 // began (drop-and-insert.spec.js covers the same code from a drop).
 //
 // The paste is dispatched, not a real Ctrl+V: the spec files that run at the same time share the
-// browser's clipboard, and a real paste here made numeric-editor/paste.spec.js and
-// text-editor/paste.spec.js fail. The dispatched event carries its own clipboardData and, as the
+// browser's clipboard, and with a real paste here numeric-editor/paste.spec.js and
+// text-editor/paste.spec.js failed (those two also spoil each other's pastes when they run together;
+// each passes alone). The dispatched event carries its own clipboardData and, as the
 // browser does after a paste nobody cancels, the text is put in over the selection with the caret after
 // it. (The old QUnit page did the same with its `util.paste`: a dispatched paste event, then the text
 // put into the field.) Checked once against real Ctrl+V pastes run alone: each case below left the same
