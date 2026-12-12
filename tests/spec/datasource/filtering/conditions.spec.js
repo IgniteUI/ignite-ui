@@ -81,6 +81,33 @@ describe('$.ig.DataSource local filtering of dates', () => {
     });
 });
 
+describe('$.ig.DataSource local filtering of dates with a time of day', () => {
+    // Two records on the same day an hour apart, and one each on the days before and after.
+    const RELEASED = [
+        [1, new Date(2010, 6, 23, 10, 0)],
+        [2, new Date(2010, 6, 23, 11, 0)],
+        [3, new Date(2010, 6, 24, 0, 0)],
+        [4, new Date(2010, 6, 22, 23, 0)],
+    ];
+
+    it.each([
+        ['equals', '10:00', [1]],
+        ['doesNotEqual', '10:00', [2, 3, 4]],
+        ['after', '10:01', [2, 3]],
+        ['before', '11:00', [1, 4]],
+    ])('keeps the records whose date and time %s 23 July 2010 %s, given as text', (cond, time, expected) => {
+        const dataSource = productsDataSource({
+            data: RELEASED.map(([ID, ReleaseDate]) => ({ ID, ReleaseDate })),
+            fields: [{ name: 'ID', type: 'number' }, { name: 'ReleaseDate', type: 'date' }],
+        });
+        const [hours, minutes] = time.split(':').map(Number);
+
+        dataSource.filter([{ fieldName: 'ReleaseDate', expr: new Date(2010, 6, 23, hours, minutes).toString(), cond }]);
+
+        expect(values(dataSource, 'ID')).toEqual(expected);
+    });
+});
+
 describe('$.ig.DataSource local filtering by the conditions that need no expression', () => {
     // Milk is not rated yet, only Havina Cola is discontinued, and Vint Soda has no description,
     // which the schema makes an empty string.
