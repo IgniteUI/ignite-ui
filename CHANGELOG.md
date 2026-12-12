@@ -43,6 +43,10 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igScroll: `destroy` removes igScroll's event handlers from the scrolled content, also with `modifyDOM` (the
+  default), and from the elements given as `scrollbarH` and `scrollbarV`. They used to stay, so the destroyed
+  igScroll stayed in memory, and the keyboard, the mouse wheel and those elements still scrolled its content.
+  ([#2493](https://github.com/IgniteUI/ignite-ui/issues/2493))
 - igDataSource, date editors: dates are sent to the server with the right offset from UTC in time zones a
   fraction of an hour behind UTC, such as Newfoundland (-03:30). The offset used to be written one hour off there
   (-04:30), so `saveChanges` without `enableUTCDates` and the date editors' form values were an hour late.
