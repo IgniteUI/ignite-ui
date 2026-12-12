@@ -261,6 +261,11 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igDataSource, igGrid: `commit(rowId)` commits every pending change of the record. It skipped every second one, so
+  of two pending changes the second stayed pending. The `autoCommit` argument of `setCellValue`, `updateRow`,
+  `addRow`, `insertRow` and `deleteRow` commits the same way: for a record that already had a pending change,
+  `deleteRow(rowId, true)` did not delete it, and `setCellValue` and `updateRow` could leave their own change pending.
+  ([#2362](https://github.com/IgniteUI/ignite-ui/issues/2362))
 
 ### Security
 
