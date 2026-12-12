@@ -27,8 +27,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.widget("ui.igNotifier", $.ui.igPopover, {
 		css: {
 			/* classes applied to the main popover container */

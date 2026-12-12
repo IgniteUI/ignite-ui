@@ -29,8 +29,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		Base igWidget for all Ignite UI for jQuery widgets.
 	*/

@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nl = $.ig.locale.nl || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.nl.DataSourceLocale = {
 			invalidDataSource: "De opgegeven gegevensbron is ongeldig. Het is een scalair.",
 			unknownDataSource: "Kan het type gegevensbron niet bepalen. Geef aan of het JSON- of XML-gegevens zijn.",
@@ -47,7 +46,7 @@
 			noSaveChanges: "Het opslaan van wijzigingen is mislukt. De server heeft het object Success niet of het resultaat Success: false geretourneerd.",
 			errorUnexpectedCustomFilterFunction: "Er is een onverwachte waarde opgegeven voor een aangepaste filterfunctie. Er wordt een functie of tekenreeks verwacht."
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.nl.DataSourceLocale;
 	return $.ig.locale.nl.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

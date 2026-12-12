@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.cs = $.ig.locale.cs || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.cs.DataSourceLocale = {
 			invalidDataSource: "Zadaný zdroj dat je neplatný. Stává se to skalární.",
 			unknownDataSource: "Nelze určit typ zdroje dat. Uveďte, zda se jedná o data JSON nebo XML.",
@@ -47,7 +46,7 @@
 			noSaveChanges: "Uložení změn nebylo úspěšné. Server nevrátil objekt úspěchu nebo vrátil úspěch: false.",
 			errorUnexpectedCustomFilterFunction: "Pro vlastní funkci filtrování byla poskytnuta neočekávaná hodnota. Očekává se funkce nebo řetězec."
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.cs.DataSourceLocale;
 	return $.ig.locale.cs.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

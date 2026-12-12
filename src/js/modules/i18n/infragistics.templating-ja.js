@@ -9,19 +9,18 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ja = $.ig.locale.ja || {};
 	$.ig.Templating = $.ig.Templating || {};
-	
+
 	$.ig.locale.ja.Templating = {
-			undefinedArgument: 'データ ソース プロパティを取得する際にエラーが発生しました: ',
+			undefinedArgument: "データ ソース プロパティを取得する際にエラーが発生しました: ",
 			noAdvancedTemplating: '{{if}} または {{each}} を処理するために高度なテンプレート エンジンが読み込まれていません。高度なテンプレート機能を使用するには、"infragistics.templating.advanced.js" モジュールを含めてください。'
 	};
 

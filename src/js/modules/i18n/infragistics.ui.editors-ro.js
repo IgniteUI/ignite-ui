@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
 
 	$.ig.locale.ro.Editor = {
-		spinUpperTitle: 'Creştere',
-		spinLowerTitle: 'Descreștere',
-		buttonTitle: 'Afișați lista',
-		clearTitle: 'Ștergeți valoarea',
-		ariaTextEditorFieldLabel: 'Editor de text',
-		ariaNumericEditorFieldLabel: 'Editor numeric',
-		ariaCurrencyEditorFieldLabel: 'Editor valutar',
-		ariaPercentEditorFieldLabel: 'Procent Editor',
-		ariaMaskEditorFieldLabel: 'Editor de măști',
-		ariaDateEditorFieldLabel: 'Editor de date',
-		ariaDatePickerFieldLabel: 'Data Picker',
+		spinUpperTitle: "Creştere",
+		spinLowerTitle: "Descreștere",
+		buttonTitle: "Afișați lista",
+		clearTitle: "Ștergeți valoarea",
+		ariaTextEditorFieldLabel: "Editor de text",
+		ariaNumericEditorFieldLabel: "Editor numeric",
+		ariaCurrencyEditorFieldLabel: "Editor valutar",
+		ariaPercentEditorFieldLabel: "Procent Editor",
+		ariaMaskEditorFieldLabel: "Editor de măști",
+		ariaDateEditorFieldLabel: "Editor de date",
+		ariaDatePickerFieldLabel: "Data Picker",
 		ariaTimePickerFieldLabel: "Selector de timp",
-		ariaSpinUpButton: 'Mărire rotație',
-		ariaSpinDownButton: 'Încetinire rotație',
-		ariaDropDownButton: 'Scapă jos',
-		ariaClearButton: 'Șterge',
-		ariaCalendarButton: 'Calendar',
-		datePickerButtonTitle: 'Afișați calendarul',
+		ariaSpinUpButton: "Mărire rotație",
+		ariaSpinDownButton: "Încetinire rotație",
+		ariaDropDownButton: "Scapă jos",
+		ariaClearButton: "Șterge",
+		ariaCalendarButton: "Calendar",
+		datePickerButtonTitle: "Afișați calendarul",
 		updateModeUnsupportedValue: 'updateMode necesită o configurație diferită. Alegeți o valoare între "onChange" și "immediate".',
 		updateModeNotSupported: 'Proprietatea updateMode acceptă doar modul "onchange" pentru extensiile igMaskEditor, igDateEditor și igDatePicker',
 		renderErrMsg: "Un editor de bază nu poate fi instanțiat direct. Încercați cu un text, numeric, dată sau alt editor.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "Editorul de date nu acceptă această metodă. Folosiți unul 'getCalendar'.",
 		buttonTypeIsDropDownOnly: "Datepicker permite doar derularea și ștergerea valorilor pentru opțiunea buttonType.",
 		dateEditorOffsetRange: "Opțiunea displayTimeOffset ar trebui să fie cuprinsă între -720 și 840, ceea ce reprezintă compensarea în minute, conform UTC, a tuturor fusurilor orare de la cel mai vestic (−12: 00) la cel mai estic (+14: 00).",
-		setOptionError: 'Modificările în timpul rulării nu sunt permise pentru următoarea opțiune: ',
+		setOptionError: "Modificările în timpul rulării nu sunt permise pentru următoarea opțiune: ",
 		invalidDate: "Data nevalidă",
-		maskMessage: 'Toate posturile necesare ar trebui să fie ocupate',
-		maskRevertMessage: 'Toate posturile necesare ar trebui să fie ocupate, de aceea valoarea a fost readusă la ultima validă.',
-		dateMessage: 'Ar trebui introdusă o dată validă',
+		maskMessage: "Toate posturile necesare ar trebui să fie ocupate",
+		maskRevertMessage: "Toate posturile necesare ar trebui să fie ocupate, de aceea valoarea a fost readusă la ultima validă.",
+		dateMessage: "Ar trebui introdusă o dată validă",
 		centuryThresholdValidValues: "secolul Proprietatea prag trebuie să fie între 0 și 99.",
 		noListItemsNoButton: "Nu este redat niciun buton rotativ sau drop-down, deoarece nu există elemente de listă.",
 		decimalNumber: "Când dataMode este '{0}', opțiunea {1} poate accepta valori numerice între 0 și {2}.",

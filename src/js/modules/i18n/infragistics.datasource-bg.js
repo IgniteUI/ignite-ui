@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.bg.DataSourceLocale = {
 			invalidDataSource: "Подаденият източник на данни е невалиден.",
 			unknownDataSource: "Типът на източника на данни не може да бъде определен. Моля дефинирайте дали данните са в JSON или XML формат.",
@@ -47,7 +46,7 @@
 			noSaveChanges: "Запазването на промените беше неуспешно. Сървърът не върна обект Success или върна Success:false.",
 			errorUnexpectedCustomFilterFunction: "Беше подадена неочаквана стойност за създадената от потребителя функция за филтриране Очаква се функция или низ."
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.bg.DataSourceLocale;
 	return $.ig.locale.bg.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

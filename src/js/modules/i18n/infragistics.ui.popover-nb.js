@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nb = $.ig.locale.nb || {};
 	$.ig.Popover = $.ig.Popover || {};
-	
+
 	$.ig.locale.nb.Popover = {
 		popoverOptionChangeNotSupported: "Det er ikke mulig å endre følgende alternativ etter at igPopover er initialisert:",
 		popoverShowMethodWithoutTarget: "Målparameteren for visningsfunksjonen er obligatorisk når alternativet velgere brukes"

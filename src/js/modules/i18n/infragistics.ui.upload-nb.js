@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Last opp fil",
 			    labelAddButton: "Legge til",
 			    labelClearAllButton: "Slett Lastet opp",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0} av {1} lastet opp",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Vis detaljer",
 			    labelHideDetails: "Skjul detaljer",
 			    labelSummaryProgressButtonCancel: "Avbryt",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Laste opp",
 			    labelSummaryProgressButtonDone: "Ferdig",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "Det er ikke tillatt å slippe mer enn 1 fil når modusen er singel",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Last opp fil",
 			    titleAddFileButton: "Legge til",
 			    titleCancelUploadButton: "Avbryt",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Laste opp",
 			    titleClearUploaded: "Slett Lastet opp",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Skjul detaljer",
 			    titleSummaryProgressButtonCancel: "Avbryt",
 			    titleSummaryProgressButtonDone: "Ferdig",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Laste opp",
 			    titleClearAllButton: "Slett Lastet opp"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.nb.Upload;
 	return $.ig.locale.nb.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

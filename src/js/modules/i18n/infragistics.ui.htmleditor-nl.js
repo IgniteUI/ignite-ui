@@ -9,61 +9,60 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nl = $.ig.locale.nl || {};
 	$.ig.HtmlEditor = $.ig.HtmlEditor || {};
-	
+
 	$.ig.locale.nl.HtmlEditor = {
-		boldButtonTitle: 'Vet',
-		italicButtonTitle: 'Cursief',
-		underlineButtonTitle: 'Onderstrepen',
-		strikethroughButtonTitle: 'Doorhalen',
-		increaseFontSizeButtonTitle: 'Lettergrootte vergroten',
-		decreaseFontSizeButtonTitle: 'Lettergrootte verkleinen',
-		alignTextLeftButtonTitle: 'Tekst links uitlijnen',
-		alignTextRightButtonTitle: 'Tekst rechts uitlijnen',
-		alignTextCenterButtonTitle: 'Midden',
-		justifyButtonTitle: 'Uitvullen',
-		bulletsButtonTitle: 'Opsommingstekens',
-		numberingButtonTitle: 'Nummering',
-		decreaseIndentButtonTitle: 'Inspringing verkleinen',
-		increaseIndentButtonTitle: 'Inspringing vergroten',
-		insertPictureButtonTitle: 'Afbeelding invoegen',
-		fontColorButtonTitle: 'Tekstkleur',
-		textHighlightButtonTitle: 'Tekstmarkeringskleur',
-		insertLinkButtonTitle: 'Hyperlink invoegen',
-		insertTableButtonTitle: 'Tabel',
-		addRowButtonTitle: 'Rij toevoegen',
-		removeRowButtonTitle: 'Rij verwijderen',
-		addColumnButtonTitle: 'Kolom toevoegen',
-		removeColumnButtonTitle: 'Kolom verwijderen',
-		inserHRButtonTitle: 'Voeg een horizontale regel in',
-		viewSourceButtonTitle: 'Bron bekijken',
-		cutButtonTitle: 'Knippen',
-		copyButtonTitle: 'Kopiëren',
-		pasteButtonTitle: 'Plakken',
-		undoButtonTitle: 'Ongedaan maken',
-		redoButtonTitle: 'Opnieuw',
-		imageUrlDialogText: 'Afbeeldings-URL:',
-		imageAlternativeTextDialogText: 'Alternatieve tekst:',
-		imageWidthDialogText: 'Breedte afbeelding:',
-		imageHeihgtDialogText: 'Hoogte afbeelding:',
-		linkNavigateToUrlDialogText: 'Naar URL gaan:',
-		linkDisplayTextDialogText: 'Tekst weergeven:',
-		linkOpenInDialogText: 'Openen in:',
-		linkTargetNewWindowDialogText: 'Nieuw venster',
-		linkTargetSameWindowDialogText: 'Hetzelfde venster',
-		linkTargetParentWindowDialogText: 'Bovenliggend venster',
-		linkTargetTopmostWindowDialogText: 'Bovenste venster',
-		applyButtonTitle: 'Toepassen',
-		cancelButtonTitle: 'Annuleren',
+		boldButtonTitle: "Vet",
+		italicButtonTitle: "Cursief",
+		underlineButtonTitle: "Onderstrepen",
+		strikethroughButtonTitle: "Doorhalen",
+		increaseFontSizeButtonTitle: "Lettergrootte vergroten",
+		decreaseFontSizeButtonTitle: "Lettergrootte verkleinen",
+		alignTextLeftButtonTitle: "Tekst links uitlijnen",
+		alignTextRightButtonTitle: "Tekst rechts uitlijnen",
+		alignTextCenterButtonTitle: "Midden",
+		justifyButtonTitle: "Uitvullen",
+		bulletsButtonTitle: "Opsommingstekens",
+		numberingButtonTitle: "Nummering",
+		decreaseIndentButtonTitle: "Inspringing verkleinen",
+		increaseIndentButtonTitle: "Inspringing vergroten",
+		insertPictureButtonTitle: "Afbeelding invoegen",
+		fontColorButtonTitle: "Tekstkleur",
+		textHighlightButtonTitle: "Tekstmarkeringskleur",
+		insertLinkButtonTitle: "Hyperlink invoegen",
+		insertTableButtonTitle: "Tabel",
+		addRowButtonTitle: "Rij toevoegen",
+		removeRowButtonTitle: "Rij verwijderen",
+		addColumnButtonTitle: "Kolom toevoegen",
+		removeColumnButtonTitle: "Kolom verwijderen",
+		inserHRButtonTitle: "Voeg een horizontale regel in",
+		viewSourceButtonTitle: "Bron bekijken",
+		cutButtonTitle: "Knippen",
+		copyButtonTitle: "Kopiëren",
+		pasteButtonTitle: "Plakken",
+		undoButtonTitle: "Ongedaan maken",
+		redoButtonTitle: "Opnieuw",
+		imageUrlDialogText: "Afbeeldings-URL:",
+		imageAlternativeTextDialogText: "Alternatieve tekst:",
+		imageWidthDialogText: "Breedte afbeelding:",
+		imageHeihgtDialogText: "Hoogte afbeelding:",
+		linkNavigateToUrlDialogText: "Naar URL gaan:",
+		linkDisplayTextDialogText: "Tekst weergeven:",
+		linkOpenInDialogText: "Openen in:",
+		linkTargetNewWindowDialogText: "Nieuw venster",
+		linkTargetSameWindowDialogText: "Hetzelfde venster",
+		linkTargetParentWindowDialogText: "Bovenliggend venster",
+		linkTargetTopmostWindowDialogText: "Bovenste venster",
+		applyButtonTitle: "Toepassen",
+		cancelButtonTitle: "Annuleren",
 		textToolbar: "werkbalk voor tekstmanipulatie",
 		formattingToolbar: "werkbalk voor tekstopmaak",
 		insertObjectToolbar: "werkbalk voor het invoegen van objecten",
@@ -112,13 +111,13 @@
 				]
 		},
 		fontSizes: [
-			{ text: "1", value: "7.5 pt"},
-			{ text: "2", value: "10 pt"},
-			{ text: "3", value: "12 pt"},
-			{ text: "4", value: "13.5 pt"},
-			{ text: "5", value: "18 pt"},
-			{ text: "6", value: "24 pt"},
-			{ text: "7", value: "36 pt"}
+			{ text: "1", value: "7.5 pt" },
+			{ text: "2", value: "10 pt" },
+			{ text: "3", value: "12 pt" },
+			{ text: "4", value: "13.5 pt" },
+			{ text: "5", value: "18 pt" },
+			{ text: "6", value: "24 pt" },
+			{ text: "7", value: "36 pt" }
 		],
 		formatsList: [
 				{ text: "h1", value: "Kop 1" },

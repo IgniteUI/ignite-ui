@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Datei hochladen",
 			    labelAddButton: "Hinzufügen",
 			    labelClearAllButton: "Hochgeladene löschen",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0} von {1} hochgeladenen",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Details anzeigen",
 			    labelHideDetails: "Details ausblenden",
 			    labelSummaryProgressButtonCancel: "Abbrechen",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Hochladen",
 			    labelSummaryProgressButtonDone: "Fertig",
@@ -50,10 +51,11 @@
 			    errorMessageDropMultipleFilesWhenSingleModel: "Es ist nicht erlaubt, im Einfachmodus mehr als 1 Datei abzulegen",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Datei hochladen",
 			    titleAddFileButton: "Hinzufügen",
 			    titleCancelUploadButton: "Abbrechen",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Hochladen",
 			    titleClearUploaded: "Hochgeladene löschen",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Details ausblenden",
 			    titleSummaryProgressButtonCancel: "Abbrechen",
 			    titleSummaryProgressButtonDone: "Fertig",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Hochladen",
 			    titleClearAllButton: "Hochgeladene löschen"
-	}
-	
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.de.Upload;
 	return $.ig.locale.de.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

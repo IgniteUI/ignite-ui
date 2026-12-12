@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Zoombar = $.ig.Zoombar || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 				zoombarTypeNotSupported: "Typ widżetu, do którego ma zostać dołączony element Zoombar, nie jest obsługiwany!",
 				zoombarProviderNotRecognized: "Element igZoombar nie mógł zainicjować dostawcy z podanej klasy lub przekazana wartość nie jest klasą.",
 				optionChangeNotSupported: "Zmiana następującej opcji po utworzeniu elementu igZoombar nie jest obsługiwana:"
-	}
+	};
 
 	$.ig.Zoombar.locale = $.ig.Zoombar.locale || $.ig.locale.pl.Zoombar;
 	return $.ig.locale.pl.Zoombar;

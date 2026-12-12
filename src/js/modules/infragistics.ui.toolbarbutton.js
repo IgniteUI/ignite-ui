@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
     /*
 		The igToolbarButton is a jQuery based widget which allow you to create a toolbar button.
 	*/
@@ -266,7 +265,7 @@
                 self = this;
 
             // Toggle element state on click
-            this.element.on('click', function (e) {
+            this.element.on("click", function (e) {
                 if (o.allowToggling) {
                     if (o.isSelected) {
                         noCancel = self._triggerDeactivating(e);

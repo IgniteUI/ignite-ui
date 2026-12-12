@@ -31,8 +31,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
     /*
 		The igColorPicker is a jQuery based widget which allow you to pick a color.
 	*/
@@ -54,18 +53,78 @@
             ```
             */
             colors: [
-				[ "#ffffff", "#000000", "#EEECE1", "#1F497D", "#4F81BD", "#C0504D",
-                    "#9BBB59", "#8064A2", "#4BACC6", "#F79646" ],
-				[ "#F2F2F2", "#7F7F7F", "#DDD9C3", "#C6D9F0", "#DBE5F1", "#F2DCDB",
-                    "#EBF1DD", "#E5E0EC", "#DBEEF3", "#FDEADA" ],
-				[ "#D8D8D8", "#595959", "#C4BD97", "#8DB3E2", "#B8CCE4", "#E5B9B7",
-                    "#D7E3BC", "#CCC1D9", "#B7DDE8", "#FAC08F" ],
-				[ "#BFBFBF", "#3F3F3F", "#938953", "#548DD4", "#95B3D7", "#D99694",
-                    "#C3D69B", "#B2A1C7", "#92CDDC", "#FAC08F" ],
-				[ "#A5A5A5", "#262626", "#494429", "#17365D", "#366092", "#953734",
-                    "#76923C", "#5F497A", "#31859B", "#E36C09" ],
-				[ "#7F7F7F", "#0C0C0C", "#1D1B10", "#0F243E", "#244061", "#632423",
-                    "#4F6128", "#3F3151", "#205867", "#974806" ]
+				[
+					"#ffffff",
+					"#000000",
+					"#EEECE1",
+					"#1F497D",
+					"#4F81BD",
+					"#C0504D",
+					"#9BBB59",
+					"#8064A2",
+					"#4BACC6",
+					"#F79646"
+				],
+				[
+					"#F2F2F2",
+					"#7F7F7F",
+					"#DDD9C3",
+					"#C6D9F0",
+					"#DBE5F1",
+					"#F2DCDB",
+					"#EBF1DD",
+					"#E5E0EC",
+					"#DBEEF3",
+					"#FDEADA"
+				],
+				[
+					"#D8D8D8",
+					"#595959",
+					"#C4BD97",
+					"#8DB3E2",
+					"#B8CCE4",
+					"#E5B9B7",
+					"#D7E3BC",
+					"#CCC1D9",
+					"#B7DDE8",
+					"#FAC08F"
+				],
+				[
+					"#BFBFBF",
+					"#3F3F3F",
+					"#938953",
+					"#548DD4",
+					"#95B3D7",
+					"#D99694",
+					"#C3D69B",
+					"#B2A1C7",
+					"#92CDDC",
+					"#FAC08F"
+				],
+				[
+					"#A5A5A5",
+					"#262626",
+					"#494429",
+					"#17365D",
+					"#366092",
+					"#953734",
+					"#76923C",
+					"#5F497A",
+					"#31859B",
+					"#E36C09"
+				],
+				[
+					"#7F7F7F",
+					"#0C0C0C",
+					"#1D1B10",
+					"#0F243E",
+					"#244061",
+					"#632423",
+					"#4F6128",
+					"#3F3151",
+					"#205867",
+					"#974806"
+				]
             ],
             /* type="array" Gets/Sets the standard colors. Standard colors are the ones displayed in the color picker bottom,
             visually separated from the default colors. The array should contain the color values.
@@ -82,8 +141,18 @@
                 $(".selector").igColorPicker("option", "standardColors", standardColors);
             ```
             */
-            standardColors: [ "#C00000", "#FF0000", "#FFC000", "#FFFF00", "#92D050",
-                "#00B050", "#00B0F0", "#0070C0", "#002060", "#7030A0" ]
+            standardColors: [
+                "#C00000",
+                "#FF0000",
+                "#FFC000",
+                "#FFFF00",
+                "#92D050",
+                "#00B050",
+                "#00B0F0",
+                "#0070C0",
+                "#002060",
+                "#7030A0"
+            ]
         },
         events: {
             /* cancel="false" The event is fired when a color is selected.

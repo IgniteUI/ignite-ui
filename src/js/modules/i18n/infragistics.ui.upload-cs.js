@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Nahrát soubor",
 			    labelAddButton: "Přidat",
 			    labelClearAllButton: "Vymazat nahrané",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "Nahráno: {0} z {1}",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Ukázat detaily",
 			    labelHideDetails: "Skrýt detaily",
 			    labelSummaryProgressButtonCancel: "Zrušení",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Nahrát",
 			    labelSummaryProgressButtonDone: "Hotovo",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "Je-li režim jediný, není povoleno přetažení více než 1 souboru",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Nahrát soubor",
 			    titleAddFileButton: "Přidat",
 			    titleCancelUploadButton: "Zrušení",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Nahrát",
 			    titleClearUploaded: "Vymazat nahrané",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Skrýt detaily",
 			    titleSummaryProgressButtonCancel: "Zrušení",
 			    titleSummaryProgressButtonDone: "Hotovo",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Nahrát",
 			    titleClearAllButton: "Vymazat nahrané"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.cs.Upload;
 	return $.ig.locale.cs.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

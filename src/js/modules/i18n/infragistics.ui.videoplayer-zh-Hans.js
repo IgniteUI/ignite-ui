@@ -9,23 +9,22 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
+	$.ig.locale[ "zh-Hans" ] = $.ig.locale[ "zh-Hans" ] || {};
 
-	$.ig.locale['zh-Hans'].VideoPlayer = {
+	$.ig.locale[ "zh-Hans" ].VideoPlayer = {
 			    liveStream: "实时视频",
 			    live: "实时",
 			    paused: "已暂停",
 			    playing: "正在播放",
-			    play: '播放',
+			    play: "播放",
 			    volume: "成交量",
 			    unsupportedVideoSource: "当前视频源不包含您的浏览器支持的格式。",
 			    missingVideoSource: "无兼容视频源。",
@@ -46,18 +45,18 @@
 			    chromeDownload: "https://www.google.com/intl/zh-CN/chrome/",
 			    firefoxDownload: "https://www.mozilla.org/zh-CN/firefox/",
 			    safariDownload: "https://www.apple.com.cn/safari/",
-			    buffering: '正在缓冲...',
-			    adMessage: '广告: 视频将在 $duration$ 秒内继续播放。',
-			    adMessageLong: '广告: 视频将在 $duration$ 内继续播放。',
-			    adMessageNoDuration: '广告: 视频将在商业广告后继续播放。',
-			    adNewWindowTip: '广告: 单击可在新窗口中打开广告内容。',
-			    nonDivException: 'Infragistics HTML5 Video Player 只能在 DIV 标签上实例化。',
-			    relatedVideos: '相关视频',
-			    replayButton: '重播',
-			    replayTooltip: '单击以重播上一个视频。',
-				noCommercials: '浏览器控件不支持广告'
-	}
+			    buffering: "正在缓冲...",
+			    adMessage: "广告: 视频将在 $duration$ 秒内继续播放。",
+			    adMessageLong: "广告: 视频将在 $duration$ 内继续播放。",
+			    adMessageNoDuration: "广告: 视频将在商业广告后继续播放。",
+			    adNewWindowTip: "广告: 单击可在新窗口中打开广告内容。",
+			    nonDivException: "Infragistics HTML5 Video Player 只能在 DIV 标签上实例化。",
+			    relatedVideos: "相关视频",
+			    replayButton: "重播",
+			    replayTooltip: "单击以重播上一个视频。",
+				noCommercials: "浏览器控件不支持广告"
+	};
 
-	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale['zh-Hans'].VideoPlayer;
-	return $.ig.locale['zh-Hans'].VideoPlayer;
+	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale[ "zh-Hans" ].VideoPlayer;
+	return $.ig.locale[ "zh-Hans" ].VideoPlayer;
 }));// REMOVE_FROM_COMBINED_FILES

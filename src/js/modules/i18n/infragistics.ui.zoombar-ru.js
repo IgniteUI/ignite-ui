@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Zoombar = $.ig.Zoombar || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,8 +24,8 @@
 			zoombarTypeNotSupported: "Целевой виджет, к которому Zoombar пытается присоединиться, не поддерживается!",
 			zoombarProviderNotRecognized: "igZoombar не удалось инициализировать поставщика из указанного класса — возможно, переданное значение не является классом.",
 			optionChangeNotSupported: "Изменение этой опции после создания igZoombar не поддерживается:"
-	}
+	};
 
 	$.ig.Zoombar.locale = $.ig.Zoombar.locale || $.ig.locale.ru.Zoombar;
-	return $.ig.locale.ru.Zoombar;;
+	return $.ig.locale.ru.Zoombar; ;
 }));// REMOVE_FROM_COMBINED_FILES

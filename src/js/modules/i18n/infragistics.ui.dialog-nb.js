@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nb = $.ig.locale.nb || {};
 	$.ig.Dialog = $.ig.Dialog || {};
-	
+
 	$.ig.locale.nb.Dialog = {
 			closeButtonTitle: "Lukk",
 			minimizeButtonTitle: "Minimer",
@@ -27,7 +26,7 @@
 			pinButtonTitle: "Fest",
 			unpinButtonTitle: "Løsne",
 			restoreButtonTitle: "Restaurere",
-			setOptionError: 'Kjøretidsendringer er ikke tillatt for følgende alternativ: '
+			setOptionError: "Kjøretidsendringer er ikke tillatt for følgende alternativ: "
 	};
 
 	$.ig.Dialog.locale = $.ig.Dialog.locale || $.ig.locale.nb.Dialog;

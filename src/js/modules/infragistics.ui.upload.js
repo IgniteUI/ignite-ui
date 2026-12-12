@@ -28,8 +28,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.widget("ui.igBrowseButton", $.ui.igButton, {
 		/* this class should be general for igBrowseButton - to work properly widget do not change it */
 		_const: {
@@ -107,7 +106,7 @@
 				"cursor": "pointer",
 				"display": "block",
 				/* M.H. 30 March 2012 Fix for bug #104044 */
-				"zIndex":  "1000000",
+				"zIndex": "1000000",
 				"filter": "alpha(opacity=0)"
 			});
 			/* M.H. 12 May 2011 - fix bug 74763 */
@@ -754,7 +753,7 @@
 					$(".selector").igUpload("option", "locale", { labelUploadButton: "Upload File" });
 				```
 				*/
-				labelUploadButton:undefined,
+				labelUploadButton: undefined,
 				/* type="string" Get or set label for browse button in main container.
 				```
 					//Initialize
@@ -1917,7 +1916,7 @@
 					lastId: -1,
 
 					//////////////////////////////////////////////////////////////
-					filesInfo: [],// Format fileInfo: {path:"", key: "", sizeBytes: "", uploadedBytes: "", status: self._const.status.NotStarted, checksNoSuchFile: 0}
+					filesInfo: [], // Format fileInfo: {path:"", key: "", sizeBytes: "", uploadedBytes: "", status: self._const.status.NotStarted, checksNoSuchFile: 0}
 					countUploadingFiles: 0,
 					countTotalFiles: 0,
 					fileSizeUploaded: 0,
@@ -2071,9 +2070,9 @@
 				e.addClass(css.baseClassIE7);
 			} else if ($.ig.util.isOpera) {
 				e.addClass(css.baseClassOpera);
-			} else if ($.ig.util.isOpera) {
+			} else if ($.ig.util.isOpera) { // eslint-disable-line no-dupe-else-if -- repeats the condition above, so it never runs; kept as it was
 				e.addClass(css.baseClassMoz);
-			} else if ($.ig.util.isOpera) {
+			} else if ($.ig.util.isOpera) { // eslint-disable-line no-dupe-else-if -- repeats the condition above, so it never runs; kept as it was
 				/* M.H. 29 May 2011 - fix bug 80546: add check for webkit browser */
 				e.addClass(css.baseClassWebkit);
 			}

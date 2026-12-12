@@ -9,61 +9,60 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
 	$.ig.HtmlEditor = $.ig.HtmlEditor || {};
-	
+
 	$.ig.locale.ro.HtmlEditor = {
-		boldButtonTitle: 'Îngroșat',
-		italicButtonTitle: 'Cursiv',
-		underlineButtonTitle: 'Subliniați',
-		strikethroughButtonTitle: 'Tăiere text cu o linie',
-		increaseFontSizeButtonTitle: 'Măriți dimensiunea fontului',
-		decreaseFontSizeButtonTitle: 'Reduceți dimensiunea fontului',
-		alignTextLeftButtonTitle: 'Aliniați textul la stânga',
-		alignTextRightButtonTitle: 'Aliniați textul la dreapta',
-		alignTextCenterButtonTitle: 'Centru',
-		justifyButtonTitle: 'Aliniere stânga-dreapta',
-		bulletsButtonTitle: 'Puncte',
-		numberingButtonTitle: 'Numerotare',
-		decreaseIndentButtonTitle: 'Reduceți indentarea',
-		increaseIndentButtonTitle: 'Măriți indentarea',
-		insertPictureButtonTitle: 'Introduceți imaginea',
-		fontColorButtonTitle: 'Culoarea fontului',
-		textHighlightButtonTitle: 'Culoare evidențiere text',
-		insertLinkButtonTitle: 'Introduceți hiperlink',
-		insertTableButtonTitle: 'Tabel',
-		addRowButtonTitle: 'Adăugați rând',
-		removeRowButtonTitle: 'Eliminați rândul',
-		addColumnButtonTitle: 'Adăugați o coloană',
-		removeColumnButtonTitle: 'Eliminați coloana',
-		inserHRButtonTitle: 'Introduceți linie orizontală',
-		viewSourceButtonTitle: 'Vizualizare sursă',
-		cutButtonTitle: 'Taie',
-		copyButtonTitle: 'Copiază',
-		pasteButtonTitle: 'Lipește',
-		undoButtonTitle: 'Anulează',
-		redoButtonTitle: 'Refacere',
-		imageUrlDialogText: 'URL imagine:',
-		imageAlternativeTextDialogText: 'Text alternativ:',
-		imageWidthDialogText: 'Lățimea imaginii:',
-		imageHeihgtDialogText: 'Înălțimea imaginii:',
-		linkNavigateToUrlDialogText: 'Navigați la URL:',
-		linkDisplayTextDialogText: 'Afișare text:',
-		linkOpenInDialogText: 'Deschide în:',
-		linkTargetNewWindowDialogText: 'Fereastră nouă',
-		linkTargetSameWindowDialogText: 'Aceeași fereastră',
-		linkTargetParentWindowDialogText: 'Fereastra părinte',
-		linkTargetTopmostWindowDialogText: 'Fereastra de sus',
-		applyButtonTitle: 'Aplica',
-		cancelButtonTitle: 'Anulare',
+		boldButtonTitle: "Îngroșat",
+		italicButtonTitle: "Cursiv",
+		underlineButtonTitle: "Subliniați",
+		strikethroughButtonTitle: "Tăiere text cu o linie",
+		increaseFontSizeButtonTitle: "Măriți dimensiunea fontului",
+		decreaseFontSizeButtonTitle: "Reduceți dimensiunea fontului",
+		alignTextLeftButtonTitle: "Aliniați textul la stânga",
+		alignTextRightButtonTitle: "Aliniați textul la dreapta",
+		alignTextCenterButtonTitle: "Centru",
+		justifyButtonTitle: "Aliniere stânga-dreapta",
+		bulletsButtonTitle: "Puncte",
+		numberingButtonTitle: "Numerotare",
+		decreaseIndentButtonTitle: "Reduceți indentarea",
+		increaseIndentButtonTitle: "Măriți indentarea",
+		insertPictureButtonTitle: "Introduceți imaginea",
+		fontColorButtonTitle: "Culoarea fontului",
+		textHighlightButtonTitle: "Culoare evidențiere text",
+		insertLinkButtonTitle: "Introduceți hiperlink",
+		insertTableButtonTitle: "Tabel",
+		addRowButtonTitle: "Adăugați rând",
+		removeRowButtonTitle: "Eliminați rândul",
+		addColumnButtonTitle: "Adăugați o coloană",
+		removeColumnButtonTitle: "Eliminați coloana",
+		inserHRButtonTitle: "Introduceți linie orizontală",
+		viewSourceButtonTitle: "Vizualizare sursă",
+		cutButtonTitle: "Taie",
+		copyButtonTitle: "Copiază",
+		pasteButtonTitle: "Lipește",
+		undoButtonTitle: "Anulează",
+		redoButtonTitle: "Refacere",
+		imageUrlDialogText: "URL imagine:",
+		imageAlternativeTextDialogText: "Text alternativ:",
+		imageWidthDialogText: "Lățimea imaginii:",
+		imageHeihgtDialogText: "Înălțimea imaginii:",
+		linkNavigateToUrlDialogText: "Navigați la URL:",
+		linkDisplayTextDialogText: "Afișare text:",
+		linkOpenInDialogText: "Deschide în:",
+		linkTargetNewWindowDialogText: "Fereastră nouă",
+		linkTargetSameWindowDialogText: "Aceeași fereastră",
+		linkTargetParentWindowDialogText: "Fereastra părinte",
+		linkTargetTopmostWindowDialogText: "Fereastra de sus",
+		applyButtonTitle: "Aplica",
+		cancelButtonTitle: "Anulare",
 		textToolbar: "bara de instrumente de manipulare a textului",
 		formattingToolbar: "bara de instrumente de formatare a textului",
 		insertObjectToolbar: "bara de instrumente pentru inserarea obiectelor",
@@ -112,13 +111,13 @@
 				]
 		},
 		fontSizes: [
-			{ text: "1", value: "7.5 pt"},
-			{ text: "2", value: "10 pt"},
-			{ text: "3", value: "12 pt"},
-			{ text: "4", value: "13.5 pt"},
-			{ text: "5", value: "18 pt"},
-			{ text: "6", value: "24 pt"},
-			{ text: "7", value: "36 pt"}
+			{ text: "1", value: "7.5 pt" },
+			{ text: "2", value: "10 pt" },
+			{ text: "3", value: "12 pt" },
+			{ text: "4", value: "13.5 pt" },
+			{ text: "5", value: "18 pt" },
+			{ text: "6", value: "24 pt" },
+			{ text: "7", value: "36 pt" }
 		],
 		formatsList: [
 				{ text: "h1", value: "Titlu 1" },

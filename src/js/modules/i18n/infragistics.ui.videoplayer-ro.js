@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Live",
 			    paused: "Întrerupt",
 			    playing: "Redare",
-			    play: 'Redare',
+			    play: "Redare",
 			    volume: "Volum",
 			    unsupportedVideoSource: "Sursele video actuale nu conțin un format acceptat de browserul dvs.",
 			    missingVideoSource: "Nicio sursă video compatibilă.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Se încarcă…',
-			    adMessage: 'Anunț: videoclipul va fi reluat în $ durata $ secunde.',
-			    adMessageLong: 'Anunț: videoclipul va fi reluat în $ durata $.',
-			    adMessageNoDuration: 'Anunț: videoclipul va fi reluat după reclamă.',
-			    adNewWindowTip: 'Anunț: faceți clic pentru a deschide conținutul anunțului într-o fereastră nouă.',
-			    nonDivException: 'Infragistics HTML5 Video Player poate fi instanțiat numai pe o etichetă DIV.',
-			    relatedVideos: 'VIDEOCLIPURI SIMILARE',
-			    replayButton: 'Reluare',
-			    replayTooltip: 'Faceți clic pentru a reda ultimul videoclip.',
-				noCommercials: 'Controalele browserului nu acceptă reclame'
-	}
+			    buffering: "Se încarcă…",
+			    adMessage: "Anunț: videoclipul va fi reluat în $ durata $ secunde.",
+			    adMessageLong: "Anunț: videoclipul va fi reluat în $ durata $.",
+			    adMessageNoDuration: "Anunț: videoclipul va fi reluat după reclamă.",
+			    adNewWindowTip: "Anunț: faceți clic pentru a deschide conținutul anunțului într-o fereastră nouă.",
+			    nonDivException: "Infragistics HTML5 Video Player poate fi instanțiat numai pe o etichetă DIV.",
+			    relatedVideos: "VIDEOCLIPURI SIMILARE",
+			    replayButton: "Reluare",
+			    replayTooltip: "Faceți clic pentru a reda ultimul videoclip.",
+				noCommercials: "Controalele browserului nu acceptă reclame"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.ro.VideoPlayer;
 	return $.ig.locale.ro.VideoPlayer;

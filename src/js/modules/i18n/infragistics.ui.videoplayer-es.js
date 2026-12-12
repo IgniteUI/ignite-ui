@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Directo",
 			    paused: "Pausado",
 			    playing: "Reproduciendo",
-			    play: 'Reproducir',
+			    play: "Reproducir",
 			    volume: "Volumen",
 			    unsupportedVideoSource: "Los orígenes de vídeo actuales no contienen un formato compatible con su explorador.",
 			    missingVideoSource: "No hay orígenes de vídeo compatibles.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Almacenando en búfer...',
-			    adMessage: 'Anuncio: El vídeo se reanudará en $duration$ segundos.',
-			    adMessageLong: 'Anuncio: El vídeo se reanudará en $duration$.',
-			    adMessageNoDuration: 'Anuncio: El vídeo se reanudará después de la publicidad.',
-			    adNewWindowTip: 'Anuncio: Haga clic para abrir el contenido del anuncio en una ventana nueva.',
-			    nonDivException: 'El Reproductor de vídeo Infragistics HTML5 solo puede instanciarse en una etiqueta DIV.',
-			    relatedVideos: 'VÍDEOS RELACIONADOS',
-			    replayButton: 'Volver a reproducir',
-			    replayTooltip: 'Haga clic para volver a reproducir el último vídeo.',
-				noCommercials: 'Los controles del explorador no admiten publicidad'
-	}
+			    buffering: "Almacenando en búfer...",
+			    adMessage: "Anuncio: El vídeo se reanudará en $duration$ segundos.",
+			    adMessageLong: "Anuncio: El vídeo se reanudará en $duration$.",
+			    adMessageNoDuration: "Anuncio: El vídeo se reanudará después de la publicidad.",
+			    adNewWindowTip: "Anuncio: Haga clic para abrir el contenido del anuncio en una ventana nueva.",
+			    nonDivException: "El Reproductor de vídeo Infragistics HTML5 solo puede instanciarse en una etiqueta DIV.",
+			    relatedVideos: "VÍDEOS RELACIONADOS",
+			    replayButton: "Volver a reproducir",
+			    replayTooltip: "Haga clic para volver a reproducir el último vídeo.",
+				noCommercials: "Los controles del explorador no admiten publicidad"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.es.VideoPlayer;
 	return $.ig.locale.es.VideoPlayer;

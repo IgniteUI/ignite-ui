@@ -9,61 +9,60 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hant'] = $.ig.locale['zh-Hant'] || {};
+	$.ig.locale[ "zh-Hant" ] = $.ig.locale[ "zh-Hant" ] || {};
 	$.ig.HtmlEditor = $.ig.HtmlEditor || {};
-	
-	$.ig.locale['zh-Hant'].HtmlEditor = {
-		boldButtonTitle: '粗體',
-		italicButtonTitle: '斜體',
-		underlineButtonTitle: '底線',
-		strikethroughButtonTitle: '刪除線',
-		increaseFontSizeButtonTitle: '增加字體大小',
-		decreaseFontSizeButtonTitle: '減小字體大小',
-		alignTextLeftButtonTitle: '左對齊文字',
-		alignTextRightButtonTitle: '右對齊文字',
-		alignTextCenterButtonTitle: '中心',
-		justifyButtonTitle: '調整',
-		bulletsButtonTitle: '項目符號',
-		numberingButtonTitle: '編號',
-		decreaseIndentButtonTitle: '減少縮進',
-		increaseIndentButtonTitle: '增加縮進',
-		insertPictureButtonTitle: '插入圖片',
-		fontColorButtonTitle: '字體顏色',
-		textHighlightButtonTitle: '文字高亮顏色',
-		insertLinkButtonTitle: '插入超連結',
-		insertTableButtonTitle: '表',
-		addRowButtonTitle: '新增行',
-		removeRowButtonTitle: '移除行',
-		addColumnButtonTitle: '新增列',
-		removeColumnButtonTitle: '移除列',
-		inserHRButtonTitle: '插入水平線',
-		viewSourceButtonTitle: '檢視來源',
-		cutButtonTitle: '剪切',
-		copyButtonTitle: '複製',
-		pasteButtonTitle: '貼上',
-		undoButtonTitle: '撤銷',
-		redoButtonTitle: '重做',
-		imageUrlDialogText: '影像網址:',
-		imageAlternativeTextDialogText: '替代文字:',
-		imageWidthDialogText: '影像寬度:',
-		imageHeihgtDialogText: '影像高度:',
-		linkNavigateToUrlDialogText: '導航至網址:',
-		linkDisplayTextDialogText: '顯示文字:',
-		linkOpenInDialogText: '打開方式:',
-		linkTargetNewWindowDialogText: '新視窗',
-		linkTargetSameWindowDialogText: '相同視窗',
-		linkTargetParentWindowDialogText: '父視窗',
-		linkTargetTopmostWindowDialogText: '最上方的視窗',
-		applyButtonTitle: '套用',
-		cancelButtonTitle: '取消',
+
+	$.ig.locale[ "zh-Hant" ].HtmlEditor = {
+		boldButtonTitle: "粗體",
+		italicButtonTitle: "斜體",
+		underlineButtonTitle: "底線",
+		strikethroughButtonTitle: "刪除線",
+		increaseFontSizeButtonTitle: "增加字體大小",
+		decreaseFontSizeButtonTitle: "減小字體大小",
+		alignTextLeftButtonTitle: "左對齊文字",
+		alignTextRightButtonTitle: "右對齊文字",
+		alignTextCenterButtonTitle: "中心",
+		justifyButtonTitle: "調整",
+		bulletsButtonTitle: "項目符號",
+		numberingButtonTitle: "編號",
+		decreaseIndentButtonTitle: "減少縮進",
+		increaseIndentButtonTitle: "增加縮進",
+		insertPictureButtonTitle: "插入圖片",
+		fontColorButtonTitle: "字體顏色",
+		textHighlightButtonTitle: "文字高亮顏色",
+		insertLinkButtonTitle: "插入超連結",
+		insertTableButtonTitle: "表",
+		addRowButtonTitle: "新增行",
+		removeRowButtonTitle: "移除行",
+		addColumnButtonTitle: "新增列",
+		removeColumnButtonTitle: "移除列",
+		inserHRButtonTitle: "插入水平線",
+		viewSourceButtonTitle: "檢視來源",
+		cutButtonTitle: "剪切",
+		copyButtonTitle: "複製",
+		pasteButtonTitle: "貼上",
+		undoButtonTitle: "撤銷",
+		redoButtonTitle: "重做",
+		imageUrlDialogText: "影像網址:",
+		imageAlternativeTextDialogText: "替代文字:",
+		imageWidthDialogText: "影像寬度:",
+		imageHeihgtDialogText: "影像高度:",
+		linkNavigateToUrlDialogText: "導航至網址:",
+		linkDisplayTextDialogText: "顯示文字:",
+		linkOpenInDialogText: "打開方式:",
+		linkTargetNewWindowDialogText: "新視窗",
+		linkTargetSameWindowDialogText: "相同視窗",
+		linkTargetParentWindowDialogText: "父視窗",
+		linkTargetTopmostWindowDialogText: "最上方的視窗",
+		applyButtonTitle: "套用",
+		cancelButtonTitle: "取消",
 		textToolbar: "文字操作工具欄",
 		formattingToolbar: "文字格式化工具欄",
 		insertObjectToolbar: "物件插入工具欄",
@@ -112,13 +111,13 @@
 				]
 		},
 		fontSizes: [
-			{ text: "1", value: "7.5 pt"},
-			{ text: "2", value: "10 pt"},
-			{ text: "3", value: "12 pt"},
-			{ text: "4", value: "13.5 pt"},
-			{ text: "5", value: "18 pt"},
-			{ text: "6", value: "24 pt"},
-			{ text: "7", value: "36 pt"}
+			{ text: "1", value: "7.5 pt" },
+			{ text: "2", value: "10 pt" },
+			{ text: "3", value: "12 pt" },
+			{ text: "4", value: "13.5 pt" },
+			{ text: "5", value: "18 pt" },
+			{ text: "6", value: "24 pt" },
+			{ text: "7", value: "36 pt" }
 		],
 		formatsList: [
 				{ text: "h1", value: "標題 1" },
@@ -131,6 +130,6 @@
 			]
 };
 
-$.ig.HtmlEditor.locale = $.ig.HtmlEditor.locale || $.ig.locale['zh-Hant'].HtmlEditor;
-return $.ig.locale['zh-Hant'].HtmlEditor;
+$.ig.HtmlEditor.locale = $.ig.HtmlEditor.locale || $.ig.locale[ "zh-Hant" ].HtmlEditor;
+return $.ig.locale[ "zh-Hant" ].HtmlEditor;
 }));// REMOVE_FROM_COMBINED_FILES

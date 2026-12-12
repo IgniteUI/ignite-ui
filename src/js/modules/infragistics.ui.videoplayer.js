@@ -28,8 +28,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 
 	$.widget("ui.igVideoPlayer", $.ui.igWidget, {
 		_const: {
@@ -2794,8 +2793,8 @@
 				ul = $("ul", container),
 				currentLeftStr = ul[ 0 ].style.left,
 				currentLeft = parseInt((currentLeftStr === "" || currentLeftStr === "auto" ?
-										"0px"
-										: currentLeftStr), 10),
+										"0px" :
+										currentLeftStr), 10),
 				pixelsToScroll = 10,
 				newLeft = this._leftDirection ? currentLeft + pixelsToScroll : currentLeft - pixelsToScroll,
 				left = $("#" + this._id("_rv_left")),
@@ -2919,10 +2918,12 @@
 					}
 					$(img).parent().children().filter("div")
 						.addClass("ui-igplayer-related-video-hover-x" + spanSize)
-						.css({ "width": spanSize,
-							  "height": spanSize,
-							  "top": (height / 2) - (spanSize / 2),
-							  "left": (width / 2) - (spanSize / 2) });
+						.css({
+							"width": spanSize,
+							"height": spanSize,
+							"top": (height / 2) - (spanSize / 2),
+							"left": (width / 2) - (spanSize / 2)
+						});
 				}
 			}
 			this._onImagesLoaded();
@@ -3244,12 +3245,14 @@
 				control = this;
 
 			$("<a></a>").attr("id", id + "_banner_close").appendTo(
-				$("<div></div>").css({ "position": "absolute",
-										"top": 0,
-										"left": 0,
-										"text-align": "right",
-										"width": "100%",
-										"height": "100%" }).appendTo(container)
+				$("<div></div>").css({
+					"position": "absolute",
+					"top": 0,
+					"left": 0,
+					"text-align": "right",
+					"width": "100%",
+					"height": "100%"
+				}).appendTo(container)
 			).addClass(css.bannerCloseClass).igButton({
 				onlyIcons: true,
 				icons: { primary: css.bannerCloseIconClass },
@@ -3627,8 +3630,8 @@
 					if (!options.browserControls) {
 						$("#" + this._id("_ctrls_fs_btn"))
 						.attr({
-							"title": value ? this._getLocaleValue("exitFullscreen")
-								: this._getLocaleValue("enterFullscreen"),
+							"title": value ? this._getLocaleValue("exitFullscreen") :
+								this._getLocaleValue("enterFullscreen"),
 							"data-localeid": "exitFullscreen",
 							"data-localeattr": "title"
 						});
@@ -4688,10 +4691,9 @@
 						control.togglePlay();
 					}
 				}
-			}).igButton({ link: { href: this._const.HREF },
-						  css: { buttonLabelClass: "ui-icon " +
-						  (autoPlay ? "ui-icon-pause " : "ui-icon-play ") + "ui-igplayer-playbutton-icon " }
-						}).addClass("ui-priority-primary")
+			}).igButton({ link: { href: this._const.HREF }, css: { buttonLabelClass: "ui-icon " +
+						  (autoPlay ? "ui-icon-pause " : "ui-icon-play ") +
+						  "ui-igplayer-playbutton-icon " }}).addClass("ui-priority-primary")
 				.attr({
 					"title": this._getLocaleValue(titleOption),
 					"data-localeid": titleOption,
@@ -4703,12 +4705,14 @@
 					event.preventDefault();
 					control._setOption("fullscreen", !control.options.fullscreen);
 				}
-			}).igButton({ link: { href: this._const.HREF },
-						  css: { buttonLabelClass: this.css.fullScreenIconClass }
-						}).attr({
+			}).igButton({
+				link: { href: this._const.HREF },
+				css: { buttonLabelClass: this.css.fullScreenIconClass }
+			}).attr({
 							"title": this._getLocaleValue("enterFullscreen"),
 							"data-localeattr": "title",
-							"data-localeid": "enterFullscreen" });
+							"data-localeid": "enterFullscreen"
+});
 
 			$('<div id="' + this._id("_ctrls_pb") + '"></div>').appendTo(
 				$("#" + this._id("_ctrls_s")).igSlider({
@@ -4807,13 +4811,11 @@
 					event.preventDefault();
 					control._setOption("muted", !control.options.muted);
 				}
-			}).igButton({ link:{ href: this._const.HREF },
-						css:{ buttonLabelClass: "ui-icon " +
+			}).igButton({ link: { href: this._const.HREF }, css: { buttonLabelClass: "ui-icon " +
 							(this.options.muted ?
 								"ui-icon-volume-off" :
 								"ui-icon-volume-on") +
-							" ui-igbutton-icon" }
-			}).attr({
+							" ui-igbutton-icon" }}).attr({
 				"title": this._getLocaleValue("volume"),
 				"data-localeid": "volume",
 				"data-localeattr": "title"
@@ -4858,11 +4860,12 @@
 				}
 			});
 
-			this.controlButtons = $([ document.getElementById(this._id("_ctrls_play")),
-									 $("a.ui-state-default", $("#" + this._id("_ctrls_s")))[ 0 ],
-									 document.getElementById(this._id("_ctrls_vc_btn")),
-									 document.getElementById(this._id("_ctrls_fs_btn"))
-									]);
+			this.controlButtons = $([
+				document.getElementById(this._id("_ctrls_play")),
+				$("a.ui-state-default", $("#" + this._id("_ctrls_s")))[ 0 ],
+				document.getElementById(this._id("_ctrls_vc_btn")),
+				document.getElementById(this._id("_ctrls_fs_btn"))
+			]);
 			this.controlButtons.each(function (i) {
 				$(this).data("index.control-button", i);
 			});
@@ -5224,7 +5227,7 @@
 							.igProgressBar("option", "value", (val / rawDuration).toFixed(2) * 100);
 						this._checkCommercialsShow(val);
 						this._checkEmbeddedCommercialShow(val);
-				} catch (ex) {}
+				} catch (ex) { /* the position cannot be set yet */ }
 
 				if (videoElem.paused && !isNaN(rawDuration)) {
 					/* adjust slider position because, timeupdate will not fire. */

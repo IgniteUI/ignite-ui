@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.it = $.ig.locale.it || {};
 
 	$.ig.locale.it.Editor = {
-		spinUpperTitle: 'Incremento',
-		spinLowerTitle: 'Decremento',
-		buttonTitle: 'Mostra elenco',
-		clearTitle: 'Cancella valore',
-		ariaTextEditorFieldLabel: 'Editor di testo',
-		ariaNumericEditorFieldLabel: 'Editor numerico',
-		ariaCurrencyEditorFieldLabel: 'Editor valuta',
-		ariaPercentEditorFieldLabel: 'Editor delle percentuali',
-		ariaMaskEditorFieldLabel: 'Editor maschera',
-		ariaDateEditorFieldLabel: 'Editor data',
-		ariaDatePickerFieldLabel: 'Selezione data',
+		spinUpperTitle: "Incremento",
+		spinLowerTitle: "Decremento",
+		buttonTitle: "Mostra elenco",
+		clearTitle: "Cancella valore",
+		ariaTextEditorFieldLabel: "Editor di testo",
+		ariaNumericEditorFieldLabel: "Editor numerico",
+		ariaCurrencyEditorFieldLabel: "Editor valuta",
+		ariaPercentEditorFieldLabel: "Editor delle percentuali",
+		ariaMaskEditorFieldLabel: "Editor maschera",
+		ariaDateEditorFieldLabel: "Editor data",
+		ariaDatePickerFieldLabel: "Selezione data",
 		ariaTimePickerFieldLabel: "Selettore orario",
-		ariaSpinUpButton: 'Ruota verso l\'alto',
-		ariaSpinDownButton: 'Ruota verso il basso',
-		ariaDropDownButton: 'A discesa',
-		ariaClearButton: 'Cancella',
-		ariaCalendarButton: 'Calendario',
-		datePickerButtonTitle: 'Mostra calendario',
+		ariaSpinUpButton: "Ruota verso l'alto",
+		ariaSpinDownButton: "Ruota verso il basso",
+		ariaDropDownButton: "A discesa",
+		ariaClearButton: "Cancella",
+		ariaCalendarButton: "Calendario",
+		datePickerButtonTitle: "Mostra calendario",
 		updateModeUnsupportedValue: 'updateMode richiede una configurazione diversa. Scegliere un valore tra "onChange" e "immediate".',
 		updateModeNotSupported: 'La proprietà updateMode supporta solo la modalità "onchange" per le estensioni igMaskEditor, igDateEditor e igDatePicker',
 		renderErrMsg: "Un editor di base non può essere istanziato direttamente. Prova con un editor di testo, numerico, di data o di altro tipo.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "L'editor della data non supporta questo metodo. Utilizzare invece 'getCalendar'.",
 		buttonTypeIsDropDownOnly: "Datepicker consente solo il menu a discesa e cancella i valori per l'opzione buttonType.",
 		dateEditorOffsetRange: "L'opzione displayTimeOffset deve essere compresa tra -720 e 840, che rappresenta l'offset in minuti, in base all'ora UTC, di tutti i fusi orari dal più occidentale (−12:00) al più orientale (+14:00).",
-		setOptionError: 'Le modifiche di runtime non sono consentite per la seguente opzione: ',
+		setOptionError: "Le modifiche di runtime non sono consentite per la seguente opzione: ",
 		invalidDate: "Data non valida",
-		maskMessage: 'Tutte le posizioni richieste devono essere riempite',
-		maskRevertMessage: 'Tutte le posizioni richieste devono essere riempite, ecco perché il valore è stato ripristinato all\'ultima valida.',
-		dateMessage: 'È necessario immettere una data valida',
+		maskMessage: "Tutte le posizioni richieste devono essere riempite",
+		maskRevertMessage: "Tutte le posizioni richieste devono essere riempite, ecco perché il valore è stato ripristinato all'ultima valida.",
+		dateMessage: "È necessario immettere una data valida",
 		centuryThresholdValidValues: "La proprietà centuryThreshold deve essere compresa tra 0 e 99.",
 		noListItemsNoButton: "Non si visualizza nessun rendering per nessun pulsante di rotazione o a discesa in quanto non sono presenti voci di elenco.",
 		decimalNumber: "Quando dataMode è '{0}', l'opzione {1} può accettare valori numerici compresi tra 0 e {2}.",

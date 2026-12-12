@@ -36,8 +36,7 @@
 		// Browser globals
 		factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 
 	$.ig = $.ig || {};
 
@@ -201,10 +200,10 @@
 				}
 				template = template.replace(/\$i/g, 0);
 				/*jshint -W054 */
-				result = new Function("args", template).call(this, tempArgs) || "";
+				result = new Function("args", template).call(this, tempArgs) || ""; // eslint-disable-line no-new-func -- a template is compiled into a function
 			} else {
 				temp = template.replace($.ig.regExp.index, "args[" + $.ig.args.length + "]");
-				f = new Function("args", temp);
+				f = new Function("args", temp); // eslint-disable-line no-new-func -- a template is compiled into a function
 				/*jshint +W054 */
 				for (j = 0; j < data.length; j++) {
 					tempArgs = [ ];

@@ -30,8 +30,7 @@
 	} else {
 		factory(jQuery, ko);
 	}
-}
-(function ($, ko) {
+}(function ($, ko) {
 	ko.bindingHandlers.igTree = {
 		init: function (element, valueAccessor) {
 			var options = $.extend(true, {}, ko.utils.unwrapObservable(valueAccessor())),
@@ -42,8 +41,9 @@
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length <= 1) {
 					ds.valueHasMutated();
 					$(element).find(".ui-igtree-noderoot").each(function (index, node) {
-						ko.applyBindingsToNode(node, { igTreeNode: { value: ds()[ index ],
-							bindings: options.bindings } }, ds()[ index ]);
+						ko.applyBindingsToNode(node, {
+							igTreeNode: { value: ds()[ index ], bindings: options.bindings }
+						}, ds()[ index ]);
 					});
 				}
 			};
@@ -55,8 +55,9 @@
 			options.nodeDeleted = deleteHandler;
 			$(element).igTree(options); // Init the tree
 			$(element).find(".ui-igtree-noderoot").each(function (index, node) {
-				ko.applyBindingsToNode(node, { igTreeNode: { value: ds()[ index ],
-					bindings: options.bindings } }, ds()[ index ]);
+				ko.applyBindingsToNode(node, {
+					igTreeNode: { value: ds()[ index ], bindings: options.bindings }
+				}, ds()[ index ]);
 			});
 
 			//A callback to the node that releases the view model when the node is removed using ko.removeNode
@@ -88,8 +89,9 @@
 			addHandler = function (event, ui) {
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length > 1) {
 					$(element).children("li").each(function (index, node) {
-						ko.applyBindingsToNode(node, { igTreeNode: { value: ds()[ index ],
-							bindings: bindings.bindings || bindings } }, ds()[ index ]);
+						ko.applyBindingsToNode(node, {
+							igTreeNode: { value: ds()[ index ], bindings: bindings.bindings || bindings }
+						}, ds()[ index ]);
 					});
 				}
 			};
@@ -101,8 +103,9 @@
 			$(element).closest(".ui-igtree").on("igtreenodeadded", addHandler);
 			$(element).closest(".ui-igtree").on("igtreenodedeleted", deleteHandler);
 			children.each(function (index, node) {
-				ko.applyBindingsToNode(node, { igTreeNode: { value: ds()[ index ],
-					bindings: bindings.bindings || bindings } }, ds()[ index ]);
+				ko.applyBindingsToNode(node, {
+					igTreeNode: { value: ds()[ index ], bindings: bindings.bindings || bindings }
+				}, ds()[ index ]);
 			});
 		},
 		update: function (element, valueAccessor) {

@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igZoombar is a widget based on jQuery UI that provides ability to easily zoom in and out a chart or other compatible control.
 	*/
@@ -744,8 +743,8 @@
 					},
 					text: false
 				})
-				.on('click', this._leftRightButtonHandler)
-				.on('keyup', this._leftRightButtonHandler)
+				.on("click", this._leftRightButtonHandler)
+				.on("keyup", this._leftRightButtonHandler)
 				.removeClass("ui-corner-all")
 				.appendTo(container);
 		},
@@ -1105,7 +1104,7 @@
 			if (opts.provider === $.ig.ZoombarProviderDataChart) {
 				// the target widget should have an igDataChart initialized on it
 				if (this._target.data && this._target.data("igDataChart")) {
-					provider = new opts.provider({
+					provider = new opts.provider({ // eslint-disable-line new-cap -- the provider option is a constructor
 						targetObject: this._target.data("igDataChart"),
 						zoomChangedCallback: this._targetWindowChangedHandler
 					});
@@ -1114,7 +1113,7 @@
 				}
 			} else {
 				try {
-					provider = new opts.provider({
+					provider = new opts.provider({ // eslint-disable-line new-cap -- the provider option is a constructor
 						zoomChangedCallback: this._targetWindowChangedHandler
 					});
 				} catch (e) {

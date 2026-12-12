@@ -9,19 +9,18 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.sv = $.ig.locale.sv || {};
 	$.ig.Templating = $.ig.Templating || {};
-	
+
 	$.ig.locale.sv.Templating = {
-			undefinedArgument: 'Ett fel har inträffat vid försök att hämta egenskapen för datakällan: ',
+			undefinedArgument: "Ett fel har inträffat vid försök att hämta egenskapen för datakällan: ",
 			noAdvancedTemplating: 'Den avancerade mallmotorn är inte inläst för att hantera {{if}} eller {{each}}. Inkludera modulen "infragistics.templating.advanced.js" för att använda avancerade mallfunktioner.'
 	};
 

@@ -163,8 +163,7 @@ $.ig.dependencies = [
 	{
 		widget: "igUtil",
 		priority: true,
-		scripts: [ "$path$/modules/infragistics.util.js",
-		"$path$/modules/infragistics.util.jquery.js" ],
+		scripts: [ "$path$/modules/infragistics.util.js", "$path$/modules/infragistics.util.jquery.js" ],
 		locale: [ "$localePath$/infragistics.util-$locale$.js" ],
 		group: $.ig.loaderClass.locale.miscGroup,
 		css: [  ],
@@ -395,28 +394,28 @@ $.ig.dependencies = [
 	{
 		widget: "_ig_dv_extendedaxes",
 		group: $.ig.loaderClass.locale.dvGroup,
-		dependency: [ { name: "_ig_datachart_categorycore" }],
+		dependency: [ { name: "_ig_datachart_categorycore" } ],
 		internal: true,
 		scripts: [ "$path$/modules/infragistics.datachart_extendedaxes.js" ]
 	},
 	{
 		widget: "_ig_dv_datasource",
 		group: $.ig.loaderClass.locale.dvGroup,
-		dependency: [ { name: "_ig_dv_core" }],
+		dependency: [ { name: "_ig_dv_core" } ],
 		internal: true,
 		scripts: [ "$path$/modules/infragistics.dv_datasource.js" ]
 	},
 	{
 		widget: "_ig_dv_dataseriesadapter",
 		group: $.ig.loaderClass.locale.dvGroup,
-		dependency: [ { name: "_ig_dv_datasource" }],
+		dependency: [ { name: "_ig_dv_datasource" } ],
 		internal: true,
 		scripts: [ "$path$/modules/infragistics.dv_dataseriesadapter.js" ]
 	},
 	{
 		widget: "_ig_dv_interactivity",
 		group: $.ig.loaderClass.locale.dvGroup,
-		dependency: [ { name: "_ig_dv_core" }],
+		dependency: [ { name: "_ig_dv_core" } ],
 		internal: true,
 		scripts: [ "$path$/modules/infragistics.dv_interactivity.js" ]
 	},
@@ -430,21 +429,21 @@ $.ig.dependencies = [
 	{
 		widget: "_ig_dv_visualdata",
 		group: $.ig.loaderClass.locale.dvGroup,
-		dependency: [ { name: "_ig_ext_ui" }],
+		dependency: [ { name: "_ig_ext_ui" } ],
 		internal: true,
 		scripts: [ "$path$/modules/infragistics.dv_visualdata.js" ]
 	},
 	{
 		widget: "_ig_datachart_visualdata",
 		group: $.ig.loaderClass.locale.dvGroup,
-		dependency: [ { name: "_ig_dv_visualdata" }],
+		dependency: [ { name: "_ig_dv_visualdata" } ],
 		internal: true,
 		scripts: [ "$path$/modules/infragistics.datachart_visualdata.js" ]
 	},
 	{
 		widget: "VisualData",
 		group: $.ig.loaderClass.locale.miscGroup,
-		dependency: [ { name: "_ig_dv_visualdata" }],
+		dependency: [ { name: "_ig_dv_visualdata" } ],
 		description: $.ig.loaderClass.locale.descriptions.visualDataDescription
 	},
 	{
@@ -462,7 +461,10 @@ $.ig.dependencies = [
 		widget: "igChartLegend",
 		group: $.ig.loaderClass.locale.dvGroup,
 		dependency: [ { name: "_ig_legend" }, { name: "igWidget" }, { name: "_ig_dv_commonwidget" }  ],
-		scripts: [ "$path$/modules/infragistics.ui.chartlegend.js", "$path$/modules/infragistics.ui.datalegend.js" ],
+		scripts: [
+			"$path$/modules/infragistics.ui.chartlegend.js",
+			"$path$/modules/infragistics.ui.datalegend.js"
+		],
 		description: $.ig.loaderClass.locale.descriptions.chartLegendDescription
 	},
 	{
@@ -475,9 +477,13 @@ $.ig.dependencies = [
 
 	{
 		widget: "igDataChart",
-		dependency: [ { name: "_ig_datachart_core" }, { name: "igWidget" },
-					{ name: "_ig_dv_commonwidget" },
-					{ name: "igTemplating" }, { name: "igDataSource" } ],
+		dependency: [
+			{ name: "_ig_datachart_core" },
+			{ name: "igWidget" },
+			{ name: "_ig_dv_commonwidget" },
+			{ name: "igTemplating" },
+			{ name: "igDataSource" }
+		],
 		scripts: [ "$path$/modules/infragistics.ui.chart.js" ],
 		group: $.ig.loaderClass.locale.dvGroup,
 		css: [
@@ -607,18 +613,20 @@ $.ig.dependencies = [
     },
 	{
 		widget: "igDataChart.*",
-		dependency: [ { name: "Category" },
-					{ name: "RangeCategory" },
-					{ name: "VerticalCategory" },
-					{ name: "Financial" },
-					{ name: "ExtendedFinancial" },
-					{ name: "Polar" },
-					{ name: "Radial" },
-					{ name: "Scatter" },
-					{ name: "Stacked" },
-					{ name: "Annotation" },
-					{ name: "Interactivity", parentWidget: "igDataChart" },
-					{ name: "VisualData", parentWidget: "igDataChart" }]
+		dependency: [
+			{ name: "Category" },
+			{ name: "RangeCategory" },
+			{ name: "VerticalCategory" },
+			{ name: "Financial" },
+			{ name: "ExtendedFinancial" },
+			{ name: "Polar" },
+			{ name: "Radial" },
+			{ name: "Scatter" },
+			{ name: "Stacked" },
+			{ name: "Annotation" },
+			{ name: "Interactivity", parentWidget: "igDataChart" },
+			{ name: "VisualData", parentWidget: "igDataChart" }
+		]
 	},
 	{
 		widget: "igFinancialChart",
@@ -638,7 +646,8 @@ $.ig.dependencies = [
 		],
 		css: [
 			"$path$/structure/modules/infragistics.ui.chart.css",
-			"$path$/structure/modules/infragistics.ui.financialchart.css" ],
+			"$path$/structure/modules/infragistics.ui.financialchart.css"
+],
 		group: $.ig.loaderClass.locale.dvGroup,
 		description: $.ig.loaderClass.locale.descriptions.chartVisualDataDescription
 	},
@@ -690,7 +699,8 @@ $.ig.dependencies = [
 	},
 	{
         widget: "igFinancialChart.*",
-		dependency: [{ name: "Category", parentWidget: "igFinancialChart" },
+		dependency: [
+			{ name: "Category", parentWidget: "igFinancialChart" },
 			{ name: "Financial", parentWidget: "igFinancialChart" },
 			{ name: "ExtendedFinancial", parentWidget: "igFinancialChart" },
 			{ name: "Interactivity", parentWidget: "igFinancialChart" },
@@ -723,9 +733,14 @@ $.ig.dependencies = [
 
 	{
 		widget: "igFunnelChart",
-		dependency: [ { name: "_ig_dv_geometry" }, { name: "igWidget" }, { name: "_ig_dv_commonwidget" },
-					{ name: "igTemplating" }, { name: "igDataSource" },
-					{ name: "_ig_dv_interactivity" } ],
+		dependency: [
+			{ name: "_ig_dv_geometry" },
+			{ name: "igWidget" },
+			{ name: "_ig_dv_commonwidget" },
+			{ name: "igTemplating" },
+			{ name: "igDataSource" },
+			{ name: "_ig_dv_interactivity" }
+		],
 		scripts: [
 			"$path$/modules/infragistics.funnelchart.js",
 			"$path$/modules/infragistics.ui.basechart.js",
@@ -738,8 +753,12 @@ $.ig.dependencies = [
 
 	{
 		widget: "_ig_simple_datachart_core",
-		dependency: [ { name: "igUtil" }, { name: "igTemplating" },
-					{ name: "igDataSource" }, { name: "_ig_dv_jquerydom" }, { name: "igWidget" }
+		dependency: [
+			{ name: "igUtil" },
+			{ name: "igTemplating" },
+			{ name: "igDataSource" },
+			{ name: "_ig_dv_jquerydom" },
+			{ name: "igWidget" }
 		],
 		scripts: [ "$path$/modules/infragistics.ui.basechart.js" ],
 		group: $.ig.loaderClass.locale.dvGroup,
@@ -843,17 +862,22 @@ $.ig.dependencies = [
 			{ name: "_ig_dv_core" },
 			{ name: "_ig_datachart_core" },
 			{ name: "_ig_dv_dataseriesadapter" },
-			{ name: "_ig_ext_ui" }],
+			{ name: "_ig_ext_ui" }
+],
 		group: $.ig.loaderClass.locale.dvGroup,
 		scripts: [ "$path$/modules/infragistics.datachart_domainchart.js" ],
 		internal: true
 	},
 	{
 		widget: "igCategoryChart",
-		dependency: [ { name: "_ig_dv_dataseriesadapter" }, { name: "_ig_datachart_categorycore" },
-					{ name: "igWidget" },
-					{ name: "_ig_dv_commonwidget" }, { name: "_ig_simple_datachart_core" },
-					{ name: "_ig_datachart_domainchart" } ],
+		dependency: [
+			{ name: "_ig_dv_dataseriesadapter" },
+			{ name: "_ig_datachart_categorycore" },
+			{ name: "igWidget" },
+			{ name: "_ig_dv_commonwidget" },
+			{ name: "_ig_simple_datachart_core" },
+			{ name: "_ig_datachart_domainchart" }
+		],
 		group: $.ig.loaderClass.locale.dvGroup,
 		scripts: [
 			"$path$/modules/infragistics.datachart_category.js",
@@ -882,17 +906,23 @@ $.ig.dependencies = [
     },
 	{
         widget: "igCategoryChart.*",
-		dependency: [ { name: "Interactivity", parentWidget: "igCategoryChart" },
-					{ name: "VisualData", parentWidget: "igCategoryChart" }
+		dependency: [
+			{ name: "Interactivity", parentWidget: "igCategoryChart" },
+			{ name: "VisualData", parentWidget: "igCategoryChart" }
 		]
 	},
 
 	{
 		widget: "igShapeChart",
-		dependency: [ { name: "_ig_dv_dataseriesadapter" }, { name: "igWidget" },
-					{ name: "Scatter" }, { name: "Shape" },
-					{ name: "_ig_dv_commonwidget" }, { name: "_ig_simple_datachart_core" },
-					{ name: "_ig_datachart_domainchart" } ],
+		dependency: [
+			{ name: "_ig_dv_dataseriesadapter" },
+			{ name: "igWidget" },
+			{ name: "Scatter" },
+			{ name: "Shape" },
+			{ name: "_ig_dv_commonwidget" },
+			{ name: "_ig_simple_datachart_core" },
+			{ name: "_ig_datachart_domainchart" }
+		],
 		group: $.ig.loaderClass.locale.dvGroup,
 		scripts: [
 			"$path$/modules/infragistics.shapechart.js",
@@ -919,8 +949,9 @@ $.ig.dependencies = [
     },
 	{
         widget: "igShapeChart.*",
-		dependency: [ { name: "Interactivity", parentWidget: "igShapeChart" },
-					{ name: "VisualData", parentWidget: "igShapeChart" }
+		dependency: [
+			{ name: "Interactivity", parentWidget: "igShapeChart" },
+			{ name: "VisualData", parentWidget: "igShapeChart" }
 		]
 	},
 /* /// End Data Visualization /// */
@@ -1178,28 +1209,29 @@ $.ig.dependencies = [
 	},
 	{
 		widget: "igQRCodeBarcode.*",
-		dependency: [ { name: "Big5" },
-					{ name: "CP437" },
-					{ name: "GB2312" },
-					{ name: "ISO646-US" },
-					{ name: "ISO-8859-1" },
-					{ name: "ISO-8859-2" },
-					{ name: "ISO-8859-3" },
-					{ name: "ISO-8859-4" },
-					{ name: "ISO-8859-5" },
-					{ name: "ISO-8859-6" },
-					{ name: "ISO-8859-7" },
-					{ name: "ISO-8859-8" },
-					{ name: "ISO-8859-9" },
-					{ name: "ISO-8859-11" },
-					{ name: "ISO-8859-13" },
-					{ name: "ISO-8859-15" },
-					{ name: "KSC5601" },
-					{ name: "Shift_JIS" },
-					{ name: "Windows-1250" },
-					{ name: "Windows-1251" },
-					{ name: "Windows-1252" },
-					{ name: "Windows-1256" }
+		dependency: [
+			{ name: "Big5" },
+			{ name: "CP437" },
+			{ name: "GB2312" },
+			{ name: "ISO646-US" },
+			{ name: "ISO-8859-1" },
+			{ name: "ISO-8859-2" },
+			{ name: "ISO-8859-3" },
+			{ name: "ISO-8859-4" },
+			{ name: "ISO-8859-5" },
+			{ name: "ISO-8859-6" },
+			{ name: "ISO-8859-7" },
+			{ name: "ISO-8859-8" },
+			{ name: "ISO-8859-9" },
+			{ name: "ISO-8859-11" },
+			{ name: "ISO-8859-13" },
+			{ name: "ISO-8859-15" },
+			{ name: "KSC5601" },
+			{ name: "Shift_JIS" },
+			{ name: "Windows-1250" },
+			{ name: "Windows-1251" },
+			{ name: "Windows-1252" },
+			{ name: "Windows-1256" }
 		]
 	},
 
@@ -1468,24 +1500,26 @@ $.ig.dependencies = [
 	},
 	{
 		widget: "igGrid.*",
-		dependency: [ { name: "FeatureChooser" },
-					{ name: "Filtering" },
-					{ name: "GroupBy" },
-					{ name: "Hiding" },
-					{ name: "CellMerging" },
-					{ name: "Paging" },
-					{ name: "Resizing" },
-					{ name: "RowSelectors" },
-					{ name: "Selection" },
-					{ name: "Sorting" },
-					{ name: "Summaries" },
-					{ name: "Tooltips" },
-					{ name: "ColumnFixing" },
-					{ name: "MultiColumnHeaders" },
-					{ name: "ColumnMoving" },
-					{ name: "Updating" },
-					{ name: "Responsive" },
-					{ name: "AppendRowsOnDemand" } ],
+		dependency: [
+			{ name: "FeatureChooser" },
+			{ name: "Filtering" },
+			{ name: "GroupBy" },
+			{ name: "Hiding" },
+			{ name: "CellMerging" },
+			{ name: "Paging" },
+			{ name: "Resizing" },
+			{ name: "RowSelectors" },
+			{ name: "Selection" },
+			{ name: "Sorting" },
+			{ name: "Summaries" },
+			{ name: "Tooltips" },
+			{ name: "ColumnFixing" },
+			{ name: "MultiColumnHeaders" },
+			{ name: "ColumnMoving" },
+			{ name: "Updating" },
+			{ name: "Responsive" },
+			{ name: "AppendRowsOnDemand" }
+		],
 		scripts: [  ],
 		css: [  ]
 	},
@@ -1502,23 +1536,25 @@ $.ig.dependencies = [
 	},
 	{
 		widget: "igHierarchicalGrid.*",
-		dependency: [ { name: "igHierarchicalGrid" },
-					{ name: "FeatureChooser" },
-					{ name: "Filtering" },
-					{ name: "GroupBy" },
-					{ name: "Hiding" },
-					{ name: "CellMerging" },
-					{ name: "Paging" },
-					{ name: "Resizing" },
-					{ name: "RowSelectors" },
-					{ name: "Selection" },
-					{ name: "Sorting" },
-					{ name: "Summaries" },
-					{ name: "MultiColumnHeaders" },
-					{ name: "ColumnMoving" },
-					{ name: "Tooltips" },
-					{ name: "Updating" },
-					{ name: "Responsive" } ],
+		dependency: [
+			{ name: "igHierarchicalGrid" },
+			{ name: "FeatureChooser" },
+			{ name: "Filtering" },
+			{ name: "GroupBy" },
+			{ name: "Hiding" },
+			{ name: "CellMerging" },
+			{ name: "Paging" },
+			{ name: "Resizing" },
+			{ name: "RowSelectors" },
+			{ name: "Selection" },
+			{ name: "Sorting" },
+			{ name: "Summaries" },
+			{ name: "MultiColumnHeaders" },
+			{ name: "ColumnMoving" },
+			{ name: "Tooltips" },
+			{ name: "Updating" },
+			{ name: "Responsive" }
+		],
 		scripts: [  ],
 		css: [  ]
 	},
@@ -1554,8 +1590,10 @@ $.ig.dependencies = [
 			{ name: "Scatter" },
 			{ name: "Shape" }
 			],
-		scripts: [ "$path$/modules/infragistics.geographicmap_core.js",
-					"$path$/modules/infragistics.ui.map.js" ],
+		scripts: [
+			"$path$/modules/infragistics.geographicmap_core.js",
+			"$path$/modules/infragistics.ui.map.js"
+		],
 		group: $.ig.loaderClass.locale.dvGroup,
 		css: [
 			"$path$/structure/modules/infragistics.ui.shared.css",
@@ -1579,8 +1617,9 @@ $.ig.dependencies = [
     },
 	{
         widget: "igMap.*",
-		dependency: [ { name: "Interactivity", parentWidget: "igMap" },
-					{ name: "VisualData", parentWidget: "igMap" }
+		dependency: [
+			{ name: "Interactivity", parentWidget: "igMap" },
+			{ name: "VisualData", parentWidget: "igMap" }
 		]
 	},
 /*/ end igMap /// */
@@ -1827,20 +1866,22 @@ $.ig.dependencies = [
 	{
 		widget: "igTreeGrid.*",
 		parentWidget: "igTreeGrid",
-		dependency: [ { name: "igTreeGrid" },
-					{ name: "FeatureChooser" },
-					{ name: "Filtering", parentWidget: "igTreeGrid" },
-					{ name: "Hiding", parentWidget: "igTreeGrid" },
-					{ name: "Paging", parentWidget: "igTreeGrid" },
-					{ name: "Resizing", parentWidget: "igTreeGrid" },
-					{ name: "Selection", parentWidget: "igTreeGrid" },
-					{ name: "RowSelectors", parentWidget: "igTreeGrid" },
-					{ name: "Sorting", parentWidget: "igTreeGrid" },
-					{ name: "MultiColumnHeaders", parentWidget: "igTreeGrid" },
-					{ name: "Tooltips", parentWidget: "igTreeGrid" },
-					{ name: "Updating", parentWidget: "igTreeGrid" },
-					{ name: "ColumnFixing", parentWidget: "igTreeGrid" },
-					{ name: "ColumnMoving", parentWidget: "igTreeGrid" } ],
+		dependency: [
+			{ name: "igTreeGrid" },
+			{ name: "FeatureChooser" },
+			{ name: "Filtering", parentWidget: "igTreeGrid" },
+			{ name: "Hiding", parentWidget: "igTreeGrid" },
+			{ name: "Paging", parentWidget: "igTreeGrid" },
+			{ name: "Resizing", parentWidget: "igTreeGrid" },
+			{ name: "Selection", parentWidget: "igTreeGrid" },
+			{ name: "RowSelectors", parentWidget: "igTreeGrid" },
+			{ name: "Sorting", parentWidget: "igTreeGrid" },
+			{ name: "MultiColumnHeaders", parentWidget: "igTreeGrid" },
+			{ name: "Tooltips", parentWidget: "igTreeGrid" },
+			{ name: "Updating", parentWidget: "igTreeGrid" },
+			{ name: "ColumnFixing", parentWidget: "igTreeGrid" },
+			{ name: "ColumnMoving", parentWidget: "igTreeGrid" }
+		],
 		scripts: [  ],
 		css: [  ]
 	},
@@ -1851,7 +1892,8 @@ $.ig.dependencies = [
 		parentWidget: "igTreeGrid",
 		dependency: [
 			{ name: "igTreeGrid" },
-			{ name: "Filtering", parentWidget: "igGrid,igHierarchicalGrid" } ],
+			{ name: "Filtering", parentWidget: "igGrid,igHierarchicalGrid" }
+],
 		scripts: [ "$path$/modules/infragistics.ui.treegrid.filtering.js" ],
 		description: $.ig.loaderClass.locale.descriptions.treeGridFilteringDescription
 	},
@@ -1863,7 +1905,7 @@ $.ig.dependencies = [
 			{ name: "Hiding", parentWidget: "igGrid,igHierarchicalGrid" }
 			],
 		scripts: [ "$path$/modules/infragistics.ui.treegrid.hiding.js" ],
-		description:  $.ig.loaderClass.locale.descriptions.treeGridHidingDescription
+		description: $.ig.loaderClass.locale.descriptions.treeGridHidingDescription
 	},
 	{
 		widget: "Updating",
@@ -2180,7 +2222,7 @@ $.ig.dependencies = [
 /*/ start igGridExcelExporter/// */
 	{
 		widget: "igGridExcelExporter",
-		dependency: [ { name: "igExcel" }, { name: "LoadSaveXlsx" }],
+		dependency: [ { name: "igExcel" }, { name: "LoadSaveXlsx" } ],
 		scripts: [ "$path$/modules/infragistics.gridexcelexporter.js" ],
 		description: $.ig.loaderClass.locale.descriptions.gridExcelExporterDescription
 	}
@@ -2209,7 +2251,6 @@ $.extend($.ig, {
 			cssPath: "../../../Source/ClientUI/css/",
 			resources: "igGrid.*,igTree",
 			ready: function () {} });
-
 
 		2.	Initialize separately, be notified later
 
@@ -2619,7 +2660,8 @@ $.extend($.ig.loaderClass, {
 		if (widgetName.length > 3 && widgetName.indexOf(".js") === widgetName.length - 3) {
 			return {
 				widget: widgetName,
-				scripts: [ this.settings.scriptPath + "/" + widgetName ], css: [  ]
+				scripts: [ this.settings.scriptPath + "/" + widgetName ],
+css: [  ]
 			};
 		}
 		if (widgetName.length > 4 && widgetName.indexOf(".css") === widgetName.length - 4) {
@@ -2721,8 +2763,7 @@ $.ig._loadWorkItem.prototype = {
 			features = widgetName.split(".");
 		}
 		len = features.length;
-		if (widgetName.indexOf(".") > -1)
-		{
+		if (widgetName.indexOf(".") > -1) {
 			parentWidget = features[ 0 ];
 		}
 		for (i = 0; i < len; i++) {

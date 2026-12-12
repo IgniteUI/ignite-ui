@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Качи файл",
 			    labelAddButton: "Прибави",
 			    labelClearAllButton: "Изчисти качените",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0} от {1} качени",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Покажи детайлите",
 			    labelHideDetails: "Скрий детайлите",
 			    labelSummaryProgressButtonCancel: "Отказ",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Качи",
 			    labelSummaryProgressButtonDone: "Готово",
@@ -50,10 +51,11 @@
 			    errorMessageDropMultipleFilesWhenSingleModel: "Не е позволено пускането на повече от 1 файл когато режимът е single",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Качи файл",
 			    titleAddFileButton: "Прибави",
 			    titleCancelUploadButton: "Отказ",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Качи",
 			    titleClearUploaded: "Изчисти качените",
@@ -61,6 +63,7 @@
 			    titleHideDetailsButton: "Скрий детайлите",
 			    titleSummaryProgressButtonCancel: "Отказ",
 			    titleSummaryProgressButtonDone: "Готово",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Качи",
 			    titleClearAllButton: "Изчисти качените"

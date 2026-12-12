@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Žít",
 			    paused: "Pozastaveno",
 			    playing: "Hraní",
-			    play: 'Hrát si',
+			    play: "Hrát si",
 			    volume: "Objem",
 			    unsupportedVideoSource: "Aktuální zdroje videa neobsahují formát podporovaný vaším prohlížečem.",
 			    missingVideoSource: "Žádný kompatibilní zdroj videa.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Ukládání do vyrovnávací paměti ...',
-			    adMessage: 'Reklama: Video bude pokračovat za $ trvání $ s.',
-			    adMessageLong: 'Reklama: Video bude pokračovat v $ trvání $.',
-			    adMessageNoDuration: 'Reklama: Video se obnoví po reklamě.',
-			    adNewWindowTip: 'Reklama: Kliknutím otevřete obsah reklamy v novém okně.',
-			    nonDivException: 'Instalaci videopřehrávače Infragistics HTML5 lze provést pouze na značce DIV.',
-			    relatedVideos: 'SOUVISEJÍCÍ VIDEA',
-			    replayButton: 'Přehrát',
-			    replayTooltip: 'Kliknutím přehrajete poslední video.',
-				noCommercials: 'Ovládací prvky prohlížeče nepodporují reklamy'
-	}
+			    buffering: "Ukládání do vyrovnávací paměti ...",
+			    adMessage: "Reklama: Video bude pokračovat za $ trvání $ s.",
+			    adMessageLong: "Reklama: Video bude pokračovat v $ trvání $.",
+			    adMessageNoDuration: "Reklama: Video se obnoví po reklamě.",
+			    adNewWindowTip: "Reklama: Kliknutím otevřete obsah reklamy v novém okně.",
+			    nonDivException: "Instalaci videopřehrávače Infragistics HTML5 lze provést pouze na značce DIV.",
+			    relatedVideos: "SOUVISEJÍCÍ VIDEA",
+			    replayButton: "Přehrát",
+			    replayTooltip: "Kliknutím přehrajete poslední video.",
+				noCommercials: "Ovládací prvky prohlížeče nepodporují reklamy"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.cs.VideoPlayer;
 	return $.ig.locale.cs.VideoPlayer;

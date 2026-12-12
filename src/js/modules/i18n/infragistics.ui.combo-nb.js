@@ -9,23 +9,22 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nb = $.ig.locale.nb || {};
 	$.ig.Combo = $.ig.Combo || {};
-	
+
 	$.ig.locale.nb.Combo = {
-			noMatchFoundText: 'Ingen treff funnet',
-			dropDownButtonTitle: 'Vis rullegardinmeny',
-			clearButtonTitle: 'Fjern verdi',
-			placeHolder: 'plukke ut...',
-			notSuported: 'Drift støttes ikke.',
+			noMatchFoundText: "Ingen treff funnet",
+			dropDownButtonTitle: "Vis rullegardinmeny",
+			clearButtonTitle: "Fjern verdi",
+			placeHolder: "plukke ut...",
+			notSuported: "Drift støttes ikke.",
 			errorNoSupportedTextsType: "En annen filtreringstekst er nødvendig. Angi en verdi som enten er en streng eller en rekke strenger.",
 			errorUnrecognizedHighlightMatchesMode: "En annen høydepunktsmatch-modus er nødvendig. Velg en verdi mellom 'multi', 'contains', 'startsWith', 'full' og 'null'.",
 			errorIncorrectGroupingKey: "Grupperingsnøkkelen er ikke korrekt."
