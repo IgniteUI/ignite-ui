@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { hover, press } from '#harness';
 import { createEditor, loadEditors } from '../editors.js';
-import { activeItems, selectedItems } from './text-editor.js';
+import { activeItems, highlightedItems, selectedItems } from './text-editor.js';
 
 await loadEditors();
 const listItems = ['item1', 'item2', 'item3'];
@@ -85,15 +85,18 @@ describe('igTextEditor drop-down list keyboard', () => {
         await press('{ArrowUp}');
         expect(selectedItems(editor)).toEqual(['item3']);
         expect(activeItems(editor)).toEqual(['item2']);
+        await expect.poll(() => highlightedItems(editor)).toEqual(['item2']);
 
         await retype(editor, 'more text');
         expect(selectedItems(editor)).toEqual(['more text']);
         await press('{ArrowDown}');
         expect(activeItems(editor)).toEqual(['last']);
+        await expect.poll(() => highlightedItems(editor)).toEqual(['last']);
 
         await retype(editor, 'item1a');
         expect(selectedItems(editor)).toEqual([]);
         expect(activeItems(editor)).toEqual([]);
+        await expect.poll(() => highlightedItems(editor)).toEqual([]);
 
         await pressAndWait(editor, '{Enter}', false);
         expect(editor.value()).toBe('item1a');
@@ -143,10 +146,13 @@ describe('igTextEditor drop-down list keyboard', () => {
 
         await press('{ArrowDown}');
         expect(activeItems(editor)).toEqual(['item1']);
+        await expect.poll(() => highlightedItems(editor)).toEqual(['item1']);
         await press('{ArrowDown}');
         expect(activeItems(editor)).toEqual(['abcd']);
+        await expect.poll(() => highlightedItems(editor)).toEqual(['abcd']);
         await press('{ArrowUp}');
         expect(activeItems(editor)).toEqual(['item1']);
+        await expect.poll(() => highlightedItems(editor)).toEqual(['item1']);
         await pressAndWait(editor, '{Enter}', false);
         expect(editor.value()).toBe('item1');
 

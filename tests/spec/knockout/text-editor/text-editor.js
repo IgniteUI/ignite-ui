@@ -38,7 +38,7 @@ const views = [];
  * of its own. Each of them gets a unique id unless it has one (an editor derives the ids of its parts
  * from it, and real input cannot find parts whose ids start with a digit). `cleanViews` cleans the
  * bindings up after the test, unless `clean` is false (for a test that destroys the editor, after
- * which Knockout's cleanup throws: #2466).
+ * which Knockout's cleanup threw until #2466 was fixed).
  *
  *   const { editor } = bindView(model, `<input data-ref="editor" data-bind="igTextEditor: { value: text }">`);
  */
