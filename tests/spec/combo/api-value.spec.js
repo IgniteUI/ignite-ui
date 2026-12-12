@@ -10,6 +10,14 @@ import { members, outsideButton, submitted } from './api.js';
 
 await loadIgnite({ modules: ['igCombo'] });
 
+// Not planned, #2445: under single selection, value() gives a custom value in an array (["a"]). These
+// checks take a single value either way, as the old page's loose comparisons did; nothing, or another
+// value, still fails.
+function singleValue($combo) {
+    const value = $combo.igCombo('value');
+    return Array.isArray(value) && value.length <= 1 ? (value[0] ?? '') : value;
+}
+
 describe('igCombo allowCustomValue', () => {
     function customCombo() {
         return createCombo({
@@ -29,6 +37,7 @@ describe('igCombo allowCustomValue', () => {
         expect(p.text()).toBe('a');
         expect($combo.igCombo('text')).toBe('a');
         expect(p.value()).toBe('a');
+        expect(singleValue($combo)).toBe('a');
         expect(submitted($combo)).toEqual([['person', 'a']]);
     });
 
@@ -54,6 +63,7 @@ describe('igCombo allowCustomValue', () => {
 
         expect(p.text()).toBe('ab');
         expect(p.value()).toBe('ab');
+        expect(singleValue($combo)).toBe('ab');
         expect($combo.igCombo('selectedItems')).toBeNull();
         expect(p.clearButton()[0]).toBeVisible();
         expect(submitted($combo)).toEqual([['person', 'ab']]);
@@ -69,6 +79,7 @@ describe('igCombo allowCustomValue', () => {
         expect(p.text()).toBe('abc');
         expect($combo.igCombo('text')).toBe('abc');
         expect(p.value()).toBe('ab');
+        expect(singleValue($combo)).toBe('ab');
         expect(submitted($combo)).toEqual([['person', 'ab']]);
     });
 
@@ -83,6 +94,7 @@ describe('igCombo allowCustomValue', () => {
         expect(p.text()).toBe('');
         expect($combo.igCombo('text')).toBe('');
         expect(p.value()).toBe('');
+        expect(singleValue($combo)).toBe('');
         expect(submitted($combo)).toEqual([['person', '']]);
     });
 

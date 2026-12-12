@@ -255,6 +255,31 @@ describe('igCombo options changed at runtime', () => {
     });
 });
 
+describe('igCombo options changed at runtime with grouping', () => {
+    it('keeps its groups when textKey, valueKey and multiple selection change', async () => {
+        const $combo = await createCombo({
+            dataSource: members(), textKey: 'Name', valueKey: 'ID', grouping: { key: 'Country', dir: 'asc' }, multiSelection: { enabled: true },
+        });
+        const p = comboParts($combo);
+        const headers = () => p.groupHeaders().map((_, header) => header.textContent).get();
+        const groups = headers();
+        expect(groups).toEqual(['', 'CA', 'NL', 'UK', 'US']);
+
+        $combo.igCombo('option', 'textKey', 'Age');
+        expect(headers()).toEqual(groups);
+        expect(p.itemTexts()).toEqual(['0', '31', '33', '45', '19', '23', '21']);
+
+        $combo.igCombo('option', 'valueKey', 'SEQ');
+        $combo.igCombo('option', 'multiSelection.enabled', false);
+        expect(headers()).toEqual(groups);
+        expect(p.itemTexts()).toEqual(['0', '31', '33', '45', '19', '23', '21']);
+
+        $combo.igCombo('value', 105);
+        expect(p.text()).toBe('45');
+        expect(p.value()).toBe('105');
+    });
+});
+
 describe('igCombo grouping key', () => {
     it('throws when given a data source whose records lack the grouping key, and keeps its items', async () => {
         const $combo = await createCombo({
