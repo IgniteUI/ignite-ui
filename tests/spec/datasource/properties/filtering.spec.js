@@ -146,6 +146,18 @@ describe('$.ig.DataSource local filtering', () => {
             expect(ids(dataSource.dataView())).toEqual([0]);
         });
 
+        it('shows the first page for a page index past the last page of the filtered records', () => {
+            const dataSource = pagedProducts();
+            dataSource.sort([{ fieldName: 'ID' }], 'desc');
+            dataSource.filter([{ fieldName: 'ID', expr: 2, cond: 'lessThan' }], 'AND', true);
+
+            dataSource.pageIndex(2);
+
+            expect(ids(dataSource.dataView())).toEqual([1]);
+            expect(dataSource.pageIndex()).toBe(0);
+            expect(ids(dataSource.filteredData())).toEqual([1, 0]);
+        });
+
         it('clearLocalFilter brings back every record, sorted, from the first page', () => {
             const dataSource = pagedProducts();
             dataSource.sort([{ fieldName: 'ID' }], 'desc');

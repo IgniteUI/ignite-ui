@@ -36,6 +36,36 @@ describe('$.ig.DataSource saveChanges', () => {
         expect(dataSource.findRecordByKey(NEW_RECORD.ID)).toEqual(NEW_RECORD);
     });
 
+    it('posts a change committed at once, keeps it when the save fails, and clears it when the server saved it', async () => {
+        const server = await saveService(() => HttpResponse.json({ Success: false }));
+        const dataSource = productsDataSource({ updateUrl: '/api/save' });
+        dataSource.addRow(NEW_RECORD.ID, { ...NEW_RECORD }, true);
+        expect(dataSource.allTransactions()).toHaveLength(1);
+        expect(dataSource.pendingTransactions()).toEqual([]);
+
+        expect((await saved(dataSource)).success).toBe(false);
+        expect(dataSource.allTransactions()).toHaveLength(1);
+
+        server.answer = () => HttpResponse.json({ Success: true });
+        expect((await saved(dataSource)).success).toBe(true);
+
+        const posted = [{ type: 'newrow', tid: expect.any(String), row: NEW_RECORD, rowId: NEW_RECORD.ID }];
+        expect(server.posts).toEqual([posted, posted]);
+        expect(dataSource.allTransactions()).toEqual([]);
+        expect(dataSource.findRecordByKey(NEW_RECORD.ID)).toEqual(NEW_RECORD);
+    });
+
+    it('saves without callbacks', async () => {
+        const server = await saveService();
+        const dataSource = productsDataSource({ updateUrl: '/api/save' });
+        dataSource.addRow(NEW_RECORD.ID, { ...NEW_RECORD }, true);
+
+        dataSource.saveChanges();
+
+        await expect.poll(() => dataSource.allTransactions()).toEqual([]);
+        expect(server.posts).toHaveLength(1);
+    });
+
     it('stops calling a success handler removed with _removeChangesSuccessHandler', async () => {
         await saveService();
         const dataSource = changedProducts();
