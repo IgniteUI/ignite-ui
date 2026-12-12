@@ -106,9 +106,7 @@ describe('igDateEditor getSelectedDate', () => {
         expect(editor.call('getSelectedDate')).toEqual(new Date(2016, 9, 15, 10, 30));
     });
 
-    // Not planned, #2418: getSelectedDate throws a TypeError
-    // when the editor is empty.
-    it.skip.each(['date', 'displayModeText'])('returns null when it is empty, in dataMode %s', (dataMode) => {
+    it.each(['date', 'displayModeText'])('returns null when it is empty, in dataMode %s', (dataMode) => {
         const editor = createEditor('igDateEditor', { dataMode, value: new Date(2016, 9, 15) });
         editor.value('');
 
