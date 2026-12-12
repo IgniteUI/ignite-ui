@@ -261,13 +261,11 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
-- igVideoPlayer: `destroy` stops the player's timers. A player destroyed less than 200 ms after it was created, or
-  from a handler of its `buffering` event, kept checking its video five times a second, and one whose `bookmarks`
-  had been set again kept resizing its video, as long as the page was open, which kept the destroyed player in
-  memory. Destroyed while a banner with `autohide` showed, it still fired `bannerHidden` afterwards; right after its
-  progress slider was dragged, it still moved its video to the dragged time; soon after its volume slider was used,
-  it threw `Cannot read properties of undefined (reading 'handle')`.
-  ([#2393](https://github.com/IgniteUI/ignite-ui/issues/2393))
+- igVideoPlayer: `destroy` stops the player's timers. A player destroyed less than 200 ms after it was created kept
+  checking its video five times a second, and one with a `height` whose `bookmarks` had been set again kept resizing
+  its video, as long as the page was open, which kept the destroyed player in memory. Destroyed while a banner with
+  `autohide` showed, it still fired `bannerHidden` afterwards, and right after a click or drag on its progress
+  slider, it still moved its video to that time. ([#2393](https://github.com/IgniteUI/ignite-ui/issues/2393))
 - igVideoPlayer: `destroy` of a player created on a `<video>` removes the video of its linked commercials, and keeps
   what the page had in the `<video>`, such as its `<source>` and `<track>` elements. The commercials' video stayed in
   the page with its handlers, which kept the destroyed player in memory; destroyed while a commercial played, the

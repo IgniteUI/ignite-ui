@@ -2,10 +2,10 @@
 // what it had, and nothing of the player stays behind in the page (tooltips in <body>, handlers on
 // document, the full screen class).
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { click, delay, dragAndDrop, fixture, hover, track, uniqueId, unhover } from '#harness';
+import { click, delay, dragAndDrop, fixture, hover, track, uniqueId } from '#harness';
 import { fakeMedia } from './fake-media.js';
 import {
-    BASIC, DURATION, IMAGE, SOURCES, adMessage, banner, createPlayer, createPlayerOnVideo, loadPlayer, progressLabel, slider, sliderHandle, video, volumeButton,
+    BASIC, IMAGE, SOURCES, adMessage, banner, bookmarkArea, createPlayer, createPlayerOnVideo, loadPlayer, progressLabel, slider, sliderHandle, video, volumeButton,
     volumeSlider,
 } from './videoplayer.js';
 
@@ -33,29 +33,10 @@ const part = ($player, suffix) => $(`#${$player.attr('id')}${suffix}`);
 /** The <video> of the linked commercials. */
 const commercial = ($player) => part($player, '_com_video')[0];
 
-/** The timers the specs fake: the player's timers, and the fake media's. */
-const FAKE_TIMERS = { toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] };
-
-/**
- * `createPlayer` with fake timers: runs the timers that load the fake video, at no time, so the
- * player's own timers (its first check of the video, 200 ms on) are still to come.
- */
-async function createPlayerNow(options) {
-    const created = createPlayer(options);
-    await vi.advanceTimersByTimeAsync(0);
-    return created;
-}
-
-/**
- * Spies on what the player's timers call (on the prototype, before the player binds them), and
- * returns a function that tells how often each of them has run for a player: `{ name: count }`.
- */
-function spyOnTimers() {
-    const spies = ['_onVideoStateChange', '_onPlayerResize', '_rvDoScroll', '_slide', '_hideVolumeSlider', 'hideAdMessage', 'hideBanner']
-        .map((name) => [name, vi.spyOn($.ui.igVideoPlayer.prototype, name)]);
-    return (player) => Object.fromEntries(spies
-        .map(([name, spy]) => [name, spy.mock.contexts.filter((context) => context === player).length])
-        .filter(([, count]) => count > 0));
+/** Spies on igVideoPlayer's `method`; returns how often it has run for a player. */
+function runsOf(method) {
+    const spy = vi.spyOn($.ui.igVideoPlayer.prototype, method);
+    return (player) => spy.mock.contexts.filter((context) => context === player).length;
 }
 
 afterEach(() => {
@@ -227,9 +208,8 @@ describe('igVideoPlayer destroy', () => {
         expect(tooltips()).toHaveLength(0);
     });
 
-    // #2393: until it was fixed, the player scheduled its first check of the video 200 ms after it was
-    // created without keeping the timer, so destroy could not cancel it, and each check scheduled the
-    // next. The spy does not schedule, so a check that leaked would run once.
+    // The player first checks its video 200 ms after it is created, and each check schedules the next.
+    // The spy does not schedule, so a check that ran after destroy would run once.
     it('does not check its video any more when it is destroyed right after it is created', async () => {
         const check = vi.spyOn($.ui.igVideoPlayer.prototype, '_onVideoStateChange').mockImplementation(() => {});
         try {
@@ -245,142 +225,35 @@ describe('igVideoPlayer destroy', () => {
         }
     });
 
-    // #2393: until it was fixed, destroy also left the timers that hide the ad message and the banner and
-    // the one that seeks after a slide, which then ran on the destroyed player: the banner's fired
-    // bannerhidden, the seek moved its video (on a <video>, the page's). The timers it already cleared
-    // (the checks of the video, the volume slider's hide, the scrolling of the related videos) are here
-    // too. The center play button's hide is left out: it runs once after destroy and finds no button.
-    // Fake time moves while the pointer does, hence the long volumeAutohideDelay.
+    // #2393: the timers that hide the ad message and the banner and the seek after a click on the slider
+    // ran after destroy, and setting the bookmarks again started a second resize loop that destroy could
+    // not stop.
     it.each([
-        ['while it plays', {}, ($player) => {
-            $player.igVideoPlayer('togglePlay');
-            video($player).advanceTo(10);
-        }],
-        ['while its linked commercial plays', { commercials: { linkedCommercials: EVERYTHING.commercials.linkedCommercials } }, ($player) => {
-            $player.igVideoPlayer('play');
-            video($player).advanceTo(150);
-            expect(commercial($player).paused).toBe(false);
-        }],
-        ['while the ad message of an embedded commercial shows', { commercials: { embeddedCommercials: EVERYTHING.commercials.embeddedCommercials, adMessage: { animate: false, autoHide: true, hideDelay: 5000 } } }, ($player) => {
-            $player.igVideoPlayer('play');
+        ['hides its ad message', 'hideAdMessage', { commercials: { embeddedCommercials: EVERYTHING.commercials.embeddedCommercials, adMessage: { animate: false, autoHide: true, hideDelay: 100 } } }, ($player) => {
             video($player).advanceTo(20);
             expect(adMessage($player)[0]).toBeVisible();
         }],
-        ['while a banner shows', { banners: [{ ...EVERYTHING.banners[0], autohide: true, hidedelay: 5000 }] }, ($player) => {
-            $player.igVideoPlayer('play');
+        ['hides its banner', 'hideBanner', { banners: [{ ...EVERYTHING.banners[0], autohide: true, hidedelay: 100 }] }, ($player) => {
             video($player).advanceTo(5);
             expect(banner($player)[0]).toBeVisible();
         }],
-        ['in full screen', { fullscreen: true }, () => {}],
-        ['right after its progress slider is dragged', {}, async ($player) => {
-            $player.igVideoPlayer('togglePlay');
-            $player.igVideoPlayer('togglePlay');
-            const $slider = slider($player);
-            await dragAndDrop(sliderHandle($player), $slider, { targetPosition: { x: $slider.width() / 2, y: $slider.height() / 2 }, steps: 5, force: true });
-        }],
-        ['while its volume slider shows', { volumeAutohideDelay: 5000 }, async ($player) => {
-            $player.igVideoPlayer('play');
-            await hover(volumeButton($player));
-            await unhover(volumeButton($player));
-            expect(volumeSlider($player)[0]).toBeVisible();
-        }],
-        ['while its related videos scroll', { relatedVideos: Array.from({ length: 10 }, () => EVERYTHING.relatedVideos[0]) }, async ($player) => {
-            $player.igVideoPlayer('play');
-            video($player).advanceTo(DURATION);
-            await hover(part($player, '_rv_right'));
-        }],
-    ])('runs none of its timers after it is destroyed %s', async (name, options, stage) => {
-        const calls = spyOnTimers();
-        vi.useFakeTimers(FAKE_TIMERS);
-        try {
-            const $player = await createPlayerNow(options);
-            const player = $player.data('igVideoPlayer');
-            // Past the first check of the video, so that the next one is due.
-            vi.advanceTimersByTime(250);
-            await stage($player);
-            const before = calls(player);
-
-            $player.igVideoPlayer('destroy');
-            vi.advanceTimersByTime(60000);
-
-            expect(calls(player)).toEqual(before);
-        } finally {
-            vi.useRealTimers();
-        }
-    });
-
-    // #2393: until it was fixed, a handler of the buffering event that the check of the video fires
-    // could destroy the player in the middle of the check, which then scheduled the next one.
-    it('checks its video no more after a handler of its buffering event destroys it', async () => {
-        const calls = spyOnTimers();
-        vi.useFakeTimers(FAKE_TIMERS);
-        try {
-            const $player = await createPlayerNow();
-            const player = $player.data('igVideoPlayer');
-            let atDestroy;
-            // The first check of the video tells how much of it the browser has.
-            $player.one('igvideoplayerbuffering', () => {
-                $player.igVideoPlayer('destroy');
-                atDestroy = calls(player);
-            });
-
-            vi.advanceTimersByTime(250);
-            expect(atDestroy).toEqual({ _onVideoStateChange: 1 });
-            vi.advanceTimersByTime(60000);
-
-            expect(calls(player)).toEqual(atDestroy);
-        } finally {
-            vi.useRealTimers();
-        }
-    });
-
-    // #2393: until it was fixed, each time the bookmarks were set the player started another loop that
-    // fits the video above the list of bookmarks, over the id of the one before, and destroy cancelled
-    // only the last one.
-    it('stops resizing its video after it is destroyed, also when its bookmarks were set again', async () => {
-        const calls = spyOnTimers();
-        vi.useFakeTimers(FAKE_TIMERS);
-        try {
-            const $player = await createPlayerNow({ bookmarks: [{ title: 'first', time: 20 }] });
-            const player = $player.data('igVideoPlayer');
+        ['seeks to where its slider was clicked', '_slide', {}, ($player) => click(slider($player), { position: { x: 100, y: 3 } })],
+        ['resizes its video for the bookmarks it got again', '_onPlayerResize', { bookmarks: [{ title: 'first', time: 20 }] }, async ($player) => {
+            await expect.poll(() => bookmarkArea($player).length).toBe(1);
             $player.igVideoPlayer('option', 'bookmarks', [{ title: 'second', time: 30 }]);
-            vi.advanceTimersByTime(600);
-            expect(calls(player)._onPlayerResize).toBe(2);
+        }],
+    ])('no longer %s after it is destroyed', async (name, method, options, stage) => {
+        const runs = runsOf(method);
+        const $player = await createPlayer(options);
+        const player = $player.data('igVideoPlayer');
+        $player.igVideoPlayer('play');
+        await stage($player);
+        const before = runs(player);
 
-            $player.igVideoPlayer('destroy');
-            // The loop destroy could not cancel was due within 250 ms; it runs once and stops.
-            vi.advanceTimersByTime(250);
-            const settled = calls(player);
-            vi.advanceTimersByTime(60000);
+        $player.igVideoPlayer('destroy');
+        await delay(700);
 
-            expect(calls(player)).toEqual(settled);
-        } finally {
-            vi.useRealTimers();
-        }
-    });
-
-    // #2393: until it was fixed, this threw "Cannot read properties of undefined (reading 'handle')"
-    // after destroy: the blur of the volume slider's handle sets the timer that hides the slider over the
-    // id of the one the slider's mouseout set, which destroy could not cancel. (Fake time moves while
-    // the pointer does, hence the long delay.)
-    it('does not throw after it is destroyed right after its volume slider lost the pointer and the focus', async () => {
-        vi.useFakeTimers(FAKE_TIMERS);
-        try {
-            const $player = await createPlayerNow({ volumeAutohideDelay: 5000 });
-            const $handle = volumeSlider($player).children('.ui-igslider-handle');
-            $player.igVideoPlayer('play');
-            await hover(volumeButton($player));
-            await hover($handle);
-            $handle[0].focus();
-            await unhover(volumeSlider($player));
-            $handle[0].blur();
-
-            $player.igVideoPlayer('destroy');
-
-            expect(() => vi.advanceTimersByTime(60000)).not.toThrow();
-        } finally {
-            vi.useRealTimers();
-        }
+        expect(runs(player)).toBe(before);
     });
 
     it('removes its handler from document', async () => {

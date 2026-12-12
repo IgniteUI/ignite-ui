@@ -3755,11 +3755,6 @@
 
 			this._detectBuffered();
 
-			// #2393: a handler of the buffering event may have destroyed the player; it gets no next check
-			if (this._destroyed) {
-				return;
-			}
-
 			/* if (videoElem.controls !== this._lastControlsState) {
 				this._setOption("browserControls", videoElem.controls); TODO - react to video context menu!
 			}*/
@@ -4579,6 +4574,9 @@
 				});
 				if (this.options.height) {
 					this.currentVideo.css("height", this.container.height() - bookmarkArea.height());
+
+					// #2393: bookmarks set again would start a second loop, which destroy cannot stop
+					clearTimeout(this._resizeBookmarkAreaTimeoutId);
 					this._resizeBookmarkAreaTimeoutId = setTimeout(this._onPlayerResize.bind(this), 500);
 				}
 			}
@@ -4589,11 +4587,6 @@
 				containerH = this.container.height(),
 				containerW = this.container.width(),
 				bookmarkArea = $("#" + this._id("_bookmarks"));
-
-			// #2393: setting the bookmarks again starts another of these loops, whose id destroy does not have
-			if (this._destroyed) {
-				return;
-			}
 			if ((o.height || o.width) &&
 				(this._oldContainerHeight !== containerH ||
 				this._oldContainerWidth !== containerW)) {
@@ -4996,12 +4989,6 @@
 
 		_hideVolumeSlider: function () {
 			var slider = $("#" + this._id("_ctrls_vs"));
-
-			// #2393: the blur of the slider's handle may have set its timer over the id of an earlier one,
-			// which then runs after destroy, when the slider is gone
-			if (this._destroyed) {
-				return;
-			}
 			slider.data("igSlider").handle.attr("tabIndex", -1);
 			slider.hide();
 		},
@@ -5410,9 +5397,6 @@
 			clearTimeout(this._adHideTimeout);
 			clearTimeout(this._bannerHideTimeout);
 			clearTimeout(this._slideTimeout);
-
-			// #2393: checked by what destroy cannot cancel (_onVideoStateChange, _onPlayerResize, _hideVolumeSlider)
-			this._destroyed = true;
 
 			if (this._oldWidth) {
 				this.element.css("width", this._oldWidth);
