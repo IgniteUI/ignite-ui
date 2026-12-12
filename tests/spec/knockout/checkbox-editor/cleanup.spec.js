@@ -25,11 +25,11 @@ describe('igCheckboxEditor Knockout binding cleanup', () => {
         expect(handlersOn(editor[0])).toEqual([]);
     });
 
-    // Known bug KO-CHECKBOX-DESTROY-LEAK, #2466 (tests/README.md): nothing disposes the binding when the
-    // editor is destroyed, so its subscription to the observable and its valueChanged handler stay.
+    // #2466: until it was fixed, nothing disposed the binding when the editor was destroyed, so its
+    // subscription to the observable and its valueChanged handler stayed.
     it('leaves no subscription and no handler when the editor is destroyed', () => {
         const model = { isChecked: ko.observable(false) };
-        const { editor } = bindView(model, HTML, { clean: false });
+        const { editor } = bindView(model, HTML);
 
         editor.igCheckboxEditor('destroy');
 
@@ -37,23 +37,44 @@ describe('igCheckboxEditor Knockout binding cleanup', () => {
         expect(handlersOn(editor[0])).toEqual([]);
     });
 
-    // Known bug KO-CHECKBOX-DESTROY-LEAK, #2466 (tests/README.md): the binding outlives the destroyed
-    // editor and calls a method of it when the observable changes, which throws.
+    // #2466: until it was fixed, the binding outlived the destroyed editor and called a method of it when
+    // the observable changed, which threw.
     it('does not call the destroyed editor when the observable changes', () => {
         const model = { isChecked: ko.observable(false) };
-        const { editor } = bindView(model, HTML, { clean: false });
+        const { editor } = bindView(model, HTML);
         editor.igCheckboxEditor('destroy');
 
         expect(() => model.isChecked(true)).not.toThrow();
     });
 
-    // Known bug KO-CHECKBOX-DESTROY-LEAK, #2466 (tests/README.md): the binding's dispose callback destroys
-    // the editor again, which throws.
+    // #2466: until it was fixed, the binding's dispose callback destroyed the editor again, which threw.
     it('lets Knockout clean the node of an editor that was destroyed', () => {
         const model = { isChecked: ko.observable(false) };
-        const { editor, root } = bindView(model, HTML, { clean: false });
+        const { editor, root } = bindView(model, HTML);
         editor.igCheckboxEditor('destroy');
 
         expect(() => ko.cleanNode(root[0])).not.toThrow();
+    });
+
+    it('leaves no subscription when the page removes the editor with jQuery', () => {
+        const model = { isChecked: ko.observable(false) };
+        const { root } = bindView(model, HTML);
+
+        root.remove();
+
+        expect(model.isChecked.getSubscriptionsCount()).toBe(0);
+    });
+
+    it('binds again after Knockout cleaned the node of an editor that was destroyed', async () => {
+        const model = { isChecked: ko.observable(false) };
+        const { editor, root } = bindView(model, HTML);
+        editor.igCheckboxEditor('destroy');
+        ko.cleanNode(root[0]);
+
+        ko.applyBindings(model, root[0]);
+        await boundCheckbox(editor).click();
+
+        expect(model.isChecked()).toBe(true);
+        expect(model.isChecked.getSubscriptionsCount()).toBe(1);
     });
 });
