@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `KO-CHECKBOX-DESTROY-LEAK` | The editors' Knockout bindings are not disposed when the editor is destroyed: the igCheckboxEditor binding's subscription to the observable and its valueChanged handler stay, and a change of the observable or `ko.cleanNode` then throws (leak) | `knockout/checkbox-editor/cleanup.spec.js` › *leaves no subscription and no handler when the editor is destroyed*, *does not call the destroyed editor when the observable changes*, *lets Knockout clean the node of an editor that was destroyed* | all | #2466 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the

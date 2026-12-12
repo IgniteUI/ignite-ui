@@ -25,8 +25,6 @@ describe('igCheckboxEditor Knockout binding cleanup', () => {
         expect(handlersOn(editor[0])).toEqual([]);
     });
 
-    // Known bug KO-CHECKBOX-DESTROY-LEAK, #2466 (tests/README.md): nothing disposes the binding when the
-    // editor is destroyed, so its subscription to the observable and its valueChanged handler stay.
     it('leaves no subscription and no handler when the editor is destroyed', () => {
         const model = { isChecked: ko.observable(false) };
         const { editor } = bindView(model, HTML, { clean: false });
@@ -37,8 +35,6 @@ describe('igCheckboxEditor Knockout binding cleanup', () => {
         expect(handlersOn(editor[0])).toEqual([]);
     });
 
-    // Known bug KO-CHECKBOX-DESTROY-LEAK, #2466 (tests/README.md): the binding outlives the destroyed
-    // editor and calls a method of it when the observable changes, which throws.
     it('does not call the destroyed editor when the observable changes', () => {
         const model = { isChecked: ko.observable(false) };
         const { editor } = bindView(model, HTML, { clean: false });
@@ -47,8 +43,6 @@ describe('igCheckboxEditor Knockout binding cleanup', () => {
         expect(() => model.isChecked(true)).not.toThrow();
     });
 
-    // Known bug KO-CHECKBOX-DESTROY-LEAK, #2466 (tests/README.md): the binding's dispose callback destroys
-    // the editor again, which throws.
     it('lets Knockout clean the node of an editor that was destroyed', () => {
         const model = { isChecked: ko.observable(false) };
         const { editor, root } = bindView(model, HTML, { clean: false });
