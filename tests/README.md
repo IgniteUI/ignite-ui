@@ -73,6 +73,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `SCROLL-DESTROY-LEAK` | igScroll's `destroy` unbinds its container's handlers from the element instead of the container (with `modifyDOM`, the default, they differ), and never unbinds the `scroll` handler it put on the elements linked as `scrollbarH` and `scrollbarV`; the handlers stay, hold the instance, and the keys, the wheel and the linked scrollbars still scroll the destroyed igScroll (leak) | `scroll/destroy.spec.js` › *removes its handlers from its container, so that the keys no longer scroll it*, *removes its handlers from the elements linked as scrollbarV and scrollbarH* | all | #2493 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
