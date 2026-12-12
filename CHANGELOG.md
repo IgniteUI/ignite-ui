@@ -267,11 +267,6 @@ adds an entry under "Unreleased" in the same pull request.
   destroyed validator in memory, and leaving one of them threw `Cannot read properties of undefined (reading
   '_currentText')`. Each `updateField` also added another set of handlers to them, so the field was checked once
   more on each event there. ([#2421](https://github.com/IgniteUI/ignite-ui/issues/2421))
-- igValidator: destroying a validator created on a `<form>` with no fields, or setting its `onblur` or `onchange`
-  option, no longer keeps the form's other validators from checking it on submit. It removed the submit handler they
-  share, so the form submitted with invalid fields, also when a validator was created in it later. Once the last
-  validator of a form is destroyed, nothing of the validators is left on the form.
-  ([#2470](https://github.com/IgniteUI/ignite-ui/issues/2470))
 
 ### Security
 
