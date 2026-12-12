@@ -187,8 +187,6 @@ describe('igCombo item with an empty text', () => {
         expect($combo.igCombo('value')).toBe(0);
     });
 
-    // Known bug COMBO-EMPTY-TEXT-PLACEHOLDER, #2447 (tests/README.md): since 17.2 the combo puts the
-    // placeholder back from the placeHolder option, which 17.2 removed (it is in locale now).
     it('shows the placeholder again when the item is deselected', async () => {
         const $combo = await membersCombo();
         const p = comboParts($combo);

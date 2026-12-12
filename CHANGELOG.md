@@ -266,6 +266,8 @@ adds an entry under "Unreleased" in the same pull request.
   ([#2444](https://github.com/IgniteUI/ignite-ui/issues/2444))
 - igCombo: an item whose text is empty, `null` or missing is blank in the drop-down list again. Since 16.2 it showed
   the text `&nbsp;`. ([#2446](https://github.com/IgniteUI/ignite-ui/issues/2446))
+- igCombo: the placeholder comes back when an item whose text is empty is deselected. Since 17.2 the empty field
+  showed no placeholder from then on. ([#2447](https://github.com/IgniteUI/ignite-ui/issues/2447))
 
 ### Security
 

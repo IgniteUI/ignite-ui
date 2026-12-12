@@ -2517,7 +2517,7 @@
 			if (_options.inputVal === "" && _options.selectedData.length === 0 &&
 				(typeof placeholderAttr === typeof undefined || placeholderAttr === false)) {
 				_options.$input.attr({
-					"placeholder": this.options.placeHolder,
+					"placeholder": this._getLocaleValue("placeHolder"),
 					"data-localeid": "placeHolder",
 					"data-localeattr": "placeholder"
 				});
