@@ -1,9 +1,9 @@
-// igPercentEditor: an empty value, by allowNullValue, and the clear button. An empty field is no
-// number to divide by the display factor: it becomes null with allowNullValue, or 0 or the limit
-// next to 0 in the units of the value.
+// igPercentEditor: an empty value, by allowNullValue, also with spin buttons, and the clear button. An
+// empty field is no number to divide by the display factor: it becomes null with allowNullValue, or 0
+// or the limit next to 0 in the units of the value.
 import { describe, expect, it } from 'vitest';
 import { createEditor, loadEditors } from '../editors.js';
-import { enterText } from '../numeric-editor/numeric-editor.js';
+import { disabled, enterText } from '../numeric-editor/numeric-editor.js';
 
 await loadEditors();
 
@@ -36,6 +36,27 @@ describe('igPercentEditor allowNullValue', () => {
 
         expect(editor.value()).toBe(value);
         expect(editor.text()).toBe(text);
+    });
+
+    // #2465: the editor threw a TypeError as it set the state of its spin buttons for the value null,
+    // so it could not be created with spin buttons and allowNullValue.
+    it('is created with spin buttons and the value null, with an empty field and both spin buttons enabled', () => {
+        const editor = createEditor('igPercentEditor', { buttonType: 'spin', allowNullValue: true });
+
+        expect(editor.value()).toBeNull();
+        expect(editor.text()).toBe('');
+        expect(editor.hiddenInput().val()).toBe('');
+        expect(disabled(editor.spinUpButton())).toBe(false);
+        expect(disabled(editor.spinDownButton())).toBe(false);
+    });
+
+    it('spins up from the value null to spinDelta with its spin button', async () => {
+        const editor = createEditor('igPercentEditor', { buttonType: 'spin', allowNullValue: true });
+
+        await editor.spinUp();
+
+        expect(editor.value()).toBe(0.01);
+        expect(editor.text()).toBe('1.00%');
     });
 });
 
