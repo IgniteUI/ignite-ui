@@ -2,8 +2,8 @@
 
 Turns the API doc comments of Ignite UI for jQuery into one JSON model: the widgets, the classes and
 their options, events, methods and theming classes, with the descriptions kept as Markdown. The API
-reference in [IgniteUI/api-docs](https://github.com/IgniteUI/api-docs) is built from it, and the
-TypeScript typings are to be generated from it too.
+reference is built from it, in the `IgniteUI/api-docs` repository (internal to the organization), and
+the TypeScript typings are to be generated from it too.
 
 The tool is self-contained: its own `package.json`, nothing imported from the rest of the repository,
 so it runs from a sparse checkout of this folder.
