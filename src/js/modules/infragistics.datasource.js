@@ -3360,7 +3360,7 @@
 		},
 		/* END Transactions for igTree */
 		_addTransaction: function (t) {
-			var exists = false, i = 0, prop, globalt, j, dirty = true, k,
+			var exists = false, i = 0, prop, globalt, j, dirty = true,
 				shouldAggregateTransactions = this.settings.autoCommit === false &&
 					this.settings.aggregateTransactions === true,
 				isSameAsOrigValue = false,
@@ -3375,13 +3375,9 @@
 						if (shouldAggregateTransactions) {
 							/* we need to find the data source row corresponding to rowId */
 							if (rec && rec[ t.col ] === t.value) {
-								for (k = 0; k < this._accumulatedTransactionLog.length; k++) {
-									if (this._accumulatedTransactionLog[ k ].rowId === this._transactionLog[ i ].rowId) {
-										$.ig.removeFromArray(this._accumulatedTransactionLog, k);
-									}
-								}
-								/* remove the transaction because the last entered value is the same as the first one */
-								this._removeTransactionByTransactionId(this._transactionLog[ i ].tid);
+								/* remove the transaction because the last entered value is the same as the first one,
+								from both logs: its copy in the accumulated log has the same id */
+								this._removeTransactionByTransactionId(this._transactionLog[ i ].tid, true);
 								dirty = false;
 							}
 						}
@@ -3439,13 +3435,9 @@
 							this._transactionLog[ i ].row = t.row;
 							this._syncGlobalTransaction(this._transactionLog[ i ]);
 						} else {
-							/* remove the transaction because the last entered value is the same as the first one */
-							for (k = 0; k < this._accumulatedTransactionLog.length; k++) {
-								if (this._accumulatedTransactionLog[ k ].rowId === this._transactionLog[ i ].rowId) {
-									$.ig.removeFromArray(this._accumulatedTransactionLog, k);
-								}
-							}
-							this._removeTransactionByTransactionId(this._transactionLog[ i ].tid);
+							/* remove the transaction because the last entered value is the same as the first one,
+							from both logs: its copy in the accumulated log has the same id */
+							this._removeTransactionByTransactionId(this._transactionLog[ i ].tid, true);
 						}
 					}
 				}

@@ -3,7 +3,7 @@
 // transaction. With it (and autoCommit false), a change that is undone leaves no transaction: a new
 // row deleted again, a value set back to the one the record has.
 import { describe, expect, it } from 'vitest';
-import { loadIgnite } from '#harness';
+import { fakeRemote, http, HttpResponse, loadIgnite } from '#harness';
 import { changesSaved, saveService } from '../dates/events.js';
 import { logs, newProduct, product, productsDataSource, withoutIds } from './products.js';
 
@@ -141,9 +141,9 @@ describe('$.ig.DataSource transactions with aggregateTransactions', () => {
         expect(posts.map(withoutIds)).toEqual([[{ type: 'cell', rowId: 2, col: 'Name', value: 'changed' }]]);
     });
 
-    // Known bug AGGREGATE-REVERT, #2361 (tests/README.md): the value set back removes the first
-    // transaction of the record from the accumulated log, the one saveChanges posts, instead of its
-    // own, so the server gets the change that was undone and not the one that was made.
+    // #2361: until it was fixed, the value set back removed the first transaction of the record from
+    // the accumulated log, the one saveChanges posts, instead of its own, so the server got the
+    // change that was undone and not the one that was made.
     it.each([
         ['a cell', (dataSource) => dataSource.setCellValue(1, 'Name', 'changed'), (dataSource) => dataSource.setCellValue(1, 'Name', 'Adjustable Race')],
         ['a row update', (dataSource) => dataSource.updateRow(1, { Name: 'changed' }), (dataSource) => dataSource.updateRow(1, { Name: 'Adjustable Race' })],
@@ -158,6 +158,65 @@ describe('$.ig.DataSource transactions with aggregateTransactions', () => {
 
         expect(posts.map(withoutIds)).toEqual([[{ type: 'cell', rowId: 1, col: 'ProductNumber', value: 'AR-0001' }]]);
         expect(dataSource.findRecordByKey(1)).toEqual({ ...product(1), ProductNumber: 'AR-0001' });
+    });
+
+    // #2361: the accumulated log keeps the changes committed before; until the fix, the change set
+    // back to the committed value removed the committed change from it and kept its own.
+    it.each([
+        ['a cell', (dataSource, value, commit) => dataSource.setCellValue(1, 'Name', value, commit), { type: 'cell', rowId: 1, col: 'Name', value: 'committed' }],
+        ['a row', (dataSource, value, commit) => dataSource.updateRow(1, { Name: value }, commit), { type: 'row', rowId: 1, row: { Name: 'committed' } }],
+    ])('posts the committed change of %s when a later change is set back to the committed value', async (_, change, committed) => {
+        const posts = await saveService();
+        const dataSource = productsDataSource({ aggregateTransactions: true, updateUrl: '/api/save' });
+        change(dataSource, 'committed', true);
+        change(dataSource, 'changed');
+        change(dataSource, 'committed');
+
+        expect(logs(dataSource)).toEqual({ pending: [], all: [committed] });
+        await changesSaved(dataSource);
+
+        expect(posts.map(withoutIds)).toEqual([[committed]]);
+        expect(dataSource.findRecordByKey(1)).toEqual({ ...product(1), Name: 'committed' });
+    });
+
+    it('keeps both logs when a save fails, so that the changes can be sent again or rolled back', async () => {
+        const posts = [];
+        let accept = false;
+        await fakeRemote(http.post('/api/save', async ({ request }) => {
+            posts.push(JSON.parse(new URLSearchParams(await request.text()).get('ig_transactions')));
+            return accept ? HttpResponse.json({ Success: true }) : new HttpResponse('refused', { status: 500 });
+        }));
+        const dataSource = productsDataSource({ aggregateTransactions: true, updateUrl: '/api/save' });
+        dataSource.setCellValue(1, 'ProductNumber', 'AR-0001');
+        dataSource.updateRow(2, { Name: 'changed' });
+        dataSource.setCellValue(1, 'Name', 'changed');
+        dataSource.setCellValue(1, 'Name', 'Adjustable Race');
+        const left = [{ type: 'cell', rowId: 1, col: 'ProductNumber', value: 'AR-0001' }, { type: 'row', rowId: 2, row: { Name: 'changed' } }];
+
+        await expect(changesSaved(dataSource)).rejects.toThrow('saveChanges failed');
+
+        expect(logs(dataSource)).toEqual({ pending: left, all: left });
+        expect(dataSource.findRecordByKey(1)).toEqual(product(1));
+        accept = true;
+        await changesSaved(dataSource);
+        expect(posts.map(withoutIds)).toEqual([left, left]);
+        expect(dataSource.findRecordByKey(1)).toEqual({ ...product(1), ProductNumber: 'AR-0001' });
+        expect(dataSource.findRecordByKey(2)).toEqual({ ...product(2), Name: 'changed' });
+        expect(logs(dataSource)).toEqual({ pending: [], all: [] });
+    });
+
+    it('drops the changes left after a value was set back when a failed save is rolled back', async () => {
+        await fakeRemote(http.post('/api/save', () => new HttpResponse('refused', { status: 500 })));
+        const dataSource = productsDataSource({ aggregateTransactions: true, updateUrl: '/api/save' });
+        dataSource.setCellValue(1, 'ProductNumber', 'AR-0001');
+        dataSource.updateRow(1, { Name: 'changed' });
+        dataSource.updateRow(1, { Name: 'Adjustable Race' });
+        await expect(changesSaved(dataSource)).rejects.toThrow('saveChanges failed');
+
+        dataSource.rollback(1);
+
+        expect(logs(dataSource)).toEqual({ pending: [], all: [] });
+        expect(dataSource.findRecordByKey(1)).toEqual(product(1));
     });
 
     it('does not aggregate the changes when autoCommit is true', () => {

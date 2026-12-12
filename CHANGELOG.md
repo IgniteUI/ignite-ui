@@ -261,6 +261,10 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igDataSource, igGrid: with `aggregateTransactions`, a cell or a row set back to its original value no longer makes
+  `saveChanges` post the wrong changes. The data source took the record's other changes, also those committed
+  before, out of the transactions it posts and kept the change that was taken back, so the server saved a value the
+  user had undone and missed the ones they made. ([#2361](https://github.com/IgniteUI/ignite-ui/issues/2361))
 
 ### Security
 
