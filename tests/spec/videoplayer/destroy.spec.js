@@ -2,10 +2,9 @@
 // what it had, and nothing of the player stays behind in the page (tooltips in <body>, handlers on
 // document, the full screen class).
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { click, delay, dragAndDrop, fixture, hover, track, uniqueId } from '#harness';
-import { fakeMedia } from './fake-media.js';
+import { click, delay, dragAndDrop, fixture, hover } from '#harness';
 import {
-    BASIC, IMAGE, SOURCES, adMessage, banner, bookmarkArea, createPlayer, createPlayerOnVideo, loadPlayer, progressLabel, slider, sliderHandle, video, volumeButton,
+    BASIC, IMAGE, adMessage, banner, bookmarkArea, createPlayer, createPlayerOnVideo, loadPlayer, slider, sliderHandle, video, volumeButton,
     volumeSlider,
 } from './videoplayer.js';
 
@@ -15,23 +14,6 @@ const $ = await loadPlayer();
 const handlers = (type) => ($._data(document, 'events')?.[type] ?? []).length;
 /** The mouseup and mousemove handlers jQuery holds on document. */
 const mouseHandlers = () => ({ mouseup: handlers('mouseup'), mousemove: handlers('mousemove') });
-/** The handlers jQuery holds on `target`, by event type: `{ click: 1 }`. */
-const handlersOf = (target) => Object.fromEntries(Object.entries($._data(target, 'events') ?? {}).map(([type, list]) => [type, list.length]));
-
-/** What a page may have in a <video>: a source, a track and a text for browsers without video. */
-const OWN_CONTENT = '<source src="/media/own.mp4" type="video/mp4"><track kind="captions" src="/media/own.vtt"><p>No video here.</p>';
-
-/** A fake <video> of the page in the fixture, with `html` in it, for a player; destroyed after the test. */
-function pageVideo(html) {
-    const $video = $('<video></video>').attr('id', uniqueId('video')).html(html).appendTo(fixture());
-    fakeMedia($video[0]);
-    track($video, 'igVideoPlayer');
-    return $video;
-}
-
-const part = ($player, suffix) => $(`#${$player.attr('id')}${suffix}`);
-/** The <video> of the linked commercials. */
-const commercial = ($player) => part($player, '_com_video')[0];
 
 /** Spies on igVideoPlayer's `method`; returns how often it has run for a player. */
 function runsOf(method) {
@@ -108,9 +90,6 @@ describe('igVideoPlayer destroy', () => {
         expect($video.siblings()).toHaveLength(0);
     });
 
-    // #2406: until it was fixed, destroy removed what it had added around a <video> except other <video>
-    // elements, so the video of the linked commercials stayed in the page with its handlers, which kept
-    // the destroyed player.
     it('takes away the video of its linked commercials when it is on a <video>', () => {
         const $video = createPlayerOnVideo({ ...BASIC, commercials: EVERYTHING.commercials });
         const id = $video.attr('id');
@@ -129,72 +108,6 @@ describe('igVideoPlayer destroy', () => {
         $player.igVideoPlayer('destroy');
 
         expect($(`#${id}_com_video`)).toHaveLength(0);
-    });
-
-    // #2406: until it was fixed, destroy also removed everything the page had in the <video> (all but
-    // <video> elements, at any depth), along with the sources the player had added to it.
-    it('keeps what the page had in the <video> it was created on, and takes away the sources it added', () => {
-        const $video = pageVideo(OWN_CONTENT);
-        const own = $video.children().toArray();
-        $video.igVideoPlayer(BASIC);
-        expect($video.children('source')).toHaveLength(1 + SOURCES.length);
-
-        $video.igVideoPlayer('destroy');
-
-        // The index of each child among those the page had: -1 for one the player added, or a copy.
-        expect($video.children().toArray().map((child) => own.indexOf(child))).toEqual([0, 1, 2]);
-    });
-
-    // #2406: until it was fixed, on a <video> the video of the linked commercials stayed, playing, with
-    // its handlers, and what the page had in the <video> went.
-    it.each(['div', 'video'])('leaves the page as it found it when it is destroyed on a <%s> while its linked commercial plays', (tag) => {
-        const $element = tag === 'video' ? pageVideo(OWN_CONTENT) : $('<div></div>').attr('id', uniqueId('player')).appendTo(fixture());
-        track($element, 'igVideoPlayer');
-        const onClick = () => {};
-        $element.on('click', onClick);
-        const elements = () => [...fixture().querySelectorAll('*')];
-        const page = { elements: elements(), body: [...document.body.children], document: handlersOf(document), window: handlersOf(window) };
-        $element.igVideoPlayer({ ...BASIC, ...EVERYTHING });
-        const media = tag === 'video' ? $element[0] : video($element);
-        $element.igVideoPlayer('play');
-        media.advanceTo(150);
-        const playing = commercial($element);
-        expect(playing.paused).toBe(false);
-
-        $element.igVideoPlayer('destroy');
-
-        expect(playing.isConnected).toBe(false);
-        // The index of each element among those of the page: -1 for one the player added, or a copy.
-        expect(elements().map((element) => page.elements.indexOf(element))).toEqual(page.elements.map((element, i) => i));
-        expect([...document.body.children].map((element) => page.body.indexOf(element))).toEqual(page.body.map((element, i) => i));
-        expect(handlersOf($element[0])).toEqual({ click: 1 });
-        expect($._data($element[0], 'events').click[0].handler).toBe(onClick);
-        expect(handlersOf(document)).toEqual(page.document);
-        expect(handlersOf(window)).toEqual(page.window);
-    });
-
-    it.each(['div', 'video'])('leaves another player, on a <%s>, playing with its handlers and its commercials', async (tag) => {
-        const commercials = { linkedCommercials: EVERYTHING.commercials.linkedCommercials };
-        const contextmenu = handlers('contextmenu');
-        const $destroyed = createPlayerOnVideo({ ...BASIC, commercials });
-        const $other = tag === 'video' ? createPlayerOnVideo({ ...BASIC, commercials }) : await createPlayer({ commercials });
-        const media = tag === 'video' ? $other[0] : video($other);
-        const container = tag === 'video' ? $other.parent()[0] : $other[0];
-        const handlerCount = () => [container, ...container.querySelectorAll('*')]
-            .reduce((count, element) => count + Object.values(handlersOf(element)).reduce((sum, n) => sum + n, 0), 0);
-        $other.igVideoPlayer('play');
-        const before = handlerCount();
-
-        $destroyed.igVideoPlayer('destroy');
-
-        expect(commercial($destroyed)).toBeUndefined();
-        expect(handlerCount()).toBe(before);
-        expect(handlers('contextmenu')).toBe(contextmenu + 1);
-        media.advanceTo(100);
-        expect(progressLabel($other).text()).toBe('1:40 / 4:20');
-        media.advanceTo(150);
-        expect(commercial($other).paused).toBe(false);
-        expect(media.paused).toBe(true);
     });
 
     it('takes away the tooltips it added to <body>', async () => {

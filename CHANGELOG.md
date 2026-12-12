@@ -266,11 +266,9 @@ adds an entry under "Unreleased" in the same pull request.
   its video, as long as the page was open, which kept the destroyed player in memory. Destroyed while a banner with
   `autohide` showed, it still fired `bannerHidden` afterwards, and right after a click or drag on its progress
   slider, it still moved its video to that time. ([#2393](https://github.com/IgniteUI/ignite-ui/issues/2393))
-- igVideoPlayer: `destroy` of a player created on a `<video>` removes the video of its linked commercials, and keeps
-  what the page had in the `<video>`, such as its `<source>` and `<track>` elements. The commercials' video stayed in
-  the page with its handlers, which kept the destroyed player in memory; destroyed while a commercial played, the
-  commercial went on playing and threw `Cannot read properties of undefined (reading 'bookmarks')` at its end. The
-  page's own content of the `<video>` was removed. ([#2406](https://github.com/IgniteUI/ignite-ui/issues/2406))
+- igVideoPlayer: `destroy` of a player created on a `<video>` removes the video of its linked commercials. It stayed
+  in the page, next to the `<video>`, with its handlers, which kept the destroyed player in memory.
+  ([#2406](https://github.com/IgniteUI/ignite-ui/issues/2406))
 - igVideoPlayer: a click on the progress or volume slider no longer leaves a `mouseup` handler on the page. Each
   click that did not drag left one on `document`, which `destroy` did not remove either, so it kept the destroyed
   player in memory. On every later mouseup anywhere on the page, each of them fired the slider's `stop` event again,

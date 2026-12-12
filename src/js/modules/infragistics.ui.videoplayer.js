@@ -2500,9 +2500,6 @@
 			this._oldSrc = this._getVideoProperty(video, "src");
 			this._oldMuted = video[ 0 ].muted;
 			this._oldVolume = video[ 0 ].volume;
-
-			// #2406: what the page has in the video stays there on destroy
-			this._oldChildren = video.children();
 			this._removeVideoProperty(video, "autoplay");
 			this._removeVideoProperty(video, "preload");
 			this._removeVideoProperty(video, "loop");
@@ -5439,10 +5436,9 @@
 				this.element.off(this._videoEvents);
 				this.element.removeClass(css.videoClass);
 				this._restoreExistingVideoProperties(this.element);
+				$(":not(video)", this.container).remove();
 
-				// #2406: remove only what the player added: in the video, its sources (and in a browser
-				// without video, its message); around it, everything, the video of the linked commercials too
-				this.element.children().not(this._oldChildren).remove();
+				// #2406: the line above keeps every <video>, the one of the linked commercials too
 				this.container.children().not(this.element).remove();
 				this.element.unwrap();
 			} else {
