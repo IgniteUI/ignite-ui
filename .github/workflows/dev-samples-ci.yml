@@ -1,7 +1,7 @@
 # Builds the dev samples host (samples/host), with the ASP.NET Core wrapper it builds from source, and runs its tests
 # on Ubuntu, a case-sensitive file system like the ones the host must cope with. The tests serve every sample page's
-# references from packages/igniteui and run every sample in headless Chromium, so they need its npm packages, the
-# private ones included.
+# references from src and node_modules and run every sample in headless Chromium, so they need the root's npm
+# packages, the private ones included.
 name: dev samples CI
 
 on:
@@ -9,18 +9,18 @@ on:
     paths:
       - 'samples/**'
       - 'packages/mvc/**'
-      - 'packages/igniteui/Source/**'
-      - 'packages/igniteui/build/bundles.mjs'
-      - 'packages/igniteui/package-lock.json'
+      - 'src/**'
+      - 'build/bundles.mjs'
+      - 'package-lock.json'
       - '.github/workflows/dev-samples-ci.yml'
   push:
     branches: [master]
     paths:
       - 'samples/**'
       - 'packages/mvc/**'
-      - 'packages/igniteui/Source/**'
-      - 'packages/igniteui/build/bundles.mjs'
-      - 'packages/igniteui/package-lock.json'
+      - 'src/**'
+      - 'build/bundles.mjs'
+      - 'package-lock.json'
       - '.github/workflows/dev-samples-ci.yml'
 
 permissions:
@@ -46,12 +46,12 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.x'
-      # Node.js also runs at test time: the host reads the bundle lists from packages/igniteui/build/bundles.mjs.
+      # Node.js also runs at test time: the host reads the bundle lists from build/bundles.mjs.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '26.x'
           cache: npm
-          cache-dependency-path: packages/igniteui/package-lock.json
+          cache-dependency-path: package-lock.json
       # The committed .npmrc only maps the @infragistics scope to the feed. The token goes into a
       # temporary npm configuration outside the workspace.
       - name: Authenticate to the private npm feed
@@ -60,9 +60,9 @@ jobs:
           npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
         env:
           NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
-      # The open-source controls, the xplatform package and the jQuery lines the host serves.
+      # The xplatform package and the jQuery lines the host serves.
       - name: npm ci
-        working-directory: packages/igniteui
+        working-directory: .
         run: npm ci
       - run: dotnet restore DevSamples.slnx
       - run: dotnet build DevSamples.slnx --no-restore

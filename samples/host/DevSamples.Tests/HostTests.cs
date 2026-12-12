@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace IgniteUI.DevSamples.Tests;
 
-/// <summary>The running host, against this repository's samples and packages/igniteui.</summary>
+/// <summary>The running host, against this repository's samples and sources.</summary>
 [TestClass]
 public sealed class HostTests
 {
@@ -85,13 +85,16 @@ public sealed class HostTests
     [TestMethod]
     public async Task ProductFilesComeFromTheSourcesInTheBuildsOrder()
     {
-        // Licensed: only Source/ClientUI has the grid's features.
-        await AssertServedFrom("/ig/js/modules/infragistics.ui.grid.paging.js", Path.Combine(sources.ProductRoot, "Source", "ClientUI", "js", "modules", "infragistics.ui.grid.paging.js"));
-        // The open source wins over the xplatform package, which has its own copy.
-        string oss = sources.Layers.Single(l => l.Name == "open source").Path;
-        await AssertServedFrom("/ig/js/modules/infragistics.util.js", Path.Combine(oss, "js", "modules", "infragistics.util.js"));
+        // Only src has the grid's features.
+        string src = sources.Layers.Single(l => l.Name == "src").Path;
+        await AssertServedFrom("/ig/js/modules/infragistics.ui.grid.paging.js", Path.Combine(src, "js", "modules", "infragistics.ui.grid.paging.js"));
+        // src wins over the xplatform package, which has its own copy.
+        await AssertServedFrom("/ig/js/modules/infragistics.util.js", Path.Combine(src, "js", "modules", "infragistics.util.js"));
+        // Only the xplatform package has the data visualization modules.
+        string xplatform = sources.Layers.Single(l => l.Name == "xplatform").Path;
+        await AssertServedFrom("/ig/js/modules/infragistics.dv_core.js", Path.Combine(xplatform, "Debug", "js", "modules", "infragistics.dv_core.js"));
         // Case does not matter: the loader asks for infragistics.datasource.js.
-        await AssertServedFrom("/ig/js/modules/INFRAGISTICS.DATASOURCE.JS", Path.Combine(oss, "js", "modules", "infragistics.datasource.js"));
+        await AssertServedFrom("/ig/js/modules/INFRAGISTICS.DATASOURCE.JS", Path.Combine(src, "js", "modules", "infragistics.datasource.js"));
         using var response = await client.GetAsync("/ig/js/modules/infragistics.ui.grid.paging.js");
         Assert.AreEqual("no-cache", response.Headers.CacheControl?.ToString());
     }
@@ -121,8 +124,8 @@ public sealed class HostTests
     [TestMethod]
     public async Task TheLoaderIsTheSourceUnlessJapaneseIsPicked()
     {
-        string oss = sources.Layers.Single(l => l.Name == "open source").Path;
-        await AssertServedFrom("/ig/js/infragistics.loader.js", Path.Combine(oss, "js", "infragistics.loader.js"));
+        string src = sources.Layers.Single(l => l.Name == "src").Path;
+        await AssertServedFrom("/ig/js/infragistics.loader.js", Path.Combine(src, "js", "infragistics.loader.js"));
         string ja = await client.GetStringAsync("/ig/js/infragistics.loader.js?locale=ja");
         StringAssert.Contains(ja, "locale = options.locale || \"ja\",");
         StringAssert.Contains(ja, "regional = options.regional || \"ja\",");
@@ -188,9 +191,9 @@ public sealed class HostTests
     [TestMethod]
     public async Task APageThatLinksAnotherThemeKeepsIt()
     {
-        string oss = sources.Layers.Single(l => l.Name == "open source").Path;
+        string src = sources.Layers.Single(l => l.Name == "src").Path;
         await AssertServedFrom("/ig/css/themes/bootstrap3/yeti/infragistics.theme.css?theme=metro",
-            Path.Combine(oss, "css", "themes", "bootstrap3", "yeti", "infragistics.theme.css"));
+            Path.Combine(src, "css", "themes", "bootstrap3", "yeti", "infragistics.theme.css"));
     }
 
     [TestMethod]

@@ -151,7 +151,7 @@ public static partial class ProductFiles
         string[] urls = files.Select(file => root + file).ToArray();
         string name = path[4..];
         return $$"""
-            // {{name}}: the {{urls.Length}} files the build combines into it (packages/igniteui/build/bundles.mjs), served
+            // {{name}}: the {{urls.Length}} files the build combines into it (build/bundles.mjs), served
             // from the sources by the dev samples host, each as its own script so it can be debugged and edited.
             (function () {
                 var files = {{JsonSerializer.Serialize(urls)}};

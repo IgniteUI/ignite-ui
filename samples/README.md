@@ -6,7 +6,8 @@ its sources: edit a module, refresh the page, and the sample runs your change.
 
 ## Running the host
 
-Once, in `packages/igniteui` (it needs your account on the private feed, see the package's README):
+Once, at the root of the repository (it needs your account on the private feed, see
+[`docs/development.md`](../docs/development.md)):
 
 ```bash
 npm ci
@@ -96,8 +97,8 @@ control's pages.
 | URL | From |
 |---|---|
 | `/samples/…` | this folder, as it is on disk (only files with a web content type) |
-| `/ig/js/…`, `/ig/css/…` | the product, from its three sources laid over each other as `packages/igniteui/build/build.mjs` does: the open-source controls (`packages/igniteui/node_modules/ignite-ui/src`), over the licensed modules (`packages/igniteui/Source/ClientUI`), over the xplatform package's unminified modules |
-| `/lib/jquery/jquery.js`, `/lib/jquery-ui/…` | the jQuery line picked in the navigation (3, 4 or 1.9, the lines the tests run against), from `packages/igniteui/node_modules` |
+| `/ig/js/…`, `/ig/css/…` | the product, from its two sources laid over each other as `build/build.mjs` does: the controls in `src`, open-source and commercial, over the xplatform package's unminified modules |
+| `/lib/jquery/jquery.js`, `/lib/jquery-ui/…` | the jQuery line picked in the navigation (3, 4 or 1.9, the lines the tests run against), from the repository's `node_modules` |
 | `/lib/jsrender/jsrender.js` | jsRender, from the same place |
 | `/api/world/…` | the remote data above |
 | `/aspnetcore/…` | the ASP.NET Core wrapper samples, built against the wrapper in `packages/mvc` |
@@ -105,7 +106,7 @@ control's pages.
 The files only the build makes are generated so that each module still loads, and can be debugged, as its own file:
 
 - `infragistics.core.js`, `infragistics.lob.js`, `infragistics.dv.js` and the other combined files write a script tag
-  for each module they combine, in the build's order. The lists come from `packages/igniteui/build/bundles.mjs`. This
+  for each module they combine, in the build's order. The lists come from `build/bundles.mjs`. This
   needs the combined file to be loaded by a `<script src>` in the page's markup, as pages normally do.
 - `i18n/infragistics-<locale>.js` does the same for the locale files.
 - `css/structure/infragistics.css` imports the module style sheets.
@@ -120,16 +121,16 @@ the picked theme's style sheet, so that the theme's images resolve against its o
 line are kept in cookies. `?jquery=4`, `?locale=ja` or `?theme=metro` (`?theme=bootstrap3/yeti`, a folder of
 `css/themes`) on any URL sets them too, so a link to a sample can carry them.
 
-### Working on an open-source control
+### Serving another clone
 
-The open-source controls come from the `ignite-ui` commit `packages/igniteui` pins. To serve your clone of
-[IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui) instead, point the host at its `src` folder:
+The host takes the sources from the repository it is in (`DevSamples:Product` in `appsettings.json`, the root of
+the repository). To serve the sources of another clone, point it at that clone's root:
 
 ```bash
-dotnet run -- --DevSamples:OpenSource=C:/src/ignite-ui/src
+dotnet run -- --DevSamples:Product=C:/src/ignite-ui
 ```
 
-or set it in the environment (`DevSamples__OpenSource`) or in an `appsettings.Development.json` next to
+or set it in the environment (`DevSamples__Product`) or in an `appsettings.Development.json` next to
 `appsettings.json`, which `dotnet watch` reads too. The home page shows the folders in use.
 
 ## Tests
