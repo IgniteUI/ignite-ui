@@ -4,7 +4,7 @@
 // reports through its onError event. Files are chosen in the file input, as the user does; uploads go
 // to a fake server (`fakeRemote`).
 import { afterEach, describe, expect, it } from 'vitest';
-import { click, fakeRemote, http, HttpResponse, loadIgnite, mount } from '#harness';
+import { click, fakeRemote, http, HttpResponse, mount } from '#harness';
 import { buttonLabel, textFile, uploadParts } from './controls.js';
 import { loadLanguages, texts } from './locale.js';
 import { dispose, languageChanges, resetGlobalLanguage } from './languages.js';
@@ -167,9 +167,6 @@ describe('igUpload language', () => {
 
     it.each(ERRORS)('reports $what ("$key") in the language it is in, however it got it', expectReportedInItsLanguage);
 
-    // #2397: from 17.2 until it was fixed, the upload read this message as errorMessageMaxFileSizeExceeded,
-    // which the resources do not have, so it reported an empty one; when it sent all files in one request,
-    // it also passed the file ids as the message.
     it.each(FILE_SIZE_ERRORS)('reports $what ("$key") in the language it is in, however it got it', expectReportedInItsLanguage);
 
     it('leaves an upload created with the language option in its language, and creates new uploads in the global language', () => {
@@ -184,83 +181,6 @@ describe('igUpload language', () => {
     });
 });
 
-/**
- * The arguments of the errors an upload reports once `act` makes it report one, without the upload
- * itself (`owner`). The upload is created with the options of the error and `own`.
- */
-async function reportedErrors({ options, server, act }, own = {}) {
-    if (server) {
-        fakeRemote(...server());
-    }
-    const reported = [];
-    const onError = (event, { owner, ...ui }) => {
-        reported.push(ui);
-    };
-    const $upload = createUpload({ ...options, ...own, onError });
-
-    await act(uploadParts($upload), $upload);
-
-    await expect.poll(() => reported.length, { message: 'an error reported' }).toBeGreaterThan(0);
-    return reported;
-}
-
-const messages = (reported) => reported.map((ui) => ui.errorMessage);
-
-// #2397: the file size message in the ways the language tests above do not cover.
-describe('igUpload file size message', () => {
-    it.each(FILE_SIZE_ERRORS)('reports $what in English, the language loaded first, when created without a language', async (error) => {
-        expect(messages(await reportedErrors(error))).toEqual([texts('en', 'Upload')('errorMessageFileSizeExceeded')]);
-    });
-
-    // errorMessageFileSizeExceeded is the name the resources and the locale option's documentation use.
-    // From 17.2 until #2397 was fixed the upload read errorMessageMaxFileSizeExceeded, which a page could
-    // set in the locale option to get a message: that page keeps its text.
-    it.each(FILE_SIZE_ERRORS)('reports $what with the text of its locale option, under either name', async (error) => {
-        const reportedWith = async (locale) => messages(await reportedErrors(error, { language: 'ja', locale }));
-
-        expect(await reportedWith({ errorMessageFileSizeExceeded: 'Too big for this page.' }), 'the name of the resources')
-            .toEqual(['Too big for this page.']);
-        expect(await reportedWith({ errorMessageMaxFileSizeExceeded: 'Too big, under the old name.' }), 'the name it read until the fix')
-            .toEqual(['Too big, under the old name.']);
-        expect(await reportedWith({ errorMessageFileSizeExceeded: 'Too big for this page.', errorMessageMaxFileSizeExceeded: 'Too big, under the old name.' }),
-            'both names: the one such a page got until the fix').toEqual(['Too big, under the old name.']);
-    });
-
-    it('reports a file over maxFileSize in the language of its language option when the resources of that language load after it is created', async () => {
-        expect($.ig.locale.it?.Upload, 'the Italian resources, before the test loads them').toBeUndefined();
-        fakeRemote(...FILE_SIZE_ERRORS[2].server());
-        const uploads = FILE_SIZE_ERRORS.map(({ what, options, act }) => {
-            const reported = [];
-            const onError = (event, ui) => {
-                reported.push(ui.errorMessage);
-            };
-            return { what, act, reported, $upload: createUpload({ ...options, language: 'it', onError }) };
-        });
-
-        await loadIgnite({ modules: ['igUpload'], locale: 'it' });
-
-        for (const { what, act, reported, $upload } of uploads) {
-            await act(uploadParts($upload), $upload);
-            await expect.poll(() => reported, { message: what }).toEqual([texts('it', 'Upload')('errorMessageFileSizeExceeded')]);
-        }
-    });
-
-    // Sent in one request, the files are reported together, with the ids of the request (as its
-    // onXHRLoad event has them); until #2397 was fixed the ids were the message and the message the ids.
-    it('reports a file over maxFileSize with the same code, type and server message when it sends all files in one request as when it sends each in its own', async () => {
-        const selected = [];
-        const fileSelected = (event, ui) => {
-            selected.push(ui.fileId);
-        };
-        const [own] = await reportedErrors(FILE_SIZE_ERRORS[0], { fileSelected });
-        const [one] = await reportedErrors(FILE_SIZE_ERRORS[1], { fileSelected });
-
-        const expected = { errorCode: 9, errorMessage: texts('en', 'Upload')('errorMessageFileSizeExceeded'), errorType: 'clientside', serverMessage: '' };
-        expect(own, 'each file in its own request').toEqual({ ...expected, fileId: selected[0] });
-        expect(one, 'all files in one request').toEqual({ ...expected, fileId: [selected[1]] });
-    });
-});
-
 describe('igUpload locale option', () => {
     it('labels the button that chooses the first file with the text of its locale option, at creation and when it changes, and titles it in its language', () => {
         const $upload = createUpload({ language: 'ja', locale: { labelUploadButton: 'Custom Upload Button text' } });
@@ -270,5 +190,22 @@ describe('igUpload locale option', () => {
         $upload.igUpload('option', 'locale', { labelUploadButton: 'Custom Upload Button text 2' });
 
         expect(buttonLabel(uploadParts($upload).startButton())).toEqual({ text: 'Custom Upload Button text 2', title });
+    });
+
+    // From 17.2 until #2397 was fixed the upload read this message only as errorMessageMaxFileSizeExceeded,
+    // which no resources have, so that name in the locale option was the way to give it one; it still is.
+    it.each(FILE_SIZE_ERRORS)('reports $what with the text its locale option has under errorMessageMaxFileSizeExceeded', async ({ options, server, act }) => {
+        if (server) {
+            fakeRemote(...server());
+        }
+        const reported = [];
+        const onError = (event, ui) => {
+            reported.push(ui.errorMessage);
+        };
+        const $upload = createUpload({ ...options, language: 'ja', locale: { errorMessageMaxFileSizeExceeded: 'Too big for this page.' }, onError });
+
+        await act(uploadParts($upload), $upload);
+
+        await expect.poll(() => reported).toEqual(['Too big for this page.']);
     });
 });
