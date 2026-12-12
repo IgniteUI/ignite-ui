@@ -43,6 +43,10 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igScroll: `destroy` removes igScroll's event handlers from the scrolled content, also with `modifyDOM` (the
+  default), and from the elements given as `scrollbarH` and `scrollbarV`. They used to stay, so the destroyed
+  igScroll stayed in memory, and the keyboard, the mouse wheel and those elements still scrolled its content.
+  ([#2493](https://github.com/IgniteUI/ignite-ui/issues/2493))
 - igDataSource: `$.ig.RESTDataSource`, which igGrid uses when it has `restSettings`, takes a new record as saved
   when the server answers its POST with 200 OK or 204 No Content, as it already did with 201 Created. The record
   stayed in the transaction log, so the next `saveChanges` sent it again and the server created it twice.
