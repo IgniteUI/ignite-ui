@@ -1,11 +1,10 @@
 # Ignite UI for jQuery  
-[![Node.js CI](https://github.com/IgniteUI/ignite-ui/actions/workflows/node.js.yml/badge.svg)](https://github.com/IgniteUI/ignite-ui/actions/workflows/node.js.yml)
+[![igniteui CI](https://github.com/IgniteUI/ignite-ui/actions/workflows/igniteui-ci.yml/badge.svg?branch=master)](https://github.com/IgniteUI/ignite-ui/actions/workflows/igniteui-ci.yml)
 [![Coverage Status](https://coveralls.io/repos/github/IgniteUI/ignite-ui/badge.svg?branch=master)](https://coveralls.io/github/IgniteUI/ignite-ui?branch=master)
-[![CodeQL](https://github.com/IgniteUI/ignite-ui/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/IgniteUI/ignite-ui/actions/workflows/codeql-analysis.yml)
+[![CodeQL](https://github.com/IgniteUI/ignite-ui/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/IgniteUI/ignite-ui/actions/workflows/github-code-scanning/codeql)
 [![Discord](https://img.shields.io/discord/836634487483269200?logo=discord&logoColor=ffffff)](https://discord.gg/39MjrTRqds)
 
 [![npm version](https://badge.fury.io/js/ignite-ui.svg)](https://badge.fury.io/js/ignite-ui)
-[![Bower version](https://badge.fury.io/bo/ignite-ui.svg)](https://badge.fury.io/bo/ignite-ui)
 
 
 Ignite UI for jQuery™ helps you build powerful, high-performance web-based applications. Inside Ignite UI for jQuery you'll find user experience controls and components for creating engaging line-of-business web applications which target the browsers for both mobile & desktop environments.
