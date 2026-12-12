@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { press } from '#harness';
 import { createEditor, loadEditors } from '../editors.js';
-import { activeItems, selectedItems } from './text-editor.js';
+import { activeItems, highlightedItems, selectedItems } from './text-editor.js';
 
 await loadEditors();
 const listItems = ['item1', 'item2', 'item3'];
@@ -86,12 +86,14 @@ describe('igTextEditor selected list item', () => {
         expect(activeItems(editor)).toEqual(['item2']);
         await press('{ArrowDown}');
         expect(activeItems(editor)).toEqual(['item3']);
+        await expect.poll(() => highlightedItems(editor)).toEqual(['item3']);
 
         await editor.clear();
         expect(editor.focused()).toBe(true);
         expect(editor.text()).toBe('');
         expect(selectedItems(editor)).toEqual([]);
         expect(activeItems(editor)).toEqual([]);
+        await expect.poll(() => highlightedItems(editor)).toEqual([]);
 
         await editor.blur();
         expect(editor.value()).toBe('');
@@ -150,6 +152,18 @@ describe('igTextEditor isLimitedToListValues', () => {
         editor.value('newVal1');
         expect(editor.value()).toBe('');
         expect(editor.message()).toBe('Pick a value from the drop-down list');
+    });
+
+    it('takes a value in the list\'s case once it is turned on at runtime', () => {
+        const editor = createEditor('igTextEditor', { listItems });
+        editor.value('ITEM1');
+        expect(editor.value()).toBe('ITEM1');
+
+        editor.option('isLimitedToListValues', true);
+        editor.value('ITEM1');
+
+        expect(editor.value()).toBe('item1');
+        expect(editor.text()).toBe('item1');
     });
 
     it('takes any value once it is turned off, up to a maxLength set later', () => {

@@ -89,6 +89,15 @@ describe('igNumericEditor scientificFormat', () => {
         expect(editor.text()).toBe(`1${e}+0`);
     });
 
+    it.each(['e', 'E+'])('with %s, spins up from 0 to 1 without the focus', (scientificFormat) => {
+        const editor = createEditor('igNumericEditor', { scientificFormat, buttonType: 'spin', value: 0 }, { tag: 'div' });
+
+        editor.call('spinUp');
+
+        expect(editor.value()).toBe(1);
+        expect(editor.text()).toBe(`1${scientificFormat[0]}+0`);
+    });
+
     it('spins by a spinDelta set in E-notation', async () => {
         const editor = createEditor('igNumericEditor', { scientificFormat: 'E', buttonType: 'spin' }, { tag: 'div' });
         editor.option('spinDelta', 1E1);

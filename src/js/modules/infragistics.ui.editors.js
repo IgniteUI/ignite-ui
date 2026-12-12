@@ -6355,7 +6355,9 @@
 		},
 		_valueFromText: function (text) { //igPercentEditor
 			var val = this._parseNumericValueByMode(text, this._numericType, this.options.dataMode);
-			return this._divideWithPrecision(val, this.options.displayFactor);
+
+			// #2465: the value null (allowNullValue) is no number to divide; it stays null, as in igNumericEditor
+			return val === null ? val : this._divideWithPrecision(val, this.options.displayFactor);
 		},
 
 		// igPercentEditor public methods
@@ -10743,7 +10745,7 @@
 			$(".selector").%%WidgetName%%("getSelectedDate");
 			```
 				returnType="date" */
-			return new Date(this._dateObjectValue.getTime());
+			return this._dateObjectValue ? new Date(this._dateObjectValue.getTime()) : null;
 		},
 		selectDate: function (date) {
 			/* Sets selected date. This method can be used when dataMode is set as either displayModeText or editModeText.

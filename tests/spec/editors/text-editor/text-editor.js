@@ -27,6 +27,15 @@ export function activeItems(editor) {
     return texts(editor.listItems().filter('[data-active="true"]'));
 }
 
+/**
+ * The text of the item the arrow keys made active and show so (`ui-igedit-listitemactive`), `[]` for
+ * none. The editor adds and removes that class with jQuery UI's class animation, which jQuery 3 and 4
+ * finish a frame later even with no duration: check it with `expect.poll`.
+ */
+export function highlightedItems(editor) {
+    return texts(editor.listItems().filter('.ui-igedit-listitemactive'));
+}
+
 const node = (target) => (target?.jquery ? target[0] : target);
 
 /**
