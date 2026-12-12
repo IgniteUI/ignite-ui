@@ -43,6 +43,9 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDateEditor, igDatePicker, igTimePicker: `getSelectedDate` returns `null` when the editor is empty. It threw
+  `TypeError: Cannot read properties of null (reading 'getTime')`, for example when a form read the date of an
+  optional field the user had left empty or cleared. ([#2418](https://github.com/IgniteUI/ignite-ui/issues/2418))
 - igDataSource: `$.ig.RESTDataSource`, which igGrid uses when it has `restSettings`, takes a new record as saved
   when the server answers its POST with 200 OK or 204 No Content, as it already did with 201 Created. The record
   stayed in the transaction log, so the next `saveChanges` sent it again and the server created it twice.

@@ -10745,7 +10745,7 @@
 			$(".selector").%%WidgetName%%("getSelectedDate");
 			```
 				returnType="date" */
-			return new Date(this._dateObjectValue.getTime());
+			return this._dateObjectValue ? new Date(this._dateObjectValue.getTime()) : null;
 		},
 		selectDate: function (date) {
 			/* Sets selected date. This method can be used when dataMode is set as either displayModeText or editModeText.
