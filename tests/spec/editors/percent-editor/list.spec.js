@@ -71,6 +71,7 @@ describe('igPercentEditor drop-down list', () => {
 
         await retype(editor, '8');
         expect(selectedItems(editor)).toEqual([]);
+        await expect.poll(() => highlightedItems(editor)).toEqual([]);
         await press('{Enter}');
         await expect.poll(editor.dropDownHidden).toBe(true);
         expect(editor.value()).toBe(0.08);
