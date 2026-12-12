@@ -105,13 +105,15 @@ describe('igCombo Knockout binding: data source', () => {
         expect(comboParts($combo).value()).toBe('1');
     });
 
+    // As on the old page: the combo without virtualization also binds selectedItems.
     it.each([
-        { virtualization: false },
-        { virtualization: true },
-    ])('empties the list when the observable array is emptied and shows a record pushed then (virtualization: $virtualization)', ({ virtualization }) => {
-        const model = { data: mixedRecords(), virtualization };
+        { virtualization: false, selectedItems: true },
+        { virtualization: true, selectedItems: false },
+    ])('empties the list when the observable array is emptied and shows a record pushed then (virtualization: $virtualization, selectedItems: $selectedItems)', ({ virtualization, selectedItems }) => {
+        const model = { data: mixedRecords(), virtualization, selectedItems: ko.observableArray() };
+        const selection = selectedItems ? ', selectedItems: selectedItems' : '';
         const { combo: $combo } = bindView(model, `<input data-ref="combo" type="text"
-            data-bind="igCombo: { dataSource: data, textKey: 'name', valueKey: 'value', virtualization: virtualization }">`);
+            data-bind="igCombo: { dataSource: data, textKey: 'name', valueKey: 'value', virtualization: virtualization${selection} }">`);
 
         model.data.removeAll();
 
