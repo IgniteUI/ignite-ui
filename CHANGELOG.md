@@ -52,6 +52,16 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igCombo Knockout binding: a combo that is destroyed, or removed by Knockout (an `if` that turns false, a
+  `foreach` item that is removed), no longer stays in memory through the view model. Its drop-down and items kept
+  their bindings to the data source and to the records, and a destroyed combo kept them all, together with the
+  binding's `selectionChanged` handler, and changing `selectedItems` afterwards threw
+  `cannot call methods on igCombo prior to initialization`.
+  ([#2461](https://github.com/IgniteUI/ignite-ui/issues/2461))
+- igCombo Knockout binding: a change of the data source no longer leaves the list items it replaced bound to
+  the records that are observables. Each change added one more subscription to every such record, which kept
+  the combo in memory until the record changed, also after the combo was removed.
+  ([#2490](https://github.com/IgniteUI/ignite-ui/issues/2490))
 - igDateEditor, igDatePicker, igTimePicker: `getSelectedDate` returns `null` when the editor is empty. It threw
   `TypeError: Cannot read properties of null (reading 'getTime')`, for example when a form read the date of an
   optional field the user had left empty or cleared. ([#2418](https://github.com/IgniteUI/ignite-ui/issues/2418))
