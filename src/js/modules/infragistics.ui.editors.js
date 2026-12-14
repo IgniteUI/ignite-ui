@@ -555,6 +555,7 @@
 			var element = this.element,
 				name = element.attr("name"),
 				value = element.attr("value"),
+
 				// Check for the attributes themselves: jQuery 4 returns their values, which can be ""
 				disabled = element.is("[disabled]"),
 				readOnly = element.is("[readonly]");

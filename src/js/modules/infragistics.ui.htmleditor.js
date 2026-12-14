@@ -1649,6 +1649,7 @@
             for (i = 0; i < this._allToolbars.length; i++) {
                 curSettings = this._allToolbars[ i ];
                 curName = curSettings.name;
+
                 // jQuery 4 removed $.camelCase. Where it exists it names the option, so that the option
                 // of a custom toolbar keeps its name on every jQuery line: jQuery 1.x also camel-cases an
                 // upper-case letter or a digit after a dash. Without it, the same as jQuery 3's.

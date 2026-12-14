@@ -2484,8 +2484,9 @@
 					$.ig.util.getType(fileSize) === "number" &&
 					o.maxFileSize > -1 &&
 					fileSize > o.maxFileSize) {
-					self._setError( fileId,
-									this._getLocaleValue("errorMessageMaxFileSizeExceeded"),
+					/* #2397: the message first, as _setError takes it */
+					self._setError( this._getFileSizeExceededMessage(),
+									fileId,
 									self._const.clientSideErrorCode.maxFileSizeExcceeded,
 									"clientside" );
 					return false;
@@ -3053,7 +3054,7 @@
 				o.maxFileSize > -1 &&
 				fileSize > o.maxFileSize) {
 				self._removeUploadSetError(formNumber,
-											this._getLocaleValue("errorMessageMaxFileSizeExceeded"),
+											this._getFileSizeExceededMessage(),
 											self._const.clientSideErrorCode.maxFileSizeExcceeded,
 											"clientside");
 				return false;
@@ -4327,6 +4328,13 @@
 			}
 			return icon;
 		},
+		_getFileSizeExceededMessage: function () {
+			/* #2397: the resources call this text errorMessageFileSizeExceeded. From 17.2 until this fix the
+			upload read errorMessageMaxFileSizeExceeded, which no resources have, so a page may have set that
+			one in the locale option: it is still read first */
+			return this._getLocaleValue("errorMessageMaxFileSizeExceeded") ||
+				this._getLocaleValue("errorMessageFileSizeExceeded");
+		},
 		_setError: function (message, fileId, errorCode, errorType, serverMessage) {
 			/* error handling
 			/* error message, errorCode - type int, errorType - serverside|clientside */
@@ -4344,7 +4352,7 @@
 					message = this._getLocaleValue("errorMessageValidatingFileExtension");
 					break;
 				case errC.FileSizeExceeded:
-					message = this._getLocaleValue("errorMessageMaxFileSizeExceeded");
+					message = this._getFileSizeExceededMessage();
 					break;
 				}
 			}
