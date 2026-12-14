@@ -52,6 +52,16 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igCombo Knockout binding: a combo that is destroyed, or removed by Knockout (an `if` that turns false, a
+  `foreach` item that is removed), no longer stays in memory through the view model. Its drop-down and items kept
+  their bindings to the data source and to the records, and a destroyed combo kept them all, together with the
+  binding's `selectionChanged` handler, and changing `selectedItems` afterwards threw
+  `cannot call methods on igCombo prior to initialization`.
+  ([#2461](https://github.com/IgniteUI/ignite-ui/issues/2461))
+- igCombo Knockout binding: a change of the data source no longer leaves the list items it replaced bound to
+  the records that are observables. Each change added one more subscription to every such record, which kept
+  the combo in memory until the record changed, also after the combo was removed.
+  ([#2490](https://github.com/IgniteUI/ignite-ui/issues/2490))
 - igDateEditor, igDatePicker, igTimePicker: `getSelectedDate` returns `null` when the editor is empty. It threw
   `TypeError: Cannot read properties of null (reading 'getTime')`, for example when a form read the date of an
   optional field the user had left empty or cleared. ([#2418](https://github.com/IgniteUI/ignite-ui/issues/2418))
@@ -282,6 +292,11 @@ adds an entry under "Unreleased" in the same pull request.
   "Error setting option." again, in the tile manager's language. Since 17.2 the error had an empty message, unless
   the `locale` option gave it one, which it still does.
   ([#2398](https://github.com/IgniteUI/ignite-ui/issues/2398))
+- igZoombar: with `zoomAction: "deferred"`, dropping the zoom window or one of its handles zooms the chart to that
+  window, with `zoomChanging` and `zoomChanged`. The window used to go back to where the drag started, the chart was
+  not zoomed, and the zoombar then ignored the next zoom of the chart. A click anywhere on the page also no longer
+  throws `Cannot read properties of undefined (reading 'left')` before the first drag, or puts the window and the
+  chart back where the last drag started. ([#2379](https://github.com/IgniteUI/ignite-ui/issues/2379))
 - igZoombar: with jQuery UI 1.14 the left and right scroll buttons of the zoombar's scrollbar show their arrows
   again. jQuery UI 1.14 ignores the `icons` and `text` options the zoombar gave the buttons, so they were empty.
   ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))
@@ -305,6 +320,11 @@ adds an entry under "Unreleased" in the same pull request.
   the text `&nbsp;`. ([#2446](https://github.com/IgniteUI/ignite-ui/issues/2446))
 - igCombo: the placeholder comes back when an item whose text is empty is deselected. Since 17.2 the empty field
   showed no placeholder from then on. ([#2447](https://github.com/IgniteUI/ignite-ui/issues/2447))
+- igDataSource, igGrid: `commit(rowId)` commits every pending change of the record. It skipped every second one, so
+  of two pending changes the second stayed pending. The `autoCommit` argument of `setCellValue`, `updateRow`,
+  `addRow`, `insertRow` and `deleteRow` commits the same way: for a record that already had a pending change,
+  `deleteRow(rowId, true)` did not delete it, and `setCellValue` and `updateRow` could leave their own change pending.
+  ([#2362](https://github.com/IgniteUI/ignite-ui/issues/2362))
 - igValidator: `destroy` of a validator on a checkbox or a radio that shares its name with others clears every
   checkbox or radio of the group, and so do `removeField` and `updateField` for such a field. They used to clear
   only the input of the validator or field: the others kept its event handlers, data and class, which kept the
