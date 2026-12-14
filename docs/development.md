@@ -144,6 +144,10 @@ declarations that only old versions of Internet Explorer read. The scripts have 
 when the Grunt build's minifier stopped reading the options that asked for license comments and ASCII
 output. `SCRIPT_OPTIONS` and `STYLE_OPTIONS` in the script hold these settings.
 
+The text files get LF line endings, as git stores them, even where the checkout wrote CRLF (`core.autocrlf` on
+Windows), so the package has the same bytes whatever the checkout. Binary files, the ones with a NUL byte, are
+copied as they are.
+
 To check a change to this build, build the sources of a released version and compare the output with the
 published package (`npm pack ignite-ui@<version>`). The file lists must match, and so must the bytes, apart
 from the few places where a newer version of a minifier writes the same code differently. The packages up to

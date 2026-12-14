@@ -123,8 +123,9 @@ in the same pull request. The root `README.md` is the public face of the product
   needs the private package. The package must not change for its users. Its combined files
   (`infragistics.core-lite.js`, `infragistics.lob-lite.js`, a text file per language) and its minifier
   settings (`SCRIPT_OPTIONS`, `STYLE_OPTIONS`: no license comments, non-ASCII characters kept, no
-  declarations for old Internet Explorer) are those of the published package, not the product build's. To check a
-  change, build the sources of a released version and compare with the published package
+  declarations for old Internet Explorer) are those of the published package, not the product build's. Its text
+  files get LF line endings whatever the checkout (`core.autocrlf`); binary files (a NUL byte) are copied as they
+  are. To check a change, build the sources of a released version and compare with the published package
   (`npm pack ignite-ui@<version>`): the file lists and the bytes must match, apart from the few places
   where a newer minifier writes the same code differently. The packages up to 25.1.3 have `0.0.1` in
   their scripts and `bower.json`; compare with a build made with `--version 0.0.1`.

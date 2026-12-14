@@ -26,7 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { replaceAMDWraps } from './bundles.mjs';
-import { copyFile, expand, readText, writeText } from './fs-utils.mjs';
+import { expand, readText, writeText } from './fs-utils.mjs';
 import { OPEN_SOURCE } from './open-source.mjs';
 import {
     concat, minifyScripts, minifyStyles, resolveVersion, stamper, step, withDefaultLocale,
@@ -136,6 +136,23 @@ const packaged = new Set();
 
 const indented = (lines) => lines.map((line) => `  ${line}`).join('\n');
 
+// Git stores the text files of the package with LF line endings, and the published package has
+// them so, but a checkout can write CRLF (core.autocrlf on Windows). The package's files are made
+// from what git stores, so that the package is the same whatever the checkout.
+const withLF = (text) => text.replaceAll('\r\n', '\n');
+
+/**
+ * Copies a file the package takes as it is. A text file gets the line endings git stores it with;
+ * a binary file, one with a NUL byte as git tells them apart, is copied byte for byte. The file is
+ * handled as bytes, not text, so that a byte-order mark stays: latin1 maps each byte to one
+ * character and back.
+ */
+function copyAsStored(from, to) {
+    const bytes = fs.readFileSync(from);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, bytes.includes(0) ? bytes : Buffer.from(withLF(bytes.toString('latin1')), 'latin1'));
+}
+
 /** Reads the open-source file list and fails when a pattern of it matches nothing. */
 function readOpenSourceList() {
     const unmatched = OPEN_SOURCE.filter((pattern) => expand(pattern, { cwd: SRC }).length === 0);
@@ -155,9 +172,9 @@ function addSource(file, transform) {
         throw new Error(`${SRC}${file} is not open source: build/open-source.mjs does not list it.`);
     }
     if (transform) {
-        writeText(OUT + file, transform(readText(SRC + file), SRC + file));
+        writeText(OUT + file, transform(withLF(readText(SRC + file)), SRC + file));
     } else {
-        copyFile(SRC + file, OUT + file);
+        copyAsStored(SRC + file, OUT + file);
     }
     packaged.add(file);
 }
@@ -252,7 +269,7 @@ async function build() {
         packaged.add(name);
     }
     for (const [name, from] of Object.entries(DOCUMENTS)) {
-        copyFile(from, OUT + name);
+        copyAsStored(from, OUT + name);
         packaged.add(name);
     }
 
