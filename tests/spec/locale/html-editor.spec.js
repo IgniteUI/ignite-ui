@@ -3,9 +3,9 @@
 // are the titles of its toolbar buttons and drop-downs, the items of its drop-downs and the title of
 // its view source button.
 //
-// Known bug HTMLEDITOR-JQUERY4, #2304 (tests/README.md): with jQuery 4 the editor cannot be created
-// (it calls $.camelCase, which jQuery 4 removed, and its toolbars call hasOwnProperty on a .data()
-// object, which has no prototype in jQuery 4), so every test of this file fails on that line.
+// #2304: until it was fixed, the editor could not be created with jQuery 4 (it called $.camelCase,
+// which jQuery 4 removed, and its toolbars called hasOwnProperty on a .data() object, which has no
+// prototype in jQuery 4), so every test of this file failed on that line.
 import { afterEach, describe, expect, it } from 'vitest';
 import { fixture, track, uniqueId } from '#harness';
 import { HTML_EDITOR_BUTTONS, HTML_EDITOR_DROP_DOWNS, comboParts, htmlEditorParts } from './controls.js';
@@ -17,7 +17,7 @@ const $ = await loadLanguages({ modules: ['igHtmlEditor'] });
 afterEach(resetGlobalLanguage);
 
 /**
- * Creates an igHtmlEditor in the fixture. Not with `mount`: where the editor cannot be created (see
+ * Creates an igHtmlEditor in the fixture. Not with `mount`: where the editor could not be created (see
  * the note at the top), the harness would also fail on destroying the half-created editor.
  */
 function createHtmlEditor(options = {}) {

@@ -73,8 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `HTMLEDITOR-JQUERY4` | igHtmlEditor cannot be created with jQuery 4: it calls `$.camelCase`, which jQuery 4 removed, and then igToolbar's `_getWidgetType` calls `hasOwnProperty` on a `.data()` object, which has no prototype in jQuery 4 (a regression from jQuery 3) | every test of `locale/html-editor.spec.js` | 4 | #2304 |
-| `VIDEOPLAYER-STATE-TIMER` | igVideoPlayer: destroyed less than 200 ms after its creation, the player keeps checking its video every 200 ms on a timer `destroy` does not clear, which keeps the destroyed player in memory (a memory leak) | `locale/video-player.spec.js` › *igVideoPlayer destroy* › *leaves no timer running when destroyed right after it is created* | all | #2393 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
