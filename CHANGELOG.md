@@ -56,6 +56,10 @@ adds an entry under "Unreleased" in the same pull request.
   its handler of the `actionExecuted` event from the element the editor was created on. They used to stay, so every
   destroyed editor stayed in memory and kept handling clicks on the page and window resizes.
   ([#2523](https://github.com/IgniteUI/ignite-ui/issues/2523))
+- igHtmlEditor: with jQuery 3 and 4, Add Row, Add Column, Remove Row and Remove Column work on a table inserted with
+  the table dialog. They did nothing on such a table, which had its rows directly in the `<table>`; it now has them
+  in a `<tbody>`, as with jQuery 1.9, also in the HTML that `getContent` returns.
+  ([#2524](https://github.com/IgniteUI/ignite-ui/issues/2524))
 - igScroll: holding the mouse button on the track of a custom scrollbar stops at the pointer also when a page moves
   the thumb farther than its own length, as the default page (`bigIncrementStep` not set) does unless the thumb is
   at its minimum size. Since 18.1 the thumb could jump over the pointer there, and the content scrolled on to its

@@ -3043,6 +3043,9 @@
                     i,
                     j;
                 table.empty();
+
+                // The tbody the rows go into: jQuery 1.9 made it, 3 and 4 do not (#2524)
+                $("<tbody></tbody>", settings.document).appendTo(table);
                 for (i = 0; i < tableNumRows; i++) {
                     newRow = $("<tr></tr>", settings.document).appendTo(table);
                     for (j = 0; j < tableNumCols; j++) {
