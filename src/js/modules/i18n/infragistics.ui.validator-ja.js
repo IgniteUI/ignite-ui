@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Validator = $.ig.Validator || {};
 	$.ig.locale = $.ig.locale || {};
@@ -30,7 +29,7 @@
 		        minLengthMessage: "入力の長さは少なくとも {0} 文字である必要があります",
 		        maxLengthMessage: "入力の長さは {0} 文字以下である必要があります",
 			    requiredMessage: "このフィールドは必須フィールドです。",
-			    patternMessage: '入力が所定のパターンに一致しません',
+			    patternMessage: "入力が所定のパターンに一致しません",
 			    maskMessage: "すべての必須な文字を入力してください",
 			    dateFieldsMessage: "日付のフィールド値を入力してください",
 			    invalidDayMessage: "月の有効な日を入力してください",
@@ -39,12 +38,12 @@
 			    rangeValueMessage: "{0} ~ {1} の値を入力してください",
 			    minValueMessage: "{0} 以上の値を入力してください",
 			    maxValueMessage: "{0} 以下の値を入力してください",
-			    emailMessage: '有効なメール アドレスを入力してください',
-				creditCardMessage: '有効なクレジット カード番号を入力してください。',
-			    equalToMessage: '2 つの値は一致しません',
-			    optionalString: '(オプション)'
-	}
-		
+			    emailMessage: "有効なメール アドレスを入力してください",
+				creditCardMessage: "有効なクレジット カード番号を入力してください。",
+			    equalToMessage: "2 つの値は一致しません",
+			    optionalString: "(オプション)"
+	};
+
 	$.ig.Validator.locale = $.ig.Validator.locale || $.ig.locale.ja.Validator;
 	return $.ig.locale.ja.Validator;
 }));// REMOVE_FROM_COMBINED_FILES

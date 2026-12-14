@@ -7,19 +7,21 @@
 *
 */
 
+/*global igRoot */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define( [], factory );
 	} else {
 		return factory();
 	}
-}
-(function () {
+}(function () {
 	window.igRoot = window.igRoot || {};
 	/* jshint ignore:start */
+	/* eslint-disable no-use-before-define -- kept as it was: $ is declared further down */
 	if (window.$ !== undefined || typeof $ === "function") {
 		window.igRoot = window.$ || $;
 	}
+	/* eslint-enable no-use-before-define */
 	/* jshint ignore:end */
 
 	window.igRoot.ig = window.igRoot.ig || { _isNamespace: true };
@@ -31,9 +33,9 @@
 	$.ig = $.ig || {};
 	$.ig.util = $.ig.util || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hant'] = $.ig.locale['zh-Hant'] || {};
+	$.ig.locale[ "zh-Hant" ] = $.ig.locale[ "zh-Hant" ] || {};
 
-	$.ig.locale['zh-Hant'].util = {
+	$.ig.locale[ "zh-Hant" ].util = {
 			    unsupportedBrowser: "當前瀏覽器不支援 HTML5 canvas 元素。<br/>嘗試升級至以下任何版本:",
 			    currentBrowser: "當前瀏覽器: {0}",
 			    ie9: "Microsoft Internet Explorer V 9+",
@@ -51,8 +53,8 @@
 			    defaultSummaryMethodLabelSum: "總和= ",
 			    defaultSummaryMethodLabelAvg: "平均 = ",
 			    defaultSummaryMethodLabelCount: "計數 = "
-	}
-	
-	$.ig.util.locale = $.ig.util.locale || $.ig.locale['zh-Hant'].util;
+	};
+
+	$.ig.util.locale = $.ig.util.locale || $.ig.locale[ "zh-Hant" ].util;
 	return igRoot;
 }));// REMOVE_FROM_COMBINED_FILES

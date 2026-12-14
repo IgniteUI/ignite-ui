@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ru = $.ig.locale.ru || {};
 
 	$.ig.locale.ru.Editor = {
-			spinUpperTitle: 'Увеличение',
-			spinLowerTitle: 'Уменьшение',
-			buttonTitle: 'Показать список',
-			clearTitle: 'Удалить значение',
-			ariaTextEditorFieldLabel: 'Текстовый редактор',
-			ariaNumericEditorFieldLabel: 'Редактор чисел',
-			ariaCurrencyEditorFieldLabel: 'Редактор валюты',
-			ariaPercentEditorFieldLabel: 'Редактор процентов',
-			ariaMaskEditorFieldLabel: 'Редактор маски',
-			ariaDateEditorFieldLabel: 'Редактор даты',
-			ariaDatePickerFieldLabel: 'Элемент выбора даты',
-			ariaTimePickerFieldLabel: 'Средство выбора времени',
-			ariaSpinUpButton: 'Выбор большего значения',
-			ariaSpinDownButton: 'Выбор меньшего значения',
-			ariaDropDownButton: 'Раскрытие списка',
-			ariaClearButton: 'Очистить',
-			ariaCalendarButton: 'Календарь',
-			datePickerButtonTitle: 'Показать календарь',
+			spinUpperTitle: "Увеличение",
+			spinLowerTitle: "Уменьшение",
+			buttonTitle: "Показать список",
+			clearTitle: "Удалить значение",
+			ariaTextEditorFieldLabel: "Текстовый редактор",
+			ariaNumericEditorFieldLabel: "Редактор чисел",
+			ariaCurrencyEditorFieldLabel: "Редактор валюты",
+			ariaPercentEditorFieldLabel: "Редактор процентов",
+			ariaMaskEditorFieldLabel: "Редактор маски",
+			ariaDateEditorFieldLabel: "Редактор даты",
+			ariaDatePickerFieldLabel: "Элемент выбора даты",
+			ariaTimePickerFieldLabel: "Средство выбора времени",
+			ariaSpinUpButton: "Выбор большего значения",
+			ariaSpinDownButton: "Выбор меньшего значения",
+			ariaDropDownButton: "Раскрытие списка",
+			ariaClearButton: "Очистить",
+			ariaCalendarButton: "Календарь",
+			datePickerButtonTitle: "Показать календарь",
 			updateModeUnsupportedValue: 'Опция updateMode поддерживает два возможных значения - "onChange" и "immediate"',
 			updateModeNotSupported: 'Для расширений igMaskEditor, igDateEditor и igDatePicker свойство updateMode поддерживает только режим "onchange"',
 			renderErrMsg: "В данный момент невозможно создать экземпляр основного редактора. Попробуйте текстовый, числовой редактор, редактор дат или другой редактор.",
@@ -81,9 +80,9 @@
 			dateEditorOffsetRange: "Значение параметра displayTimeOffset должно находиться в диапазоне от -720 до 840, что представляет смещение в минутах всех часовых поясов от самого западного (-12:00) до самого восточного (+14:00) согласно универсальному глобальному времени.",
 			cannotSetRuntime: "Этот параметр не может быть задан во время выполнения программы",
 			invalidDate: "Неверная дата",
-			maskMessage: 'Следует заполнить все обязательные поля',
-			maskRevertMessage: 'Все обязательные поля должны быть заполнены, поэтому было восстановлено последнее правильное значение.',
-			dateMessage: 'Следует ввести правильную дату',
+			maskMessage: "Следует заполнить все обязательные поля",
+			maskRevertMessage: "Все обязательные поля должны быть заполнены, поэтому было восстановлено последнее правильное значение.",
+			dateMessage: "Следует ввести правильную дату",
 			centuryThresholdValidValues: "Свойство centuryThreshold должно находиться в диапазоне от 0 до 99.",
 			noListItemsNoButton: "Счетчик или кнопка раскрытия списка не отображаются вследствие отсутствия элементов списка.",
 			decimalNumber: "Если свойство dataMode имеет значение '{0}', параметр {1} может принимать числовые значения от 0 до {2}.",

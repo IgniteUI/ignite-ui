@@ -9,23 +9,22 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
 	$.ig.Combo = $.ig.Combo || {};
-	
+
 	$.ig.locale.ro.Combo = {
-			noMatchFoundText: 'Nu s-a găsit nici o potrivire',
-			dropDownButtonTitle: 'Afișați meniul derulant',
-			clearButtonTitle: 'Ștergeți valoarea',
-			placeHolder: 'Selectați...',
-			notSuported: 'Operația nu este acceptată.',
+			noMatchFoundText: "Nu s-a găsit nici o potrivire",
+			dropDownButtonTitle: "Afișați meniul derulant",
+			clearButtonTitle: "Ștergeți valoarea",
+			placeHolder: "Selectați...",
+			notSuported: "Operația nu este acceptată.",
 			errorNoSupportedTextsType: "Este necesar un text de filtrare diferit. Furnizați o valoare care este fie un șir, fie o matrice de șiruri.",
 			errorUnrecognizedHighlightMatchesMode: "Este necesar un mod diferit de potrivire a evidențierii. Alegeți o valoare între 'multi', 'contains', 'startsWith', 'full' și 'null'.",
 			errorIncorrectGroupingKey: "Cheia de grupare nu este corectă."

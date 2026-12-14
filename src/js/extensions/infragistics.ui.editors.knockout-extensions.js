@@ -23,8 +23,7 @@
 	} else {
 		factory(jQuery, ko);
 	}
-}
-(function ($, ko) {
+}(function ($, ko) {
 	function updatePropertyValue(element, bindingType, viewModel, newValue, boundTo) {
 		if (boundTo === undefined) {
 			boundTo = "value";
@@ -342,10 +341,8 @@
 				// K.D. Good!
 				if (isNaN(value)) {
 					value = undefined;
-				}
-
-				// I.G. 16/1/2017 #695 Fix igNumericEditor 'Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
-				else {
+				} else {
+					// I.G. 16/1/2017 #695 Fix igNumericEditor 'Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
 					value = parseFloat(value);
 				}
 			}
@@ -406,10 +403,8 @@
 			if (value !== "" && value !== null) {
 				if (isNaN(value)) {
 					value = undefined;
-				}
-
-				// I.G. 16/1/2017 #695 Fix igCurrencyEditor 'Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
-				else {
+				} else {
+					// I.G. 16/1/2017 #695 Fix igCurrencyEditor 'Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
 					value = parseFloat(value);
 				}
 			}
@@ -469,10 +464,8 @@
 			if (value !== "" && value !== null) {
 				if (isNaN(value)) {
 					value = undefined;
-				}
-
-				// I.G. 16/1/2017 #695 '[igPercentEditor] Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
-				else {
+				} else {
+					// I.G. 16/1/2017 #695 '[igPercentEditor] Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
 					value = parseFloat(value);
 				}
 			}
@@ -615,9 +608,17 @@
         update: function (element, valueAccessor) {
             var disabled = valueAccessor(),
                 editor = $(element),
-				widgetNames = [ "igTextEditor", "igNumericEditor",
-					"igPercentEditor", "igCurrencyEditor", "igMaskEditor",
-					"igDateEditor", "igDatePicker", "igCheckboxEditor", "igTimePicker" ],
+				widgetNames = [
+					"igTextEditor",
+					"igNumericEditor",
+					"igPercentEditor",
+					"igCurrencyEditor",
+					"igMaskEditor",
+					"igDateEditor",
+					"igDatePicker",
+					"igCheckboxEditor",
+					"igTimePicker"
+				],
 				name;
 
 			// N.A. September 5th, 2017 #1168 Unwrap observable and using it instead of checking if it is such.

@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.TileManager = $.ig.TileManager || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,8 +24,8 @@
 		    setOptionItemsLengthError: "Długość konfiguracji elementów nie odpowiada liczbie fragmentów.",
 			setOptionError: "W przypadku tej opcji zmiany w czasie wykonywania nie są dozwolone.",
 			errorSettingOption: "Błąd ustawienia opcji."
-	}
-	
+	};
+
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.pl.TileManager;
 	return $.ig.locale.pl.TileManager;
 }));// REMOVE_FROM_COMBINED_FILES

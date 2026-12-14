@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nl = $.ig.locale.nl || {};
 
 	$.ig.locale.nl.Editor = {
-		spinUpperTitle: 'Toename',
-		spinLowerTitle: 'Afname',
-		buttonTitle: 'Lijst weergeven',
-		clearTitle: 'Waarde wissen',
-		ariaTextEditorFieldLabel: 'Teksteditor',
-		ariaNumericEditorFieldLabel: 'Numerieke editor',
-		ariaCurrencyEditorFieldLabel: 'Valuta-editor',
-		ariaPercentEditorFieldLabel: 'Percentage-editor',
-		ariaMaskEditorFieldLabel: 'Maskereditor',
-		ariaDateEditorFieldLabel: 'Datumeditor',
-		ariaDatePickerFieldLabel: 'Datumkiezer',
+		spinUpperTitle: "Toename",
+		spinLowerTitle: "Afname",
+		buttonTitle: "Lijst weergeven",
+		clearTitle: "Waarde wissen",
+		ariaTextEditorFieldLabel: "Teksteditor",
+		ariaNumericEditorFieldLabel: "Numerieke editor",
+		ariaCurrencyEditorFieldLabel: "Valuta-editor",
+		ariaPercentEditorFieldLabel: "Percentage-editor",
+		ariaMaskEditorFieldLabel: "Maskereditor",
+		ariaDateEditorFieldLabel: "Datumeditor",
+		ariaDatePickerFieldLabel: "Datumkiezer",
 		ariaTimePickerFieldLabel: "Tijdkiezer",
-		ariaSpinUpButton: 'Ronddraaien',
-		ariaSpinDownButton: 'Omlaag draaien',
-		ariaDropDownButton: 'Vervolgkeuzelijst',
-		ariaClearButton: 'Wissen',
-		ariaCalendarButton: 'Kalender',
-		datePickerButtonTitle: 'Kalender weergeven',
+		ariaSpinUpButton: "Ronddraaien",
+		ariaSpinDownButton: "Omlaag draaien",
+		ariaDropDownButton: "Vervolgkeuzelijst",
+		ariaClearButton: "Wissen",
+		ariaCalendarButton: "Kalender",
+		datePickerButtonTitle: "Kalender weergeven",
 		updateModeUnsupportedValue: 'updateMode vereist een andere configuratie. Kies een waarde tussen "onChange" en "onmiddellijk".',
 		updateModeNotSupported: 'De eigenschap updateMode ondersteunt alleen de modus "onchange" voor de extensies igMaskEditor, igDateEditor en igDatePicker',
 		renderErrMsg: "Een basiseditor kan niet rechtstreeks worden geïnstantieerd. Probeer het met een tekst-, numerieke, datum- of andere editor.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "De datumeditor ondersteunt deze methode niet. Gebruik in plaats daarvan 'getCalendar'.",
 		buttonTypeIsDropDownOnly: "Datepicker staat alleen dropdown en wis waarden toe voor de optie buttonType.",
 		dateEditorOffsetRange: "De optie displayTimeOffset moet tussen -720 en 840 liggen, wat volgens de UTC de verschuiving in minuten vertegenwoordigt van alle tijdzones van de meest westelijke (−12: 00) tot de meest oostelijke (+14: 00).",
-		setOptionError: 'Runtime-wijzigingen zijn niet toegestaan voor de volgende optie: ',
+		setOptionError: "Runtime-wijzigingen zijn niet toegestaan voor de volgende optie: ",
 		invalidDate: "Ongeldige datum",
-		maskMessage: 'Alle vereiste posities moeten worden ingevuld',
-		maskRevertMessage: 'Alle vereiste posities moeten worden ingevuld, daarom is de waarde teruggezet naar de laatste geldige.',
-		dateMessage: 'Er moet een geldige datum worden ingevoerd',
+		maskMessage: "Alle vereiste posities moeten worden ingevuld",
+		maskRevertMessage: "Alle vereiste posities moeten worden ingevuld, daarom is de waarde teruggezet naar de laatste geldige.",
+		dateMessage: "Er moet een geldige datum worden ingevoerd",
 		centuryThresholdValidValues: "De eigenschap centuryThreshold moet tussen 0 en 99 liggen.",
 		noListItemsNoButton: "Er wordt geen spin- of vervolgkeuzeknop weergegeven omdat er geen lijstitems zijn.",
 		decimalNumber: "Als dataMode '{0}' is, accepteert de optie {1} numerieke waarden tussen 0 en {2}.",

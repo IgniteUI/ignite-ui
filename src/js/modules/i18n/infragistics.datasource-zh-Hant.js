@@ -9,18 +9,17 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hant'] = $.ig.locale['zh-Hant'] || {};
+	$.ig.locale[ "zh-Hant" ] = $.ig.locale[ "zh-Hant" ] || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
-	$.ig.locale['zh-Hant'].DataSourceLocale = {
+
+	$.ig.locale[ "zh-Hant" ].DataSourceLocale = {
 			invalidDataSource: "提供的資料來源無效。它恰好是一個標量。",
 			unknownDataSource: "無法確定資料來源類型。請指定是 JSON 或 XML 資料。",
 			errorParsingArrays: "解析陣列資料並套用已定義的資料架構時出錯: ",
@@ -47,7 +46,7 @@
 			noSaveChanges: "儲存更改未成功。伺服器未傳回 Success 物件或傳回 Success:false。",
 			errorUnexpectedCustomFilterFunction: "為自訂篩選功能提供了意外的值。需要一個函數或字串。"
 	};
-	
-	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale['zh-Hant'].DataSourceLocale;
-	return $.ig.locale['zh-Hant'].DataSourceLocale;
+
+	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale[ "zh-Hant" ].DataSourceLocale;
+	return $.ig.locale[ "zh-Hant" ].DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

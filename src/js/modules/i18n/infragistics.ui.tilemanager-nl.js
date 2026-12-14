@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.TileManager = $.ig.TileManager || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,8 +24,8 @@
 		    setOptionItemsLengthError: "De lengte van de itemconfiguraties komt niet overeen met het aantal tegels.",
 			setOptionError: "Runtime-wijzigingen zijn niet toegestaan voor deze optie.",
 			errorSettingOption: "Optie voor foutinstelling."
-	}
-	
+	};
+
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.nl.TileManager;
 	return $.ig.locale.nl.TileManager;
 }));// REMOVE_FROM_COMBINED_FILES

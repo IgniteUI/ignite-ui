@@ -9,27 +9,28 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
+	$.ig.locale[ "zh-Hans" ] = $.ig.locale[ "zh-Hans" ] || {};
 
-	$.ig.locale['zh-Hans'].Upload = {
+	$.ig.locale[ "zh-Hans" ].Upload = {
 			    labelUploadButton: "上传文件",
 			    labelAddButton: "添加",
 			    labelClearAllButton: "清除已上传",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{1} 中的 {0} 个已上传",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "显示详细信息",
 			    labelHideDetails: "隐藏详细信息",
 			    labelSummaryProgressButtonCancel: "取消",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "上传",
 			    labelSummaryProgressButtonDone: "完成",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "模式为单模式时，不允许删除超过 1 个文件",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "上传文件",
 			    titleAddFileButton: "添加",
 			    titleCancelUploadButton: "取消",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "上传",
 			    titleClearUploaded: "清除已上传",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "隐藏详细信息",
 			    titleSummaryProgressButtonCancel: "取消",
 			    titleSummaryProgressButtonDone: "完成",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "上传",
 			    titleClearAllButton: "清除已上传"
-	}
-		
-	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale['zh-Hans'].Upload;
-	return $.ig.locale['zh-Hans'].Upload;
+	};
+
+	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale[ "zh-Hans" ].Upload;
+	return $.ig.locale[ "zh-Hans" ].Upload;
 }));// REMOVE_FROM_COMBINED_FILES

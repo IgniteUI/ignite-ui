@@ -9,61 +9,60 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.da = $.ig.locale.da || {};
 	$.ig.HtmlEditor = $.ig.HtmlEditor || {};
-	
+
 	$.ig.locale.da.HtmlEditor = {
-		boldButtonTitle: 'Fremhævet',
-		italicButtonTitle: 'Kursiv',
-		underlineButtonTitle: 'Understrege',
-		strikethroughButtonTitle: 'Gennemstregning',
-		increaseFontSizeButtonTitle: 'Forøg skriftstørrelse',
-		decreaseFontSizeButtonTitle: 'Reducer skriftstørrelse',
-		alignTextLeftButtonTitle: 'Juster tekst til venstre',
-		alignTextRightButtonTitle: 'Juster tekst til højre',
-		alignTextCenterButtonTitle: 'Centrér',
-		justifyButtonTitle: 'Justér',
-		bulletsButtonTitle: 'Punkttegn',
-		numberingButtonTitle: 'Nummerering',
-		decreaseIndentButtonTitle: 'Reducer indrykning',
-		increaseIndentButtonTitle: 'Forøg indrykning',
-		insertPictureButtonTitle: 'Indsæt billede',
-		fontColorButtonTitle: 'Skriftfarve',
-		textHighlightButtonTitle: 'Farve på tekstfremhævning',
-		insertLinkButtonTitle: 'Indsæt hyperlink',
-		insertTableButtonTitle: 'Tabel',
-		addRowButtonTitle: 'Tilføj række',
-		removeRowButtonTitle: 'Fjern række',
-		addColumnButtonTitle: 'Tilføj kolonne',
-		removeColumnButtonTitle: 'Fjern kolonne',
-		inserHRButtonTitle: 'Indsæt vandret streg',
-		viewSourceButtonTitle: 'Se kilde',
-		cutButtonTitle: 'Klip',
-		copyButtonTitle: 'Kopi',
-		pasteButtonTitle: 'Indsæt',
-		undoButtonTitle: 'Fortryd',
-		redoButtonTitle: 'Gentag igen',
-		imageUrlDialogText: 'Billed URL:',
-		imageAlternativeTextDialogText: 'Alternativ tekst:',
-		imageWidthDialogText: 'Billedbredde:',
-		imageHeihgtDialogText: 'Billedhøjde:',
-		linkNavigateToUrlDialogText: 'Naviger til URL:',
-		linkDisplayTextDialogText: 'Skærmtekst:',
-		linkOpenInDialogText: 'Åben i:',
-		linkTargetNewWindowDialogText: 'Nyt vindue',
-		linkTargetSameWindowDialogText: 'Samme vindue',
-		linkTargetParentWindowDialogText: 'Overordnet vindue',
-		linkTargetTopmostWindowDialogText: 'Øverste vindue',
-		applyButtonTitle: 'Anvend',
-		cancelButtonTitle: 'Annuller',
+		boldButtonTitle: "Fremhævet",
+		italicButtonTitle: "Kursiv",
+		underlineButtonTitle: "Understrege",
+		strikethroughButtonTitle: "Gennemstregning",
+		increaseFontSizeButtonTitle: "Forøg skriftstørrelse",
+		decreaseFontSizeButtonTitle: "Reducer skriftstørrelse",
+		alignTextLeftButtonTitle: "Juster tekst til venstre",
+		alignTextRightButtonTitle: "Juster tekst til højre",
+		alignTextCenterButtonTitle: "Centrér",
+		justifyButtonTitle: "Justér",
+		bulletsButtonTitle: "Punkttegn",
+		numberingButtonTitle: "Nummerering",
+		decreaseIndentButtonTitle: "Reducer indrykning",
+		increaseIndentButtonTitle: "Forøg indrykning",
+		insertPictureButtonTitle: "Indsæt billede",
+		fontColorButtonTitle: "Skriftfarve",
+		textHighlightButtonTitle: "Farve på tekstfremhævning",
+		insertLinkButtonTitle: "Indsæt hyperlink",
+		insertTableButtonTitle: "Tabel",
+		addRowButtonTitle: "Tilføj række",
+		removeRowButtonTitle: "Fjern række",
+		addColumnButtonTitle: "Tilføj kolonne",
+		removeColumnButtonTitle: "Fjern kolonne",
+		inserHRButtonTitle: "Indsæt vandret streg",
+		viewSourceButtonTitle: "Se kilde",
+		cutButtonTitle: "Klip",
+		copyButtonTitle: "Kopi",
+		pasteButtonTitle: "Indsæt",
+		undoButtonTitle: "Fortryd",
+		redoButtonTitle: "Gentag igen",
+		imageUrlDialogText: "Billed URL:",
+		imageAlternativeTextDialogText: "Alternativ tekst:",
+		imageWidthDialogText: "Billedbredde:",
+		imageHeihgtDialogText: "Billedhøjde:",
+		linkNavigateToUrlDialogText: "Naviger til URL:",
+		linkDisplayTextDialogText: "Skærmtekst:",
+		linkOpenInDialogText: "Åben i:",
+		linkTargetNewWindowDialogText: "Nyt vindue",
+		linkTargetSameWindowDialogText: "Samme vindue",
+		linkTargetParentWindowDialogText: "Overordnet vindue",
+		linkTargetTopmostWindowDialogText: "Øverste vindue",
+		applyButtonTitle: "Anvend",
+		cancelButtonTitle: "Annuller",
 		textToolbar: "værktøjslinje til tekstmanipulation",
 		formattingToolbar: "værktøjslinje til tekstformatering",
 		insertObjectToolbar: "værktøjslinje til indsættelse af objekter",
@@ -112,13 +111,13 @@
 				]
 		},
 		fontSizes: [
-			{ text: "1", value: "7.5 pt"},
-			{ text: "2", value: "10 pt"},
-			{ text: "3", value: "12 pt"},
-			{ text: "4", value: "13.5 pt"},
-			{ text: "5", value: "18 pt"},
-			{ text: "6", value: "24 pt"},
-			{ text: "7", value: "36 pt"}
+			{ text: "1", value: "7.5 pt" },
+			{ text: "2", value: "10 pt" },
+			{ text: "3", value: "12 pt" },
+			{ text: "4", value: "13.5 pt" },
+			{ text: "5", value: "18 pt" },
+			{ text: "6", value: "24 pt" },
+			{ text: "7", value: "36 pt" }
 		],
 		formatsList: [
 				{ text: "h1", value: "Overskrift 1" },

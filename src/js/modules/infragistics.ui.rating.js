@@ -35,8 +35,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	var _aNull = function (v) {
 		return v === null || v === undefined || (typeof v === "number" && isNaN(v));
 	};
@@ -440,7 +439,7 @@
 					border: "0px",
 					outline: "none"
 				};
-				me._foc = $("<input type=\"button\"/>").css(v).appendTo(cont).on('focus', function (evt) {
+				me._foc = $("<input type=\"button\"/>").css(v).appendTo(cont).on("focus", function (evt) {
 					if (o.disabled || me._fcs) {
 						return;
 					}
@@ -456,7 +455,7 @@
 						me._hov.css("visibility", "visible");
 					}
 					me._elem.addClass(css.active);
-				}).on('blur', function (e) {
+				}).on("blur", function (e) {
 					if (o.disabled || !me._fcs) {
 						return;
 					}
@@ -512,7 +511,7 @@
 						try {
 							evt.preventDefault();
 							evt.stopPropagation();
-						} catch (ex) { }
+						} catch (ex) { /* the event stays as it is */ }
 					}
 
 					// if roundedValue is too small (like 0), then requested increment/decrement by arrow can fail
@@ -565,7 +564,7 @@
 			}
 			o = o._vsFormat;
 			if (typeof v === "string") {
-				v = parseFloat(o ? v.replace(o, "_").replace(/[`,\. \':]/g, "").replace("_", ".") : v);
+				v = parseFloat(o ? v.replace(o, "_").replace(/[`,. ':]/g, "").replace("_", ".") : v);
 			}
 			return (isNaN(v) || v < 0) ? 0 : v;
 		},
@@ -692,7 +691,7 @@
 			try {
 				height += ((i = Math.max(elem.outerHeight() - elem.innerHeight(), 0)) > 10) ? 2 : i;
 				width += ((i = Math.max(elem.outerWidth() - elem.innerWidth(), 0)) > 10) ? 2 : i;
-			} catch (ex) { }
+			} catch (ex) { /* the sizes stay as they are */ }
 			elem0.css({
 				height: height + "px",
 				width: width + "px"
@@ -1094,7 +1093,7 @@
 			if (this._foc) {
 				try {
 					this._foc[ 0 ].focus();
-				} catch (ex) {}
+				} catch (ex) { /* it cannot take the focus */ }
 			}
 			return this;
 		},
