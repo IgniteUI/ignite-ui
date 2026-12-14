@@ -14,16 +14,19 @@
 //   dist/RELEASE/en|ja   minified files and combined bundles, English and Japanese
 //   dist/TRIAL/en|ja     the same with the licensing module added
 //
+// Only those two folders are removed and written. `dist/` also holds the open-source package
+// (open-source-package.mjs) and what the pack scripts write; this build leaves them alone.
+//
 // The order of the steps matters; several of them read what an earlier one wrote.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
-import CleanCSS from 'clean-css';
-import { minify } from 'terser';
 import { createBundleConfig } from './bundles.mjs';
 import { copyFile, expand, readText, writeText } from './fs-utils.mjs';
 import { OPEN_SOURCE } from './open-source.mjs';
+import {
+    concat, copy, minifyScripts, minifyStyles, resolveVersion, stamper, step, withDefaultLocale,
+} from './steps.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
@@ -33,12 +36,8 @@ const XPLAT = './node_modules/@infragistics/ignite-ui-xplatform/';
 const DEBUG = './dist/RELEASE/debug/';
 const PACKAGE_FILES = './build/package/';
 
-// Files that are combined are joined with a line feed on every platform, so the output does not
-// depend on where the build runs.
-const SEPARATOR = '\n';
-
-// Comments kept in minified JavaScript: `/*! … */` and ones carrying a license notice.
-const KEPT_COMMENTS = /(?:^!|@(?:license|preserve|cc_on))/;
+// The folders of `dist/` this build writes, one per published package.
+const FLAVORS = ['RELEASE', 'TRIAL'];
 
 // Scripts the minifier cannot parse, shipped unminified. The data visualization package generates
 // these locale files as invalid JavaScript (`$.ig.locale.zh-Hans = …`), and the two locale
@@ -58,158 +57,23 @@ const KNOWN_UNPARSABLE = new Set([
     'infragistics.undo-zh-Hant.js',
 ]);
 
-// A semantic version, such as 25.1.100 or 25.1.100-beta.1.
-const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
-
-/** The version to stamp: the `--version` option, or the one in package.json when it is left out. */
-function resolveVersion() {
-    const { values } = parseArgs({ options: { version: { type: 'string' } } });
-    const value = values.version ?? JSON.parse(readText('./package.json')).version;
-    if (!VERSION.test(value)) {
-        throw new Error(`"${value}" is not a valid version, such as 25.1.100. ` +
-            'Leave out --version to use the version in package.json.');
-    }
-    return value;
-}
-
-// Set first thing in build(), so that a bad --version is reported like any other build error.
-let version;
-const year = new Date().getFullYear();
-
 function requireSource(dir, hint) {
     if (!fs.existsSync(dir)) {
         throw new Error(`Missing ${dir}. ${hint}`);
     }
 }
 
-/** Replaces the version and year placeholders the sources carry. */
-function stamp(content) {
-    // Only the first `<year>` is replaced, as the build has always done.
-    return content.replace(/<build_number>/g, version).replace('<year>', year);
-}
-
-/** Sets the loader's default locale. */
-function withDefaultLocale(locale) {
-    return (content, file) => (file.includes('infragistics.loader.js')
-        ? content.replace(/_defaultLocale:\s*""/, `_defaultLocale: "${locale}"`)
-        : content);
-}
-
-/**
- * Copies files, keeping their path relative to `cwd`. With `process` the file is treated as text
- * (and loses a byte-order mark); without it the copy is byte for byte.
- */
-function copy({ cwd, src, dest, process: transform }) {
-    const files = expand(src, { cwd });
-    for (const file of files) {
-        const from = path.join(cwd, file);
-        const to = path.join(dest, file);
-        if (transform) {
-            writeText(to, transform(readText(from), from));
-        } else {
-            copyFile(from, to);
-        }
-    }
-    return files.length;
-}
-
-/** Combines files into one, the way each bundle target describes it. */
-function concat(target) {
-    const { banner = '', footer = '', process: transform } = target.options ?? {};
-    const outputs = target.files ? Object.entries(target.files) : [[target.dest, target.src]];
-    for (const [dest, src] of outputs) {
-        const files = expand(src);
-        if (target.src) {
-            // A bundle list names each module, so each one must exist: a module renamed or removed
-            // upstream would otherwise be left out of the bundle without notice. Targets with a
-            // `files` map are built from what is in dist/ and are not checked; one of their locale
-            // pairs names a module that does not exist (infragistics.ui.barcode.js) and has always
-            // produced an empty file.
-            const missing = target.src.filter((file) => !files.includes(file));
-            if (missing.length) {
-                throw new Error(`${dest} lists files that do not exist:\n` +
-                    missing.map((file) => `  ${file}`).join('\n'));
-            }
-        }
-        const parts = files.map((file) => {
-            const content = readText(file);
-            return transform ? transform(content, file) : content;
-        });
-        writeText(dest, banner + parts.join(SEPARATOR) + footer);
-    }
-    return outputs.length;
-}
-
-// Scripts the minifier could not parse. They are left unminified; see KNOWN_UNPARSABLE.
-const unparsable = [];
-
-// Most modules are identical in the English, Japanese and trial outputs, so each distinct source
-// is minified once.
-const minified = new Map();
-
-async function minifyScripts(files, { cwd, asciiOnly }) {
-    for (const file of files) {
-        const full = path.posix.join(cwd, file);
-        const source = readText(full);
-        const key = `${asciiOnly}\0${source}`;
-        if (!minified.has(key)) {
-            try {
-                // Whitespace and comments only: names and code are left as written.
-                const result = await minify(source, {
-                    compress: false,
-                    mangle: false,
-                    format: { ascii_only: asciiOnly, comments: KEPT_COMMENTS },
-                });
-                minified.set(key, { code: result.code });
-            } catch (error) {
-                minified.set(key, { reason: `line ${error.line ?? '?'}: ${error.message}` });
-            }
-        }
-        const { code, reason } = minified.get(key);
-        if (reason) {
-            unparsable.push({ file: full, reason });
-        } else {
-            writeText(full, code);
-        }
-    }
-    return files.length;
-}
-
-/** Minifies style sheets into `dest`. More than one source is combined in the order given. */
-function minifyStyles(dest, sources, { rebase = false, level = 1 } = {}) {
-    const input = {};
-    for (const source of sources) {
-        input[path.resolve(source)] = { styles: readText(source) };
-    }
-    const result = new CleanCSS({
-        level,
-        compatibility: 'ie9',
-        rebase,
-        rebaseTo: rebase ? path.dirname(path.resolve(dest)) : undefined,
-    }).minify(input);
-    // clean-css reports input it skips, such as an @import it cannot inline or a rule it cannot
-    // parse, as a warning and leaves it out of the result. None of the style sheets has any, so a
-    // warning means styles would be lost.
-    const problems = [...result.errors, ...result.warnings];
-    if (problems.length) {
-        throw new Error(`Could not minify ${dest}:\n  ${problems.join('\n  ')}`);
-    }
-    writeText(dest, result.styles);
-}
-
-function step(title, count, unit = 'files') {
-    console.log(`${title.padEnd(34)} ${String(count).padStart(5)} ${unit}`);
-}
-
 async function build() {
     const started = Date.now();
-    version = resolveVersion();
+    // Read first thing in build(), so that a bad --version is reported like any other build error.
+    const version = resolveVersion();
     requireSource(XPLAT, 'Run `npm ci`; the package comes from the private feed.');
     console.log(`Building Ignite UI for jQuery ${version}\n`);
+    const stamp = stamper(version);
 
     // 1. Start clean, then lay down the files each published package carries.
-    fs.rmSync('./dist', { recursive: true, force: true });
-    for (const flavor of ['RELEASE', 'TRIAL']) {
+    for (const flavor of FLAVORS) {
+        fs.rmSync(`./dist/${flavor}`, { recursive: true, force: true });
         copy({ cwd: `${PACKAGE_FILES}${flavor}/`, src: '**/*', dest: `./dist/${flavor}/` });
         const manifest = JSON.parse(readText(`./dist/${flavor}/package.json`));
         manifest.version = version;
@@ -263,11 +127,13 @@ async function build() {
 
     // 6. Minify the scripts in place. The debug folder stays as it is. Locale files of the release
     //    build keep their non-ASCII characters; everything else is written as ASCII.
+    //    Scripts the minifier cannot parse are left unminified; see KNOWN_UNPARSABLE.
+    const unparsable = [];
     let scripts = await minifyScripts(expand(['RELEASE/**/js/**/*.js', '!RELEASE/**/js/modules/i18n/**/*.js',
-        '!RELEASE/debug/js/**/*.js', 'TRIAL/**/js/**/*.js'], { cwd: './dist/' }), { cwd: './dist/', asciiOnly: true });
+        '!RELEASE/debug/js/**/*.js', 'TRIAL/**/js/**/*.js'], { cwd: './dist/' }), { cwd: './dist/', asciiOnly: true, unparsable });
     for (const language of ['en', 'ja']) {
         const cwd = `./dist/RELEASE/${language}/js/modules/`;
-        scripts += await minifyScripts(expand('i18n/**/*.js', { cwd }), { cwd, asciiOnly: false });
+        scripts += await minifyScripts(expand('i18n/**/*.js', { cwd }), { cwd, asciiOnly: false, unparsable });
     }
     step('Minified scripts', scripts);
     const invalid = unparsable.filter(({ file }) =>
@@ -281,7 +147,8 @@ async function build() {
     // 7. Style sheets: minify each one, build the combined structure style sheet per output, and
     //    append the licensing styles to every module style sheet of the trial builds.
     const trialModuleStyles = bundles.cssmin.trialModules;
-    const styles = expand(['**/*.css', '!**/*.min.css', '!RELEASE/debug/**/*', '!TRIAL/**/modules/*.css'], { cwd: './dist/' });
+    const styles = expand(['RELEASE/**/*.css', 'TRIAL/**/*.css', '!**/*.min.css', '!RELEASE/debug/**/*',
+        '!TRIAL/**/modules/*.css'], { cwd: './dist/' });
     for (const file of styles) {
         minifyStyles(`./dist/${file}`, [`./dist/${file}`]);
     }
@@ -295,8 +162,8 @@ async function build() {
     }
     step('Minified style sheets', styles.length + 5 + Object.keys(trialModuleStyles).length);
 
-    const total = expand('**/*', { cwd: './dist/' }).length;
-    console.log(`\nDone: ${total} files in dist/, ${((Date.now() - started) / 1000).toFixed(1)} s`);
+    const total = expand(FLAVORS.map((flavor) => `${flavor}/**/*`), { cwd: './dist/' }).length;
+    console.log(`\nDone: ${total} files in dist/RELEASE and dist/TRIAL, ${((Date.now() - started) / 1000).toFixed(1)} s`);
 }
 
 build().catch((error) => {
