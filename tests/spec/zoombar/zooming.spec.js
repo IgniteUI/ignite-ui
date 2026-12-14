@@ -282,6 +282,34 @@ describe.skipIf(chartBlockedByXplatformDefect())('igZoombar dragging', () => {
         expect(events.map(({ type }) => type)).toEqual(['igzoombarzoomchanged']);
         expectNear(thumb($zoombar).width(), trackWidth($zoombar) * 0.3, 3);
     });
+
+    // #2379: the drop is compared with the window the chart shows when it comes, also when the chart
+    // was zoomed while the drag was in progress (here from windowDragEnded, the last event before the
+    // drop), by the zoombar (as a turn of the wheel or the zoom method does) or by the page. Compared
+    // with the window the drag started from, the drop passed the chart the window it already showed,
+    // with zoomChanging and zoomChanged, and the zoombar then ignored the next zoom of the chart (#454).
+    it.each([
+        ['the zoombar', ($chart, $zoombar) => $zoombar.igZoombar('zoom', 10, 30), []],
+        ['the page', ($chart) => $chart.igDataChart('option', 'windowRect', { left: 0.1, top: 0, width: 0.3, height: 1 }), ['igzoombarzoomchanged']],
+    ])('changes nothing on the drop when %s zooms the chart while the window is dragged, with zoomAction "deferred"', async (by, zoomChart, zoomEvents) => {
+        const { $chart, $zoombar } = await zoomedChart({ zoomAction: 'deferred' });
+        $zoombar.one('igzoombarwindowdragended', () => {
+            zoomChart($chart, $zoombar);
+        });
+        const events = recordEvents($zoombar, ['igzoombarzoomchanging', 'igzoombarzoomchanged']);
+
+        await dragBy(thumb($zoombar), trackWidth($zoombar) * 0.2);
+
+        expect(events.map(({ type }) => type)).toEqual(zoomEvents);
+        expectWindow(zoomWindow($zoombar), { left: 10, width: 30 });
+        expectWindow(chartWindow($chart), { left: 10, width: 30 });
+
+        events.length = 0;
+        $chart.igDataChart('option', 'windowRect', { left: 0.3, top: 0, width: 0.25, height: 1 });
+
+        expect(events.map(({ type }) => type)).toEqual(['igzoombarzoomchanged']);
+        expectNear(thumb($zoombar).width(), trackWidth($zoombar) * 0.25, 3);
+    });
 });
 
 describe.skipIf(chartBlockedByXplatformDefect())('igZoombar clicks beside the window', () => {
