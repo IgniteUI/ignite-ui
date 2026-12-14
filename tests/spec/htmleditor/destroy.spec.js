@@ -1,7 +1,7 @@
 // igHtmlEditor's destroy: it takes away what it rendered, with the popovers its dialogs and colour
 // pickers put into <body>, and its handlers.
 import { describe, expect, it } from 'vitest';
-import { clickExactly, fixture } from '#harness';
+import { clickExactly, fixture, recordEvents } from '#harness';
 import { createHtmlEditor, htmlEditor, loadHtmlEditor } from './htmleditor.js';
 
 const $ = await loadHtmlEditor();
@@ -48,10 +48,6 @@ describe('igHtmlEditor destroy', () => {
         expect([...document.body.children].filter((element) => !before.includes(element))).toEqual([]);
     });
 
-    // Known bug HTMLEDITOR-DESTROY-LEAK, #2523 (tests/README.md): the editor binds a click handler on the
-    // document, a resize handler on the window and an actionExecuted handler on its element without
-    // its event namespace (_bindWorkspaceEvents), and destroy does not unbind them. Each holds the
-    // destroyed editor.
     it('leaves no handler of its own on the document, the window or its element', () => {
         const $element = $('<div></div>');
         const before = boundHandlers($element[0]);
@@ -62,5 +58,38 @@ describe('igHtmlEditor destroy', () => {
         $editor.igHtmlEditor('destroy');
 
         expect(added(before, boundHandlers($editor[0]))).toEqual([]);
+    });
+
+    // Calling the widget again with options runs its init again, which binds the handlers again.
+    it('leaves no handler of its own after it was initialized again', () => {
+        const $element = $('<div></div>');
+        const before = boundHandlers($element[0]);
+        const $editor = createHtmlEditor();
+        $editor.igHtmlEditor({});
+
+        $editor.igHtmlEditor('destroy');
+
+        expect(added(before, boundHandlers($editor[0]))).toEqual([]);
+    });
+
+    // The document and the window are shared, and the page may handle the editor's events on its element:
+    // destroy takes away the handlers of the destroyed editor only.
+    it('leaves the page its own handlers, and another editor resizing with the window and closing its dialog on a click outside', async () => {
+        const $other = createHtmlEditor();
+        const other = htmlEditor($other);
+        const resized = recordEvents($other, ['ightmleditorworkspaceresized']);
+        const $editor = createHtmlEditor();
+        const executed = recordEvents($editor, ['ightmleditoractionexecuted']);
+        $editor.igHtmlEditor('destroy');
+
+        $editor.trigger('ightmleditoractionexecuted', { actionName: 'bold' });
+        expect(executed).toHaveLength(1);
+        window.dispatchEvent(new Event('resize'));
+        expect(resized).toHaveLength(1);
+
+        await clickExactly(other.item('link'));
+        await expect.poll(() => other.linkDialog.shown()).toBe(true);
+        await clickExactly($('<button type="button">Outside</button>').appendTo(fixture()));
+        await expect.poll(() => other.linkDialog.hidden()).toBe(true);
     });
 });

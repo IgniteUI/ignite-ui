@@ -52,6 +52,10 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igHtmlEditor: `destroy` removes the editor's `click` handler from `document`, its `resize` handler from `window` and
+  its handler of the `actionExecuted` event from the element the editor was created on. They used to stay, so every
+  destroyed editor stayed in memory and kept handling clicks on the page and window resizes.
+  ([#2523](https://github.com/IgniteUI/ignite-ui/issues/2523))
 - igScroll: holding the mouse button on the track of a custom scrollbar stops at the pointer also when a page moves
   the thumb farther than its own length, as the default page (`bigIncrementStep` not set) does unless the thumb is
   at its minimum size. Since 18.1 the thumb could jump over the pointer there, and the content scrolled on to its

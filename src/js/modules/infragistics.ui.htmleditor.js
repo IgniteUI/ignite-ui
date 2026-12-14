@@ -1932,24 +1932,28 @@
                 self._trigger(e.type, e, { owner: self });
             });
 
-            this.element.on("ightmleditoractionexecuted", function (e, ui) {
+            // Kept and reused by a repeated _init, so that destroy can unbind them (#2523)
+            this._onActionExecuted = this._onActionExecuted || function (e, ui) {
                 if (ui.actionName.toLowerCase() === self.events.undo ||
                     ui.actionName.toLowerCase() === self.events.redo) {
                     self._trigger(ui.actionName.toLowerCase(), e, { owner: self });
                     e.stopImmediatePropagation();
                 }
-            });
+            };
+            this.element.on("ightmleditoractionexecuted", this._onActionExecuted);
 
-            $(document).on('click', function (e) {
+            this._onDocumentClick = this._onDocumentClick || function (e) {
                 var $tarParents = $(e.target).parents();
 
                 // Hide all popovers except when clicking on one of them
                 if (!$tarParents.is(".ui-igpopover") && !$tarParents.is(".ui-igcombo-list")) {
                     self._hideDialogs();
                 }
-            });
+            };
+            $(document).on('click', this._onDocumentClick);
 
-            $(window).on("resize", this._resizeWorkspaceHandler.bind(this));
+            this._onWindowResize = this._onWindowResize || this._resizeWorkspaceHandler.bind(this);
+            $(window).on("resize", this._onWindowResize);
 
         },
         _viewSource: function () {
@@ -2338,6 +2342,13 @@
             */
             this._superApply(arguments);
             $(this.workspace.contentWindow).off();
+
+            // Each by its function (#2523): off() without one would remove every handler of the type
+            if (this._onWindowResize) {
+                this.element.off("ightmleditoractionexecuted", this._onActionExecuted);
+                $(document).off("click", this._onDocumentClick);
+                $(window).off("resize", this._onWindowResize);
+            }
             this._destroyPopovers();
             this._viewSourceBtn.igButton("destroy");
             this.element.removeClass(this.css.htmlEditor)
