@@ -74,6 +74,7 @@ The tests that are red for a known product bug:
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TILEMANAGER-OPTION-MESSAGE` | igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` at runtime throws an error with an empty message: it reads `errorSettingOption` from its own resources, which do not have it (a regression since 17.2, when it read the splitter's text) | `tilemanager/splitter.spec.js` › *igTileManager splitterOptions after create* › *says why it refuses to change collapsible* | all | #2398 |
+| `KO-IMMEDIATE-IGNORES-MODEL` | The Knockout bindings of igCurrencyEditor, igPercentEditor and igNumericEditor with `updateMode: "immediate"`: after the user enters and leaves the editor, it ignores the next value the view model sets and later writes its old one back. The binding's `textChanged` handler marks the editor to skip the next update, also when the value did not change (focus and blur swap the display and edit text), so Knockout calls no update that would clear the mark (a regression since 17.1, 46626b6, #577) | `knockout/currency-editor/update-mode.spec.js` › *igCurrencyEditor Knockout binding: updateMode* › *with updateMode "immediate", shows the value the view model sets after the user picked a drop-down item* | all | #2530 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
