@@ -1327,7 +1327,8 @@
 				var elemObject = $(inElement);
 
 				if (elemObject.length) {
-					elemObject.on({
+					/* The same handler each time, kept so that destroy can unbind it */
+					this._linkedHBarEvts = this._linkedHBarEvts || {
 						scroll: function (e) {
 							var ignoreSync = self._ignoreHScrollBarEvents;
 							self._ignoreHScrollBarEvents = false;
@@ -1344,7 +1345,8 @@
 								}
 							}
 						}
-					});
+					};
+					elemObject.on(this._linkedHBarEvts);
 
 					if (this._linkedHBar && this._linkedHBar[ 0 ] !== elemObject[ 0 ]) {
 						//make sure if there ware prviously linked another scrollbar to not scroll
@@ -1366,7 +1368,8 @@
 				var elemObject = $(inElement);
 
 				if (elemObject.length) {
-					elemObject.on({
+					/* The same handler each time, kept so that destroy can unbind it */
+					this._linkedVBarEvts = this._linkedVBarEvts || {
 						scroll: function (e) {
 							var ignoreSync = self._ignoreVScrollBarEvents;
 							self._ignoreVScrollBarEvents = false;
@@ -1385,7 +1388,8 @@
 							}
 						}
 
-					});
+					};
+					elemObject.on(this._linkedVBarEvts);
 
 					if (this._linkedVBar && this._linkedVBar[ 0 ] !== elemObject[ 0 ]) {
 						//make sure if there ware prviously linked another scrollbar to not scroll
@@ -2954,8 +2958,8 @@
 			} else {
 				/* Check of the mouse is over the vertical thumb drag. This means it has reached the position of where the mouse is currently held (on the vertical track) and scrolling should stop. */
 				var dragStartY = this._getTransform3dValueY(this._vBarDrag);
-				if (this._mTrackLastPosV > dragStartY &&
-					this._mTrackLastPosV < dragStartY + this._vDragHeight) {
+				if (step < 0 ? this._mTrackLastPosV > dragStartY :
+					this._mTrackLastPosV < dragStartY + this._vBarDrag.height()) {
 
 					return;
 				}
@@ -3098,7 +3102,7 @@
 				bNoCancel;
 
 			this._mTrackLastPosV = event.offsetY;
-			if (event.offsetY > dragStartY + this._vDragHeight) {
+			if (event.offsetY > dragStartY + this._vBarDrag.height()) {
 				/* Scroll down */
 				this._lastBigIncDirV = 1;
 				bNoCancel = this._trigger("scrolling", null, {
@@ -3456,8 +3460,8 @@
 				var dragStartX = this._getTransform3dValueX(this._hBarDrag);
 
 				//Check if the mouse is over the horizontal thumb drag. This means it has reached the position of where the mouse is currently held (on the horizontal track) and scrolling should stop.
-				if (this._mTrackLastPosH > dragStartX &&
-					this._mTrackLastPosH < dragStartX + this._hDragWidth) {
+				if (step < 0 ? this._mTrackLastPosH > dragStartX :
+					this._mTrackLastPosH < dragStartX + this._hBarDrag.width()) {
 					return;
 				}
 
@@ -3619,7 +3623,7 @@
 				bNoCancel;
 
 			this._mTrackLastPosH = event.offsetX;
-			if (event.offsetX > dragStartX + this._hDragWidth) {
+			if (event.offsetX > dragStartX + this._hBarDrag.width()) {
 				//Scroll right
 				this._lastBigIncDirH = 1;
 				bNoCancel = this._trigger("scrolling", null, {
@@ -4039,8 +4043,14 @@
 				this._observer.disconnect();
 			}
 			if (this._evts) {
-				this.element.off(this._evts);
+				this._container.off(this._evts);
 				delete this._evts;
+				if (this._linkedHBar && this._linkedHBarEvts) {
+					this._linkedHBar.off(this._linkedHBarEvts);
+				}
+				if (this._linkedVBar && this._linkedVBarEvts) {
+					this._linkedVBar.off(this._linkedVBarEvts);
+				}
 
 				if (this._hBarDrag) {
 					this._hBarDrag.remove();

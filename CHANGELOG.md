@@ -52,6 +52,30 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igScroll: holding the mouse button on the track of a custom scrollbar stops at the pointer also when a page moves
+  the thumb farther than its own length, as the default page (`bigIncrementStep` not set) does unless the thumb is
+  at its minimum size. Since 18.1 the thumb could jump over the pointer there, and the content scrolled on to its
+  end or its start.
+  ([#2507](https://github.com/IgniteUI/ignite-ui/issues/2507))
+- igScroll: holding the mouse button on the track of a custom scrollbar scrolls the content a page at a time until
+  the thumb reaches the pointer, and stops there. Since 17.2 it scrolled on past the pointer, usually to the end of
+  the content; a press on the track beside the thumb, level with it, started such scrolling too, and on a track
+  shorter than 100px a press just past the thumb did nothing.
+  ([#2498](https://github.com/IgniteUI/ignite-ui/issues/2498))
+- igScroll: `destroy` removes igScroll's event handlers from the scrolled content, also with `modifyDOM` (the
+  default), and from the elements given as `scrollbarH` and `scrollbarV`. They used to stay, so the destroyed
+  igScroll stayed in memory, and the keyboard, the mouse wheel and those elements still scrolled its content.
+  ([#2493](https://github.com/IgniteUI/ignite-ui/issues/2493))
+- igCombo Knockout binding: a combo that is destroyed, or removed by Knockout (an `if` that turns false, a
+  `foreach` item that is removed), no longer stays in memory through the view model. Its drop-down and items kept
+  their bindings to the data source and to the records, and a destroyed combo kept them all, together with the
+  binding's `selectionChanged` handler, and changing `selectedItems` afterwards threw
+  `cannot call methods on igCombo prior to initialization`.
+  ([#2461](https://github.com/IgniteUI/ignite-ui/issues/2461))
+- igCombo Knockout binding: a change of the data source no longer leaves the list items it replaced bound to
+  the records that are observables. Each change added one more subscription to every such record, which kept
+  the combo in memory until the record changed, also after the combo was removed.
+  ([#2490](https://github.com/IgniteUI/ignite-ui/issues/2490))
 - igDateEditor, igDatePicker, igTimePicker: `getSelectedDate` returns `null` when the editor is empty. It threw
   `TypeError: Cannot read properties of null (reading 'getTime')`, for example when a form read the date of an
   optional field the user had left empty or cleared. ([#2418](https://github.com/IgniteUI/ignite-ui/issues/2418))
@@ -272,6 +296,21 @@ adds an entry under "Unreleased" in the same pull request.
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
   en-US, an igCurrencyEditor kept 1234.567 and took a typed 99.999. `minDecimals` and `maxDecimals` set on the
   editor stay as they are. ([#2408](https://github.com/IgniteUI/ignite-ui/issues/2408))
+- igUpload: a file over `maxFileSize`, or one the server refuses as too big, is reported in `onError` with the
+  message `errorMessageFileSizeExceeded` of the upload's language or of its `locale` option again. Since 17.2 the
+  message was empty, unless the `locale` option set `errorMessageMaxFileSizeExceeded`, which is still used when it
+  is set. With `useSingleRequest`, the event had the ids of the files as its `errorMessage` and the message as its
+  `fileId`; it now has the message as `errorMessage` and the ids as `fileId`.
+  ([#2397](https://github.com/IgniteUI/ignite-ui/issues/2397))
+- igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` after the tile manager is created throws
+  "Error setting option." again, in the tile manager's language. Since 17.2 the error had an empty message, unless
+  the `locale` option gave it one, which it still does.
+  ([#2398](https://github.com/IgniteUI/ignite-ui/issues/2398))
+- igZoombar: with `zoomAction: "deferred"`, dropping the zoom window or one of its handles zooms the chart to that
+  window, with `zoomChanging` and `zoomChanged`. The window used to go back to where the drag started, the chart was
+  not zoomed, and the zoombar then ignored the next zoom of the chart. A click anywhere on the page also no longer
+  throws `Cannot read properties of undefined (reading 'left')` before the first drag, or puts the window and the
+  chart back where the last drag started. ([#2379](https://github.com/IgniteUI/ignite-ui/issues/2379))
 - igZoombar: with jQuery UI 1.14 the left and right scroll buttons of the zoombar's scrollbar show their arrows
   again. jQuery UI 1.14 ignores the `icons` and `text` options the zoombar gave the buttons, so they were empty.
   ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))

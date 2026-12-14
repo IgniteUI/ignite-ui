@@ -23,7 +23,8 @@
 	$.ig.locale.hu.TileManager = {
 			renderDataError: "Az adatokat nem sikerült lekérni vagy elemezni.",
 		    setOptionItemsLengthError: "Az elemkonfigurációk hossza nem egyezik meg a lapok számával.",
-			setOptionError: "A futásidejű változtatások nem engedélyezettek ennél az opciónál."
+			setOptionError: "A futásidejű változtatások nem engedélyezettek ennél az opciónál.",
+			errorSettingOption: "Hiba az opció beállításakor."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.hu.TileManager;

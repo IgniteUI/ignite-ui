@@ -22,7 +22,8 @@
 
 	$.ig.locale.de.TileManager = {
 		    renderDataError: "Die Daten wurden nicht erfolgreich abgerufen oder analysiert.",
-		    setOptionItemsLengthError: "The length of the items configurations does not match the number of the tiles."
+		    setOptionItemsLengthError: "The length of the items configurations does not match the number of the tiles.",
+		    errorSettingOption: "Option der Fehlereinstellung."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.de.TileManager;
