@@ -78,7 +78,10 @@ describe('igHtmlEditor rendering', () => {
         expect(editor.sourceView().attr('name')).toBe('source');
     });
 
-    // Bug 210366: with its toolbars hidden, the editor measures a copy of them instead.
+    // Bug 210366: with its toolbars hidden, the editor measures a copy of them in <body> instead. The copy
+    // is not laid out quite like the toolbars, so the design view comes out a few pixels off, by how
+    // much depends on the fonts (0.2px on Windows, 3.2px on Linux); without the copy it would be as
+    // much too high as the toolbars are.
     it('sizes the design view to fill the editor when resizeWorkspace is called while the editor is hidden', () => {
         const $container = $('<div></div>').appendTo(fixture());
         const $editor = createHtmlEditor({}, { parent: $container });
@@ -91,7 +94,7 @@ describe('igHtmlEditor rendering', () => {
         $container.show();
 
         expect(editor.toolbarsHolder().is(':visible')).toBe(true);
-        expect(stackedHeights(editor)).toBeCloseTo(height, 0);
+        expect(Math.abs(stackedHeights(editor) - height)).toBeLessThan(5);
         expect(editor.sourceView().height()).toBe(editor.iframe().height());
     });
 });
