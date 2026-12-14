@@ -24,15 +24,26 @@ function editorWithSelection(html, text) {
 }
 
 describe('igHtmlEditor text formatting', () => {
-    // The tests that click a button do not check its state afterwards: with jQuery 1.9 a button that
-    // toggles switches itself off again after the editor has selected it for the new format.
     it.each(Object.keys(FORMATS))('formats the selected text %s with its toolbar button', async (format) => {
         const { editor } = editorWithSelection('<p>test</p>', 'test');
+        expect(editor.isSelected(format)).toBe(false);
 
         await clickExactly(editor.item(format));
 
         expect(editor.html()).toBe(`<p><span style="${FORMATS[format].style}">test</span></p>`);
         expect(textStyle(editor.textNode('test'))).toMatchObject(FORMATS[format].looks);
+        expect(editor.isSelected(format)).toBe(true);
+    });
+
+    it('makes bold text normal again with a second click on the Bold button, and deselects the button', async () => {
+        const { editor } = editorWithSelection('<p>test</p>', 'test');
+        await clickExactly(editor.item('Bold'));
+        expect(editor.isSelected('Bold')).toBe(true);
+
+        await clickExactly(editor.item('Bold'));
+
+        expect(textStyle(editor.textNode('test')).fontWeight).toBe('400');
+        expect(editor.isSelected('Bold')).toBe(false);
     });
 
     it.each(Object.keys(FORMATS))('formats the selected text %s with executeAction, and its toolbar button shows it', (format) => {
@@ -57,6 +68,7 @@ describe('igHtmlEditor text formatting', () => {
         expect(textStyle(editor.textNode('test'))).toMatchObject({
             fontWeight: '700', fontStyle: 'italic', decorations: ['line-through', 'underline'],
         });
+        expect(Object.keys(FORMATS).filter((format) => editor.isSelected(format))).toEqual(Object.keys(FORMATS));
     });
 
     it('makes only the selected paragraph bold with executeAction, among other blocks', () => {
