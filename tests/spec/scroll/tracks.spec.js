@@ -133,13 +133,6 @@ describe('igScroll scrollbar tracks', () => {
     // the pointer, or on the page with which it reaches or passes it. Either leaves the thumb less than
     // a page's move from the pointer, and the content short of its end; a hold that scrolls on leaves
     // the thumb a page or more past the pointer.
-    //
-    // Known bug SCROLL-TRACK-HOLD-PAGE, #2507 (tests/README.md): since 647946ccd (18.1) a thumb is
-    // track² / content px long (at least minThumbSize) and is placed over the track less the thumb,
-    // so a page of the element's length moves it farther than its length (before, it was track ×
-    // element / content px, and a page moved it exactly its length). The thumb jumps the pointer, the
-    // check in _scrollTimeoutY and _scrollTimeoutX (the pointer inside the thumb) never holds, and the
-    // content scrolls on to the end.
     it.each([
         { axis: 'vertical', track: 'vTrack', options: { scrollHeight: 2000 }, at: { offsetY: 214 } },
         { axis: 'horizontal', track: 'hTrack', options: { scrollWidth: 3000 }, at: { offsetX: 334 } },
@@ -170,6 +163,36 @@ describe('igScroll scrollbar tracks', () => {
         const away = Math.max(thumbStart - pointer, pointer - thumbEnd, 0);
         expect(away, `the thumb, ${Math.round(thumbStart)} to ${Math.round(thumbEnd)}px along the track, is no more than a page's move (${Math.round(pageMove)}px) from the pointer at ${pointer}px`).toBeLessThanOrEqual(pageMove);
         expect(scrolled($scroll)[start], 'the content stops short of its end').toBeLessThan(scrollable);
+    });
+
+    // The same towards the start of the tracks, from the end of the content: the points, 141px and
+    // 221px along the tracks, are in the middle of the gap between the thumb after the second page back
+    // and after the third (136–146px, 216–226px), 5px from either side on jQuery 1.9, 3 and 4 alike.
+    it.each([
+        { way: 'up', axis: 'vertical', track: 'vTrack', options: { scrollHeight: 2000, scrollTop: 1600 }, at: { offsetY: 141 } },
+        { way: 'left', axis: 'horizontal', track: 'hTrack', options: { scrollWidth: 3000, scrollLeft: 2400 }, at: { offsetX: 221 } },
+    ])('stops scrolling $way with the thumb at the pointer when the mouse button is held on the $axis track and a page moves the thumb farther than its length', async ({ axis, track, options, at }) => {
+        await hover(outside());
+        const $scroll = mountScroll(options);
+        await thumbFollows($scroll, axis);
+        const $track = parts($scroll)[track]();
+        const record = recordSteps($scroll);
+
+        trigger($track, 'mousedown', at);
+        await expect.poll(() => record.steps().length).toBeGreaterThanOrEqual(2);
+        await untilStill($scroll, { interval: HOLD_STEP * 6 });
+        trigger($track, 'mouseup');
+
+        const [start, length] = axis === 'vertical' ? ['top', 'height'] : ['left', 'width'];
+        const { at: thumbStart } = thumbPlace($scroll, axis);
+        const thumbEnd = thumbStart + parts($scroll)[track === 'vTrack' ? 'vThumb' : 'hThumb']()[0].getBoundingClientRect()[length];
+        const room = $scroll[0].getBoundingClientRect()[length];
+        const scrollable = (options.scrollHeight ?? options.scrollWidth) - room;
+        const pageMove = room / scrollable * ($track[0].getBoundingClientRect()[length] - (thumbEnd - thumbStart));
+        const pointer = at.offsetY ?? at.offsetX;
+        const away = Math.max(thumbStart - pointer, pointer - thumbEnd, 0);
+        expect(away, `the thumb, ${Math.round(thumbStart)} to ${Math.round(thumbEnd)}px along the track, is no more than a page's move (${Math.round(pageMove)}px) from the pointer at ${pointer}px`).toBeLessThanOrEqual(pageMove);
+        expect(scrolled($scroll)[start], 'the content stops short of its start').toBeGreaterThan(0);
     });
 
     // A thumb is narrower than its track (9px of 15px with the mouse over the scrollbar, 5px without),
