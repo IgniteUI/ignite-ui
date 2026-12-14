@@ -1821,7 +1821,8 @@
                     var scope = ui.scope,
                         handler = ui.handler,
                         $eTarget = $(e.originalEvent.currentTarget),
-                        noCancel;
+                        noCancel,
+                        orig;
 
                     delete ui.scope;
                     delete ui.handler;
@@ -1866,6 +1867,14 @@
                             actionName: ui.name
                         });
                         e.stopImmediatePropagation();
+
+                        // jQuery 3 and 4 also stop the button's click; 1.9 does not, and the
+                        // button's own click handler would then toggle the button back (#2526)
+                        if (e.type === "igtoolbartoolbarbuttonclick") {
+                            for (orig = e.originalEvent; orig; orig = orig.originalEvent) {
+                                orig.stopImmediatePropagation();
+                            }
+                        }
                     }
                 });
         },

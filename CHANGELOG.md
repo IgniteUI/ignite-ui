@@ -60,6 +60,11 @@ adds an entry under "Unreleased" in the same pull request.
   the table dialog. They did nothing on such a table, which had its rows directly in the `<table>`; it now has them
   in a `<tbody>`, as with jQuery 1.9, also in the HTML that `getContent` returns.
   ([#2524](https://github.com/IgniteUI/ignite-ui/issues/2524))
+- igHtmlEditor: with jQuery 1.9, a toolbar button that toggles (Bold, Italic, Underline, Strikethrough, the align and
+  list buttons) is selected after the click that applied its format and not selected after the click that removed
+  it, as with jQuery 3 and 4. The button switched itself back after the click, so it showed the opposite of the
+  text's format.
+  ([#2526](https://github.com/IgniteUI/ignite-ui/issues/2526))
 - igScroll: holding the mouse button on the track of a custom scrollbar stops at the pointer also when a page moves
   the thumb farther than its own length, as the default page (`bigIncrementStep` not set) does unless the thumb is
   at its minimum size. Since 18.1 the thumb could jump over the pointer there, and the content scrolled on to its
