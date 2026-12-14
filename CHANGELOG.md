@@ -52,6 +52,20 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igScroll: holding the mouse button on the track of a custom scrollbar stops at the pointer also when a page moves
+  the thumb farther than its own length, as the default page (`bigIncrementStep` not set) does unless the thumb is
+  at its minimum size. Since 18.1 the thumb could jump over the pointer there, and the content scrolled on to its
+  end or its start.
+  ([#2507](https://github.com/IgniteUI/ignite-ui/issues/2507))
+- igScroll: holding the mouse button on the track of a custom scrollbar scrolls the content a page at a time until
+  the thumb reaches the pointer, and stops there. Since 17.2 it scrolled on past the pointer, usually to the end of
+  the content; a press on the track beside the thumb, level with it, started such scrolling too, and on a track
+  shorter than 100px a press just past the thumb did nothing.
+  ([#2498](https://github.com/IgniteUI/ignite-ui/issues/2498))
+- igScroll: `destroy` removes igScroll's event handlers from the scrolled content, also with `modifyDOM` (the
+  default), and from the elements given as `scrollbarH` and `scrollbarV`. They used to stay, so the destroyed
+  igScroll stayed in memory, and the keyboard, the mouse wheel and those elements still scrolled its content.
+  ([#2493](https://github.com/IgniteUI/ignite-ui/issues/2493))
 - igCombo Knockout binding: a combo that is destroyed, or removed by Knockout (an `if` that turns false, a
   `foreach` item that is removed), no longer stays in memory through the view model. Its drop-down and items kept
   their bindings to the data source and to the records, and a destroyed combo kept them all, together with the
