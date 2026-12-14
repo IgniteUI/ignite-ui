@@ -5,10 +5,10 @@
 // primary key was changed, and a click on "Add new row" starts adding a record with and without a
 // grid height and with virtualization.
 import { describe, expect, it } from 'vitest';
-import { clickExactly, createGrid, delay, loadIgnite, press, renderedRecordIds, waitForEvent } from '#harness';
+import { clickExactly, createGrid, loadIgnite, press, renderedRecordIds, waitForEvent } from '#harness';
 import { companies, companyColumns, multiRowGrid, multiRowLayouts } from './data.js';
 import {
-    addRowButton, cell, editingCells, keyOf, layoutOf, newRows, replaceText, shownValues, updatingEvent,
+    addRowButton, cell, editingCells, keyOf, layoutOf, newRows, refocused, replaceText, shownValues, updatingEvent,
 } from './updating.js';
 
 const $ = await loadIgnite({ modules: ['igGridUpdating'] });
@@ -27,13 +27,6 @@ function focusedEditor($grid) {
     const $td = $(document.activeElement).filter('input.ui-igedit-input').closest('td');
     return $td.length ? `${keyOf($grid, $td[0])} of ${$td.parent().attr('data-id') ?? 'the new record'}` : null;
 }
-
-/**
- * igGridUpdating focuses an editor when an edit starts and once more 5ms later (`_activateEditor`),
- * which takes the focus back from an editor that keys or a click moved it to in the meantime: wait
- * for that before the next input.
- */
-const refocused = () => delay(20);
 
 /**
  * Checks that the editor in each edited cell of `$rows` sits over that cell (its edges within 2 pixels
@@ -162,12 +155,15 @@ describe('igGridUpdating editing a multi-row layout', () => {
             expect(focusedEditor($grid)).toBe('ProductDescription of 1');
 
             await press('{Tab}');
+            await refocused();
             expect(focusedEditor($grid)).toBe('DateAdded of 1');
 
             await press('{Enter}');
+            await refocused();
             expect(focusedEditor($grid)).toBe('DateAdded of 2');
 
             await press('{Shift>}{Tab}{/Shift}');
+            await refocused();
             expect(focusedEditor($grid)).toBe('ProductDescription of 2');
             expect($grid.igGridUpdating('isEditing')).toBe(true);
         });
