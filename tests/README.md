@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `ZOOMBAR-DEFERRED` | igZoombar: with `zoomAction: "deferred"`, the zoom window goes back to where it was when a drag of it ends, and the chart is not zoomed: the check added for #454 takes the dragged window for no change (a regression since 2016) | `zoombar/zooming.spec.js` › *igZoombar dragging* › *zooms the chart to the window where a drag ends, with zoomAction "deferred"* | 3, 1.9 (4 once igDataChart can be created there) | #2379 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
