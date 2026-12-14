@@ -40,27 +40,31 @@ const salaryTexts = (name) => salaries().map((salary) => currencyText(name, sala
 describe('igCombo regional option', () => {
     it('formats dates with the regional settings it names, and again when the option changes', () => {
         const $combo = formattedCombo(hireDates(), 'dateLong', { regional: 'de' });
-        // "Dienstag, 1. August 2017"
         expect(itemTexts($combo)).toEqual(dateTexts('de'));
+        expect(itemTexts($combo)[0]).toBe('Dienstag, 1. August 2017');
 
         $combo.igCombo('option', 'regional', 'bg');
         expect(itemTexts($combo)).toEqual(dateTexts('bg'));
+        expect(itemTexts($combo)[0]).toBe('01 Август 2017 г.');
 
         $combo.igCombo('option', 'regional', 'ja');
         expect(itemTexts($combo)).toEqual(dateTexts('ja'));
+        expect(itemTexts($combo)[0]).toBe('2017年8月1日');
     });
 
     it('formats currencies with the global regional settings by default, and with the ones the option names', () => {
         const $combo = formattedCombo(salaries(), 'currency');
-        // "$2,600.00"
         expect(itemTexts($combo)).toEqual(salaryTexts('en-US'));
+        expect(itemTexts($combo)[0]).toBe('$2,600.00');
 
         $combo.igCombo('option', 'regional', 'bg');
         expect(itemTexts($combo)).toEqual(salaryTexts('bg'));
+        expect(itemTexts($combo)[0]).toBe('2 600,00 лв');
 
-        // Japanese yen have no decimals: "¥2,600".
+        // Japanese yen have no decimals.
         $combo.igCombo('option', 'regional', 'ja');
         expect(itemTexts($combo)).toEqual(salaryTexts('ja'));
+        expect(itemTexts($combo)[0]).toBe('¥2,600');
     });
 });
 
@@ -72,9 +76,10 @@ describe('igCombo and the global regional settings', () => {
 
         $.ig.util.changeGlobalRegional('fr');
 
-        // "Mardi 1 Août 2017", "2 600,00 €"
         expect(itemTexts($dates)).toEqual(dateTexts('fr'));
+        expect(itemTexts($dates)[0]).toBe('Mardi 1 Août 2017');
         expect(itemTexts($salaries)).toEqual(salaryTexts('fr'));
+        expect(itemTexts($salaries)[0]).toBe('2 600,00 €');
         expect(itemTexts($ownDates)).toEqual(dateTexts('de'));
     });
 });

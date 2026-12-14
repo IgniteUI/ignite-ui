@@ -102,6 +102,7 @@ describe('igCurrencyEditor spinning through the list items with isLimitedToListV
         await press('{ArrowDown}');
         expect(editor.text()).toBe('44.5');
         expect(selectedItems(editor)).toEqual(['44.5']);
+        expect(disabled(editor.spinUpButton())).toBe(false);
         await editor.blur();
         expect(editor.value()).toBe(44.5);
         expect(editor.text()).toBe('$44.50');
