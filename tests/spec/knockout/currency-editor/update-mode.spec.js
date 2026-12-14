@@ -109,12 +109,10 @@ describe('igCurrencyEditor Knockout binding: updateMode', () => {
         expectAllToHold(bound, 25, 'after the field lost the focus', { text: '$25.00' });
     });
 
-    // Known bug KO-IMMEDIATE-IGNORES-MODEL, #2530 (tests/README.md): in immediate mode the binding marks
-    // the editor not to take the next value of the observable whenever the editor's text changes, also
-    // when it only goes from the display text to the edit text and back (focus, blur); the value does
-    // not change then, so Knockout does not call the binding's update, which would clear the mark. The
-    // editor then ignores the next value the view model sets (here 32, after the reset button took the
-    // focus), and writes its own back into the observable when the user leaves it again.
+    // #2530: the editor's text also changes when it only goes from the display text to the edit text
+    // and back (focus, blur), with the same value. The editor takes the next value the view model sets
+    // all the same (here 32, after the reset button took the focus), and does not write its own back
+    // into the observable when the user enters and leaves it again.
     it('with updateMode "immediate", shows the value the view model sets after the user picked a drop-down item', async () => {
         const bound = bindShared(`${LIST}, button: 'dropdown'`);
         const [editor] = bound.editors;

@@ -321,6 +321,10 @@
 					args.owner._processValueChanging(args.text);
 					editor.data("igNumericEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
+						// #2530: for the same value Knockout calls no update, and the mark would skip the next one.
+						if (valueAccessor().value.peek() === args.owner.value()) {
+							delete editor.data("igNumericEditor")._doNotUpdate;
+						}
 						valueAccessor().value(args.owner.value());
 					} else {
 						updatePropertyValue(element, "igNumericEditor", viewModel, args.owner.value());
@@ -384,6 +388,10 @@
 					args.owner._processValueChanging(args.text);
 					editor.data("igCurrencyEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
+						// #2530: for the same value Knockout calls no update, and the mark would skip the next one.
+						if (valueAccessor().value.peek() === args.owner.value()) {
+							delete editor.data("igCurrencyEditor")._doNotUpdate;
+						}
 						valueAccessor().value(args.owner.value());
 					} else {
 						updatePropertyValue(element, "igCurrencyEditor", viewModel, args.owner.value());
@@ -445,6 +453,10 @@
 					args.owner._processValueChanging(args.text);
 					editor.data("igPercentEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
+						// #2530: for the same value Knockout calls no update, and the mark would skip the next one.
+						if (valueAccessor().value.peek() === args.owner.value()) {
+							delete editor.data("igPercentEditor")._doNotUpdate;
+						}
 						valueAccessor().value(args.owner.value());
 					} else {
 						updatePropertyValue(element, "igPercentEditor", viewModel, args.owner.value());
