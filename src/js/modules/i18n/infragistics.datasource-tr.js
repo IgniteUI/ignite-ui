@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.tr = $.ig.locale.tr || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.tr.DataSourceLocale = {
 			invalidDataSource: "Sağlanan veri kaynağı geçersiz. Bu bir skalerdir.",
 			unknownDataSource: "Veri kaynağı türü belirlenemiyor. Lütfen bunun JSON veya XML verisi olduğunu belirtin.",
@@ -47,7 +46,7 @@
 			noSaveChanges: "Değişiklikleri kaydetme başarılı olmadı. Sunucu Success nesnesini vermedi veya Success:false öğesini verdi.",
 			errorUnexpectedCustomFilterFunction: "Özel bir filtreleme işlevi için beklenmeyen bir değer sağlandı. Bir işlev veya dize bekleniyor."
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.tr.DataSourceLocale;
 	return $.ig.locale.tr.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

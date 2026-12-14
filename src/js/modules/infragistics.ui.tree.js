@@ -35,8 +35,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ui.keyCode.NUMPAD_ADD = $.ui.keyCode.NUMPAD_ADD || 107;
 	$.ui.keyCode.NUMPAD_SUBTRACT = $.ui.keyCode.NUMPAD_SUBTRACT || 109;
 	/*
@@ -1787,7 +1786,7 @@
 		},
 		_create: function () {
 			var opt = this.options;
-			this._selectedNode = [{ path: null, element: null, data: null, binding: null }];
+			this._selectedNode = [ { path: null, element: null, data: null, binding: null } ];
 			this.dataBind();
 			this.element.addClass(this.css.tree);
 
@@ -2037,13 +2036,17 @@
 				}
 				if (bindings.navigateUrlKey) {
 					schema.fields.push({
-						name: bindings.navigateUrlKey, type: "string", xpath: bindings.navigateUrlXPath
+						name: bindings.navigateUrlKey,
+type: "string",
+xpath: bindings.navigateUrlXPath
 					});
 					schema.navigateUrlKey = bindings.navigateUrlKey;
 				}
 				if (bindings.imageUrlKey) {
 					schema.fields.push({
-						name: bindings.imageUrlKey, type: "string", xpath: bindings.imageUrlXPath
+						name: bindings.imageUrlKey,
+type: "string",
+xpath: bindings.imageUrlXPath
 					});
 					schema.imageUrlKey = bindings.imageUrlKey;
 				}
@@ -2065,7 +2068,9 @@
 				}
 				if (bindings.childDataProperty) {
 					schema.fields.push({
-						name: bindings.childDataProperty, type: "object", xpath: bindings.childDataXPath
+						name: bindings.childDataProperty,
+type: "object",
+xpath: bindings.childDataXPath
 					});
 					schema.childDataProperty = bindings.childDataProperty;
 				}
@@ -2601,7 +2606,7 @@
 				self._kbNavigation(event);
 			});
 			this.element.on("focus", "a", function (event) {
-				self._focusNode(event);	
+				self._focusNode(event);
 			});
 			this.element.on("blur", "a", function (event) {
 				self._blurNode(event);
@@ -2769,8 +2774,8 @@
 				href = "#";
 			}
 
-			if (binding.targetKey && binding.targetKey.length > 0 && data.hasOwnProperty(binding.targetKey))
-			{
+			if (binding.targetKey && binding.targetKey.length > 0 &&
+				data.hasOwnProperty(binding.targetKey)) {
 				target = data[ binding.targetKey ];
 			} else {
 				target = this.options.defaultNodeTarget;
@@ -2801,8 +2806,8 @@
 			} else {
 				href = "#";
 			}
-			if (binding.targetKey && binding.targetKey.length > 0 && data.hasOwnProperty(binding.targetKey))
-			{
+			if (binding.targetKey && binding.targetKey.length > 0 &&
+				data.hasOwnProperty(binding.targetKey)) {
 				target = data[ binding.targetKey ];
 			} else {
 				target = this.options.defaultNodeTarget;
@@ -3248,7 +3253,8 @@
 			dataSource = new $.ig.DataSource({
 				dataSource: opt.dataSourceUrl + "&" +
 					this._encodeUrlPath(path, key) + "&" + this._encodeBinding(binding) +
-					"&depth=" + node.parent().attr("data-depth"), dataSourceType: "remoteUrl",
+					"&depth=" + node.parent().attr("data-depth"),
+dataSourceType: "remoteUrl",
 				responseDataKey: opt.responseDataKey
 			});
 			ul = node.children("ul");
@@ -4795,8 +4801,7 @@
 			for (i = 0; i < splitPath.length - 1; i++) {
 				if (!binding.hasOwnProperty("primaryKey")) {
 					if (data[ parseInt(splitPath[ i ], 10) ]) {
-						if (typeof data[ parseInt(splitPath[ i ], 10) ][ binding.childDataProperty ] === "function")
-						{
+						if (typeof data[ parseInt(splitPath[ i ], 10) ][ binding.childDataProperty ] === "function") {
 							data = data[ parseInt(splitPath[ i ], 10) ][ binding.childDataProperty ]();
 						} else {
 							data = data[ parseInt(splitPath[ i ], 10) ][ binding.childDataProperty ];

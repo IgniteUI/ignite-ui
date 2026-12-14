@@ -28,8 +28,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/* S.K. Fix for bug 212350: For IE11 and up msSetPointerCapture and msReleasePointerCapture are depricated. setPointerCapture and releasePointerCapture are supported from IE10 and up. */
 	var setPointerCaptureFName = typeof Element.prototype.msSetPointerCapture === "function" ?
 								"msSetPointerCapture" :
@@ -1068,15 +1067,15 @@
 			var matrix, values, posX;
 			if (jqElem.css("-webkit-transform")) {
 				matrix = jqElem.css("-webkit-transform");
-				values = matrix ? matrix.match(/-?[\d\.]+/g) : undefined;
+				values = matrix ? matrix.match(/-?[\d.]+/g) : undefined;
 				posX = values ? Number(values[ 4 ]) : 0;
 			} else if (jqElem.css("-moz-transform")) {
 				matrix = jqElem.css("-moz-transform");
-				values = matrix ? matrix.match(/-?[\d\.]+/g) : undefined;
+				values = matrix ? matrix.match(/-?[\d.]+/g) : undefined;
 				posX = values ? Number(values[ 4 ]) : 0;
 			} else if (jqElem.css("-ms-transform")) {
 				matrix = jqElem.css("-ms-transform");
-				values = matrix ? matrix.match(/-?[\d\.]+/g) : undefined;
+				values = matrix ? matrix.match(/-?[\d.]+/g) : undefined;
 				posX = values ? Number(values[ 13 ]) : 0;
 			}
 
@@ -1087,15 +1086,15 @@
 			var matrix, values, posY;
 			if (jqElem.css("-webkit-transform")) {
 				matrix = jqElem.css("-webkit-transform");
-				values = matrix ? matrix.match(/-?[\d\.]+/g) : undefined;
+				values = matrix ? matrix.match(/-?[\d.]+/g) : undefined;
 				posY = values ? Number(values[ 5 ]) : 0;
 			} else if (jqElem.css("-moz-transform")) {
 				matrix = jqElem.css("-moz-transform");
-				values = matrix ? matrix.match(/-?[\d\.]+/g) : undefined;
+				values = matrix ? matrix.match(/-?[\d.]+/g) : undefined;
 				posY = values ? Number(values[ 5 ]) : 0;
 			} else if (jqElem.css("-ms-transform")) {
 				matrix = jqElem.css("-ms-transform");
-				values = matrix ? matrix.match(/-?[\d\.]+/g) : undefined;
+				values = matrix ? matrix.match(/-?[\d.]+/g) : undefined;
 				posY = values ? Number(values[ 14 ]) : 0;
 			}
 
@@ -1842,7 +1841,7 @@
 			var numPoints = inLastFiveSpeeds.length,
 				sumXY = 0, sumX = 0, sumY = 0, sumXX = 0;
 
-			for (var pointIndex = 0; pointIndex < numPoints ; pointIndex++) {
+			for (var pointIndex = 0; pointIndex < numPoints; pointIndex++) {
 				/* pointX - The x coordinate for the [pointIndex] speed */
 				/* pointY - The y coordinate for the [pointIndex] speed */
 				var pointX = pointIndex,
@@ -1912,7 +1911,7 @@
 			if (useTransform) {
 				if (!useDestination) {
 					var matrix = this._content.css("-webkit-transform");
-					var values = matrix ? matrix.match(/-?[\d\.]+/g) : undefined;
+					var values = matrix ? matrix.match(/-?[\d.]+/g) : undefined;
 					destX = values ? Number(values[ 4 ]) : -this._getContentPositionX();
 				} else {
 					destX = inDestX;
@@ -1922,7 +1921,7 @@
 					for (index = 0; index < this._linkedHElems.length; index++) {
 						//get the current X position
 						var matrixElem = this._linkedHElems[ index ].css("-webkit-transform");
-						var valuesElem = matrixElem ? matrixElem.match(/-?[\d\.]+/g) : undefined;
+						var valuesElem = matrixElem ? matrixElem.match(/-?[\d.]+/g) : undefined;
 						var destY = valuesElem ? Number(valuesElem[ 5 ]) : 0;
 
 						if (this._linkedHElems[ index ].data("igScroll")  !== undefined &&
@@ -1975,7 +1974,7 @@
 			if (useTransform) {
 				if (!useDestination) {
 					var matrix = this._content.css("-webkit-transform");
-					var values = matrix ? matrix.match(/-?[\d\.]+/g) : undefined;
+					var values = matrix ? matrix.match(/-?[\d.]+/g) : undefined;
 					destY = values ? Number(values[ 5 ]) : -this._getContentPositionY();
 				} else {
 					destY = inDestY;
@@ -1985,7 +1984,7 @@
 					for (index = 0; index < this._linkedVElems.length; index++) {
 						//get the current X position
 						var matrixElem = this._linkedVElems[ index ].css("-webkit-transform");
-						var valuesElem = matrixElem ? matrixElem.match(/-?[\d\.]+/g) : undefined;
+						var valuesElem = matrixElem ? matrixElem.match(/-?[\d.]+/g) : undefined;
 						var destX = valuesElem ? Number(valuesElem[ 4 ]) : 0;
 
 						if (this._linkedVElems[ index ].data("igScroll") !== undefined &&
@@ -2185,8 +2184,7 @@
 				this._scrollFromSyncContentH = false;
 			}
 
-			if (!this._bInternalScroll)
-			{
+			if (!this._bInternalScroll) {
 				var posX, posY;
 				if (this.options.scrollOnlyHBar) {
 					posX = this._getScrollbarHPosition();
@@ -3352,8 +3350,7 @@
 		},
 
 		/** Calculates the horizontal drag width and returns it in percents based on the horizontal track width */
-		_calculateHDragWidth: function ()
-		{
+		_calculateHDragWidth: function () {
 			var dragWidthPx,
 				minSize = parseInt(this.options.minThumbSize, 10);
 
@@ -3869,7 +3866,6 @@
 			}
 
 			var self = this,
-				animationID,
 				calculatedDest;
 
 			function updateCSS() {
@@ -3904,7 +3900,7 @@
 			}
 
 			/* calculate the css style before the next frame so we don't slow down the scrolling */
-			animationID = requestAnimationFrame(updateCSS);
+			requestAnimationFrame(updateCSS);
 		},
 
 		/** Hides the full/simple scrollbars. */

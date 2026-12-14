@@ -12,7 +12,6 @@
 import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
-import { OPEN_SOURCE } from './build/open-source.mjs';
 
 const shippedSources = {
     ...js.configs.recommended.rules,
@@ -26,12 +25,20 @@ const shippedSources = {
     'no-prototype-builtins': 'off',
     // Variables are declared with an initial value at the top of a function and assigned later.
     'no-useless-assignment': 'off',
+    // The rule wants `new Error(message, { cause })`, which ES5 does not have.
+    'preserve-caught-error': 'off',
 
     // What .jshintrc enabled, and JSHint warnings that were on by default.
     'camelcase': 'error',
     'curly': 'error',
     'eqeqeq': 'error',
-    'new-cap': ['error', { capIsNewExceptions: ['GetEditorProvider'], newIsCapExceptions: ['addDays'] }],
+    // Public names that do not follow the rule: jQuery's $.Deferred(), two functions of $.ig.util, and
+    // the classes named after their widget ($.ig.igValidatorRequiredRule).
+    'new-cap': ['error', {
+        capIsNewExceptions: ['Deferred', 'GetEditorProvider', 'IMEtoENNumbersMapping', 'IMEtoNumberString'],
+        newIsCapExceptions: ['addDays'],
+        newIsCapExceptionPattern: '^\\$\\.ig\\.ig[A-Z]',
+    }],
     'no-bitwise': 'error',
     'no-caller': 'error',
     'no-eval': 'error',
@@ -114,9 +121,6 @@ export default [
             'dist/', 'coverage/', 'test-results/',
             // Not covered here: the wrappers, the apps and the samples.
             'apps/', 'demos/', 'packages/', 'samples/',
-            // The open-source modules: they were checked with JSHint and JSCS (Gruntfile.js) and do
-            // not pass these rules yet. Bringing them over is its own change.
-            ...OPEN_SOURCE.map((pattern) => `src/${pattern}`),
             // The Grunt and karma tooling and the QUnit tests it runs, until they are replaced.
             'Gruntfile.js', 'karma.conf.js', 'build/Reporter*.js', 'build/packages/', 'tests/unit/', 'tests/test-patch.js',
         ],
@@ -138,8 +142,9 @@ export default [
         rules: shippedSources,
     },
     {
-        // Localized strings: one string per line, and the resource keys are part of the public API.
-        files: ['src/**/i18n/*.js'],
+        // Localized strings and regional settings: one string or list per line, and the resource keys are
+        // part of the public API.
+        files: ['src/**/i18n/**/*.js'],
         rules: {
             'camelcase': 'off',
             '@stylistic/max-len': 'off',

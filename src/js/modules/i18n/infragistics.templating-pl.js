@@ -9,19 +9,18 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pl = $.ig.locale.pl || {};
 	$.ig.Templating = $.ig.Templating || {};
-	
+
 	$.ig.locale.pl.Templating = {
-			undefinedArgument: 'Wystąpił błąd podczas próby pobrania właściwości źródła danych: ',
+			undefinedArgument: "Wystąpił błąd podczas próby pobrania właściwości źródła danych: ",
 			noAdvancedTemplating: 'Zaawansowany silnik szablonów nie został załadowany, aby obsługiwać {{if}} lub {{each}}. Dołącz moduł "infragistics.templating.advanced.js", aby korzystać z zaawansowanych funkcji szablonów.'
 	};
 

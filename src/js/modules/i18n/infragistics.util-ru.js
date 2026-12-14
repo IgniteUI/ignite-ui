@@ -7,19 +7,21 @@
 *
 */
 
+/*global igRoot */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define( [], factory );
 	} else {
 		return factory();
 	}
-}
-(function () {
+}(function () {
 	window.igRoot = window.igRoot || {};
 	/* jshint ignore:start */
+	/* eslint-disable no-use-before-define -- kept as it was: $ is declared further down */
 	if (window.$ !== undefined || typeof $ === "function") {
 		window.igRoot = window.$ || $;
 	}
+	/* eslint-enable no-use-before-define */
 	/* jshint ignore:end */
 
 	//window.$ = window.$ || window.igRoot;
@@ -53,7 +55,7 @@
 			    defaultSummaryMethodLabelSum: "Сумма = ",
 			    defaultSummaryMethodLabelAvg: "Ср. = ",
 			    defaultSummaryMethodLabelCount: "Кол-во = "
-	}
+	};
 
 	$.ig.util.locale = $.ig.util.locale || $.ig.locale.ru.util;
 	return igRoot;

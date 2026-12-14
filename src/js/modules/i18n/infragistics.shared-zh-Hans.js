@@ -9,20 +9,19 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
+	$.ig.locale[ "zh-Hans" ] = $.ig.locale[ "zh-Hans" ] || {};
 	$.ig.SharedLocale = $.ig.SharedLocale || {};
-	
-	$.ig.locale['zh-Hans'].SharedLocale = {
+
+	$.ig.locale[ "zh-Hans" ].SharedLocale = {
 
 	};
-$.ig.SharedLocale.locale = $.ig.SharedLocale.locale || $.ig.locale['zh-Hans'].SharedLocale;
-return $.ig.locale['zh-Hans'].SharedLocale;
+$.ig.SharedLocale.locale = $.ig.SharedLocale.locale || $.ig.locale[ "zh-Hans" ].SharedLocale;
+return $.ig.locale[ "zh-Hans" ].SharedLocale;
 }));// REMOVE_FROM_COMBINED_FILES

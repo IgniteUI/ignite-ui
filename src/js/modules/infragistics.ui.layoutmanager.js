@@ -28,8 +28,7 @@
         // Browser globals
         return factory(jQuery);
     }
-}
-    (function ($) {
+}(function ($) {
         /*
             igLayoutManager is a widget based on jQuery UI that implements different layout modes - flow layout, vertical layout,
             a border layout, which divides the container into left/right/footer/header/center regions, responsive and fluid column layout based on 12 columns,
@@ -1642,7 +1641,7 @@
                     };
 
                 // Sort the items from left to right and top to bottom
-                items = items.sort(compareFunc);
+                items.sort(compareFunc);
             },
             _renderGlItemsFromItemsConfig: function (initialRendering) {
                 var i,
@@ -1997,7 +1996,8 @@
 
                 // Reflow is needed when vertical scrollbar appeared or disappeared and columnWidth
                 // is in percent or is fixed and enough space for new column is available.
-                colsCouldBeAdjusted = gl.columnWidth && !Array.isArray(gl.columnWidth) && (gl.cols !==
+                colsCouldBeAdjusted = gl.columnWidth && !Array.isArray(gl.columnWidth) &&
+                    (gl.cols !==
                     Math.floor(newContainerWidthNoScroll / (gl.columnWidth + gl.marginLeft)));
                 reflowNeeded = (gl.containerWidthNoScroll !== newContainerWidthNoScroll &&
                     (this._hasGlColumnWidthRatio() || this._hasGlColumnWidthAsterisks() ||
@@ -2138,7 +2138,7 @@
                                 gl.cols = gl.initialCols;
                             } else {
                                 gl.cols = newColCount;
-                                helperArray = [[]];
+                                helperArray = [ [] ];
                                 helperArray[ 0 ].length = gl.cols || 0;
 
                                 // Rearrange items to best fit in the container and to keep their original order

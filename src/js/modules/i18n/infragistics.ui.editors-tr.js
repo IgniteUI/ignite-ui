@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.tr = $.ig.locale.tr || {};
 
 	$.ig.locale.tr.Editor = {
-		spinUpperTitle: 'Artış',
-		spinLowerTitle: 'Azalış',
-		buttonTitle: 'Listeyi göster',
-		clearTitle: 'Değeri temizle',
-		ariaTextEditorFieldLabel: 'Metin Düzenleyici',
-		ariaNumericEditorFieldLabel: 'Sayısal Düzenleyici',
-		ariaCurrencyEditorFieldLabel: 'Para Birimi Düzenleyicisi',
-		ariaPercentEditorFieldLabel: 'Yüzde Düzenleyici',
-		ariaMaskEditorFieldLabel: 'Maske Düzenleyici',
-		ariaDateEditorFieldLabel: 'Tarih Düzenleyici',
-		ariaDatePickerFieldLabel: 'Tarih Seçici',
+		spinUpperTitle: "Artış",
+		spinLowerTitle: "Azalış",
+		buttonTitle: "Listeyi göster",
+		clearTitle: "Değeri temizle",
+		ariaTextEditorFieldLabel: "Metin Düzenleyici",
+		ariaNumericEditorFieldLabel: "Sayısal Düzenleyici",
+		ariaCurrencyEditorFieldLabel: "Para Birimi Düzenleyicisi",
+		ariaPercentEditorFieldLabel: "Yüzde Düzenleyici",
+		ariaMaskEditorFieldLabel: "Maske Düzenleyici",
+		ariaDateEditorFieldLabel: "Tarih Düzenleyici",
+		ariaDatePickerFieldLabel: "Tarih Seçici",
 		ariaTimePickerFieldLabel: "Zaman Seçici",
-		ariaSpinUpButton: 'Yukarı Döndür',
-		ariaSpinDownButton: 'Aşağı Döndür',
-		ariaDropDownButton: 'Açılır',
-		ariaClearButton: 'Temizle',
-		ariaCalendarButton: 'Takvim',
-		datePickerButtonTitle: 'Takvimi göster',
+		ariaSpinUpButton: "Yukarı Döndür",
+		ariaSpinDownButton: "Aşağı Döndür",
+		ariaDropDownButton: "Açılır",
+		ariaClearButton: "Temizle",
+		ariaCalendarButton: "Takvim",
+		datePickerButtonTitle: "Takvimi göster",
 		updateModeUnsupportedValue: 'updateMode farklı bir yapılandırma gerektirir. OnChange" ve "immediate" arasında bir değer seçin.',
 		updateModeNotSupported: 'updateMode özelliği, igMaskEditor, igDateEditor ve igDatePicker uzantıları için yalnızca "onchange" modunu destekler',
 		renderErrMsg: "Bir temel düzenleyici doğrudan somutlaştırılamaz. Bir metin, sayı, tarih veya başka bir düzenleyici ile deneyin.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "Tarih düzenleyici bu yöntemi desteklemiyor. Bunun yerine 'getCalendar' olanı kullanın.",
 		buttonTypeIsDropDownOnly: "Datepicker, buttonType seçeneği için yalnızca açılır menüye ve temizleme değerlerine izin verir.",
 		dateEditorOffsetRange: "DisplayTimeOffset seçeneği -720 ile 840 arasında olmalıdır; bu, en batıdan (-12: 00) en doğuya (+14: 00) kadar tüm saat dilimlerinin UTC'ye göre dakika cinsinden farkını temsil eder.",
-		setOptionError: 'Aşağıdaki seçenek için çalışma zamanı değişikliklerine izin verilmez: ',
+		setOptionError: "Aşağıdaki seçenek için çalışma zamanı değişikliklerine izin verilmez: ",
 		invalidDate: "Geçersiz tarih",
-		maskMessage: 'Gerekli tüm pozisyonlar doldurulmalıdır',
-		maskRevertMessage: 'Gerekli tüm pozisyonlar doldurulmalıdır, bu nedenle değer son geçerli olana döndürülmüştür.',
-		dateMessage: 'Geçerli bir tarih girilmelidir',
+		maskMessage: "Gerekli tüm pozisyonlar doldurulmalıdır",
+		maskRevertMessage: "Gerekli tüm pozisyonlar doldurulmalıdır, bu nedenle değer son geçerli olana döndürülmüştür.",
+		dateMessage: "Geçerli bir tarih girilmelidir",
 		centuryThresholdValidValues: "CenturyThreshold özelliği 0 ile 99 arasında olmalıdır.",
 		noListItemsNoButton: "Liste öğesi olmadığından döndürme veya açılır düğme oluşturulmaz.",
 		decimalNumber: "DataMode '{0}' olduğunda, {1} seçeneği 0 ile {2} arasındaki sayısal değerleri kabul edebilir.",

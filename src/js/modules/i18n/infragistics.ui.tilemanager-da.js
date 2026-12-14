@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.TileManager = $.ig.TileManager || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,8 +24,8 @@
 		    setOptionItemsLengthError: "Længden af elementkonfigurationerne svarer ikke til antallet af felter.",
 			setOptionError: "Kørselsændringer er ikke tilladt for denne tilstand.",
 			errorSettingOption: "Fejlindstillingsmulighed."
-	}
-	
+	};
+
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.da.TileManager;
 	return $.ig.locale.da.TileManager;
 }));// REMOVE_FROM_COMBINED_FILES

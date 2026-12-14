@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.TileManager = $.ig.TileManager || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,8 +24,8 @@
 		    setOptionItemsLengthError: "Délka konfigurací položek neodpovídá počtu dlaždic.",
 			setOptionError: "Změny za běhu nejsou pro tuto možnost povoleny.",
 			errorSettingOption: "Možnost nastavení chyby."
-	}
-	
+	};
+
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.cs.TileManager;
 	return $.ig.locale.cs.TileManager;
 }));// REMOVE_FROM_COMBINED_FILES

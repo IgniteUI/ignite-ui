@@ -40,8 +40,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igCombo is a widget based on jQuery UI that provides ability to edit text and show drop-down list.
 		Drop-down list supports multiple selection, filtering, templating, rendering matching items, active item, etc.
@@ -661,7 +660,6 @@
 					var multiSelection = $(".selector").igCombo("option", "multiSelection");
 					var addWithKeyModifier = multiSelection.addWithKeyModifier;
 
-
 					//Set
 					$(".selector").igCombo("option", "multiSelection", { addWithKeyModifier: true });
 				```
@@ -697,7 +695,6 @@
 					//Get
 					var multiSelection = $(".selector").igCombo("option", "multiSelection");
 					var itemSeparator = multiSelection.itemSeparator;
-
 
 					//Set
 					$(".selector").igCombo("option", "multiSelection", { itemSeparator: ". " });
@@ -2322,7 +2319,7 @@
 			}
 		},
 		_handleRemoteFiltering: function (success, msg, data) {
-			var $items, selectedData,
+			var selectedData,
 				_options = this._options,
 				event = _options.remoteFilteringTriggerEvt;
 
@@ -2331,7 +2328,6 @@
 
 			// Z.K. 5th June 2015, Bug #200749 When combo is in buttom of the page and filter ant then clear filter the page scroll is changed for a second
 			this.positionDropDown();
-			$items = this._$items();
 
 			// Reapply selection
 			selectedData = _options.selectedData;
@@ -2387,14 +2383,13 @@
 			}
 		},
 		_handleLocalFilteringWithVirt: function (data) {
-			var $items, selectedData,
+			var selectedData,
 				_options = this._options;
 
 			this._renderItems(null, null, data);
 
 			// Z.K. 5th June 2015, Bug #200749 When combo is in buttom of the page and filter ant then clear filter the page scroll is changed for a second
 			this.positionDropDown();
-			$items = this._$items();
 
 			// Reapply selection
 			selectedData = _options.selectedData;
@@ -2412,14 +2407,13 @@
 			this._updateHighlighting();
 		},
 		_handleLoadOnDemand: function (err, success, data) {
-			var $items, selectedData,
+			var selectedData,
 				_options = this._options;
 
 			this._renderItems(err, success, data);
 
 			// Z.K. 5th June 2015, Bug #200749 When combo is in buttom of the page and filter ant then clear filter the page scroll is changed for a second
 			this.positionDropDown();
-			$items = this._$items();
 
 			// Reapply selection
 			selectedData = _options.selectedData;
@@ -2586,7 +2580,7 @@
 		},
 
 		// Parses the html recursively and set the innerHTMl for each html element
-		_setItemHTML:  function (templateItems, $listItem) {
+		_setItemHTML: function (templateItems, $listItem) {
 			for (var i = 0; i < templateItems.length; i++) {
 				var item = templateItems[ i ];
 				if (item.childElementCount > 0) {
@@ -2979,12 +2973,10 @@
 				} else {
 					input.selectionStart = input.selectionEnd = input.value.length;
 				}
-			}
-
-			// JD Sept 1, 2015, TFS 205346 IE throws an unhandled exception whenever attempting to modify range when the input is not visible
-			// JD Sept 2, 2015, TFS 201580 IE treats an input with a range specified as editable even if readonly is applied
-			else if (typeof input.createTextRange !== "undefined" &&
+			} else if (typeof input.createTextRange !== "undefined" &&
 				$(input).is(":visible") && !readonly) {
+				// JD Sept 1, 2015, TFS 205346 IE throws an unhandled exception whenever attempting to modify range when the input is not visible
+				// JD Sept 2, 2015, TFS 201580 IE treats an input with a range specified as editable even if readonly is applied
 				range = input.createTextRange();
 				range.collapse(false);
 				range.trigger("select");
@@ -4259,7 +4251,7 @@
 			}
 		},
 		_handleDropDownModeKeypress: function (event) {
-			var curText, curData, value, startValue, startIndex, i,
+			var curText, curData, value, startValue, startIndex, i, // eslint-disable-line no-unassigned-vars -- value is never assigned; kept as it was
 				options = this.options,
 				_options = this._options,
 
@@ -4451,8 +4443,7 @@
 
 						// Backspace key is used at the end of composition
 						if (oldInputVal.length === this.inputVal.length - 1 &&
-							oldInputVal === this.inputVal.slice(0, -1))
-						{
+							oldInputVal === this.inputVal.slice(0, -1)) {
 							oldInputVal = this.inputVal;
 						}
 
@@ -4790,7 +4781,8 @@
 								if (multiSelect && self.isSelected($this) &&
 									!self._$keyNavItem().is(_options.$autoSelectedItem)) {
 										self.deselect($this, {
-											focusCombo: !shouldSuppress },
+											focusCombo: !shouldSuppress
+},
 											event);
 								} else {
 										self.select($this, {

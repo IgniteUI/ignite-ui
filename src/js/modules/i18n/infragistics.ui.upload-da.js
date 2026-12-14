@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Upload fil",
 			    labelAddButton: "Tilføj",
 			    labelClearAllButton: "Ryd Uploadet",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0} af {1} uploadet",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Vis detaljer",
 			    labelHideDetails: "Skjul detaljer",
 			    labelSummaryProgressButtonCancel: "Annuller",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Upload",
 			    labelSummaryProgressButtonDone: "Færdig",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "Det er ikke tilladt at slippe mere end 1 fil, når tilstanden er enkelt",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Upload fil",
 			    titleAddFileButton: "Tilføj",
 			    titleCancelUploadButton: "Annuller",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Upload",
 			    titleClearUploaded: "Ryd Uploadet",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Skjul detaljer",
 			    titleSummaryProgressButtonCancel: "Annuller",
 			    titleSummaryProgressButtonDone: "Færdig",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Upload",
 			    titleClearAllButton: "Ryd Uploadet"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.da.Upload;
 	return $.ig.locale.da.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

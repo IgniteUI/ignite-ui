@@ -22,8 +22,7 @@
 	} else {
 		factory(jQuery, ko);
 	}
-}
-(function ($, ko) {
+}(function ($, ko) {
     function selectItems(combo, selectedItems) {
 		var valueKey = combo.igCombo("option", "valueKey"),
 			allowCustomValue = combo.igCombo("option", "allowCustomValue"),
@@ -116,7 +115,8 @@
             }, dataSource);
 
             // #2461: Knockout binds the handler with jQuery; its namespace lets the combo's destroy unbind it alone.
-            ko.utils.registerEventHandler(element, "igcomboselectionchanged.igComboKnockout", function (evt, ui) {
+            ko.utils.registerEventHandler(element, "igcomboselectionchanged.igComboKnockout",
+            function (evt, ui) {
                 var valueKey = ui.owner.options.valueKey,
 					items = ui.items,
 					selectedItems = valueAccessor().selectedItems,
@@ -216,7 +216,7 @@
 
             // N.A. 12 December 2018 Bug #1840 (https://github.com/IgniteUI/ignite-ui/issues/1840)
             // We want to dataBind only when dataSource() observable is invoked.
-            if (!!combo.data("dataSourceUpdating")) {
+            if (combo.data("dataSourceUpdating")) {
                 combo.removeData("dataSourceUpdating");
                 renderedItems = combo.igCombo("listItems");
                 combo.one("igcomboitemsrendered", function () {
