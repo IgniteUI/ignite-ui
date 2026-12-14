@@ -313,7 +313,9 @@
             if (this._options.isExpanded) {
                 // Time for item click event to fire
                 // on the menu before it is hidden.
-                setTimeout(function () {
+                // One timer at a time, which destroy stops.
+                clearTimeout(this._collapseTimer);
+                this._collapseTimer = setTimeout(function () {
                     noCancel = self._triggerCollapsing(e);
                     if (noCancel) {
                         self.collapse(e);
@@ -526,6 +528,10 @@
                 .removeClass(this.css.container)
                 .removeAttr("tabindex")
                 .empty();
+
+            // Also the timer started when destroying the
+            // buttons took the focus from an open list's arrow.
+            clearTimeout(this._collapseTimer);
 
             delete _opt.expandButton;
             delete _opt.itemsList;

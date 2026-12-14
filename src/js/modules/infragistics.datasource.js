@@ -3707,12 +3707,16 @@
 			this._removeTransactionByTransactionId(t.tid, true);
 		},
 		_commitTransactionsByRowId: function (id) {
-			var i;
+			var i, trans = [];
 
+			/* committing a transaction removes it from the log, so find them all first */
 			for (i = 0; i < this._transactionLog.length; i++) {
 				if (this._transactionLog[ i ].rowId === id) {
-					this._commitTransaction(this._transactionLog[ i ]);
+					trans.push(this._transactionLog[ i ]);
 				}
+			}
+			for (i = 0; i < trans.length; i++) {
+				this._commitTransaction(trans[ i ]);
 			}
 		},
 		_rollbackTransactionsByRowId: function (id) {
@@ -8115,7 +8119,7 @@
 					}
 				}
 			} catch (e) {
-				throw new Error($.ig.util.getLocaleValue("DataSourceLocale", ".errorParsingXml") + e.message);
+				throw new Error($.ig.util.getLocaleValue("DataSourceLocale", "errorParsingXml") + e.message);
 			}
 			return out;
 		},
@@ -8617,7 +8621,9 @@
 			this._noContentHandler = this._responseNoContent.bind(this);
 			this._httpHandlers = {
 				"POST": {
-					"201": this._createdHandler
+					"200": this._okHandler,
+					"201": this._createdHandler,
+					"204": this._noContentHandler
 				},
 				"PUT": {
 					"200": this._okHandler,

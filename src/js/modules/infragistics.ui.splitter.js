@@ -2283,18 +2283,17 @@
                 ```
                 */
                 var evtHandlers = this._opt ? this._opt.eventHandlers : null,
-                    i, splitters, index;
+                    i, splitters;
                 this._removeEventHandlers();
                 this._removeClasses();
                 this.element.html(this._htmlMarkup);
                 splitters = $.data(document.body, "ig-splitters") || [];
                 for (i = 0; i < splitters.length; i++) {
-                    if (splitters[ i ][ 0 ].id === this.element[ 0 ].id) {
-                        index = i;
+                    if (splitters[ i ][ 0 ] === this.element[ 0 ]) {
+                        splitters.splice(i, 1);
                         break;
                     }
                 }
-                splitters.splice(index, 1);
                 $.data(document.body, "ig-splitters", splitters);
 
                 // D.A. 24th October 2013 Remove the attached events to window and document

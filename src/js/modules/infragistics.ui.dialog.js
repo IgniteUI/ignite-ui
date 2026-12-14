@@ -2667,7 +2667,7 @@
 			var pos, size, drag, resize,
 				elem = this.element, o = this.options, container = key === "container";
 			if ((key === "mainElement") || (key === "imageClass")) {
-				throw new Error(this._getLoacleValue("setOptionError") + key);
+				throw new Error(this._getLocaleValue("setOptionError") + key);
 			}
 			if (!elem || !key || o[ key ] === val) {
 				return this;

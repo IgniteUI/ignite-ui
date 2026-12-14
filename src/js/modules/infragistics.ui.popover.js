@@ -449,7 +449,9 @@
 			this._positions = [ "balanced", "start", "end" ];
 			this._visible = false;
 			this._useDocumentBoundary = false;
-			$( window ).on("resize.popover", this._resizeHandler.bind(this));
+			// Kept, so that destroy removes this handler and no other popover's.
+			this._resizeHandlerBound = this._resizeHandler.bind(this);
+			$( window ).on("resize.popover", this._resizeHandlerBound);
 		},
 		_createWidget: function (options, element) {
 			// initialization performance will be better if we don't try to normalize the defaults
@@ -491,7 +493,7 @@
 			```
 			*/
 			this._detachEventsFromTarget();
-			$(window).off("resize.popover", this._resizeHandler);
+			$(window).off("resize.popover", this._resizeHandlerBound);
 			this.popover.remove();
 			this._superApply(arguments);
 			return this;

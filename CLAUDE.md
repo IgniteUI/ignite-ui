@@ -33,7 +33,9 @@ is left. Concretely:
   loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
   samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
   `samples/host`) need the same, and load every sample in headless Chromium.
-- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product. `mvc-ci.yml` builds, tests
+- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product, on every pull request: its jobs are
+  the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
+  rename its jobs without changing the branch protection. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. There is no release workflow at present:
   the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
@@ -48,9 +50,11 @@ is left. Concretely:
   `packages/igniteui` change. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
-  (`.github/dependabot.yml`) updates the npm
-  dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet dependencies of
-  the ASP.NET Core wrapper and of the MVC 5 tests, and the workflows' actions. Its pull requests get no
+  (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
+  updates: the npm dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet
+  dependencies of the ASP.NET Core wrapper, the wrappers' tests, the apps and `samples/host`, and the workflows'
+  actions. It skips releases that only raise the patch version; security updates still come at once. A new .NET
+  project is added to the list of its area in that file. Its pull requests get no
   Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
@@ -153,8 +157,8 @@ in the same pull request. The root `README.md` is the public face of the product
   logged as a Bug issue and listed in the *Known product bugs* table of `tests/README.md`;
   regressions and leaks are always logged, however small. Bugs customers have not reported are fixed sparingly,
   to limit regressions: any other defect is not logged and gets no failing test; the pull request
-  lists it instead. CI measures coverage of `src/js` on the jQuery 3 line and posts it on every pull
-  request. The `Coverage` job fails a pull request whose coverage (lines, statements, functions or branches)
+  lists it instead. CI measures coverage of `src/js` on the jQuery 3 line and publishes it to Coveralls
+  (coveralls.io/github/IgniteUI/ignite-ui). The `Coverage` job fails a pull request whose coverage (lines, statements, functions or branches)
   falls more than 0.01 percentage points below that of the master commit it merges into: code a pull request
   adds or changes in `src/js` needs tests that keep coverage up. Do not add fixed thresholds, and do
   not raise the tolerance to get a change through.
