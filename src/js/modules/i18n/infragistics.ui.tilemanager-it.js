@@ -23,7 +23,8 @@
 	$.ig.locale.it.TileManager = {
 			renderDataError: "Dati non recuperati o analizzati correttamente.",
 		    setOptionItemsLengthError: "La lunghezza delle configurazioni degli elementi non corrisponde al numero dei riquadri.",
-			setOptionError: "Le modifiche al runtime non sono consentite per questa opzione."
+			setOptionError: "Le modifiche al runtime non sono consentite per questa opzione.",
+			errorSettingOption: "Opzione impostazione errore."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.it.TileManager;

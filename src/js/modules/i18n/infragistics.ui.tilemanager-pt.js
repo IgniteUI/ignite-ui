@@ -23,7 +23,8 @@
 	$.ig.locale.pt.TileManager = {
 			renderDataError: "Os dados não foram recuperados ou analisados com sucesso.",
 		    setOptionItemsLengthError: "O comprimento das configurações dos itens não corresponde ao número dos blocos.",
-			setOptionError: "As alterações ao tempo de execução não são permitidas para esta opção."
+			setOptionError: "As alterações ao tempo de execução não são permitidas para esta opção.",
+			errorSettingOption: "Erro ao definir opção."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.pt.TileManager;
