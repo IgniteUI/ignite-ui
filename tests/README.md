@@ -73,6 +73,8 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `HTMLEDITOR-DESTROY-LEAK` | igHtmlEditor: `destroy` leaves its `click` handler on `document`, its `resize` handler on `window` and an `ightmleditoractionexecuted` handler on its element, which keep the destroyed editor in memory (a memory leak) | `htmleditor/destroy.spec.js` › *leaves no handler of its own on the document, the window or its element* | all | #2523 |
+| `HTMLEDITOR-TABLE-TBODY` | igHtmlEditor: the table helper appends the rows of a new table to the `<table>` and looks for rows in its `<tbody>`; jQuery 1.9 created the `<tbody>`, jQuery 3 and 4 do not, so with them Add and Remove Row and Column do nothing on a table inserted with the table dialog (a regression between jQuery lines) | `htmleditor/tables.spec.js` › *adds and removes rows and columns of a table the table dialog inserted* | 3, 4 | #2524 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
