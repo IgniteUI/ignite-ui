@@ -65,6 +65,10 @@ adds an entry under "Unreleased" in the same pull request.
   it, as with jQuery 3 and 4. The button switched itself back after the click, so it showed the opposite of the
   text's format.
   ([#2526](https://github.com/IgniteUI/ignite-ui/issues/2526))
+- igHtmlEditor: with jQuery 1.9, `destroy` removes the handlers the editor bound inside its content frame for keys,
+  clicks, cut, copy and paste. They stayed in jQuery's data cache after the frame was gone, so every destroyed editor
+  stayed in memory.
+  ([#2528](https://github.com/IgniteUI/ignite-ui/issues/2528))
 - igScroll: holding the mouse button on the track of a custom scrollbar stops at the pointer also when a page moves
   the thumb farther than its own length, as the default page (`bigIncrementStep` not set) does unless the thumb is
   at its minimum size. Since 18.1 the thumb could jump over the pointer there, and the content scrolled on to its

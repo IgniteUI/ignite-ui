@@ -2352,6 +2352,10 @@
             this._superApply(arguments);
             $(this.workspace.contentWindow).off();
 
+            // Every handler of the frame's document and <html>, which go with the editor: jQuery 1.9
+            // keeps them in jQuery.cache, which the page holds (#2528)
+            $(this.workspace.contentDocument).off().find("html").off();
+
             // Each by its function (#2523): off() without one would remove every handler of the type
             if (this._onWindowResize) {
                 this.element.off("ightmleditoractionexecuted", this._onActionExecuted);
