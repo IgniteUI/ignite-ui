@@ -23,7 +23,8 @@
 	$.ig.locale.cs.TileManager = {
 			renderDataError: "Data nebyla úspěšně načtena nebo analyzována.",
 		    setOptionItemsLengthError: "Délka konfigurací položek neodpovídá počtu dlaždic.",
-			setOptionError: "Změny za běhu nejsou pro tuto možnost povoleny."
+			setOptionError: "Změny za běhu nejsou pro tuto možnost povoleny.",
+			errorSettingOption: "Možnost nastavení chyby."
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.cs.TileManager;

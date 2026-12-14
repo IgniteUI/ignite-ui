@@ -23,7 +23,8 @@
 	$.ig.locale['zh-Hant'].TileManager = {
 			renderDataError: "未成功擷取或解析資料。",
 		    setOptionItemsLengthError: "項目設定的長度與磁貼數量不符。",
-			setOptionError: "此選項不允許運行時變更。"
+			setOptionError: "此選項不允許運行時變更。",
+			errorSettingOption: "設定選項時出錯。"
 	}
 	
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale['zh-Hant'].TileManager;

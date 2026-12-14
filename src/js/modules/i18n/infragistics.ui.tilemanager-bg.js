@@ -22,7 +22,8 @@
 
 	$.ig.locale.bg.TileManager = {
 		    renderDataError: "Извличането или парсирането на данните е неуспешно.",
-		    setOptionItemsLengthError: "Дължината на подадената items конфигурация не отговаря на броя на плочките."
+		    setOptionItemsLengthError: "Дължината на подадената items конфигурация не отговаря на броя на плочките.",
+		    errorSettingOption: "Грешка в настройката на опцията."
 	}
 		
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.bg.TileManager;
