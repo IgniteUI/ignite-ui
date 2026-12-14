@@ -149,7 +149,7 @@ describe('$.ig.DataSource group-by summary positions', () => {
                 [false, 'bottom', { Price: [1, 3], Promotion: [3] }],
             ],
         },
-    ])('shows the summary records ($where) of the expanded groups only, when the groups start collapsed',({ position, firstExpanded, nested, innerExpanded, innerSummaries }) => {
+    ])('shows the summary records ($where) of the expanded groups only, when the groups start collapsed', ({ position, firstExpanded, nested, innerExpanded, innerSummaries }) => {
         const dataSource = summarized(position, { sorting: boundGrouped(groupedBy(['Promotion'])), groupby: { defaultCollapseState: true } });
         const summaries = () => summariesWithGroups(dataSource.groupByDataView()).map(([summary, group]) => [group.val, summary.position, summary.summaries]);
 
@@ -213,7 +213,7 @@ describe('$.ig.DataSource group-by summary positions', () => {
             ],
             summaryAfter: 1,
         },
-    ])('gives a summary record ($where) the id, the value and the next level of its group, and hides only those of a collapsed group',({ position, grouped, innerCollapsed, summaryAfter }) => {
+    ])('gives a summary record ($where) the id, the value and the next level of its group, and hides only those of a collapsed group', ({ position, grouped, innerCollapsed, summaryAfter }) => {
         const dataSource = summarized(position).dataBind();
 
         dataSource.sort(groupedBy(['Promotion']), 'asc');
