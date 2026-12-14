@@ -22,6 +22,15 @@ adds an entry under "Unreleased" in the same pull request.
 
 ## Unreleased
 
+### Added
+
+- jQuery 4: the controls, the loader and the Knockout extensions support jQuery 4, with jQuery UI 1.14, which
+  jQuery 4 needs. They no longer use what jQuery 4 removed, such as `jQuery.trim`, `jQuery.camelCase`,
+  `jQuery.type`, `jQuery.support.cors` and the array methods of jQuery objects, and they handle boolean attributes
+  as jQuery 4 reads and sets them. Pages on earlier versions of jQuery work as before.
+  ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))
+  (#73) (#90) (#94) (#97) (#103) (#133)
+
 ### Changed
 
 - ASP.NET MVC, ASP.NET Core: the wrapper assemblies (`Infragistics.Web.Mvc`, `Infragistics.Web.AspNetCore` and their
@@ -43,6 +52,13 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igDateEditor, igDatePicker, igTimePicker: `getSelectedDate` returns `null` when the editor is empty. It threw
+  `TypeError: Cannot read properties of null (reading 'getTime')`, for example when a form read the date of an
+  optional field the user had left empty or cleared. ([#2418](https://github.com/IgniteUI/ignite-ui/issues/2418))
+- igDataSource: `$.ig.RESTDataSource`, which igGrid uses when it has `restSettings`, takes a new record as saved
+  when the server answers its POST with 200 OK or 204 No Content, as it already did with 201 Created. The record
+  stayed in the transaction log, so the next `saveChanges` sent it again and the server created it twice.
+  ([#2416](https://github.com/IgniteUI/ignite-ui/issues/2416))
 - Editors' Knockout bindings (igTextEditor, igNumericEditor, igCurrencyEditor, igPercentEditor, igMaskEditor,
   igDateEditor, igDatePicker, igTimePicker, igCheckboxEditor): an editor that is destroyed, also by jQuery's
   `remove`, no longer stays in memory through the view model. The binding kept its subscription to the bound
@@ -85,9 +101,6 @@ adds an entry under "Unreleased" in the same pull request.
 - igDataSource: when an XML schema cannot read its data, the error says so again ("There was an error parsing
   the XML data and applying the defined data schema: ", in Japanese with the Japanese resources) before the
   cause. Since 17.2 the error had only the cause. ([#2354](https://github.com/IgniteUI/ignite-ui/issues/2354))
-- igGrid: no longer throws `children.push is not a function` with jQuery 4 when it has a `height` and
-  `fixedHeaders: false`, which kept such a grid from being created. jQuery 4 removed the array methods
-  of jQuery objects. (#94)
 - igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
 - igGridFiltering: with the Japanese resources, the aria-label of each filter editor names its column
   instead of reading `${columName}`. (#131)
@@ -108,12 +121,6 @@ adds an entry under "Unreleased" in the same pull request.
   `showPagerRecordsLabel` or `visiblePageCount` after initialization still throws, but no longer
   changes the option's value. A refused change of `type` to `"remote"` no longer stops local paging at
   the next data bind. (#72)
-- igGridResizing: no longer throws `ths.push is not a function` with jQuery 4 in a grid with fixed
-  columns, so such a grid can be created and `fixColumn` works again. jQuery 4 removed the array
-  methods of jQuery objects. (#103)
-- igDataSource, igHtmlEditor and the loader: no longer throw `$.trim is not a function` with jQuery 4,
-  which removed `jQuery.trim`. With igDataSource this broke remote data and filtering in every control
-  bound through it. ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) (#73)
 - igGridHiding: `hideMultiColumns` and `showMultiColumns` hide or show every listed column when the
   list contains the key of a multi-column header followed by other keys. The keys after the header were
   ignored, and when the header came later in the list than it has columns, the call never returned and
@@ -138,24 +145,12 @@ adds an entry under "Unreleased" in the same pull request.
 - igGrid Knockout extension: the bridge the `igGrid` binding adds to the grid's table is destroyed with the grid
   and leaves none of its event handlers behind. `igGrid("destroy")` left it on the table with all its
   handlers, and its own `destroy` left one of them, which kept it in memory. (#245)
-- igGridCellMerging: no longer throws `elements.splice is not a function` with jQuery 4, which removed
-  the array methods of jQuery objects. On jQuery 4 a grid grouped with igGridGroupBy did not initialize
-  with cell merging, and expanding a row of an igHierarchicalGrid with a merged column threw. (#90)
 - igGridColumnMoving: loaded through an AMD loader, the module also loads `infragistics.templating.advanced`,
   which its moving dialog needs. Without it the dialog showed its template's markup and its Move up and Move
   down buttons threw. Pages that load the combined files or the scripts with script tags are not affected. (#238)
-- igGridHiding: no longer throws `fHCells.push is not a function` with jQuery 4 in a grid with
-  multi-column headers and fixed columns, which broke fixing, unfixing, hiding, showing and moving
-  columns there. (#97)
 - igGridExcelExporter: every export starts from the default `gridFeatureOptions`. An export turned on the
   options of its grid's features (for example `hiding: "applied"`) for every later export on the page, so
   the same grid could export differently depending on which grids were exported before it. (#235)
-- igGridMultiColumnHeaders, igGridRowSelectors, knockout extensions: work with jQuery 4, whose
-  `.attr(name, false)` removes the attribute instead of setting it to "false". With jQuery 4 the
-  collapse button of a multi-column header kept the "Expand" tooltip after its group was expanded
-  again, `changeLocale` skipped the buttons of collapsed groups and the deselect-all overlay of
-  igGridRowSelectors, and an igHierarchicalGrid bound with knockout could create a child grid twice.
-  (#133)
 - igGridExcelExporter: dates an igHierarchicalGrid holds as `"/Date(…)/"` strings, as the ASP.NET MVC wrapper
   sends them, are exported as dates again instead of the text `NaN`. (#231)
 - igGridUpdating: with `templatingEngine: "jsRender"` and jQuery 1.9, the row edit dialog opens when the
@@ -265,6 +260,13 @@ adds an entry under "Unreleased" in the same pull request.
   places, so it showed the value 1234.5 as ¥1,234.50 and kept it, where the Japanese settings give ¥1,235. A setting
   of 0 in regional settings given as an object now counts for igNumericEditor and igPercentEditor as well.
   ([#2401](https://github.com/IgniteUI/ignite-ui/issues/2401))
+- igPercentEditor: an editor with `allowNullValue` whose value is null no longer throws
+  `TypeError: Cannot read properties of null (reading 'toString')` when it sets the state of its spin buttons. It
+  could not be created with spin buttons and no value, and in igGrid, editing a percent column with spin buttons
+  threw as editing started and showed no editor, whatever the record's value. Setting `spinWrapAround`, `minValue`,
+  `maxValue`, `minDecimals` or `maxDecimals` at runtime, or leaving the field empty with `isLimitedToListValues`,
+  threw too while the value was null. The value stays null and both spin buttons are enabled, as in igNumericEditor.
+  ([#2465](https://github.com/IgniteUI/ignite-ui/issues/2465))
 - igNumericEditor, igCurrencyEditor, igPercentEditor: the decimal places that come from the regional settings follow
   them when the `regional` option, or the page's regional settings, change at runtime, and the value is rounded to
   them. The editor kept those of the settings it was created with: switched from Arabic (three decimal places) to
@@ -280,6 +282,22 @@ adds an entry under "Unreleased" in the same pull request.
   "Error setting option." again, in the tile manager's language. Since 17.2 the error had an empty message, unless
   the `locale` option gave it one, which it still does.
   ([#2398](https://github.com/IgniteUI/ignite-ui/issues/2398))
+- igZoombar: with jQuery UI 1.14 the left and right scroll buttons of the zoombar's scrollbar show their arrows
+  again. jQuery UI 1.14 ignores the `icons` and `text` options the zoombar gave the buttons, so they were empty.
+  ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))
+- igVideoPlayer: `destroy` stops the player's timers. A player destroyed less than 200 ms after it was created kept
+  checking its video five times a second, and one with a `height` whose `bookmarks` had been set again kept resizing
+  its video, as long as the page was open, which kept the destroyed player in memory. Destroyed while a banner with
+  `autohide` showed, it still fired `bannerHidden` afterwards, and right after a click or drag on its progress
+  slider, it still moved its video to that time. ([#2393](https://github.com/IgniteUI/ignite-ui/issues/2393))
+- igVideoPlayer: `destroy` of a player created on a `<video>` removes the video of its linked commercials. It stayed
+  in the page, next to the `<video>`, with its handlers, which kept the destroyed player in memory.
+  ([#2406](https://github.com/IgniteUI/ignite-ui/issues/2406))
+- igVideoPlayer: a click on the progress or volume slider no longer leaves a `mouseup` handler on the page. Each
+  click that did not drag left one on `document`, which `destroy` did not remove either, so it kept the destroyed
+  player in memory. On every later mouseup anywhere on the page, each of them fired the slider's `stop` event again,
+  without a handle, and stopped the event, so that `mouseup` handlers on `window` no longer got it.
+  ([#2482](https://github.com/IgniteUI/ignite-ui/issues/2482))
 - igCombo: setting `enableClearButton` to `false` at runtime hides the clear button when it is shown. Since 17.2 the
   button stayed on screen, and a click on it still cleared the selection.
   ([#2444](https://github.com/IgniteUI/ignite-ui/issues/2444))
@@ -287,6 +305,22 @@ adds an entry under "Unreleased" in the same pull request.
   the text `&nbsp;`. ([#2446](https://github.com/IgniteUI/ignite-ui/issues/2446))
 - igCombo: the placeholder comes back when an item whose text is empty is deselected. Since 17.2 the empty field
   showed no placeholder from then on. ([#2447](https://github.com/IgniteUI/ignite-ui/issues/2447))
+- igValidator: `destroy` of a validator on a checkbox or a radio that shares its name with others clears every
+  checkbox or radio of the group, and so do `removeField` and `updateField` for such a field. They used to clear
+  only the input of the validator or field: the others kept its event handlers, data and class, which kept the
+  destroyed validator in memory, and leaving one of them threw `Cannot read properties of undefined (reading
+  '_currentText')`. Each `updateField` also added another set of handlers to them, so the field was checked once
+  more on each event there. ([#2421](https://github.com/IgniteUI/ignite-ui/issues/2421))
+- igUpload: `destroy` removes every handler the upload had bound to the document. The `mousemove` handler of a
+  browse button stayed until the next mouse move when the upload was destroyed after a file had uploaded or with
+  the pointer on the button, and the `dragenter`, `dragover` and `dragleave` handlers always stayed, which kept
+  every destroyed upload in memory. Changing the `mode` option no longer adds another set of these handlers.
+  ([#2391](https://github.com/IgniteUI/ignite-ui/issues/2391))
+- igUpload: `destroy` of an upload created on a `<div>` removes the `drop` handler the upload had bound on the div. It
+  used to stay and keep the destroyed upload in memory: a file dropped on the div afterwards threw `Cannot read
+  properties of undefined (reading 'files')`, and an upload created again on the same div posted a dropped file
+  twice. Changing the `mode` option no longer binds another such handler, which made the upload add and post a
+  dropped file twice. ([#2458](https://github.com/IgniteUI/ignite-ui/issues/2458))
 
 ### Security
 
