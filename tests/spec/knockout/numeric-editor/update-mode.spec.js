@@ -78,6 +78,31 @@ describe('igNumericEditor Knockout binding: updateMode', () => {
         expect(editor.text()).toBe('27');
     });
 
+    // #2530: with group separators the display text (1,234) differs from the edit text (1234), so the
+    // editor's text also changes when it only goes from one to the other (focus, blur), with the same
+    // value. The editor takes the next value the view model sets all the same (here after the reset
+    // button took the focus), and does not write its own back when the user enters and leaves it again.
+    it('with updateMode "immediate", shows the value the view model sets after the user typed into a field with group separators', async () => {
+        const bound = bindSharedNumber({ value: 1234, defaultValue: 5678, options: { input: ", updateMode: 'immediate'" } });
+        const [editor] = bound.editors;
+        expect(editor.text()).toBe('1,234');
+        await editor.focus();
+        expect(editor.text()).toBe('1234');
+        await retype(editor, '4321');
+        expect(bound.model.numberValue()).toBe(4321);
+
+        await click(bound.view.reset);
+
+        expect(bound.model.numberValue()).toBe(5678);
+        expectAllToHold(bound, 5678, 'after the click binding set it', { text: '5,678' });
+
+        await editor.focus();
+        await editor.blur();
+
+        expect(bound.model.numberValue()).toBe(5678);
+        expectAllToHold(bound, 5678, 'after the user entered the field and left it', { text: '5,678' });
+    });
+
     it('throws the locale error for an updateMode other than "onChange" and "immediate"', () => {
         const model = { numberValue: ko.observable(25) };
 
