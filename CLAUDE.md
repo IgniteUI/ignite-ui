@@ -37,9 +37,10 @@ is left. Concretely:
   the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
   rename its jobs without changing the branch protection. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
-  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. No workflow here builds a release:
-  the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
-  anyone can download from a public repository, so it was removed (#2315). `trigger-licensed-release.yml` only
+  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. Publishing a GitHub release
+  publishes the open-source package for real (`npm-publish.yml`), so never publish one as a test. No workflow
+  here builds a release of the whole product: the one `docs/release-process.md` describes ended its runs with
+  the built product as workflow artifacts, which anyone can download from a public repository, so it was removed (#2315). `trigger-licensed-release.yml` only
   tells the private `IgniteUI/igniteui-actions` repository that a release was published. The release is to be
   built there from the tag, but no workflow there does that yet (#2315). Do not add a workflow that uploads the product build as an artifact. `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
