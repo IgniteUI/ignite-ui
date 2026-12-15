@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.hu = $.ig.locale.hu || {};
 	$.ig.Popover = $.ig.Popover || {};
-	
+
 	$.ig.locale.hu.Popover = {
 		popoverOptionChangeNotSupported: "A következő opciónak az igPopover inicializálása után történő módosítása nem támogatott:",
 		popoverShowMethodWithoutTarget: "A show funkció célparaméterét kötelező megadni a selectors opció használatakor"

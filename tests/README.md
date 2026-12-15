@@ -95,6 +95,7 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
+| `TILEMANAGER-OPTION-MESSAGE` | igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` at runtime throws an error with an empty message: it reads `errorSettingOption` from its own resources, which do not have it (a regression since 17.2, when it read the splitter's text) | `tilemanager/splitter.spec.js` › *igTileManager splitterOptions after create* › *says why it refuses to change collapsible* | all | #2398 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -341,3 +342,11 @@ control's folder, or one test file of a large folder.
   `getBoundingClientRect()`. A drag by an exact number of pixels from an element with a border (the
   igDialog header has 1px) lands off by the border's width unless the drop point adds `clientLeft` and
   `clientTop` (see `dragBy` in `spec/dialog/dialog.js`).
+- **igGridUpdating focuses an editor twice.** As an edit starts, and as Tab, Shift+Tab or Enter moves
+  editing to another cell, it focuses the editor, and again on a 5 ms timer (`_activateEditor`). The
+  second time the editor applies `selectionOnFocus` again (selecting all its text) and takes the focus
+  back from any other editor, so a key or click that comes first can be undone: the caret End put at
+  the end of a time, a Shift+Tab to another editor. Usually the timer wins, so such a test fails only
+  now and then (#2512). `startEdit`, `editCell` and `addRow` in `spec/grid/updating/updating.js` wait
+  for it; after starting an edit through the API or moving it with keys, wait with `refocused()` from
+  there before the next input.

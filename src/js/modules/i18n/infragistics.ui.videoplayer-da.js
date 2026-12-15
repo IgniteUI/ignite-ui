@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Direkte",
 			    paused: "Pauset",
 			    playing: "Spiller",
-			    play: 'Spil',
+			    play: "Spil",
 			    volume: "Volumen",
 			    unsupportedVideoSource: "Formatet på de aktuelle videokilder understøttes ikke af browseren.",
 			    missingVideoSource: "Ingen kompatibel videokilde.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Buffering...',
-			    adMessage: 'Annonce: Videoen genoptages om $varighed$ sekunder.',
-			    adMessageLong: 'Annonce: Videoen genoptages om $varighed$.',
-			    adMessageNoDuration: 'Annonce: Videoen genoptages efter reklamen.',
-			    adNewWindowTip: 'Annonce: Klik for at åbne annonceindhold i et nyt vindue.',
-			    nonDivException: 'Infragistics HTML5 Video Player kan kun instantieres på et DIV-tag.',
-			    relatedVideos: 'LIGNENDE VIDEOER',
-			    replayButton: 'Afspil igen',
-			    replayTooltip: 'Klik for at afspille den sidste video.',
-				noCommercials: 'Browser-kontroller understøtter ikke reklamer'
-	}
+			    buffering: "Buffering...",
+			    adMessage: "Annonce: Videoen genoptages om $varighed$ sekunder.",
+			    adMessageLong: "Annonce: Videoen genoptages om $varighed$.",
+			    adMessageNoDuration: "Annonce: Videoen genoptages efter reklamen.",
+			    adNewWindowTip: "Annonce: Klik for at åbne annonceindhold i et nyt vindue.",
+			    nonDivException: "Infragistics HTML5 Video Player kan kun instantieres på et DIV-tag.",
+			    relatedVideos: "LIGNENDE VIDEOER",
+			    replayButton: "Afspil igen",
+			    replayTooltip: "Klik for at afspille den sidste video.",
+				noCommercials: "Browser-kontroller understøtter ikke reklamer"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.da.VideoPlayer;
 	return $.ig.locale.da.VideoPlayer;

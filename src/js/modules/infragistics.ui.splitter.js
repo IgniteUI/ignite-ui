@@ -27,8 +27,7 @@
         // Browser globals
         return factory(jQuery);
     }
-}
-    (function ($) {
+}(function ($) {
         /*
             igSplitter is a widget based on jQuery UI that manages layout into two panels with split bar and providers the end user with a rich interaction functionality including the ability to expand/collapse panel, and resize panels via split bar.
         */
@@ -59,8 +58,16 @@
 
                 // S.T. 21 May 2013 #142543
                 // Added propeties _min and _max in order to hold percentage size of the panel
-                properties: [ "max", "_max", "min", "_min", "size",
-                    "collapsed", "collapsible", "resizable" ],
+                properties: [
+                    "max",
+                    "_max",
+                    "min",
+                    "_min",
+                    "size",
+                    "collapsed",
+                    "collapsible",
+                    "resizable"
+                ],
                 step: 10,
                 touchEvents: {
                     mousedown: "touchstart",
@@ -604,11 +611,11 @@
                         };
                         for (j = 0; j < self._const.properties.length; j++) {
                             if (self.options.panels[ i ] &&
-                                self.options.panels[ i ][ self._const.properties[ j ]] !==
+                                self.options.panels[ i ][ self._const.properties[ j ] ] !==
                                 undefined && self.options.panels[ i ][
-                                self._const.properties[ j ]] !== null) {
-                                panel.options[ self._const.properties[ j ]] =
-                                    self.options.panels[ i ][ self._const.properties[ j ]];
+                                self._const.properties[ j ] ] !== null) {
+                                panel.options[ self._const.properties[ j ] ] =
+                                    self.options.panels[ i ][ self._const.properties[ j ] ];
                             } else {
                                 if (self._const.properties[ j ] === "size") {
                                     if (panel[ 0 ].style[ self._getOrientation("size") ] !==
@@ -1029,7 +1036,7 @@
                 }
 
                 // Right/Down
-                if (event.keyCode === $.ui.keyCode[ splitter._getOrientation("keyboard")[ 0 ]]) {
+                if (event.keyCode === $.ui.keyCode[ splitter._getOrientation("keyboard")[ 0 ] ]) {
                     if (event.ctrlKey) {
                         splitter._stopDrag(splitter, true, true);
                         if (splitter._panels[ 1 ].options.collapsed) {
@@ -1065,7 +1072,7 @@
 
                     // Left/Up
                 } else if (event.keyCode ===
-                    $.ui.keyCode[ splitter._getOrientation("keyboard")[ 1 ]]) {
+                    $.ui.keyCode[ splitter._getOrientation("keyboard")[ 1 ] ]) {
                     if (event.ctrlKey) {
                         splitter._stopDrag(splitter, true, true);
                         if (splitter._panels[ 0 ].options.collapsed) {
@@ -1185,7 +1192,7 @@
                 // Z.K. Bug #201281 Click event does not fire on the click of the splitter.
                 // This is happening because the bar element is cloned and the click event is not fired.
                 // In order to overcome this mouse up and down events are handled and on mouse up "click" is triggered
-                clonedBar.on('mouseup', function () {
+                clonedBar.on("mouseup", function () {
 
                     if (splitter.options.orientation === "vertical") {
                         if (opt.barMouseDown && Math.round(offset.left) ===

@@ -12,6 +12,7 @@
   },
   "scripts": {
     "build": "node build/build.mjs",
+    "build:open-source": "node build/open-source-package.mjs",
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest --browser.headless=false",

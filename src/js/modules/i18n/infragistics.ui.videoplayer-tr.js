@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Canlı",
 			    paused: "Duraklatıldı",
 			    playing: "Oynatılıyor",
-			    play: 'Oynat',
+			    play: "Oynat",
 			    volume: "Ses",
 			    unsupportedVideoSource: "Mevcut video kaynakları, tarayıcınız tarafından desteklenen bir format içermiyor.",
 			    missingVideoSource: "Uyumlu video kaynağı yok.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Arabelleğe alınıyor...',
-			    adMessage: 'Reklam: Video, $duration$ saniye içinde devam edecek.',
-			    adMessageLong: 'Reklam: Video, $duration$ içinde devam edecek.',
-			    adMessageNoDuration: 'Reklam: Video, reklamdan sonra devam edecek.',
-			    adNewWindowTip: 'Reklam: Reklam içeriğini yeni bir pencerede açmak için tıklayın.',
-			    nonDivException: 'Infragistics HTML5 Video Oynatıcı yalnızca bir DIV etiketinde örneklenebilir.',
-			    relatedVideos: 'İLGİLİ VİDEOLAR',
-			    replayButton: 'Tekrar oynat',
-			    replayTooltip: 'Son videoyu tekrar oynatmak için tıklayın.',
-				noCommercials: 'Tarayıcı kontrolleri reklamları desteklemiyor'
-	}
+			    buffering: "Arabelleğe alınıyor...",
+			    adMessage: "Reklam: Video, $duration$ saniye içinde devam edecek.",
+			    adMessageLong: "Reklam: Video, $duration$ içinde devam edecek.",
+			    adMessageNoDuration: "Reklam: Video, reklamdan sonra devam edecek.",
+			    adNewWindowTip: "Reklam: Reklam içeriğini yeni bir pencerede açmak için tıklayın.",
+			    nonDivException: "Infragistics HTML5 Video Oynatıcı yalnızca bir DIV etiketinde örneklenebilir.",
+			    relatedVideos: "İLGİLİ VİDEOLAR",
+			    replayButton: "Tekrar oynat",
+			    replayTooltip: "Son videoyu tekrar oynatmak için tıklayın.",
+				noCommercials: "Tarayıcı kontrolleri reklamları desteklemiyor"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.tr.VideoPlayer;
 	return $.ig.locale.tr.VideoPlayer;

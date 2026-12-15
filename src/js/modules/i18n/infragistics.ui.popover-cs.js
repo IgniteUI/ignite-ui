@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.cs = $.ig.locale.cs || {};
 	$.ig.Popover = $.ig.Popover || {};
-	
+
 	$.ig.locale.cs.Popover = {
 		popoverOptionChangeNotSupported: "Změna následující možnosti po inicializaci igPopover není podporována:",
 		popoverShowMethodWithoutTarget: "Cílový parametr funkce show je povinný při použití možnosti selektorů"

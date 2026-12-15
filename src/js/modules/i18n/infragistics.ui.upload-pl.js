@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Przekaż plik",
 			    labelAddButton: "Dodaj",
 			    labelClearAllButton: "Wyczyść przekazane",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "Przekazano {0} z {1}",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Pokaż szczegóły",
 			    labelHideDetails: "Ukryj szczegóły",
 			    labelSummaryProgressButtonCancel: "Anuluj",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Przekaż",
 			    labelSummaryProgressButtonDone: "Gotowe",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "W trybie pojedynczym upuszczenie więcej niż 1 pliku jest niedozwolone",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Przekaż plik",
 			    titleAddFileButton: "Dodaj",
 			    titleCancelUploadButton: "Anuluj",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Przekaż",
 			    titleClearUploaded: "Wyczyść przekazane",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Ukryj szczegóły",
 			    titleSummaryProgressButtonCancel: "Anuluj",
 			    titleSummaryProgressButtonDone: "Gotowe",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Przekaż",
 			    titleClearAllButton: "Wyczyść przekazane"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.pl.Upload;
 	return $.ig.locale.pl.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

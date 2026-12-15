@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Na żywo",
 			    paused: "Wstrzymano",
 			    playing: "Odtwarzanie",
-			    play: 'Odtwórz',
+			    play: "Odtwórz",
 			    volume: "Głośność",
 			    unsupportedVideoSource: "Bieżące źródła wideo nie zawierają formatu obsługiwanego przez Twoją przeglądarkę.",
 			    missingVideoSource: "Brak zgodnego źródła wideo.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Buforowanie...',
-			    adMessage: 'Reklama: film zostanie wznowiony za $duration$ s.',
-			    adMessageLong: 'Reklama: film zostanie wznowiony za $duration$.',
-			    adMessageNoDuration: 'Reklama: film zostanie wznowiony po reklamie.',
-			    adNewWindowTip: 'Reklama: kliknij, aby otworzyć treść reklamy w nowym oknie.',
-			    nonDivException: 'Wystąpienie odtwarzacza wideo Infragistics HTML5 można utworzyć wyłącznie w elemencie DIV.',
-			    relatedVideos: 'POWIĄZANE FILMY',
-			    replayButton: 'Powtórz',
-			    replayTooltip: 'Kliknij, aby odtworzyć ostatni film.',
-				noCommercials: 'Elementy sterowania dostępne w przeglądarce nie obsługują reklam'
-	}
+			    buffering: "Buforowanie...",
+			    adMessage: "Reklama: film zostanie wznowiony za $duration$ s.",
+			    adMessageLong: "Reklama: film zostanie wznowiony za $duration$.",
+			    adMessageNoDuration: "Reklama: film zostanie wznowiony po reklamie.",
+			    adNewWindowTip: "Reklama: kliknij, aby otworzyć treść reklamy w nowym oknie.",
+			    nonDivException: "Wystąpienie odtwarzacza wideo Infragistics HTML5 można utworzyć wyłącznie w elemencie DIV.",
+			    relatedVideos: "POWIĄZANE FILMY",
+			    replayButton: "Powtórz",
+			    replayTooltip: "Kliknij, aby odtworzyć ostatni film.",
+				noCommercials: "Elementy sterowania dostępne w przeglądarce nie obsługują reklam"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.pl.VideoPlayer;
 	return $.ig.locale.pl.VideoPlayer;

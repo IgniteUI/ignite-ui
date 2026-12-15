@@ -30,8 +30,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igZoombar is a widget based on jQuery UI that provides ability to easily zoom in and out a chart or other compatible control.
 	*/
@@ -728,7 +727,9 @@
 			return scrollbar;
 		},
 		_renderButton: function (dir, container) {
-			var ti = this.options.tabIndex;
+			var ti = this.options.tabIndex,
+				iconClass = dir === "left" ? this.css.scrollBarLeftButtonIconClass :
+					this.css.scrollBarRightButtonIconClass;
 			ti += dir === "left" ? 2 : 4;
 			$("<div></div>")
 				.attr({
@@ -738,14 +739,19 @@
 				.css("float", dir)
 				.addClass(this.css.scrollBarButtonClass)
 				.button({
+					// jQuery UI 1.12 and later. jQuery UI 1.14 ignores the
+					// icons and text options below unless $.uiBackCompat is true.
+					icon: iconClass,
+					showLabel: false,
+
+					// jQuery UI 1.11 and earlier
 					icons: {
-						primary: dir === "left" ? this.css.scrollBarLeftButtonIconClass :
-							this.css.scrollBarRightButtonIconClass
+						primary: iconClass
 					},
 					text: false
 				})
-				.on('click', this._leftRightButtonHandler)
-				.on('keyup', this._leftRightButtonHandler)
+				.on("click", this._leftRightButtonHandler)
+				.on("keyup", this._leftRightButtonHandler)
 				.removeClass("ui-corner-all")
 				.appendTo(container);
 		},
@@ -1033,6 +1039,15 @@
 			var a;
 			this._cw.left = ui.newLeft;
 			this._cw.width = ui.newWidth;
+			if (this._defStore) {
+				/* the target was zoomed during a deferred drag, by the zoombar or otherwise:
+				the drop is compared with the window it shows now. A new object, as _zoom
+				may still hold the old one as previousZoom */
+				this._defStore = {
+					left: ui.newLeft,
+					width: ui.newWidth
+				};
+			}
 			if (!this._fz) {
 				a = {
 					previousZoom: {
@@ -1105,7 +1120,7 @@
 			if (opts.provider === $.ig.ZoombarProviderDataChart) {
 				// the target widget should have an igDataChart initialized on it
 				if (this._target.data && this._target.data("igDataChart")) {
-					provider = new opts.provider({
+					provider = new opts.provider({ // eslint-disable-line new-cap -- the provider option is a constructor
 						targetObject: this._target.data("igDataChart"),
 						zoomChangedCallback: this._targetWindowChangedHandler
 					});
@@ -1114,7 +1129,7 @@
 				}
 			} else {
 				try {
-					provider = new opts.provider({
+					provider = new opts.provider({ // eslint-disable-line new-cap -- the provider option is a constructor
 						zoomChangedCallback: this._targetWindowChangedHandler
 					});
 				} catch (e) {
@@ -1296,7 +1311,7 @@
 			}
 		},
 		_dragEnd: function (evt) {
-			var noCancel, args;
+			var noCancel, args, nl, nw;
 			if (this._draggedElement) {
 				if (this._draggedElement.hasClass("ui-igzoombar-window-handle")) {
 					$("body").css("cursor", "");
@@ -1314,9 +1329,19 @@
 				}
 			}
 			this._draggedElement = null;
-			if (!this._immediate) {
-				if (!this._zoom(this._cw.left, this._cw.width, true, false)) {
-					this._zoom(this._defStore.left, this._defStore.width, false, true);
+			/* _defStore is only set while a deferred drag is in progress */
+			if (!this._immediate && this._defStore) {
+				/* _defStore is the window the target shows: where the drag started, or where the target
+				was zoomed to during the drag. Zoom from that window, so that the check for issue #454
+				in _zoom compares the new window with it */
+				nl = this._cw.left;
+				nw = this._cw.width;
+				this._cw.left = this._defStore.left;
+				this._cw.width = this._defStore.width;
+				delete this._defStore;
+				if (!this._zoom(nl, nw, true, false)) {
+					/* the drag ended where it started, or zoomChanging was cancelled */
+					this._refreshWindow();
 				}
 			}
 			return true;

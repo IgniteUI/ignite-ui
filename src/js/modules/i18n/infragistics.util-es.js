@@ -7,19 +7,21 @@
 *
 */
 
+/*global igRoot */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define( [], factory );
 	} else {
 		return factory();
 	}
-}
-(function () {
+}(function () {
 	window.igRoot = window.igRoot || {};
 	/* jshint ignore:start */
+	/* eslint-disable no-use-before-define -- kept as it was: $ is declared further down */
 	if (window.$ !== undefined || typeof $ === "function") {
 		window.igRoot = window.$ || $;
 	}
+	/* eslint-enable no-use-before-define */
 	/* jshint ignore:end */
 
 	window.igRoot.ig = window.igRoot.ig || { _isNamespace: true };
@@ -51,7 +53,7 @@
 			    defaultSummaryMethodLabelSum: "Suma = ",
 			    defaultSummaryMethodLabelAvg: "Prom. = ",
 			    defaultSummaryMethodLabelCount: "Recuento = "
-	}
+	};
 
 	$.ig.util.locale = $.ig.util.locale || $.ig.locale.es.util;
 	return igRoot;

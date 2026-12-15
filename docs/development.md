@@ -12,7 +12,7 @@ wired to the layout yet; #2315 tracks what is left.
 | Path | What it is | Ships as |
 |---|---|---|
 | [`src`](../src) | The controls: scripts in `js`, style sheets and themes in `css`. Open-source and commercial modules sit side by side (see [Licenses](#licenses)) | npm `ignite-ui` (open-source controls); npm `@infragistics/ignite-ui-full` and `@infragistics/ignite-ui-trial`, NuGet `IgniteUI` and `IgniteUI.JP`, and the CDN (the whole product) |
-| [`build`](../build) | The product build, plain Node scripts | |
+| [`build`](../build) | The builds of the product and of the open-source package, plain Node scripts | |
 | [`tests`](../tests) | The tests: Vitest specs in `spec`, their helpers in `harness`, and the QUnit tests of the open-source controls in `unit` until they are ported | |
 | [`packages/mvc`](../packages/mvc) | Server-side wrappers: `Infragistics.Web.Mvc` (MVC 4 and 5) and `Infragistics.Web.AspNetCore` | NuGet `Infragistics.Web.Mvc.4`, `Infragistics.Web.Mvc.5`, `Infragistics.Web.AspNetCore` (each with a `.JP` variant) |
 | [`apps/samples-browser`](../apps/samples-browser) | The samples browser site (ASP.NET Core on .NET 10, English and Japanese) | Website |
@@ -25,7 +25,9 @@ wired to the layout yet; #2315 tracks what is left.
 
 Still in the tree from the open-source controls' old tooling, and no longer installed: `Gruntfile.js`,
 `karma.conf.js`, `bower.json`, `.travis.yml`, `.jshintrc`, `build/config` and `build/Reporter*.js`. They go
-when the QUnit tests are ported.
+when the QUnit tests are ported. Two files are still read, as the manifests of the `ignite-ui` package:
+`bower.json` and `build/packages/package.json` (see
+[Building the open-source package](#building-the-open-source-package)).
 
 ## Licenses
 
@@ -48,8 +50,10 @@ source only when that list names it, so a new file is commercial until it is add
   npm login --registry=https://packages.infragistics.com/npm/js-licensed/ --scope=@infragistics
   ```
 
-  Without access, `npm ci` fails, so the build and the tests cannot run yet. A setup that works without the
-  feed, for forks, is part of #2315. Never commit credentials; CI reads them from the repository's secrets.
+  Without access, `npm ci` fails, so the build and the tests cannot run yet. The open-source package is
+  built without that package, but `npm ci` installs the whole lock file, so for now it needs the feed too. A
+  setup that works without the feed, for forks, is part of #2315. Never commit credentials; CI reads them from
+  the repository's secrets.
 
 ## Building the product
 
@@ -68,7 +72,9 @@ empty or malformed `--version` fails the build.
 | `build/bundles.mjs` | Which modules go into which combined file, in order, and how each is prepared |
 | `build/esm.mjs` | The ES modules of each output (prototype) |
 | `build/open-source.mjs` | The open-source files of `src` |
+| `build/steps.mjs` | The steps the builds are made of: stamping, copying, combining and minifying files |
 | `build/fs-utils.mjs` | File and glob helpers |
+| `build/open-source-package.mjs` | `npm run build:open-source`: the `ignite-ui` npm package (see [below](#building-the-open-source-package)) |
 | `build/package/` | The `package.json` and readme files of the two published packages |
 | `build/nuget.mjs` | `npm run pack:nuget`: the `IgniteUI` and `IgniteUI.JP` NuGet packages |
 | `build/cdn.mjs` | `npm run pack:cdn`: the CDN archive |
@@ -89,6 +95,9 @@ empty or malformed `--version` fails the build.
 | `dist/RELEASE/debug` | Unminified files |
 | `dist/RELEASE/en`, `dist/RELEASE/ja` | Minified files and combined bundles; published as `@infragistics/ignite-ui-full` |
 | `dist/TRIAL/en`, `dist/TRIAL/ja` | The same with the licensing module added; published as `@infragistics/ignite-ui-trial` |
+
+The build removes and writes only these two folders. Whatever else is in `dist/`, such as the open-source
+package or the packages of the pack scripts, stays as it is.
 
 The build stamps the version into the sources (`<build_number>`) and into `dist/*/package.json`.
 
@@ -145,12 +154,58 @@ The build fails when:
 - a bundle list in `build/bundles.mjs` names a file that does not exist;
 - a style sheet cannot be minified without losing part of it (any error or warning from clean-css).
 
-The `ignite-ui` npm package, with the open-source controls only, is not built by these scripts yet (#2315).
+## Building the open-source package
+
+`ignite-ui` on npm is the open-source part of the product: the controls that [`LICENSE`](../LICENSE) puts
+under the Apache License 2.0, and the style sheets and themes of every control.
+
+```bash
+npm run build:open-source                       # stamps 0.0.1, the placeholder in package.json
+npm run build:open-source -- --version 25.1.3   # stamps a specific version
+```
+
+[`build/open-source-package.mjs`](../build/open-source-package.mjs) writes the package to `dist/ignite-ui`,
+the folder to publish. It removes and writes only that folder, so it can run before or after the product
+build. It uses no private package. As in the product build, an empty or malformed `--version` fails.
+
+| In the package | Made from |
+|---|---|
+| `js/modules`, `js/extensions`, `js/infragistics.loader.js` | The scripts that [`build/open-source.mjs`](../build/open-source.mjs) lists, stamped and minified. A module starts with its English text |
+| `js/i18n/infragistics-<language>.js` | The text of every control in one language |
+| `js/infragistics.core-lite.js`, `js/infragistics.lob-lite.js` | The modules, combined. The lists are in the script and are order-sensitive |
+| `css` | The `css` folder of `src` with its style sheets minified, and `css/structure/infragistics.css`, which combines the ones in `css/structure/modules` |
+| `package.json`, `bower.json` | `build/packages/package.json` and the root `bower.json`, with the version |
+| `LICENSE`, `README.md` | The files at the root of the repository |
+
+Nothing of `src` is read but files that `build/open-source.mjs` lists. The build fails when:
+
+- a step asks for a file of `src` that the list does not name, or the list names a file that does not exist;
+- a combined file names a module that is not in the package;
+- the finished folder holds a file that is neither an open-source file nor one the build makes. This check
+  looks at the folder itself, so it also catches a commercial module that got there some other way.
+
+The files are minified the way the published package is, which is not the way of the product build: the
+scripts carry no license comment and keep characters outside ASCII, and the style sheets lose the
+declarations that only old versions of Internet Explorer read. The scripts have been like that since 22.2,
+when the Grunt build's minifier stopped reading the options that asked for license comments and ASCII
+output. `SCRIPT_OPTIONS` and `STYLE_OPTIONS` in the script hold these settings.
+
+The text files get LF line endings, as git stores them, even where the checkout wrote CRLF (`core.autocrlf` on
+Windows), so the package has the same bytes whatever the checkout. Binary files, the ones with a NUL byte, are
+copied as they are.
+
+To check a change to this build, build the sources of a released version and compare the output with the
+published package (`npm pack ignite-ui@<version>`). The file lists must match, and so must the bytes, apart
+from the few places where a newer version of a minifier writes the same code differently. The packages up to
+25.1.3 have `0.0.1` in their scripts and in `bower.json`, whatever their version, because their workflow
+set the version only in `package.json`: build with `--version 0.0.1` to compare with one of them.
+
+Nothing publishes the package from this repository yet (#2315).
 
 ## Lint
 
 ```bash
-npm run lint             # ESLint over the commercial modules, the build scripts, the specs and the harness
+npm run lint             # ESLint over the controls, the build scripts, the specs and the harness
 npm run lint -- --fix    # also fixes what can be fixed automatically
 ```
 
@@ -163,8 +218,15 @@ npm run lint -- --fix    # also fixes what can be fixed automatically
 - The build scripts, the Vitest configuration, specs, harness and test data are ES modules with 4-space
   indentation and single quotes.
 
-The open-source modules were checked with JSHint and JSCS and do not pass the ESLint rules yet, so ESLint
-leaves them out for now (#2315).
+Two things about the open-source modules, which were checked with JSHint and JSCS before:
+
+- `infragistics.util.js` is the runtime of code translated from C#. It switches `camelcase`, `eqeqeq` and
+  `no-bitwise` off for the whole file, as it did for JSHint.
+- Fifteen files in `src/js/modules/i18n/regional` begin with two byte order marks (`ar`, `bs`, `da`, `el`,
+  `fo`, `fr-CH`, `hr`, `ja`, `sq`, `sr`, `sr-SR`, `sv`, `ta`, `th`, `zh-TW`). `npm run lint -- --fix` damages
+  such a file: the fixer for trailing spaces removes the character before the spaces, which can be a
+  closing brace. Fix a finding in one of them by hand, or take the second mark off while ESLint fixes the
+  file and put it back afterwards.
 
 Where a rule has to be switched off for a line or a region, use an `eslint-disable` comment and say why. A
 disable comment that is no longer needed is an error.
@@ -210,7 +272,10 @@ OS. The packages go to `packages/mvc/bin/nupkg/licensed` and `trial`, the archiv
 and a small ASP.NET Core app, `samples/host`, that serves them with the product loaded straight from its
 sources. [`samples/README.md`](../samples/README.md) describes it.
 
-The host still expects the layout of the repository it came from and does not build here yet (#2315).
+The host needs `npm ci` at the root of the repository, the .NET 10 SDK and Node.js; `dotnet run` in
+`samples/host/DevSamples` starts it. It serves the controls from `src`, over the modules of the xplatform
+package in `node_modules`, so a change to a control shows when the page is refreshed, without a build.
+`dotnet test` in `samples/host` loads every sample in headless Chromium.
 
 ## Releases
 
