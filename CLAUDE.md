@@ -21,7 +21,6 @@ is left. Concretely:
   tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes
   when nothing needs it. Do not extend any of it. Two of its files are still read, as the manifests of the
   `ignite-ui` package: `bower.json` and `build/packages/package.json`. Keep them until they have moved.
-- `samples/host` and its workflow still expect the layout of the private repository and do not build yet.
 - `apps/samples-browser`, `apps/script-combiner` and `apps/theme-exporter` are ASP.NET Core apps on .NET 10 (see
   their READMEs), sharing the ig-chrome library in `apps/shared`. The script combiner fetches the product versions
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from

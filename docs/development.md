@@ -225,7 +225,10 @@ OS. The packages go to `packages/mvc/bin/nupkg/licensed` and `trial`, the archiv
 and a small ASP.NET Core app, `samples/host`, that serves them with the product loaded straight from its
 sources. [`samples/README.md`](../samples/README.md) describes it.
 
-The host still expects the layout of the repository it came from and does not build here yet (#2315).
+The host needs `npm ci` at the root of the repository, the .NET 10 SDK and Node.js; `dotnet run` in
+`samples/host/DevSamples` starts it. It serves the controls from `src`, over the modules of the xplatform
+package in `node_modules`, so a change to a control shows when the page is refreshed, without a build.
+`dotnet test` in `samples/host` loads every sample in headless Chromium.
 
 ## Releases
 
