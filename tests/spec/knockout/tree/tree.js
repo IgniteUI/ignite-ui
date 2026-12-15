@@ -40,7 +40,7 @@ const views = [];
  * way a page does. Returns the elements of the markup that have a `data-ref` attribute, by its value,
  * plus `root`, the <div>. Each of them gets a unique id unless it has one. `cleanViews` cleans the
  * bindings up after the test, unless `clean` is false (for a test that destroys a tree itself, after
- * which Knockout's cleanup of the tree's node throws).
+ * which Knockout's cleanup of the tree's node threw until #2537 was fixed).
  *
  *   const { tree } = bindView(model, `<div data-ref="tree" data-bind="igTree: { dataSource: data }"></div>`);
  */

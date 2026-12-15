@@ -52,6 +52,18 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igTree Knockout binding: a change of the data source, or of an array of children, no longer leaves the nodes
+  the tree replaced bound to the items. Each change added one more subscription to the observables of the items
+  and more handlers to the tree, which kept the replaced nodes in memory until the item changed, also after the
+  tree was removed. A child node removed with a tree's `removeAt` now disappears from the other trees and lists
+  bound to the same array also when no other node of that tree shows the array; they could keep showing it.
+  ([#2538](https://github.com/IgniteUI/ignite-ui/issues/2538))
+- igTree Knockout binding: a tree that is destroyed, also by jQuery's `remove`, or removed by Knockout (an `if`
+  that turns false, a `foreach` item that is removed), no longer stays in memory through the view model: the
+  bindings of its nodes stayed subscribed to the items and to their arrays of children, and the binding of a
+  destroyed tree to the data source too. After `destroy`, changing the data source, or Knockout removing the
+  element, no longer throws `cannot call methods on igTree prior to initialization`.
+  ([#2537](https://github.com/IgniteUI/ignite-ui/issues/2537))
 - Editors' Knockout bindings (igNumericEditor, igCurrencyEditor, igPercentEditor) with `updateMode: "immediate"`:
   the editor shows the value the view model sets after the user has been in it. Since 17.1, once the user had
   clicked into the editor and out again, it ignored the next value the view model set, for example from a reset

@@ -50,10 +50,6 @@ describe('igTree Knockout binding cleanup', () => {
         expect(handlersOn($tree[0])).toEqual([]);
     });
 
-    // Known bug KO-TREE-BINDING-LEAK, #2537 (tests/README.md): the binding's dispose callback destroys
-    // the tree, which removes its nodes, before Knockout cleans the element's descendants, so the
-    // bindings on the nodes (igTreeNode) and on their lists of children (igTreeNodeCollection) are never
-    // disposed and stay subscribed to the items and the arrays of children.
     it('leaves no subscription to the view model when Knockout cleans its node', () => {
         const { model, $root } = bindTree();
         expect(modelSubscriptions(model)).not.toEqual(NONE);
@@ -63,9 +59,6 @@ describe('igTree Knockout binding cleanup', () => {
         expect(modelSubscriptions(model)).toEqual(NONE);
     });
 
-    // Known bug KO-TREE-BINDING-LEAK, #2537 (tests/README.md): nothing disposes the bindings when the
-    // tree is destroyed, so the igTree binding stays subscribed to the data source and the node bindings
-    // to the items and the arrays of children.
     it('leaves no subscription to the view model and no handler when the tree is destroyed', () => {
         const { model, $tree } = bindTree({ clean: false });
 
@@ -75,8 +68,6 @@ describe('igTree Knockout binding cleanup', () => {
         expect(handlersOn($tree[0])).toEqual([]);
     });
 
-    // Known bug KO-TREE-BINDING-LEAK, #2537 (tests/README.md): the binding outlives the destroyed tree
-    // and sets its dataSource option when the data source changes, which throws.
     it('does not call the destroyed tree when the view model changes its items', () => {
         const { model, $tree } = bindTree({ clean: false });
         $tree.igTree('destroy');
@@ -84,8 +75,6 @@ describe('igTree Knockout binding cleanup', () => {
         expect(() => model.data.push(new Item(7, 'Seven description'))).not.toThrow();
     });
 
-    // Known bug KO-TREE-BINDING-LEAK, #2537 (tests/README.md): the binding's dispose callback destroys
-    // the tree again, which throws.
     it('lets Knockout clean the node of a tree that was destroyed', () => {
         const { $tree, $root } = bindTree({ clean: false });
         $tree.igTree('destroy');
@@ -93,11 +82,6 @@ describe('igTree Knockout binding cleanup', () => {
         expect(() => ko.cleanNode($root[0])).not.toThrow();
     });
 
-    // Known bug KO-TREE-REPLACED-NODES-LEAK, #2538 (tests/README.md): when the data source changes, the
-    // binding binds the tree to it again, which renders new nodes, and binds the new nodes; nothing
-    // disposes the bindings of the nodes it replaced, which stay subscribed to the items (until each of
-    // them changes) and keep their handlers on the tree. The same for the children when an array of
-    // children changes. The part after ko.cleanNode also needs the fix of KO-TREE-BINDING-LEAK.
     it('adds no subscription to the items and no handler to the tree each time the view model\'s items change, and leaves none after Knockout cleans its node', () => {
         const { model, $tree, $root } = bindTree();
         const items = model.data().slice();
