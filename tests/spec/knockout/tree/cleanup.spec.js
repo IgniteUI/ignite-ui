@@ -82,11 +82,6 @@ describe('igTree Knockout binding cleanup', () => {
         expect(() => ko.cleanNode($root[0])).not.toThrow();
     });
 
-    // Known bug KO-TREE-REPLACED-NODES-LEAK, #2538 (tests/README.md): when the data source changes, the
-    // binding binds the tree to it again, which renders new nodes, and binds the new nodes; nothing
-    // disposes the bindings of the nodes it replaced, which stay subscribed to the items (until each of
-    // them changes) and keep their handlers on the tree. The same for the children when an array of
-    // children changes.
     it('adds no subscription to the items and no handler to the tree each time the view model\'s items change, and leaves none after Knockout cleans its node', () => {
         const { model, $tree, $root } = bindTree();
         const items = model.data().slice();

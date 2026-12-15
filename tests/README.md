@@ -74,7 +74,6 @@ The tests that are red for a known product bug:
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
 | `TILEMANAGER-OPTION-MESSAGE` | igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` at runtime throws an error with an empty message: it reads `errorSettingOption` from its own resources, which do not have it (a regression since 17.2, when it read the splitter's text) | `tilemanager/splitter.spec.js` › *igTileManager splitterOptions after create* › *says why it refuses to change collapsible* | all | #2398 |
-| `KO-TREE-REPLACED-NODES-LEAK` | igTree Knockout binding: each change of the data source (or of an array of children) leaves the bindings of the nodes it replaces subscribed to the items and their handlers on the tree, and a node added with `addNode` binds every other root node again | `knockout/tree/cleanup.spec.js` › *igTree Knockout binding cleanup* › *adds no subscription to the items and no handler to the tree each time the view model's items change, and leaves none after Knockout cleans its node* | all | #2538 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
