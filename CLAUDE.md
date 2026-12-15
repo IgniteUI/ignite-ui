@@ -39,8 +39,8 @@ is left. Concretely:
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. No workflow here builds a release:
   the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
   anyone can download from a public repository, so it was removed (#2315). `trigger-licensed-release.yml` only
-  tells the private `IgniteUI/igniteui-actions` repository that a release was published, and the release is
-  built there from the tag. Do not add a workflow that uploads the product build as an artifact. `samples-browser-ci.yml`
+  tells the private `IgniteUI/igniteui-actions` repository that a release was published. The release is to be
+  built there from the tag, but no workflow there does that yet (#2315). Do not add a workflow that uploads the product build as an artifact. `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a

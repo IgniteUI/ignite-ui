@@ -29,10 +29,11 @@ jobs:
     env:
       RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
     steps:
-      # The tag goes into another repository's workflow, so only a version gets through.
+      # The tag goes into another repository's workflow, so only a version gets through: the same ones as
+      # parseVersion in packages/mvc/build/version.mjs accepts.
       - name: Check the tag
         run: |
-          if ! [[ "$RELEASE_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]; then
+          if ! [[ "$RELEASE_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
             echo "::error::\"$RELEASE_TAG\" is not a version such as 25.2.3 or 25.2.0-beta.1."
             exit 1
           fi
