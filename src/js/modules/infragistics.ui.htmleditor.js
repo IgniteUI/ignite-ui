@@ -46,8 +46,7 @@
         // Browser globals
         return factory(jQuery);
     }
-}
-(function ($) {
+}(function ($) {
 
     /*
         The igHtmlEditor is a jQuery based widget which allow you to convert a simple html element into a rich text area.
@@ -1293,18 +1292,19 @@
             var iFrameContent = "<" + "!" + "DOCTYPE html" + ">" +
                 "<html>" +
                 "<head>" +
-                "<title>igHtmlEditor<\/title>" +
-                "<\/head>" +
+                "<title>igHtmlEditor</title>" +
+                "</head>" +
 
                 // K.D. September 12th, 2012 Bug #120892 adding spellcheck="false" to disable firefox spellchecker
-                '<body contentEditable="true" spellcheck="false" style="-webkit-tap-highlight-color: rgba(255, 255, 255, 0);">' + //jscs:ignore maximumLineLength
+                '<body contentEditable="true" spellcheck="false" ' +
+                    'style="-webkit-tap-highlight-color: rgba(255, 255, 255, 0);">' +
                 "<p>";
 
             if (!document.all) {
-                iFrameContent += "<br \/>";
+                iFrameContent += "<br />";
             }
 
-            iFrameContent += "<\/p><\/body><\/html>";
+            iFrameContent += "</p></body></html>";
 
             this.workspace = this.element.find("#" + this._id("_editor"))[ 0 ];
 
@@ -1354,7 +1354,7 @@
         },
         _getFirefoxVersion: function () {
             if ($.ig.util.isFF) {
-                return parseInt(window.navigator.userAgent.match(/\bFirefox\/[ 0-9\. ]+\b/)[ 0 ].split("/").reverse()[ 0 ], 10);
+                return parseInt(window.navigator.userAgent.match(/\bFirefox\/[ 0-9. ]+\b/)[ 0 ].split("/").reverse()[ 0 ], 10);
             }
         },
         _create: function () {
@@ -1649,7 +1649,14 @@
             for (i = 0; i < this._allToolbars.length; i++) {
                 curSettings = this._allToolbars[ i ];
                 curName = curSettings.name;
-                showToolbarOption = $.camelCase("show-" + curName);
+
+                // jQuery 4 removed $.camelCase. Where it exists it names the option, so that the option
+                // of a custom toolbar keeps its name on every jQuery line: jQuery 1.x also camel-cases an
+                // upper-case letter or a digit after a dash. Without it, the same as jQuery 3's.
+                showToolbarOption = $.camelCase ? $.camelCase("show-" + curName) :
+                    ("show-" + curName).replace(/-([a-z])/g, function (match, letter) {
+                        return letter.toUpperCase();
+                    });
                 showToolbar = true;
 
                 // Create the toolbar
@@ -1815,7 +1822,8 @@
                     var scope = ui.scope,
                         handler = ui.handler,
                         $eTarget = $(e.originalEvent.currentTarget),
-                        noCancel;
+                        noCancel,
+                        orig;
 
                     delete ui.scope;
                     delete ui.handler;
@@ -1860,6 +1868,14 @@
                             actionName: ui.name
                         });
                         e.stopImmediatePropagation();
+
+                        // jQuery 3 and 4 also stop the button's click; 1.9 does not, and the
+                        // button's own click handler would then toggle the button back (#2526)
+                        if (e.type === "igtoolbartoolbarbuttonclick") {
+                            for (orig = e.originalEvent; orig; orig = orig.originalEvent) {
+                                orig.stopImmediatePropagation();
+                            }
+                        }
                     }
                 });
         },
@@ -1926,24 +1942,28 @@
                 self._trigger(e.type, e, { owner: self });
             });
 
-            this.element.on("ightmleditoractionexecuted", function (e, ui) {
+            // Kept and reused by a repeated _init, so that destroy can unbind them (#2523)
+            this._onActionExecuted = this._onActionExecuted || function (e, ui) {
                 if (ui.actionName.toLowerCase() === self.events.undo ||
                     ui.actionName.toLowerCase() === self.events.redo) {
                     self._trigger(ui.actionName.toLowerCase(), e, { owner: self });
                     e.stopImmediatePropagation();
                 }
-            });
+            };
+            this.element.on("ightmleditoractionexecuted", this._onActionExecuted);
 
-            $(document).on('click', function (e) {
+            this._onDocumentClick = this._onDocumentClick || function (e) {
                 var $tarParents = $(e.target).parents();
 
                 // Hide all popovers except when clicking on one of them
                 if (!$tarParents.is(".ui-igpopover") && !$tarParents.is(".ui-igcombo-list")) {
                     self._hideDialogs();
                 }
-            });
+            };
+            $(document).on("click", this._onDocumentClick);
 
-            $(window).on("resize", this._resizeWorkspaceHandler.bind(this));
+            this._onWindowResize = this._onWindowResize || this._resizeWorkspaceHandler.bind(this);
+            $(window).on("resize", this._onWindowResize);
 
         },
         _viewSource: function () {
@@ -2196,7 +2216,6 @@
         },
         _onSelectionChange: function (callback) {
             var self = this,
-                selectionWrapper,
                 workSpaceBody = $(this.workspace).contents().find("body"),
                 selectionCallback = callback || function () {
                     var selectedItem = this.getSelectedItem();
@@ -2223,8 +2242,7 @@
                     }
                 };
 
-            selectionWrapper =
-                new $.ig.SelectionWrapper(this.workspace.contentWindow, function () {
+            new $.ig.SelectionWrapper(this.workspace.contentWindow, function () {
                 self._selectionWrapperSaved = this;
 
                 // D.A. 18th September 2013 Bug #151506 The TextArea value should
@@ -2332,6 +2350,17 @@
             */
             this._superApply(arguments);
             $(this.workspace.contentWindow).off();
+
+            // Every handler of the frame's document and <html>, which go with the editor: jQuery 1.9
+            // keeps them in jQuery.cache, which the page holds (#2528)
+            $(this.workspace.contentDocument).off().find("html").off();
+
+            // Each by its function (#2523): off() without one would remove every handler of the type
+            if (this._onWindowResize) {
+                this.element.off("ightmleditoractionexecuted", this._onActionExecuted);
+                $(document).off("click", this._onDocumentClick);
+                $(window).off("resize", this._onWindowResize);
+            }
             this._destroyPopovers();
             this._viewSourceBtn.igButton("destroy");
             this.element.removeClass(this.css.htmlEditor)
@@ -2768,35 +2797,61 @@
             var html = "";
 
             //jscs:disable
-            html += '<div>' +
+            html += "<div>" +
                 '<ol class="layoutList">' +
-                    '<li>' +
-                        '<label for="' + this._id('_linkHref') + '" data-localeid="linkNavigateToUrlDialogText">' + this._getLocaleValue("linkNavigateToUrlDialogText") + '</label>' +
-                        '<input autocomplete="off" id="' + this._id('_linkHref') + '" name="href" type="text" value="" />' +
-                    '</li>' +
-                    '<li>' +
-                        '<label for="' + this._id('_linkDisplayText') + '" data-localeid="linkDisplayTextDialogText">' + this._getLocaleValue("linkDisplayTextDialogText") + '</label>' +
-                        '<input autocomplete="off" id="' + this._id('_linkDisplayText') + '" name="href" type="text" value="" />' +
-                    '</li>' +
-                    '<li>' +
-                        '<label for="' + this._id('_cmbOpenIn') + '" data-localeid="linkOpenInDialogText">' + this._getLocaleValue("linkOpenInDialogText") + '</label>' +
-                        '<select id="' + this._id('_cmbOpenIn') + '" name="target">' +
-                            '<option value="_blank" data-localeid="linkTargetNewWindowDialogText">' + this._getLocaleValue("linkTargetNewWindowDialogText") + '</option>' +
-                            '<option value="_self" data-localeid="linkTargetSameWindowDialogText">' + this._getLocaleValue("linkTargetSameWindowDialogText") + '</option>' +
-                            '<option value="_parent" data-localeid="linkTargetParentWindowDialogText">' + this._getLocaleValue("linkTargetParentWindowDialogText") + '</option>' +
-                            '<option value="_top" data-localeid="linkTargetTopmostWindowDialogText">' + this._getLocaleValue("linkTargetTopmostWindowDialogText") + '</option>' +
-                        '</select>' +
-                    '</li>' +
+                    "<li>" +
+                        '<label for="' + this._id("_linkHref") +
+                            '" data-localeid="linkNavigateToUrlDialogText">' +
+                            this._getLocaleValue("linkNavigateToUrlDialogText") + "</label>" +
+                        '<input autocomplete="off" id="' + this._id("_linkHref") +
+                            '" name="href" type="text" value="" />' +
+                    "</li>" +
+                    "<li>" +
+                        '<label for="' + this._id("_linkDisplayText") +
+                            '" data-localeid="linkDisplayTextDialogText">' +
+                            this._getLocaleValue("linkDisplayTextDialogText") + "</label>" +
+                        '<input autocomplete="off" id="' + this._id("_linkDisplayText") +
+                            '" name="href" type="text" value="" />' +
+                    "</li>" +
+                    "<li>" +
+                        '<label for="' + this._id("_cmbOpenIn") +
+                            '" data-localeid="linkOpenInDialogText">' +
+                            this._getLocaleValue("linkOpenInDialogText") + "</label>" +
+                        '<select id="' + this._id("_cmbOpenIn") + '" name="target">' +
+                            '<option value="_blank" ' +
+                                'data-localeid="linkTargetNewWindowDialogText">' +
+                                this._getLocaleValue("linkTargetNewWindowDialogText") +
+                                "</option>" +
+                            '<option value="_self" ' +
+                                'data-localeid="linkTargetSameWindowDialogText">' +
+                                this._getLocaleValue("linkTargetSameWindowDialogText") +
+                                "</option>" +
+                            '<option value="_parent" ' +
+                                'data-localeid="linkTargetParentWindowDialogText">' +
+                                this._getLocaleValue("linkTargetParentWindowDialogText") +
+                                "</option>" +
+                            '<option value="_top" ' +
+                                'data-localeid="linkTargetTopmostWindowDialogText">' +
+                                this._getLocaleValue("linkTargetTopmostWindowDialogText") +
+                                "</option>" +
+                        "</select>" +
+                    "</li>" +
                     '<li style="text-align:right">' +
-                        '<button aria-disabled="false" id="' + this._id('_btnApply') + '" name="insertLink" role="button" title="' + this._getLocaleValue("applyButtonTitle") + '" type="button" ' +
-                            "data-localeid='applyButtonTitle' " + 
-                            "data-localeattr='title'>" + this._getLocaleValue("applyButtonTitle") + '</button>' +
-                        '<button aria-disabled="false" id="' + this._id('_btnCancel') + '" role="button" title="' + this._getLocaleValue("cancelButtonTitle") + '" type="button" ' +
-                            "data-localeid='cancelButtonTitle' " + 
-                            "data-localeattr='title'>" + this._getLocaleValue("cancelButtonTitle") + '</button>' +
-                    '</li>' +
-                '</ol>' +
-            '</div>';
+                        '<button aria-disabled="false" id="' + this._id("_btnApply") +
+                            '" name="insertLink" role="button" title="' +
+                            this._getLocaleValue("applyButtonTitle") + '" type="button" ' +
+                            "data-localeid='applyButtonTitle' " +
+                            "data-localeattr='title'>" + this._getLocaleValue("applyButtonTitle") +
+                                "</button>" +
+                        '<button aria-disabled="false" id="' + this._id("_btnCancel") +
+                            '" role="button" title="' + this._getLocaleValue("cancelButtonTitle") +
+                            '" type="button" ' +
+                            "data-localeid='cancelButtonTitle' " +
+                            "data-localeattr='title'>" + this._getLocaleValue("cancelButtonTitle") +
+                                "</button>" +
+                    "</li>" +
+                "</ol>" +
+            "</div>";
 
             //jscs:enable
 
@@ -2825,18 +2880,20 @@
         _createForm: function () {
 
             //jscs:disable
-            var html = '<div>' +
+            var html = "<div>" +
                     '<ol class="layoutList">' +
-                        '<li>' +
-                        '</li>' +
-                        '<li>' +
+                        "<li>" +
+                        "</li>" +
+                        "<li>" +
                             '<div class="ui-igtablepropertiesdialog-cols-rows-num">' +
-                                '<input type="hidden" id="' + this._id('_tableRows') + '" name="tableRows" readonly="readonly" value="">' +
-                                '<input type="hidden" id="' + this._id('_tableColumns') + '" name="tableColumns" readonly="readonly" value="">' +
-                            '</div>' +
-                        '</li>' +
-                    '</ol>' +
-                '</div>';
+                                '<input type="hidden" id="' + this._id("_tableRows") +
+                                    '" name="tableRows" readonly="readonly" value="">' +
+                                '<input type="hidden" id="' + this._id("_tableColumns") +
+                                    '" name="tableColumns" readonly="readonly" value="">' +
+                            "</div>" +
+                        "</li>" +
+                    "</ol>" +
+                "</div>";
 
             //jscs:enable
             $(html).appendTo(this.poContent);
@@ -2876,7 +2933,8 @@
                 self._item.tableManipulator({
                     rows: currentRowNumber,
                     columns: currentColumnNumber,
-                    addSpacingChar: true });
+                    addSpacingChar: true
+});
 
                 self._trigger(self.events.apply, e, {
                     table: self._item.attr("border", 1)
@@ -2912,25 +2970,37 @@
 
             //jscs:disable
             html += '<div class="' + this.css.igImagePropertiesDialogContent + '">';
-            html += '   <div>';
+            html += "   <div>";
             html += '       <ol class="layoutList">';
-            html += '           <li>';
-            html += '               <label for="' + this._id('_imgSrc') + '" data-localeid="imageUrlDialogText">' + this._getLocaleValue("imageUrlDialogText") + '</label>';
-            html += '               <input autocomplete="off" id="' + this._id('_imgSrc') + '" name="src" type="text" value="" />';
-            html += '           </li>';
-            html += '           <li>';
-            html += '               <label for="' + this._id('_imgAlt') + '" data-localeid="imageAlternativeTextDialogText">' + this._getLocaleValue("imageAlternativeTextDialogText") + '</label>';
-            html += '               <input autocomplete="off" id="' + this._id('_imgAlt') + '" name="altText" type="text" value="" />';
-            html += '           </li>';
+            html += "           <li>";
+            html += '               <label for="' + this._id("_imgSrc") +
+                '" data-localeid="imageUrlDialogText">' +
+                this._getLocaleValue("imageUrlDialogText") + "</label>";
+            html += '               <input autocomplete="off" id="' + this._id("_imgSrc") +
+                '" name="src" type="text" value="" />';
+            html += "           </li>";
+            html += "           <li>";
+            html += '               <label for="' + this._id("_imgAlt") +
+                '" data-localeid="imageAlternativeTextDialogText">' +
+                this._getLocaleValue("imageAlternativeTextDialogText") + "</label>";
+            html += '               <input autocomplete="off" id="' + this._id("_imgAlt") +
+                '" name="altText" type="text" value="" />';
+            html += "           </li>";
             html += '           <li style="text-align:right">';
-            html += '               <button aria-disabled="false" id="' + this._id('_btnApply') + '" name="insertLink" role="button" title="' + this._getLocaleValue("applyButtonTitle") + '" type="button" ' +
-                                    "data-localeid='applyButtonTitle' data-localeattr='title'>" + this._getLocaleValue("applyButtonTitle") + '</button>';
-            html += '               <button aria-disabled="false" id="' + this._id('_btnCancel') + '" role="button" title="' + this._getLocaleValue("cancelButtonTitle") + '" type="button" ' +
-                                    "data-localeid='cancelButtonTitle' data-localeattr='title'>" + this._getLocaleValue("cancelButtonTitle") + '</button>';
-            html += '           </li>';
-            html += '       </ol>';
-            html += '   </div>';
-            html += '</div>';
+            html += '               <button aria-disabled="false" id="' + this._id("_btnApply") +
+                '" name="insertLink" role="button" title="' +
+                this._getLocaleValue("applyButtonTitle") + '" type="button" ' +
+                                    "data-localeid='applyButtonTitle' data-localeattr='title'>" +
+                                        this._getLocaleValue("applyButtonTitle") + "</button>";
+            html += '               <button aria-disabled="false" id="' + this._id("_btnCancel") +
+                '" role="button" title="' + this._getLocaleValue("cancelButtonTitle") +
+                '" type="button" ' +
+                                    "data-localeid='cancelButtonTitle' data-localeattr='title'>" +
+                                        this._getLocaleValue("cancelButtonTitle") + "</button>";
+            html += "           </li>";
+            html += "       </ol>";
+            html += "   </div>";
+            html += "</div>";
 
             //jscs:enable
             this.poContent.append(html);
@@ -3026,6 +3096,9 @@
                     i,
                     j;
                 table.empty();
+
+                // The tbody the rows go into: jQuery 1.9 made it, 3 and 4 do not (#2524)
+                $("<tbody></tbody>", settings.document).appendTo(table);
                 for (i = 0; i < tableNumRows; i++) {
                     newRow = $("<tr></tr>", settings.document).appendTo(table);
                     for (j = 0; j < tableNumCols; j++) {
@@ -3044,7 +3117,7 @@
                     newRow.appendTo(table);
                 }
 
-                for (j = 0; j < methods.getColumnsNum() ; j++) {
+                for (j = 0; j < methods.getColumnsNum(); j++) {
                     $("<td>" + spacingChar + "</td>", settings.document).appendTo(newRow);
                 }
                 return newRow;
@@ -3135,11 +3208,13 @@
             insertunorderedlist: {
                 name: "_insertList",
                 browsers: null,
-                args: [ "insertunorderedlist" ] },
+                args: [ "insertunorderedlist" ]
+},
             insertorderedlist: {
                 name: "_insertList",
                 browsers: null,
-                args: [ "insertorderedlist" ] }
+                args: [ "insertorderedlist" ]
+}
         },
         _css: {
             larger: "ui-ightmleditor-larger",
@@ -3295,7 +3370,7 @@
             this._getRange().insertNode(element.get(0));
         },
         execCommand: function (name, args) {
-            var startEl, endEl, p,
+            var startEl, endEl, p, // eslint-disable-line no-unassigned-vars -- endEl is never assigned; kept as it was
                 range = this._getRange(),
                 customCommand = this._commands[ name ] ? this[ this._commands[ name ].name ] : null,
                 customCommandArgs = this._commands[ name ] ? this._commands[ name ].args : null,
@@ -3358,8 +3433,7 @@
             }
         },
         _insertList: function (listType, args) {
-            var self = this,
-                textNodes;
+            var self = this;
             this._document.execCommand(listType, false, args);
 
             // queryCommandState returns true if the command is executed on the object
@@ -3368,7 +3442,7 @@
                 if (this._selection.anchorNode &&
                     this._selection.anchorNode.nodeType === this.NODE._Text &&
                     $(this._selection.focusNode).is("body")) {
-                    textNodes = $(this._selection.focusNode).contents().filter(function () {
+                    $(this._selection.focusNode).contents().filter(function () {
                         if ($(this).is("br")) {
                             $(this).remove();
                             return false;

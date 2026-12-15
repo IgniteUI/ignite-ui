@@ -9,23 +9,22 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.da = $.ig.locale.da || {};
 	$.ig.Combo = $.ig.Combo || {};
-	
+
 	$.ig.locale.da.Combo = {
-			noMatchFoundText: 'Ingen match fundet',
-			dropDownButtonTitle: 'Vis rullemenu',
-			clearButtonTitle: 'Ryd værdi',
-			placeHolder: 'Vælg...',
-			notSuported: 'Handlingen understøttes ikke',
+			noMatchFoundText: "Ingen match fundet",
+			dropDownButtonTitle: "Vis rullemenu",
+			clearButtonTitle: "Ryd værdi",
+			placeHolder: "Vælg...",
+			notSuported: "Handlingen understøttes ikke",
 			errorNoSupportedTextsType: "En anden filtreringstekst er påkrævet. Angiv en værdi, der enten er en streng eller en række strenge.",
 			errorUnrecognizedHighlightMatchesMode: "Der kræves en anden tilstand for fremhævning af matches. Vælg en værdi mellem 'multi', 'contains', 'startsWith', 'full' og 'null'.",
 			errorIncorrectGroupingKey: "Grupperingsnøglen er ikke korrekt."

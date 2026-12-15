@@ -9,23 +9,22 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.cs = $.ig.locale.cs || {};
 	$.ig.Combo = $.ig.Combo || {};
-	
+
 	$.ig.locale.cs.Combo = {
-			noMatchFoundText: 'Nebyly nalezeny žádné shody',
-			dropDownButtonTitle: 'Zobrazit rozevírací nabídku',
-			clearButtonTitle: 'Vymazat hodnotu',
-			placeHolder: 'vybrat...',
-			notSuported: 'Provoz není podporován.',
+			noMatchFoundText: "Nebyly nalezeny žádné shody",
+			dropDownButtonTitle: "Zobrazit rozevírací nabídku",
+			clearButtonTitle: "Vymazat hodnotu",
+			placeHolder: "vybrat...",
+			notSuported: "Provoz není podporován.",
 			errorNoSupportedTextsType: "Je vyžadován jiný text pro filtrování. Zadejte hodnotu, která je buď řetězcem, nebo polem řetězců.",
 			errorUnrecognizedHighlightMatchesMode: "Je vyžadován jiný režim shod zvýraznění. Vyberte hodnotu mezi 'multi', 'contains', 'startsWith', 'full' a 'null'.",
 			errorIncorrectGroupingKey: "Seskupovací klíč není správný."

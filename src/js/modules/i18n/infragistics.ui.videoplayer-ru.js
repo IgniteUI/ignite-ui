@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Вживую",
 			    paused: "Пауза",
 			    playing: "Воспроизведение",
-			    play: 'Воспроизводить',
+			    play: "Воспроизводить",
 			    volume: "Уровень звука",
 			    unsupportedVideoSource: "В исходных видеоклипах отсутствует клип в формате, поддерживаемом вашим браузером.",
 			    missingVideoSource: "Исходный видеоклип неопределен.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Буферизация...',
-			    adMessage: 'Реклама: Видео возобновиться через $duration$ секунд.',
-			    adMessageLong: 'Реклама: Видео возобновиться через $duration$.',
-			    adMessageNoDuration: 'Реклама: Видео возобновиться после рекламы.',
-			    adNewWindowTip: 'Реклама: Щелкните, чтобы открыть в новом окне браузера.',
-			    nonDivException: 'Infragistics HTML5 Video Player может быть определен только через DIV элемент.',
-			    relatedVideos: 'ПОХОЖИЕ КЛИПЫ',
-			    replayButton: 'Еще раз',
-			    replayTooltip: 'Щелкнить чтобы посмотреть еще раз.',
-				noCommercials: 'Элементы управления браузером не поддерживают рекламу'
-	}
+			    buffering: "Буферизация...",
+			    adMessage: "Реклама: Видео возобновиться через $duration$ секунд.",
+			    adMessageLong: "Реклама: Видео возобновиться через $duration$.",
+			    adMessageNoDuration: "Реклама: Видео возобновиться после рекламы.",
+			    adNewWindowTip: "Реклама: Щелкните, чтобы открыть в новом окне браузера.",
+			    nonDivException: "Infragistics HTML5 Video Player может быть определен только через DIV элемент.",
+			    relatedVideos: "ПОХОЖИЕ КЛИПЫ",
+			    replayButton: "Еще раз",
+			    replayTooltip: "Щелкнить чтобы посмотреть еще раз.",
+				noCommercials: "Элементы управления браузером не поддерживают рекламу"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.ru.VideoPlayer;
 	return $.ig.locale.ru.VideoPlayer;

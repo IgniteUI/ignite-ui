@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.sv = $.ig.locale.sv || {};
 	$.ig.Dialog = $.ig.Dialog || {};
-	
+
 	$.ig.locale.sv.Dialog = {
 			closeButtonTitle: "Stäng",
 			minimizeButtonTitle: "Minimera",
@@ -27,7 +26,7 @@
 			pinButtonTitle: "Nåla",
 			unpinButtonTitle: "Lossa",
 			restoreButtonTitle: "Återställ",
-			setOptionError: 'Runtime-ändringar är inte tillåtna för följande alternativ: '
+			setOptionError: "Runtime-ändringar är inte tillåtna för följande alternativ: "
 	};
 
 	$.ig.Dialog.locale = $.ig.Dialog.locale || $.ig.locale.sv.Dialog;

@@ -9,61 +9,60 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.hu = $.ig.locale.hu || {};
 	$.ig.HtmlEditor = $.ig.HtmlEditor || {};
-	
+
 	$.ig.locale.hu.HtmlEditor = {
-		boldButtonTitle: 'Félkövér',
-		italicButtonTitle: 'Dőlt',
-		underlineButtonTitle: 'Aláhúzás',
-		strikethroughButtonTitle: 'Áthúzás',
-		increaseFontSizeButtonTitle: 'Betűméret növelése',
-		decreaseFontSizeButtonTitle: 'Betűméret csökkentéses',
-		alignTextLeftButtonTitle: 'Szöveg balra igazítása',
-		alignTextRightButtonTitle: 'Szöveg jobbra igazítása',
-		alignTextCenterButtonTitle: 'Középre',
-		justifyButtonTitle: 'Sorkizárt',
-		bulletsButtonTitle: 'Felsorolás',
-		numberingButtonTitle: 'Számozás',
-		decreaseIndentButtonTitle: 'Behúzás csökkentése',
-		increaseIndentButtonTitle: 'Behúzás növelése',
-		insertPictureButtonTitle: 'Kép beszúrása',
-		fontColorButtonTitle: 'Betűszín',
-		textHighlightButtonTitle: 'Szövegkiemelés színe',
-		insertLinkButtonTitle: 'Hiperhivatkozás beszúrása',
-		insertTableButtonTitle: 'Táblázat',
-		addRowButtonTitle: 'Sor hozzáadása',
-		removeRowButtonTitle: 'Sor törlése',
-		addColumnButtonTitle: 'Oszlop hozzáadása',
-		removeColumnButtonTitle: 'Oszlop törlése',
-		inserHRButtonTitle: 'Vízszintes térelválasztó beszúrása',
-		viewSourceButtonTitle: 'Forrás megtekintése',
-		cutButtonTitle: 'Kivágás',
-		copyButtonTitle: 'Másolás',
-		pasteButtonTitle: 'Beillesztés',
-		undoButtonTitle: 'Visszavonás',
-		redoButtonTitle: 'Visszaállítás',
-		imageUrlDialogText: 'Kép URL-je:',
-		imageAlternativeTextDialogText: 'Alternatív szöveg:',
-		imageWidthDialogText: 'Kép szélessége:',
-		imageHeihgtDialogText: 'Kép magassága:',
-		linkNavigateToUrlDialogText: 'Ugrás URL-re:',
-		linkDisplayTextDialogText: 'Megjelenített szöveg:',
-		linkOpenInDialogText: 'Megnyitás ebben:',
-		linkTargetNewWindowDialogText: 'Új ablak',
-		linkTargetSameWindowDialogText: 'Ugyanaz az ablak',
-		linkTargetParentWindowDialogText: 'Szülőablak',
-		linkTargetTopmostWindowDialogText: 'Legfelső ablak',
-		applyButtonTitle: 'Alkalmaz',
-		cancelButtonTitle: 'Mégse',
+		boldButtonTitle: "Félkövér",
+		italicButtonTitle: "Dőlt",
+		underlineButtonTitle: "Aláhúzás",
+		strikethroughButtonTitle: "Áthúzás",
+		increaseFontSizeButtonTitle: "Betűméret növelése",
+		decreaseFontSizeButtonTitle: "Betűméret csökkentéses",
+		alignTextLeftButtonTitle: "Szöveg balra igazítása",
+		alignTextRightButtonTitle: "Szöveg jobbra igazítása",
+		alignTextCenterButtonTitle: "Középre",
+		justifyButtonTitle: "Sorkizárt",
+		bulletsButtonTitle: "Felsorolás",
+		numberingButtonTitle: "Számozás",
+		decreaseIndentButtonTitle: "Behúzás csökkentése",
+		increaseIndentButtonTitle: "Behúzás növelése",
+		insertPictureButtonTitle: "Kép beszúrása",
+		fontColorButtonTitle: "Betűszín",
+		textHighlightButtonTitle: "Szövegkiemelés színe",
+		insertLinkButtonTitle: "Hiperhivatkozás beszúrása",
+		insertTableButtonTitle: "Táblázat",
+		addRowButtonTitle: "Sor hozzáadása",
+		removeRowButtonTitle: "Sor törlése",
+		addColumnButtonTitle: "Oszlop hozzáadása",
+		removeColumnButtonTitle: "Oszlop törlése",
+		inserHRButtonTitle: "Vízszintes térelválasztó beszúrása",
+		viewSourceButtonTitle: "Forrás megtekintése",
+		cutButtonTitle: "Kivágás",
+		copyButtonTitle: "Másolás",
+		pasteButtonTitle: "Beillesztés",
+		undoButtonTitle: "Visszavonás",
+		redoButtonTitle: "Visszaállítás",
+		imageUrlDialogText: "Kép URL-je:",
+		imageAlternativeTextDialogText: "Alternatív szöveg:",
+		imageWidthDialogText: "Kép szélessége:",
+		imageHeihgtDialogText: "Kép magassága:",
+		linkNavigateToUrlDialogText: "Ugrás URL-re:",
+		linkDisplayTextDialogText: "Megjelenített szöveg:",
+		linkOpenInDialogText: "Megnyitás ebben:",
+		linkTargetNewWindowDialogText: "Új ablak",
+		linkTargetSameWindowDialogText: "Ugyanaz az ablak",
+		linkTargetParentWindowDialogText: "Szülőablak",
+		linkTargetTopmostWindowDialogText: "Legfelső ablak",
+		applyButtonTitle: "Alkalmaz",
+		cancelButtonTitle: "Mégse",
 		textToolbar: "szövegszerkesztő eszköztár",
 		formattingToolbar: "szövegformázó eszköztár",
 		insertObjectToolbar: "objektumbeszúrási eszköztár",
@@ -112,13 +111,13 @@
 				]
 		},
 		fontSizes: [
-			{ text: "1", value: "7.5 pt"},
-			{ text: "2", value: "10 pt"},
-			{ text: "3", value: "12 pt"},
-			{ text: "4", value: "13.5 pt"},
-			{ text: "5", value: "18 pt"},
-			{ text: "6", value: "24 pt"},
-			{ text: "7", value: "36 pt"}
+			{ text: "1", value: "7.5 pt" },
+			{ text: "2", value: "10 pt" },
+			{ text: "3", value: "12 pt" },
+			{ text: "4", value: "13.5 pt" },
+			{ text: "5", value: "18 pt" },
+			{ text: "6", value: "24 pt" },
+			{ text: "7", value: "36 pt" }
 		],
 		formatsList: [
 				{ text: "h1", value: "Címsor 1" },

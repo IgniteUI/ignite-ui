@@ -5,8 +5,8 @@ namespace IgniteUI.DevSamples.Hosting;
 
 /// <summary>
 /// Folders laid over each other: a file is served from the first folder that has it, the way build/build.mjs lets
-/// the open-source controls win over the licensed modules, which win over the xplatform package. The files are read
-/// in place, so an edit shows on the next request.
+/// the modules in src win over those of the xplatform package. The files are read in place, so an edit shows on
+/// the next request.
 /// </summary>
 /// <remarks>
 /// The pages, the loader and the AMD dependencies do not always agree with the files on case

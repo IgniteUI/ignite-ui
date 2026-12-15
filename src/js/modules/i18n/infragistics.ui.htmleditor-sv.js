@@ -9,61 +9,60 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.sv = $.ig.locale.sv || {};
 	$.ig.HtmlEditor = $.ig.HtmlEditor || {};
-	
+
 	$.ig.locale.sv.HtmlEditor = {
-		boldButtonTitle: 'Djärv',
-		italicButtonTitle: 'Kursiv',
-		underlineButtonTitle: 'Understrykning',
-		strikethroughButtonTitle: 'Genomstruken',
-		increaseFontSizeButtonTitle: 'Öka teckensnittsstorleken',
-		decreaseFontSizeButtonTitle: 'Minska teckensnittsstorleken',
-		alignTextLeftButtonTitle: 'Justera text till vänster',
-		alignTextRightButtonTitle: 'Justera text till höger',
-		alignTextCenterButtonTitle: 'Centrum',
-		justifyButtonTitle: 'Rättfärdiga',
-		bulletsButtonTitle: 'Punkter',
-		numberingButtonTitle: 'Numrering',
-		decreaseIndentButtonTitle: 'Minska indraget',
-		increaseIndentButtonTitle: 'Öka indraget',
-		insertPictureButtonTitle: 'Infoga bild',
-		fontColorButtonTitle: 'Teckensnittsfärg',
-		textHighlightButtonTitle: 'Textmarkeringsfärg',
-		insertLinkButtonTitle: 'Infoga hyperlänk',
-		insertTableButtonTitle: 'Tabell',
-		addRowButtonTitle: 'Lägg till rad',
-		removeRowButtonTitle: 'Ta bort rad',
-		addColumnButtonTitle: 'Lägg till kolumn',
-		removeColumnButtonTitle: 'Ta bort kolumnen',
-		inserHRButtonTitle: 'Infoga horisontell regel',
-		viewSourceButtonTitle: 'Visa källa',
-		cutButtonTitle: 'Skär',
-		copyButtonTitle: 'Kopiera',
-		pasteButtonTitle: 'Klistra',
-		undoButtonTitle: 'Ångra',
-		redoButtonTitle: 'Gör om',
-		imageUrlDialogText: 'Bild URL:',
-		imageAlternativeTextDialogText: 'Alternativ text:',
-		imageWidthDialogText: 'Bildbredd:',
-		imageHeihgtDialogText: 'Bildhöjd:',
-		linkNavigateToUrlDialogText: 'Navigera till URL:',
-		linkDisplayTextDialogText: 'Displaytext:',
-		linkOpenInDialogText: 'Öppna i:',
-		linkTargetNewWindowDialogText: 'Nytt fönster',
-		linkTargetSameWindowDialogText: 'Samma fönster',
-		linkTargetParentWindowDialogText: 'Föräldrafönster',
-		linkTargetTopmostWindowDialogText: 'Fönster överst',
-		applyButtonTitle: 'Tillämpa',
-		cancelButtonTitle: 'Avbryt',
+		boldButtonTitle: "Djärv",
+		italicButtonTitle: "Kursiv",
+		underlineButtonTitle: "Understrykning",
+		strikethroughButtonTitle: "Genomstruken",
+		increaseFontSizeButtonTitle: "Öka teckensnittsstorleken",
+		decreaseFontSizeButtonTitle: "Minska teckensnittsstorleken",
+		alignTextLeftButtonTitle: "Justera text till vänster",
+		alignTextRightButtonTitle: "Justera text till höger",
+		alignTextCenterButtonTitle: "Centrum",
+		justifyButtonTitle: "Rättfärdiga",
+		bulletsButtonTitle: "Punkter",
+		numberingButtonTitle: "Numrering",
+		decreaseIndentButtonTitle: "Minska indraget",
+		increaseIndentButtonTitle: "Öka indraget",
+		insertPictureButtonTitle: "Infoga bild",
+		fontColorButtonTitle: "Teckensnittsfärg",
+		textHighlightButtonTitle: "Textmarkeringsfärg",
+		insertLinkButtonTitle: "Infoga hyperlänk",
+		insertTableButtonTitle: "Tabell",
+		addRowButtonTitle: "Lägg till rad",
+		removeRowButtonTitle: "Ta bort rad",
+		addColumnButtonTitle: "Lägg till kolumn",
+		removeColumnButtonTitle: "Ta bort kolumnen",
+		inserHRButtonTitle: "Infoga horisontell regel",
+		viewSourceButtonTitle: "Visa källa",
+		cutButtonTitle: "Skär",
+		copyButtonTitle: "Kopiera",
+		pasteButtonTitle: "Klistra",
+		undoButtonTitle: "Ångra",
+		redoButtonTitle: "Gör om",
+		imageUrlDialogText: "Bild URL:",
+		imageAlternativeTextDialogText: "Alternativ text:",
+		imageWidthDialogText: "Bildbredd:",
+		imageHeihgtDialogText: "Bildhöjd:",
+		linkNavigateToUrlDialogText: "Navigera till URL:",
+		linkDisplayTextDialogText: "Displaytext:",
+		linkOpenInDialogText: "Öppna i:",
+		linkTargetNewWindowDialogText: "Nytt fönster",
+		linkTargetSameWindowDialogText: "Samma fönster",
+		linkTargetParentWindowDialogText: "Föräldrafönster",
+		linkTargetTopmostWindowDialogText: "Fönster överst",
+		applyButtonTitle: "Tillämpa",
+		cancelButtonTitle: "Avbryt",
 		textToolbar: "verktygsfält för textmanipulering",
 		formattingToolbar: "verktygsfält för textformatering",
 		insertObjectToolbar: "verktygsfält för insättning av objekt",
@@ -112,13 +111,13 @@
 				]
 		},
 		fontSizes: [
-			{ text: "1", value: "7.5 pt"},
-			{ text: "2", value: "10 pt"},
-			{ text: "3", value: "12 pt"},
-			{ text: "4", value: "13.5 pt"},
-			{ text: "5", value: "18 pt"},
-			{ text: "6", value: "24 pt"},
-			{ text: "7", value: "36 pt"}
+			{ text: "1", value: "7.5 pt" },
+			{ text: "2", value: "10 pt" },
+			{ text: "3", value: "12 pt" },
+			{ text: "4", value: "13.5 pt" },
+			{ text: "5", value: "18 pt" },
+			{ text: "6", value: "24 pt" },
+			{ text: "7", value: "36 pt" }
 		],
 		formatsList: [
 				{ text: "h1", value: "Rubrik 1" },

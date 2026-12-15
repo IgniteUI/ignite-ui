@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
 	$.ig.Popover = $.ig.Popover || {};
-	
+
 	$.ig.locale.ro.Popover = {
 		popoverOptionChangeNotSupported: "Modificarea următoarei opțiuni după inițializarea igPopover nu este acceptată:",
 		popoverShowMethodWithoutTarget: "Parametrul țintă al funcției de afișare este obligatoriu atunci când este utilizată opțiunea de selectare"

@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.cs = $.ig.locale.cs || {};
 
 	$.ig.locale.cs.Editor = {
-		spinUpperTitle: 'Přírůstek',
-		spinLowerTitle: 'Snížení',
-		buttonTitle: 'Zobrazit seznam',
-		clearTitle: 'Vymazat hodnotu',
-		ariaTextEditorFieldLabel: 'Textový editor',
-		ariaNumericEditorFieldLabel: 'Numerický editor',
-		ariaCurrencyEditorFieldLabel: 'Editor měn',
-		ariaPercentEditorFieldLabel: 'Editor procent',
-		ariaMaskEditorFieldLabel: 'Editor masek',
-		ariaDateEditorFieldLabel: 'Editor data',
-		ariaDatePickerFieldLabel: 'Výběr data',
+		spinUpperTitle: "Přírůstek",
+		spinLowerTitle: "Snížení",
+		buttonTitle: "Zobrazit seznam",
+		clearTitle: "Vymazat hodnotu",
+		ariaTextEditorFieldLabel: "Textový editor",
+		ariaNumericEditorFieldLabel: "Numerický editor",
+		ariaCurrencyEditorFieldLabel: "Editor měn",
+		ariaPercentEditorFieldLabel: "Editor procent",
+		ariaMaskEditorFieldLabel: "Editor masek",
+		ariaDateEditorFieldLabel: "Editor data",
+		ariaDatePickerFieldLabel: "Výběr data",
 		ariaTimePickerFieldLabel: "Výběr času",
-		ariaSpinUpButton: 'Roztočte se',
-		ariaSpinDownButton: 'Otočte se dolů',
-		ariaDropDownButton: 'Rozbalit',
-		ariaClearButton: 'Průhledná',
-		ariaCalendarButton: 'Kalendář',
-		datePickerButtonTitle: 'Zobrazit kalendář',
+		ariaSpinUpButton: "Roztočte se",
+		ariaSpinDownButton: "Otočte se dolů",
+		ariaDropDownButton: "Rozbalit",
+		ariaClearButton: "Průhledná",
+		ariaCalendarButton: "Kalendář",
+		datePickerButtonTitle: "Zobrazit kalendář",
 		updateModeUnsupportedValue: 'updateMode vyžaduje jinou konfiguraci. Vyberte hodnotu mezi "onChange" a "immediate".',
 		updateModeNotSupported: 'vlastnost updateMode podporuje pouze režim "onchange" pro rozšíření igMaskEditor, igDateEditor a igDatePicker',
 		renderErrMsg: "Základní editor nelze vytvořit instanci přímo. Vyzkoušejte textový, číselný, datový nebo jiný editor.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "Editor data tuto metodu nepodporuje. Místo toho použijte 'getCalendar'.",
 		buttonTypeIsDropDownOnly: "Datepicker umožňuje pouze rozevírací a vymazat hodnoty pro možnost buttonType.",
 		dateEditorOffsetRange: "Možnost displayTimeOffset by měla být mezi -720 a 840, což představuje posun podle minut, podle UTC, všech časových pásem od nejzápadnějšího (−12:00) do nejvýchodnějšího (+14:00).",
-		setOptionError: 'Změny za běhu nejsou povoleny pro následující možnost: ',
+		setOptionError: "Změny za běhu nejsou povoleny pro následující možnost: ",
 		invalidDate: "Neplatné datum",
-		maskMessage: 'Měly by být vyplněny všechny požadované pozice',
-		maskRevertMessage: 'Měly by být vyplněny všechny požadované pozice, proto byla hodnota vrácena na poslední platnou.',
-		dateMessage: 'Je třeba zadat platné datum',
+		maskMessage: "Měly by být vyplněny všechny požadované pozice",
+		maskRevertMessage: "Měly by být vyplněny všechny požadované pozice, proto byla hodnota vrácena na poslední platnou.",
+		dateMessage: "Je třeba zadat platné datum",
 		centuryThresholdValidValues: "CenturyThreshold vlastnost by měla být mezi 0 a 99.",
 		noListItemsNoButton: "Žádné otočení nebo rozevírací tlačítko není vykresleno, protože zde nejsou žádné položky seznamu.",
 		decimalNumber: "Když je datový režim '{0}', může možnost {1} přijímat číselné hodnoty mezi 0 a {2}.",
