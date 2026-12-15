@@ -16,8 +16,8 @@ public sealed record HostSettings(string JQuery, string Locale, string Theme)
     public const string ThemeCookie = "devsamples-theme";
 
     /// <summary>
-    /// The lines the tests run against (packages/igniteui/Tests/harness/server/jquery.mjs), from the npm aliases of
-    /// packages/igniteui, so switching needs no install. 3 is the default there too.
+    /// The lines the tests run against (tests/harness/server/jquery.mjs), from the npm aliases of the root
+    /// package.json, so switching needs no install. 3 is the default there too.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, JQueryLine> JQueryLines = new Dictionary<string, JQueryLine>
     {

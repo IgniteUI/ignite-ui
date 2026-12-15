@@ -1822,7 +1822,8 @@
                     var scope = ui.scope,
                         handler = ui.handler,
                         $eTarget = $(e.originalEvent.currentTarget),
-                        noCancel;
+                        noCancel,
+                        orig;
 
                     delete ui.scope;
                     delete ui.handler;
@@ -1867,6 +1868,14 @@
                             actionName: ui.name
                         });
                         e.stopImmediatePropagation();
+
+                        // jQuery 3 and 4 also stop the button's click; 1.9 does not, and the
+                        // button's own click handler would then toggle the button back (#2526)
+                        if (e.type === "igtoolbartoolbarbuttonclick") {
+                            for (orig = e.originalEvent; orig; orig = orig.originalEvent) {
+                                orig.stopImmediatePropagation();
+                            }
+                        }
                     }
                 });
         },
@@ -1933,24 +1942,28 @@
                 self._trigger(e.type, e, { owner: self });
             });
 
-            this.element.on("ightmleditoractionexecuted", function (e, ui) {
+            // Kept and reused by a repeated _init, so that destroy can unbind them (#2523)
+            this._onActionExecuted = this._onActionExecuted || function (e, ui) {
                 if (ui.actionName.toLowerCase() === self.events.undo ||
                     ui.actionName.toLowerCase() === self.events.redo) {
                     self._trigger(ui.actionName.toLowerCase(), e, { owner: self });
                     e.stopImmediatePropagation();
                 }
-            });
+            };
+            this.element.on("ightmleditoractionexecuted", this._onActionExecuted);
 
-            $(document).on("click", function (e) {
+            this._onDocumentClick = this._onDocumentClick || function (e) {
                 var $tarParents = $(e.target).parents();
 
                 // Hide all popovers except when clicking on one of them
                 if (!$tarParents.is(".ui-igpopover") && !$tarParents.is(".ui-igcombo-list")) {
                     self._hideDialogs();
                 }
-            });
+            };
+            $(document).on("click", this._onDocumentClick);
 
-            $(window).on("resize", this._resizeWorkspaceHandler.bind(this));
+            this._onWindowResize = this._onWindowResize || this._resizeWorkspaceHandler.bind(this);
+            $(window).on("resize", this._onWindowResize);
 
         },
         _viewSource: function () {
@@ -2337,6 +2350,17 @@
             */
             this._superApply(arguments);
             $(this.workspace.contentWindow).off();
+
+            // Every handler of the frame's document and <html>, which go with the editor: jQuery 1.9
+            // keeps them in jQuery.cache, which the page holds (#2528)
+            $(this.workspace.contentDocument).off().find("html").off();
+
+            // Each by its function (#2523): off() without one would remove every handler of the type
+            if (this._onWindowResize) {
+                this.element.off("ightmleditoractionexecuted", this._onActionExecuted);
+                $(document).off("click", this._onDocumentClick);
+                $(window).off("resize", this._onWindowResize);
+            }
             this._destroyPopovers();
             this._viewSourceBtn.igButton("destroy");
             this.element.removeClass(this.css.htmlEditor)
@@ -3072,6 +3096,9 @@
                     i,
                     j;
                 table.empty();
+
+                // The tbody the rows go into: jQuery 1.9 made it, 3 and 4 do not (#2524)
+                $("<tbody></tbody>", settings.document).appendTo(table);
                 for (i = 0; i < tableNumRows; i++) {
                     newRow = $("<tr></tr>", settings.document).appendTo(table);
                     for (j = 0; j < tableNumCols; j++) {

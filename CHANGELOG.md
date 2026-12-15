@@ -52,6 +52,30 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- Editors' Knockout bindings (igNumericEditor, igCurrencyEditor, igPercentEditor) with `updateMode: "immediate"`:
+  the editor shows the value the view model sets after the user has been in it. Since 17.1, once the user had
+  clicked into the editor and out again, it ignored the next value the view model set, for example from a reset
+  button, kept showing and submitting its old value, and wrote that back into the view model when the user entered
+  and left it again. This happened whenever the editor shows its value formatted: always for igCurrencyEditor and
+  igPercentEditor, and for igNumericEditor with group separators.
+  ([#2530](https://github.com/IgniteUI/ignite-ui/issues/2530))
+- igHtmlEditor: `destroy` removes the editor's `click` handler from `document`, its `resize` handler from `window` and
+  its handler of the `actionExecuted` event from the element the editor was created on. They used to stay, so every
+  destroyed editor stayed in memory and kept handling clicks on the page and window resizes.
+  ([#2523](https://github.com/IgniteUI/ignite-ui/issues/2523))
+- igHtmlEditor: with jQuery 3 and 4, Add Row, Add Column, Remove Row and Remove Column work on a table inserted with
+  the table dialog. They did nothing on such a table, which had its rows directly in the `<table>`; it now has them
+  in a `<tbody>`, as with jQuery 1.9, also in the HTML that `getContent` returns.
+  ([#2524](https://github.com/IgniteUI/ignite-ui/issues/2524))
+- igHtmlEditor: with jQuery 1.9, a toolbar button that toggles (Bold, Italic, Underline, Strikethrough, the align and
+  list buttons) is selected after the click that applied its format and not selected after the click that removed
+  it, as with jQuery 3 and 4. The button switched itself back after the click, so it showed the opposite of the
+  text's format.
+  ([#2526](https://github.com/IgniteUI/ignite-ui/issues/2526))
+- igHtmlEditor: with jQuery 1.9, `destroy` removes the handlers the editor bound inside its content frame for keys,
+  clicks, cut, copy and paste. They stayed in jQuery's data cache after the frame was gone, so every destroyed editor
+  stayed in memory.
+  ([#2528](https://github.com/IgniteUI/ignite-ui/issues/2528))
 - igScroll: holding the mouse button on the track of a custom scrollbar stops at the pointer also when a page moves
   the thumb farther than its own length, as the default page (`bigIncrementStep` not set) does unless the thumb is
   at its minimum size. Since 18.1 the thumb could jump over the pointer there, and the content scrolled on to its

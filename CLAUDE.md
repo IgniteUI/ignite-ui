@@ -21,7 +21,6 @@ is left. Concretely:
   tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes
   when nothing needs it. Do not extend any of it. Two of its files are still read, as the manifests of the
   `ignite-ui` package: `bower.json` and `build/packages/package.json`. Keep them until they have moved.
-- `samples/host` and its workflow still expect the layout of the private repository and do not build yet.
 - `apps/samples-browser`, `apps/script-combiner` and `apps/theme-exporter` are ASP.NET Core apps on .NET 10 (see
   their READMEs), sharing the ig-chrome library in `apps/shared`. The script combiner fetches the product versions
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
@@ -31,7 +30,7 @@ is left. Concretely:
   bring it back or link to it.
 - `samples/host` is an ASP.NET Core app on .NET 10 that serves the dev sample pages in `samples` with the product
   loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
-  samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
+  samples (see `samples/README.md`). It needs `npm ci` at the root of the repository and Node.js; its tests (`dotnet test` in
   `samples/host`) need the same, and load every sample in headless Chromium.
 - GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product, on every pull request: its jobs are
   the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
@@ -46,8 +45,8 @@ is left. Concretely:
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
   synthetic product on fake feeds and need no secrets. `theme-exporter-ci.yml` does the same for
   `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes.
-  `dev-samples-ci.yml` builds and tests `samples/host` on Ubuntu when `samples`, `packages/mvc` or the sources of
-  `packages/igniteui` change. CodeQL scans JavaScript and
+  `dev-samples-ci.yml` builds and tests `samples/host` on Ubuntu when `samples`, `packages/mvc`, `src` or the bundle
+  lists of the build change. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
