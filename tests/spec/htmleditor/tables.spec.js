@@ -90,11 +90,6 @@ describe('igHtmlEditor tables', () => {
         expect(tableShape(cell.querySelector('table'))).toEqual([['\u00a0']]);
     });
 
-    // Known bug HTMLEDITOR-TABLE-TBODY, #2524 (tests/README.md): the table helper of the editor
-    // (tableManipulator) appends the rows of a new table to the <table> with jQuery and finds the rows
-    // of a table in its <tbody>. jQuery 1.9 put rows appended to a table into a <tbody> it created;
-    // jQuery 3 and 4 append them to the table itself, so with them the add and remove row and column
-    // buttons find no rows in a table the table dialog inserted, and do nothing.
     it('adds and removes rows and columns of a table the table dialog inserted', async () => {
         const $editor = createHtmlEditor();
         const editor = htmlEditor($editor);

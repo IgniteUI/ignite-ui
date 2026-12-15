@@ -30,17 +30,17 @@ function textLeft(editor) {
 }
 
 describe('igHtmlEditor lists', () => {
-    // The tests that click a button do not check its state afterwards: with jQuery 1.9 a button that
-    // toggles switches itself off again after the editor has selected it for the new format.
     // This browser puts the list into the paragraph.
     const LISTS = [{ command: 'InsertUnorderedList', list: 'ul' }, { command: 'InsertOrderedList', list: 'ol' }];
 
     it.each(LISTS)('makes the selected paragraph a $list with the $command button', async ({ command, list }) => {
         const { editor } = editorWithSelectedParagraph();
+        expect(editor.isSelected(command)).toBe(false);
 
         await clickExactly(editor.item(command));
 
         expect(editor.html()).toBe(`<p><${list}><li>test</li></${list}></p>`);
+        expect(editor.isSelected(command)).toBe(true);
     });
 
     it.each(LISTS)('makes the selected paragraph a $list with executeAction "$command", and selects its button', ({ command, list }) => {

@@ -148,7 +148,7 @@ export function htmlEditor($editor) {
         imageDialog: dialog('imageDialog', { src: 'imgSrc', alt: 'imgAlt', apply: 'btnApply', cancel: 'btnCancel' }),
         tableDialog: {
             ...dialog('tableDialog', {}),
-            /** The sample table (8 rows of 6 cells; its rows are not in a <tbody>). */
+            /** The sample table (8 rows of 6 cells). */
             sampleTable: () => byId('_tableDialog_popover').find('.ui-igtablepropertiesdialog-sample-table'),
             /** The cell of the sample table at `row` and `column`, counted from 1. */
             cell(row, column) {

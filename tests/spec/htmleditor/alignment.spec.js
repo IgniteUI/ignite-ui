@@ -34,8 +34,6 @@ function selectedAlignButtons(editor) {
 }
 
 describe('igHtmlEditor alignment', () => {
-    // The tests that click a button do not check its state afterwards: with jQuery 1.9 a button that
-    // toggles switches itself off again after the editor has selected it for the new format.
     it.each(COMMANDS)('aligns the paragraph of the selected text with the $command button', async ({ command, from, align }) => {
         const { editor } = editorWithSelection(from);
         const paragraph = editor.body().firstChild;
@@ -44,6 +42,18 @@ describe('igHtmlEditor alignment', () => {
 
         expect(editor.html()).toBe(`<p style="text-align: ${align};">test</p>`);
         expect(editor.contentWindow().getComputedStyle(paragraph).textAlign).toBe(align);
+        expect(selectedAlignButtons(editor)).toEqual([command]);
+    });
+
+    it('selects only the align button clicked last', async () => {
+        const { editor } = editorWithSelection('<p>test</p>');
+
+        await clickExactly(editor.item('justifycenter'));
+        expect(selectedAlignButtons(editor)).toEqual(['justifycenter']);
+        await clickExactly(editor.item('justifyright'));
+
+        expect(editor.html()).toBe('<p style="text-align: right;">test</p>');
+        expect(selectedAlignButtons(editor)).toEqual(['justifyright']);
     });
 
     it.each(COMMANDS)('aligns the paragraph of the selected text with executeAction "$command", and selects its button', ({ command, from, align }) => {
@@ -66,6 +76,7 @@ describe('igHtmlEditor alignment', () => {
 
         expect(editor.html()).toBe('<p>test</p>');
         expect(editor.contentWindow().getComputedStyle(paragraph).textAlign).toBe('start');
+        expect(selectedAlignButtons(editor)).toEqual(['justifyleft']);
     });
 
     it('keeps a paragraph without alignment as it is with executeAction "justifyleft", and selects its button', () => {
