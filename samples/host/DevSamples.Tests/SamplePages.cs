@@ -62,7 +62,8 @@ internal static partial class SamplePages
         return references;
     }
 
-    /// <summary>Pages that still point into the layout of the old ignite-ui repository or at old local installs.</summary>
+    /// <summary>Pages that point into the sources or the build output by a relative path, in this layout or an older
+    /// one, or at old local installs.</summary>
     public static List<string> OldLayoutReferences(string samplesRoot) =>
         Pages(samplesRoot)
             .Where(p => OldLayout().IsMatch(p.Markup))
@@ -79,7 +80,7 @@ internal static partial class SamplePages
     [GeneratedRegex(@"\b(?<kind>scriptPath|cssPath)\s*:\s*([""'])(?<path>[^""']*)\2")]
     private static partial Regex LoaderPath();
 
-    [GeneratedRegex(@"(?:\.\.[\\/])+(?:Source[\\/]ClientUI|modules[\\/]igniteui[\\/]src|dist[\\/](?:RELEASE|TRIAL))[\\/]|//(?:localhost|127\.0\.0\.1)(?::\d+)?/ig_ui", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(?:\.\.[\\/])+(?:Source[\\/]ClientUI|modules[\\/]igniteui[\\/]src|src[\\/](?:js|css)|dist[\\/](?:RELEASE|TRIAL))[\\/]|//(?:localhost|127\.0\.0\.1)(?::\d+)?/ig_ui", RegexOptions.IgnoreCase)]
     private static partial Regex OldLayout();
 
     [GeneratedRegex(@"<!--[\s\S]*?-->")]

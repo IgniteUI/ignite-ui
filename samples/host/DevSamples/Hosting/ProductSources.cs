@@ -7,8 +7,8 @@ public sealed record SourceLayer(string Name, string Path, bool Exists, string? 
 
 /// <summary>
 /// The product's sources as one tree, laid over each other the way build/build.mjs does it (and the Vitest harness,
-/// Tests/harness/server/sources.mjs): the open-source controls win over the licensed modules, which win over the
-/// xplatform package's unminified modules. /ig/js and /ig/css serve them.
+/// tests/harness/server/sources.mjs): the controls in src, open-source and commercial, win over the xplatform
+/// package's unminified modules. /ig/js and /ig/css serve them.
 /// </summary>
 public sealed class ProductSources
 {
@@ -20,32 +20,27 @@ public sealed class ProductSources
         ProductRoot = Path.GetFullPath(Path.Combine(contentRoot, settings.Product));
         NodeModules = Path.Combine(ProductRoot, "node_modules");
 
-        const string install = "Run `npm ci` in packages/igniteui.";
-        string openSource = string.IsNullOrWhiteSpace(settings.OpenSource)
-            ? Path.Combine(NodeModules, "ignite-ui", "src")
-            : Path.GetFullPath(Path.Combine(contentRoot, settings.OpenSource));
-        string licensed = Path.Combine(ProductRoot, "Source", "ClientUI");
+        string src = Path.Combine(ProductRoot, "src");
         string xplatform = Path.Combine(NodeModules, "@infragistics", "ignite-ui-xplatform");
 
         Layers =
         [
-            Layer("open source", openSource, string.IsNullOrWhiteSpace(settings.OpenSource) ? install : "DevSamples:OpenSource names a folder that does not exist."),
-            Layer("licensed", licensed, "DevSamples:Product does not point at packages/igniteui."),
-            Layer("xplatform", xplatform, install + " The package comes from the private feed (packages.infragistics.com)."),
+            Layer("src", src, "DevSamples:Product does not point at the root of the repository."),
+            Layer("xplatform", xplatform, "Run `npm ci` at the root of the repository. The package comes from the private feed (packages.infragistics.com)."),
         ];
-        Scripts = new LayeredFileProvider([Path.Combine(openSource, "js"), Path.Combine(licensed, "js"), Path.Combine(xplatform, "Debug", "js")]);
-        // The build ships the open-source repository's style sheets; the xplatform package's are a fallback.
-        Styles = new LayeredFileProvider([Path.Combine(openSource, "css"), Path.Combine(xplatform, "css")]);
+        Scripts = new LayeredFileProvider([Path.Combine(src, "js"), Path.Combine(xplatform, "Debug", "js")]);
+        // The build ships the style sheets of src; the xplatform package's are a fallback.
+        Styles = new LayeredFileProvider([Path.Combine(src, "css"), Path.Combine(xplatform, "css")]);
     }
 
     public string SamplesRoot { get; }
 
-    /// <summary>packages/igniteui.</summary>
+    /// <summary>The root of the repository.</summary>
     public string ProductRoot { get; }
 
     public string NodeModules { get; }
 
-    /// <summary>The three sources, highest precedence first.</summary>
+    /// <summary>The two sources, highest precedence first.</summary>
     public IReadOnlyList<SourceLayer> Layers { get; }
 
     /// <summary>The js/ folders of the sources, served at /ig/js.</summary>
