@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.da = $.ig.locale.da || {};
 
 	$.ig.locale.da.Editor = {
-		spinUpperTitle: 'Forøgelse',
-		spinLowerTitle: 'Formindskelse',
-		buttonTitle: 'Vis liste',
-		clearTitle: 'Ryd værdi',
-		ariaTextEditorFieldLabel: 'Teksteditor',
-		ariaNumericEditorFieldLabel: 'Numerisk editor',
-		ariaCurrencyEditorFieldLabel: 'Valuta Editor',
-		ariaPercentEditorFieldLabel: 'Procent Editor',
-		ariaMaskEditorFieldLabel: 'Maskeditor',
-		ariaDateEditorFieldLabel: 'Dato Editor',
-		ariaDatePickerFieldLabel: 'Datovælger',
+		spinUpperTitle: "Forøgelse",
+		spinLowerTitle: "Formindskelse",
+		buttonTitle: "Vis liste",
+		clearTitle: "Ryd værdi",
+		ariaTextEditorFieldLabel: "Teksteditor",
+		ariaNumericEditorFieldLabel: "Numerisk editor",
+		ariaCurrencyEditorFieldLabel: "Valuta Editor",
+		ariaPercentEditorFieldLabel: "Procent Editor",
+		ariaMaskEditorFieldLabel: "Maskeditor",
+		ariaDateEditorFieldLabel: "Dato Editor",
+		ariaDatePickerFieldLabel: "Datovælger",
 		ariaTimePickerFieldLabel: "Tidsvælger",
-		ariaSpinUpButton: 'Spin op',
-		ariaSpinDownButton: 'Spin ned',
-		ariaDropDownButton: 'Drop ned',
-		ariaClearButton: 'Ryd',
-		ariaCalendarButton: 'Kalender',
-		datePickerButtonTitle: 'Vis kalender',
+		ariaSpinUpButton: "Spin op",
+		ariaSpinDownButton: "Spin ned",
+		ariaDropDownButton: "Drop ned",
+		ariaClearButton: "Ryd",
+		ariaCalendarButton: "Kalender",
+		datePickerButtonTitle: "Vis kalender",
 		updateModeUnsupportedValue: 'updateMode kræver en anden konfiguration. Vælg en værdi mellem "onChange" og "immediate".',
 		updateModeNotSupported: 'updateMode egenskab understøtter kun "onchange" -tilstand for igMaskEditor, igDateEditor og igDatePicker-udvidelser',
 		renderErrMsg: "En basiseditor kan ikke instantieres direkte. Prøv med en tekst, en numerisk, en dato eller en anden editor.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "Dato-editoren understøtter ikke denne metode. Brug 'getCalendar' i stedet.",
 		buttonTypeIsDropDownOnly: "Datovælger tillader kun dropdown og ryd værdier for buttonType-indstillingen.",
 		dateEditorOffsetRange: "DisplayTimeOffset-indstillingen skal være mellem -720 og 840, hvilket repræsenterer forskydningen i minutter ifølge UTC af alle tidszoner fra den vestligste (−12:00) til den østligste (+14:00).",
-		setOptionError: 'Kørselsændringer er ikke tilladt for følgende indstilling: ',
+		setOptionError: "Kørselsændringer er ikke tilladt for følgende indstilling: ",
 		invalidDate: "Ugyldig dato",
-		maskMessage: 'Alle krævede positioner skal udfyldes',
-		maskRevertMessage: 'Alle krævede positioner skal udfyldes, hvorfor værdien blev tilbageført til den sidst gyldige position.',
-		dateMessage: 'En gyldig dato skal angives',
+		maskMessage: "Alle krævede positioner skal udfyldes",
+		maskRevertMessage: "Alle krævede positioner skal udfyldes, hvorfor værdien blev tilbageført til den sidst gyldige position.",
+		dateMessage: "En gyldig dato skal angives",
 		centuryThresholdValidValues: "centuryThreshold-egenskaben skal være mellem 0 og 99.",
 		noListItemsNoButton: "Der gengives ingen spin- eller dropdown-tast, fordi der ikke er nogen listeelementer.",
 		decimalNumber: "Når dataMode er '{0}', kan indstillingen {1} acceptere numeriske værdier mellem 0 og {2}.",

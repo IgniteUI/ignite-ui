@@ -5,8 +5,8 @@ using Newtonsoft.Json.Serialization;
 //
 //   /                  the navigation (wwwroot)
 //   /samples/…         the pages in samples/, as they are on disk
-//   /ig/js, /ig/css    the product from its sources: open source, licensed, xplatform (ProductFiles)
-//   /lib/…             jQuery, jQuery UI and other libraries from packages/igniteui/node_modules (LibraryFiles)
+//   /ig/js, /ig/css    the product from its sources: src over the xplatform package (ProductFiles)
+//   /lib/…             jQuery, jQuery UI and other libraries from the repository's node_modules (LibraryFiles)
 //   /api/world/…       remote data for the samples that page, sort and filter on the server (WorldApi)
 //   /aspnetcore/…      the ASP.NET Core wrapper samples (Controllers, Views)
 

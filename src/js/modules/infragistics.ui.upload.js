@@ -28,8 +28,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.widget("ui.igBrowseButton", $.ui.igButton, {
 		/* this class should be general for igBrowseButton - to work properly widget do not change it */
 		_const: {
@@ -107,7 +106,7 @@
 				"cursor": "pointer",
 				"display": "block",
 				/* M.H. 30 March 2012 Fix for bug #104044 */
-				"zIndex":  "1000000",
+				"zIndex": "1000000",
 				"filter": "alpha(opacity=0)"
 			});
 			/* M.H. 12 May 2011 - fix bug 74763 */
@@ -322,7 +321,11 @@
 				$(".selector").igUpload("destroy");
 			*/
 			this.element.off(this._internalEvents);
-			this.element.off(this.mouseMoveEvent);
+			/* #2391: the mousemove handler is on document, not on the button. mouseMoveEvent is not set when
+			_create threw before _attachBrowseButtonEvents, and off(undefined) would remove every handler of the document */
+			if (this.mouseMoveEvent) {
+				this._attachMouseMove(false);
+			}
 			this._superApply(arguments);
 			/* M.H. 10 May 2011 - fix bug 75039: remove unnecessary comment and unnecessary line of code */
 			$.ui.igButton.prototype.destroy.apply(this);
@@ -754,7 +757,7 @@
 					$(".selector").igUpload("option", "locale", { labelUploadButton: "Upload File" });
 				```
 				*/
-				labelUploadButton:undefined,
+				labelUploadButton: undefined,
 				/* type="string" Get or set label for browse button in main container.
 				```
 					//Initialize
@@ -1917,7 +1920,7 @@
 					lastId: -1,
 
 					//////////////////////////////////////////////////////////////
-					filesInfo: [],// Format fileInfo: {path:"", key: "", sizeBytes: "", uploadedBytes: "", status: self._const.status.NotStarted, checksNoSuchFile: 0}
+					filesInfo: [], // Format fileInfo: {path:"", key: "", sizeBytes: "", uploadedBytes: "", status: self._const.status.NotStarted, checksNoSuchFile: 0}
 					countUploadingFiles: 0,
 					countTotalFiles: 0,
 					fileSizeUploaded: 0,
@@ -1926,18 +1929,25 @@
 			this.css = $.extend({}, this.css, this.options.css);
 			this.allCancelled = false;
 			this.fileInfoData = data;
+			/* #2391, #2458: kept for _destroyMarkup, which removes the handlers bound below on the container and
+			on document and no others; set first, because off with an undefined function would remove every
+			handler of its type */
+			this._dropHandler = this._dropFiles.bind(this);
+			this._docEnterHandler = this._docEnter.bind(this);
+			this._docOverHandler = this._docOver.bind(this);
+			this._docLeaveHandler = this._docLeave.bind(this);
 			this._renderStartupBrowseButton();
 			this.container()
-				.on("drop", this._dropFiles.bind(this))
+				.on("drop", this._dropHandler)
 				.width(this.options.width)
 				.height(this.options.height);
 			this._attachFakeIframe();
 			/* M.H. 27 Jul 2011 - fix bug 77162 - analyze file extension icons array */
 			this._analyzeFileExtensionIcons();
 			/* M.H. 12 Dec 2012 Fix for bug #129351 */
-			$(document).on("dragenter." + this.element[ 0 ].id, this._docEnter.bind(this));
-			$(document).on("dragover." + this.element[ 0 ].id, this._docOver.bind(this));
-			$(document).on("dragleave." + this.element[ 0 ].id, this._docLeave.bind(this));
+			$(document).on("dragenter." + this.element[ 0 ].id, this._docEnterHandler);
+			$(document).on("dragover." + this.element[ 0 ].id, this._docOverHandler);
+			$(document).on("dragleave." + this.element[ 0 ].id, this._docLeaveHandler);
 		},
 		_dropFiles: function (e) {
 			var isInit = $("#" + this._id("_ibb")).is(":visible"),
@@ -2071,9 +2081,9 @@
 				e.addClass(css.baseClassIE7);
 			} else if ($.ig.util.isOpera) {
 				e.addClass(css.baseClassOpera);
-			} else if ($.ig.util.isOpera) {
+			} else if ($.ig.util.isOpera) { // eslint-disable-line no-dupe-else-if -- repeats the condition above, so it never runs; kept as it was
 				e.addClass(css.baseClassMoz);
-			} else if ($.ig.util.isOpera) {
+			} else if ($.ig.util.isOpera) { // eslint-disable-line no-dupe-else-if -- repeats the condition above, so it never runs; kept as it was
 				/* M.H. 29 May 2011 - fix bug 80546: add check for webkit browser */
 				e.addClass(css.baseClassWebkit);
 			}
@@ -2474,8 +2484,9 @@
 					$.ig.util.getType(fileSize) === "number" &&
 					o.maxFileSize > -1 &&
 					fileSize > o.maxFileSize) {
-					self._setError( fileId,
-									this._getLocaleValue("errorMessageMaxFileSizeExceeded"),
+					/* #2397: the message first, as _setError takes it */
+					self._setError( this._getFileSizeExceededMessage(),
+									fileId,
 									self._const.clientSideErrorCode.maxFileSizeExcceeded,
 									"clientside" );
 					return false;
@@ -3043,7 +3054,7 @@
 				o.maxFileSize > -1 &&
 				fileSize > o.maxFileSize) {
 				self._removeUploadSetError(formNumber,
-											this._getLocaleValue("errorMessageMaxFileSizeExceeded"),
+											this._getFileSizeExceededMessage(),
 											self._const.clientSideErrorCode.maxFileSizeExcceeded,
 											"clientside");
 				return false;
@@ -3651,6 +3662,14 @@
 				browseButton = $("#" + this._id("_bb")),
 				baseMainContainer = $("#" + this._id("_bmncntr"));
 
+			/* #2391: the handlers _create bound on document, which it binds again when the mode changes; by
+			type and function only, as jQuery 1.9 overflows the stack on "dragenter." (an element without id) */
+			$(document).off("dragenter", this._docEnterHandler);
+			$(document).off("dragover", this._docOverHandler);
+			$(document).off("dragleave", this._docLeaveHandler);
+			/* #2458: the container is the element when it is a <div>, which stays; otherwise the wrapper,
+			still there at this point */
+			this.container().off("drop", this._dropHandler);
 			if (!this._isDivElement) {
 				this.originalElement.show().unwrap();
 			}
@@ -4309,6 +4328,13 @@
 			}
 			return icon;
 		},
+		_getFileSizeExceededMessage: function () {
+			/* #2397: the resources call this text errorMessageFileSizeExceeded. From 17.2 until this fix the
+			upload read errorMessageMaxFileSizeExceeded, which no resources have, so a page may have set that
+			one in the locale option: it is still read first */
+			return this._getLocaleValue("errorMessageMaxFileSizeExceeded") ||
+				this._getLocaleValue("errorMessageFileSizeExceeded");
+		},
 		_setError: function (message, fileId, errorCode, errorType, serverMessage) {
 			/* error handling
 			/* error message, errorCode - type int, errorType - serverside|clientside */
@@ -4326,7 +4352,7 @@
 					message = this._getLocaleValue("errorMessageValidatingFileExtension");
 					break;
 				case errC.FileSizeExceeded:
-					message = this._getLocaleValue("errorMessageMaxFileSizeExceeded");
+					message = this._getFileSizeExceededMessage();
 					break;
 				}
 			}

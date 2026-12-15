@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.fr = $.ig.locale.fr || {};
 
 	$.ig.locale.fr.Editor = {
-			spinUpperTitle: 'Augmenter',
-			spinLowerTitle: 'Diminuer',
-			buttonTitle: 'Afficher la liste',
-			clearTitle: 'Effacer la valeur',
-			ariaTextEditorFieldLabel: 'Éditeur de texte',
-			ariaNumericEditorFieldLabel: 'Éditeur numérique',
-			ariaCurrencyEditorFieldLabel: 'Éditeur de monnaie',
-			ariaPercentEditorFieldLabel: 'Éditeur de pourcentage',
-			ariaMaskEditorFieldLabel: 'Éditeur de masque',
-			ariaDateEditorFieldLabel: 'Éditeur de date',
-			ariaDatePickerFieldLabel: 'Sélecteur de date',
-			ariaTimePickerFieldLabel: 'Sélecteur d’heure',
-			ariaSpinUpButton: 'Rotation vers le haut',
-			ariaSpinDownButton: 'Rotation vers le bas',
-			ariaDropDownButton: 'Défilement vers le bas',
-			ariaClearButton: 'Effacer',
-			ariaCalendarButton: 'Calendrier',
-			datePickerButtonTitle: 'Afficher le calendrier',
+			spinUpperTitle: "Augmenter",
+			spinLowerTitle: "Diminuer",
+			buttonTitle: "Afficher la liste",
+			clearTitle: "Effacer la valeur",
+			ariaTextEditorFieldLabel: "Éditeur de texte",
+			ariaNumericEditorFieldLabel: "Éditeur numérique",
+			ariaCurrencyEditorFieldLabel: "Éditeur de monnaie",
+			ariaPercentEditorFieldLabel: "Éditeur de pourcentage",
+			ariaMaskEditorFieldLabel: "Éditeur de masque",
+			ariaDateEditorFieldLabel: "Éditeur de date",
+			ariaDatePickerFieldLabel: "Sélecteur de date",
+			ariaTimePickerFieldLabel: "Sélecteur d’heure",
+			ariaSpinUpButton: "Rotation vers le haut",
+			ariaSpinDownButton: "Rotation vers le bas",
+			ariaDropDownButton: "Défilement vers le bas",
+			ariaClearButton: "Effacer",
+			ariaCalendarButton: "Calendrier",
+			datePickerButtonTitle: "Afficher le calendrier",
 			updateModeUnsupportedValue: 'L\'option updateMode prend en charge deux valeurs possibles - "onChange" et "immediate"',
 			updateModeNotSupported: 'La propriété updateMode ne prend en charge que le mode "onchange" pour les extensions igMaskEditor, igDateEditor et igDatePicker',
 			renderErrMsg: "L’éditeur de base ne peut pas être directement instancié. Essayez avec du texte, une donnée numérique, une date ou un autre éditeur.",
@@ -81,9 +80,9 @@
 			dateEditorOffsetRange: "L’option displayTimeOffset doit être comprise entre -720 et 840, ce qui représente le décalage en minutes, selon l’UTC, de tous les fuseaux horaires du point ouest (−12:00) au point est (+14:00).",
 			cannotSetRuntime: "Cette option ne peut pas être définie lors de l’exécution",
 			invalidDate: "Date non valide",
-			maskMessage: 'Tous les postes requis doivent être remplis',
+			maskMessage: "Tous les postes requis doivent être remplis",
 			maskRevertMessage: "Toutes les positions requises doivent être remplies, c'est pourquoi la valeur a été réinitialisée à la dernière valeur valide.",
-			dateMessage: 'Une date valide doit être saisie',
+			dateMessage: "Une date valide doit être saisie",
 			centuryThresholdValidValues: "La propriété centuryThreshold doit être comprise entre 0 et 99.",
 			noListItemsNoButton: "Aucun compteur ni bouton de liste ne s’affiche car il n’y a pas d’éléments de liste.",
 			decimalNumber: "Lorsque dataMode est '{0}', l’option {1} peut accepter des valeurs numériques comprises entre 0 et {2}.",

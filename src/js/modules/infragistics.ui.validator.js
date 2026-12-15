@@ -38,8 +38,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 /*
 	The igValidator is a widget based on jQuery UI that provides functionality to validate a target's value and show an appropriate error message.
 	It can be attached to an INPUT/TEXTAREA/SELECT element in order to validate its value or a FORM (or inner container) to handle multiple fields at once.
@@ -1397,7 +1396,7 @@ $.widget("ui.igValidator",  $.ui.igWidget, {
 				valid = field.isValid = this._validateField(field, evt, isSubmitting);
 			} else {
 				// check all
-				for (i = 0 ; i < this.options.fields.length; i++) {
+				for (i = 0; i < this.options.fields.length; i++) {
 					field = this.options.fields[ i ];
 					current = field.isValid = this._validateField(field, evt, isSubmitting);
 					valid = valid ? current : valid;
@@ -1784,6 +1783,16 @@ $.widget("ui.igValidator",  $.ui.igWidget, {
 			}
 		}
 		element.removeClass(this.css.target);
+
+		// A checkbox or a radio is set up on every input of its group, see _initializeField (#2421).
+		// _type, _control and _ignored are set whenever the field is set up, _group only for a
+		// checkbox or a radio, so after updateField with another selector _group can be outdated.
+		if (!options._ignored && !options._control && (options._type === "checkbox" ||
+				options._type === "checkboxrange" || options._type === "radio")) {
+			options._group.off(".validator")
+				.removeData("igValidatorField")
+				.removeClass(this.css.target);
+		}
 	},
 	_addGlobalSettings: function (options) {
 		if (options === this.options) {
@@ -1791,10 +1800,25 @@ $.widget("ui.igValidator",  $.ui.igWidget, {
 		}
 
 		// cherry-pick options to merge
-		var properties = [ "required", "threshold", "number", "date", "lengthRange",
-							"valueRange", "email", "creditCard", "custom", "onblur", "onchange",
-							"onsubmit", "successMessage", "errorMessage",
-							"requiredIndication", "optionalIndication", "executeAllRules" ],
+		var properties = [
+			"required",
+			"threshold",
+			"number",
+			"date",
+			"lengthRange",
+			"valueRange",
+			"email",
+			"creditCard",
+			"custom",
+			"onblur",
+			"onchange",
+			"onsubmit",
+			"successMessage",
+			"errorMessage",
+			"requiredIndication",
+			"optionalIndication",
+			"executeAllRules"
+		],
 			extendedOptions = $.extend({}, options);
 
 		for (var i = 0; i < properties.length; i++) {
@@ -2126,7 +2150,7 @@ $.ui.igValidator.defaults = {
 	/* type="string" Default decimal thousands (",") to use when no explicit number option property is defined */
 	thousandsSeparator: ",",
 	/* type="object" Default email checking RegExp object */
-	emailRegEx: /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
+	emailRegEx: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
 };
 
 /* Base class used by all validator rules */

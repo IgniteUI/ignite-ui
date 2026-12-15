@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Élő",
 			    paused: "Szüneteltetve",
 			    playing: "Lejátszás",
-			    play: 'Lejátszás',
+			    play: "Lejátszás",
 			    volume: "Hangerő",
 			    unsupportedVideoSource: "Az aktuális videóforrás nem érhető el olyan formátumban, amelyet a böngésző támogat.",
 			    missingVideoSource: "Nincs kompatibilis videóforrás.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Pufferelés...',
-			    adMessage: 'Hirdetés: A videó $duration$ másodperc múlva folytatódik.',
-			    adMessageLong: 'Hirdetés: A videó $duration$ múlva folytatódik.',
-			    adMessageNoDuration: 'Hirdetés: A videó a reklám után folytatódik.',
-			    adNewWindowTip: 'Hirdetés: Kattintson ide a hirdetési tartalom új ablakban történő megnyitásához.',
-			    nonDivException: 'Az Infragistics HTML5 Video Player lejátszó csak DIV címkén példányosítható.',
-			    relatedVideos: 'KAPCSOLÓDÓ VIDEÓK',
-			    replayButton: 'Lejátszás újra',
-			    replayTooltip: 'Kattintson ide az utoljára megtekintett videó újbóli lejátszásához.',
-				noCommercials: 'A böngészővezérlők nem támogatják a reklámokat'
-	}
+			    buffering: "Pufferelés...",
+			    adMessage: "Hirdetés: A videó $duration$ másodperc múlva folytatódik.",
+			    adMessageLong: "Hirdetés: A videó $duration$ múlva folytatódik.",
+			    adMessageNoDuration: "Hirdetés: A videó a reklám után folytatódik.",
+			    adNewWindowTip: "Hirdetés: Kattintson ide a hirdetési tartalom új ablakban történő megnyitásához.",
+			    nonDivException: "Az Infragistics HTML5 Video Player lejátszó csak DIV címkén példányosítható.",
+			    relatedVideos: "KAPCSOLÓDÓ VIDEÓK",
+			    replayButton: "Lejátszás újra",
+			    replayTooltip: "Kattintson ide az utoljára megtekintett videó újbóli lejátszásához.",
+				noCommercials: "A böngészővezérlők nem támogatják a reklámokat"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.hu.VideoPlayer;
 	return $.ig.locale.hu.VideoPlayer;

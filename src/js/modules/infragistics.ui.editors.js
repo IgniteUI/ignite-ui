@@ -29,8 +29,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/* The igBaseEditor is a widget based on jQuery UI. */
 	$.widget("ui.igBaseEditor", $.ui.igWidget, {
 		localeWidgetName: "Editor",
@@ -556,8 +555,10 @@
 			var element = this.element,
 				name = element.attr("name"),
 				value = element.attr("value"),
-				disabled = element.attr("disabled"),
-				readOnly = element.attr("readOnly");
+
+				// Check for the attributes themselves: jQuery 4 returns their values, which can be ""
+				disabled = element.is("[disabled]"),
+				readOnly = element.is("[readonly]");
 
 			if (name) {
 				element.removeAttr("name");
@@ -903,7 +904,7 @@
 
 			for (i = 0; i < attr.length; i++) {
 				if (attr[ i ].name !== "id") {
-					concatenatedAttr += (attr[ i ].name + " ") ;
+					concatenatedAttr += (attr[ i ].name + " ");
 				}
 			}
 			element.removeAttr(concatenatedAttr.trim());
@@ -2791,7 +2792,7 @@
 				"compositionstart.editor": function () {
 					var widgetName = self.widgetName, cursorPosition = self._getCursorPosition();
 					if (cursorPosition === -1) {
-						switch (widgetName){
+						switch (widgetName) {
 							case "igMaskEditor":
 							case "igDateEditor":
 							case "igDatePicker": {
@@ -3183,8 +3184,7 @@
 						this._currentInputTextValue = this._editorInput.val();
 
 						//A.M. 3 November 2016 #447 "valueChanged event fired when pressing the close button even if the editor is empty"
-						if (this._editorIsCleared())
-						{
+						if (this._editorIsCleared()) {
 							if (!this.options.allowNullValue) {
 								this._clearValue();
 							}
@@ -3210,7 +3210,8 @@
 		},
 		_triggerDropDownClosing: function () {
 			var args = {
-				editor: this._editorContainer, owner: this,
+				editor: this._editorContainer,
+owner: this,
 				editorInput: this._editorInput,
 				list: this._dropDownList
 			};
@@ -3218,7 +3219,8 @@
 		},
 		_triggerDropDownClosed: function () {
 			var args = {
-				editor: this._editorContainer, owner: this,
+				editor: this._editorContainer,
+owner: this,
 				editorInput: this._editorInput,
 				list: this._dropDownList
 			};
@@ -3226,7 +3228,8 @@
 		},
 		_triggerDropDownOpening: function () {
 			var args = {
-				editor: this._editorContainer, owner: this,
+				editor: this._editorContainer,
+owner: this,
 				editorInput: this._editorInput,
 				list: this._dropDownList
 			};
@@ -3247,7 +3250,8 @@
 		},
 		_triggerDropDownItemSelecting: function (item) {
 			var args = {
-				editor: this._editorContainer, owner: this,
+				editor: this._editorContainer,
+owner: this,
 				editorInput: this._editorInput,
 				list: this._dropDownList,
 				item: item
@@ -4521,6 +4525,13 @@
 			this._super();
 			this._setNumericType();
 
+			// #2408: the decimal places not set come from the regional settings, and changeRegional
+			// takes them again
+			this._regionalDecimals = {
+				minDecimals: this.options.minDecimals === null,
+				maxDecimals: this.options.maxDecimals === null
+			};
+
 			// D.P. 8th Aug 2017 #793 Should not initialize with wrong decimal values.
 			this._validateDecimalSettings();
 			this._validateRegionalSettings();
@@ -4705,13 +4716,19 @@
 			}
 		},
 		_getValueBetweenMinMax: function(value) {
+			var number;
 
 			// N.A. 7 November 2018, Bug #1834, Initial value that is null, should not be overwritten by the min/max values.
 			if (!(this.options.allowNullValue && value === this.options.nullValue)) {
+
+				// #2400: text ("$5,000.00", "1.234,5") is compared as the number the editor reads from it
+				number = typeof value === "string" ? this._parseNumericValueByMode(value,
+					this._numericType, this.options.dataMode) : value;
+
 				// D.P. 6th Mar 2017 #777 'minValue/maxValue options are not respected at initialization'
-				if (!isNaN(this.options.minValue) && this.options.minValue > value) {
+				if (!isNaN(this.options.minValue) && this.options.minValue > number) {
 					value = this.options.minValue;
-				} else if (!isNaN(this.options.maxValue) && this.options.maxValue < value) {
+				} else if (!isNaN(this.options.maxValue) && this.options.maxValue < number) {
 					value = this.options.maxValue;
 				}
 			}
@@ -4729,6 +4746,14 @@
 			$.Widget.prototype._setOption.apply(this, arguments);
 			switch (option) {
 			case "scientificFormat":
+
+				// #2387: an unknown format is refused, and the previous one is kept
+				try {
+					this._getScientificFormat();
+				} catch (e) {
+					this.options[ option ] = prevValue;
+					throw e;
+				}
 
 				// M.S. 3/16/2017 Issue 745 - When we set scientificFormat runtime, we cannot write 'e' or 'E' in edit mode.
 				if (this._getScientificFormat() || value === null) {
@@ -4789,6 +4814,9 @@
 					this.options[ option ] = prevValue;
 					throw e;
 				}
+
+				// #2408: decimal places set here stay when the regional settings change; null takes theirs
+				this._regionalDecimals[ option ] = value === null;
 				if (this.options[ option ] !== prevValue) {
 					this._validateDecimalMinMax();
 					this._processInternalValueChanging(this.value());
@@ -4807,6 +4835,7 @@
 
 				// A.M. April 12, 2017 #852 Don't allow groupSeparator and groupSeparator to use the same symbol
 				if (this.options[ option ] === this._getOptionOrRegionalValue("groupSeparator")) {
+					this.options[ option ] = prevValue;
 					throw new Error(this._getLocaleValue("decimalSeparatorEqualsGroupSeparatorErrorMsg"));
 				}
 				break;
@@ -4819,6 +4848,7 @@
 
 				// A.M. April 12, 2017 #852 Don't allow groupSeparator and groupSeparator to use the same symbol
 				if (this.options[ option ] === this._getOptionOrRegionalValue("decimalSeparator")) {
+					this.options[ option ] = prevValue;
 					throw new Error(this._getLocaleValue("decimalSeparatorEqualsGroupSeparatorErrorMsg"));
 				}
 				break;
@@ -4893,6 +4923,13 @@
 					// I.G. 11/03/2017 #809 'Wrong value is set when we have isLimitedToListValues: true and revertIfNotValid: false'
 						if (this.options.revertIfNotValid) { // TODO VERIFY!!! revertIfNotValid > minValue/maxValue
 							value = this._valueInput.val();
+
+							// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+							// format, where "." can be the group separator. _updateValue also selects its list item.
+							if (value !== "") {
+								value = Number(value);
+								this._updateValue(value);
+							}
 						} else if (this.options.isLimitedToListValues) {
 							value = "";
 						}
@@ -4902,6 +4939,13 @@
 					} else {
 						if (this.options.revertIfNotValid) {
 							value = this._valueInput.val();
+
+							// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+							// format, where "." can be the group separator. _updateValue also selects its list item.
+							if (value !== "") {
+								value = Number(value);
+								this._updateValue(value);
+							}
 						} else {
 							value = 0; // TODO VERIFY!!! If value is "" and allowNullValue and revertIfNotValid is false, then because it is numeric editor we set it to 0. right?
 							if (this.options.minValue > 0) {
@@ -5007,17 +5051,17 @@
 				}
 					break;
 				case "long": {
-					var longMinValue = -9223372036854775807, longMaxValue = 9223372036854775807;
+					var longMinValue = -9223372036854775807, longMaxValue = 9223372036854775807; // eslint-disable-line no-loss-of-precision -- the limit of a 64-bit integer, as near as a number gets
 					this._setMinMaxValues(longMinValue, longMaxValue);
 				}
 					break;
 				case "ulong": {
-					var ulongMinValue = 0, ulongMaxValue = 18446744073709551615;
+					var ulongMinValue = 0, ulongMaxValue = 18446744073709551615; // eslint-disable-line no-loss-of-precision -- the limit of a 64-bit integer, as near as a number gets
 					this._setMinMaxValues(ulongMinValue, ulongMaxValue);
 				}
 					break;
 				case "int": {
-					var intMinValue = -2147483647, intMaxValue = 2147483647;
+					var intMinValue = -2147483648, intMaxValue = 2147483647;
 					this._setMinMaxValues(intMinValue, intMaxValue);
 				}
 					break;
@@ -5037,12 +5081,12 @@
 				}
 					break;
 				case "sbyte": {
-					var sbyteMinValue = -127, sbyteMaxValue = 127;
+					var sbyteMinValue = -128, sbyteMaxValue = 127;
 					this._setMinMaxValues(sbyteMinValue, sbyteMaxValue);
 				}
 					break;
 				case "byte": {
-					var byteMinValue = 0, byteMaxValue = 256;
+					var byteMinValue = 0, byteMaxValue = 255;
 					this._setMinMaxValues(byteMinValue, byteMaxValue);
 				}
 					break;
@@ -5863,10 +5907,14 @@
 				this._clearEditorNotifier();
 				if (newValue !== null && !isNaN(this._parseNumericValueByMode(newValue,
 					this._numericType, this.options.dataMode))) {
-					if (newValue !== "" && !isNaN(newValue)) {
+					if (newValue !== "") {
+
+						// #2400: text ("$5,000.00", "1.234,5") is compared as the number the editor reads from it
+						var number = typeof newValue === "string" ? this._parseNumericValueByMode(newValue,
+							this._numericType, this.options.dataMode) : newValue;
 
 						// I.G. 29/11/2016 #539 'If min/max value is set to 0 and the entered value is invalid, the editor's value is not reverted'
-						if (!isNaN((this.options.maxValue)) && newValue > this.options.maxValue) {
+						if (!isNaN((this.options.maxValue)) && number > this.options.maxValue) {
 							newValue = this.options.maxValue;
 
 							// Raise Warning level 2
@@ -5877,7 +5925,7 @@
 								});
 
 							// I.G. 29/11/2016 #539 'If min/max value is set to 0 and the entered value is invalid, the editor's value is not reverted'
-						} else if (!isNaN((this.options.minValue)) && newValue < this.options.minValue) {
+						} else if (!isNaN((this.options.minValue)) && number < this.options.minValue) {
 							newValue = this.options.minValue;
 
 							// Raise Warning level 2
@@ -5912,7 +5960,10 @@
 				} else {
 					if (this.options.revertIfNotValid &&
 					!(newValue === null && this.options.allowNullValue)) {
-						newValue = this._valueInput.val();
+
+						// #2399: the hidden input holds a plain number ("1234.5"), not text in the editor's
+						// format, where "." can be the group separator
+						newValue = this._valueInput.val() === "" ? "" : Number(this._valueInput.val());
 						this._updateValue(newValue);
 					} else {
 						this._clearValue();
@@ -6006,6 +6057,23 @@
 				$(".selector").%%WidgetName%%("changeRegional");
 			```
 			*/
+			var maxDecimals = this.options.maxDecimals;
+
+			// #2408: the decimal places that came from the regional settings follow them, and the value is
+			// rounded to them as it is when maxDecimals is set
+			if (this._regionalDecimals.minDecimals || this._regionalDecimals.maxDecimals) {
+				if (this._regionalDecimals.minDecimals) {
+					this.options.minDecimals = null;
+				}
+				if (this._regionalDecimals.maxDecimals) {
+					this.options.maxDecimals = null;
+				}
+				this._validateDecimalSettings();
+				if (this.options.maxDecimals !== maxDecimals &&
+					this.value() !== null && this.value() !== "") {
+					this._processInternalValueChanging(this.value());
+				}
+			}
 			if (this._focused) {
 				this._enterEditMode();
 			} else {
@@ -6291,7 +6359,9 @@
 		},
 		_valueFromText: function (text) { //igPercentEditor
 			var val = this._parseNumericValueByMode(text, this._numericType, this.options.dataMode);
-			return this._divideWithPrecision(val, this.options.displayFactor);
+
+			// #2465: the value null (allowNullValue) is no number to divide; it stays null, as in igNumericEditor
+			return val === null ? val : this._divideWithPrecision(val, this.options.displayFactor);
 		},
 
 		// igPercentEditor public methods
@@ -6692,10 +6762,10 @@
 		_getMaskLiteralsAndRequiredPositions: function() {
 			// This method returns array of indexes which represent literals into edit mode.
 			var mask, literalIndices = [], requiredFieldsIndices = [],
-				maskFlagsArray = this._maskFlagsArray, output, maskChar, unescapedMask, i, j,
+				maskFlagsArray = this._maskFlagsArray, maskChar, unescapedMask, i, j,
 			isToLower = false, isToUpper = false, toLowerIndices = [], toUpperIndices = [];
 
-			output = unescapedMask = mask = this.options.inputMask;
+			unescapedMask = mask = this.options.inputMask;
 
 			// j stands for real index, after we remove escape chars
 			for (i = 0, j = 0; i < mask.length; i++, j++) {
@@ -6810,11 +6880,9 @@
 							}
 						} else if (mask.charAt(i) === "<" || mask.charAt(i) === ">") {
 							j--;
-						}
-
-						// In case passed value contains both literals and filled prompts we try to parse the value.
-						// In case of mask 00/00 we should accept both 1234 and 12/34 as input and parse it with the correct result.
-						else if ($.inArray(i, this._literalIndices) !== -1) {
+						} else if ($.inArray(i, this._literalIndices) !== -1) {
+							// In case passed value contains both literals and filled prompts we try to parse the value.
+							// In case of mask 00/00 we should accept both 1234 and 12/34 as input and parse it with the correct result.
 							if (mask.charAt(i) !== ch) {
 								j--;
 							}
@@ -8214,9 +8282,15 @@
 					this.options.spinDelta = parseInt(delta, 10);
 				}
 			} else if (typeof delta === "object") {
-				deltaRanges = { year: 10, month: 12, day: 28,
-					hours: this._dateIndices.hh24 ? 24 : 12, minutes: 60,
-					seconds: 60, milliseconds: 1000 };
+				deltaRanges = {
+					year: 10,
+					month: 12,
+					day: 28,
+					hours: this._dateIndices.hh24 ? 24 : 12,
+					minutes: 60,
+					seconds: 60,
+					milliseconds: 1000
+				};
 
 				for (key in deltaRanges) {
 					if (deltaRanges.hasOwnProperty(key)) {
@@ -8591,6 +8665,7 @@
 			maskVal = maskVal.replace("dddd", "ddd").replace("ddd,", "").replace("ddd ", "")
 				.replace(" ddd", "").replace("ddd", "");
 
+			/* eslint-disable no-control-regex -- control characters stand for the parts of a format while it is processed */
 			// temporary replace \\f,d,s,m,etc. by \x01-\x09
 			maskVal = maskVal.replace(/\x08/g, " ").replace(/\x09/g, " ");
 			maskVal = maskVal.replace(/\\f/g, "\x01").replace(/\\d/g, "\x02")
@@ -8618,6 +8693,7 @@
 			maskVal = maskVal.replace(/\x01/g, "g").replace(/\x02/g, "d").replace(/\x03/g, "s")
 				.replace(/\x04/g, "m").replace(/\x05/g, "t").replace(/\x06/g, "H")
 				.replace(/\x07/g, "h").replace(/\x08/g, "M").replace(/\x09/g, "y");
+			/* eslint-enable no-control-regex */
 
 			for (i = 0, j = 0; i < maskVal.length; i++, j++) {
 				x = maskVal.charCodeAt(i);
@@ -8825,7 +8901,7 @@
 			}
 
 			// Restore temporary removed 0 and 9 flags.
-			txt = txt.replace(/\x11/g, 9).replace(/\x12/g, 0);
+			txt = txt.replace(/\x11/g, 9).replace(/\x12/g, 0); // eslint-disable-line no-control-regex -- control characters stand for the 0 and 9 flags meanwhile
 			return txt;
 		},
 		_validateKey: function (event) {
@@ -10679,7 +10755,7 @@
 			$(".selector").%%WidgetName%%("getSelectedDate");
 			```
 				returnType="date" */
-			return new Date(this._dateObjectValue.getTime());
+			return this._dateObjectValue ? new Date(this._dateObjectValue.getTime()) : null;
 		},
 		selectDate: function (date) {
 			/* Sets selected date. This method can be used when dataMode is set as either displayModeText or editModeText.
@@ -11191,7 +11267,7 @@
 				regional = $.datepicker.regional[ abbreviation ] || $.datepicker.regional[ "" ];
 			}
 			if (regional === null && $.datepicker) {
-				for (lastRegional in $.datepicker.regional) { }
+				for (lastRegional in $.datepicker.regional) { /* leaves the last key in lastRegional */ }
 				if ($.datepicker.regional[ lastRegional ]) {
 					regional = $.datepicker.regional[ lastRegional ];
 				}
@@ -11289,14 +11365,12 @@
 				// A . M. 08/07/2016 #84 "If 'minDate' is set when initializing date picker, it cannot be changed at runtime"
 				if (value.minDate &&
 					(this._editorInput.data("datepicker").settings.minDate !==
-						this.options.minValue))
-				{
+						this.options.minValue)) {
 					this._setOption("minValue", this._editorInput.data("datepicker").settings.minDate);
 				}
 				if (value.maxDate &&
 					(this._editorInput.data("datepicker").settings.maxDate !==
-						this.options.maxValue))
-				{
+						this.options.maxValue)) {
 					this._setOption("maxValue", this._editorInput.data("datepicker").settings.maxDate);
 				}
 				break;
@@ -11860,7 +11934,8 @@
 
 		},
 		_readAttributes: function () {
-			var checked = this.element.attr("checked");
+			// Check for the attribute itself: jQuery 4 returns its value, which is "" for <input checked>
+			var checked = this.element.is("[checked]");
 
 			this._super(this.element);
 

@@ -9,19 +9,18 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.da = $.ig.locale.da || {};
 	$.ig.Templating = $.ig.Templating || {};
-	
+
 	$.ig.locale.da.Templating = {
-			undefinedArgument: 'Der opstod en fejl under forsøg på at hente datakildeegenskaben: ',
+			undefinedArgument: "Der opstod en fejl under forsøg på at hente datakildeegenskaben: ",
 			noAdvancedTemplating: 'Den avancerede skabelonmotor er ikke indlæst til at håndtere {{if}} eller {{each}}. Inkluder venligst modulet "infragistics.templating.advanced.js" for at bruge avancerede skabelonfunktioner.'
 	};
 

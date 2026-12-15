@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Dosya yükleme",
 			    labelAddButton: "Ekle",
 			    labelClearAllButton: "Yüklenenleri Temizle",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0}/{1} yüklendi",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Detayları Göster",
 			    labelHideDetails: "Detayları Gizle",
 			    labelSummaryProgressButtonCancel: "İptal",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Yükle",
 			    labelSummaryProgressButtonDone: "Bitti",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "Mod tek olduğunda 1'den fazla dosya düşürmeye izin verilmez",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Dosya yükleme",
 			    titleAddFileButton: "Ekle",
 			    titleCancelUploadButton: "İptal",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Yükle",
 			    titleClearUploaded: "Yüklenenleri Temizle",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Detayları Gizle",
 			    titleSummaryProgressButtonCancel: "İptal",
 			    titleSummaryProgressButtonDone: "Bitti",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Yükle",
 			    titleClearAllButton: "Yüklenenleri Temizle"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.tr.Upload;
 	return $.ig.locale.tr.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

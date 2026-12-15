@@ -9,22 +9,21 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Toolbar = $.ig.Toolbar || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.fr = $.ig.locale.fr || {};
 
 	$.ig.locale.fr.Toolbar = {
-			collapseButtonTitle: 'Réduire {0}',
-			expandButtonTitle: 'Etendre {0}'
-	}
-	
+			collapseButtonTitle: "Réduire {0}",
+			expandButtonTitle: "Etendre {0}"
+	};
+
 	$.ig.Toolbar.locale = $.ig.Toolbar.locale || $.ig.locale.fr.Toolbar;
 	return $.ig.locale.fr.Toolbar;
 }));// REMOVE_FROM_COMBINED_FILES

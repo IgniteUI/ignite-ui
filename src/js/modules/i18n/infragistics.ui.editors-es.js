@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.es = $.ig.locale.es || {};
 
 	$.ig.locale.es.Editor = {
-			spinUpperTitle: 'Incrementar',
-			spinLowerTitle: 'Reducir',
-			buttonTitle: 'Mostrar lista',
-			clearTitle: 'Borrar valor',
-			ariaTextEditorFieldLabel: 'Editor de texto',
-			ariaNumericEditorFieldLabel: 'Editor numérico',
-			ariaCurrencyEditorFieldLabel: 'Editor de moneda',
-			ariaPercentEditorFieldLabel: 'Editor de porcentaje',
-			ariaMaskEditorFieldLabel: 'Editor de máscara',
-			ariaDateEditorFieldLabel: 'Editor de fecha',
-			ariaDatePickerFieldLabel: 'Selector de fecha',
-			ariaTimePickerFieldLabel: 'Selector de hora',
-			ariaSpinUpButton: 'Incrementar',
-			ariaSpinDownButton: 'Reducir',
-			ariaDropDownButton: 'Desplegar',
-			ariaClearButton: 'Borrar',
-			ariaCalendarButton: 'Calendario',
-			datePickerButtonTitle: 'Mostrar calendario',
+			spinUpperTitle: "Incrementar",
+			spinLowerTitle: "Reducir",
+			buttonTitle: "Mostrar lista",
+			clearTitle: "Borrar valor",
+			ariaTextEditorFieldLabel: "Editor de texto",
+			ariaNumericEditorFieldLabel: "Editor numérico",
+			ariaCurrencyEditorFieldLabel: "Editor de moneda",
+			ariaPercentEditorFieldLabel: "Editor de porcentaje",
+			ariaMaskEditorFieldLabel: "Editor de máscara",
+			ariaDateEditorFieldLabel: "Editor de fecha",
+			ariaDatePickerFieldLabel: "Selector de fecha",
+			ariaTimePickerFieldLabel: "Selector de hora",
+			ariaSpinUpButton: "Incrementar",
+			ariaSpinDownButton: "Reducir",
+			ariaDropDownButton: "Desplegar",
+			ariaClearButton: "Borrar",
+			ariaCalendarButton: "Calendario",
+			datePickerButtonTitle: "Mostrar calendario",
 			updateModeUnsupportedValue: 'La opción updateMode admite dos valores posibles: "onChange" e "immediate"',
 			updateModeNotSupported: 'La propiedad updateMode solo es compatible con el modo "onchange" para las extensiones igMaskEditor, igDateEditor y igDatePicker',
 			renderErrMsg: "No se puede instalar un editor de base directamente. Inténtelo con un editor de texto, numérico, de fecha u otro editor.",
@@ -81,9 +80,9 @@
 			dateEditorOffsetRange: "La opción displayTimeOffset debe estar entre -720 y 840, lo que representa el intervalo en minutos, según el UTC, de todas las zonas horarias desde el extremo oeste (-12:00) hasta el extremo este (+14:00).",
 			cannotSetRuntime: "Esta opción no puede establecer un tiempo de ejecución",
 			invalidDate: "Fecha no válida",
-			maskMessage: 'Deben rellenarse todas las posiciones requeridas.',
-			maskRevertMessage: 'Deben rellenarse todas las posiciones requeridas. Por eso el valor ha vuelto al último valor válido.',
-			dateMessage: 'Debe introducirse una fecha válida',
+			maskMessage: "Deben rellenarse todas las posiciones requeridas.",
+			maskRevertMessage: "Deben rellenarse todas las posiciones requeridas. Por eso el valor ha vuelto al último valor válido.",
+			dateMessage: "Debe introducirse una fecha válida",
 			centuryThresholdValidValues: "La propiedad centuryThreshold debería estar entre 0 y 99.",
 			noListItemsNoButton: "No se representa ningún botón desplegable o de control de número porque no hay elementos de lista.",
 			decimalNumber: "Cuando dataMode es '{0}', la opción {1} puede aceptar valores numéricos entre 0 y {2}.",

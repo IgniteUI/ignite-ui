@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.tr = $.ig.locale.tr || {};
 	$.ig.Popover = $.ig.Popover || {};
-	
+
 	$.ig.locale.tr.Popover = {
 		popoverOptionChangeNotSupported: "igPopover başlatıldıktan sonra aşağıdaki seçeneğin değiştirilmesi desteklenmez:",
 		popoverShowMethodWithoutTarget: "Seçiciler seçeneği kullanıldığında, göster işlevinin hedef parametresi zorunludur"
