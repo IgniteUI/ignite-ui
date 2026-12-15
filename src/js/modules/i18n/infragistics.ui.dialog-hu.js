@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.hu = $.ig.locale.hu || {};
 	$.ig.Dialog = $.ig.Dialog || {};
-	
+
 	$.ig.locale.hu.Dialog = {
 			closeButtonTitle: "Bezárás",
 			minimizeButtonTitle: "Kis méret",
@@ -27,7 +26,7 @@
 			pinButtonTitle: "Rögzítés",
 			unpinButtonTitle: "Rögzítés feloldása",
 			restoreButtonTitle: "Visszaállítás",
-			setOptionError: 'A következő opció esetében nem engedélyezettek a futásidejű változtatások: '
+			setOptionError: "A következő opció esetében nem engedélyezettek a futásidejű változtatások: "
 	};
 
 	$.ig.Dialog.locale = $.ig.Dialog.locale || $.ig.locale.hu.Dialog;

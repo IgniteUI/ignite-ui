@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nl = $.ig.locale.nl || {};
 	$.ig.Dialog = $.ig.Dialog || {};
-	
+
 	$.ig.locale.nl.Dialog = {
 			closeButtonTitle: "Sluiten",
 			minimizeButtonTitle: "Minimaliseren",
@@ -27,7 +26,7 @@
 			pinButtonTitle: "Vastmaken",
 			unpinButtonTitle: "Losmaken",
 			restoreButtonTitle: "Herstellen",
-			setOptionError: 'Runtime-wijzigingen zijn niet toegestaan voor de volgende optie: '
+			setOptionError: "Runtime-wijzigingen zijn niet toegestaan voor de volgende optie: "
 	};
 
 	$.ig.Dialog.locale = $.ig.Dialog.locale || $.ig.locale.nl.Dialog;

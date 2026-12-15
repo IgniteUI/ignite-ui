@@ -1,15 +1,16 @@
 // Prints the module lists of the product's combined files as JSON, for the dev samples host, which serves each
 // combined file (infragistics.core.js, infragistics.lob.js, …) as the separate modules it is made of. The lists come
-// from the product build itself, packages/igniteui/build/bundles.mjs, so they cannot drift from what ships.
+// from the product build itself, build/bundles.mjs at the root of the repository, so they cannot drift from what
+// ships.
 //
-//   node bundles.mjs <packages/igniteui>
+//   node bundles.mjs <root of the repository>
 //
 // Output: { "en": { "infragistics.core.js": ["i18n/infragistics-en.js", "modules/infragistics.util.js", …] }, "ja": … },
 // with paths relative to js/. Only the release builds: the trial builds add the licensing module.
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const product = path.resolve(process.argv[2] ?? '../../../packages/igniteui');
+const product = path.resolve(process.argv[2] ?? '../../..');
 process.chdir(product);
 const { createBundleConfig } = await import(pathToFileURL(path.join(product, 'build', 'bundles.mjs')).href);
 

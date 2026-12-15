@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Upload = $.ig.Upload || {};
 	$.ig.locale = $.ig.locale || {};
@@ -24,12 +23,14 @@
 			    labelUploadButton: "Carregar ficheiro",
 			    labelAddButton: "Adicionar",
 			    labelClearAllButton: "Limpar carregamento",
+
 			    // M.H. 13 May 2011 - fix bug 75042
 			    labelSummaryTemplate: "{0} de {1} carregou",
 			    labelSummaryProgressBarTemplate: "{0}/{1}",
 			    labelShowDetails: "Mostrar detalhes",
 			    labelHideDetails: "Ocultar detalhes",
 			    labelSummaryProgressButtonCancel: "Cancelar",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    labelSummaryProgressButtonContinue: "Carregar",
 			    labelSummaryProgressButtonDone: "Concluído",
@@ -50,10 +51,11 @@
 				errorMessageDropMultipleFilesWhenSingleModel: "Não é permitido largar mais de 1 ficheiro quando o modo é único",
 
 			    // M.H. 12 May 2011 - fix bug 74763: add title to all buttons
-			    // title attributes            
+			    // title attributes
 			    titleUploadFileButtonInit: "Carregar ficheiro",
 			    titleAddFileButton: "Adicionar",
 			    titleCancelUploadButton: "Cancelar",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSummaryProgressButtonContinue: "Carregar",
 			    titleClearUploaded: "Limpar carregamento",
@@ -61,11 +63,12 @@
 			    titleHideDetailsButton: "Ocultar detalhes",
 			    titleSummaryProgressButtonCancel: "Cancelar",
 			    titleSummaryProgressButtonDone: "Concluído",
+
 			    // M.H. 1 June 2011 Fix bug #77532
 			    titleSingleUploadButtonContinue: "Carregar",
 			    titleClearAllButton: "Limpar carregamento"
-	}
-		
+	};
+
 	$.ig.Upload.locale = $.ig.Upload.locale || $.ig.locale.pt.Upload;
 	return $.ig.locale.pt.Upload;
 }));// REMOVE_FROM_COMBINED_FILES

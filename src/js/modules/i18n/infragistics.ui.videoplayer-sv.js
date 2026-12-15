@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Live",
 			    paused: "Pausad",
 			    playing: "Spelar",
-			    play: 'Spela',
+			    play: "Spela",
 			    volume: "Volym",
 			    unsupportedVideoSource: "De aktuella videokällorna innehåller inte ett format som stöds av din webbläsare.",
 			    missingVideoSource: "Ingen kompatibel videokälla.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Buffring ...',
-			    adMessage: 'Annons: Video återupptas om $duration$ sekunder.',
-			    adMessageLong: 'Annons: Video återupptas om $duration$.',
-			    adMessageNoDuration: 'Annons: Video återupptas efter reklam.',
-			    adNewWindowTip: 'Annons: Klicka för att öppna annonsinnehåll i ett nytt fönster.',
-			    nonDivException: 'Infragistics HTML5-videospelaren kan endast initieras på en DIV-tagg.',
-			    relatedVideos: 'RELATERADE VIDEOKLIPP',
-			    replayButton: 'Spela om',
-			    replayTooltip: 'Klicka för att spela upp den senaste videon.',
-				noCommercials: 'Webbläsarkontroller stöder inte reklam'
-	}
+			    buffering: "Buffring ...",
+			    adMessage: "Annons: Video återupptas om $duration$ sekunder.",
+			    adMessageLong: "Annons: Video återupptas om $duration$.",
+			    adMessageNoDuration: "Annons: Video återupptas efter reklam.",
+			    adNewWindowTip: "Annons: Klicka för att öppna annonsinnehåll i ett nytt fönster.",
+			    nonDivException: "Infragistics HTML5-videospelaren kan endast initieras på en DIV-tagg.",
+			    relatedVideos: "RELATERADE VIDEOKLIPP",
+			    replayButton: "Spela om",
+			    replayTooltip: "Klicka för att spela upp den senaste videon.",
+				noCommercials: "Webbläsarkontroller stöder inte reklam"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.sv.VideoPlayer;
 	return $.ig.locale.sv.VideoPlayer;

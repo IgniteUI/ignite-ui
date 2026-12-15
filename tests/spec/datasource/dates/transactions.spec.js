@@ -99,9 +99,8 @@ describe('$.ig.DataSource dates in transactions', () => {
     // In UTC, where CI runs, the local time is the UTC time and the offset +00:00, so there this
     // checks the format and the instant only. That each date carries its own offset (+02:00 in winter
     // and +03:00 in summer in Sofia) can only be seen in a zone with daylight saving time.
-    // Known bug LOCAL-ISO-OFFSET, #2341 (tests/README.md): in a zone whose offset is negative and not
-    // a whole number of hours (America/St_Johns), the offset is written one hour off, and this test
-    // fails there. No CI job runs in such a zone.
+    // #2341: until it was fixed, the offset was written one hour off in a zone whose offset is negative
+    // and not a whole number of hours (America/St_Johns). local-offset.spec.js checks such zones.
     it('sends the dates to the server as local times with the offset from UTC of each date', async () => {
         const { dataSource, posts } = await editedDataSource();
 

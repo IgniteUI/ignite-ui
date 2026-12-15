@@ -9,23 +9,22 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.sv = $.ig.locale.sv || {};
 	$.ig.Combo = $.ig.Combo || {};
-	
+
 	$.ig.locale.sv.Combo = {
-			noMatchFoundText: 'Inga träffar funna',
-			dropDownButtonTitle: 'Visa rullgardinsmeny',
-			clearButtonTitle: 'Rensa värde',
-			placeHolder: 'välj...',
-			notSuported: 'Funktionen stöds inte.',
+			noMatchFoundText: "Inga träffar funna",
+			dropDownButtonTitle: "Visa rullgardinsmeny",
+			clearButtonTitle: "Rensa värde",
+			placeHolder: "välj...",
+			notSuported: "Funktionen stöds inte.",
 			errorNoSupportedTextsType: "En annan filtreringstext krävs. Ange ett värde som antingen är en sträng eller en rad strängar.",
 			errorUnrecognizedHighlightMatchesMode: "En annan lägesinställning för markeringen av matchningar krävs. Välj ett värde mellan 'multi', 'contains', 'startsWith', 'full' och 'null'.",
 			errorIncorrectGroupingKey: "Grupperingsnyckeln är inte korrekt."

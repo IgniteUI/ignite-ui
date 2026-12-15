@@ -40,8 +40,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
     $.ig = $.ig || {};
 
     $.ig.igToolbarItemBaseDescriptor = Class.extend({
@@ -54,8 +53,9 @@
                 }
             }
         },
-        _updatedProperties: [  ],
         init: function (item) {
+            // Each item keeps its own list: one on the prototype was shared by all items (#2340)
+            this._updatedProperties = [  ];
             this.settings = $.extend(true, {}, this.settings, item);
             this.name = item.name;
             this.type = item.type;
@@ -80,7 +80,8 @@
             return this.settings.localeProperties;
         },
         callbackRenderer: function () {
-            if (this.settings.callbackRenderer && $.ig.util.getType(this.settings.callbackRenderer) === "function") {
+            if (this.settings.callbackRenderer &&
+                $.ig.util.getType(this.settings.callbackRenderer) === "function") {
                 return this.settings.callbackRenderer();
             }
         },
@@ -624,7 +625,7 @@
             return this.element;
         },
         _create: function () {
-            var itemDescriptor, i,
+            var i,
                 toolbar = this.options;
 
             for (i = 0; i < toolbar.items.length; i++) {
@@ -633,7 +634,7 @@
                     toolbar.items[ i ].type = "custom";
                 }
 
-                itemDescriptor = toolbar.items[ i ] =
+                toolbar.items[ i ] =
                     this._getToolbarItemDescriptor(toolbar.items[ i ]);
             }
 
@@ -945,7 +946,8 @@
                 },
                 tbItemsPropsTraversing = function (key, property) {
                     var scope = o.items[ i ].scope || self;
-                    if (property.action !== undefined && $.ig.util.getType(scope[ property.action ]) === "function") {
+                    if (property.action !== undefined &&
+                        $.ig.util.getType(scope[ property.action ]) === "function") {
                         scope[ property.action ](newItem, property, itemProps);
                         return;
                     }
@@ -970,12 +972,11 @@
         },
         _updateItems: function (items) {
             var options = this.options,
-                updProps, scope, el, i;
+                scope, i;
 
             for (i = 0; i < items.length; i++) {
-                updProps = items[ i ];
-                el = this.getItem(items[ i ].name);
-                scope = options.items[ i ].scope || this;
+                this.getItem(items[ i ].name);
+                scope = options.items[ i ].scope || this; // eslint-disable-line no-unused-vars -- not read: what read it is commented out below. Kept, because it throws for an item the options do not have
 
                 // for (j = 0; j < updProps.length; j++) {
 
@@ -1059,9 +1060,10 @@
             var data, i;
 
             if (el !== undefined) {
+                // jQuery 4 creates .data() objects without a prototype, so they have no hasOwnProperty
                 data = el.data();
                 for (i in data) {
-                    if (data.hasOwnProperty(i) && data[ i ].widgetName) {
+                    if (Object.prototype.hasOwnProperty.call(data, i) && data[ i ].widgetName) {
                         return data[ i ].widgetName;
                     }
                 }
@@ -1081,21 +1083,27 @@
             var toolbarItemsEvents =
                 "igtoolbarbuttonclick igsplitbuttonclick igcolorpickersplitbuttoncolorselected";
 
-            this.element.on(toolbarItemsEvents, ".ui-widget", this._onToolbarItemInteraction.bind(this));
+            this.element.on(toolbarItemsEvents, ".ui-widget",
+                this._onToolbarItemInteraction.bind(this));
 
             // Here we bind to igCombo items on click.
             // D.A. 3 Sep. 2013 Bug#150671 Custom combo handler is not called when clicked on the list item.
             // Bound to igcomboselectionchanged event instead of click, because
             // click was not fired when cliking on the list item's text node.
+            // :data matches the same elements as :ui-igCombo, but exists also when igCombo is not loaded:
+            // jQuery 3 and later check the selector here and threw for :ui-igCombo (#2338)
             this.element
-                .on("igcomboselectionchanged", ":ui-igCombo", this._onComboListItemClick.bind(this))
-                .on("igcombodropdownclosed", ":ui-igCombo", this._onComboDropDownClose.bind(this));
+                .on("igcomboselectionchanged", ":data('ui-igCombo')",
+                    this._onComboListItemClick.bind(this))
+                .on("igcombodropdownclosed", ":data('ui-igCombo')",
+                    this._onComboDropDownClose.bind(this));
 
             this.collapseBtn
                 .on("igtoolbarbuttonclick", this._onCollapse.bind(this));
 
             // D.U. 30.04.2014 Implementing resizing functionality on window resize
-            $(window).on("resize", this._onResize.bind(this));
+            // Bound through _on, so that destroy unbinds it (#2339)
+            this._on(true, this.window, { resize: "_onResize" });
         },
         _onToolbarItemInteraction: function (e, ui) {
             var selectedItemValue,

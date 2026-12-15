@@ -35,8 +35,7 @@
 		// Browser globals
 		factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 
 	$.ig = $.ig || {};
 
@@ -131,12 +130,12 @@
 			/* type="RegExp" Matches any substitution element in the template that is to be encoded before rendering
 				Use $.ig.regExp.sub.exec(tmpl) in order to get the substitution element in the tmpl string
 			*/
-			sub: /\$\{([\w\$\-]+(?:\.[\w\$\-]+|\s[\w\$\-]+)*)\}/,
+			sub: /\$\{([\w$-]+(?:\.[\w$-]+|\s[\w$-]+)*)\}/,
 			/* type="RegExp" Matches any substitution element in the template that is to be rendered as it is
 				Use $.ig.regExp.sub.exec(tmpl) in order to get the substitution element in the tmpl string
 			*/
-			nonEncodeSub: /\{\{html\s+((?:[\w\$-]+)(?:\.(?:[\w\$-]+)|\s(?:[\w\$-]+))*)\}\}/,
-			forSub: /\$\{([\w\$]+\.[\w\$]+(?:\.[\w\$]+)*)\}/,
+			nonEncodeSub: /\{\{html\s+((?:[\w$-]+)(?:\.(?:[\w$-]+)|\s(?:[\w$-]+))*)\}\}/,
+			forSub: /\$\{([\w$]+\.[\w$]+(?:\.[\w$]+)*)\}/,
 			arg: /args\[\d+\](?!.*\+)/,
 			/* type="RegExp" Matches any block directive in the template
 				Use $.ig.regExp.block.exec(tmpl) in order to get the block directive in the tmpl string
@@ -242,7 +241,7 @@
 		_getLocaleString: function(key) {
 			return $.ig.util ?
 				$.ig.util.getLocaleValue("Templating", key) :
-				$.ig.Templating.locale[key];
+				$.ig.Templating.locale[ key ];
 		},
 		_getArgumentValue: function (data, token, arg) {
 			var tempData, l;

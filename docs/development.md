@@ -144,6 +144,10 @@ declarations that only old versions of Internet Explorer read. The scripts have 
 when the Grunt build's minifier stopped reading the options that asked for license comments and ASCII
 output. `SCRIPT_OPTIONS` and `STYLE_OPTIONS` in the script hold these settings.
 
+The text files get LF line endings, as git stores them, even where the checkout wrote CRLF (`core.autocrlf` on
+Windows), so the package has the same bytes whatever the checkout. Binary files, the ones with a NUL byte, are
+copied as they are.
+
 To check a change to this build, build the sources of a released version and compare the output with the
 published package (`npm pack ignite-ui@<version>`). The file lists must match, and so must the bytes, apart
 from the few places where a newer version of a minifier writes the same code differently. The packages up to
@@ -159,7 +163,7 @@ and a service release of an older line the tag of its line (`release-25.2`), so 
 ## Lint
 
 ```bash
-npm run lint             # ESLint over the commercial modules, the build scripts, the specs and the harness
+npm run lint             # ESLint over the controls, the build scripts, the specs and the harness
 npm run lint -- --fix    # also fixes what can be fixed automatically
 ```
 
@@ -172,8 +176,15 @@ npm run lint -- --fix    # also fixes what can be fixed automatically
 - The build scripts, the Vitest configuration, specs, harness and test data are ES modules with 4-space
   indentation and single quotes.
 
-The open-source modules were checked with JSHint and JSCS and do not pass the ESLint rules yet, so ESLint
-leaves them out for now (#2315).
+Two things about the open-source modules, which were checked with JSHint and JSCS before:
+
+- `infragistics.util.js` is the runtime of code translated from C#. It switches `camelcase`, `eqeqeq` and
+  `no-bitwise` off for the whole file, as it did for JSHint.
+- Fifteen files in `src/js/modules/i18n/regional` begin with two byte order marks (`ar`, `bs`, `da`, `el`,
+  `fo`, `fr-CH`, `hr`, `ja`, `sq`, `sr`, `sr-SR`, `sv`, `ta`, `th`, `zh-TW`). `npm run lint -- --fix` damages
+  such a file: the fixer for trailing spaces removes the character before the spaces, which can be a
+  closing brace. Fix a finding in one of them by hand, or take the second mark off while ESLint fixes the
+  file and put it back afterwards.
 
 Where a rule has to be switched off for a line or a region, use an `eslint-disable` comment and say why. A
 disable comment that is no longer needed is an error.
@@ -218,7 +229,10 @@ OS. The packages go to `packages/mvc/bin/nupkg/licensed` and `trial`, the archiv
 and a small ASP.NET Core app, `samples/host`, that serves them with the product loaded straight from its
 sources. [`samples/README.md`](../samples/README.md) describes it.
 
-The host still expects the layout of the repository it came from and does not build here yet (#2315).
+The host needs `npm ci` at the root of the repository, the .NET 10 SDK and Node.js; `dotnet run` in
+`samples/host/DevSamples` starts it. It serves the controls from `src`, over the modules of the xplatform
+package in `node_modules`, so a change to a control shows when the page is refreshed, without a build.
+`dotnet test` in `samples/host` loads every sample in headless Chromium.
 
 ## Releases
 

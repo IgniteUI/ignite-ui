@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Zoombar = $.ig.Zoombar || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 				zoombarTypeNotSupported: "Zoombar'ın eklemeye çalıştığı widget türü desteklenmiyor!",
 				zoombarProviderNotRecognized: "igZoombar, belirtilen sınıftan bir sağlayıcıyı başlatamadı veya aktarılan değer bir sınıf değil.",
 				optionChangeNotSupported: "İgZoombar oluşturulduktan sonra aşağıdaki seçeneğin değiştirilmesi desteklenmez:"
-	}
+	};
 
 	$.ig.Zoombar.locale = $.ig.Zoombar.locale || $.ig.locale.tr.Zoombar;
 	return $.ig.locale.tr.Zoombar;

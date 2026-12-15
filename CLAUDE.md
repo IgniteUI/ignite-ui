@@ -22,7 +22,6 @@ is left. Concretely:
   tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes
   when nothing needs it. Do not extend any of it. Two of its files are still read, as the manifests of the
   `ignite-ui` package: `bower.json` and `build/packages/package.json`. Keep them until they have moved.
-- `samples/host` and its workflow still expect the layout of the private repository and do not build yet.
 - `apps/samples-browser`, `apps/script-combiner` and `apps/theme-exporter` are ASP.NET Core apps on .NET 10 (see
   their READMEs), sharing the ig-chrome library in `apps/shared`. The script combiner fetches the product versions
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
@@ -32,9 +31,11 @@ is left. Concretely:
   bring it back or link to it.
 - `samples/host` is an ASP.NET Core app on .NET 10 that serves the dev sample pages in `samples` with the product
   loaded straight from its sources, serves their remote data (`/api/world`), and hosts the ASP.NET Core wrapper
-  samples (see `samples/README.md`). It needs `npm ci` in `packages/igniteui` and Node.js; its tests (`dotnet test` in
+  samples (see `samples/README.md`). It needs `npm ci` at the root of the repository and Node.js; its tests (`dotnet test` in
   `samples/host`) need the same, and load every sample in headless Chromium.
-- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product. `mvc-ci.yml` builds, tests
+- GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product, on every pull request: its jobs are
+  the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
+  rename its jobs without changing the branch protection. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. There is no release workflow at present:
   the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
@@ -45,13 +46,15 @@ is left. Concretely:
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
   synthetic product on fake feeds and need no secrets. `theme-exporter-ci.yml` does the same for
   `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes.
-  `dev-samples-ci.yml` builds and tests `samples/host` on Ubuntu when `samples`, `packages/mvc` or the sources of
-  `packages/igniteui` change. CodeQL scans JavaScript and
+  `dev-samples-ci.yml` builds and tests `samples/host` on Ubuntu when `samples`, `packages/mvc`, `src` or the bundle
+  lists of the build change. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
-  (`.github/dependabot.yml`) updates the npm
-  dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet dependencies of
-  the ASP.NET Core wrapper and of the MVC 5 tests, and the workflows' actions. Its pull requests get no
+  (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
+  updates: the npm dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet
+  dependencies of the ASP.NET Core wrapper, the wrappers' tests, the apps and `samples/host`, and the workflows'
+  actions. It skips releases that only raise the patch version; security updates still come at once. A new .NET
+  project is added to the list of its area in that file. Its pull requests get no
   Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
@@ -120,8 +123,9 @@ in the same pull request. The root `README.md` is the public face of the product
   needs the private package. The package must not change for its users. Its combined files
   (`infragistics.core-lite.js`, `infragistics.lob-lite.js`, a text file per language) and its minifier
   settings (`SCRIPT_OPTIONS`, `STYLE_OPTIONS`: no license comments, non-ASCII characters kept, no
-  declarations for old Internet Explorer) are those of the published package, not the product build's. To check a
-  change, build the sources of a released version and compare with the published package
+  declarations for old Internet Explorer) are those of the published package, not the product build's. Its text
+  files get LF line endings whatever the checkout (`core.autocrlf`); binary files (a NUL byte) are copied as they
+  are. To check a change, build the sources of a released version and compare with the published package
   (`npm pack ignite-ui@<version>`): the file lists and the bytes must match, apart from the few places
   where a newer minifier writes the same code differently. The packages up to 25.1.3 have `0.0.1` in
   their scripts and `bower.json`; compare with a build made with `--version 0.0.1`.
@@ -154,8 +158,8 @@ in the same pull request. The root `README.md` is the public face of the product
   logged as a Bug issue and listed in the *Known product bugs* table of `tests/README.md`;
   regressions and leaks are always logged, however small. Bugs customers have not reported are fixed sparingly,
   to limit regressions: any other defect is not logged and gets no failing test; the pull request
-  lists it instead. CI measures coverage of `src/js` on the jQuery 3 line and posts it on every pull
-  request. The `Coverage` job fails a pull request whose coverage (lines, statements, functions or branches)
+  lists it instead. CI measures coverage of `src/js` on the jQuery 3 line and publishes it to Coveralls
+  (coveralls.io/github/IgniteUI/ignite-ui). The `Coverage` job fails a pull request whose coverage (lines, statements, functions or branches)
   falls more than 0.01 percentage points below that of the master commit it merges into: code a pull request
   adds or changes in `src/js` needs tests that keep coverage up. Do not add fixed thresholds, and do
   not raise the tolerance to get a change through.
@@ -208,9 +212,10 @@ in the same pull request. The root `README.md` is the public face of the product
 - Pull requests may be squash-merged, which keeps only the title as the commit message. Put the closing
   keywords (`Closes #12`, one per issue) in the pull request description, not only in commit messages.
   A pull request that does part of an issue says `Part of #10` instead.
-- The commercial modules in `src`, the build scripts, the specs and the harness pass `npm run lint`
-  (`eslint.config.mjs`). The open-source modules were checked with JSHint and JSCS and are not linted with
-  ESLint yet (#2315). The shipped sources in `src` are ES5 and follow the jQuery style; the build scripts,
+- Everything in `src`, the build scripts, the specs and the harness pass `npm run lint`
+  (`eslint.config.mjs`). Do not run `--fix` on the fifteen files in `src/js/modules/i18n/regional` that begin
+  with two byte order marks: it damages them (`docs/development.md`).
+  The shipped sources in `src` are ES5 and follow the jQuery style; the build scripts,
   specs and harness are ES modules with 4 spaces and single quotes. Indentation of the sources is not checked: match the file you are
   editing. Do not switch a rule off to get a change through; an `eslint-disable` comment says why.
 - `.editorconfig` records the indentation each area already uses and leaves mixed areas unset. Do not

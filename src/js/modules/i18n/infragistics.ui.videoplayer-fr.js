@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "En direct",
 			    paused: "Pause",
 			    playing: "Lecture en cours",
-			    play: 'Lecture',
+			    play: "Lecture",
 			    volume: "Volume",
 			    unsupportedVideoSource: "Les sources de la vidéo actuelles ne contiennent pas un format pris en charge par votre navigateur.",
 			    missingVideoSource: "Source vidéo incompatible.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.com/chrome",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/safari/download/",
-			    buffering: 'Mise en mémoire tampon...',
-			    adMessage: 'Publicité : La vidéo reprendra dans $duration$ secondes.',
-			    adMessageLong: 'Publicité : La vidéo reprendra dans $duration$.',
-			    adMessageNoDuration: 'Publicité : La vidéo reprendra après la publicité.',
-			    adNewWindowTip: 'Publicité : Cliquez pour ouvrir le contenu de la publicité dans une nouvelle fenêtre.',
-			    nonDivException: 'Le lecteur vidéo Infragistics HTML5 peut uniquement être instancié sur une balise DIV.',
-			    relatedVideos: 'VIDÉOS RELIÉES',
-			    replayButton: 'Rejouer',
-			    replayTooltip: 'Cliquer pour rejouer la dernière vidéo.',
-				noCommercials: 'Les commandes du navigateur ne prennent pas en charge les publicités'
-	}
+			    buffering: "Mise en mémoire tampon...",
+			    adMessage: "Publicité : La vidéo reprendra dans $duration$ secondes.",
+			    adMessageLong: "Publicité : La vidéo reprendra dans $duration$.",
+			    adMessageNoDuration: "Publicité : La vidéo reprendra après la publicité.",
+			    adNewWindowTip: "Publicité : Cliquez pour ouvrir le contenu de la publicité dans une nouvelle fenêtre.",
+			    nonDivException: "Le lecteur vidéo Infragistics HTML5 peut uniquement être instancié sur une balise DIV.",
+			    relatedVideos: "VIDÉOS RELIÉES",
+			    replayButton: "Rejouer",
+			    replayTooltip: "Cliquer pour rejouer la dernière vidéo.",
+				noCommercials: "Les commandes du navigateur ne prennent pas en charge les publicités"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.fr.VideoPlayer;
 	return $.ig.locale.fr.VideoPlayer;

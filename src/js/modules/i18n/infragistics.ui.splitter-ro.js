@@ -9,22 +9,21 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Splitter = $.ig.Splitter || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.ro = $.ig.locale.ro || {};
 
 	    $.ig.locale.ro.Splitter = {
-		        errorPanels: 'Numărul de panouri nu trebuie să fie mai mare de două.',
-		        errorSettingOption: 'Opțiunea de setare a erorii.'
-		}
-		
+		        errorPanels: "Numărul de panouri nu trebuie să fie mai mare de două.",
+		        errorSettingOption: "Opțiunea de setare a erorii."
+		};
+
 		$.ig.Splitter.locale = $.ig.Splitter.locale || $.ig.locale.ro.Splitter;
 		return $.ig.locale.ro.Splitter;
 }));// REMOVE_FROM_COMBINED_FILES

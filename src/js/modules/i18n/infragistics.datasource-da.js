@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.da = $.ig.locale.da || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
+
 	$.ig.locale.da.DataSourceLocale = {
 			invalidDataSource: "Den angivne datakilde er ugyldig. Det viser sig at være en skalar.",
 			unknownDataSource: "Kan ikke bestemme datakildetypen. Angiv venligst, om det er JSON- eller XML-data.",
@@ -47,7 +46,7 @@
 			noSaveChanges: "Det lykkedes ikke at gemme ændringerne. Serveren returnerede ikke Success-objekt eller returnerede Success: false.",
 			errorUnexpectedCustomFilterFunction: "En uventet værdi blev angivet til en brugerdefineret filtreringsfunktion. En funktion eller streng forventes."
 	};
-	
+
 	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale.da.DataSourceLocale;
 	return $.ig.locale.da.DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

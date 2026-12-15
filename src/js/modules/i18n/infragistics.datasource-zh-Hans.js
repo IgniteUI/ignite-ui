@@ -9,18 +9,17 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale['zh-Hans'] = $.ig.locale['zh-Hans'] || {};
+	$.ig.locale[ "zh-Hans" ] = $.ig.locale[ "zh-Hans" ] || {};
 	$.ig.DataSourceLocale = $.ig.DataSourceLocale || {};
-	
-	$.ig.locale['zh-Hans'].DataSourceLocale = {
+
+	$.ig.locale[ "zh-Hans" ].DataSourceLocale = {
 			invalidDataSource: "提供的数据源无效。它恰好是一个标量。",
 			unknownDataSource: "无法确定数据源类型。请指定是 JSON 还是 XML 数据。",
 			errorParsingArrays: "解析数组数据并应用定义的数据模式时出现错误: ",
@@ -47,7 +46,7 @@
 			noSaveChanges: "保存更改未成功。服务器未返回 Success 对象或返回 Success:false。",
 			errorUnexpectedCustomFilterFunction: "为自定义筛选功能提供了一个意外值。需要函数或字符串。"
 	};
-	
-	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale['zh-Hans'].DataSourceLocale;
-	return $.ig.locale['zh-Hans'].DataSourceLocale;
+
+	$.ig.DataSourceLocale.locale = $.ig.DataSourceLocale.locale || $.ig.locale[ "zh-Hans" ].DataSourceLocale;
+	return $.ig.locale[ "zh-Hans" ].DataSourceLocale;
 }));// REMOVE_FROM_COMBINED_FILES

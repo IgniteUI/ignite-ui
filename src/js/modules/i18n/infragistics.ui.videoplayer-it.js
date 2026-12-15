@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,7 +24,7 @@
 			    live: "Live",
 			    paused: "In pausa",
 			    playing: "In riproduzione",
-			    play: 'Riproduci',
+			    play: "Riproduci",
 			    volume: "Volume",
 			    unsupportedVideoSource: "Le origini video correnti non contengono un formato supportato dal browser.",
 			    missingVideoSource: "Nessuna sorgente video compatibile.",
@@ -46,17 +45,17 @@
 			    chromeDownload: "https://www.google.com/intl/it/chrome/",
 			    firefoxDownload: "https://www.mozilla.org/it/firefox/",
 			    safariDownload: "https://www.apple.com/it/safari/",
-			    buffering: 'Buffering...',
-			    adMessage: 'Annuncio: il video riprenderà tra $duration$ secondi.',
-			    adMessageLong: 'Annuncio: il video riprenderà tra $duration$.',
-			    adMessageNoDuration: 'Annuncio: il video riprenderà dopo la pubblicità.',
-			    adNewWindowTip: 'Annuncio: fare clic per aprire il contenuto dell\'annuncio in una nuova finestra.',
-			    nonDivException: 'Infragistics HTML5 Video Player può essere istanziato solo su un tag DIV.',
-			    relatedVideos: 'VIDEO CORRELATI',
-			    replayButton: 'Riproduci',
-			    replayTooltip: 'Fare clic per riprodurre l\'ultimo video.',
-				noCommercials: 'I controlli del browser non supportano gli annunci pubblicitari'
-	}
+			    buffering: "Buffering...",
+			    adMessage: "Annuncio: il video riprenderà tra $duration$ secondi.",
+			    adMessageLong: "Annuncio: il video riprenderà tra $duration$.",
+			    adMessageNoDuration: "Annuncio: il video riprenderà dopo la pubblicità.",
+			    adNewWindowTip: "Annuncio: fare clic per aprire il contenuto dell'annuncio in una nuova finestra.",
+			    nonDivException: "Infragistics HTML5 Video Player può essere istanziato solo su un tag DIV.",
+			    relatedVideos: "VIDEO CORRELATI",
+			    replayButton: "Riproduci",
+			    replayTooltip: "Fare clic per riprodurre l'ultimo video.",
+				noCommercials: "I controlli del browser non supportano gli annunci pubblicitari"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.it.VideoPlayer;
 	return $.ig.locale.it.VideoPlayer;

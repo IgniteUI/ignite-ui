@@ -40,8 +40,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	/*
 		igCombo is a widget based on jQuery UI that provides ability to edit text and show drop-down list.
 		Drop-down list supports multiple selection, filtering, templating, rendering matching items, active item, etc.
@@ -661,7 +660,6 @@
 					var multiSelection = $(".selector").igCombo("option", "multiSelection");
 					var addWithKeyModifier = multiSelection.addWithKeyModifier;
 
-
 					//Set
 					$(".selector").igCombo("option", "multiSelection", { addWithKeyModifier: true });
 				```
@@ -697,7 +695,6 @@
 					//Get
 					var multiSelection = $(".selector").igCombo("option", "multiSelection");
 					var itemSeparator = multiSelection.itemSeparator;
-
 
 					//Set
 					$(".selector").igCombo("option", "multiSelection", { itemSeparator: ". " });
@@ -1742,7 +1739,8 @@
 			// Multiple attribute
 			// JD 6/25/15 - Bug 201623 - The attribute should only apply if multiSelection.enabled was not
 			// set by the developer.
-			if ($combo.attr("multiple") === "multiple" &&
+			// Check for the attribute itself: jQuery 4 returns its value, which is "" for <select multiple>
+			if ($combo.is("[multiple]") &&
 				(this._options.originalOptions.multiSelection === undefined ||
 				this._options.originalOptions.multiSelection.enabled === undefined)) {
 				this.options.multiSelection.enabled = true;
@@ -2050,7 +2048,7 @@
 			this._triggerRendered();
 		},
 		_itemInnerMarkup: function (data) {
-			var unwrappedData, dataItem, unwrappedDataItem;
+			var unwrappedData, dataItem, unwrappedDataItem, isEmpty;
 
 			// If the data or the data item are observables, we need to unwrap them.
 			unwrappedData = this._unwrapData(data);
@@ -2058,8 +2056,11 @@
 			unwrappedDataItem = this._unwrapData(dataItem);
 
 			// A.k August 15, 2016 Fixing Bug #223071 - [igCombo] Text from list items is not escaped.
+			// The formatter gives "&nbsp;" for an empty text: keep it as markup, so that the item is blank.
+			isEmpty = !unwrappedDataItem && unwrappedDataItem !== 0 && unwrappedDataItem !== false;
 			unwrappedDataItem = this._formatItem(unwrappedDataItem);
-			unwrappedDataItem = $.ig.encode(unwrappedDataItem);
+			unwrappedDataItem = isEmpty && unwrappedDataItem === "&nbsp;" ?
+				unwrappedDataItem : $.ig.encode(unwrappedDataItem);
 
 			return this.options.itemTemplate ?
 				$.ig.tmpl(this.options.itemTemplate, data) : unwrappedDataItem;
@@ -2318,7 +2319,7 @@
 			}
 		},
 		_handleRemoteFiltering: function (success, msg, data) {
-			var $items, selectedData,
+			var selectedData,
 				_options = this._options,
 				event = _options.remoteFilteringTriggerEvt;
 
@@ -2327,7 +2328,6 @@
 
 			// Z.K. 5th June 2015, Bug #200749 When combo is in buttom of the page and filter ant then clear filter the page scroll is changed for a second
 			this.positionDropDown();
-			$items = this._$items();
 
 			// Reapply selection
 			selectedData = _options.selectedData;
@@ -2383,14 +2383,13 @@
 			}
 		},
 		_handleLocalFilteringWithVirt: function (data) {
-			var $items, selectedData,
+			var selectedData,
 				_options = this._options;
 
 			this._renderItems(null, null, data);
 
 			// Z.K. 5th June 2015, Bug #200749 When combo is in buttom of the page and filter ant then clear filter the page scroll is changed for a second
 			this.positionDropDown();
-			$items = this._$items();
 
 			// Reapply selection
 			selectedData = _options.selectedData;
@@ -2408,14 +2407,13 @@
 			this._updateHighlighting();
 		},
 		_handleLoadOnDemand: function (err, success, data) {
-			var $items, selectedData,
+			var selectedData,
 				_options = this._options;
 
 			this._renderItems(err, success, data);
 
 			// Z.K. 5th June 2015, Bug #200749 When combo is in buttom of the page and filter ant then clear filter the page scroll is changed for a second
 			this.positionDropDown();
-			$items = this._$items();
 
 			// Reapply selection
 			selectedData = _options.selectedData;
@@ -2514,7 +2512,7 @@
 			if (_options.inputVal === "" && _options.selectedData.length === 0 &&
 				(typeof placeholderAttr === typeof undefined || placeholderAttr === false)) {
 				_options.$input.attr({
-					"placeholder": this.options.placeHolder,
+					"placeholder": this._getLocaleValue("placeHolder"),
 					"data-localeid": "placeHolder",
 					"data-localeattr": "placeholder"
 				});
@@ -2582,7 +2580,7 @@
 		},
 
 		// Parses the html recursively and set the innerHTMl for each html element
-		_setItemHTML:  function (templateItems, $listItem) {
+		_setItemHTML: function (templateItems, $listItem) {
 			for (var i = 0; i < templateItems.length; i++) {
 				var item = templateItems[ i ];
 				if (item.childElementCount > 0) {
@@ -2940,7 +2938,7 @@
 		_moveCaretToInputEnd: function (preventItemSeparatorOnFocus) {
 			var range,
 				input = this._options.$input[ 0 ],
-				readonly = this._options.$input.attr("readonly");
+				readonly = this._options.$input.is("[readonly]");
 
 			// H.A. 30/05/2016 Bug #219635 - Caret moves to combo input end if deleting a symbol that is not the last
 			if (document.activeElement === input) {
@@ -2975,12 +2973,10 @@
 				} else {
 					input.selectionStart = input.selectionEnd = input.value.length;
 				}
-			}
-
-			// JD Sept 1, 2015, TFS 205346 IE throws an unhandled exception whenever attempting to modify range when the input is not visible
-			// JD Sept 2, 2015, TFS 201580 IE treats an input with a range specified as editable even if readonly is applied
-			else if (typeof input.createTextRange !== "undefined" &&
+			} else if (typeof input.createTextRange !== "undefined" &&
 				$(input).is(":visible") && !readonly) {
+				// JD Sept 1, 2015, TFS 205346 IE throws an unhandled exception whenever attempting to modify range when the input is not visible
+				// JD Sept 2, 2015, TFS 201580 IE treats an input with a range specified as editable even if readonly is applied
 				range = input.createTextRange();
 				range.collapse(false);
 				range.trigger("select");
@@ -4249,13 +4245,13 @@
 
 				// On paste input value is not updated
 				// We should wait after paste for input value to be populated
-				setTimeout(function () {
+				this._options.pasteTimeout = setTimeout(function () {
 					self._handleInputChange(!self._options.dropDownOpened, event);
 				}, 0);
 			}
 		},
 		_handleDropDownModeKeypress: function (event) {
-			var curText, curData, value, startValue, startIndex, i,
+			var curText, curData, value, startValue, startIndex, i, // eslint-disable-line no-unassigned-vars -- value is never assigned; kept as it was
 				options = this.options,
 				_options = this._options,
 
@@ -4447,8 +4443,7 @@
 
 						// Backspace key is used at the end of composition
 						if (oldInputVal.length === this.inputVal.length - 1 &&
-							oldInputVal === this.inputVal.slice(0, -1))
-						{
+							oldInputVal === this.inputVal.slice(0, -1)) {
 							oldInputVal = this.inputVal;
 						}
 
@@ -4786,7 +4781,8 @@
 								if (multiSelect && self.isSelected($this) &&
 									!self._$keyNavItem().is(_options.$autoSelectedItem)) {
 										self.deselect($this, {
-											focusCombo: !shouldSuppress },
+											focusCombo: !shouldSuppress
+},
 											event);
 								} else {
 										self.select($this, {
@@ -5045,7 +5041,8 @@
 						if (value === true) {
 							this._showClearButton(true);
 						} else {
-							this._hideClearButton();
+							// The option is already off here, so _hideClearButton would do nothing
+							_options.$clearCont.hide();
 						}
 					}
 					break;
@@ -7690,6 +7687,12 @@
 
 			_options.$window.off("resize", _handlers.windowResize);
 			$(document).off("mouseup", _handlers.documentMouseUp);
+
+			// Typed and pasted text is processed on timers. Left running, they would open the
+			// removed drop-down after destroy and start its reposition interval again.
+			clearTimeout(_options.keyUpTimeout);
+			clearTimeout(_options.dropDownModeSearchByResetTimeout);
+			clearTimeout(_options.pasteTimeout);
 			this._clearRepositionInterval();
 			_options.$dropDownCont.remove();
 

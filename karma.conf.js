@@ -63,8 +63,7 @@ module.exports = function (config) {
       // http://karma-runner.github.io/1.0/config/files.html
       // serve resources
       { pattern: "node_modules/jquery/dist/jquery.min.js", included: true, watched: false },
-      // TODO: because.. jquery-ui package has no bundle
-      { pattern: `http://code.jquery.com/ui/1.13.0/jquery-ui${config.singleRun ? ".min" : ""}.js`, included: true, watched: false },
+      { pattern: `node_modules/jquery-ui/dist/jquery-ui${config.singleRun ? ".min" : ""}.js`, included: true, watched: false },
       { pattern: "node_modules/jquery-mockjax/dist/jquery.mockjax.min.js", included: true, watched: false },
       { pattern: "node_modules/knockout/build/output/knockout-latest.js", included: true, watched: false },
 
@@ -93,40 +92,9 @@ module.exports = function (config) {
       "src/js/modules/i18n/regional/infragistics.ui.regional-bg.js",
       "src/js/modules/i18n/regional/infragistics.ui.regional-es.js",
       "src/js/modules/i18n/regional/infragistics.ui.regional-en.js", // Must be last so EN can stay default
-
-      // DV files for zoombar tests:
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/css/structure/modules/infragistics.ui.chart.css", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/i18n/infragistics.dvcommonwidget-en.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.ext_core.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.ext_collections.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.ext_ui.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.dv_core.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.dv_geometry.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_core.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_categorycore.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.dv_jquerydom.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.dvcommonwidget.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.ui.chart.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.ui.chartlegend.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_category.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_rangecategory.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_verticalcategory.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_financial.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_extendedfinancial.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_extendedaxes.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_polar.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_radial.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_scatter.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_stacked.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_annotation.js", included: true, watched: false },
-      { pattern: "http://cdn-na.infragistics.com/igniteui/latest/js/modules/infragistics.datachart_interactivity.js", included: true, watched: false },
-      "http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js",
       "tests/unit/common/test-util.js",
-      "tests/unit/videoplayer/mockVideo.js",
       "tests/unit/common/simInteractions.js",
       "tests/test-patch.js",
-      "tests/unit/splitter/jquery.simulate.js",
-      "tests/unit/upload/mockServerUpload.js",
 
       { pattern: "tests/unit/loader/empty.*", included: false, served: true, watched: false },
       { pattern: "tests/unit/tree/data/*", included: false, served: true, watched: false },
@@ -134,7 +102,6 @@ module.exports = function (config) {
       { pattern: "tests/unit/tilemanager/tilemanager/assets/*", included: false, served: true, watched: false },
 
       // Data files
-      "tests/unit/templating/DB3.js",
       "tests/unit/combo/sample-data/local-data.js",
       "tests/unit/combo/sample-data/remote-data.js",
 
