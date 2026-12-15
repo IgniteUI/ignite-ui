@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.sv = $.ig.locale.sv || {};
 
 	$.ig.locale.sv.Editor = {
-		spinUpperTitle: 'Ökning',
-		spinLowerTitle: 'Minskning',
-		buttonTitle: 'Visa lista',
-		clearTitle: 'Rensa värde',
-		ariaTextEditorFieldLabel: 'Textredigerare',
-		ariaNumericEditorFieldLabel: 'Numerisk redigerare',
-		ariaCurrencyEditorFieldLabel: 'Valuta-redigerare',
-		ariaPercentEditorFieldLabel: 'Procent-redigerare',
-		ariaMaskEditorFieldLabel: 'Mask-redigerare',
-		ariaDateEditorFieldLabel: 'Datum-redigerare',
-		ariaDatePickerFieldLabel: 'Datumväljare',
+		spinUpperTitle: "Ökning",
+		spinLowerTitle: "Minskning",
+		buttonTitle: "Visa lista",
+		clearTitle: "Rensa värde",
+		ariaTextEditorFieldLabel: "Textredigerare",
+		ariaNumericEditorFieldLabel: "Numerisk redigerare",
+		ariaCurrencyEditorFieldLabel: "Valuta-redigerare",
+		ariaPercentEditorFieldLabel: "Procent-redigerare",
+		ariaMaskEditorFieldLabel: "Mask-redigerare",
+		ariaDateEditorFieldLabel: "Datum-redigerare",
+		ariaDatePickerFieldLabel: "Datumväljare",
 		ariaTimePickerFieldLabel: "Tidsväljare",
-		ariaSpinUpButton: 'Snurra upp',
-		ariaSpinDownButton: 'Snurra ner',
-		ariaDropDownButton: 'Fäll ner',
-		ariaClearButton: 'Rensa',
-		ariaCalendarButton: 'Kalender',
-		datePickerButtonTitle: 'Visa kalender',
+		ariaSpinUpButton: "Snurra upp",
+		ariaSpinDownButton: "Snurra ner",
+		ariaDropDownButton: "Fäll ner",
+		ariaClearButton: "Rensa",
+		ariaCalendarButton: "Kalender",
+		datePickerButtonTitle: "Visa kalender",
 		updateModeUnsupportedValue: 'updateMode kräver en annan konfiguration. Välj ett värde mellan "onChange" och "immediate".',
 		updateModeNotSupported: 'egenskapen updateMode stöder endast "onchange" -läget för tilläggen igMaskEditor, igDateEditor och igDatePicker',
 		renderErrMsg: "En basredigerare kan inte startas direkt. Försök med en text-, numerisk, datum- eller annan redigerare.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "Datumredigeraren stöder inte den här metoden. Använd 'getCalendar' istället.",
 		buttonTypeIsDropDownOnly: "Datepicker tillåter endast rullgardinsmeny och rensa värden för alternativet buttonType.",
 		dateEditorOffsetRange: "DisplayTimeOffset-alternativet bör vara mellan -720 och 840, vilket representerar förskjutningen i minuter, enligt UTC, av alla tidszoner från den västligaste (−12:00) till den östligaste (+14:00).",
-		setOptionError: 'Runtime-ändringar är inte tillåtna för följande alternativ: ',
+		setOptionError: "Runtime-ändringar är inte tillåtna för följande alternativ: ",
 		invalidDate: "Ogiltigt datum",
-		maskMessage: 'Alla obligatoriska positioner måste fyllas',
-		maskRevertMessage: 'Alla obligatoriska positioner måste fyllas, därför återställdes värdet till det sista giltiga.',
-		dateMessage: 'Ett giltigt datum borde anges',
+		maskMessage: "Alla obligatoriska positioner måste fyllas",
+		maskRevertMessage: "Alla obligatoriska positioner måste fyllas, därför återställdes värdet till det sista giltiga.",
+		dateMessage: "Ett giltigt datum borde anges",
 		centuryThresholdValidValues: "tröskelvärde ska ligga mellan 0 och 99.",
 		noListItemsNoButton: "Ingen snurr eller rullgardinsmeny återges eftersom det inte finns några listobjekt.",
 		decimalNumber: "När dataMode är '{0}' kan alternativet {1} acceptera numeriska värden mellan 0 och {2}.",

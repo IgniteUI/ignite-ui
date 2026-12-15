@@ -9,19 +9,18 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nl = $.ig.locale.nl || {};
 	$.ig.Templating = $.ig.Templating || {};
-	
+
 	$.ig.locale.nl.Templating = {
-			undefinedArgument: 'Er is een fout opgetreden bij het ophalen van de eigenschap van de gegevensbron: ',
+			undefinedArgument: "Er is een fout opgetreden bij het ophalen van de eigenschap van de gegevensbron: ",
 			noAdvancedTemplating: 'De geavanceerde sjabloonengine is niet geladen om {{if}} of {{each}} te verwerken. Voeg de module "infragistics.templating.advanced.js" toe om geavanceerde sjabloonfuncties te gebruiken.'
 	};
 

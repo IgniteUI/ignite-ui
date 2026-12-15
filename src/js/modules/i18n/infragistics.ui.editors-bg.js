@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.bg = $.ig.locale.bg || {};
 
 	$.ig.locale.bg.Editor = {
-		spinUpperTitle: 'Инкрементирай',
-		spinLowerTitle: 'Декрементирай',
-		buttonTitle: 'Покажи списъка',
-		clearTitle: 'Изчисти стойността',
-		ariaTextEditorFieldLabel: 'Текстов редактор',
-		ariaNumericEditorFieldLabel: 'Числов редактор',
-		ariaCurrencyEditorFieldLabel: 'Редактор на валута',
-		ariaPercentEditorFieldLabel: 'Редактор на проценти',
-		ariaMaskEditorFieldLabel: 'Редактор на маски',
-		ariaDateEditorFieldLabel: 'Редактор на дати',
-		ariaDatePickerFieldLabel: 'Извличане на дата',
-		ariaTimePickerFieldLabel: 'Избор на време',
-		ariaSpinUpButton: 'Завъртане нагоре',
-		ariaSpinDownButton: 'Завъртане надолу',
-		ariaDropDownButton: 'Падащо меню',
-		ariaClearButton: 'Изчистване',
-		ariaCalendarButton: 'Календар',
-		datePickerButtonTitle: 'Покажи календара',
+		spinUpperTitle: "Инкрементирай",
+		spinLowerTitle: "Декрементирай",
+		buttonTitle: "Покажи списъка",
+		clearTitle: "Изчисти стойността",
+		ariaTextEditorFieldLabel: "Текстов редактор",
+		ariaNumericEditorFieldLabel: "Числов редактор",
+		ariaCurrencyEditorFieldLabel: "Редактор на валута",
+		ariaPercentEditorFieldLabel: "Редактор на проценти",
+		ariaMaskEditorFieldLabel: "Редактор на маски",
+		ariaDateEditorFieldLabel: "Редактор на дати",
+		ariaDatePickerFieldLabel: "Извличане на дата",
+		ariaTimePickerFieldLabel: "Избор на време",
+		ariaSpinUpButton: "Завъртане нагоре",
+		ariaSpinDownButton: "Завъртане надолу",
+		ariaDropDownButton: "Падащо меню",
+		ariaClearButton: "Изчистване",
+		ariaCalendarButton: "Календар",
+		datePickerButtonTitle: "Покажи календара",
 		updateModeUnsupportedValue: 'Опцията updateMode поддържа две възможни стойности - "onChange" и "immediate"',
 		updateModeNotSupported: 'Свойството updateMode поддържа само свойството "onchange" на igMaskEditor, igDateEditor и раширенията igDatePicker.',
 		renderErrMsg: "Базовият редактор не може да бъде инстанцииран веднага. Опитайте с текстов, числов, едитор на дни или друг едитор.",
@@ -81,9 +80,9 @@
 		dateEditorOffsetRange: "Опцията displayTimeOffset трябва да бъде между -720 и 840, тя показва изместването в минути според UTC на всички часови зони от най-западната (-12:00) до най-източната (+14:00).",
 		cannotSetRuntime: "Тази опцията не може да бъде настроена по време на изпълнение.",
 		invalidDate: "Невалидна дата",
-		maskMessage: 'Всички задължителни позиции трябва да бъдат попълнени.',
-		maskRevertMessage: 'Всички задължителни позиции трябва да бъдат попълнени, заради което стойността беше върната към последната валидна',
-		dateMessage: 'Трябва да бъде въведена валидна дата.',
+		maskMessage: "Всички задължителни позиции трябва да бъдат попълнени.",
+		maskRevertMessage: "Всички задължителни позиции трябва да бъдат попълнени, заради което стойността беше върната към последната валидна",
+		dateMessage: "Трябва да бъде въведена валидна дата.",
 		centuryThresholdValidValues: "Свойството centuryThreshold трябва да е между 0 и 99.",
 		noListItemsNoButton: "Брояча или падащия бутон са рендирани понеже няма listitems.",
 		decimalNumber: "Когато dataMode е '{0}’ опция {1} може да приема числови стойности в интервала 0 - {2}.",

@@ -9,19 +9,18 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pt = $.ig.locale.pt || {};
 	$.ig.Templating = $.ig.Templating || {};
-	
+
 	$.ig.locale.pt.Templating = {
-			undefinedArgument: 'Ocorreu um erro ao tentar recuperar a propriedade da origem de dados: ',
+			undefinedArgument: "Ocorreu um erro ao tentar recuperar a propriedade da origem de dados: ",
 			noAdvancedTemplating: 'O motor de modelos avançado não está carregado para processar {{if}} ou {{each}}. Inclua o módulo "infragistics.templating.advanced.js" para utilizar funcionalidades avançadas de modelação.'
 	};
 
