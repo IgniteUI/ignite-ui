@@ -7,8 +7,9 @@ queued by hand after their variables had been edited for the release, and signed
 > **Not in effect at present.** The release workflow this page describes, `.github/workflows/release.yml`, was
 > removed when the product moved into this repository (#2311). Its runs end with the built product as workflow
 > artifacts, and the artifacts of a public repository can be downloaded by anyone. The page describes the process
-> as it was designed; it applies again once releases are wired up for this repository (#2315). Until then,
-> publishing a GitHub release here starts nothing.
+> as it was designed; the build, signing and packing move to the private `IgniteUI/igniteui-actions` repository
+> (#2315). Publishing a GitHub release here already tells that repository about it
+> (`.github/workflows/trigger-licensed-release.yml` sends the tag), but nothing there builds the release yet.
 
 Publishing is not wired up yet. A release run ends with workflow artifacts, which are kept for one day. Publishing
 to the feeds and the CDN will be added by #30, #31 and the CDN deployment.
