@@ -31,12 +31,17 @@
 		factory(jQuery, ko);
 	}
 }(function ($, ko) {
+	// #2537: the key under which a tree's element keeps the observable that says whether its binding is alive.
+	var ALIVE_KEY = "igTreeKnockoutBindingAlive";
+
 	ko.bindingHandlers.igTree = {
 		init: function (element, valueAccessor) {
 			var options = $.extend(true, {}, ko.utils.unwrapObservable(valueAccessor())),
 				ds = options.dataSource,
 				addHandler,
-				deleteHandler;
+				deleteHandler,
+				alive = ko.observable(true),
+				destroy;
 			addHandler = function (event, ui) {
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length <= 1) {
 					ds.valueHasMutated();
@@ -60,14 +65,37 @@
 				}, ds()[ index ]);
 			});
 
+			// #2537: when the tree is destroyed (also by Knockout's cleanup of the element and by jQuery's remove,
+			// which destroy it), release the bindings of its nodes, which the tree removes before Knockout can
+			// clean them, and end the binding's update, or they keep the view model subscribed to the removed tree.
+			ko.utils.domData.set(element, ALIVE_KEY, alive);
+			destroy = $(element).data("igTree").destroy;
+			$(element).data("igTree").destroy = function () {
+				var nodes = $(element).find(".ui-igtree-noderoot"),
+					result = destroy.apply(this, arguments);
+
+				alive(false);
+				nodes.each(function () {
+					ko.cleanNode(this);
+				});
+				return result;
+			};
+
 			//A callback to the node that releases the view model when the node is removed using ko.removeNode
 			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-				$(element).igTree("destroy");
+				if ($(element).data("igTree")) {
+					$(element).igTree("destroy");
+				}
 			});
 			/* Prevent knockout 3.5 from recursively apply bindings to children */
 			return { "controlsDescendantBindings": true };
 		},
 		update: function (element, valueAccessor) {
+
+			// #2537: once the tree is destroyed, the update reads nothing but this, which ends its subscriptions.
+			if (!ko.utils.domData.get(element, ALIVE_KEY)()) {
+				return;
+			}
 			var options = ko.utils.unwrapObservable(valueAccessor()),
 				ds = options.dataSource,
 				tree = $(element);
