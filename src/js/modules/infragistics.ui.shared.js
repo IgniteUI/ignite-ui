@@ -28,8 +28,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 
 	// Loading indicator widget
     $.widget("ui.igLoading", {
@@ -43,7 +42,7 @@
 		_create: function () {
 
 			// M.H. 13 May 2011 fix bug 75501
-			var offset, css;
+			var css;
 
 			css = this.options.cssClass === null ? "ui-igloadingmsg" : this.options.cssClass;
 			this._hgrid = this.element.closest(".ui-iggrid-root").closest(".ui-iggrid");
@@ -56,7 +55,6 @@
 				// calculate position
 				//op = this.element.offsetParent();
 				//if (op.is('body')) {
-				offset = this.element.igOffset();
 
 				//} else {
 				//	offset = op.position();

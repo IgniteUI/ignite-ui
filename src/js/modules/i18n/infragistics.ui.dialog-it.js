@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.it = $.ig.locale.it || {};
 	$.ig.Dialog = $.ig.Dialog || {};
-	
+
 	$.ig.locale.it.Dialog = {
 			closeButtonTitle: "Chiudi",
 			minimizeButtonTitle: "Riduci a icona",
@@ -27,7 +26,7 @@
 			pinButtonTitle: "Aggiungi",
 			unpinButtonTitle: "Deseleziona",
 			restoreButtonTitle: "Ripristina",
-			setOptionError: 'Le modifiche di runtime non sono consentite per la seguente opzione: '
+			setOptionError: "Le modifiche di runtime non sono consentite per la seguente opzione: "
 	};
 
 	$.ig.Dialog.locale = $.ig.Dialog.locale || $.ig.locale.it.Dialog;

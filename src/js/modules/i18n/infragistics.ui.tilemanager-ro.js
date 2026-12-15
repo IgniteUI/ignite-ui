@@ -9,12 +9,11 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.TileManager = $.ig.TileManager || {};
 	$.ig.locale = $.ig.locale || {};
@@ -25,8 +24,8 @@
 		    setOptionItemsLengthError: "Lungimea configurațiilor articolelor nu se potrivește cu numărul de dale.",
 			setOptionError: "Modificările în timpul rulării nu sunt permise pentru această opțiune.",
 			errorSettingOption: "Opțiunea de setare a erorii."
-	}
-	
+	};
+
 	$.ig.TileManager.locale = $.ig.TileManager.locale || $.ig.locale.ro.TileManager;
 	return $.ig.locale.ro.TileManager;
 }));// REMOVE_FROM_COMBINED_FILES

@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.hu = $.ig.locale.hu || {};
 
 	$.ig.locale.hu.Editor = {
-		spinUpperTitle: 'Növelés',
-		spinLowerTitle: 'Csökkentés',
-		buttonTitle: 'Lista megjelenítése',
-		clearTitle: 'Érték törlése',
-		ariaTextEditorFieldLabel: 'Szöveges szerkesztő',
-		ariaNumericEditorFieldLabel: 'Numerikus szerkesztő',
-		ariaCurrencyEditorFieldLabel: 'Pénznemszerkesztő',
-		ariaPercentEditorFieldLabel: 'Százalékos szerkesztő',
-		ariaMaskEditorFieldLabel: 'Maszkszerkesztő',
-		ariaDateEditorFieldLabel: 'Dátumszerkesztő',
-		ariaDatePickerFieldLabel: 'Dátumválasztó',
+		spinUpperTitle: "Növelés",
+		spinLowerTitle: "Csökkentés",
+		buttonTitle: "Lista megjelenítése",
+		clearTitle: "Érték törlése",
+		ariaTextEditorFieldLabel: "Szöveges szerkesztő",
+		ariaNumericEditorFieldLabel: "Numerikus szerkesztő",
+		ariaCurrencyEditorFieldLabel: "Pénznemszerkesztő",
+		ariaPercentEditorFieldLabel: "Százalékos szerkesztő",
+		ariaMaskEditorFieldLabel: "Maszkszerkesztő",
+		ariaDateEditorFieldLabel: "Dátumszerkesztő",
+		ariaDatePickerFieldLabel: "Dátumválasztó",
 		ariaTimePickerFieldLabel: "Időválasztó",
-		ariaSpinUpButton: 'Felfelé léptetés',
-		ariaSpinDownButton: 'Lefelé léptetés',
-		ariaDropDownButton: 'Legördülő lista',
-		ariaClearButton: 'Törlés',
-		ariaCalendarButton: 'Naptár',
-		datePickerButtonTitle: 'Naptár megjelenítése',
+		ariaSpinUpButton: "Felfelé léptetés",
+		ariaSpinDownButton: "Lefelé léptetés",
+		ariaDropDownButton: "Legördülő lista",
+		ariaClearButton: "Törlés",
+		ariaCalendarButton: "Naptár",
+		datePickerButtonTitle: "Naptár megjelenítése",
 		updateModeUnsupportedValue: 'Az updateMode opció más konfigurációt igényel. Válasszon egy értéket a "onChange" és az "immediate" közül.',
 		updateModeNotSupported: 'Az updateMode tulajdonság csak a "onchange" módot támogatja az igMaskEditor, igDateEditor és igDatePicker bővítmények esetében',
 		renderErrMsg: "Az alap szerkesztőeszköz nem példányosítható közvetlenül. Próbáljon meg egy szöveges, numerikus, dátum- vagy más szerkesztőt használni.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "A dátumszerkesztő nem támogatja ezt a metódust. Használja helyette a 'getCalendar' metódust.",
 		buttonTypeIsDropDownOnly: "A Datepicker használatakor csak a legördülő lista és az értékek törlése engedélyezett a buttonType opció esetében.",
 		dateEditorOffsetRange: "A displayTimeOffset opciónak -720 és 840 között kell lennie. Az érték percekben fejezi ki az összes időzóna időeltolódását az UTC időzónához képest a legnyugatibbtól (−12:00) és a legkeletibbig (+14:00).",
-		setOptionError: 'A következő opció esetében nem engedélyezettek a futásidejű változtatások: ',
+		setOptionError: "A következő opció esetében nem engedélyezettek a futásidejű változtatások: ",
 		invalidDate: "Érvénytelen dátum",
-		maskMessage: 'Minden kötelező adatot meg kell adni',
-		maskRevertMessage: 'Minden kötelező adatot meg kell adni, ezért az érték vissza lett állítva az utolsó érvényes értékre.',
-		dateMessage: 'Érvényes dátumot kell megadni',
+		maskMessage: "Minden kötelező adatot meg kell adni",
+		maskRevertMessage: "Minden kötelező adatot meg kell adni, ezért az érték vissza lett állítva az utolsó érvényes értékre.",
+		dateMessage: "Érvényes dátumot kell megadni",
 		centuryThresholdValidValues: "A centuryThreshold tulajdonság értékének 0 és 99 között kell lennie.",
 		noListItemsNoButton: "Nem jeleníthető meg léptetőnyíl vagy legördülő gomb, mert nincsenek listaelemek.",
 		decimalNumber: "Ha a dataMode értéke '{0}', akkor a(z) {1} opció csak 0 és {2} közötti számértékeket fogad el.",

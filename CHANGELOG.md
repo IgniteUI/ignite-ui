@@ -52,6 +52,13 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- Editors' Knockout bindings (igNumericEditor, igCurrencyEditor, igPercentEditor) with `updateMode: "immediate"`:
+  the editor shows the value the view model sets after the user has been in it. Since 17.1, once the user had
+  clicked into the editor and out again, it ignored the next value the view model set, for example from a reset
+  button, kept showing and submitting its old value, and wrote that back into the view model when the user entered
+  and left it again. This happened whenever the editor shows its value formatted: always for igCurrencyEditor and
+  igPercentEditor, and for igNumericEditor with group separators.
+  ([#2530](https://github.com/IgniteUI/ignite-ui/issues/2530))
 - igHtmlEditor: `destroy` removes the editor's `click` handler from `document`, its `resize` handler from `window` and
   its handler of the `actionExecuted` event from the element the editor was created on. They used to stay, so every
   destroyed editor stayed in memory and kept handling clicks on the page and window resizes.

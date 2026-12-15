@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pl = $.ig.locale.pl || {};
 
 	$.ig.locale.pl.Editor = {
-		spinUpperTitle: 'Zwiększ',
-		spinLowerTitle: 'Zmniejsz',
-		buttonTitle: 'Pokaż listę',
-		clearTitle: 'Wyczyść wartość',
-		ariaTextEditorFieldLabel: 'Edytor tekstów',
-		ariaNumericEditorFieldLabel: 'Edytor liczb',
-		ariaCurrencyEditorFieldLabel: 'Edytor walut',
-		ariaPercentEditorFieldLabel: 'Edytor procentów',
-		ariaMaskEditorFieldLabel: 'Edytor masek',
-		ariaDateEditorFieldLabel: 'Edytor dat',
-		ariaDatePickerFieldLabel: 'Selektor daty',
+		spinUpperTitle: "Zwiększ",
+		spinLowerTitle: "Zmniejsz",
+		buttonTitle: "Pokaż listę",
+		clearTitle: "Wyczyść wartość",
+		ariaTextEditorFieldLabel: "Edytor tekstów",
+		ariaNumericEditorFieldLabel: "Edytor liczb",
+		ariaCurrencyEditorFieldLabel: "Edytor walut",
+		ariaPercentEditorFieldLabel: "Edytor procentów",
+		ariaMaskEditorFieldLabel: "Edytor masek",
+		ariaDateEditorFieldLabel: "Edytor dat",
+		ariaDatePickerFieldLabel: "Selektor daty",
 		ariaTimePickerFieldLabel: "Selektor godziny",
-		ariaSpinUpButton: 'Zakręć w górę',
-		ariaSpinDownButton: 'Zakręć w dół',
-		ariaDropDownButton: 'Lista rozwijana',
-		ariaClearButton: 'Wyczyść',
-		ariaCalendarButton: 'Kalendarz',
-		datePickerButtonTitle: 'Pokaż kalendarz',
+		ariaSpinUpButton: "Zakręć w górę",
+		ariaSpinDownButton: "Zakręć w dół",
+		ariaDropDownButton: "Lista rozwijana",
+		ariaClearButton: "Wyczyść",
+		ariaCalendarButton: "Kalendarz",
+		datePickerButtonTitle: "Pokaż kalendarz",
 		updateModeUnsupportedValue: 'Właściwość updateMode wymaga innej konfiguracji. Wybierz wartość "onChange" lub "immediate".',
 		updateModeNotSupported: 'W przypadku rozszerzeń igMaskEditor, igDateEditor i igDatePicker właściwość updateMode obsługuje wyłącznie tryb "onchange".',
 		renderErrMsg: "Nie można bezpośrednio utworzyć wystąpienia edytora podstawowego. Spróbuj użyć edytora tekstu, liczb, daty lub innego edytora.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "Edytor dat nie obsługuje tej metody. Zamiast tego użyj metody 'getCalendar'.",
 		buttonTypeIsDropDownOnly: "Selektor dat umożliwia wyłącznie rozwijanie i czyszczenie wartości dla opcji buttonType.",
 		dateEditorOffsetRange: "Opcja displayTimeOffset powinna mieć wartość z przedziału od –720 do 840, co stanowi przesunięcie w minutach, zgodnie z czasem UTC, i dotyczy wszystkich stref czasowych od wysuniętych najbardziej na zachód (–12:00) do wysuniętych najbardziej na wschód (+14:00).",
-		setOptionError: 'Zmiany w trakcie wykonywania są niedozwolone w przypadku następującej opcji: ',
+		setOptionError: "Zmiany w trakcie wykonywania są niedozwolone w przypadku następującej opcji: ",
 		invalidDate: "Nieprawidłowa data",
-		maskMessage: 'Wszystkie wymagane pozycje powinny być wypełnione',
-		maskRevertMessage: 'Wszystkie wymagane pozycje powinny być wypełnione, dlatego wartość została przywrócona do ostatniej prawidłowej wartości.',
-		dateMessage: 'Należy wprowadzić prawidłową datę',
+		maskMessage: "Wszystkie wymagane pozycje powinny być wypełnione",
+		maskRevertMessage: "Wszystkie wymagane pozycje powinny być wypełnione, dlatego wartość została przywrócona do ostatniej prawidłowej wartości.",
+		dateMessage: "Należy wprowadzić prawidłową datę",
 		centuryThresholdValidValues: "Właściwość centuryThreshold powinna być z przedziału od 0 do 99.",
 		noListItemsNoButton: "Żaden przycisk obracania ani rozwijania nie jest renderowany, ponieważ nie ma elementów listy.",
 		decimalNumber: "Gdy parametr dataMode ma wartość '{0}', opcja {1} może akceptować wartości liczbowe z przedziału od 0 do {2}.",

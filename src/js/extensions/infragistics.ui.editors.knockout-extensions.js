@@ -23,8 +23,7 @@
 	} else {
 		factory(jQuery, ko);
 	}
-}
-(function ($, ko) {
+}(function ($, ko) {
 	function updatePropertyValue(element, bindingType, viewModel, newValue, boundTo) {
 		if (boundTo === undefined) {
 			boundTo = "value";
@@ -322,6 +321,10 @@
 					args.owner._processValueChanging(args.text);
 					editor.data("igNumericEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
+						// #2530: for the same value Knockout calls no update, and the mark would skip the next one.
+						if (valueAccessor().value.peek() === args.owner.value()) {
+							delete editor.data("igNumericEditor")._doNotUpdate;
+						}
 						valueAccessor().value(args.owner.value());
 					} else {
 						updatePropertyValue(element, "igNumericEditor", viewModel, args.owner.value());
@@ -342,10 +345,8 @@
 				// K.D. Good!
 				if (isNaN(value)) {
 					value = undefined;
-				}
-
-				// I.G. 16/1/2017 #695 Fix igNumericEditor 'Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
-				else {
+				} else {
+					// I.G. 16/1/2017 #695 Fix igNumericEditor 'Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
 					value = parseFloat(value);
 				}
 			}
@@ -387,6 +388,10 @@
 					args.owner._processValueChanging(args.text);
 					editor.data("igCurrencyEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
+						// #2530: for the same value Knockout calls no update, and the mark would skip the next one.
+						if (valueAccessor().value.peek() === args.owner.value()) {
+							delete editor.data("igCurrencyEditor")._doNotUpdate;
+						}
 						valueAccessor().value(args.owner.value());
 					} else {
 						updatePropertyValue(element, "igCurrencyEditor", viewModel, args.owner.value());
@@ -406,10 +411,8 @@
 			if (value !== "" && value !== null) {
 				if (isNaN(value)) {
 					value = undefined;
-				}
-
-				// I.G. 16/1/2017 #695 Fix igCurrencyEditor 'Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
-				else {
+				} else {
+					// I.G. 16/1/2017 #695 Fix igCurrencyEditor 'Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
 					value = parseFloat(value);
 				}
 			}
@@ -450,6 +453,10 @@
 					args.owner._processValueChanging(args.text);
 					editor.data("igPercentEditor")._doNotUpdate = true;
 					if (ko.isObservable(valueAccessor().value)) {
+						// #2530: for the same value Knockout calls no update, and the mark would skip the next one.
+						if (valueAccessor().value.peek() === args.owner.value()) {
+							delete editor.data("igPercentEditor")._doNotUpdate;
+						}
 						valueAccessor().value(args.owner.value());
 					} else {
 						updatePropertyValue(element, "igPercentEditor", viewModel, args.owner.value());
@@ -469,10 +476,8 @@
 			if (value !== "" && value !== null) {
 				if (isNaN(value)) {
 					value = undefined;
-				}
-
-				// I.G. 16/1/2017 #695 '[igPercentEditor] Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
-				else {
+				} else {
+					// I.G. 16/1/2017 #695 '[igPercentEditor] Focusing the widget causes it's value to be multiplied by 10000 when using regional "de-DE"'
 					value = parseFloat(value);
 				}
 			}
@@ -615,9 +620,17 @@
         update: function (element, valueAccessor) {
             var disabled = valueAccessor(),
                 editor = $(element),
-				widgetNames = [ "igTextEditor", "igNumericEditor",
-					"igPercentEditor", "igCurrencyEditor", "igMaskEditor",
-					"igDateEditor", "igDatePicker", "igCheckboxEditor", "igTimePicker" ],
+				widgetNames = [
+					"igTextEditor",
+					"igNumericEditor",
+					"igPercentEditor",
+					"igCurrencyEditor",
+					"igMaskEditor",
+					"igDateEditor",
+					"igDatePicker",
+					"igCheckboxEditor",
+					"igTimePicker"
+				],
 				name;
 
 			// N.A. September 5th, 2017 #1168 Unwrap observable and using it instead of checking if it is such.

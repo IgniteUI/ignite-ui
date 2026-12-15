@@ -32,8 +32,7 @@
 		// Browser globals
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
     /*
 		The igSplitButton is a jQuery based widget.
 	*/
@@ -356,7 +355,8 @@
             }
         },
         _createItemsList: function () {
-            var list = $("<ul class='ui-splitbutton-list ui-menu ui-widget ui-widget-content ui-corner-all'></ul>"), //jscs:ignore maximumLineLength
+            var list = $("<ul class='ui-splitbutton-list ui-menu ui-widget ui-widget-content " +
+                "ui-corner-all'></ul>"),
                 options = this.options,
                 i,
                 item;

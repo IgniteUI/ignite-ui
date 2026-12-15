@@ -9,36 +9,35 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.Editor = $.ig.Editor || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.nb = $.ig.locale.nb || {};
 
 	$.ig.locale.nb.Editor = {
-		spinUpperTitle: 'Økning',
-		spinLowerTitle: 'Nedgang',
-		buttonTitle: 'Vis liste',
-		clearTitle: 'Klar verdi',
-		ariaTextEditorFieldLabel: 'Tekstredigerer',
-		ariaNumericEditorFieldLabel: 'Numerisk redaktør',
-		ariaCurrencyEditorFieldLabel: 'Valutaredaktør',
-		ariaPercentEditorFieldLabel: 'Prosentredaktør',
-		ariaMaskEditorFieldLabel: 'Maskeditor',
-		ariaDateEditorFieldLabel: 'Datoredigerer',
-		ariaDatePickerFieldLabel: 'Datovelger',
+		spinUpperTitle: "Økning",
+		spinLowerTitle: "Nedgang",
+		buttonTitle: "Vis liste",
+		clearTitle: "Klar verdi",
+		ariaTextEditorFieldLabel: "Tekstredigerer",
+		ariaNumericEditorFieldLabel: "Numerisk redaktør",
+		ariaCurrencyEditorFieldLabel: "Valutaredaktør",
+		ariaPercentEditorFieldLabel: "Prosentredaktør",
+		ariaMaskEditorFieldLabel: "Maskeditor",
+		ariaDateEditorFieldLabel: "Datoredigerer",
+		ariaDatePickerFieldLabel: "Datovelger",
 		ariaTimePickerFieldLabel: "Klokkeslettvelger",
-		ariaSpinUpButton: 'Spinn opp',
-		ariaSpinDownButton: 'Spinne ned',
-		ariaDropDownButton: 'Fall ned',
-		ariaClearButton: 'Klar',
-		ariaCalendarButton: 'Kalender',
-		datePickerButtonTitle: 'Vis kalender',
+		ariaSpinUpButton: "Spinn opp",
+		ariaSpinDownButton: "Spinne ned",
+		ariaDropDownButton: "Fall ned",
+		ariaClearButton: "Klar",
+		ariaCalendarButton: "Kalender",
+		datePickerButtonTitle: "Vis kalender",
 		updateModeUnsupportedValue: 'updateMode krever en annen konfigurasjon. Velg en verdi mellom "onChange" og "immediate".',
 		updateModeNotSupported: 'updateMode-egenskapen støtter bare "onchange"-modus for igMaskEditor, igDateEditor og igDatePicker-utvidelser',
 		renderErrMsg: "En basisredaktør kan ikke instantieres direkte. Prøv med en tekst, numerisk, dato eller annen redaktør.",
@@ -78,11 +77,11 @@
 		datePickerNoSuchMethodDropDownContainer: "Datoredigereren støtter ikke denne metoden. Bruk 'getCalendar' en i stedet.",
 		buttonTypeIsDropDownOnly: "Datepicker tillater bare rullegardinmenyen og klare verdier for buttonType-alternativet.",
 		dateEditorOffsetRange: "DisplayTimeOffset-alternativet bør være mellom -720 og 840, som representerer forskyvningen i minutter, i henhold til UTC, for alle tidssonene fra den vestligste (-12:00) til den østligste (+14:00).",
-		setOptionError: 'Kjøretidsendringer er ikke tillatt for følgende alternativ: ',
+		setOptionError: "Kjøretidsendringer er ikke tillatt for følgende alternativ: ",
 		invalidDate: "Ugyldig dato",
-		maskMessage: 'Alle nødvendige stillinger bør fylles ut',
-		maskRevertMessage: 'Alle nødvendige posisjoner skal fylles ut, derfor ble verdien tilbakeført til den siste gyldige.',
-		dateMessage: 'En gyldig dato bør angis',
+		maskMessage: "Alle nødvendige stillinger bør fylles ut",
+		maskRevertMessage: "Alle nødvendige posisjoner skal fylles ut, derfor ble verdien tilbakeført til den siste gyldige.",
+		dateMessage: "En gyldig dato bør angis",
 		centuryThresholdValidValues: "terskeleiendommen skal være mellom 0 og 99.",
 		noListItemsNoButton: "Ingen spinn- eller rullegardinknapp blir gjengitt fordi det ikke er noen listeelementer.",
 		decimalNumber: "Når dataMode er '{0}', kan alternativet {1} godta numeriske verdier mellom 0 og {2}.",

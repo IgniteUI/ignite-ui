@@ -32,7 +32,7 @@
 // `cell`, `editingCells`, `startEdit`, `editorOf`, `editorInput`, `editorValue`, `addRowButton`,
 // `newRowCell`, `newRowEditor` and `newRows` work for an igTreeGrid with igTreeGridUpdating as well
 // (see `gridOf` and `updatingWidget`).
-import { clickExactly, dblClickExactly, fixture, hoverExactly, press, waitForEvent } from '#harness';
+import { clickExactly, dblClickExactly, delay, fixture, hoverExactly, press, waitForEvent } from '#harness';
 
 const jq = () => window.jQuery;
 
@@ -75,24 +75,37 @@ export function editingCells($grid) {
 }
 
 /**
+ * Resolves once igGridUpdating has focused the editor a second time. As an edit starts, and as Tab,
+ * Shift+Tab or Enter moves editing to another cell, igGridUpdating focuses the editor, and focuses it
+ * again 5 ms later (`_activateEditor`). The second time the editor enters edit mode afresh and applies
+ * `selectionOnFocus` again (by default it selects all its text), and the focus goes back to that
+ * editor from any other. A key or click that comes before it can be undone: the caret End put at the
+ * end of the text, or the move of a Shift+Tab to another editor. Wait for it before the next input.
+ * The timer of this wait starts after igGridUpdating's, so it runs after it.
+ */
+export const refocused = () => delay(20);
+
+/**
  * Starts editing the cell of record `id` in column `key` the way a user does, with one of the
  * `startEditTriggers`: `'click'` (the default), `'dblclick'`, or a key (`'F2'`, `'Enter'`) pressed
  * after a click has focused the cell. In row mode this edits the whole row, in dialog mode it opens
  * the row edit dialog (see `openRowEditDialog` to wait for it). With igGridSelection, a click on a
- * cell that is not selected only selects it, so a second click starts editing.
+ * cell that is not selected only selects it, so a second click starts editing. Resolves once
+ * igGridUpdating has focused the editor a second time (see `refocused`).
  */
 export async function startEdit($grid, id, key, { trigger = 'click' } = {}) {
     if (trigger === 'dblclick') {
         await dblClickExactly(cell($grid, id, key));
-        return;
-    }
-    await clickExactly(cell($grid, id, key));
-    if (trigger === 'click' && $grid.data('igGridSelection') && !$grid[updatingWidget($grid)]('isEditing')) {
+    } else {
         await clickExactly(cell($grid, id, key));
+        if (trigger === 'click' && $grid.data('igGridSelection') && !$grid[updatingWidget($grid)]('isEditing')) {
+            await clickExactly(cell($grid, id, key));
+        }
+        if (trigger !== 'click') {
+            await press(`{${trigger}}`);
+        }
     }
-    if (trigger !== 'click') {
-        await press(`{${trigger}}`);
-    }
+    await refocused();
 }
 
 /** The element igGridUpdating created the editor of column `key` on, or null before it exists. */
@@ -195,6 +208,7 @@ export async function endEditWith($grid, keys) {
  */
 export async function editCell($grid, id, key, text) {
     await clickExactly(cell($grid, id, key));
+    await refocused();
     await press('{Control>}a{/Control}');
     await press(text);
     return endEditWith($grid, '{Enter}');
@@ -281,6 +295,8 @@ export function shownValues($grid, $rows) {
  */
 export async function addRow($grid, values) {
     await clickExactly(addRowButton($grid));
+    // The second focus goes to the editor the click focused, and would take the focus from one clicked below.
+    await refocused();
     for (const [key, text] of Object.entries(values)) {
         await clickExactly(newRowEditor($grid, key));
         await press('{Control>}a{/Control}');

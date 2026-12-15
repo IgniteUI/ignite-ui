@@ -9,17 +9,16 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.locale = $.ig.locale || {};
 	$.ig.locale.pt = $.ig.locale.pt || {};
 	$.ig.Dialog = $.ig.Dialog || {};
-	
+
 	$.ig.locale.pt.Dialog = {
 			closeButtonTitle: "Fechar",
 			minimizeButtonTitle: "Minimizar",
@@ -27,7 +26,7 @@
 			pinButtonTitle: "Fixar",
 			unpinButtonTitle: "Desafixar",
 			restoreButtonTitle: "Restaurar",
-			setOptionError: 'As alterações ao tempo de execução não são permitidas para a seguinte opção: '
+			setOptionError: "As alterações ao tempo de execução não são permitidas para a seguinte opção: "
 	};
 
 	$.ig.Dialog.locale = $.ig.Dialog.locale || $.ig.locale.pt.Dialog;

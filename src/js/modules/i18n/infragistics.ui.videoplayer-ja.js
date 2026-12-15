@@ -9,23 +9,22 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 	$.ig.VideoPlayer = $.ig.VideoPlayer || {};
 	$.ig.locale = $.ig.locale || {};
-	$.ig.locale.ja = $.ig.locale.ja || {};;
+	$.ig.locale.ja = $.ig.locale.ja || {}; ;
 
 	$.ig.locale.ja.VideoPlayer = {
 			    liveStream: "ライブ ビデオ",
 			    live: "ライブ",
 			    paused: "一時停止",
 			    playing: "再生している",
-			    play: '再生',
+			    play: "再生",
 			    volume: "音量",
 			    unsupportedVideoSource: "現在のビデオ ソースにはブラウザーでサポートされる書式が含まれていません。",
 			    missingVideoSource: "互換性のあるビデオ ソースがありません。",
@@ -46,17 +45,17 @@
 			    chromeDownload: "http://www.google.co.jp/chrome/intl/ja/landing_ff.html?hl=ja",
 			    firefoxDownload: "http://www.mozilla.com/",
 			    safariDownload: "http://www.apple.com/jp/safari/download/",
-			    buffering: '読み込んでいます',
-			    adMessage: '広告: ビデオは $duration$ 秒後に再開します。', // Use also $timeString$ for MM:SS format.
-			    adMessageLong: '広告: ビデオは $duration$ 後に再開します。',
-			    adMessageNoDuration: '広告: ビデオはコマーシャルの後に再開します。',
-			    adNewWindowTip: '広告: クリックすると、広告コンテンツを新しいウィンドウで開きます。',
-			    nonDivException: 'Infragistics HTML5 ビデオ プレーヤーは DIV タグのみにインスタンス化できます。',
-			    relatedVideos: '関連ビデオ',
-			    replayButton: '再生',
-			    replayTooltip: 'クリックすると、前回再生したビデオを再生します',
-				noCommercials: 'ブラウザー コントロールでコマーシャルはサポートされません。'
-	}
+			    buffering: "読み込んでいます",
+			    adMessage: "広告: ビデオは $duration$ 秒後に再開します。", // Use also $timeString$ for MM:SS format.
+			    adMessageLong: "広告: ビデオは $duration$ 後に再開します。",
+			    adMessageNoDuration: "広告: ビデオはコマーシャルの後に再開します。",
+			    adNewWindowTip: "広告: クリックすると、広告コンテンツを新しいウィンドウで開きます。",
+			    nonDivException: "Infragistics HTML5 ビデオ プレーヤーは DIV タグのみにインスタンス化できます。",
+			    relatedVideos: "関連ビデオ",
+			    replayButton: "再生",
+			    replayTooltip: "クリックすると、前回再生したビデオを再生します",
+				noCommercials: "ブラウザー コントロールでコマーシャルはサポートされません。"
+	};
 
 	$.ig.VideoPlayer.locale = $.ig.VideoPlayer.locale || $.ig.locale.ja.VideoPlayer;
 	return $.ig.locale.ja.VideoPlayer;

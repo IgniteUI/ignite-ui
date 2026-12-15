@@ -9,21 +9,20 @@
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
-		define( ["jquery"], factory );
+		define( [ "jquery" ], factory );
 	} else {
 		return factory(jQuery);
 	}
-}
-(function ($) {
+}(function ($) {
 	$.ig = $.ig || {};
 		$.ig.Scroll = $.ig.Scroll || {};
 		$.ig.locale = $.ig.locale || {};
 		$.ig.locale.tr = $.ig.locale.tr || {};
 
 	    $.ig.locale.tr.Scroll = {
-		        errorNoElementLink: 'Bağlanan öğe mevcut değil.',
-		        errorNoScrollbarLink: 'Bağlanan kaydırma çubuğu öğesi mevcut değil.'
-		}
+		        errorNoElementLink: "Bağlanan öğe mevcut değil.",
+		        errorNoScrollbarLink: "Bağlanan kaydırma çubuğu öğesi mevcut değil."
+		};
 
 		$.ig.Scroll.locale = $.ig.Scroll.locale || $.ig.locale.tr.Scroll;
 		return $.ig.locale.tr.Scroll;
