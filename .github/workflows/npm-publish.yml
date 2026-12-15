@@ -9,7 +9,7 @@
 # there is no token. Renaming the file breaks publishing until the package's trusted publisher on npmjs.org is changed.
 #
 # The tag of a release is its version, without a leading "v": 25.2.3, 25.2.0-beta.1. Run by hand to try a version:
-# everything runs, and npm publish gets --dry-run, so nothing is published.
+# the dry-run job takes the place of the publish job, so nothing is published.
 name: npm publish
 
 on:
@@ -104,32 +104,43 @@ jobs:
           if-no-files-found: error
 
   # Publishes the tarball the build job made. It runs no code of the repository.
+  #
+  # The environment is what keeps the publishing rights safe: npmjs.org trusts this file by its name, whatever the
+  # branch, so a changed copy of it on another branch could publish too. The environment `npm` lets only release tags
+  # in and waits for a reviewer, and the trusted publisher on npmjs.org names it, so npm refuses a run without it. Both
+  # are settings outside this file (docs/development.md). The next release waits until this one is approved or rejected.
   publish:
     name: Publish to npmjs.org
+    if: github.event_name == 'release'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: npm
     permissions:
       id-token: write # npm trusted publishing
-    env:
+    env: &tarball
       TARBALL: ${{ needs.build.outputs.tarball }}
       SHA256: ${{ needs.build.outputs.sha256 }}
     steps:
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - &setup-node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - &download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ignite-ui-npm
           path: ${{ runner.temp }}/npm
           digest-mismatch: error
-      - name: Check the tarball
+      - &check-tarball
+        name: Check the tarball
         run: echo "$SHA256  $RUNNER_TEMP/npm/$TARBALL" | sha256sum --check
       # Trusted publishing needs npm 11.5.1 or later. The runner's npm is used as it is: installing another
       # one here would run code that no lock file pins, in the job that can publish.
-      - name: Check that npm supports trusted publishing
+      - &check-npm
+        name: Check that npm supports trusted publishing
         run: |
           have=$(npm --version)
           oldest=$(printf '%s\n%s\n' "$have" 11.5.1 | sort -V | head -n 1)
@@ -137,23 +148,56 @@ jobs:
             echo "::error::npm $have cannot use trusted publishing; it needs 11.5.1 or later. Raise NODE_VERSION."
             exit 1
           fi
-      # next for a pre-release, latest for the newest release. A service release of an older line must not
-      # become latest, so it gets the tag of its line (release-25.2). Chosen here, not in the build job, so that it
-      # is right when this job alone is run again after another release was published.
-      - name: Choose the npm tag
+      # A tag must never move to an older version, whatever the order of the releases:
+      # - next for the newest pre-release, latest for the newest release;
+      # - the tag of its line (release-25.2) for the newest release of an older line;
+      # - a tag of its own (release-25.2.3) for any other version.
+      # Chosen here, not in the build job, so that it is right when this job alone is run again after another
+      # release was published.
+      - &npm-tag
+        name: Choose the npm tag
         id: npm-tag
         run: |
+          newest() { printf '%s\n' "$@" | sort -V | tail -n 1; }
           if [[ "$VERSION" == *-* ]]; then
-            tag=next
+            next=$(npm view ignite-ui dist-tags.next --registry https://registry.npmjs.org)
+            if [[ "$(newest "$next" "$VERSION")" == "$VERSION" ]]; then tag=next; else tag="release-$VERSION"; fi
           else
+            line=${VERSION%.*}
             latest=$(npm view ignite-ui dist-tags.latest --registry https://registry.npmjs.org)
-            newest=$(printf '%s\n%s\n' "$latest" "$VERSION" | sort -V | tail -n 1)
-            if [[ "$newest" == "$VERSION" ]]; then tag=latest; else tag="release-${VERSION%.*}"; fi
+            versions=$(npm view ignite-ui versions --json --registry https://registry.npmjs.org)
+            of_line=$(grep -oE "\"${line//./\\.}\.[0-9]+\"" <<< "$versions" | tr -d '"' || true)
+            if [[ "$(newest "$latest" "$VERSION")" == "$VERSION" ]]; then
+              tag=latest
+            elif [[ "$(newest $of_line "$VERSION")" == "$VERSION" ]]; then
+              tag="release-$line"
+            else
+              tag="release-$VERSION"
+            fi
           fi
           echo "npm-tag=$tag" >> "$GITHUB_OUTPUT"
           echo "- npm tag: \`$tag\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Publish
-        run: npm publish "$RUNNER_TEMP/npm/$TARBALL" --tag "$NPM_TAG" --access public $DRY_RUN
+        run: npm publish "$RUNNER_TEMP/npm/$TARBALL" --tag "$NPM_TAG" --access public
         env:
           NPM_TAG: ${{ steps.npm-tag.outputs.npm-tag }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && '--dry-run' || '' }}
+
+  # A run by hand: the steps of the publish job, without its rights and its environment.
+  dry-run:
+    name: Try publishing (dry run)
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    env: *tarball
+    steps:
+      - *setup-node
+      - *download
+      - *check-tarball
+      - *check-npm
+      - *npm-tag
+      - name: Publish (dry run)
+        run: npm publish "$RUNNER_TEMP/npm/$TARBALL" --tag "$NPM_TAG" --access public --dry-run
+        env:
+          NPM_TAG: ${{ steps.npm-tag.outputs.npm-tag }}

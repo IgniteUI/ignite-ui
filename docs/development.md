@@ -158,7 +158,18 @@ Publishing a GitHub release publishes the package:
 [`npm-publish.yml`](../.github/workflows/npm-publish.yml) builds it from the release's tag, with the tag as
 the version, and publishes it to npmjs.org. A pre-release gets the npm tag `next`, the newest release `latest`,
 and a service release of an older line the tag of its line (`release-25.2`), so that it does not become
-`latest`. Run the workflow by hand with a version to try it: it does everything but publish.
+`latest`. A version older than the one such a tag is on gets a tag of its own (`release-25.2.3`), so no tag moves
+back. Run the workflow by hand with a version to try it: it does everything but publish.
+
+Publishing needs two settings outside the repository's files:
+
+- **The GitHub environment `npm`** (*Settings > Environments*), with required reviewers and *Deployment branches
+  and tags* limited to tags that match `*.*.*`. Set it up before the first release: GitHub creates a missing
+  environment by itself, without any protection.
+- **The trusted publisher of `ignite-ui` on npmjs.org**: this repository, `npm-publish.yml` and the environment
+  `npm`. An entry without the environment must be removed, because it trusts the workflow file on every branch.
+  npm cannot change an entry, only add and remove it, and a new one expires unless a version is published with it
+  within two days.
 
 ## Lint
 
