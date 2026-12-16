@@ -18,6 +18,7 @@
 
     <div class="clearfix">
         <form method="post" enctype="multipart/form-data" action="@Url.Content("~/theme/upload")" class="upload-theme-form">
+            @Html.AntiForgeryToken()
             <input type="hidden" name="mode" value="finish" />
             <label class="upload-theme-button" id="uploadFinishButton">
                 <input type="file" name="file" accept=".less" data-autosubmit="true" class="upload-theme-input" />
@@ -29,6 +30,7 @@
         @if (Model.HasResult)
         {
             <form id="themeForm" method="post" action="@Url.Content("~/theme/download")" class="dropdown clearfix" style="margin-top:40px;">
+                @Html.AntiForgeryToken()
                 <input type="hidden" name="theme" value="@ProductThemes.CustomTheme" />
                 <input type="hidden" name="lessContent" value="@Model.LessContent" />
                 <input type="hidden" name="kind" value="" />
@@ -37,6 +39,7 @@
         }
 
         <form method="post" enctype="multipart/form-data" action="@Url.Content("~/theme/upload")" class="upload-theme-form">
+            @Html.AntiForgeryToken()
             <input type="hidden" name="mode" value="customize" />
             <label class="upload-theme-button" id="uploadCustomizeButton">
                 <input type="file" name="file" accept=".less" data-autosubmit="true" class="upload-theme-input" />

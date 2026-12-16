@@ -8,6 +8,7 @@
     <h1 class="pageTitle">@Strings.HeaderPreview</h1>
 
     <form id="themeForm" method="post" action="@Url.Content("~/theme/customize")">
+        @Html.AntiForgeryToken()
         <input type="hidden" name="theme" value="@Model.Theme" />
         <input type="hidden" name="lessContent" value="@Model.LessContent" />
         <input type="hidden" name="originalContent" value="@Model.OriginalContent" />
@@ -23,6 +24,7 @@
     </form>
 
     <form id="previewForm" method="post" action="@Url.Content("~/theme/widgets")" target="previewFrame">
+        @Html.AntiForgeryToken()
         <input type="hidden" name="theme" value="@Model.Theme" />
         <input type="hidden" name="lessContent" value="@Model.LessContent" />
     </form>

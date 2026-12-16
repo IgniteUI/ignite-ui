@@ -121,6 +121,72 @@ describe('igTree Knockout binding: child items', () => {
         expect(nodeTexts(view.tree1, '0_6')).toEqual(['Renamed', 'Two grandchild', 'Three grandchild']);
     });
 
+    // The list of children that a root node gets with its first child is in no other bound list, which would bind
+    // it. One root node has the array: the list of a second one would tell Knockout of the removed child. `names`
+    // reads the array as a page's computed does.
+    it.each([
+        ['an index', 'tree1', 'data', 'hierarchicalData', '0', '0_0', '0_0'],
+        ['a key', 'tree5', 'primaryData', 'hierarchicalData2', '1', '1_1', '1_11'],
+    ])('binds the children added with addNode to a root node that lost its last child, and tells Knockout when one is removed by the path of %s', (_, name, roots, children, parent, last, added) => {
+        const { ko } = window;
+        const model = itemsViewModel();
+        model[roots]().pop();
+        model[children]().splice(1);
+        const { [name]: $tree } = bindOldView(model, [name]);
+        const t = treeParts($tree);
+        const names = ko.computed(() => namesOf(model[children]));
+
+        $tree.igTree('removeAt', last);
+        $tree.igTree('addNode', new Item(11, 'One new'), t.node(parent));
+        $tree.igTree('addNode', new Item(12, 'Two new'), t.node(parent));
+        expect(nodeTexts($tree, parent)).toEqual(['One new', 'Two new']);
+        expect(boundIndexes($tree, model[children](), parent)).toEqual([0, 1]);
+
+        $tree.igTree('removeAt', added);
+        expect(nodeTexts($tree, parent)).toEqual(['Two new']);
+        expect(names()).toEqual(['Two new']);
+
+        model[children]()[0].name('Renamed');
+        model[children].push(new Item(13, 'Three new'));
+        expect(nodeTexts($tree, parent)).toEqual(['Renamed', 'Three new']);
+        names.dispose();
+    });
+
+    it.each([
+        ['a root node without children', (item) => [item], () => {}],
+        ['the first root node of an empty tree', () => [], ($tree, item) => $tree.igTree('addNode', item)],
+    ])('binds the first children added with addNode to %s', (_, roots, add) => {
+        const { ko } = window;
+        const children = ko.observableArray([]);
+        const item = new Item(1, 'Root', children);
+        const { tree, list } = bindView({ children, data: ko.observableArray(roots(item)) }, `<div data-ref="tree" data-bind="igTree: { dataSource: data,
+            bindings: { textKey: 'name', childDataProperty: 'children' } }"></div><ul data-ref="list" data-bind="foreach: children"><li data-bind="text: name"></li></ul>`);
+        const t = treeParts(tree);
+        add(tree, item);
+
+        tree.igTree('addNode', new Item(1, 'One child'), t.node('0'));
+        tree.igTree('addNode', new Item(2, 'Two child'), t.node('0'));
+        tree.igTree('removeAt', '0_0');
+
+        expect(boundIndexes(tree, children(), '0')).toEqual([0]);
+        expect(nodeTexts(tree, '0')).toEqual(['Two child']);
+        expect(list.children().text()).toBe('Two child');
+    });
+
+    // The tree gives such an item a plain array, which Knockout cannot follow.
+    it.each([['a root node', '1'], ['a child node', '0_0']])('adds children with addNode to %s whose item has null for children', (_, path) => {
+        const model = itemsViewModel();
+        const { tree1 } = bindOldView(model, ['tree1']);
+        const t = treeParts(tree1);
+
+        tree1.igTree('addNode', new Item(1, 'One new'), t.node(path));
+        tree1.igTree('addNode', new Item(2, 'Two new'), t.node(path));
+        tree1.igTree('addNode', new Item(7, 'Seven description'));
+
+        expect(nodeTexts(tree1, path)).toEqual(['One new', 'Two new']);
+        expect(nodeTexts(tree1)).toEqual(namesOf(model.data));
+    });
+
     it('follows only the new array of children once an item got another one and a node is added with addNode', () => {
         const { ko } = window;
         const model = itemsViewModel();
