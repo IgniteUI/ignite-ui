@@ -86,6 +86,11 @@
 			children.each(function () {
 				ko.cleanNode(this);
 			});
+
+			// #2541: and those of the list, which the tree removes when the array has no children left.
+			if (!list.parentNode) {
+				ko.cleanNode(list);
+			}
 		}
 	}
 
@@ -98,6 +103,11 @@
 			return;
 		}
 		items = item[ bindings.childDataProperty ];
+
+		// The tree makes a plain array for a node that had none when its first child is added; nothing to bind to.
+		if (!ko.isObservable(items)) {
+			return;
+		}
 		if (!isBoundTo(list, items)) {
 			setBoundTo(list, items);
 			ko.applyBindingsToNode(list, {
@@ -133,11 +143,24 @@
 				addHandler,
 				deleteHandler,
 				alive = ko.observable(true),
-				destroy;
+				destroy, removeAt;
 			addHandler = function (event, ui) {
-				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length <= 1) {
+				var depth = ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length,
+					parent;
+				if (depth <= 1) {
 					ds.valueHasMutated();
 					bindNodes($(element).find(".ui-igtree-noderoot"), ds(), options.bindings);
+					return;
+				}
+
+				// #2541: the tree adds the list of children of a node with its first child. The list that the node is
+				// in binds the new one, but a root node is in no such list.
+				parent = ui.element.closest(".ui-igtree-noderoot");
+				if (depth === 2 && !ko.utils.domData.get(parent.children("ul")[ 0 ], BOUND_KEY)) {
+					ignoreDependencies(function () {
+						var index = $(element).find(".ui-igtree-noderoot").index(parent);
+						bindNodes(parent, [ ds()[ index ] ], options.bindings);
+					});
 				}
 			};
 			deleteHandler = function () {
@@ -162,6 +185,23 @@
 				nodes.each(function () {
 					ko.cleanNode(this);
 				});
+				return result;
+			};
+
+			// #2541: when the tree removes a node (also by its value, and one that is dragged away), release the
+			// bindings of the node, and with the last child those of the list, which the tree removes too.
+			removeAt = $(element).data("igTree").removeAt;
+			$(element).data("igTree").removeAt = function (path) {
+				var node = this.nodeByPath(path), parent = this.parentNode(node),
+					list = parent && parent.children("ul")[ 0 ],
+					result = removeAt.apply(this, arguments);
+
+				node.each(function () {
+					ko.cleanNode(this);
+				});
+				if (list && !list.parentNode) {
+					ko.cleanNode(list);
+				}
 				return result;
 			};
 
