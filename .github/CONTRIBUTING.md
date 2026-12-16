@@ -23,7 +23,7 @@ Add the label of the control or area too (`grid`, `combo`, `themes`, …).
 
 The `status:` labels say where an issue or a pull request stands. Set them as you go, and remove the one before.
 
-### Development, on issues
+### Development, on issues and pull requests
 
 | Label | When |
 |---|---|
@@ -31,7 +31,7 @@ The `status:` labels say where an issue or a pull request stands. Set them as yo
 | `status: in-development` | You start to work on the issue. Assign it to yourself if nobody has it. |
 | `status: resolved` | You have fixed it and there is an open pull request for every branch it applies to. |
 
-A review can also end without a fix. The issue then gets one of these and no other status:
+A review can also end without a fix. Then one of these is the only status:
 
 | Label | When |
 |---|---|
@@ -50,7 +50,7 @@ A review can also end without a fix. The issue then gets one of these and no oth
 | `status: verified` | You have tested it, the issue is fixed, and the automated tests it needs are in. |
 | `status: not-fixed` | You have tested it and can still reproduce the issue. Assign the developer again. |
 
-### Localization, on both
+### Localization, on issues and pull requests
 
 | Label | When |
 |---|---|
