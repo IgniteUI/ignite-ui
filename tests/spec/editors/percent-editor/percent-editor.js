@@ -47,8 +47,7 @@ export async function loadEditorsWithRegionals() {
 // Dragging text onto the field. The same as in the igMaskEditor specs (pull request #2377, not on
 // this branch), apart from `caretPoint`, which also measures text aligned to the right, as the
 // numeric editors align it. A drop goes through the same code as a paste, with the text in the drag's
-// own data, so the specs use it for text that comes from outside: the clipboard is shared with the
-// spec files that run at the same time, and a copy in one spoils a paste in another.
+// own data, so the specs use it for text that comes from outside.
 
 /**
  * A piece of the page the user can drag `text` from: a draggable element in the fixture that puts

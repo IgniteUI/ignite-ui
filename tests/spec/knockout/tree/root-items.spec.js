@@ -3,6 +3,7 @@
 // addNode or removeAt is added to or removed from the view model, and so from the other trees. The
 // reference lists show what the view model holds.
 import { afterEach, describe, expect, it } from 'vitest';
+import { treeParts } from '../../tree/tree.js';
 import { ADDED_LINK, IMAGE, Item, itemsViewModel, namesOf } from './data.js';
 import {
     DATA_TREES, bindOldView, boundIndexes, cleanViews, dataTreesAt, enterItem, enteredFields, listItems, listNames, loadKnockoutTree, nodeShows,
@@ -121,5 +122,68 @@ describe('igTree Knockout binding: root items', () => {
         for (const name of ['tree3', 'tree4']) {
             expect(nodeTexts(view[name]), name).toEqual(['b', 'c', 'd']);
         }
+    });
+
+    it('shows what changed in plain objects and arrays without Knockout being told when a root node is added with addNode', () => {
+        const { ko } = window;
+        const grandchild = { name: 'c', id: 3 };
+        const child = { name: 'b', id: 2, children: ko.observableArray([grandchild, { name: 'd', id: 4 }, { name: 'e', id: 5 }]) };
+        const root = { name: 'a', id: 1, children: ko.observableArray([child]) };
+        const { tree1 } = bindOldView({ data: ko.observableArray([root]) }, ['tree1']);
+
+        root.name = 'A';
+        grandchild.name = 'C';
+        child.children().splice(1, 1);
+        tree1.igTree('addNode', { name: 'f', id: 6 });
+
+        expect(nodeTexts(tree1)).toEqual(['A', 'f']);
+        expect(nodeTexts(tree1, '0')).toEqual(['b']);
+        expect(nodeTexts(tree1, '0_0')).toEqual(['C', 'e']);
+
+        grandchild.name = 'C again';
+        tree1.igTree('addNode', { name: 'g', id: 7 });
+        expect(nodeTexts(tree1, '0_0')).toEqual(['C again', 'e']);
+    });
+
+    it('follows only the new item once an item took the place of another and a root node is added with addNode', () => {
+        const model = itemsViewModel();
+        const { tree1 } = bindOldView(model, ['tree1']);
+        const old = model.data()[1];
+
+        model.data.splice(1, 1, new Item(22, 'Replacement'));
+        tree1.igTree('addNode', new Item(7, 'Seven description'));
+        expect(nodeTexts(tree1)[1]).toBe('Replacement');
+
+        old.name('Old item');
+        expect(nodeTexts(tree1)[1]).toBe('Replacement');
+        model.data()[1].name('New item');
+        expect(nodeTexts(tree1)[1]).toBe('New item');
+    });
+
+    it.each([
+        ['root', () => undefined],
+        ['child', ($tree) => treeParts($tree).node('0')],
+    ])('does not subscribe a computed that adds a %s node with addNode to the items the tree shows', (_, parentIn) => {
+        const { ko } = window;
+        const model = itemsViewModel();
+        const { tree1 } = bindOldView(model, ['tree1']);
+        const add = ko.observable(false);
+        let runs = 0;
+        const computed = ko.computed(() => {
+            if (add()) {
+                runs++;
+                tree1.igTree('addNode', new Item(7, 'Added'), parentIn(tree1));
+            }
+        });
+        add(true);
+        expect(runs).toBe(1);
+
+        model.data()[2].name('Renamed description');
+        model.hierarchicalData()[2].name('Renamed child');
+
+        expect(runs).toBe(1);
+        expect(nodeTexts(tree1)[2]).toBe('Renamed description');
+        expect(nodeTexts(tree1, '0')[2]).toBe('Renamed child');
+        computed.dispose();
     });
 });

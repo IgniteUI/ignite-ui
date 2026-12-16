@@ -1,7 +1,7 @@
 // igCombo: text pasted into its field with Ctrl+V, and a disabled combo, which neither takes the paste
 // nor loses its text.
 import { describe, expect, it } from 'vitest';
-import { click, clickExactly, loadIgnite, press } from '#harness';
+import { click, clickExactly, copyText, loadIgnite, paste, press } from '#harness';
 import { comboParts, createCombo, dropDownSettled, inputProcessed } from './combo.js';
 import { codes } from './data.js';
 import { outsideButton, pasteText } from './api.js';
@@ -60,10 +60,11 @@ describe('igCombo paste', () => {
         await click(outside);
         expect($combo.igCombo('text')).toBe('test val');
 
+        await copyText('pasted');
         // A disabled input is not clickable to Playwright; click its holder, which it fills.
         await clickExactly(p.fieldHolder());
         await press('v');
-        await press('{Control>}v{/Control}');
+        await paste();
 
         expect(document.activeElement).not.toBe(p.input()[0]);
         expect($combo.igCombo('text')).toBe('test val');

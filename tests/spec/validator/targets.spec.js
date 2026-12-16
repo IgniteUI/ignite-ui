@@ -3,7 +3,7 @@
 // types (threshold), and after a cut, a paste, a drop and a dragend.
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { click, press, recordEvents, trigger, type } from '#harness';
+import { click, cut, paste, press, recordEvents, trigger, type } from '#harness';
 import { clickOutside, focusAndBlur, html, validate, loadValidator } from './validator.js';
 
 const $ = await loadValidator();
@@ -167,9 +167,9 @@ describe('igValidator text fields', () => {
         $input.igValidator('option', 'onchange', true);
         const events = recordEvents($input, ['igvalidatorvalidating']);
 
-        await press('{Control>}x{/Control}');
+        await cut();
         await expect.poll(() => values(events)).toEqual(['', '']);
-        await press('{Control>}v{/Control}');
+        await paste();
 
         await expect.poll(() => values(events)).toEqual(['', '', '3333333333', '3333333333']);
     });
