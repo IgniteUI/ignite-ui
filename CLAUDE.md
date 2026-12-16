@@ -51,8 +51,8 @@ is left. Concretely:
   `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes.
   `dev-samples-ci.yml` builds and tests `samples/host` on Ubuntu when `samples`, `packages/mvc`, `src` or the bundle
   lists of the build change. `label-pull-requests.yml` labels a pull request when it is opened, by the files it
-  changes: `.github/labeler.yml` has the paths of each label. It runs on `pull_request_target`, which can write, also
-  for forks, so never let it check out or run anything of the pull request. CodeQL scans JavaScript and
+  changes: `.github/labeler.yml` has the paths of each label. It skips pull
+  requests from forks, whose token cannot set labels; run it by hand for those. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor

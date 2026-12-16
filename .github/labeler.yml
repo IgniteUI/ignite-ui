@@ -450,11 +450,15 @@ aspnet-core:
   - changed-files:
       - any-glob-to-any-file:
           - packages/mvc/Infragistics.Web.AspNetCore/**
+          - packages/mvc/ignite-ui-mvc-dv/Infragistics.Web.Mvc.Dnx/**
+          - packages/mvc/ignite-ui-mvc-lob/FileUpload.Dnx/**
 
 aspnet-mvc:
   - changed-files:
       - any-glob-to-any-file:
           - packages/mvc/Infragistics.Web.Mvc*/**
+          - packages/mvc/ignite-ui-mvc-dv/Infragistics.Web.Mvc/**
+          - packages/mvc/ignite-ui-mvc-lob/FileUpload/**
 
 # Themes and styles
 
@@ -532,6 +536,7 @@ release:
       - any-glob-to-any-file:
           - docs/release-process.md
           - .github/signing/**
+          - .github/scripts/**
 
 npm:
   - changed-files:
@@ -543,6 +548,8 @@ nuget:
   - changed-files:
       - any-glob-to-any-file:
           - build/nuget.mjs
+          - IgniteUI*.nuspec
+          - IgniteUI.targets
           - packages/mvc/build/**
 
 cdn:
@@ -566,6 +573,7 @@ tests:
   - changed-files:
       - any-glob-to-any-file:
           - tests/harness/**
+          - vitest.config.mjs
 
 code-style:
   - changed-files:
