@@ -241,10 +241,11 @@ package in `node_modules`, so a change to a control shows when the page is refre
 
 ## Releases
 
-Publishing a GitHub release publishes the open-source package to npmjs.org (see
-[Building the open-source package](#building-the-open-source-package)).
-[`release-process.md`](release-process.md) describes how a release of the whole product is versioned, built
-and signed. That part is not in effect at present: it is being set up (#2315).
+Publishing a GitHub release publishes packages for real: the open-source package to npmjs.org (see
+[Building the open-source package](#building-the-open-source-package)), and the licensed and trial npm and NuGet
+packages, which a private repository builds from the release's tag.
+[`release-process.md`](release-process.md) describes how a release is versioned, built, signed and published, and
+how to try one.
 
 ## Branches
 
