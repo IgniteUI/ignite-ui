@@ -1,0 +1,16 @@
+name: Question
+description: How to do something with the controls, or whether something works as it should.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you want to do, what you tried and what happened, with the code.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Ignite UI version, jQuery and jQuery UI, browser, .NET version, as far as they matter.

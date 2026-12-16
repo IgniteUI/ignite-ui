@@ -182,6 +182,5 @@ At present `npm ci` needs access to Infragistics' private package feed, for the 
 * [Ignite UI for jQuery questions on StackOverflow](http://stackoverflow.com/questions/tagged/ignite-ui)
 
 ## Contributing
-You can find all guidelines on how to contribute on the wiki page.  
 * [How to contribute](https://github.com/IgniteUI/ignite-ui/blob/master/.github/CONTRIBUTING.md)  
 * [API documentation guidelines](https://github.com/IgniteUI/ignite-ui/wiki/API-Documentation-Guidelines)

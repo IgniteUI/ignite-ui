@@ -8,7 +8,7 @@
 
 ## Not verified
 
-<!-- What you could not check and why, e.g. a build that is not wired to the monorepo yet or no access to the private feed. Write "Nothing" if everything was checked. -->
+<!-- What you could not check and why, e.g. a browser or platform you do not have, or no access to the private feed. Write "Nothing" if everything was checked. -->
 
 ## Checklist
 

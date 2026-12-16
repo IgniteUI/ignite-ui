@@ -7,15 +7,15 @@ listed together. Customers read the same entries in the documentation's
 [General Changelog](https://www.igniteui.com/help/general-changelog).
 
 <!--
-Every bug fix and new feature in the controls (packages/igniteui/Source, or a bump of the pinned
-open-source commit or the xplatform package) or in the MVC and ASP.NET Core wrappers (packages/mvc)
-adds an entry under "Unreleased" in the same pull request.
+Every bug fix and new feature in the controls (src, or a bump of the xplatform package) or in the MVC and
+ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the same pull request.
 
 - Sections, in this order: Added, Changed, Breaking Changes, Deprecated, Removed, Fixed, Security.
 - Start the entry with the control or package (igGridPaging, ASP.NET Core, ...) and write it for
   customers: what they see, not how the code changed.
-- End it with the issue: a link for a public IgniteUI/ignite-ui issue, "(#123)" for an issue in this
-  repository. Issues of this repository are dropped when the entry is copied to the documentation.
+- End it with a link to the issue: ([#123](https://github.com/IgniteUI/ignite-ui/issues/123)). Entries from
+  before December 2026 can name an issue of the private repository the code came from, such as
+  IgniteUI/igniteui-jquery#123. Those are dropped when the entry is copied to the documentation.
 - At release, "Unreleased" becomes "<version> - <yyyy-mm-dd>". A fix that also ships in a service
   release of another line is listed under that release's version too.
 -->
@@ -29,21 +29,23 @@ adds an entry under "Unreleased" in the same pull request.
   `jQuery.type`, `jQuery.support.cors` and the array methods of jQuery objects, and they handle boolean attributes
   as jQuery 4 reads and sets them. Pages on earlier versions of jQuery work as before.
   ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))
-  (#73) (#90) (#94) (#97) (#103) (#133)
+  (IgniteUI/igniteui-jquery#73) (IgniteUI/igniteui-jquery#90) (IgniteUI/igniteui-jquery#94)
+  (IgniteUI/igniteui-jquery#97) (IgniteUI/igniteui-jquery#103) (IgniteUI/igniteui-jquery#133)
 
 ### Changed
 
 - ASP.NET MVC, ASP.NET Core: the wrapper assemblies (`Infragistics.Web.Mvc`, `Infragistics.Web.AspNetCore` and their
-  Japanese resource assemblies) are Authenticode-signed by Infragistics, like the NuGet packages. (#31)
+  Japanese resource assemblies) are Authenticode-signed by Infragistics, like the NuGet packages.
+  (IgniteUI/igniteui-jquery#31)
 - ASP.NET Core: `Infragistics.Web.AspNetCore` is strong-named, with the same key as the MVC wrappers (public key
-  token `7dd5c3163f2cd0cb`). (#31)
+  token `7dd5c3163f2cd0cb`). (IgniteUI/igniteui-jquery#31)
 
 ### Breaking Changes
 
 - ASP.NET Core: the package no longer contains a build for .NET Framework 4.6 (`lib/net46`), which ran
   on ASP.NET Core 1.0. Microsoft supports neither any more. Applications on .NET 5 or later are not
   affected; applications that run ASP.NET Core on .NET Framework can keep using an earlier version of
-  the package. (#17)
+  the package. (IgniteUI/igniteui-jquery#17)
 - igPopover: without a `contentTemplate`, the popover shows the title of its element as text, as the browser shows a
   title, both on a single target and with `selectors`. A title with markup, such as `Line 1<br/><b>Line 2</b>`, used to
   show formatted and now shows its tags; `<` and `&` in a title were read as markup and entities. To show the markup of
@@ -53,7 +55,7 @@ adds an entry under "Unreleased" in the same pull request.
 ### Removed
 
 - Ignite UI Scaffolder: the Visual Studio extension (NuGet `Infragistics.jQuery.Extension.Scaffolder`) is no
-  longer built or shipped. It installs only into Visual Studio 2013 to 2017. (#161)
+  longer built or shipped. It installs only into Visual Studio 2013 to 2017. (IgniteUI/igniteui-jquery#161)
 
 ### Fixed
 
@@ -194,129 +196,134 @@ adds an entry under "Unreleased" in the same pull request.
 - igDataSource: when an XML schema cannot read its data, the error says so again ("There was an error parsing
   the XML data and applying the defined data schema: ", in Japanese with the Japanese resources) before the
   cause. Since 17.2 the error had only the cause. ([#2354](https://github.com/IgniteUI/ignite-ui/issues/2354))
-- igGridPaging: `destroy` removes the page size drop-down shown above the grid. (#70)
+- igGridPaging: `destroy` removes the page size drop-down shown above the grid. (IgniteUI/igniteui-jquery#70)
 - igGridFiltering: with the Japanese resources, the aria-label of each filter editor names its column
-  instead of reading `${columName}`. (#131)
+  instead of reading `${columName}`. (IgniteUI/igniteui-jquery#131)
 - igGridFiltering: a grid with `showHeader: false` and filtering in simple mode renders again. Since 18.2 it
   threw `Cannot read properties of undefined (reading 'getEditor')`; filtering it through the `filter` method
-  works as well. (#250)
+  works as well. (IgniteUI/igniteui-jquery#250)
 - igGridHiding, igGridRowSelectors: with the Japanese resources, the column chooser labels the button that
   hides a column 非表示 and the one that shows it 表示; the two were swapped. With the Bulgarian resources,
-  the deselect-all overlay shows the number of deselected records instead of the text `${checked}`. (#237)
+  the deselect-all overlay shows the number of deselected records instead of the text `${checked}`.
+  (IgniteUI/igniteui-jquery#237)
 - igGridPaging, igTreeGridPaging: `destroy` shows every record again instead of keeping the current
   page until the grid is bound again, also when the grid was given a data source instance. As
   documented, it now rebinds the grid: `dataBinding` and `dataBound` fire, and remote data is
-  requested once more without paging parameters. (#71)
+  requested once more without paging parameters. (IgniteUI/igniteui-jquery#71)
 - igHierarchicalGrid: with continuous virtualization, expand animations turned off and more than one
   child layout, the vertical scrollbar takes the full height of the expanded rows. It grew by less, so
-  with enough rows expanded the records after them could not be scrolled to. (#134)
+  with enough rows expanded the records after them could not be scrolled to. (IgniteUI/igniteui-jquery#134)
 - igGridPaging: changing `type`, `showPageSizeDropDown`, `pageSizeDropDownLocation`,
   `showPagerRecordsLabel` or `visiblePageCount` after initialization still throws, but no longer
   changes the option's value. A refused change of `type` to `"remote"` no longer stops local paging at
-  the next data bind. (#72)
+  the next data bind. (IgniteUI/igniteui-jquery#72)
 - igGridHiding: `hideMultiColumns` and `showMultiColumns` hide or show every listed column when the
   list contains the key of a multi-column header followed by other keys. The keys after the header were
   ignored, and when the header came later in the list than it has columns, the call never returned and
-  the page stopped responding. (#127)
+  the page stopped responding. (IgniteUI/igniteui-jquery#127)
 - igGridExcelExporter: the Excel table of an exported igTreeGrid covers every record also when the last
   top-level records have no child records. It ended at the last child row, leaving those records out of
-  the table's filtering, sorting and styling. (#236)
+  the table's filtering, sorting and styling. (IgniteUI/igniteui-jquery#236)
 - igGridGroupBy: with local grouping, `dataBind` on a grid grouped by an unbound column ungroups it as
   before and now shows the column's values; every cell of the column was empty until the next
-  `dataBind`. With several unbound columns grouped, all of them are ungrouped. (#149)
+  `dataBind`. With several unbound columns grouped, all of them are ungrouped. (IgniteUI/igniteui-jquery#149)
 - igGrid: changing the `regional` option of a grid grouped with igGridGroupBy and `groupSummaries` formats
   each record's values in its own row. From the first group summary row on, the formatted columns showed
-  other records' values, and the group summary rows lost their summaries. (#229)
+  other records' values, and the group summary rows lost their summaries. (IgniteUI/igniteui-jquery#229)
 - igGridGroupBy: a grid set to group an unbound column from the start (`columnSettings` with
   `isGroupBy: true`) is created instead of throwing `Cannot read properties of undefined (reading
   'show')`. With local grouping it starts ungrouped, as `dataBind` leaves such a grid, because the
-  values of unbound columns are computed after the data is grouped. (#145)
+  values of unbound columns are computed after the data is grouped. (IgniteUI/igniteui-jquery#145)
 - igGridSelection: in cell mode, Left on the first cell of a row and Right on the last cell move the
   active cell to the previous or next row also when the cell was made active without a click, for
   example with `selectCell`. The first such key press threw `Cannot read properties of undefined` and
-  the active cell did not move. (#180)
+  the active cell did not move. (IgniteUI/igniteui-jquery#180)
 - igGrid Knockout extension: the bridge the `igGrid` binding adds to the grid's table is destroyed with the grid
   and leaves none of its event handlers behind. `igGrid("destroy")` left it on the table with all its
-  handlers, and its own `destroy` left one of them, which kept it in memory. (#245)
+  handlers, and its own `destroy` left one of them, which kept it in memory. (IgniteUI/igniteui-jquery#245)
 - igGridColumnMoving: loaded through an AMD loader, the module also loads `infragistics.templating.advanced`,
   which its moving dialog needs. Without it the dialog showed its template's markup and its Move up and Move
-  down buttons threw. Pages that load the combined files or the scripts with script tags are not affected. (#238)
+  down buttons threw. Pages that load the combined files or the scripts with script tags are not affected.
+  (IgniteUI/igniteui-jquery#238)
 - igGridExcelExporter: every export starts from the default `gridFeatureOptions`. An export turned on the
   options of its grid's features (for example `hiding: "applied"`) for every later export on the page, so
-  the same grid could export differently depending on which grids were exported before it. (#235)
+  the same grid could export differently depending on which grids were exported before it.
+  (IgniteUI/igniteui-jquery#235)
 - igGridExcelExporter: dates an igHierarchicalGrid holds as `"/Date(…)/"` strings, as the ASP.NET MVC wrapper
-  sends them, are exported as dates again instead of the text `NaN`. (#231)
+  sends them, are exported as dates again instead of the text `NaN`. (IgniteUI/igniteui-jquery#231)
 - igGridUpdating: with `templatingEngine: "jsRender"` and jQuery 1.9, the row edit dialog opens when the
   template that `rowEditDialogOptions.editorsTemplateSelector` or `dialogTemplateSelector` points to
   starts with white space, as the examples in the API documentation do. Opening the dialog threw
-  `Syntax error, unrecognized expression`, so rows could not be edited. (#177)
+  `Syntax error, unrecognized expression`, so rows could not be edited. (IgniteUI/igniteui-jquery#177)
 - igGridUpdating: `destroy` removes the feature's handlers that start editing from the grid's container,
   and leaves the click handlers others bound there. Destroying the feature while the grid stayed kept it
   in memory, F2 or Enter in a cell then threw `Cannot read properties of undefined (reading
-  'errorShowing')`, and every click handler on the container, also the application's, was removed. (#218)
+  'errorShowing')`, and every click handler on the container, also the application's, was removed.
+  (IgniteUI/igniteui-jquery#218)
 - igGridSorting: in multiple sorting mode, Apply in the sorting dialog keeps a local filter when it
   removes the last sort. It showed every record again, also those the filter hides, while the filter
-  stayed applied. (#189)
+  stayed applied. (IgniteUI/igniteui-jquery#189)
 - igGridTooltips: `destroy` removes the feature's mouse handlers from the grid's rows and stops its
   pending show and hide timers. Destroying the feature while the grid stayed kept it in memory, its
   tooltip events kept firing when cells were hovered, and with `style: "popover"` moving to another
-  cell threw `cannot call methods on igPopover prior to initialization`. (#210)
+  cell threw `cannot call methods on igPopover prior to initialization`. (IgniteUI/igniteui-jquery#210)
 - ASP.NET Core: a tree grid bound to a controller action with `[TreeGridDataSourceAction]` gets its
   data. The action failed with an `InvalidCastException` on every request, and remote filtering and
-  paging of all levels failed with an `ArgumentNullException` as well. (#58)
+  paging of all levels failed with an `ArgumentNullException` as well. (IgniteUI/igniteui-jquery#58)
 - ASP.NET Core: the CategoryChart helper renders the chart's container. It wrote the text
-  `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` in its place, so no chart appeared. (#59)
+  `Microsoft.AspNetCore.Mvc.Rendering.TagBuilder` in its place, so no chart appeared. (IgniteUI/igniteui-jquery#59)
 - ASP.NET Core: `TreeModel.GetData(path, binding)` answers igTree's load on demand requests with the child
-  nodes' fields. It answered with an empty object per child, so expanding a node showed blank nodes. (#60)
+  nodes' fields. It answered with an empty object per child, so expanding a node showed blank nodes.
+  (IgniteUI/igniteui-jquery#60)
 - ASP.NET Core: igUpload shows the errors and messages of the upload middleware, for example a file
   refused by an `UploadStarting` handler. The middleware answered in UTF-16, which igUpload cannot read,
-  so a refused upload looked uploaded. It answers in UTF-8 now, as `text/xml`. (#61)
+  so a refused upload looked uploaded. It answers in UTF-8 now, as `text/xml`. (IgniteUI/igniteui-jquery#61)
 - ASP.NET Core: the upload middleware works with the default settings of Kestrel and IIS, which refuse
   synchronous I/O. The file size request and uploads over the size limit failed with "Synchronous
-  operations are disallowed" unless `AllowSynchronousIO` was set. (#62)
+  operations are disallowed" unless `AllowSynchronousIO` was set. (IgniteUI/igniteui-jquery#62)
 - ASP.NET Core: `UseUploadHandlerMiddleware()` answers only igUpload's status requests, the requests for
   `IGUploadStatusHandler.ashx` (igUpload's default progress URL, relative to the page) in any folder, and
   other requests reach the rest of the application. It answered every request with `key` and `command`
   parameters, whatever its path, with the upload status, and then ran the rest of the pipeline on the
   started response, which logged an `InvalidOperationException`. For a progress URL with another file
-  name, pass its path: `app.UseUploadHandlerMiddleware("/your/path")`. (#63)
+  name, pass its path: `app.UseUploadHandlerMiddleware("/your/path")`. (IgniteUI/igniteui-jquery#63)
 - ASP.NET Core: the upload middleware resolves a relative upload folder (`UploadAppSettings.FileUploadPath`,
   by default `~/Uploads`) against the application's content root and creates it when it is missing. It
   used the current directory of the process, so uploads went to an unexpected folder or failed when the
   application was started from another folder, for example as a service. Absolute folders are used as
-  they are. (#64)
+  they are. (IgniteUI/igniteui-jquery#64)
 - ASP.NET Core: `GridModel.GetData()` and `GetData(path, layout)` no longer ignore the grid's remote
   paging, sorting and filtering without a word when the model was created without the request
   (`new GridModel()`, as in ASP.NET MVC) and answered with the first page, unsorted and unfiltered.
   They now throw an `InvalidOperationException` that says how to pass the request: create the model
   with `new GridModel(HttpContext)`, or call the new `GetData(HttpContext)` or
-  `GetData(HttpContext, path, layout)`. Models without remote features are not affected. (#65)
+  `GetData(HttpContext, path, layout)`. Models without remote features are not affected. (IgniteUI/igniteui-jquery#65)
 - ASP.NET Core: a grid that requests its data with POST (`requestType: "POST"`) gets the page, sort
   order and filter it asks for. Through `[GridDataSourceAction]` such requests failed with an
   `ArgumentNullException`; `GridModel.GetData()` ignored their parameters, or applied them after the
   records were written. The new `GridModel.GetDataAsync` and `DataBindAsync` methods read the request
-  without blocking a thread. (#66)
+  without blocking a thread. (IgniteUI/igniteui-jquery#66)
 - ASP.NET Core: `LargeJsonResult` writes the value it is created with: `new LargeJsonResult(value)`
   wrote an empty body, because its `Value` property hid `JsonResult.Value`. `Value` is now
   `JsonResult.Value`. `LargeJsonResult` and `ComboJsonResult` also finish only when the whole body is
-  written, so large answers are no longer cut off. (#67)
+  written, so large answers are no longer cut off. (IgniteUI/igniteui-jquery#67)
 - ASP.NET Core: the TileManager helper sets igTileManager's `splitterOptions` (enabled, collapsible,
   collapsed and the splitter's events) with `SplitterOptions(...)`, as the ASP.NET MVC helper does.
-  Views ported from ASP.NET MVC that used it did not compile. (#68)
+  Views ported from ASP.NET MVC that used it did not compile. (IgniteUI/igniteui-jquery#68)
 - ASP.NET Core: the package's assemblies are built without the `DEBUG` symbol, so the wrapper's
   debug-only checks (`Debug.Assert`) are no longer compiled into them, and IntelliSense shows the
   descriptions of `GridUpdating.SaveChangesSuccessHandler`, `SaveChangesErrorHandler`, `WrapAround` and
   `RowEditDialogOptions`, `ComboModel.Disabled`, `GroupByColumnSettingWrapper.CompareFunc` and
-  `SchedulerViewModeSettingsWrapper.View`, whose comments were malformed. (#74)
+  `SchedulerViewModeSettingsWrapper.View`, whose comments were malformed. (IgniteUI/igniteui-jquery#74)
 - igScheduler: `destroy` removes the scheduler and its dialogs also after an occurrence of a recurring
   appointment was opened. It threw `Cannot read properties of undefined (reading 'igButton')` and stopped
-  halfway, leaving the widget, its dialogs and their event handlers in the page. (#294)
+  halfway, leaving the widget, its dialogs and their event handlers in the page. (IgniteUI/igniteui-jquery#294)
 - igScheduler: with jQuery UI 1.14 the appointment dialog gets its class `ui-igscheduler-appointment-dialog`
   again, so the theme's styles for it apply. jQuery UI 1.14 ignores the `dialogClass` option the dialog was
-  given it with. (#293)
+  given it with. (IgniteUI/igniteui-jquery#293)
 - igQRCodeBarcode: a page that loads a character encoding file, such as `infragistics.encoding_shift_jis.js`,
   after `infragistics.dv.js` no longer fails to draw the QR code: `infragistics.dv.js` now includes
-  `infragistics.encoding.core.js`, which the encoding files build on. (#327)
+  `infragistics.encoding.core.js`, which the encoding files build on. (IgniteUI/igniteui-jquery#327)
 - Combined files: `infragistics.core.js`, `infragistics.lob.js` and `infragistics.dv.js` load through an AMD
   loader or a bundler with jQuery UI 1.14, which jQuery 4 needs. They required `jquery-ui/ui/core`, which jQuery
   UI 1.14 removed, so the build failed with `Can't resolve 'jquery-ui/ui/core'`. Pages that load the files with
@@ -434,12 +441,12 @@ adds an entry under "Unreleased" in the same pull request.
 
 - ASP.NET Core: on .NET 5 the package depends on Newtonsoft.Json 13.0.3 instead of 12.0.2, which has a
   known high severity vulnerability
-  ([GHSA-5crp-9r3c-p9vr](https://github.com/advisories/GHSA-5crp-9r3c-p9vr)). (#74)
+  ([GHSA-5crp-9r3c-p9vr](https://github.com/advisories/GHSA-5crp-9r3c-p9vr)). (IgniteUI/igniteui-jquery#74)
 - ASP.NET Core: the package no longer depends on the `IgniteUI` package of the client files (`IgniteUI.JP`
   for `Infragistics.Web.AspNetCore.JP`), which brought old jQuery packages with known moderate severity
   vulnerabilities (jQuery 3.0.0, jQuery UI 1.12.0) into every project that referenced the wrapper.
   ASP.NET Core projects could not use that package's files; get the client files from npm
-  (`@infragistics/ignite-ui-full`) or the Infragistics CDN. (#69)
+  (`@infragistics/ignite-ui-full`) or the Infragistics CDN. (IgniteUI/igniteui-jquery#69)
 - ASP.NET Core: on .NET 10 the package depends on Microsoft.AspNetCore.Mvc.NewtonsoftJson 10.0.16 instead of 10.0.0,
   which has a known high severity vulnerability
   ([GHSA-ffhp-5cmr-mj35](https://github.com/advisories/GHSA-ffhp-5cmr-mj35)). ([#2560](https://github.com/IgniteUI/ignite-ui/pull/2560))
