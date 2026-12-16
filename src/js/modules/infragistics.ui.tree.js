@@ -2676,7 +2676,8 @@ xpath: bindings.childDataXPath
 					}
 				}
 				li = "<li class='" + this._buildNodeCssString(data[ i ], depth, binding) +
-					"' data-path='" + childPath + "' data-value=\"" + value + "\" data-role='node'>";
+					"' data-path='" + $.ig.encode(childPath) + "' data-value=\"" + $.ig.encode(value) +
+					"\" data-role='node'>";
 
 				children = data[ i ][ binding.childDataProperty ];
 				if (typeof children === "function") {
