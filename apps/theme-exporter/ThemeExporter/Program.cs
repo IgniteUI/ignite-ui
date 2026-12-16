@@ -9,6 +9,7 @@ using Infragistics.IgniteUI.IgChrome;
 using Infragistics.ThemeExporter.Application;
 using Infragistics.ThemeExporter.Application.Themes;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Configuration;
@@ -48,6 +49,17 @@ builder.Services.AddMemoryCache(options => options.SizeLimit = 64L * 1024 * 1024
 builder.Services.AddSingleton<ProductThemes>();
 builder.Services.AddSingleton<ThemeCompiler>();
 builder.Services.AddSingleton<ThemePackager>();
+
+// The keys that protect the antiforgery tokens of the forms. Instances behind one load balancer must share them:
+// ThemeExporter:DataProtectionKeysPath on a shared volume. Without it each instance has its own, and a form posted to
+// another instance than the one that served it is refused.
+string keysPath = configuration[ThemeExporterOptions.SectionName + ":" + nameof(ThemeExporterOptions.DataProtectionKeysPath)];
+if (!string.IsNullOrWhiteSpace(keysPath))
+{
+    builder.Services.AddDataProtection()
+        .SetApplicationName("igniteui-theme-exporter")
+        .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+}
 
 builder.Services.AddControllersWithViews();
 // Japanese text as it is, not as character references, as in the samples browser.

@@ -16,8 +16,9 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
 {
     /// <summary>
     /// The running app: the pages, the starter downloads, a customized theme's preview and downloads, the upload, both
-    /// languages, the security headers, and that no request reads a file outside the product. Nothing is kept between
-    /// requests: each test posts what the page would.
+    /// languages, the security headers, the antiforgery check, and that no request reads a file outside the product.
+    /// Nothing is kept between requests: each test posts what the page would, with the antiforgery token of a page's form
+    /// (the client keeps its cookie).
     /// </summary>
     [TestClass]
     public class SiteTests
@@ -37,9 +38,25 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
             _factory.Dispose();
         }
 
-        private static FormUrlEncodedContent Form(params (string Name, string Value)[] fields)
+        private const string TokenField = "__RequestVerificationToken";
+
+        /// <summary>The antiforgery token of a page's forms.</summary>
+        private static string Token(string page)
         {
-            return new FormUrlEncodedContent(fields.Select(f => new KeyValuePair<string, string>(f.Name, f.Value)));
+            Match match = Regex.Match(page, "<input name=\"" + TokenField + "\" type=\"hidden\" value=\"([^\"]+)\"");
+            Assert.IsTrue(match.Success, "the page's forms carry the antiforgery token");
+            return match.Groups[1].Value;
+        }
+
+        /// <summary>Opens the upload page, as a visitor does before posting, and returns its token; the client keeps its cookie.</summary>
+        private static async Task<string> TokenAsync(HttpClient client)
+        {
+            return Token(await client.GetStringAsync(Base + "theme/upload"));
+        }
+
+        private static FormUrlEncodedContent Form(string token, params (string Name, string Value)[] fields)
+        {
+            return new FormUrlEncodedContent(fields.Select(f => new KeyValuePair<string, string>(f.Name, f.Value)).Prepend(new KeyValuePair<string, string>(TokenField, token)));
         }
 
         private static string Hidden(string page, string name)
@@ -61,9 +78,10 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
                 .ToDictionary(e => e.FullName, e => new StreamReader(e.Open()).ReadToEnd());
         }
 
-        private static MultipartFormDataContent Upload(string mode, string fileName, string content)
+        private static MultipartFormDataContent Upload(string token, string mode, string fileName, string content)
         {
             var form = new MultipartFormDataContent();
+            form.Add(new StringContent(token), TokenField);
             form.Add(new StringContent(mode), "mode");
             var file = new ByteArrayContent(Encoding.UTF8.GetBytes(content));
             file.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
@@ -144,27 +162,28 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
         public async Task ACustomizedColorReachesThePreviewAndTheDownloads()
         {
             using HttpClient client = _factory.Client();
+            string token = await TokenAsync(client);
             const string variables = "//== Colors\r\n//## Mine\r\n@brand-primary: #ff00aa;\r\n";
 
-            string preview = await (await client.PostAsync(Base + "theme/preview", Form(("theme", "default"), ("lessContent", variables), ("originalContent", "")))).Content.ReadAsStringAsync();
+            string preview = await (await client.PostAsync(Base + "theme/preview", Form(token, ("theme", "default"), ("lessContent", variables), ("originalContent", "")))).Content.ReadAsStringAsync();
             StringAssert.Contains(preview, "id=\"previewForm\"");
             StringAssert.Contains(Hidden(preview, "lessContent"), "@brand-primary: #ff00aa;");
 
-            string frame = await (await client.PostAsync(Base + "theme/widgets", Form(("theme", "default"), ("lessContent", variables)))).Content.ReadAsStringAsync();
+            string frame = await (await client.PostAsync(Base + "theme/widgets", Form(token, ("theme", "default"), ("lessContent", variables)))).Content.ReadAsStringAsync();
             Match data = Regex.Match(frame, "<link href=\"data:text/css;base64,([^\"]+)\" rel=\"stylesheet\" />");
             Assert.IsTrue(data.Success, "the compiled theme, as a data URL");
             string css = Encoding.UTF8.GetString(Convert.FromBase64String(WebUtility.HtmlDecode(data.Groups[1].Value)));
             StringAssert.Contains(css, "#ff00aa");
             StringAssert.Contains(css, "url('/bootstrap-theme-generator/igniteui/css/themes/bootstrap3/default/images/");
 
-            HttpResponseMessage download = await client.PostAsync(Base + "theme/download", Form(("theme", "default"), ("lessContent", variables), ("kind", "theme")));
+            HttpResponseMessage download = await client.PostAsync(Base + "theme/download", Form(token, ("theme", "default"), ("lessContent", variables), ("kind", "theme")));
             Assert.AreEqual("infragistics.theme.default.zip", download.Content.Headers.ContentDisposition.FileName);
             Dictionary<string, string> entries = TextEntries(await download.Content.ReadAsByteArrayAsync());
             StringAssert.Contains(entries["variables.less"], "@brand-primary: #ff00aa;");
             StringAssert.Contains(entries["variables.less"], "@brand-success:", "the theme's other variables are there too");
             StringAssert.Contains(entries["infragistics.theme.css"], "#ff00aa");
 
-            string again = await (await client.PostAsync(Base + "theme/customize", Form(("theme", "default"), ("lessContent", Hidden(preview, "lessContent")), ("originalContent", "")))).Content.ReadAsStringAsync();
+            string again = await (await client.PostAsync(Base + "theme/customize", Form(token, ("theme", "default"), ("lessContent", Hidden(preview, "lessContent")), ("originalContent", "")))).Content.ReadAsStringAsync();
             Assert.AreEqual("#ff00aa", InputValue(again, "@brand-primary"), "back to customizing keeps the value");
         }
 
@@ -172,15 +191,16 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
         public async Task VariablesThatAreMoreThanDataAreRefused()
         {
             using HttpClient client = _factory.Client();
+            string token = await TokenAsync(client);
             string page = await (await client.PostAsync(Base + "theme/preview",
-                Form(("theme", "default"), ("lessContent", "@brand-primary: red} @import \"../../appsettings.json\"; .x{;\r\n"), ("originalContent", "")))).Content.ReadAsStringAsync();
+                Form(token, ("theme", "default"), ("lessContent", "@brand-primary: red} @import \"../../appsettings.json\"; .x{;\r\n"), ("originalContent", "")))).Content.ReadAsStringAsync();
             StringAssert.Contains(page, "id=\"errorMessage\">These variables can&#x27;t be used: @brand-primary");
 
-            HttpResponseMessage download = await client.PostAsync(Base + "theme/download", Form(("theme", "default"), ("lessContent", "@body-bg: data-uri('../../../appsettings.json');"), ("kind", "css")));
+            HttpResponseMessage download = await client.PostAsync(Base + "theme/download", Form(token, ("theme", "default"), ("lessContent", "@body-bg: data-uri('../../../appsettings.json');"), ("kind", "css")));
             Assert.AreEqual("text/html", download.Content.Headers.ContentType.MediaType);
             StringAssert.Contains(await download.Content.ReadAsStringAsync(), "These variables can&#x27;t be used: @body-bg");
 
-            string frame = await (await client.PostAsync(Base + "theme/widgets", Form(("theme", "default"), ("lessContent", "@brand-primary: lighten(@nothing, 5%);")))).Content.ReadAsStringAsync();
+            string frame = await (await client.PostAsync(Base + "theme/widgets", Form(token, ("theme", "default"), ("lessContent", "@brand-primary: lighten(@nothing, 5%);")))).Content.ReadAsStringAsync();
             StringAssert.Contains(frame, "id=\"errorMessage\">The theme could not be compiled with these variables:");
         }
 
@@ -188,7 +208,8 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
         public async Task AnUploadedFileCanBeDownloadedRightAway()
         {
             using HttpClient client = _factory.Client();
-            HttpResponseMessage response = await client.PostAsync(Base + "theme/upload", Upload("finish", "my-theme.less", "// Mine\n@brand-primary: #00aa55;\n"));
+            string token = await TokenAsync(client);
+            HttpResponseMessage response = await client.PostAsync(Base + "theme/upload", Upload(token, "finish", "my-theme.less", "// Mine\n@brand-primary: #00aa55;\n"));
             string page = await response.Content.ReadAsStringAsync();
 
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -196,7 +217,7 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
             StringAssert.Contains(Hidden(page, "lessContent"), "@brand-primary: #00aa55;");
             StringAssert.Contains(page, "data-download-kind=\"css\"");
 
-            HttpResponseMessage css = await client.PostAsync(Base + "theme/download", Form(("theme", "custom"), ("lessContent", Hidden(page, "lessContent")), ("kind", "css")));
+            HttpResponseMessage css = await client.PostAsync(Base + "theme/download", Form(token, ("theme", "custom"), ("lessContent", Hidden(page, "lessContent")), ("kind", "css")));
             Assert.AreEqual("infragistics.theme.custom.css", css.Content.Headers.ContentDisposition.FileName);
             StringAssert.Contains(await css.Content.ReadAsStringAsync(), "#00aa55");
         }
@@ -206,7 +227,8 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
         public async Task AnUploadedFileCanBeCustomizedAndReset()
         {
             using HttpClient client = _factory.Client();
-            string page = await (await client.PostAsync(Base + "theme/upload", Upload("customize", "variables.less", "@brand-primary: #00aa55;\n@body-bg: #fdfdfd;\n"))).Content.ReadAsStringAsync();
+            string token = await TokenAsync(client);
+            string page = await (await client.PostAsync(Base + "theme/upload", Upload(token, "customize", "variables.less", "@brand-primary: #00aa55;\n@body-bg: #fdfdfd;\n"))).Content.ReadAsStringAsync();
 
             Assert.AreEqual("#00aa55", InputValue(page, "@brand-primary"));
             Assert.AreEqual("#5cb85c", InputValue(page, "@brand-success"), "the default theme's other variables");
@@ -215,7 +237,7 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
             StringAssert.Contains(original, "@body-bg: #fdfdfd;");
 
             // Reset to defaults: the page posts the original variables back.
-            string reset = await (await client.PostAsync(Base + "theme/customize", Form(("theme", "custom"), ("lessContent", original), ("originalContent", original)))).Content.ReadAsStringAsync();
+            string reset = await (await client.PostAsync(Base + "theme/customize", Form(token, ("theme", "custom"), ("lessContent", original), ("originalContent", original)))).Content.ReadAsStringAsync();
             Assert.AreEqual("#00aa55", InputValue(reset, "@brand-primary"));
             Assert.IsFalse(reset.Contains("id=\"errorMessage\"", StringComparison.Ordinal));
         }
@@ -224,16 +246,17 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
         public async Task OnlyLessFilesOfAReasonableSizeAreTaken()
         {
             using HttpClient client = _factory.Client();
-            string page = await (await client.PostAsync(Base + "theme/upload", Upload("finish", "variables.css", "@brand-primary: #00aa55;"))).Content.ReadAsStringAsync();
+            string token = await TokenAsync(client);
+            string page = await (await client.PostAsync(Base + "theme/upload", Upload(token, "finish", "variables.css", "@brand-primary: #00aa55;"))).Content.ReadAsStringAsync();
             StringAssert.Contains(page, "You must upload a LESS which has the .less file extension.");
 
-            page = await (await client.PostAsync(Base + "theme/upload", Upload("finish", "big.less", "@brand-primary: #00aa55;\n" + new string(' ', 300 * 1024)))).Content.ReadAsStringAsync();
+            page = await (await client.PostAsync(Base + "theme/upload", Upload(token, "finish", "big.less", "@brand-primary: #00aa55;\n" + new string(' ', 300 * 1024)))).Content.ReadAsStringAsync();
             StringAssert.Contains(page, "The file is too large");
 
-            page = await (await client.PostAsync(Base + "theme/upload", Upload("finish", "empty.less", "// nothing here\n"))).Content.ReadAsStringAsync();
+            page = await (await client.PostAsync(Base + "theme/upload", Upload(token, "finish", "empty.less", "// nothing here\n"))).Content.ReadAsStringAsync();
             StringAssert.Contains(page, "There was an error while processing the file.");
 
-            page = await (await client.PostAsync(Base + "theme/upload", new MultipartFormDataContent { { new StringContent("finish"), "mode" } })).Content.ReadAsStringAsync();
+            page = await (await client.PostAsync(Base + "theme/upload", new MultipartFormDataContent { { new StringContent(token), TokenField }, { new StringContent("finish"), "mode" } })).Content.ReadAsStringAsync();
             StringAssert.Contains(page, "Choose a .less file to upload.");
         }
 
@@ -263,7 +286,40 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
             Assert.AreEqual("SAMEORIGIN", response.Headers.GetValues("X-Frame-Options").Single());
             Assert.AreEqual("frame-ancestors 'self'", response.Headers.GetValues("Content-Security-Policy").Single());
             Assert.AreEqual("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
-            Assert.IsFalse(response.Headers.Contains("Set-Cookie"), "no cookies: nothing is kept between requests");
+            Assert.IsFalse(response.Headers.Contains("Set-Cookie"), "the start page has no form, so it sets no antiforgery cookie");
+        }
+
+        [TestMethod]
+        public async Task APostWithoutTheAntiforgeryTokenIsRefused()
+        {
+            using HttpClient client = _factory.Client();
+            var fields = new Dictionary<string, string> { ["theme"] = "default", ["lessContent"] = "", ["originalContent"] = "", ["kind"] = "css" };
+            foreach (string action in new[] { "theme/widgets", "theme/customize", "theme/preview", "theme/download" })
+                Assert.AreEqual(HttpStatusCode.BadRequest, (await client.PostAsync(Base + action, new FormUrlEncodedContent(fields))).StatusCode, action);
+            Assert.AreEqual(HttpStatusCode.BadRequest,
+                (await client.PostAsync(Base + "theme/upload", new MultipartFormDataContent { { new StringContent("finish"), "mode" } })).StatusCode, "theme/upload");
+
+            // The token of a page another visitor opened: this client has not its cookie.
+            string othersToken;
+            using (HttpClient other = _factory.Client())
+                othersToken = await TokenAsync(other);
+            HttpResponseMessage response = await client.PostAsync(Base + "theme/download", new FormUrlEncodedContent(fields.Append(new KeyValuePair<string, string>(TokenField, othersToken))));
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode, "a token without its cookie");
+        }
+
+        [TestMethod]
+        public async Task ThePagesWithFormsSetOnlyTheAntiforgeryCookie()
+        {
+            foreach (string page in new[] { "theme/upload", "theme/customize?theme=default" })
+            {
+                using HttpClient client = _factory.Client();
+                HttpResponseMessage response = await client.GetAsync(Base + page);
+                string cookie = response.Headers.GetValues("Set-Cookie").Single();
+                StringAssert.StartsWith(cookie, ".AspNetCore.Antiforgery.", page);
+                StringAssert.Contains(cookie.ToLowerInvariant(), "httponly", page);
+                StringAssert.Contains(cookie.ToLowerInvariant(), "samesite=strict", page);
+                Token(await response.Content.ReadAsStringAsync());
+            }
         }
     }
 }
