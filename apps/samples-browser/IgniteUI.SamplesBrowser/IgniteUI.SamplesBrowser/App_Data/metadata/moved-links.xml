@@ -144,4 +144,17 @@
 	<Link OldUrl="grid/export-client-events" NewUrl="help/iggridexcelexporter-configuring" IsHelpLink="true"></Link>
 	<Link OldUrl="grid/export-grid-loading-indicator" NewUrl="help/iggridexcelexporter-configuring" IsHelpLink="true"></Link>
 	<Link OldUrl="pivot-grid/remote-adomd-provider" NewUrl="pivot-grid/remote-xmla-provider" IsHelpLink="false"></Link>
+	<!-- The AngularJS samples, removed with the deprecated igniteui-angularjs directives. -->
+	<Link OldUrl="data-chart/using-angular" NewUrl="data-chart/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="dialog-window/angular" NewUrl="dialog-window/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="editors/angular" NewUrl="editors/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="file-upload/angular" NewUrl="file-upload/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="hierarchical-grid/angular" NewUrl="hierarchical-grid/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="layout-manager/angular" NewUrl="layout-manager/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="map/angular" NewUrl="map/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="pivot-grid/angular-with-flat-data-source" NewUrl="pivot-grid/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="pivot-grid/angular-with-xmla-data-source" NewUrl="pivot-grid/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="tree-grid/angular" NewUrl="tree-grid/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="tree/angular" NewUrl="tree/overview" IsHelpLink="false"></Link>
+	<Link OldUrl="video-player/angular" NewUrl="video-player/overview" IsHelpLink="false"></Link>
 </MovedLinks>

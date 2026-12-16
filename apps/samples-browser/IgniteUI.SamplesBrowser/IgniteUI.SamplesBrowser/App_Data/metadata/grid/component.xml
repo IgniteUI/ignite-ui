@@ -667,7 +667,6 @@
       <Sample>append-rows-on-demand</Sample>
       <Sample>bind-web-api</Sample>
       <Sample>typescript</Sample>
-      <Sample>angular</Sample>
 			<Sample>binding-real-time-data</Sample>
     </SampleGroup>
     <SampleGroup ID="2">

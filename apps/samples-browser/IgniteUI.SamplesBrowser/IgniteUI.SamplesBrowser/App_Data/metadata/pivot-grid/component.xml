@@ -150,7 +150,5 @@
     <Sample>using-the-asp-net-mvc-helper-with-flat-data-source</Sample>
     <Sample>using-the-asp-net-mvc-helper-with-xmla-data-source</Sample>
     <Sample>typescript</Sample>
-    <Sample>angular-with-flat-data-source</Sample>
-    <Sample>angular-with-xmla-data-source</Sample>
   </TOC>
 </Component>
