@@ -51,9 +51,10 @@ is left. Concretely:
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
-  updates: the npm dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet
+  and patch updates: the npm dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet
   dependencies of the ASP.NET Core wrapper, the wrappers' tests, the apps and `samples/host`, and the workflows'
-  actions. It skips releases that only raise the patch version; security updates still come at once. A new .NET
+  actions. A version has to be out for a month first, and for three months when it only raises the patch version
+  (patch releases of the actions are skipped); security updates still come at once. A new .NET
   project is added to the list of its area in that file. Its pull requests get no
   Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.

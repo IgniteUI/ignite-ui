@@ -4,11 +4,15 @@
 # tooling. Version updates are therefore few on purpose:
 #
 # - Four times a year, on the first day of February, May, August and November.
-# - One pull request per area below, with all its minor updates. A major update gets its own pull
-#   request, because it usually needs changes. Where the major version is tied to something else (the
-#   target framework, a jQuery line) it is not offered at all.
-# - No pull request for a release that only raises the patch version. It comes with the next minor one.
-# - Only versions that have been out for a week, and a major one for a month.
+# - One pull request per area below, with all its minor and patch updates. A major update gets its own
+#   pull request, because it usually needs changes; packages that only work at the same major version
+#   (Vitest, ESLint) share one. Where the major version is tied to something else (the target framework,
+#   a jQuery line) it is not offered at all.
+# - Only versions that have been out for a month, or for three months when the update is a patch or a
+#   major one. Patches are delayed, not ignored: some packages release little else, such as the .NET 10
+#   ones, and would never be updated.
+# - The workflows' actions are the exception. Dependabot has one cooldown for all their updates, so
+#   their patch releases are ignored.
 #
 # Security fixes do not wait for any of that. Dependabot security updates open a pull request when an
 # advisory is published, for a patch release too, one pull request per area. The update-types rules
@@ -45,9 +49,10 @@ updates:
       interval: cron
       cronjob: "0 6 1 2,5,8,11 *"
     cooldown:
-      default-days: 7
-      semver-major-days: 30
-    open-pull-requests-limit: 3
+      default-days: 30
+      semver-patch-days: 90
+      semver-major-days: 90
+    open-pull-requests-limit: 5
     commit-message:
       prefix: chore
       include: scope
@@ -57,14 +62,26 @@ updates:
         update-types:
           - minor
           - patch
+      vitest-major:
+        applies-to: version-updates
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+        update-types:
+          - major
+      eslint-major:
+        applies-to: version-updates
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "@stylistic/*"
+        update-types:
+          - major
       npm-security:
         applies-to: security-updates
         patterns:
           - "*"
     ignore:
-      - dependency-name: "*"
-        update-types:
-          - "version-update:semver-patch"
       - dependency-name: "@infragistics/*"
       # The tests run on fixed jQuery and jQuery UI lines, most of them installed under an alias
       # (tests/harness/server/jquery.mjs). Each stays on its line, also when a security advisory asks for
@@ -97,7 +114,8 @@ updates:
       interval: cron
       cronjob: "0 6 1 2,5,8,11 *"
     cooldown:
-      default-days: 7
+      default-days: 30
+      semver-patch-days: 90
     commit-message:
       prefix: chore
       include: scope
@@ -116,7 +134,6 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
-          - "version-update:semver-patch"
       # What the ASP.NET Core wrapper references is the lowest version its customers need for each
       # target framework. Only a security fix raises it.
       - dependency-name: "Microsoft.AspNetCore.Mvc.NewtonsoftJson"
@@ -148,7 +165,8 @@ updates:
       interval: cron
       cronjob: "0 6 1 2,5,8,11 *"
     cooldown:
-      default-days: 7
+      default-days: 30
+      semver-patch-days: 90
     commit-message:
       prefix: chore
       include: scope
@@ -167,7 +185,6 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
-          - "version-update:semver-patch"
       - dependency-name: "Infragistics.*"
       - dependency-name: "sign"
 
@@ -177,7 +194,7 @@ updates:
       interval: cron
       cronjob: "0 6 1 2,5,8,11 *"
     cooldown:
-      default-days: 7
+      default-days: 30
     commit-message:
       prefix: chore
       include: scope
