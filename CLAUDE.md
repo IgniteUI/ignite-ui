@@ -36,11 +36,14 @@ is left. Concretely:
   rename its jobs without changing the branch protection. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. Publishing a GitHub release
-  publishes the open-source package for real (`npm-publish.yml`), so never publish one as a test. No workflow
-  here builds a release of the whole product: the one `docs/release-process.md` describes ended its runs with
-  the built product as workflow artifacts, which anyone can download from a public repository, so it was removed (#2315). `trigger-licensed-release.yml` only
-  tells the private `IgniteUI/igniteui-actions` repository that a release was published. The release is to be
-  built there from the tag, but no workflow there does that yet (#2315). Do not add a workflow that uploads the product build as an artifact. `samples-browser-ci.yml`
+  publishes packages for real, pre-releases included, so never publish one as a test. `npm-publish.yml` publishes the
+  open-source package. `trigger-licensed-release.yml` sends the tag to the private `IgniteUI/igniteui-actions`
+  repository, whose `ignite-ui-licensed-release.yml` builds the whole product from that tag, signs it and publishes
+  the licensed and trial npm and NuGet packages (`docs/release-process.md`). That workflow runs this repository's
+  build and pack scripts, `.github/scripts`, `.github/signing` and `.config/dotnet-tools.json` at the tag, and no
+  workflow here covers all of them: when you change or move one, try a dry run there. The product is not built for a
+  release here because anyone can download the artifacts of a public repository: do not add a workflow that uploads
+  the product build as an artifact. `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
@@ -51,9 +54,10 @@ is left. Concretely:
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
-  updates: the npm dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet
+  and patch updates: the npm dependencies of the root `package.json` and of the build scripts in `packages/mvc`, the NuGet
   dependencies of the ASP.NET Core wrapper, the wrappers' tests, the apps and `samples/host`, and the workflows'
-  actions. It skips releases that only raise the patch version; security updates still come at once. A new .NET
+  actions. A version has to be out for a month first, and for three months when it only raises the patch version
+  (patch releases of the actions are skipped); security updates still come at once. A new .NET
   project is added to the list of its area in that file. Its pull requests get no
   Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.

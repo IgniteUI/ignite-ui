@@ -1,10 +1,11 @@
 // igNumericEditor: numbers pasted into it with Ctrl+V. It parses the pasted text with what is in the
 // field, puts the caret after it, keeps the number within maxValue and shows it in its scientific
-// format. The tests of this file share the browser's clipboard, so they stay in one file, which runs
-// them one after another.
+// format. Every spec file that is running shares the browser's clipboard: `copyText` takes it for
+// this file until the paste, so nothing comes between a copy and its paste.
 import { describe, expect, it } from 'vitest';
-import { createEditor, loadEditors } from '../editors.js';
-import { copyText, MESSAGES, paste } from './numeric-editor.js';
+import { copyText } from '#harness';
+import { createEditor, loadEditors, paste } from '../editors.js';
+import { MESSAGES } from './numeric-editor.js';
 
 await loadEditors();
 

@@ -1,9 +1,9 @@
-// igTextEditor: text pasted into it with Ctrl+V. The tests of this file share the browser's
-// clipboard, so they stay in one file, which runs them one after another.
+// igTextEditor: text pasted into it with Ctrl+V. Every spec file that is running shares the browser's
+// clipboard: `copyText` takes it for this file until the paste, so nothing comes between a copy and
+// its paste.
 import { describe, expect, it } from 'vitest';
-import { press } from '#harness';
-import { createEditor, loadEditors } from '../editors.js';
-import { copyText, paste } from './text-editor.js';
+import { copyText, press } from '#harness';
+import { createEditor, loadEditors, paste } from '../editors.js';
 
 await loadEditors();
 

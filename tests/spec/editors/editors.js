@@ -15,7 +15,7 @@
 // formatting, the mask with prompts, …); otherwise it shows the display text. `text()` reads whichever
 // the field shows now, `displayValue()` is the display text and `value()` the value.
 import { expect } from 'vitest';
-import { click, delay, fixture, hover, loadIgnite, press, track, uniqueId } from '#harness';
+import { click, delay, fixture, hover, loadIgnite, paste as pasteCopied, press, track, uniqueId } from '#harness';
 
 /**
  * Loads the editors (all of them are in one module) with what they use: igValidator, igNotifier and
@@ -77,6 +77,17 @@ export function clickOutside() {
  */
 export function typeText(text) {
     return press(text.replace(/[{[]/g, (ch) => ch + ch));
+}
+
+/**
+ * Pastes the text of the `copyText` before it (`#harness`) into what has focus with Ctrl+V (Cmd+V on
+ * macOS), and resolves once the editor has handled it: an editor reads the field 10 ms after the paste
+ * event, on a timer.
+ */
+export async function paste() {
+    await pasteCopied();
+    // The editor's own timer for the paste started before this one, so it has run when this ends.
+    await delay(10);
 }
 
 /**
