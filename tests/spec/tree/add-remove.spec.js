@@ -215,4 +215,47 @@ describe('igTree adding and removing nodes', () => {
         expect(rootData($tree).map((item) => item.Text)).toEqual(['Root Node 0', 'Root Node 1']);
         expect($tree.igTree('nodeDataFor', '0').Nodes.map((item) => item.Text)).toEqual(['Node 1.1', 'Node 1.2', 'Node 1.4', 'Node 1.5', 'Node 1.6']);
     });
+
+    // With a primaryKey, a node's path is made of the keys, apostrophes and backslashes included.
+    it('finds, expands and removes a node by a path whose primary keys have an apostrophe or a backslash', () => {
+        const $tree = createTree({
+            dataSource: [{ Name: 'O\'Brien', Children: [{ Name: 'C:\\temp' }, { Name: 'Plain' }] }, { Name: 'Smith' }],
+            bindings: {
+                textKey: 'Name', primaryKey: 'Name', childDataProperty: 'Children',
+                bindings: { textKey: 'Name', primaryKey: 'Name' },
+            },
+        });
+        const t = treeParts($tree);
+        const parentPath = 'O\'Brien';
+        const childPath = 'O\'Brien_C:\\temp';
+        expect(t.paths()).toEqual([parentPath, childPath, 'O\'Brien_Plain', 'Smith']);
+
+        expect($tree.igTree('nodeByPath', parentPath)[0]).toBe(t.byText('O\'Brien')[0]);
+        expect($tree.igTree('nodeByPath', childPath)[0]).toBe(t.byText('O\'Brien', 'C:\\temp')[0]);
+        expect($tree.igTree('childrenByPath', parentPath).map((child) => child.data.Name)).toEqual(['C:\\temp', 'Plain']);
+        expect(t.byText('O\'Brien', 'C:\\temp').is(':visible')).toBe(false);
+        $tree.igTree('expandToNode', childPath);
+        expect(t.byText('O\'Brien', 'C:\\temp').is(':visible')).toBe(true);
+
+        $tree.igTree('removeAt', childPath);
+
+        expect(t.paths()).toEqual([parentPath, 'O\'Brien_Plain', 'Smith']);
+        expect(rootData($tree)[0].Children.map((item) => item.Name)).toEqual(['Plain']);
+    });
+
+    // A node's value is in its data-value attribute as text: null and undefined as "null" and "undefined",
+    // which the lookups by value tell from an empty value.
+    it('tells nodes whose value is null or undefined from a node with an empty value', () => {
+        const $tree = createTree({
+            dataSource: [{ Text: 'null', Value: null }, { Text: 'undefined', Value: undefined }, { Text: 'empty', Value: '' }, { Text: 'x', Value: 'x' }],
+            bindings: { textKey: 'Text', valueKey: 'Value' },
+        });
+        const t = treeParts($tree);
+
+        expect(t.texts($tree.igTree('nodesByValue', null))).toEqual(['null']);
+        expect(t.texts($tree.igTree('nodesByValue', ''))).toEqual(['empty']);
+        $tree.igTree('removeNodesByValue', '');
+
+        expect(t.texts()).toEqual(['null', 'undefined', 'x']);
+    });
 });

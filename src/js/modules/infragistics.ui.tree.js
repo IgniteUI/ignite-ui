@@ -2676,8 +2676,8 @@ xpath: bindings.childDataXPath
 					}
 				}
 				li = "<li class='" + this._buildNodeCssString(data[ i ], depth, binding) +
-					"' data-path='" + $.ig.encode(childPath) + "' data-value=\"" + $.ig.encode(value) +
-					"\" data-role='node'>";
+					"' data-path='" + $.ig.encode(String(childPath)) +
+					"' data-value=\"" + $.ig.encode(String(value)) + "\" data-role='node'>";
 
 				children = data[ i ][ binding.childDataProperty ];
 				if (typeof children === "function") {
@@ -4077,7 +4077,8 @@ dataSourceType: "remoteUrl",
 				paramType="string" optional="false" Specifies the path to the required node.
 				returnType="object" Returns the jQuery selected node element with the specified path. The length property would be 0 if node isn't found.
 			*/
-			return this.element.find("li[data-path='" + nodePath + "']");
+			/* a path holds the primary keys of the node and its parents: escape quotes and backslashes for the selector */
+			return this.element.find("li[data-path='" + String(nodePath).replace(/[\\']/g, "\\$&") + "']");
 		},
 		nodesByValue: function (value) {
 			/* Retrieves the jQuery element of the node with the specified value.
