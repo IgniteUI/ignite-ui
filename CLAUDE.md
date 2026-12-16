@@ -50,7 +50,9 @@ is left. Concretely:
   synthetic product on fake feeds and need no secrets. `theme-exporter-ci.yml` does the same for
   `apps/theme-exporter`, with the product from the private npm feed: its tests compile the real themes.
   `dev-samples-ci.yml` builds and tests `samples/host` on Ubuntu when `samples`, `packages/mvc`, `src` or the bundle
-  lists of the build change. CodeQL scans JavaScript and
+  lists of the build change. `label-pull-requests.yml` labels a pull request when it is opened, by the files it
+  changes: `.github/labeler.yml` has the paths of each label. It runs on `pull_request_target`, which can write, also
+  for forks, so never let it check out or run anything of the pull request. CodeQL scans JavaScript and
   C# on every pull request through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
