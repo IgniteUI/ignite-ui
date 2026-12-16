@@ -440,7 +440,6 @@ adds an entry under "Unreleased" in the same pull request.
   vulnerabilities (jQuery 3.0.0, jQuery UI 1.12.0) into every project that referenced the wrapper.
   ASP.NET Core projects could not use that package's files; get the client files from npm
   (`@infragistics/ignite-ui-full`) or the Infragistics CDN. (#69)
-
 - ASP.NET Core: on .NET 10 the package depends on Microsoft.AspNetCore.Mvc.NewtonsoftJson 10.0.16 instead of 10.0.0,
   which has a known high severity vulnerability
   ([GHSA-ffhp-5cmr-mj35](https://github.com/advisories/GHSA-ffhp-5cmr-mj35)). ([#2560](https://github.com/IgniteUI/ignite-ui/pull/2560))
