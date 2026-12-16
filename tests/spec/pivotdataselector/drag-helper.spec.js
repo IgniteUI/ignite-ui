@@ -46,6 +46,8 @@ function helperOf($item, target = $item[0]) {
 }
 
 describe('igPivotDataSelector drag helper', () => {
+    // Known bug PIVOT-JQUERY4-DATASOURCE, #2546 (tests/README.md): on jQuery 4 the data selector cannot
+    // initialize its data source, so the test fails before it reaches the helper.
     it('shows the caption of an item of its metadata tree as the item shows it', async () => {
         const $item = treeItem(await dataSelector());
 
@@ -55,6 +57,8 @@ describe('igPivotDataSelector drag helper', () => {
         expect($helper.find('strong').children()).toHaveLength(0);
     });
 
+    // Known bug PIVOT-JQUERY4-DATASOURCE, #2546 (tests/README.md): on jQuery 4 the data selector cannot
+    // initialize its data source, so the test fails before it reaches the helper.
     it('shows the caption of an item of its rows as the item shows it', async () => {
         const $item = rowsItem(await dataSelector());
 
