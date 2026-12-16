@@ -2,6 +2,7 @@
 //
 //   npm run build                         uses the version in package.json, a placeholder (0.0.1)
 //   npm run build -- --version 25.1.100   stamps the given version, as a release build does
+//   npm run build:contributor             builds without the data visualization modules, trial only
 //
 // An empty or malformed --version fails the build instead of falling back to package.json.
 //
@@ -14,6 +15,11 @@
 //   dist/RELEASE/en|ja   minified files and combined bundles, English and Japanese
 //   dist/TRIAL/en|ja     the same with the licensing module added
 //
+// The data visualization modules come from a private feed. `npm run build:contributor`, which is this build with
+// --without-xplatform, is for those who have no access to it: it leaves out what is made of them
+// (xplatform.mjs) and writes only dist/TRIAL, so nothing it makes is without the trial watermark. It does
+// the same whether the package is installed or not.
+//
 // Only those two folders are removed and written. `dist/` also holds the open-source package
 // (open-source-package.mjs) and what the pack scripts write; this build leaves them alone.
 //
@@ -25,8 +31,9 @@ import { createBundleConfig } from './bundles.mjs';
 import { copyFile, expand, readText, writeText } from './fs-utils.mjs';
 import { OPEN_SOURCE } from './open-source.mjs';
 import {
-    concat, copy, minifyScripts, minifyStyles, resolveVersion, stamper, step, withDefaultLocale,
+    concat, copy, minifyScripts, minifyStyles, readOptions, stamper, step, withDefaultLocale,
 } from './steps.mjs';
+import { leaveOutXplatform } from './xplatform.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
@@ -66,9 +73,18 @@ function requireSource(dir, hint) {
 async function build() {
     const started = Date.now();
     // Read first thing in build(), so that a bad --version is reported like any other build error.
-    const version = resolveVersion();
-    requireSource(XPLAT, 'Run `npm ci`; the package comes from the private feed.');
-    console.log(`Building Ignite UI for jQuery ${version}\n`);
+    const { version, 'without-xplatform': withoutXplatform } = readOptions({
+        'without-xplatform': { type: 'boolean', default: false },
+    });
+    if (withoutXplatform) {
+        console.log(`Building Ignite UI for jQuery ${version} without the data visualization modules\n`);
+    } else {
+        // `npm ci` goes on without the package when it cannot download it, so it is missed only here.
+        requireSource(XPLAT, 'The package comes from the private feed, and `npm ci` skips it when you are not signed in ' +
+            'or have no access: sign in (docs/development.md, "Prerequisites") and run `npm ci` again, or build ' +
+            'without it with `npm run build:contributor`.');
+        console.log(`Building Ignite UI for jQuery ${version}\n`);
+    }
     const stamp = stamper(version);
 
     // 1. Start clean, then lay down the files each published package carries.
@@ -77,6 +93,10 @@ async function build() {
         copy({ cwd: `${PACKAGE_FILES}${flavor}/`, src: '**/*', dest: `./dist/${flavor}/` });
         const manifest = JSON.parse(readText(`./dist/${flavor}/package.json`));
         manifest.version = version;
+        if (withoutXplatform) {
+            // npm refuses to publish a private package.
+            manifest.private = true;
+        }
         writeText(`./dist/${flavor}/package.json`, `${JSON.stringify(manifest, null, 2)}\n`);
     }
 
@@ -87,7 +107,7 @@ async function build() {
     //    outputs and the combined files get the ones of `src/`, and the debug folder ends up
     //    with the package's, as it always has.
     const openSource = new Set(expand(OPEN_SOURCE, { cwd: SRC }));
-    const dvFiles = expand('js/modules/**/*.js', { cwd: XPLAT })
+    const dvFiles = withoutXplatform ? [] : expand('js/modules/**/*.js', { cwd: XPLAT })
         .filter((file) => !openSource.has(file))
         .concat('js/extensions/infragistics.ui.datachart.knockout-extensions.js');
     const copyDvDebug = () => copy({ cwd: `${XPLAT}Debug/`, src: dvFiles, dest: DEBUG, process: stamp });
@@ -118,6 +138,9 @@ async function build() {
     // 5. Combined files: locale bundles, locale text merged into each module, the core / lob / dv
     //    and other bundles, and the licensing module appended for trial builds.
     const bundles = createBundleConfig();
+    if (withoutXplatform) {
+        step('Combined files left out', leaveOutXplatform(bundles.concat));
+    }
     let combined = 0;
     for (const target of Object.values(bundles.concat)) {
         combined += concat(target);
@@ -162,8 +185,15 @@ async function build() {
     }
     step('Minified style sheets', styles.length + 5 + Object.keys(trialModuleStyles).length);
 
-    const total = expand(FLAVORS.map((flavor) => `${flavor}/**/*`), { cwd: './dist/' }).length;
-    console.log(`\nDone: ${total} files in dist/RELEASE and dist/TRIAL, ${((Date.now() - started) / 1000).toFixed(1)} s`);
+    // 8. The trial files are made from the ones in dist/RELEASE, which have no watermark.
+    let outputs = FLAVORS;
+    if (withoutXplatform) {
+        fs.rmSync('./dist/RELEASE', { recursive: true, force: true });
+        outputs = ['TRIAL'];
+    }
+
+    const total = expand(outputs.map((flavor) => `${flavor}/**/*`), { cwd: './dist/' }).length;
+    console.log(`\nDone: ${total} files in ${outputs.map((flavor) => `dist/${flavor}`).join(' and ')}, ${((Date.now() - started) / 1000).toFixed(1)} s`);
 }
 
 build().catch((error) => {

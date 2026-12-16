@@ -12,7 +12,8 @@ is left. Concretely:
 
 - The product builds at the root: the controls are in `src`, the build scripts in `build` and the tests in
   `tests`. `npm ci && npm run build` builds it, `npm run lint` lints it with ESLint, and `npm test` runs its
-  tests, Vitest specs in headless Chromium. `npm ci` needs the private feed (see *Private feed*).
+  tests, Vitest specs in headless Chromium. `npm run build` needs a package from the private feed (see *Private
+  feed*); `npm run build:contributor` builds without it.
 - The open-source npm package, `ignite-ui`, builds with `npm run build:open-source`
   (`build/open-source-package.mjs`) into `dist/ignite-ui`. The build uses no private package.
   `npm-publish.yml` builds it from the tag of a published GitHub release and publishes it to npmjs.org with
@@ -60,8 +61,8 @@ is left. Concretely:
   dependencies of the ASP.NET Core wrapper, the wrappers' tests, the apps and `samples/host`, and the workflows'
   actions. A version has to be out for a month first, and for three months when it only raises the patch version
   (patch releases of the actions are skipped); security updates still come at once. A new .NET
-  project is added to the list of its area in that file. Its pull requests get no
-  Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
+  project is added to the list of its area in that file. Its pull requests get
+  the Dependabot secrets instead of the Actions ones; the token of the private feed is in both. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
   for most of the .NET code. Bower is gone; do not add it back.
@@ -110,6 +111,12 @@ in the same pull request. The root `README.md` is the public face of the product
   One exception is kept from the old build, so that the output does not change: in `dist/RELEASE/debug` the
   localization files of the commercial controls are the xplatform package's (see the comment in
   `build.mjs`). The bundle definitions in `build/bundles.mjs` are order-sensitive.
+- **Contributor build.** `npm run build:contributor` (`build.mjs --without-xplatform`) is for forks, which have no access
+  to the private feed: the product without the xplatform package and the combined files made of it. It leaves only
+  `dist/TRIAL`, so what it makes always has the trial watermark, and its `package.json` is private so that it cannot be
+  published. `build/xplatform.mjs` names what is left out; any other missing file still fails the build. CI runs it
+  after the product build. Specs that need the package are listed in `tests/harness/server/xplatform.mjs` and do not run
+  when it is missing, except on CI, where a missing package fails the run.
 - **Checking a build change.** The output for a released version can be compared with the published
   package: `npm run build -- --version <version>` and diff `dist/RELEASE` against
   `@infragistics/ignite-ui-full@<version>`. The file lists must match; unminified files must match
@@ -206,8 +213,9 @@ in the same pull request. The root `README.md` is the public face of the product
   secrets. The script combiner's are listed in its README; the theme exporter has none.
 - **Private feed.** `@infragistics` packages come from `packages.infragistics.com`. The committed
   `.npmrc` only maps the scope to the feed. Developers sign in with their own account; workflows write
-  a temporary npm configuration with a token from the repository's secrets. Dependabot does not update
-  packages from the feed and has no credentials for it. Never commit credentials.
+  a temporary npm configuration with a token from the repository's secrets. `@infragistics/ignite-ui-xplatform` is an
+  optional dependency, so `npm ci` goes on without it, and without an error, when it cannot download it; keep it
+  optional. Dependabot does not update packages from the feed. Never commit credentials.
 
 ## Conventions
 

@@ -228,3 +228,5 @@ jobs:
           NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
       - run: npm ci
       - run: npm run build
+      # The build for contributors without the private package. It ignores the package, which is installed here.
+      - run: npm run build:contributor

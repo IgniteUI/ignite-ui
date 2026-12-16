@@ -6,8 +6,9 @@ its sources: edit a module, refresh the page, and the sample runs your change.
 
 ## Running the host
 
-Once, at the root of the repository (it needs your account on the private feed, see
-[`docs/development.md`](../docs/development.md)):
+Once, at the root of the repository (signed in to the private feed, see
+[`docs/development.md`](../docs/development.md); without an account, the samples of the charts, the gauges, the pivot
+controls, the scheduler and the spreadsheet do not work):
 
 ```bash
 npm ci
