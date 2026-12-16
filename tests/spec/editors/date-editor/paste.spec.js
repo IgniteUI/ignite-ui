@@ -2,14 +2,13 @@
 // text from the event's clipboardData and, on a 10 ms timer, puts it into the mask from where the paste
 // began (drop-and-insert.spec.js covers the same code from a drop).
 //
-// The paste is dispatched, not a real Ctrl+V: the spec files that run at the same time share the
-// browser's clipboard, and with a real paste here numeric-editor/paste.spec.js and
-// text-editor/paste.spec.js failed (those two also spoil each other's pastes when they run together;
-// each passes alone). The dispatched event carries its own clipboardData and, as the
-// browser does after a paste nobody cancels, the text is put in over the selection with the caret after
-// it. (The old QUnit page did the same with its `util.paste`: a dispatched paste event, then the text
-// put into the field.) Checked once against real Ctrl+V pastes run alone: each case below left the same
-// edit text, caret, value, display text and submitted value.
+// The paste is dispatched, not a real Ctrl+V: these tests are older than `copyText` and `paste` of the
+// harness, which let one spec file at a time use the clipboard that all of them share. The dispatched
+// event carries its own clipboardData and, as the browser does after a paste nobody cancels, the text
+// is put in over the selection with the caret after it. (The old QUnit page did the same with its
+// `util.paste`: a dispatched paste event, then the text put into the field.) Checked once against real
+// Ctrl+V pastes run alone: each case below left the same edit text, caret, value, display text and
+// submitted value.
 import { describe, expect, it } from 'vitest';
 import { delay } from '#harness';
 import { createEditor } from '../editors.js';

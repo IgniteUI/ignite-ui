@@ -1,17 +1,17 @@
 // igMaskEditor: text pasted into it with Ctrl+V. The editor puts the pasted characters into the
 // positions from the caret on, skips the literals, takes back a paste that does not fit the mask,
-// and converts the case. The tests of this file share the browser's clipboard, so they stay in one
-// file, which runs them one after another.
+// and converts the case. Every spec file that is running shares the browser's clipboard: `copyText`
+// takes it for this file until the paste, so nothing comes between a copy and its paste.
 import { describe, expect, it } from 'vitest';
-import { press } from '#harness';
-import { createEditor, loadEditors } from '../editors.js';
-import { copyText, paste } from './mask-editor.js';
+import { copyText, press } from '#harness';
+import { createEditor, loadEditors, paste } from '../editors.js';
 
 await loadEditors();
 
 /**
  * Copies `text`, then creates the editor, focuses it and puts the selection at `start`…`end` (or
- * leaves the whole text selected, as focus does, when `start` is undefined).
+ * leaves the whole text selected, as focus does, when `start` is undefined). The copy comes first: it
+ * moves the focus, and an editor that loses focus with required positions empty reverts its text.
  */
 async function editorToPasteInto(options, text, start, end = start) {
     await copyText(text);

@@ -4,7 +4,7 @@
 // at the same time share, and a text box to copy from turns a Windows line break into a Linux one. This
 // fires the paste event with the text on it, as text copied from another program (a spreadsheet cell)
 // has it, and does what the browser does after it. Use it only where the exact text on the clipboard is
-// what a test is about; real paste is `copyText` and `paste` in ./mask-editor.js.
+// what a test is about; real paste is `copyText` of the harness and `paste` in ../editors.js.
 import { delay } from '#harness';
 
 /**

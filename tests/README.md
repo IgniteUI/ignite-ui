@@ -197,6 +197,7 @@ already on the page.
 | `fixture()`, `uniqueId(prefix)`, `track($el, widget)` | The container tests render into; unique ids (widgets derive child ids from them); register a widget created by hand for cleanup. |
 | `dataRows`, `rowTexts`, `columnTexts`, `renderedRecordIds` | Read what an igGrid rendered. |
 | `click`, `hover`, `unhover`, `type`, `press`, `fill`, `dragAndDrop` | Real user input through Vitest's `userEvent` (Playwright): trusted events in the order a user produces them. |
+| `copyText(text)`, `cut()`, `paste()` | The clipboard, as a user uses it: Ctrl+C from a text box of its own, or Ctrl+X on the selected text of the field with the focus, then Ctrl+V into what has the focus. `copyText` and `cut` wait for the other spec files to be done with the clipboard and keep it until the `paste` (see *One clipboard for all spec files* below). |
 | `trigger(el, type, props)` | A synthetic jQuery event. Last resort; say in the test why real input cannot do it. |
 | `waitForEvent($el, 'iggridpagingpageindexchanged')` | Resolves the next time a widget event fires; start waiting before acting. |
 | `recordEvents($el, [names])` | Collects events with their `ui` arguments, to assert order and payload. |
@@ -276,6 +277,15 @@ open-source tests, one control's folder or one test file of a large folder.
   service worker made other files' iframes hang at start-up (about 1 run in 8), even when each file
   scoped its worker to its own iframe. `fakeRemote` therefore intercepts in the page instead
   (`@mswjs/interceptors` around XHR and `fetch`). Do not call MSW's `setupWorker`.
+- **One clipboard for all spec files.** The spec files that run at the same time share the browser's
+  clipboard, so the copy of one file landed between the copy and the paste of another, which then pasted
+  the wrong text (the paste specs of igNumericEditor and igTextEditor failed whenever they ran together).
+  Use the clipboard only through `copyText`, `cut` and `paste` of the harness: the test server gives the
+  clipboard to one spec file at a time, from its `copyText` or `cut` until its `paste` (or the end of the
+  test), and `paste` fails with a message when it brings another text than the one copied. So every paste
+  needs a `copyText` or `cut` of its own before it, and a spec that copies, cuts or pastes itself
+  (`userEvent.copy()`, `press('{Control>}x{/Control}')`) breaks the others. `paste` returns when the browser has put the text in; a widget that reads the
+  field on a timer after the paste event needs a wait after it (`paste` in `spec/editors/editors.js`).
 - **Fake endpoints must be same-origin** (`/api/…`). jQuery 1.9, 3 and 4 send same-origin JSONP over
   XHR, which the interceptor sees; cross-origin JSONP is a `<script>` tag, which it does not.
 - **Real input needs a visible element.** The viewport is 1280×1024; Playwright scrolls an element into
