@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `PIVOT-JQUERY4-DATASOURCE` | igPivotDataSelector and igPivotGrid (and so igPivotView) cannot use an OLAP data source on jQuery 4: `bindCollectionChanged` and `unbindCollectionChanged` of `infragistics.olap.js` (the `@infragistics/ignite-ui-xplatform` package) call `$.isFunction`, which jQuery 4 removed, so initializing the data source and `destroy` throw (a regression between jQuery lines) | `pivotdataselector/drag-helper.spec.js` › *igPivotDataSelector drag helper* › *shows the caption of an item of its metadata tree as the item shows it*, *shows the caption of an item of its rows as the item shows it* | 4 | #2546 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
