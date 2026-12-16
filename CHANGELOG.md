@@ -62,6 +62,11 @@ adds an entry under "Unreleased" in the same pull request.
   A node that shows another item, or another array of children, after a node is added no longer also follows the
   item or the array it showed before.
   ([#2538](https://github.com/IgniteUI/ignite-ui/issues/2538))
+- igTree Knockout binding: a node removed with the tree's `removeAt` or `removeNodesByValue`, or dragged away, no
+  longer stays in memory through the view model. Its bindings stayed subscribed to the item, to the children and, in
+  a tree with a `primaryKey`, to the keys of the items before it, also after the tree was removed. The same goes for
+  the list of children of a node that loses its last child.
+  ([#2541](https://github.com/IgniteUI/ignite-ui/issues/2541))
 - igTree Knockout binding: a tree that is destroyed, also by jQuery's `remove`, or removed by Knockout (an `if`
   that turns false, a `foreach` item that is removed), no longer stays in memory through the view model: the
   bindings of its nodes stayed subscribed to the items and to their arrays of children, and the binding of a

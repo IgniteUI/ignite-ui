@@ -86,6 +86,11 @@
 			children.each(function () {
 				ko.cleanNode(this);
 			});
+
+			// #2541: and those of the list, which the tree removes when the array has no children left.
+			if (!list.parentNode) {
+				ko.cleanNode(list);
+			}
 		}
 	}
 
@@ -133,7 +138,7 @@
 				addHandler,
 				deleteHandler,
 				alive = ko.observable(true),
-				destroy;
+				destroy, removeAt;
 			addHandler = function (event, ui) {
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length <= 1) {
 					ds.valueHasMutated();
@@ -162,6 +167,23 @@
 				nodes.each(function () {
 					ko.cleanNode(this);
 				});
+				return result;
+			};
+
+			// #2541: when the tree removes a node (also by its value, and one that is dragged away), release the
+			// bindings of the node, and with the last child those of the list, which the tree removes too.
+			removeAt = $(element).data("igTree").removeAt;
+			$(element).data("igTree").removeAt = function (path) {
+				var node = this.nodeByPath(path), parent = this.parentNode(node),
+					list = parent && parent.children("ul")[ 0 ],
+					result = removeAt.apply(this, arguments);
+
+				node.each(function () {
+					ko.cleanNode(this);
+				});
+				if (list && !list.parentNode) {
+					ko.cleanNode(list);
+				}
 				return result;
 			};
 
