@@ -33,7 +33,7 @@
     "eslint": "^10.15.0",
     "fflate": "^0.8.3",
     "globals": "^17.14.0",
-    "jquery": "^1.9.1",
+    "jquery": "^4.1.0",
     "jquery-1.9": "npm:jquery@1.9.1",
     "jquery-3": "npm:jquery@^3.8.0",
     "jquery-4": "npm:jquery@^4.1.0",
