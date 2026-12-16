@@ -84,7 +84,7 @@
     files. A `dotnet run` from this folder reads them in place.
   -->
   <PropertyGroup>
-    <SampleContent>App_Data\metadata\**;App_Data\northwind\**;HtmlSamples\**;AngularSamples\**;TypeScriptSamples\**;data-files\**;data-files-ja\**;js\**;css\**;images\**;Scripts\**</SampleContent>
+    <SampleContent>App_Data\metadata\**;App_Data\northwind\**;HtmlSamples\**;AngularSamples\**;TypeScriptSamples\**;data-files\**;data-files-ja\**;js\**;css\**;images\**</SampleContent>
   </PropertyGroup>
   <ItemGroup Label="Sample content">
     <!-- Removed first: the SDK already includes the .json and .config files among them. -->

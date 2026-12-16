@@ -184,7 +184,7 @@ ServeFolder(app, "/igniteui", Path.Combine(clientFiles, "en"));
 app.UseWhen(context => context.Request.Path.StartsWithSegments("/js"), js => js.UseSampleText(SampleText.ForSharedScripts));
 
 // The site's own static files. Only these folders are public (App_Data, Views, Controllers, … are not).
-foreach (string folder in new[] { "css", "js", "images", "HtmlSamples", "data-files", "data-files-ja", "AngularSamples", "TypeScriptSamples", "Scripts" })
+foreach (string folder in new[] { "css", "js", "images", "HtmlSamples", "data-files", "data-files-ja", "AngularSamples", "TypeScriptSamples" })
 {
     ServeFolder(app, "/" + folder, Path.Combine(environment.ContentRootPath, folder));
 }
