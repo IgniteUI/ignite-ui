@@ -294,7 +294,6 @@
           <Sample>load-on-demand</Sample>
           <!--<Sample>bind-hgrid-with-ko</Sample>-->
           <Sample>typescript</Sample>
-          <Sample>angular</Sample>
     </SampleGroup>
     <SampleGroup ID="2">
           <Sample>cell-merging</Sample>
