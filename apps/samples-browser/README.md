@@ -44,7 +44,7 @@ apps/samples-browser/
       HtmlSamples/                the HTML samples, one folder per control
       App_Data/metadata/          the catalog: one XML file per control and per sample
       App_Data/northwind/         Northwind sample data (en.json, ja.json)
-      js/, css/, images/, data-files/, data-files-ja/, AngularSamples/, ReactSamples/, TypeScriptSamples/
+      js/, css/, images/, data-files/, data-files-ja/, AngularSamples/, TypeScriptSamples/
     Infragistics.IgniteUI.SamplesBrowser.Shared/   the catalog and source-code processing (net10.0)
     IgniteUI.SamplesBrowser.Tests/, Infragistics.IgniteUI.SamplesBrowser.Shared.UnitTests/   tests (MSTest)
     Infragistics.IgniteUI.SamplesBrowser.slnx      the solution (the projects above and the wrappers)
