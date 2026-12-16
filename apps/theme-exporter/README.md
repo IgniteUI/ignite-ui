@@ -43,7 +43,8 @@ apps/theme-exporter/
 - **The output matches the product's themes.** A theme's unchanged variables compile to the same selectors,
   properties and colors as the `infragistics.theme.css` the product ships. The text differs, because the product
   builds its themes with less.js and a CSS optimizer (`CompilerTests`).
-- **Stateless.** Nothing is kept between requests: no session, no per-visitor folder, no cookie.
+- **Stateless.** Nothing is kept between requests: no session, no per-visitor folder. The only cookie is the
+  antiforgery cookie of the pages with forms.
   - The customize, preview and upload pages carry the visitor's variables in their form and post them with every step.
   - Each preview and download is built in the response.
   - So any instance can serve any request, and no request names a file.
@@ -54,8 +55,11 @@ apps/theme-exporter/
     `data-uri(`, `image-size(`), or contain markup (`<`, `>`) is refused, with the variable's name in the error;
   - the variables are written back as plain assignments;
   - dotless gets a file reader that refuses every file, because the app inlines the theme's own imports itself.
-- **No antiforgery tokens.** The app has no sign-in, cookies or state, so a cross-site post can do nothing that a
-  visitor couldn't do themselves. Tokens would also make every instance share data protection keys.
+- **Antiforgery tokens.** Every form carries an antiforgery token (`@Html.AntiForgeryToken()`), and every post is
+  refused without it (`[ValidateAntiForgeryToken]`, 400). The keys that protect the tokens are kept in
+  `ThemeExporter:DataProtectionKeysPath` (see *Hosting*). The pages with a token are sent as `private, no-cache`, not
+  with ASP.NET Core's `no-store`, with which Back from the preview loses the visitor's variables: Firefox doesn't
+  restore the fields, and browsers ask to resubmit the form of a page that was the response to a post.
 - **Preview:** the preview frame gets the compiled CSS as a `data:` URL, with its image and font URLs pointed at the
   theme's folder, so the CSS can't end the markup it is in. It runs the product's licensed `core`, `lob` and `dv`
   scripts.
@@ -88,7 +92,7 @@ becomes `__` (for example `Localization__Culture`).
 | Section | What it holds |
 |---|---|
 | `Localization` | `Culture`: `en` or `ja`, one deployment per language. `Hosts` (Development): host names that show the other language. |
-| `ThemeExporter` | `PathBase` (`/bootstrap-theme-generator`), `ProductFiles` (the npm package's folder), `MaxVariablesBytes` (256 KB), `MaxConcurrentCompilations` (0: the number of processors), the links in the product bar (`SamplesBrowserRoot`, `NavigationAssetsPath`, `SamplesUrl`, `ScriptCombinerUrl`, `HelpDocUrl`, `MainApiUrl`, `CanonicalUrl`), `SamplesBrowserAssets` (local runs), and `GADomain` (empty: no analytics). Values for Japanese go under `Cultures:ja`. |
+| `ThemeExporter` | `PathBase` (`/bootstrap-theme-generator`), `ProductFiles` (the npm package's folder), `MaxVariablesBytes` (256 KB), `MaxConcurrentCompilations` (0: the number of processors), the links in the product bar (`SamplesBrowserRoot`, `NavigationAssetsPath`, `SamplesUrl`, `ScriptCombinerUrl`, `HelpDocUrl`, `MainApiUrl`, `CanonicalUrl`), `SamplesBrowserAssets` (local runs), `DataProtectionKeysPath` (the antiforgery keys; empty: one set per instance), and `GADomain` (empty: no analytics). Values for Japanese go under `Cultures:ja`. |
 | `IgChrome` | `Snapshot` (`production` in Production, `staging` otherwise), `Root`, `JapaneseFallbackToEnglish`. |
 
 ## Hosting
@@ -107,8 +111,12 @@ ASPNETCORE_ENVIRONMENT=Production Localization__Culture=ja ASPNETCORE_URLS=http:
 - **The published folder** (about 120 MB) holds the app, the product's `en` and `ja` files and the ig-chrome snapshot.
   It needs the ASP.NET Core 10 runtime and nothing else: the server needs neither npm nor the feed.
 - **One deployment per language.**
-- **Any number of instances, with no shared storage or sticky sessions.** The app keeps no state, so the instances
-  need neither shared storage nor shared data protection keys.
+- **Any number of instances, sharing their data protection keys.** The app keeps no state, but a form's antiforgery
+  token is checked with the keys of the instance that gets the post. Instances behind one load balancer keep their keys
+  in one folder on a shared volume: `ThemeExporter__DataProtectionKeysPath=<folder>`. Without it each instance has its
+  own keys (in the user profile, or only in memory when there is none), so a post that reaches another instance is
+  refused, and so is a post after a restart or redeploy that lost the keys. A visitor whose post is refused loads the
+  page again.
 - **Routing:** `/bootstrap-theme-generator` on www.igniteui.com and jp.igniteui.com goes to the app of that language.
   The samples browser on the same host must keep serving `/js/all.js` and `/css/all.css`, which the pages load.
 - **No outbound access** is needed. The preview loads one sample image from www.igniteui.com in the visitor's browser.
@@ -133,7 +141,7 @@ The tests compile the product's real themes, so they need the npm package.
     reset (IgniteUI/ignite-ui#2236);
   - refused variables, uploads that are too large or not `.less`;
   - requests that try to read other files;
-  - the security headers.
+  - the security headers, the antiforgery check and its cookie, and that Back can restore the pages with forms.
 
 `theme-exporter-ci.yml` runs them on pull requests that change the app, `apps/shared` or the samples browser's page
 assets, and checks that the app publishes.

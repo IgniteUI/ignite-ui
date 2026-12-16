@@ -25,6 +25,13 @@ namespace Infragistics.ThemeExporter.Application
         public int MaxConcurrentCompilations { get; set; }
 
         /// <summary>
+        /// Where the keys that protect the antiforgery tokens are kept. Instances behind one load balancer must share
+        /// them (a shared volume); empty keeps the framework's default, one set per instance. Read once at startup
+        /// (Program.cs).
+        /// </summary>
+        public string DataProtectionKeysPath { get; set; }
+
+        /// <summary>
         /// Where the page's scripts and styles come from: the samples browser of the same language serves jQuery,
         /// jQuery UI, prettify and the site's styles as /js/all.js and /css/all.css. "~/_samples-browser" with
         /// SamplesBrowserAssets serves them from this repository (local runs).
