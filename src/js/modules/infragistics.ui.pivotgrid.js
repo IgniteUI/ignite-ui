@@ -3000,8 +3000,8 @@
 							".ui-igpivot-droparea[data-role=filters]")
 						.each(function (ind, el) {
 						/*  Wrap the drop area with a DIV and make it an igScroll.*/
-						areaWrapper = $("<div id='" + $(el).attr("data-role") +
-										"_wrapper' style='overflow: hidden;'></div>")
+						areaWrapper = $("<div style='overflow: hidden;'></div>")
+										.attr("id", $(el).attr("data-role") + "_wrapper")
 										.css("width", $(el).width() + "px")
 										.css("height", $(el).height() + "px");
 						$(el).wrap(areaWrapper).parent("div").igScroll();
