@@ -32,7 +32,99 @@
 	}
 }(function ($, ko) {
 	// #2537: the key under which a tree's element keeps the observable that says whether its binding is alive.
-	var ALIVE_KEY = "igTreeKnockoutBindingAlive";
+	var ALIVE_KEY = "igTreeKnockoutBindingAlive",
+
+		// #2538: the key under which a node keeps an observable with the item, and a list of children one with
+		// the array, it is bound to.
+		BOUND_KEY = "igTreeKnockoutBoundTo",
+		bindNodes;
+
+	// #2538: runs callback without subscribing the computed that is evaluated (the update of a binding, or one of
+	// the page that calls the tree) to the observables it reads. Before Knockout 3.3, which has no
+	// ignoreDependencies, a computed of its own takes the subscriptions and is disposed.
+	function ignoreDependencies(callback) {
+		if (ko.ignoreDependencies) {
+			ko.ignoreDependencies(callback);
+		} else {
+			ko.computed(callback).dispose();
+		}
+	}
+
+	// #2538: whether a node is bound to the item, or a list of children to the array.
+	function isBoundTo(element, value) {
+		var bound = ko.utils.domData.get(element, BOUND_KEY);
+		return !!bound && bound() === value;
+	}
+
+	// #2538: notes that a node is bound to the item, or a list of children to the array, from now on. Returns the
+	// observable that keeps it. The binding the element had to another one reads it, and so lets go of that one.
+	// ko.cleanNode would release that binding too, but with the drag and drop of the nodes. Call it before the new
+	// binding is applied: in Knockout 2, a binding that is updated makes its item the data of the node again.
+	function setBoundTo(element, value) {
+		var bound = ko.utils.domData.get(element, BOUND_KEY);
+		if (!bound) {
+			bound = ko.observable(value);
+			ko.utils.domData.set(element, BOUND_KEY, bound);
+		} else if (bound() !== value) {
+			bound(value);
+		}
+		return bound;
+	}
+
+	// Renders the children of a node anew when its list shows more or fewer of them than the array has.
+	function renderChildren(list, items) {
+		var children = $(list).children("li");
+		if (children.length !== items().length) {
+
+			// Reset the item
+			$(list).empty();
+			ignoreDependencies(function () {
+				$(list).closest(".ui-igtree").igTree("addNode", items(), $(list).parent("li"));
+			});
+
+			// #2538: release the bindings of the children it replaced.
+			children.each(function () {
+				ko.cleanNode(this);
+			});
+		}
+	}
+
+	// #2538: binds the list of children of a node to the item's array of children, unless it is bound to it: then
+	// only its nodes are brought up to date. A bound node can have a list that is not bound yet, as the tree adds
+	// the list with the node's first child.
+	function bindChildren(node, item, bindings) {
+		var list = $(node).children("ul")[ 0 ], items;
+		if (!list) {
+			return;
+		}
+		items = item[ bindings.childDataProperty ];
+		if (!isBoundTo(list, items)) {
+			setBoundTo(list, items);
+			ko.applyBindingsToNode(list, {
+				igTreeNodeCollection: { value: items, bindings: bindings }
+			}, items);
+			return;
+		}
+		renderChildren(list, items);
+		bindNodes($(list).children("li"), items(), bindings.bindings || bindings);
+	}
+
+	// #2538: binds each node to the item at its index. A node that is bound to its item already gets no other
+	// binding, which would subscribe to the item once more; the item is only applied to it again.
+	bindNodes = function (nodes, items, bindings) {
+		ignoreDependencies(function () {
+			nodes.each(function (index, node) {
+				var item = items[ index ];
+				if (!isBoundTo(node, item)) {
+					setBoundTo(node, item);
+					ko.applyBindingsToNode(node, { igTreeNode: { value: item, bindings: bindings } }, item);
+					return;
+				}
+				bindChildren(node, item, bindings);
+				$(node).closest(".ui-igtree").igTree("applyChangesToNode", $(node), item);
+			});
+		});
+	};
 
 	ko.bindingHandlers.igTree = {
 		init: function (element, valueAccessor) {
@@ -45,11 +137,7 @@
 			addHandler = function (event, ui) {
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length <= 1) {
 					ds.valueHasMutated();
-					$(element).find(".ui-igtree-noderoot").each(function (index, node) {
-						ko.applyBindingsToNode(node, {
-							igTreeNode: { value: ds()[ index ], bindings: options.bindings }
-						}, ds()[ index ]);
-					});
+					bindNodes($(element).find(".ui-igtree-noderoot"), ds(), options.bindings);
 				}
 			};
 			deleteHandler = function () {
@@ -59,11 +147,7 @@
 			options.nodeAdded = addHandler;
 			options.nodeDeleted = deleteHandler;
 			$(element).igTree(options); // Init the tree
-			$(element).find(".ui-igtree-noderoot").each(function (index, node) {
-				ko.applyBindingsToNode(node, {
-					igTreeNode: { value: ds()[ index ], bindings: options.bindings }
-				}, ds()[ index ]);
-			});
+			bindNodes($(element).find(".ui-igtree-noderoot"), ds(), options.bindings);
 
 			// #2537: when the tree is destroyed (also by Knockout's cleanup of the element and by jQuery's remove,
 			// which destroy it), release the bindings of its nodes, which the tree removes before Knockout can
@@ -103,16 +187,15 @@
 			options.dataSource = ko.utils.unwrapObservable(options.dataSource);
 			if (tree.find(".ui-igtree-noderoot").length !== ds().length) {
 				replaced = tree.find(".ui-igtree-noderoot");
-				tree.igTree("option", "dataSource", options.dataSource);
+				ignoreDependencies(function () {
+					tree.igTree("option", "dataSource", options.dataSource);
+				});
 
 				// #2538: the tree rendered all its nodes anew; release the bindings of the nodes it replaced.
 				replaced.each(function () {
 					ko.cleanNode(this);
 				});
-				tree.find(".ui-igtree-noderoot").each(function (index, node) {
-					ko.applyBindingsToNode(node, { igTreeNode:
-						{ value: ds()[ index ], bindings: options.bindings } }, ds()[ index ]);
-				});
+				bindNodes(tree.find(".ui-igtree-noderoot"), ds(), options.bindings);
 			}
 		}
 	};
@@ -120,15 +203,11 @@
 	ko.bindingHandlers.igTreeNodeCollection = {
 		init: function (element, valueAccessor) {
 			var options = valueAccessor(), bindings = options.bindings, ds = options.value,
-				children = $(element).children("li"), addHandler, deleteHandler,
-				tree = $(element).closest(".ui-igtree");
+				addHandler, deleteHandler, tree = $(element).closest(".ui-igtree"), bound, unbindHandlers;
+			bound = setBoundTo(element, ds);
 			addHandler = function (event, ui) {
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length > 1) {
-					$(element).children("li").each(function (index, node) {
-						ko.applyBindingsToNode(node, {
-							igTreeNode: { value: ds()[ index ], bindings: bindings.bindings || bindings }
-						}, ds()[ index ]);
-					});
+					bindNodes($(element).children("li"), ds(), bindings.bindings || bindings);
 				}
 			};
 			deleteHandler = function (event, ui) {
@@ -144,45 +223,36 @@
 			$(element).closest(".ui-igtree").on("igtreenodeadded", addHandler);
 			$(element).closest(".ui-igtree").on("igtreenodedeleted", deleteHandler);
 
-			// #2538: unbind them when Knockout cleans the list (the tree replaced it, or the list went with the
-			// tree); the list is out of the page by then, so the tree is taken beforehand.
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
+			// #2538: unbind them when the list is bound to another array, and when Knockout cleans the list (the
+			// tree replaced it, or the list went with the tree); the list is out of the page by then, so the tree
+			// is taken beforehand.
+			unbindHandlers = function () {
 				tree.off("igtreenodeadded", addHandler);
 				tree.off("igtreenodedeleted", deleteHandler);
-			});
-			children.each(function (index, node) {
-				ko.applyBindingsToNode(node, {
-					igTreeNode: { value: ds()[ index ], bindings: bindings.bindings || bindings }
-				}, ds()[ index ]);
-			});
+			};
+			bound.subscribe(unbindHandlers);
+			ko.utils.domNodeDisposal.addDisposeCallback(element, unbindHandlers);
+			bindNodes($(element).children("li"), ds(), bindings.bindings || bindings);
 		},
 		update: function (element, valueAccessor) {
-			var options = valueAccessor(), children = $(element).children("li"), ds = options.value;
-			if (children.length !== ds().length) {
-
-				// Reset the item
-				$(element).empty();
-				$(element).closest(".ui-igtree").igTree("addNode", ds(), $(element).parent("li"));
-
-				// #2538: release the bindings of the children it replaced.
-				children.each(function () {
-					ko.cleanNode(this);
-				});
+			var items = valueAccessor().value;
+			if (isBoundTo(element, items)) {
+				renderChildren(element, items);
 			}
 		}
 	};
 
 	ko.bindingHandlers.igTreeNode = {
 		init: function (element, valueAccessor) {
-			var options = valueAccessor(), bindings = options.bindings, ds = options.value,
-				children = $(element).children("ul");
-			if (children.length > 0) {
-				ko.applyBindingsToNode(children[ 0 ], { igTreeNodeCollection: { value: ds[ bindings
-					.childDataProperty ], bindings: bindings } }, ds[ bindings.childDataProperty ]);
-			}
+			var options = valueAccessor();
+			setBoundTo(element, options.value);
+			bindChildren(element, options.value, options.bindings);
 		},
 		update: function (element, valueAccessor) {
-			$(element).closest(".ui-igtree").igTree("applyChangesToNode", $(element), valueAccessor().value);
+			var item = valueAccessor().value;
+			if (isBoundTo(element, item)) {
+				$(element).closest(".ui-igtree").igTree("applyChangesToNode", $(element), item);
+			}
 		}
 	};
 }));// REMOVE_FROM_COMBINED_FILES
