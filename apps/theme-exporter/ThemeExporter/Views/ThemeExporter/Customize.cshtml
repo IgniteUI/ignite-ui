@@ -7,6 +7,7 @@
 }
 <div class="bs-docs-container" id="customizePage">
     <form role="form" class="bs-docs-section" id="themeForm" method="post" action="@Url.Content("~/theme/preview")">
+        @Html.AntiForgeryToken()
         <input type="hidden" name="theme" value="@Model.Theme" />
         <input type="hidden" name="lessContent" value="" />
         <input type="hidden" name="originalContent" value="@Model.OriginalContent" />
