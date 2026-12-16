@@ -34,18 +34,41 @@
 	// #2537: the key under which a tree's element keeps the observable that says whether its binding is alive.
 	var ALIVE_KEY = "igTreeKnockoutBindingAlive",
 
-		// #2538: the key under which a node keeps the item, and a list of children the array, it is bound to.
+		// #2538: the key under which a node keeps an observable with the item, and a list of children one with
+		// the array, it is bound to.
 		BOUND_KEY = "igTreeKnockoutBoundTo",
 		bindNodes;
 
-	// #2538: runs callback without subscribing the binding that is updated to the observables it reads. Versions
-	// of Knockout without ignoreDependencies subscribe it, once per observable.
+	// #2538: runs callback without subscribing the computed that is evaluated (the update of a binding, or one of
+	// the page that calls the tree) to the observables it reads. Before Knockout 3.3, which has no
+	// ignoreDependencies, a computed of its own takes the subscriptions and is disposed.
 	function ignoreDependencies(callback) {
 		if (ko.ignoreDependencies) {
 			ko.ignoreDependencies(callback);
 		} else {
-			callback();
+			ko.computed(callback).dispose();
 		}
+	}
+
+	// #2538: whether a node is bound to the item, or a list of children to the array.
+	function isBoundTo(element, value) {
+		var bound = ko.utils.domData.get(element, BOUND_KEY);
+		return !!bound && bound() === value;
+	}
+
+	// #2538: notes that a node is bound to the item, or a list of children to the array, from now on. Returns the
+	// observable that keeps it. The binding the element had to another one reads it, and so lets go of that one.
+	// ko.cleanNode would release that binding too, but with the drag and drop of the nodes. Call it before the new
+	// binding is applied: in Knockout 2, a binding that is updated makes its item the data of the node again.
+	function setBoundTo(element, value) {
+		var bound = ko.utils.domData.get(element, BOUND_KEY);
+		if (!bound) {
+			bound = ko.observable(value);
+			ko.utils.domData.set(element, BOUND_KEY, bound);
+		} else if (bound() !== value) {
+			bound(value);
+		}
+		return bound;
 	}
 
 	// Renders the children of a node anew when its list shows more or fewer of them than the array has.
@@ -75,7 +98,8 @@
 			return;
 		}
 		items = item[ bindings.childDataProperty ];
-		if (ko.utils.domData.get(list, BOUND_KEY) !== items) {
+		if (!isBoundTo(list, items)) {
+			setBoundTo(list, items);
 			ko.applyBindingsToNode(list, {
 				igTreeNodeCollection: { value: items, bindings: bindings }
 			}, items);
@@ -88,14 +112,17 @@
 	// #2538: binds each node to the item at its index. A node that is bound to its item already gets no other
 	// binding, which would subscribe to the item once more; the item is only applied to it again.
 	bindNodes = function (nodes, items, bindings) {
-		nodes.each(function (index, node) {
-			var item = items[ index ];
-			if (ko.utils.domData.get(node, BOUND_KEY) !== item) {
-				ko.applyBindingsToNode(node, { igTreeNode: { value: item, bindings: bindings } }, item);
-				return;
-			}
-			bindChildren(node, item, bindings);
-			$(node).closest(".ui-igtree").igTree("applyChangesToNode", $(node), item);
+		ignoreDependencies(function () {
+			nodes.each(function (index, node) {
+				var item = items[ index ];
+				if (!isBoundTo(node, item)) {
+					setBoundTo(node, item);
+					ko.applyBindingsToNode(node, { igTreeNode: { value: item, bindings: bindings } }, item);
+					return;
+				}
+				bindChildren(node, item, bindings);
+				$(node).closest(".ui-igtree").igTree("applyChangesToNode", $(node), item);
+			});
 		});
 	};
 
@@ -176,8 +203,8 @@
 	ko.bindingHandlers.igTreeNodeCollection = {
 		init: function (element, valueAccessor) {
 			var options = valueAccessor(), bindings = options.bindings, ds = options.value,
-				addHandler, deleteHandler, tree = $(element).closest(".ui-igtree");
-			ko.utils.domData.set(element, BOUND_KEY, ds);
+				addHandler, deleteHandler, tree = $(element).closest(".ui-igtree"), bound, unbindHandlers;
+			bound = setBoundTo(element, ds);
 			addHandler = function (event, ui) {
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length > 1) {
 					bindNodes($(element).children("li"), ds(), bindings.bindings || bindings);
@@ -196,27 +223,36 @@
 			$(element).closest(".ui-igtree").on("igtreenodeadded", addHandler);
 			$(element).closest(".ui-igtree").on("igtreenodedeleted", deleteHandler);
 
-			// #2538: unbind them when Knockout cleans the list (the tree replaced it, or the list went with the
-			// tree); the list is out of the page by then, so the tree is taken beforehand.
-			ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
+			// #2538: unbind them when the list is bound to another array, and when Knockout cleans the list (the
+			// tree replaced it, or the list went with the tree); the list is out of the page by then, so the tree
+			// is taken beforehand.
+			unbindHandlers = function () {
 				tree.off("igtreenodeadded", addHandler);
 				tree.off("igtreenodedeleted", deleteHandler);
-			});
+			};
+			bound.subscribe(unbindHandlers);
+			ko.utils.domNodeDisposal.addDisposeCallback(element, unbindHandlers);
 			bindNodes($(element).children("li"), ds(), bindings.bindings || bindings);
 		},
 		update: function (element, valueAccessor) {
-			renderChildren(element, valueAccessor().value);
+			var items = valueAccessor().value;
+			if (isBoundTo(element, items)) {
+				renderChildren(element, items);
+			}
 		}
 	};
 
 	ko.bindingHandlers.igTreeNode = {
 		init: function (element, valueAccessor) {
 			var options = valueAccessor();
-			ko.utils.domData.set(element, BOUND_KEY, options.value);
+			setBoundTo(element, options.value);
 			bindChildren(element, options.value, options.bindings);
 		},
 		update: function (element, valueAccessor) {
-			$(element).closest(".ui-igtree").igTree("applyChangesToNode", $(element), valueAccessor().value);
+			var item = valueAccessor().value;
+			if (isBoundTo(element, item)) {
+				$(element).closest(".ui-igtree").igTree("applyChangesToNode", $(element), item);
+			}
 		}
 	};
 }));// REMOVE_FROM_COMBINED_FILES

@@ -131,4 +131,22 @@ describe('igTree Knockout binding cleanup', () => {
         expect(namesOf(model.hierarchicalData)).toEqual(namesOf(anew.hierarchicalData));
         expect(held(model, $tree)).toEqual(held(anew, tree1));
     });
+
+    it('holds no item and no array of children that others took the place of, once a node is added with addNode', () => {
+        const { model, $tree } = bindTree();
+        const handlers = handlersOn($tree[0]).length;
+        const children = model.hierarchicalData;
+        const [first, second] = model.data();
+        const another = () => ko.observableArray(children().map((_, index) => new Item(index, `New ${index}`)));
+
+        first.children = another();
+        model.data()[5].children = another();
+        model.data.splice(1, 1, new Item(22, 'Replacement'));
+        $tree.igTree('addNode', new Item(7, 'Seven description'));
+
+        expect(subscriptionCounts({ children })).toEqual({ children: 0 });
+        expect(itemSubscriptions(children())).toBe(0);
+        expect(itemSubscriptions([second])).toBe(0);
+        expect(handlersOn($tree[0])).toHaveLength(handlers);
+    });
 });

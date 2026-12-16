@@ -6,7 +6,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { treeParts } from '../../tree/tree.js';
 import { Item, itemsViewModel, namesOf } from './data.js';
-import { DATA_TREES, bindOldView, boundIndexes, cleanViews, listNames, loadKnockoutTree, nodeTexts, sizes } from './tree.js';
+import { DATA_TREES, bindOldView, bindView, boundIndexes, cleanViews, listNames, loadKnockoutTree, nodeTexts, sizes } from './tree.js';
 
 await loadKnockoutTree();
 
@@ -119,5 +119,51 @@ describe('igTree Knockout binding: child items', () => {
         expect(nodeTexts(view.tree1, '0_6')).toEqual(['Renamed', 'Two grandchild']);
         leaf.children.push(new Item(3, 'Three grandchild'));
         expect(nodeTexts(view.tree1, '0_6')).toEqual(['Renamed', 'Two grandchild', 'Three grandchild']);
+    });
+
+    it('follows only the new array of children once an item got another one and a node is added with addNode', () => {
+        const { ko } = window;
+        const model = itemsViewModel();
+        const { tree1 } = bindOldView(model, ['tree1']);
+        const first = model.data()[0];
+        const old = model.hierarchicalData;
+
+        // As many children as before, so that the tree keeps the nodes and only binds them to the new items.
+        first.children = ko.observableArray(old().map((_, index) => new Item(index, `New ${index}`)));
+        tree1.igTree('addNode', new Item(7, 'Seven description'));
+        const names = () => namesOf(first.children);
+        expect(nodeTexts(tree1, '0')).toEqual(['New 0', 'New 1', 'New 2', 'New 3', 'New 4', 'New 5']);
+        expect(boundIndexes(tree1, first.children(), '0')).toEqual([0, 1, 2, 3, 4, 5]);
+
+        // The old array is the sixth item's only now.
+        old()[1].name('Old child');
+        old.push(new Item(7, 'Seven child'));
+        expect(nodeTexts(tree1, '0')).toEqual(names());
+        expect(nodeTexts(tree1, '5')).toEqual(namesOf(old));
+
+        first.children()[1].name('New child');
+        first.children.push(new Item(7, 'Pushed'));
+        tree1.igTree('addNode', new Item(8, 'Added'), treeParts(tree1).node('0'));
+        expect(nodeTexts(tree1, '0')).toEqual(['New 0', 'New child', 'New 2', 'New 3', 'New 4', 'New 5', 'Pushed', 'Added']);
+        expect(nodeTexts(tree1, '0')).toEqual(names());
+        expect(nodeTexts(tree1, '5')).toEqual(namesOf(old));
+    });
+
+    // A node bound to another item keeps what jQuery has on it; cleaning it with Knockout would remove that too.
+    it('keeps the nodes draggable when they are bound to the items of another array of children', () => {
+        const { ko } = window;
+        const model = itemsViewModel();
+        const { tree } = bindView(model, `<div data-ref="tree" data-bind="igTree: { dataSource: data, dragAndDrop: true,
+            bindings: { textKey: 'name', childDataProperty: 'children' } }"></div>`);
+        const child = treeParts(tree).node('0_0');
+        expect(child.hasClass('ui-draggable')).toBe(true);
+
+        model.data()[0].children = ko.observableArray(model.hierarchicalData().map((_, index) => new Item(index, `New ${index}`)));
+        tree.igTree('addNode', new Item(7, 'Seven description'));
+
+        expect(treeParts(tree).node('0_0')[0]).toBe(child[0]);
+        expect(nodeTexts(tree, '0')[0]).toBe('New 0');
+        expect(child.hasClass('ui-draggable')).toBe(true);
+        expect(() => tree.igTree('destroy')).not.toThrow();
     });
 });
