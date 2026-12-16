@@ -34,7 +34,8 @@ is left. Concretely:
 - GitHub workflows: `igniteui-ci.yml` lints, builds and tests the product, on every pull request: its jobs are
   the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
   rename its jobs without changing the branch protection. It also runs the tests of the API extractor
-  (`tools/api-extract`), in a job that is not a required check. `mvc-ci.yml` builds, tests
+  (`tools/api-extract`), in a job that is not a required check, and compiles a small TypeScript project against the
+  typings of the built packages. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
   Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. Publishing a GitHub release
   publishes packages for real, pre-releases included, so never publish one as a test. `npm-publish.yml` publishes the
@@ -112,7 +113,8 @@ in the same pull request. The root `README.md` is the public face of the product
   `build.mjs`). The bundle definitions in `build/bundles.mjs` are order-sensitive.
 - **Checking a build change.** The output for a released version can be compared with the published
   package: `npm run build -- --version <version>` and diff `dist/RELEASE` against
-  `@infragistics/ignite-ui-full@<version>`. The file lists must match; unminified files must match
+  `@infragistics/ignite-ui-full@<version>`. The file lists must match, apart from `index.d.ts`, which packages from
+  before #2553 do not have; unminified files must match
   apart from line endings.
 - **Build failures are deliberate.** The build stops on a script that is not valid JavaScript, a
   missing file in a bundle list, a clean-css warning, and an empty or malformed `--version`. Fix the
@@ -153,6 +155,13 @@ in the same pull request. The root `README.md` is the public face of the product
   repair the comment in its source rather than to special-case it in the tool: in `src` for the modules
   of this repository, open-source and commercial, by an issue for the cross-platform ones. Packages
   published before the repair keep the diagnostic.
+- **TypeScript typings.** The build generates `index.d.ts` for both packages from that model and the IntelliSense
+  stubs of the Excel library (`build/typings.mjs`; `docs/development.md`, *TypeScript typings*). To change a type,
+  change the doc comment it comes from; `build/typings-static.d.ts` is only for what the comments cannot describe.
+  The global names in it (`IgGrid`, `IgGridMethods`, `CellClickEvent`) are public API. A control or class without
+  doc comments gets no typings. After `npm run build`, `npm run check:typings` compiles `tests/typings/usage.ts`
+  against the packages. Do not publish `@types/ignite-ui` on DefinitelyTyped, by hand or as a stub: packages released
+  before depend on its `latest` version and would lose their typings to a stub.
 - **Dev samples.** Pages live in `samples/<control>/` or `samples/<control>/<feature>/`, named in lower case with
   hyphens; the navigation builds itself from the names. A page loads the product from `/ig/js/…` and `/ig/css/…` and
   jQuery, jQuery UI and jsRender from `/lib/…`, the URLs `samples/host` serves; any other library from a CDN over HTTPS
