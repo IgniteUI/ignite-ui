@@ -68,7 +68,9 @@ adds an entry under "Unreleased" in the same pull request.
   the tree replaced bound to the items. Each change added one more subscription to the observables of the items
   and more handlers to the tree, which kept the replaced nodes in memory until the item changed, also after the
   tree was removed. A child node removed with a tree's `removeAt` now disappears from the other trees and lists
-  bound to the same array also when no other node of that tree shows the array; they could keep showing it.
+  bound to the same array also when no other node of that tree shows the array, and when it was the last child;
+  they could keep showing it. A node whose array of children is empty, from the start or because its children were
+  removed, now shows the children the array gets later; only the tree whose `addNode` added them showed them.
   A node added with a tree's `addNode` no longer binds the nodes the tree already shows once more; every added
   node left more subscriptions and handlers, and a change of an item was applied to its node once for each.
   A node that shows another item, or another array of children, after a node is added no longer also follows the
@@ -83,6 +85,12 @@ adds an entry under "Unreleased" in the same pull request.
   to the array no longer keep showing it. Adding a child to an item whose children are `null` or not an observable
   array no longer throws an error.
   ([#2541](https://github.com/IgniteUI/ignite-ui/issues/2541))
+- igTree: with `checkboxMode: "triState"`, the data item of a node that loses a child (`removeAt`,
+  `removeNodesByValue`, or a child dragged away) gets the same checked state as its checkbox. It kept the state from
+  before: a checked node that lost its last child was shown unchecked, but took two clicks to be checked, and was
+  checked again when the tree was bound anew or, with the Knockout binding, when its item changed. A node that has a
+  partially checked child left, and no checked one, stays partially checked; it was shown unchecked.
+  ([#2555](https://github.com/IgniteUI/ignite-ui/pull/2555))
 - igTree Knockout binding: a tree that is destroyed, also by jQuery's `remove`, or removed by Knockout (an `if`
   that turns false, a `foreach` item that is removed), no longer stays in memory through the view model: the
   bindings of its nodes stayed subscribed to the items and to their arrays of children, and the binding of a

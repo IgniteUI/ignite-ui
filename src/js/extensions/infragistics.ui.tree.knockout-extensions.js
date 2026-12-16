@@ -37,6 +37,9 @@
 		// #2538: the key under which a node keeps an observable with the item, and a list of children one with
 		// the array, it is bound to.
 		BOUND_KEY = "igTreeKnockoutBoundTo",
+
+		// The key under which a node keeps an observable with the array of children it follows.
+		FOLLOWED_KEY = "igTreeKnockoutFollowedChildren",
 		bindNodes;
 
 	// #2538: runs callback without subscribing the computed that is evaluated (the update of a binding, or one of
@@ -94,18 +97,55 @@
 		}
 	}
 
+	// Shows the children of a node that has no list of them once the array gets some. The binding of the list cannot
+	// do it: the tree takes the list out when the array has no children left, and adds none to a node without any.
+	function followChildren(node, items, childDataProperty) {
+		var followed = ko.utils.domData.get(node, FOLLOWED_KEY);
+		if (followed) {
+			if (followed.peek() !== items) {
+				followed(items);
+			}
+			return;
+		}
+		if (!items) {
+			return;
+		}
+		followed = ko.observable(items);
+		ko.utils.domData.set(node, FOLLOWED_KEY, followed);
+		ko.computed({
+			read: function () {
+				var children = followed();
+				if (!children || !children().length || $(node).children("ul").length) {
+					return;
+				}
+				ignoreDependencies(function () {
+					var tree = $(node).closest(".ui-igtree"),
+						item = tree.igTree("nodeDataFor", $(node).attr("data-path"));
+
+					// When the items were put in another order, the tree still shows the old one and the path leads to
+					// another item, whose array addNode would add the children to.
+					if (item && item[ childDataProperty ] === children) {
+						tree.igTree("addNode", children(), $(node));
+					}
+				});
+			},
+			disposeWhenNodeIsRemoved: node
+		});
+	}
+
 	// #2538: binds the list of children of a node to the item's array of children, unless it is bound to it: then
 	// only its nodes are brought up to date. A bound node can have a list that is not bound yet, as the tree adds
 	// the list with the node's first child.
 	function bindChildren(node, item, bindings) {
-		var list = $(node).children("ul")[ 0 ], items;
-		if (!list) {
-			return;
-		}
-		items = item[ bindings.childDataProperty ];
+		var items = item && item[ bindings.childDataProperty ], list;
 
 		// The tree makes a plain array for a node that had none when its first child is added; nothing to bind to.
 		if (!ko.isObservable(items)) {
+			items = null;
+		}
+		followChildren(node, items, bindings.childDataProperty);
+		list = $(node).children("ul")[ 0 ];
+		if (!list || !items) {
 			return;
 		}
 		if (!isBoundTo(list, items)) {
@@ -243,7 +283,8 @@
 	ko.bindingHandlers.igTreeNodeCollection = {
 		init: function (element, valueAccessor) {
 			var options = valueAccessor(), bindings = options.bindings, ds = options.value,
-				addHandler, deleteHandler, tree = $(element).closest(".ui-igtree"), bound, unbindHandlers;
+				addHandler, deleteHandler, tree = $(element).closest(".ui-igtree"), bound, unbindHandlers,
+				node = $(element).parent("li");
 			bound = setBoundTo(element, ds);
 			addHandler = function (event, ui) {
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length > 1) {
@@ -253,10 +294,11 @@
 			deleteHandler = function (event, ui) {
 
 				// #2538: the list tells Knockout also when the child was removed from it. The other lists of the
-				// array used to do it, also those the tree had replaced, whose handlers stayed bound.
+				// array used to do it, also those the tree had replaced, whose handlers stayed bound. The node of
+				// the list is taken beforehand: with the last child, the tree has taken the list out of it by now.
 				var parentPath = ui.path.substring(0, ui.path.lastIndexOf(ui.owner.options.pathSeparator));
 				if ($(element).children("li").length !== ds().length ||
-					parentPath === $(element).parent("li").attr("data-path")) {
+					parentPath === node.attr("data-path")) {
 					ds.valueHasMutated();
 				}
 			};

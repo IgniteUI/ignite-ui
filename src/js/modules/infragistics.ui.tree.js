@@ -3339,13 +3339,16 @@ dataSourceType: "remoteUrl",
 		_updateParentCheckbox: function (parent) {
 			var checkbox = parent.children("span[data-role=checkbox]"),
 				checkIcon = checkbox.children("span"), checkState = checkbox.attr("data-chk"),
-				shouldBe, checkCount = 0, css = this.css;
+				shouldBe, checkCount = 0, partialCount = 0, css = this.css, nodeObj;
 			parent.children("ul").children("li").each(function () {
-				if ($(this).children("span[data-role=checkbox]").attr("data-chk") === "on") {
+				var state = $(this).children("span[data-role=checkbox]").attr("data-chk");
+				if (state === "on") {
 					checkCount++;
+				} else if (state === "partial") {
+					partialCount++;
 				}
 			});
-			if (checkCount === 0) {
+			if (checkCount === 0 && partialCount === 0) {
 				shouldBe = "off";
 			} else if (checkCount === parent.children("ul").children("li").length) {
 				shouldBe = "on";
@@ -3354,6 +3357,11 @@ dataSourceType: "remoteUrl",
 			}
 			if (checkState !== shouldBe) {
 				checkbox.attr("data-chk", shouldBe);
+
+				// The data item keeps the state too: a click on the checkbox, a new rendering of the node and the
+				// Knockout binding read it there.
+				nodeObj = this._constructNodeObject(parent);
+				nodeObj.data[ nodeObj.binding.checkedKey ] = shouldBe;
 				switch (shouldBe) {
 				case "partial":
 					checkIcon.removeClass(css.checkboxOn).removeClass(css.checkboxOff)
