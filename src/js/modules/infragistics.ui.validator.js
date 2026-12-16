@@ -1217,8 +1217,12 @@ $.widget("ui.igValidator",  $.ui.igWidget, {
 		this._addFieldIndications(options);
 	},
 	_findGroupTargets: function (target) {
-		if (target[ 0 ].name) {
-			return $("[name=" + target[ 0 ].name + "]", target[ 0 ].form || document);
+		var name = target[ 0 ].name;
+		if (name) {
+			/* compare the names: a name such as "Order.Items[0]" is not a valid attribute selector value */
+			return $(target[ 0 ].form || document).find("[name]").filter(function () {
+				return this.getAttribute("name") === name;
+			});
 		}
 		return target;
 	},
