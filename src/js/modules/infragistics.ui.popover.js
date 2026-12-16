@@ -664,7 +664,7 @@
 				currContent = this.options.contentTemplate || $.ig.encode(this._target[ 0 ].title);
 			} else if (this.options.selectors !== null && !this._target && !currContent) {
 				/* if no target and content are set, and the selectors is set than the title of the element will be displayed */
-				this.options.contentTemplate = function () { return $.ig.encode($(this).attr("title")); };
+				this.options.contentTemplate = function () { return $.ig.encode(this.getAttribute("title")); };
 			} else if (typeof currContent === "function" && this._target) {
 				currContent = this._getContentTemplate(this._target[ 0 ]);
 			}
