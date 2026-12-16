@@ -15,7 +15,8 @@
 //   the tree to the array again (`option("dataSource", …)`). It applies `igTreeNode` to each root node.
 // - `igTreeNode`, on a node's <li>, applies the item's observables to the node (`applyChangesToNode`:
 //   the text, or the node content template, the value, the link and the image), and applies
-//   `igTreeNodeCollection` to the <ul> of its children.
+//   `igTreeNodeCollection` to the <ul> of its children. A node whose child array is empty has no <ul>;
+//   it gets one when the array gets items.
 // - `igTreeNodeCollection` renders the children again when the child array has more or fewer items
 //   than the node has children, and applies `igTreeNode` to them.
 //

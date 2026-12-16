@@ -174,6 +174,10 @@ const REMOVALS = [
         ['One new', 'Two new'].forEach((name, index) => $tree.igTree('addNode', new Item(index, name), treeParts($tree).node('0')));
     }, (roots, children) => [roots.splice(5, 1), children.splice(0, 6, new Item(0, 'One new'), new Item(1, 'Two new'))]],
     ['every child node, through the view model', 'tree1', (_, model) => model.hierarchicalData.removeAll(), (_, children) => children.splice(0)],
+    ['every child node, through the view model, before new ones are pushed', 'tree1', (_, model) => {
+        model.hierarchicalData.removeAll();
+        ['One new', 'Two new'].forEach((name, index) => model.hierarchicalData.push(new Item(index, name)));
+    }, (_, children) => children.splice(0, 6, new Item(0, 'One new'), new Item(1, 'Two new'))],
     ['nodes by their value', 'tree1', ($tree) => $tree.igTree('removeNodesByValue', '2'), (roots, children) => [roots, children].forEach((items) => items.splice(1, 1))],
     ['a root node by its key', 'tree5', ($tree) => $tree.igTree('removeAt', '2'), (roots) => roots.splice(1, 1)],
     ['a root node with children by its key', 'tree5', ($tree) => $tree.igTree('removeAt', '3'), (roots) => roots.splice(2, 1)],

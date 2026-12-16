@@ -255,4 +255,111 @@ describe('igTree Knockout binding: child items', () => {
             expect(treeParts(view[name]).expander(parent), name).toHaveLength(0);
         }
     });
+
+    // A node whose array of children is empty has no list of them, whose binding shows the children of the others.
+    // The first and the last node of each tree have the array.
+    const INDEXES = { names: ['tree1', 'tree2', 'reference2'], children: 'hierarchicalData', nodes: ['0', '5'], child: '0_0' };
+    const KEYS = { names: ['tree5', 'tree6', 'reference5'], children: 'hierarchicalData2', nodes: ['1', '3'], child: '1_1' };
+    const removeLast = (array, $tree, { child }) => $tree.igTree('removeAt', child);
+    const assign = (array, added) => array(added);
+    const push = (array, added) => added.forEach((item) => array.push(item));
+    const addNode = (array, added, $tree, node) => added.forEach((item) => $tree.igTree('addNode', item, treeParts($tree).node(node)));
+    it.each([
+        ['an array assigned after removeAt removed the last child', INDEXES, 1, removeLast, assign],
+        ['items pushed after removeAt removed the last child', INDEXES, 1, removeLast, push],
+        ['nodes added with addNode after removeAt removed the last child', INDEXES, 1, removeLast, addNode],
+        ['an array assigned after removeAt removed the last child by its key', KEYS, 1, removeLast, assign],
+        ['items pushed after removeAt removed the last child by its key', KEYS, 1, removeLast, push],
+        ['nodes added with addNode after removeAt removed the last child by its key', KEYS, 1, removeLast, addNode],
+        ['items pushed after the view model removed all the children', INDEXES, 6, (array) => array.removeAll(), push],
+        ['items pushed to an array that was empty when the trees were bound', INDEXES, 0, () => {}, push],
+    ])('shows %s in every tree and list, bound', (_, shared, count, empty, fill) => {
+        const { names, nodes } = shared;
+        const model = itemsViewModel();
+        const array = model[shared.children];
+        array().splice(count);
+        const view = bindOldView(model, names);
+        const trees = names.slice(0, 2);
+        const expectInStep = () => {
+            expect(listNames(view[names[2]])).toEqual(namesOf(array));
+            for (const name of trees) {
+                for (const node of nodes) {
+                    expect(nodeTexts(view[name], node), `${name} ${node}`).toEqual(namesOf(array));
+                    expect(boundIndexes(view[name], array(), node), `${name} ${node}`).toEqual(array().map((_, index) => index));
+                    expect(treeParts(view[name]).expander(node), `${name} ${node}`).toHaveLength(array().length ? 1 : 0);
+                }
+            }
+        };
+
+        empty(array, view[trees[0]], shared);
+        expect(array()).toEqual([]);
+        expectInStep();
+
+        fill(array, [new Item(21, 'One new'), new Item(22, 'Two new')], view[trees[0]], nodes[0]);
+        expect(namesOf(array)).toEqual(['One new', 'Two new']);
+        expectInStep();
+
+        array()[0].name('Renamed');
+        array.push(new Item(23, 'Three new'));
+        expectInStep();
+
+        array.removeAll();
+        expectInStep();
+        array([new Item(31, 'Again')]);
+        expectInStep();
+    });
+
+    it('shows the items pushed to an empty array of children of a child node, and to those of the items pushed', () => {
+        const { ko } = window;
+        const model = itemsViewModel();
+        const leaf = new Item(7, 'Seven child', ko.observableArray([]));
+        model.hierarchicalData.push(leaf);
+        const view = bindOldView(model, ['tree1', 'tree2']);
+
+        const pushed = new Item(1, 'One grandchild', ko.observableArray([]));
+        leaf.children.push(pushed);
+        pushed.children.push(new Item(1, 'Below it'));
+
+        for (const name of ['tree1', 'tree2']) {
+            for (const parent of ['0', '5']) {
+                expect(nodeTexts(view[name], `${parent}_6`), `${name} ${parent}`).toEqual(['One grandchild']);
+                expect(nodeTexts(view[name], `${parent}_6_0`), `${name} ${parent}`).toEqual(['Below it']);
+            }
+        }
+    });
+
+    it('does not show the items pushed to the empty array of children an item had before it got another one, or none', () => {
+        const { ko } = window;
+        const model = itemsViewModel();
+        model.hierarchicalData.removeAll();
+        const old = model.hierarchicalData;
+        const [first, , third] = model.data();
+        third.children = old;
+        const { tree1 } = bindOldView(model, ['tree1']);
+
+        first.children = ko.observableArray([]);
+        third.children = null;
+        tree1.igTree('addNode', new Item(7, 'Seven description'));
+        old.push(new Item(1, 'Old child'));
+        first.children.push(new Item(1, 'New child'));
+
+        expect(nodeTexts(tree1, '0')).toEqual(['New child']);
+        expect(nodeTexts(tree1, '2')).toEqual([]);
+        expect(nodeTexts(tree1, '5')).toEqual(['Old child']);
+    });
+
+    // The tree keeps its nodes in the old order then, so that a node's path leads to another item.
+    it('adds no item pushed to an empty array of children to the array of another item once the items are in another order', () => {
+        const { ko } = window;
+        const model = itemsViewModel();
+        const [first, second] = [new Item(1, 'One', ko.observableArray([])), new Item(2, 'Two', ko.observableArray([]))];
+        model.data([first, second]);
+        bindOldView(model, ['tree1']);
+
+        model.data.reverse();
+        first.children.push(new Item(1, 'One child'));
+
+        expect(namesOf(first.children)).toEqual(['One child']);
+        expect(second.children()).toEqual([]);
+    });
 });
