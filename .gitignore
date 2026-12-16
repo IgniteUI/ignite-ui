@@ -14,17 +14,8 @@ lib-cov
 # Coverage directory used by tools like istanbul
 coverage
 
-# Test output folders for hint, JSCS, etc:
-jshint
-jscs
-src/instrumentedFiles
-qunit
-
 # nyc test coverage
 .nyc_output
-
-# Grunt intermediate storage (http://gruntjs.com/creating-plugins#storing-task-files)
-.grunt
 
 # node-waf configuration
 .lock-wscript
@@ -35,7 +26,6 @@ build/Release
 # Dependency directories
 node_modules
 jspm_packages
-bower_components
 
 # Optional npm cache directory
 .npm
@@ -99,7 +89,6 @@ bootstrap3 theme samples/Data-visualization/chart-types.html
 
 # Dependencies
 node_modules/
-bower_components/
 npm-shrinkwrap.json
 
 # Build and test output
@@ -120,7 +109,7 @@ TestResult.xml
 **/[Pp]ackages/*
 !/packages/*
 !**/[Pp]ackages/build/
-# The files of the old Bower package of the open-source controls, tracked until the Grunt build goes.
+# The manifests of the open-source package (build/open-source-package.mjs).
 !/build/packages/*
 *.nuget.props
 *.nuget.targets

@@ -16,11 +16,9 @@ is left. Concretely:
 - The open-source npm package, `ignite-ui`, builds with `npm run build:open-source`
   (`build/open-source-package.mjs`) into `dist/ignite-ui`. The build uses no private package. No workflow
   builds or publishes the package yet (#2315).
-- The old tooling of the open-source controls is still in the tree and no longer installs: `Gruntfile.js`,
-  `karma.conf.js`, `bower.json`, `.travis.yml`, `.jshintrc`, `build/config`, `build/Reporter*.js` and the QUnit
-  tests in `tests/unit`. The QUnit tests are being rewritten as Vitest specs (`tests/README.md`); the rest goes
-  when nothing needs it. Do not extend any of it. Two of its files are still read, as the manifests of the
-  `ignite-ui` package: `bower.json` and `build/packages/package.json`. Keep them until they have moved.
+- The old tooling of the open-source controls is gone: Grunt, karma, JSHint, JSCS, Travis and the QUnit tests in
+  `tests/unit`, which were rewritten as Vitest specs (#2318). Do not bring any of it back. The `ignite-ui` package
+  still ships a `bower.json`; it is one of the package's manifests in `build/packages`.
 - `apps/samples-browser`, `apps/script-combiner` and `apps/theme-exporter` are ASP.NET Core apps on .NET 10 (see
   their READMEs), sharing the ig-chrome library in `apps/shared`. The script combiner fetches the product versions
   it combines from the package feeds at runtime; the samples browser and the theme exporter take the product from
@@ -117,8 +115,8 @@ in the same pull request. The root `README.md` is the public face of the product
   release builds exclude them. `dist/ignite-ui` is the open-source package. Each build removes and writes
   only its own folders, so neither undoes the other, and the pack scripts' output stays too.
 - **Open-source package.** `build/open-source-package.mjs` builds `ignite-ui` from the scripts and the
-  `css` folder among the files `build/open-source.mjs` lists, the manifests `build/packages/package.json`
-  and `bower.json`, and the root `LICENSE` and `README.md`. It shares its steps with the product build
+  `css` folder among the files `build/open-source.mjs` lists, the manifests in `build/packages`
+  (`package.json` and `bower.json`), and the root `LICENSE` and `README.md`. It shares its steps with the product build
   through `build/steps.mjs`; it must not import `build/build.mjs`, which runs the product build and
   needs the private package. The package must not change for its users. Its combined files
   (`infragistics.core-lite.js`, `infragistics.lob-lite.js`, a text file per language) and its minifier
@@ -149,9 +147,8 @@ in the same pull request. The root `README.md` is the public face of the product
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
   the jQuery line; the libraries the product works with (jsRender, Knockout) and the Knockout mapping
   plugin some pages build their view models with are dev dependencies the harness loads. Specs are in `tests/spec`, helpers in `tests/harness` (imported as `#harness`), and
-  `tests/README.md` has the conventions, the pitfalls found so far and the guide for porting QUnit tests
-  (every old test case must have a new test that checks it, or a written reason why it was dropped, while
-  the assertion count need not match). Never change product code to make a test pass. Only a critical product
+  `tests/README.md` has the conventions, the pitfalls found so far and the rules the QUnit tests were ported by.
+  Never change product code to make a test pass. Only a critical product
   defect, a regression (behaviour that used to work, for example on jQuery 3 but not on jQuery 4)
   or a memory leak (handlers, elements or timers a widget leaves behind when it is destroyed)
   gets a test that stays red until it is fixed: no `it.fails`, `it.skip` or exclusions. It is

@@ -73,7 +73,6 @@ The tests that are red for a known product bug:
 
 | Key | Defect | Red tests | Lines | Issue |
 |---|---|---|---|---|
-| `TILEMANAGER-OPTION-MESSAGE` | igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` at runtime throws an error with an empty message: it reads `errorSettingOption` from its own resources, which do not have it (a regression since 17.2, when it read the splitter's text) | `tilemanager/splitter.spec.js` › *igTileManager splitterOptions after create* › *says why it refuses to change collapsible* | all | #2398 |
 
 A test's name (or the comment above it) carries the key and the issue number, for example
 `// Known bug <KEY>, #<issue> (tests/README.md): …`. When a fix lands, its tests turn green: remove the
@@ -114,7 +113,6 @@ tests/
   harness/              helpers the specs import as `#harness`
     server/             Node side: source resolution, the raw file server, jQuery lines
   data/                 shared test data (functions returning fresh copies)
-  unit/                 the QUnit tests of the open-source controls, until they are ported
 ```
 
 ## Writing a spec
@@ -210,15 +208,17 @@ in `<body>` (drop-downs, tooltips) and removes the test's request handlers.
 
 ## Porting QUnit tests
 
-The QUnit tests of the open-source controls, in [`unit/`](unit), are ported to Vitest with this setup
-(#2315). The Grunt and karma setup that ran them no longer installs, so they do not run until they are
-ported.
-The old tests were not written well, but their cases were built with intent, and many of them are
-regression tests added after a bug was found. **The gate of a port is the test cases:** every old
+The specs replaced QUnit tests: the pages of the commercial controls were ported first, and the tests of
+the open-source controls, which were in `tests/unit`, followed (#2318). Nothing is left to port. This
+section stays as the record of the rules the ports followed, which the mapping in each port's pull
+request refers to, and because most of its steps and its pitfalls hold for a new spec too.
+
+The old tests were not written well, but their cases were built with intent, and many of them were
+regression tests added after a bug was found. **The gate of a port was the test cases:** every old
 test case, meaning what it set out to check, has a new test that checks it, or the pull request says
-why it was dropped. A full rewrite is fine. The number of assertions is not expected to match: many old
-assertions could not fail or repeated each other. Port one page per pull request; for `unit/`, one
-control's folder, or one test file of a large folder.
+why it was dropped. A full rewrite was fine. The number of assertions was not expected to match: many
+old assertions could not fail or repeated each other. A pull request ported one page or, of the
+open-source tests, one control's folder or one test file of a large folder.
 
 1. **Read the old page and list the intent of each test.** Note the bug or work item number in its
    comment, if any. Expect noise: many tests check several unrelated things, and some check nothing
