@@ -216,12 +216,13 @@ export const DATA_TREES = ['tree1', 'tree2', 'tree7'];
 
 /**
  * What a user enters for an item, different from what any item has: the name "Item <number>", the
- * id "<number>" (Knockout's `value` binding writes text), a link and an image of its own. The image
- * is a data URI too, shorter than `nodeImage`'s, since the user types it key by key.
+ * id "<number>" (Knockout's `value` binding writes text), a link and an image of its own. The image is
+ * a data URI, so nothing is requested for it, and a short one, since the user types it key by key: with a
+ * whole SVG in it, the test ran out of time on a busy machine. The browser cannot draw it; the tests read
+ * the `src` only.
  */
 export function enteredFields(number) {
-    const image = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><title>${number}</title></svg>`;
-    return { name: `Item ${number}`, id: String(number), url: `https://example.com/${number}`, image };
+    return { name: `Item ${number}`, id: String(number), url: `https://example.com/${number}`, image: `data:image/gif,${number}` };
 }
 
 /**
