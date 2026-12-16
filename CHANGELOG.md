@@ -448,7 +448,7 @@ adds an entry under "Unreleased" in the same pull request.
   ([GHSA-5crp-9r3c-p9vr](https://github.com/advisories/GHSA-5crp-9r3c-p9vr)) severity vulnerabilities. A project that
   has older versions of those packages gets them updated when it installs or updates IgniteUI. The MVC 4 and MVC 5
   wrapper packages get Json.NET through IgniteUI: Json.NET 13 runs them through a binding redirect, which NuGet adds,
-  and by default reads JSON nested at most 64 levels deep. ([#2560](https://github.com/IgniteUI/ignite-ui/pull/2560))
+  and by default reads JSON nested at most 64 levels deep. ([#2560](https://github.com/IgniteUI/ignite-ui/pull/2560)) ([#2561](https://github.com/IgniteUI/ignite-ui/pull/2561))
 
 ## 25.1.3 - 2026-06-03
 
