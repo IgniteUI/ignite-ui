@@ -309,6 +309,39 @@ describe('igTree Knockout binding: child items', () => {
         expectInStep();
     });
 
+    // Knockout applies the item to the node again when a child is removed, also the state of the checkbox it holds.
+    const checkAndRemove = (checked, removed) => ($tree) => {
+        $tree.igTree('checkNode', $tree.igTree('nodeFromElement', treeParts($tree).node(checked)));
+        removed.forEach((path) => $tree.igTree('removeAt', path));
+    };
+    it.each([
+        ['a checked node that loses its last child', 1, checkAndRemove('0', ['0_0']), { 0: 'off', 1: 'off' }],
+        ['a node whose last child is moved to a checked node', 1, ($tree, model) => {
+            $tree.igTree('checkNode', $tree.igTree('nodeFromElement', treeParts($tree).node('1')));
+            $tree.igTree('addNode', model.data()[0].children()[0], treeParts($tree).node('1'));
+            $tree.igTree('removeAt', '0_0');
+        }, { 0: 'off', 1: 'on', '1_0': 'on', '1_1': 'on' }],
+        ['a node that loses its only unchecked child', 2, checkAndRemove('0_0', ['0_1']), { 0: 'on', '0_0': 'on', 1: 'off' }],
+        ['a node whose only child left is partially checked', 2, checkAndRemove('0_0_0', ['0_1']),
+            { 0: 'partial', '0_0': 'partial', '0_0_0': 'on', '0_0_1': 'off', 1: 'off' }],
+    ])('keeps the checkbox of %s right in triState mode, also when its item changes', (_, count, change, states) => {
+        const { ko } = window;
+        const item = (id, name, ...children) => new Item(id, name, ko.observableArray(children));
+        const leaves = () => [item(111, 'One leaf'), item(112, 'Two leaf')];
+        const children = [item(11, 'One child', ...(count > 1 ? leaves() : [])), item(12, 'Two child')].slice(0, count);
+        const model = { data: ko.observableArray([item(1, 'One', ...children), item(2, 'Two', item(21, 'Other child'))]) };
+        const { tree } = bindView(model, `<div data-ref="tree" data-bind="igTree: { dataSource: data, checkboxMode: 'triState',
+            bindings: { textKey: 'name', childDataProperty: 'children' } }"></div>`);
+        const shown = () => Object.fromEntries(Object.keys(states).map((path) => [path, treeParts(tree).checkState(path)]));
+
+        change(tree, model);
+        expect(shown()).toEqual(states);
+
+        model.data()[0].name('Renamed');
+        expect(nodeTexts(tree)).toEqual(['Renamed', 'Two']);
+        expect(shown()).toEqual(states);
+    });
+
     it('shows the items pushed to an empty array of children of a child node, and to those of the items pushed', () => {
         const { ko } = window;
         const model = itemsViewModel();

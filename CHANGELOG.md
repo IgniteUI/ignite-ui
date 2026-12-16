@@ -73,6 +73,12 @@ adds an entry under "Unreleased" in the same pull request.
   to the array no longer keep showing it. Adding a child to an item whose children are `null` or not an observable
   array no longer throws an error.
   ([#2541](https://github.com/IgniteUI/ignite-ui/issues/2541))
+- igTree: with `checkboxMode: "triState"`, the data item of a node that loses a child (`removeAt`,
+  `removeNodesByValue`, or a child dragged away) gets the same checked state as its checkbox. It kept the state from
+  before: a checked node that lost its last child was shown unchecked, but took two clicks to be checked, and was
+  checked again when the tree was bound anew or, with the Knockout binding, when its item changed. A node that has a
+  partially checked child left, and no checked one, stays partially checked; it was shown unchecked.
+  ([#2555](https://github.com/IgniteUI/ignite-ui/pull/2555))
 - igTree Knockout binding: a tree that is destroyed, also by jQuery's `remove`, or removed by Knockout (an `if`
   that turns false, a `foreach` item that is removed), no longer stays in memory through the view model: the
   bindings of its nodes stayed subscribed to the items and to their arrays of children, and the binding of a
