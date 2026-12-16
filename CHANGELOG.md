@@ -46,6 +46,11 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   on ASP.NET Core 1.0. Microsoft supports neither any more. Applications on .NET 5 or later are not
   affected; applications that run ASP.NET Core on .NET Framework can keep using an earlier version of
   the package. (IgniteUI/igniteui-jquery#17)
+- igPopover: without a `contentTemplate`, the popover shows the title of its element as text, as the browser shows a
+  title, both on a single target and with `selectors`. A title with markup, such as `Line 1<br/><b>Line 2</b>`, used to
+  show formatted and now shows its tags; `<` and `&` in a title were read as markup and entities. To show the markup of
+  titles the page trusts, as before, set `contentTemplate: function () { return this.getAttribute("title"); }`. Use it
+  only for such titles: the result is rendered as HTML. A `contentTemplate` is still HTML. ([#2547](https://github.com/IgniteUI/ignite-ui/pull/2547))
 
 ### Removed
 
@@ -54,16 +59,40 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 
 ### Fixed
 
+- igValidator: a validator on a checkbox or a radio whose name is not a plain identifier, such as the names
+  ASP.NET MVC writes for a model's properties and collections (`Order.Tags`, `Order.Items[0].Tags`), finds the
+  other checkboxes or radios of its group. Creating it threw `Syntax error, unrecognized expression`.
+  ([#2545](https://github.com/IgniteUI/ignite-ui/pull/2545))
+- igPivotDataSelector, igPivotGrid, igPivotView: the box shown while an item is dragged shows the item's whole
+  caption when the caption contains `$'`, `$&` or `` $` ``, such as `Revenue ($'000)`. It showed part of the caption
+  followed by markup. ([#2545](https://github.com/IgniteUI/ignite-ui/pull/2545))
 - igTree Knockout binding: a change of the data source, or of an array of children, no longer leaves the nodes
   the tree replaced bound to the items. Each change added one more subscription to the observables of the items
   and more handlers to the tree, which kept the replaced nodes in memory until the item changed, also after the
   tree was removed. A child node removed with a tree's `removeAt` now disappears from the other trees and lists
-  bound to the same array also when no other node of that tree shows the array; they could keep showing it.
+  bound to the same array also when no other node of that tree shows the array, and when it was the last child;
+  they could keep showing it. A node whose array of children is empty, from the start or because its children were
+  removed, now shows the children the array gets later; only the tree whose `addNode` added them showed them.
   A node added with a tree's `addNode` no longer binds the nodes the tree already shows once more; every added
   node left more subscriptions and handlers, and a change of an item was applied to its node once for each.
   A node that shows another item, or another array of children, after a node is added no longer also follows the
   item or the array it showed before.
   ([#2538](https://github.com/IgniteUI/ignite-ui/issues/2538))
+- igTree Knockout binding: a node removed with the tree's `removeAt` or `removeNodesByValue`, or dragged away, no
+  longer stays in memory through the view model. Its bindings stayed subscribed to the item, to the children and, in
+  a tree with a `primaryKey`, to the keys of the items before it, also after the tree was removed. The same goes for
+  the list of children of a node that loses its last child.
+  The children added with `addNode` to a root node that has none, or no longer has any, now show the changes of their
+  items and of the array of children, and when one of them is removed with `removeAt`, the other trees and lists bound
+  to the array no longer keep showing it. Adding a child to an item whose children are `null` or not an observable
+  array no longer throws an error.
+  ([#2541](https://github.com/IgniteUI/ignite-ui/issues/2541))
+- igTree: with `checkboxMode: "triState"`, the data item of a node that loses a child (`removeAt`,
+  `removeNodesByValue`, or a child dragged away) gets the same checked state as its checkbox. It kept the state from
+  before: a checked node that lost its last child was shown unchecked, but took two clicks to be checked, and was
+  checked again when the tree was bound anew or, with the Knockout binding, when its item changed. A node that has a
+  partially checked child left, and no checked one, stays partially checked; it was shown unchecked.
+  ([#2555](https://github.com/IgniteUI/ignite-ui/pull/2555))
 - igTree Knockout binding: a tree that is destroyed, also by jQuery's `remove`, or removed by Knockout (an `if`
   that turns false, a `foreach` item that is removed), no longer stays in memory through the view model: the
   bindings of its nodes stayed subscribed to the items and to their arrays of children, and the binding of a
@@ -402,6 +431,11 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   properties of undefined (reading 'files')`, and an upload created again on the same div posted a dropped file
   twice. Changing the `mode` option no longer binds another such handler, which made the upload add and post a
   dropped file twice. ([#2458](https://github.com/IgniteUI/ignite-ui/issues/2458))
+- igTree: a node whose primary key (when the bindings name a `primaryKey`) or value contains a quote keeps it in
+  its path and value. The quote ended the node's `data-path` or `data-value` attribute: a node keyed `O'Brien` got
+  the path `O`, and its children were lost. `nodeByPath`, `childrenByPath`, `expandToNode`, `removeAt` and drag and
+  drop work with such a node, also when a key has a backslash; a dragged node used to disappear from the tree.
+  ([#2547](https://github.com/IgniteUI/ignite-ui/pull/2547))
 
 ### Security
 

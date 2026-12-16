@@ -2,7 +2,11 @@
 import { afterAll, afterEach, beforeEach } from 'vitest';
 import { endClipboardTurn } from './clipboard.js';
 import { cleanup, snapshotBody } from './fixture.js';
+import { parkPointer } from './input.js';
 import { resetRemote, stopRemote } from './remote.js';
+
+// Before the spec file is imported, as some create widgets at their top level.
+await parkPointer();
 
 beforeEach(() => {
     snapshotBody();

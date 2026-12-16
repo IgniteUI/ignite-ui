@@ -69,6 +69,22 @@ describe('igValidator checkboxes and radios', () => {
         expect(events.at(-1).ui).toMatchObject({ valid: true, value: ['Option 2'] });
         await clickOutside();
     });
+
+    // ASP.NET MVC names the inputs of a model's properties and collections like the first two.
+    it.each(['Order.Tags', 'Order.Items[0].Tags', 'it\'s "quoted"'])('finds the group of checkboxes named %s', async (name) => {
+        const $form = html('<form action=""></form>');
+        for (const value of ['1', '2']) {
+            $('<input type="checkbox">').attr({ name, value, id: `box${value}` }).appendTo($form);
+        }
+        const $box2 = validate($('#box2'), { required: true, onchange: true, lengthRange: [2] });
+
+        await click($('#box1'));
+        expect($box2.igValidator('getErrorMessages')).toEqual(['At least 2 item(s) should be selected']);
+        await click($box2);
+
+        expect($box2.igValidator('getErrorMessages')).toEqual([]);
+        await clickOutside();
+    });
 });
 
 describe('igValidator selects', () => {

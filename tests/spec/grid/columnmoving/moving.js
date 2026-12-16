@@ -143,7 +143,10 @@ export function moveSubmenu($grid, key) {
 export async function openMoveSubmenu($grid, key) {
     await click(featureChooserItem($grid, key, 'ColumnMovingDropDown'));
     await vi.waitFor(() => {
-        if (!moveSubmenu($grid, key).is(':visible')) {
+        // It is visible as soon as the slide starts. A click that closes it during the slide does not last: the
+        // end of the slide shows it again.
+        const $submenu = moveSubmenu($grid, key);
+        if (!$submenu.is(':visible') || $submenu.is(':animated')) {
             throw new Error(`The "Move To" submenu of ${key} did not open.`);
         }
     });

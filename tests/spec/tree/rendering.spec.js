@@ -200,4 +200,23 @@ describe('igTree rendering', () => {
         expect(anchor.textContent).toBe('<All employees');
         expect(anchor.innerHTML).toBe('&lt;All employees');
     });
+
+    // A quote in a primary key or a value ended the node's data-path or data-value attribute, and the
+    // rest of it became markup.
+    it('keeps the quotes, ampersands and angle brackets of primary keys and values in data-path and data-value', () => {
+        const $tree = createTree({
+            dataSource: [{ Name: 'O\'Brien', Value: 'say "hi" & <go>', Children: [{ Name: 'R&D "lab"', Value: '\'' }] }],
+            bindings: {
+                textKey: 'Name', valueKey: 'Value', primaryKey: 'Name', childDataProperty: 'Children',
+                bindings: { textKey: 'Name', valueKey: 'Value', primaryKey: 'Name' },
+            },
+        });
+        const t = treeParts($tree);
+
+        expect(t.nodes().map((_, li) => [[$(li).attr('data-path'), $(li).attr('data-value')]]).get()).toEqual([
+            ['O\'Brien', 'say "hi" & <go>'],
+            ['O\'Brien_R&D "lab"', '\''],
+        ]);
+        expect(t.nodes().map((_, li) => $(li).children('a')[0].textContent).get()).toEqual(['O\'Brien', 'R&D "lab"']);
+    });
 });

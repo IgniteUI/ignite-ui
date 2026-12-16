@@ -117,7 +117,10 @@
 
         		$(".submit-container h3").show();
         		for (var i = 0 ; i < submittedValues.length; i++) {
-        			$("#results").append("<p class='result'><span class='result-name'>" + submittedValues[i].name.replace(/([A-Z])/g, ' $1') + ":</span>  " + submittedValues[i].value + "</p>");
+        			$("<p class='result'></p>")
+        				.append($("<span class='result-name'></span>").text(submittedValues[i].name.replace(/([A-Z])/g, ' $1') + ":"))
+        				.append(document.createTextNode("  " + submittedValues[i].value))
+        				.appendTo("#results");
         		}
 
         		return false;

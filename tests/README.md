@@ -315,6 +315,15 @@ open-source tests, one control's folder or one test file of a large folder.
   lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
   (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
   the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **What moves during a click is not clicked.** The browser fires a click only when the mouse is pressed and
+  released on the same element, and Playwright does not notice when the element moves in between. A message
+  that has faded out gives up its room, and what is below it jumps: a submit button did that in the middle of
+  a click (`validator/submit.spec.js`), once in hundreds of runs. Wait for the end of an animation before the
+  next click, not only for the element to show or hide (`messagesSettled` in `spec/validator/validator.js`,
+  `openMoveSubmenu` in `spec/grid/columnmoving/moving.js`).
+- **The pointer stays where the last spec file left it.** The files of a worker follow each other in one
+  browser page. The harness moves the pointer out of the page before each file (`parkPointer`), so nothing is
+  hovered when a file starts; within a file it stays where the last test left it.
 - **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
   Playwright's headless Chromium does not have, so the product takes the code paths it has for other
   browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { click, recordEvents } from '#harness';
 import {
-    enter, fields, fieldsForm, focusAndBlur, message, recordSubmits, validate, validatedInput, loadValidator,
+    enter, fields, fieldsForm, focusAndBlur, message, recordSubmits, submitForm, validate, validatedInput, loadValidator,
 } from './validator.js';
 
 const $ = await loadValidator(['igTextEditor']);
@@ -83,7 +83,7 @@ describe('igValidator form events', () => {
         const submits = recordSubmits($form);
         const events = recordEvents($form, FORM_EVENTS);
 
-        await click($form.find('input[type=submit]'));
+        await submitForm($form);
 
         expect(types(events)).toEqual(['formvalidating', 'validated', 'validated', 'validated', 'formvalidated', 'formerror']);
         const { ui } = events.at(-1);
@@ -100,7 +100,7 @@ describe('igValidator form events', () => {
         $('#grpEdit1').val('a');
         $('#igCheckboxEditor').igCheckboxEditor('option', 'checked', true);
 
-        await click($form.find('input[type=submit]'));
+        await submitForm($form);
 
         expect(types(events)).toEqual(['formsuccess']);
         expect(submits).toEqual([false]);
@@ -118,7 +118,7 @@ describe('igValidator form events', () => {
         });
         const events = recordEvents($form, FORM_EVENTS);
 
-        await click($form.find('input[type=submit]'));
+        await submitForm($form);
 
         expect(types(events)).toEqual(['formvalidating']);
         expect(args.owner).toBe($form.data('igValidator'));

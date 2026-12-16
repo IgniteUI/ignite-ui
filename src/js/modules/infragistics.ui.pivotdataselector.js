@@ -1545,7 +1545,8 @@
 					revert: false,
 					helper: function () {
 						var markup;
-						markup = $($this._const.dragHelperMarkup.replace("{0}", $(this).text()));
+						markup = $($this._const.dragHelperMarkup.replace("{0}", ""));
+						markup.find("strong").text($(this).text());
 						markup.addClass($this.css.invalidDropIndicator)
 							.find("span")
 							.addClass("ui-icon  ui-icon-cancel");
