@@ -660,10 +660,11 @@
 			currContent = this.options.contentTemplate;
 			if ((typeof currContent === "string" || !currContent) && this._target) {
 				/* the content is with priority over the title in case when target is set */
-				currContent = this.options.contentTemplate || this._target[ 0 ].title || "";
+				/* a title is text: it is encoded, as the content is HTML */
+				currContent = this.options.contentTemplate || $.ig.encode(this._target[ 0 ].title);
 			} else if (this.options.selectors !== null && !this._target && !currContent) {
 				/* if no target and content are set, and the selectors is set than the title of the element will be displayed */
-				this.options.contentTemplate = function () { return $(this).attr("title"); };
+				this.options.contentTemplate = function () { return $.ig.encode($(this).attr("title")); };
 			} else if (typeof currContent === "function" && this._target) {
 				currContent = this._getContentTemplate(this._target[ 0 ]);
 			}
