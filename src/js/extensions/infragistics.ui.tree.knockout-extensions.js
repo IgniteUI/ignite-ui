@@ -103,6 +103,11 @@
 			return;
 		}
 		items = item[ bindings.childDataProperty ];
+
+		// The tree makes a plain array for a node that had none when its first child is added; nothing to bind to.
+		if (!ko.isObservable(items)) {
+			return;
+		}
 		if (!isBoundTo(list, items)) {
 			setBoundTo(list, items);
 			ko.applyBindingsToNode(list, {
@@ -140,9 +145,22 @@
 				alive = ko.observable(true),
 				destroy, removeAt;
 			addHandler = function (event, ui) {
-				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length <= 1) {
+				var depth = ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length,
+					parent;
+				if (depth <= 1) {
 					ds.valueHasMutated();
 					bindNodes($(element).find(".ui-igtree-noderoot"), ds(), options.bindings);
+					return;
+				}
+
+				// #2541: the tree adds the list of children of a node with its first child. The list that the node is
+				// in binds the new one, but a root node is in no such list.
+				parent = ui.element.closest(".ui-igtree-noderoot");
+				if (depth === 2 && !ko.utils.domData.get(parent.children("ul")[ 0 ], BOUND_KEY)) {
+					ignoreDependencies(function () {
+						var index = $(element).find(".ui-igtree-noderoot").index(parent);
+						bindNodes(parent, [ ds()[ index ] ], options.bindings);
+					});
 				}
 			};
 			deleteHandler = function () {
