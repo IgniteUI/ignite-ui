@@ -68,6 +68,8 @@ empty or malformed `--version` fails the build.
 | `build/open-source.mjs` | The open-source files of `src` |
 | `build/steps.mjs` | The steps the builds are made of: stamping, copying, combining and minifying files |
 | `build/fs-utils.mjs` | File and glob helpers |
+| `build/typings.mjs`, `build/typings-static.d.ts` | The TypeScript typings of the packages (see [TypeScript typings](#typescript-typings)) |
+| `build/check-typings.mjs` | `npm run check:typings`: compiles a small TypeScript project against the built packages |
 | `build/open-source-package.mjs` | `npm run build:open-source`: the `ignite-ui` npm package (see [below](#building-the-open-source-package)) |
 | `build/package/` | The `package.json` and readme files of the two published packages |
 | `build/nuget.mjs` | `npm run pack:nuget`: the `IgniteUI` and `IgniteUI.JP` NuGet packages |
@@ -89,6 +91,7 @@ empty or malformed `--version` fails the build.
 | `dist/RELEASE/debug` | Unminified files |
 | `dist/RELEASE/en`, `dist/RELEASE/ja` | Minified files and combined bundles; published as `@infragistics/ignite-ui-full` |
 | `dist/TRIAL/en`, `dist/TRIAL/ja` | The same with the licensing module added; published as `@infragistics/ignite-ui-trial` |
+| `dist/RELEASE/index.d.ts`, `dist/TRIAL/index.d.ts` | The TypeScript typings, the same file in both packages |
 
 The build removes and writes only these two folders. Whatever else is in `dist/`, such as the open-source
 package or the packages of the pack scripts, stays as it is.
@@ -101,7 +104,8 @@ The build fails when:
   visualization package generates incorrectly; they are listed in `KNOWN_UNPARSABLE` in `build/build.mjs` and
   shipped unminified;
 - a bundle list in `build/bundles.mjs` names a file that does not exist;
-- a style sheet cannot be minified without losing part of it (any error or warning from clean-css).
+- a style sheet cannot be minified without losing part of it (any error or warning from clean-css);
+- two things in the typings get the same global name.
 
 ## Building the open-source package
 
@@ -178,6 +182,41 @@ npm ci
 node src/cli.mjs ../../dist/RELEASE/debug/js --out ignite-ui.api.json --report report.md
 npm test
 ```
+
+The TypeScript typings of the packages are made from the same model.
+
+## TypeScript typings
+
+The packages `@infragistics/ignite-ui-full` and `@infragistics/ignite-ui-trial` contain their TypeScript
+typings, `index.d.ts`. The product build generates them with [`build/typings.mjs`](../build/typings.mjs), from the
+API model of the unminified modules and of the IntelliSense stubs of the Excel library in the xplatform package.
+Nothing generated is committed. The CDN archive has the same file in its `typings` folder.
+
+```bash
+npm run build                # the typings are the last step
+npm run check:typings        # compiles tests/typings/usage.ts against both packages
+node build/typings.mjs       # only the typings, from the last build, into dist/index.d.ts; lists the types it does not know
+```
+
+**To change a type, change the doc comment** in `src` that it comes from. The script maps the words of the comments
+to TypeScript (`TYPES` in `build/typings.mjs`). A word it does not know becomes `any` and the build prints it: it is
+usually a misspelled type. A control or a class without any doc comment is not in the typings. What the comments
+cannot describe, such as `$.ig.loader`, is written by hand in
+[`build/typings-static.d.ts`](../build/typings-static.d.ts).
+
+**The names are public API.** Everything in the file is global, and customers' code names it: `IgGrid`,
+`IgGridColumn`, `IgGridMethods`, `CellClickEvent`, `Infragistics.DataSource`. The names and the shape are those
+`@types/ignite-ui` had; the comment at the top of the script describes them. Renaming or removing one is a breaking
+change and needs a changelog entry.
+
+`npm run check:typings` compiles the project in strict mode, the declarations included, with the jQuery typings of
+jQuery 1.9, 3 and 4. It also fails when a name is one the browser's own typings have. CI runs it after the product
+build. Add a line to [`tests/typings/usage.ts`](../tests/typings/usage.ts) for what must keep compiling.
+
+**`@types/ignite-ui`** on DefinitelyTyped is no longer updated; its last version, 20.1.6, describes Ignite UI 20.1.
+Do not send it a new version by hand, and do not retire it with DefinitelyTyped's `not-needed` script. The packages
+released before depend on its `latest` version, and the script publishes a `latest` without declarations, so new
+installs of those packages would lose their typings.
 
 ## Lint
 

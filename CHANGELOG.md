@@ -30,6 +30,12 @@ adds an entry under "Unreleased" in the same pull request.
   as jQuery 4 reads and sets them. Pages on earlier versions of jQuery work as before.
   ([#2302](https://github.com/IgniteUI/ignite-ui/issues/2302)) ([#2304](https://github.com/IgniteUI/ignite-ui/issues/2304))
   (#73) (#90) (#94) (#97) (#103) (#133)
+- TypeScript: the npm packages `@infragistics/ignite-ui-full` and `@infragistics/ignite-ui-trial` contain the typings
+  of their own version. They no longer depend on `@types/ignite-ui`, which describes Ignite UI 20.1. The typings
+  have the controls, options, methods and events added since then, the Excel library (`$.ig.excel`), and the
+  `extend` method of the `$.ig` classes, which custom editor providers for igGrid are made with. To use them, name
+  the package in `tsconfig.json`: `"types": ["@infragistics/ignite-ui-full"]`. The `typings` folder on the CDN has
+  the same file. ([#2553](https://github.com/IgniteUI/ignite-ui/issues/2553))
 
 ### Changed
 
@@ -44,6 +50,24 @@ adds an entry under "Unreleased" in the same pull request.
   on ASP.NET Core 1.0. Microsoft supports neither any more. Applications on .NET 5 or later are not
   affected; applications that run ASP.NET Core on .NET Framework can keep using an earlier version of
   the package. (#17)
+- TypeScript: code written for `@types/ignite-ui` 20.1 can need changes to compile with the typings in the packages.
+  Nothing changes at run time. ([#2553](https://github.com/IgniteUI/ignite-ui/issues/2553))
+  - TypeScript 5 and earlier loaded `@types/ignite-ui` without being told to. The package has to be named in the
+    `types` of `tsconfig.json`.
+  - Methods the controls no longer have, or do not document, are not members of what `$(…).data("igDateEditor")`
+    returns: the drop-down and spin methods of igMaskEditor, the drop-down methods of igDateEditor and some of
+    igDatePicker, `getSelectedText`, `getSelectionStart` and `getSelectionEnd` of the numeric editors, `selectDate` of
+    igTimePicker, `getLegend` of igChartLegend, and `changeGlobalLanguage` and `changeGlobalRegional` of the igGrid
+    and igTreeGrid features. Calls such as `$(…).igDateEditor("showDropDown")` still compile.
+  - Methods and event arguments that give an element are typed as `JQuery`, which they are, and no longer as `string`.
+  - The types of the internal widgets igEditorFilter, igLoading and igTooltip are gone, and so are those of the
+    classes for the selection and the responsive modes of igGrid (`SelectionCollection`, `BootstrapMode` and others)
+    and of the classes `SimpleTextMarkerTemplate`, `ToolbarHelper`, `DvCommonWidget` and `igTemplating`.
+    `$.ig.tmpl` is still typed.
+  - The classes of the validation rules have the names they have at run time: `Infragistics.igValidatorRequiredRule`,
+    not `IgValidatorRequiredRule`.
+  - The event types `DragEvent`, `ErrorEvent` and `ProgressEvent` are `IgDragEvent`, `IgErrorEvent` and
+    `IgProgressEvent`. The old names changed the types of the browser's own events.
 
 ### Removed
 

@@ -709,7 +709,17 @@
 
 	$.ig.EditorProvider = $.ig.EditorProvider || Class.extend({
 		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
-			/* create handlers cache */
+			/* Creates the editor of a column. A custom provider overrides it: it calls this._super with the same arguments, creates the editor and returns its element.
+				paramType="object" The functions the provider calls when the user changes the editor: keyDown and textChanged.
+				paramType="string" The key of the column.
+				paramType="object" optional="true" The options of the editor, from the column settings.
+				paramType="number" optional="true" The tab index of the editor.
+				paramType="string" optional="true" The format of the column.
+				paramType="$" optional="true" The element to create the editor on. When it is not given, the provider creates one.
+				returnType="$" The element of the editor, which the grid places in the cell. The base provider creates no editor and returns nothing.
+			*/
+
+			// create handlers cache
 			this.handlers = {};
 			this.userHandlers = {};
 			this.options = editorOptions || {};
@@ -787,7 +797,7 @@
 	});
 	$.ig.EditorProviderBase = $.ig.EditorProviderBase || $.ig.EditorProvider.extend({
 		createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
-			/* call parent createEditor */
+			// call parent createEditor
 			this._super(callbacks, key, editorOptions, tabIndex, format, element);
 			/* all editors inheriting from the base one have a text changed event we need to handle */
 			this.handlers.textChangeHandler = $.proxy(this.textChanged, this);

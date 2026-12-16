@@ -77,7 +77,7 @@
             splitterNoScroll: "ui-igsplitter-no-scroll"
         },
         options: {
-            /* type="string|number|null Gets/Sets the width of the container."
+            /* type="string|number|null" Gets/Sets the width of the container.
             ```
                 //Initialize
                 $('.selector').igTileManager({

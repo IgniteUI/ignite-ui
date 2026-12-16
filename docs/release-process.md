@@ -82,7 +82,7 @@ If the licensed release did not start, run *trigger licensed release* by hand wi
 2. **Builds the client files** (Ubuntu): `npm run build -- --version <version>`. Then it packs:
    - the two npm packages, with `npm pack`;
    - the CDN archive (`npm run pack:cdn`), laid out as the Azure DevOps build laid it out: the English licensed files,
-     with the TypeScript definitions in `typings/`, under `<patch>/` (`0-beta.1/` for a pre-release; the old build used
+     with the TypeScript typings of the build in `typings/`, under `<patch>/` (`0-beta.1/` for a pre-release; the old build used
      its build counter), and the English trial files under `latest/`. The scripts and style sheets are gzipped under
      their own names, as the CDN serves them.
 3. **Builds the wrappers** (`packages/mvc`, Windows): MVC 4 and MVC 5 with Visual Studio's MSBuild, and the ASP.NET

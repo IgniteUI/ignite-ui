@@ -1,9 +1,7 @@
 {
   "name": "@infragistics/ignite-ui-full",
   "version": "17.2.123",
-  "dependencies": {
-    "@types/ignite-ui": "latest"
-  },
+  "types": "index.d.ts",
   "peerDependencies": {
     "jquery": ">=1.9.1",
     "jquery-ui": ">=1.10.5"
