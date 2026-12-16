@@ -334,7 +334,8 @@ open-source tests, one control's folder or one test file of a large folder.
   editing to another cell, it focuses the editor, and again on a 5 ms timer (`_activateEditor`). The
   second time the editor applies `selectionOnFocus` again (selecting all its text) and takes the focus
   back from any other editor, so a key or click that comes first can be undone: the caret End put at
-  the end of a time, a Shift+Tab to another editor. Usually the timer wins, so such a test fails only
-  now and then (#2512). `startEdit`, `editCell` and `addRow` in `spec/grid/updating/updating.js` wait
-  for it; after starting an edit through the API or moving it with keys, wait with `refocused()` from
-  there before the next input.
+  the end of a time, a Shift+Tab to another editor. Typed text can be lost too: the editor takes it as
+  its value on keyup, and a second focus between the input and the keyup puts the old value back into
+  the field. Usually the timer wins, so such a test fails only now and then (#2512, #2514). `startEdit`,
+  `editCell` and `addRow` in `spec/grid/updating/updating.js` wait for it; after starting an edit
+  through the API or moving it with keys, wait with `refocused()` from there before the next input.
