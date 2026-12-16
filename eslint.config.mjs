@@ -121,8 +121,6 @@ export default [
             'dist/', 'coverage/', 'test-results/',
             // Not covered here: the wrappers, the apps and the samples.
             'apps/', 'demos/', 'packages/', 'samples/',
-            // The Grunt and karma tooling and the QUnit tests it runs, until they are replaced.
-            'Gruntfile.js', 'karma.conf.js', 'build/Reporter*.js', 'build/packages/', 'tests/unit/', 'tests/test-patch.js',
         ],
     },
     {

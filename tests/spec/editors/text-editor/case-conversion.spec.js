@@ -21,8 +21,7 @@ describe('igTextEditor toUpper and toLower', () => {
     });
 
     // Bug 209012: text that came into the field without key presses kept its case. A drop goes the way a
-    // paste goes (the editor reads the field after it), without the clipboard, which the spec files that
-    // run at the same time share.
+    // paste goes (the editor reads the field after it).
     it.each([
         ['toUpper', 'NewVal1', 'NEWVAL1'],
         ['toLower', 'NewVal1', 'newval1'],

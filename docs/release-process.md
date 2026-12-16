@@ -1,17 +1,23 @@
 # Release process
 
-How a release of Ignite UI for jQuery is versioned, built and signed from this repository. It replaces the
-classic Azure DevOps definitions: one build per product and volume (`ignite-ui-25.1`, `ignite-ui-mvc-25.1`),
-queued by hand after their variables had been edited for the release, and signed on an on-premises machine.
+How a release of Ignite UI for jQuery is versioned, built, signed and published.
 
-> **Not in effect at present.** The release workflow this page describes, `.github/workflows/release.yml`, was
-> removed when the product moved into this repository (#2311). Its runs end with the built product as workflow
-> artifacts, and the artifacts of a public repository can be downloaded by anyone. The page describes the process
-> as it was designed; it applies again once releases are wired up for this repository (#2315). Until then,
-> publishing a GitHub release here starts nothing.
+> **Publishing a GitHub release publishes packages,** for real and at once, so do not publish one to try something.
+> [Trying a build](#trying-a-build) says how to try one.
 
-Publishing is not wired up yet. A release run ends with workflow artifacts, which are kept for one day. Publishing
-to the feeds and the CDN will be added by #30, #31 and the CDN deployment.
+A release has two parts, which publishing a GitHub release in this repository starts:
+
+| Part | Workflow | Publishes |
+|---|---|---|
+| The open-source package | [`npm-publish.yml`](../.github/workflows/npm-publish.yml) in this repository | `ignite-ui` on npmjs.org |
+| The whole product | `ignite-ui-licensed-release.yml` in the private `IgniteUI/igniteui-actions` repository | the licensed and trial npm and NuGet packages ([where they go](#where-the-packages-go)) |
+
+The product is not built here because the artifacts of a public repository can be downloaded by anyone.
+[`trigger-licensed-release.yml`](../.github/workflows/trigger-licensed-release.yml) sends the release's tag to
+`igniteui-actions`, which builds the tagged commit of this repository with the scripts of that commit.
+
+The CDN archive and the source and symbols archives are built but not published yet. They wait for infrastructure
+work (IgniteUI/igniteui-jquery#32 and IgniteUI/igniteui-jquery#355).
 
 ## Versions
 
@@ -46,7 +52,7 @@ Every package and assembly is versioned from it:
   wrapper).
 
 Nothing in the repository is edited for a release; the release build stamps every version. The committed
-placeholders stay: `0.0.1` in `packages/igniteui/package.json`, `<build_number>` in the sources, and the MVC wrapper's
+placeholders stay: `0.0.1` in the root `package.json`, `<build_number>` in the sources, and the MVC wrapper's
 `AssemblyVersion.cs`.
 
 ## Starting a release
@@ -54,49 +60,60 @@ placeholders stay: `0.0.1` in `packages/igniteui/package.json`, `<build_number>`
 A release is started by **publishing a GitHub release**. Its tag is the product version, exactly: `25.2.3`, with no
 `v`.
 
-- Tick *Set as a pre-release* exactly when the version has a label. The workflow stops if the two disagree.
+- Tick *Set as a pre-release* exactly when the version has a label. `npm-publish.yml` stops if the two disagree. The
+  licensed release does not get the setting and goes by the version alone.
 - Create the tag on the commit to release, normally on `master`.
 - A draft release starts nothing; publishing it does.
 
-`.github/workflows/release.yml` runs from the tagged commit. It also runs:
+If the licensed release did not start, run *trigger licensed release* by hand with the tag to send it again.
 
-- by hand (*Run workflow*), with a version and signing turned on or off, to try a build without a release;
-- on pull requests that change the release tooling, versioned `0.0.0-ci.<run number>`. Such a run executes the pull
-  request's own code, so it gets neither the strong-name key nor the signing jobs: it only checks that everything
-  builds and packs. Dependabot and fork pull requests get no secrets and skip it.
+### Trying a build
 
-## What a release run does
+- **The open-source package:** run *npm publish* here by hand with a version. It does everything but publish.
+- **The whole product:** run *Ignite UI for jQuery Licensed Release Pipeline* in `igniteui-actions` by hand, with a
+  version that has not been released (`26.1.0-ci.1`), `ref` set to a branch of this repository, signing off and the
+  dry run on. It builds and packs everything, checks the NuGet packages against the feeds and runs
+  `npm publish --dry-run`. A build from a branch is never published.
 
-1. **Checks the version** against the rules above and works out every derived version.
-2. **Builds the client files** (`packages/igniteui`, Ubuntu): `npm run build -- --version <version>`. Then it packs:
+## What a licensed release run does
+
+1. **Checks the version** against the rules above, works out every derived version and looks up the tag's commit. Every
+   job builds that commit, even if the tag moves during the run.
+2. **Builds the client files** (Ubuntu): `npm run build -- --version <version>`. Then it packs:
    - the two npm packages, with `npm pack`;
-   - the CDN archive, laid out as the Azure DevOps build laid it out: the English licensed files, with the
-     TypeScript definitions in `typings/`, under `<patch>/` (`0-beta.1/` for a pre-release; the old build used its
-     build counter), and the English trial files under `latest/`. The scripts and style sheets are gzipped under
+   - the CDN archive (`npm run pack:cdn`), laid out as the Azure DevOps build laid it out: the English licensed files,
+     with the TypeScript definitions in `typings/`, under `<patch>/` (`0-beta.1/` for a pre-release; the old build used
+     its build counter), and the English trial files under `latest/`. The scripts and style sheets are gzipped under
      their own names, as the CDN serves them.
 3. **Builds the wrappers** (`packages/mvc`, Windows): MVC 4 and MVC 5 with Visual Studio's MSBuild, and the ASP.NET
    Core wrapper with the dotnet CLI (`npm run build`). They are strong-named with the organization's key, which the
    job writes from the `IG_STRONG_NAME_KEY` secret to a temporary file and deletes afterwards. The same job builds the
    source archive (the wrappers' sources as they were built, without the build files, the tests and the unbuilt
    projects) and the symbols archive (the wrappers' `.pdb` files), with `npm run pack:archives`.
-4. **Signs the wrapper assemblies** (Authenticode, Windows) with the certificate in Azure Key Vault, then checks the
-   signatures against the pinned certificate.
+4. **Signs the wrapper assemblies** (Authenticode, Windows), then checks the signatures against the pinned certificate.
 5. **Packs** the NuGet packages (Windows), each in four variants: English and Japanese (`.JP`), licensed and trial.
-   - `IgniteUI` from `packages/igniteui/IgniteUI.nuspec` and `IgniteUIJP.nuspec` (`npm run pack:nuget` there);
+   - `IgniteUI` from `IgniteUI.nuspec` and `IgniteUIJP.nuspec` (`npm run pack:nuget` at the root);
    - `Infragistics.Web.Mvc.4`, `.5` and `Infragistics.Web.AspNetCore` (`npm run pack:nuget` in `packages/mvc`).
 
    It checks that the packed assemblies are strong-named with the organization's key and signed.
-6. **Signs the NuGet packages** with the same certificate and checks the signatures.
-7. **Uploads the artifacts**, kept for one day:
+6. **Checks the NuGet packages against their feeds:** all of them are there, they depend on each other at this
+   release's version, and none is on a feed already from another build. Nothing is published if this fails.
+7. **Signs the NuGet packages** with the same certificate and checks the signatures.
+8. **Publishes** the npm and NuGet packages ([below](#where-the-packages-go)), once all of the above has succeeded.
 
-   | Artifact | Contents |
-   |---|---|
-   | `npm` | `infragistics-ignite-ui-full-<version>.tgz`, `infragistics-ignite-ui-trial-<version>.tgz` |
-   | `nuget-licensed` | the 8 licensed packages: `IgniteUI`, `Infragistics.Web.Mvc.4`, `.5`, `Infragistics.Web.AspNetCore`, each with `.JP` |
-   | `nuget-trial` | the 8 trial packages, with the same IDs |
-   | `source-and-symbols` | `IgniteUI_<year><volume>.<patch>_Source.zip`, `IgniteUI_<year><volume>.<patch>_Symbols.zip` |
-   | `cdn` | `IgniteUI_CDN_Files.zip` |
-   | `nuget-unsigned` | all 16 packages before they are signed; the only NuGet artifact of a run without signing |
+The run keeps these artifacts for 30 days:
+
+| Artifact | Contents |
+|---|---|
+| `npm` | `infragistics-ignite-ui-full-<version>.tgz`, `infragistics-ignite-ui-trial-<version>.tgz` |
+| `nuget-licensed` | the 8 licensed packages: `IgniteUI`, `Infragistics.Web.Mvc.4`, `.5`, `Infragistics.Web.AspNetCore`, each with `.JP` |
+| `nuget-trial` | the 8 trial packages, with the same IDs |
+| `source-and-symbols` | `IgniteUI_<year><volume>.<patch>_Source.zip`, `IgniteUI_<year><volume>.<patch>_Symbols.zip` |
+| `cdn` | `IgniteUI_CDN_Files.zip` |
+| `nuget-unsigned` | all 16 packages before they are signed; the only NuGet artifact of a run without signing. Kept for one day when the run signs |
+
+The other artifacts (`npm-licensed-package`, `npm-trial-package`, `client-files`, `wrapper-binaries` and
+`wrapper-binaries-signed`) pass files from one job to the next and are kept for one day.
 
 Licensed and trial NuGet packages share their IDs, as before: the trial ones differ in title, description and, for
 `IgniteUI`, in the files (the licensing module and the watermark). They are told apart by the feed they go to.
@@ -105,13 +122,15 @@ Licensed and trial NuGet packages share their IDs, as before: the trial ones dif
 
 Signing follows igniteui-blazor's release (`igniteui-blazor-lite-release.yml`). The certificate never leaves the
 organization's code-signing Key Vault; the signing jobs log in with OpenID Connect as a managed identity whose
-federated credentials are managed in `IgniteUI/igniteui-actions`. This repository's credential admits only jobs in its **`nuget-org-publish`
-environment**, which needs a maintainer's approval, once for the assemblies and once for the packages, and accepts
-only version tags and `master`. The signing jobs use the `sign` tool (`dotnet tool run sign`, pinned in
+federated credentials are managed in `IgniteUI/igniteui-actions`. The credential of the release admits only jobs in that
+repository's **`nuget-org-publish` environment**, which needs a maintainer's approval, once for the assemblies and once
+for the packages. The signing jobs use the `sign` tool (`dotnet tool run sign`, pinned in
 `.config/dotnet-tools.json`). Every signature is checked against the certificate fingerprints pinned in
-`.github/signing/IG.authenticode-certificates.sha256`, with igniteui-blazor's scripts in `.github/scripts`.
+`.github/signing/IG.authenticode-certificates.sha256`, with igniteui-blazor's scripts in `.github/scripts`. The tool's
+version, the fingerprints and the scripts are those of the tagged commit of this repository.
 
-npm packages cannot be Authenticode-signed. Their provenance is attested when they are published (#30).
+npm packages cannot be Authenticode-signed. `ignite-ui` has npm's provenance attestation, which trusted publishing
+adds. The licensed and trial packages have none yet (IgniteUI/igniteui-jquery#30).
 
 Strong naming is not a security boundary (Microsoft says so), so the strong-name key is an organization secret
 rather than a Key Vault key. It stays out of the repository, and the public key is pinned: the release fails if an
@@ -120,44 +139,65 @@ customers' configuration files bind to that token.
 
 ## Pinned inputs
 
-The client files are built from inputs pinned in `packages/igniteui/package.json`, so a tag records them:
+The controls are built from the tagged commit. The data visualization modules come from
+`@infragistics/ignite-ui-xplatform`, a version on the private feed that the root `package.json` pins, so a tag records
+it too.
 
-- the open-source controls: the `ignite-ui` dependency, a commit of
-  [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui);
-- the data visualization modules: `@infragistics/ignite-ui-xplatform`, a version on the private feed.
-
-Raise either in a pull request before the release, with a changelog entry when it brings a fix or a feature
-(`CLAUDE.md`, rule 9).
+Raise it in a pull request before the release, with a changelog entry when it brings a fix or a feature (`CLAUDE.md`,
+rule 9).
 
 ## Branches
 
 Releases are tagged on `master`. When `master` moves on to the next volume while the current one still needs service
-releases, cut a branch for that volume from its last release tag (`26.1`, for example). It carries the same release
-workflow and builds, so its releases work the same way.
+releases, cut a branch for that volume from its last release tag (`26.1`, for example). It carries the same builds and
+workflows, so its releases work the same way.
 
-The branches of 25.1 and older (`17.2` … `24.2`) are not built here: they contain only the client files and none of
-this tooling. A service release of those volumes, if one is ever needed, goes through the Azure DevOps definitions.
+Volumes up to 25.1 are not released from here: their branches in this repository (`16.2` … `24.1`) contain only the
+open-source controls and none of this tooling. A service release of those volumes, if one is ever needed, goes through
+the Azure DevOps definitions.
 
 ## Order of operations
 
-1. **Pinned inputs:** raise `ignite-ui` or the xplatform package if the release needs it (pull request).
+1. **Pinned inputs:** raise the xplatform package if the release needs it (pull request).
 2. **Changelog:** in a pull request, rename `Unreleased` in `CHANGELOG.md` to `<version> - <yyyy-mm-dd>` and start a
    new, empty `Unreleased`. Pre-releases keep `Unreleased`.
 3. **Release:** publish a GitHub release on the merge commit, with the tag `<version>` and the changelog section as its
    notes; tick *Set as a pre-release* for a pre-release.
-4. **Approve signing:** approve the two `nuget-org-publish` deployments when the release run asks for them.
-5. **Check the artifacts** within the day: package IDs, versions, contents, signatures.
-6. **Publish:** not wired yet (#30, #31, CDN deployment).
+4. **Approve the open-source package:** the `npm` deployment of the *npm publish* run in this repository.
+5. **Approve the licensed release:** the `nuget-org-publish` deployments of its run in `igniteui-actions`. It asks three
+   times: to sign the assemblies, to sign the NuGet packages and to publish to nuget.org. Approve them within a day,
+   because the files passed between the jobs are kept for a day only. Before the third one, check the `nuget-trial`
+   artifact: a version on nuget.org cannot be replaced or deleted.
+6. **Check the packages** on the feeds: IDs, versions, npm tags, signatures.
+7. **Take the archives** that are not published yet from the run's artifacts, within 30 days.
+
+If a publish job fails, use *Re-run failed jobs*, not *Re-run all jobs*. The job skips the NuGet packages that are on the
+feed already. A new build has other files, and the run refuses to publish them next to packages of the first one.
 
 ## Where the packages go
 
-To be wired by #30, #31 and the CDN deployment. The Azure DevOps release definitions published:
+Pre-releases go to the same places as releases.
 
 | What | Where |
 |---|---|
-| npm `@infragistics/ignite-ui-full` | the licensed feed, `packages.infragistics.com` |
-| npm `@infragistics/ignite-ui-trial` | the internal staging feed only |
+| npm `ignite-ui` | npmjs.org |
+| npm `@infragistics/ignite-ui-full`, `@infragistics/ignite-ui-trial` | the licensed feed, `packages.infragistics.com` |
 | NuGet licensed packages | the licensed feed, `packages.infragistics.com` |
 | NuGet trial packages | nuget.org |
-| CDN archive | `cdn-na.infragistics.com/igniteui/<year>.<volume>/`: trial files in `latest/`, licensed files in a folder per release |
-| Source and symbols archives | an internal file share, for the customer download pages |
+| CDN archive | not published yet (IgniteUI/igniteui-jquery#32). Azure DevOps put it under `cdn-na.infragistics.com/igniteui/<year>.<volume>/`: trial files in `latest/`, licensed files in a folder per release |
+| Source and symbols archives | not published yet (IgniteUI/igniteui-jquery#355). Azure DevOps copied them to an internal file share, for the customer download pages |
+
+The settings outside the repositories' files are described in [`development.md`](development.md#building-the-open-source-package)
+for npmjs.org, and in the README of `igniteui-actions` for the other feeds.
+
+### npm tags
+
+Every npm package gets its tag by the same rules, so that no tag moves to an older version, whatever the order of the
+releases:
+
+| Version | Tag |
+|---|---|
+| the newest release | `latest` |
+| the newest pre-release | `next` |
+| the newest release of an older line | the tag of its line, `release-25.2` |
+| any other version | a tag of its own, `release-25.2.3` |

@@ -9,8 +9,9 @@ Your pull request will undergo a review and if approved will be merged. All chec
 
 In order to perform all the necessary checks before pulling your changes in, you need to run  
 
-    npm install
-    npx grunt verify
+    npm ci
+    npm run lint
+    npm test
 
 # Workflow
 When working on an issue for the Ignite UI for jQuery repository, you need to be aware of and to follow a correct status workflow. We have created a number of status labels in order to communicate well what the current status of a single issue/pull request is. The statuses are as follows:
@@ -50,7 +51,7 @@ When fixing a bug you need to follow these guidelines:
    * e.g. `K.D. June 28th, 2016 #1234 Adding this comment as an example`
    * e.g. `K.D. June 28th, 2016 https://github.com/IgniteUI/ignite-ui/issues/1234 Adding this comment as an example`
 2. Write unit tests that cover your change. The test should fail prior to your change and pass after it
-3. Run JSHint, JSCS, Unit tests and make sure they all pass
+3. Run the lint and the tests (`npm run lint`, `npm test`) and make sure they all pass
 4. Pull request your changes and reference the issue. Use the following title/description format.
    * Title: `<Issue Number> <Change Title>` Description: `closes <Issue Number> <Longer Description>`
    * e.g. Title: `#123 Changing foo to bar` Description: `closes #123`

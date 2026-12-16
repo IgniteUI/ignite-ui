@@ -206,8 +206,7 @@ export function localISOString(date) {
 // Dragging text onto the field: the same as in the igPercentEditor specs (pull request #2409, not on this
 // branch), which handle text aligned to the right too. A drop goes through the same code as a paste
 // (`_pasteHandler`), with the text in the drag's own data. The specs use it for text that comes from
-// outside: the clipboard is shared with the spec files that run at the same time, and a copy in one
-// spoils a paste in another.
+// outside.
 
 /**
  * A piece of the page the user can drag `text` from: a draggable element in the fixture that puts

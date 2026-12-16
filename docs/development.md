@@ -13,7 +13,7 @@ wired to the layout yet; #2315 tracks what is left.
 |---|---|---|
 | [`src`](../src) | The controls: scripts in `js`, style sheets and themes in `css`. Open-source and commercial modules sit side by side (see [Licenses](#licenses)) | npm `ignite-ui` (open-source controls); npm `@infragistics/ignite-ui-full` and `@infragistics/ignite-ui-trial`, NuGet `IgniteUI` and `IgniteUI.JP`, and the CDN (the whole product) |
 | [`build`](../build) | The builds of the product and of the open-source package, plain Node scripts | |
-| [`tests`](../tests) | The tests: Vitest specs in `spec`, their helpers in `harness`, and the QUnit tests of the open-source controls in `unit` until they are ported | |
+| [`tests`](../tests) | The tests: Vitest specs in `spec` and their helpers in `harness` | |
 | [`tools`](../tools) | Tools around the product: `api-extract` reads the API doc comments into a JSON model (see [API model](#api-model)) | |
 | [`packages/mvc`](../packages/mvc) | Server-side wrappers: `Infragistics.Web.Mvc` (MVC 4 and 5) and `Infragistics.Web.AspNetCore` | NuGet `Infragistics.Web.Mvc.4`, `Infragistics.Web.Mvc.5`, `Infragistics.Web.AspNetCore` (each with a `.JP` variant) |
 | [`apps/samples-browser`](../apps/samples-browser) | The samples browser site (ASP.NET Core on .NET 10, English and Japanese) | Website |
@@ -23,12 +23,6 @@ wired to the layout yet; #2315 tracks what is left.
 | [`samples`](../samples) | Developer demo pages and the ASP.NET Core wrapper samples, with a host that serves them from the sources | Not shipped |
 | [`demos`](../demos) | Older demo pages of the open-source controls | Not shipped |
 | [`docs`](.) | This guide and the release process | |
-
-Still in the tree from the open-source controls' old tooling, and no longer installed: `Gruntfile.js`,
-`karma.conf.js`, `bower.json`, `.travis.yml`, `.jshintrc`, `build/config` and `build/Reporter*.js`. They go
-when the QUnit tests are ported. Two files are still read, as the manifests of the `ignite-ui` package:
-`bower.json` and `build/packages/package.json` (see
-[Building the open-source package](#building-the-open-source-package)).
 
 ## Licenses
 
@@ -129,7 +123,7 @@ build. It uses no private package. As in the product build, an empty or malforme
 | `js/i18n/infragistics-<language>.js` | The text of every control in one language |
 | `js/infragistics.core-lite.js`, `js/infragistics.lob-lite.js` | The modules, combined. The lists are in the script and are order-sensitive |
 | `css` | The `css` folder of `src` with its style sheets minified, and `css/structure/infragistics.css`, which combines the ones in `css/structure/modules` |
-| `package.json`, `bower.json` | `build/packages/package.json` and the root `bower.json`, with the version |
+| `package.json`, `bower.json` | The manifests in `build/packages`, with the version |
 | `LICENSE`, `README.md` | The files at the root of the repository |
 
 Nothing of `src` is read but files that `build/open-source.mjs` lists. The build fails when:
@@ -155,7 +149,22 @@ from the few places where a newer version of a minifier writes the same code dif
 25.1.3 have `0.0.1` in their scripts and in `bower.json`, whatever their version, because their workflow
 set the version only in `package.json`: build with `--version 0.0.1` to compare with one of them.
 
-Nothing publishes the package from this repository yet (#2315).
+Publishing a GitHub release publishes the package:
+[`npm-publish.yml`](../.github/workflows/npm-publish.yml) builds it from the release's tag, with the tag as
+the version, and publishes it to npmjs.org. A pre-release gets the npm tag `next`, the newest release `latest`,
+and a service release of an older line the tag of its line (`release-25.2`), so that it does not become
+`latest`. A version older than the one such a tag is on gets a tag of its own (`release-25.2.3`), so no tag moves
+back. Run the workflow by hand with a version to try it: it does everything but publish.
+
+Publishing needs two settings outside the repository's files:
+
+- **The GitHub environment `npm`** (*Settings > Environments*), with required reviewers and *Deployment branches
+  and tags* limited to tags that match `*.*.*`. Set it up before the first release: GitHub creates a missing
+  environment by itself, without any protection.
+- **The trusted publisher of `ignite-ui` on npmjs.org**: this repository, `npm-publish.yml` and the environment
+  `npm`. An entry without the environment must be removed, because it trusts the workflow file on every branch.
+  npm cannot change an entry, only add and remove it, and a new one expires unless a version is published with it
+  within two days.
 
 ## API model
 
@@ -218,7 +227,7 @@ A test that covers a known critical product bug stays red until the bug is fixed
 test is a regression.
 
 [`tests/README.md`](../tests/README.md) explains how a spec loads the product, the helpers, the pitfalls
-found so far, and how the QUnit tests in `tests/unit` are ported (#2318).
+found so far, and the rules the QUnit tests were ported by (#2318).
 
 ## Building the wrappers
 
@@ -246,8 +255,11 @@ package in `node_modules`, so a change to a control shows when the page is refre
 
 ## Releases
 
-[`release-process.md`](release-process.md) describes how a release is versioned, built and signed. It is
-not in effect at present: releases are being set up for this repository (#2315).
+Publishing a GitHub release publishes packages for real: the open-source package to npmjs.org (see
+[Building the open-source package](#building-the-open-source-package)), and the licensed and trial npm and NuGet
+packages, which a private repository builds from the release's tag.
+[`release-process.md`](release-process.md) describes how a release is versioned, built, signed and published, and
+how to try one.
 
 ## Branches
 

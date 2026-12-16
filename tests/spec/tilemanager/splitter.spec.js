@@ -100,8 +100,8 @@ describe('igTileManager splitterOptions after create', () => {
         expect(() => $element.igTileManager({ splitterOptions: { [option]: true } })).toThrow(Error);
     });
 
-    // Known bug TILEMANAGER-OPTION-MESSAGE, #2398 (tests/README.md): the error has an empty message
-    // since 17.2: it reads errorSettingOption from the tile manager's resources, which do not have it.
+    // The message is the tile manager's own errorSettingOption. From 17.2 until #2398 was fixed its
+    // resources did not have it, and the error had an empty message.
     it('says why it refuses to change collapsible', () => {
         const $element = tileManager({ enabled: true, collapsible: false, collapsed: false });
 
