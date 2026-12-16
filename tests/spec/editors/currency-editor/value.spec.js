@@ -1,10 +1,10 @@
 // igCurrencyEditor: its value. While it has focus the field shows the plain number (the edit text: the
 // decimal separator, but no symbol and no groups), and the editor takes the typed number as its value
-// when the focus leaves. Text with the currency symbol, given to the value or insert method, is read
-// as the number. The hidden input next to the field holds the plain number, which a form submits.
+// when the focus leaves. Text with the currency symbol, given to the value or insert method or pasted,
+// is read as the number. The hidden input next to the field holds the plain number, which a form submits.
 import { describe, expect, it } from 'vitest';
-import { fixture } from '#harness';
-import { createEditor, loadEditors } from '../editors.js';
+import { copyText, fixture } from '#harness';
+import { createEditor, loadEditors, paste } from '../editors.js';
 import { enterText, MESSAGES, retype } from '../numeric-editor/numeric-editor.js';
 
 const $ = await loadEditors();
@@ -99,15 +99,14 @@ describe('igCurrencyEditor insert', () => {
         expect(editor.text()).toBe('$575.00');
     });
 
-    // A paste goes the same way: the editor reads the field with the pasted text in it. Real paste is not
-    // used here: spec files run side by side and share the clipboard, and another file's paste tests
-    // (numeric-editor/paste.spec.js) then paste what this one copied.
-    it('reads text with the symbol and groups over the selected text in edit mode', async () => {
+    // A paste goes the same way as an insert: the editor reads the field with the pasted text in it.
+    it('reads pasted text with the symbol and groups over the selected text in edit mode', async () => {
         const editor = createEditor('igCurrencyEditor', { value: 1 });
+        await copyText('$1,234.56');
         await editor.focus();
         editor.setCaret(0, editor.text().length);
 
-        editor.call('insert', '$1,234.56');
+        await paste();
         expect(editor.text()).toBe('1234.56');
 
         await editor.blur();

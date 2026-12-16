@@ -76,8 +76,64 @@ export function igniteTestServer() {
     ];
 }
 
+// Whose turn it is to use the clipboard (see ../clipboard.js). The spec files of a run are open in one
+// browser at the same time and share its clipboard; this server is the one place all of them talk to.
+const clipboard = {
+    /** The turn that has the clipboard, null when it is free. */
+    owner: null,
+    /** When that turn got it. */
+    since: 0,
+    /** The turns that asked for it and wait, in the order they first asked: `{ owner, seen }`. */
+    waiting: [],
+};
+
+// A turn ends when its paste is done, or with its test at the latest, well within the tests' timeout
+// (15 s). A turn older than this belongs to a spec file that went away (a closed or crashed page).
+const CLIPBOARD_TURN_LIMIT = 20000;
+
+// A waiting turn asks again every few milliseconds. One that has not asked for this long has given up
+// (its test timed out) and must not hold up those behind it.
+const CLIPBOARD_WAIT_LIMIT = 2000;
+
 /** Commands the browser side calls through `commands` from `vitest/browser`. */
 export const igniteCommands = {
+    /**
+     * Gives the clipboard to the turn `owner` if it is free and nobody asked for it earlier, and tells
+     * whether `owner` has it now. A turn that is told no asks again; the turns are served in the order
+     * they first asked, so a spec file that copies again and again does not keep the others waiting.
+     */
+    igClipboardTake(_context, owner) {
+        const now = Date.now();
+        if (clipboard.owner === owner) {
+            return true;
+        }
+        if (clipboard.owner !== null && now - clipboard.since > CLIPBOARD_TURN_LIMIT) {
+            clipboard.owner = null;
+        }
+        clipboard.waiting = clipboard.waiting
+            .filter((turn) => turn.owner === owner || now - turn.seen <= CLIPBOARD_WAIT_LIMIT);
+        let asking = clipboard.waiting.find((turn) => turn.owner === owner);
+        if (asking) {
+            asking.seen = now;
+        } else {
+            asking = { owner, seen: now };
+            clipboard.waiting.push(asking);
+        }
+        if (clipboard.owner !== null || clipboard.waiting[0] !== asking) {
+            return false;
+        }
+        clipboard.waiting.shift();
+        clipboard.owner = owner;
+        clipboard.since = now;
+        return true;
+    },
+    /** Ends the turn `owner`: frees the clipboard if it has it, and stops it waiting if it does. */
+    igClipboardGive(_context, owner) {
+        if (clipboard.owner === owner) {
+            clipboard.owner = null;
+        }
+        clipboard.waiting = clipboard.waiting.filter((turn) => turn.owner !== owner);
+    },
     /** Resolves a load request into ordered script and style sheet URLs; see sources.mjs. */
     igResolve(_context, request) {
         return resolve(request);
