@@ -144,7 +144,8 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         {
             var request = this.GetHttpContext().Request;
             int? port = request.Host.Port;
-            string scheme = request.Scheme;
+            // The page writes the root URL into the samples' descriptions as it is: http or https, nothing else.
+            string scheme = request.IsHttps ? "https" : "http";
             string host = request.Host.Host;
             string appPath = request.PathBase.Value;
 
