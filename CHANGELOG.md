@@ -52,6 +52,13 @@ adds an entry under "Unreleased" in the same pull request.
 
 ### Fixed
 
+- igValidator: a validator on a checkbox or a radio whose name is not a plain identifier, such as the names
+  ASP.NET MVC writes for a model's properties and collections (`Order.Tags`, `Order.Items[0].Tags`), finds the
+  other checkboxes or radios of its group. Creating it threw `Syntax error, unrecognized expression`.
+  ([#2545](https://github.com/IgniteUI/ignite-ui/pull/2545))
+- igPivotDataSelector, igPivotGrid, igPivotView: the box shown while an item is dragged shows the item's whole
+  caption when the caption contains `$'`, `$&` or `` $` ``, such as `Revenue ($'000)`. It showed part of the caption
+  followed by markup. ([#2545](https://github.com/IgniteUI/ignite-ui/pull/2545))
 - igTree Knockout binding: a change of the data source, or of an array of children, no longer leaves the nodes
   the tree replaced bound to the items. Each change added one more subscription to the observables of the items
   and more handlers to the tree, which kept the replaced nodes in memory until the item changed, also after the

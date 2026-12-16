@@ -28,7 +28,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public bool HasView { get { return !string.IsNullOrEmpty(View); } }
         public bool HasTypeScript { get { return !string.IsNullOrEmpty(TypeScript); } }
         public bool HasAngular { get { return !string.IsNullOrEmpty(Angular); } }
-        public bool HasReact { get { return !string.IsNullOrEmpty(React); } }
         public bool HasController { get { return !string.IsNullOrEmpty(Controller); } }
         public bool HasAspNetMvcCode { get { return this.HasView || this.HasModel || this.HasController; } }
         public bool HasSeparatedSampleCode
@@ -50,7 +49,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public string TypeScript { get; set; }
         public string Angular { get; set; }
         public string AngularModule { get; set; }
-        public string React { get; set; }
         public string Controller { get; set; }
         public string ThemeDirectory { get; set; }
         public string RunningSampleID
@@ -73,7 +71,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Entities
         public string TypeScriptCodeID { get { return this.RunningSampleID + "TypeScript"; } }
         public string AngularCodeID { get { return this.RunningSampleID + "Angular"; } }
         public string AngularModuleCodeID { get { return this.RunningSampleID + "AngularModule"; } }
-        public string ReactCodeID { get { return this.RunningSampleID + "React"; } }
         public bool IsFile { get; set; }
         public byte[] File { get; set; }
         public NameValueCollection FileResponseHeaders { get; set; }

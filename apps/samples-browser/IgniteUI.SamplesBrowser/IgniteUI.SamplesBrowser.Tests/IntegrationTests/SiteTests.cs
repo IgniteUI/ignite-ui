@@ -89,9 +89,10 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/js-data/Customers")).StatusCode);
             Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/TypeScriptSamples/grid/typescript.js")).StatusCode);
 
-            // "..%5C" is "..\": on Windows it reached .js files outside the folder (here Scripts/jquery-3.4.1.js).
-            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js/..%5CScripts%5Cjquery-3.4.1")).StatusCode);
-            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js-data/..%5CScripts%5Cjquery-3.4.1")).StatusCode);
+            // "..%5C" is "..\": on Windows it reached .js files outside the folder (here data-files/Customers.js and
+            // js/map-helper.js, which the routes above serve from their own folders).
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js/..%5Cdata-files%5CCustomers")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js-data/..%5Cjs%5Cmap-helper")).StatusCode);
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/TypeScriptSamples/..%5Cjs%5Cgrid/typescript.js")).StatusCode);
             // An unknown control was a NullReferenceException (500).
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/TypeScriptSamples/no-such-control/typescript.js")).StatusCode);
