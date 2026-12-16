@@ -391,6 +391,12 @@ adds an entry under "Unreleased" in the same pull request.
   properties of undefined (reading 'files')`, and an upload created again on the same div posted a dropped file
   twice. Changing the `mode` option no longer binds another such handler, which made the upload add and post a
   dropped file twice. ([#2458](https://github.com/IgniteUI/ignite-ui/issues/2458))
+- igTree: a node whose primary key (when the bindings name a `primaryKey`) or value contains a quote keeps it in
+  its path and value. The quote ended the node's `data-path` or `data-value` attribute: a node keyed `O'Brien` got
+  the path `O`, and its children were lost. ([#2547](https://github.com/IgniteUI/ignite-ui/pull/2547))
+- igPopover: without a `contentTemplate`, the popover shows the title of its element as text, as the browser shows
+  a title: `Fish & <b>chips</b>` shows as it is. `<` and `&` in a title were read as markup and entities. A
+  `contentTemplate` is still HTML. ([#2547](https://github.com/IgniteUI/ignite-ui/pull/2547))
 
 ### Security
 
