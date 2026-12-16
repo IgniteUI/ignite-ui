@@ -307,6 +307,34 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode, "a token without its cookie");
         }
 
+        /// <summary>
+        /// ASP.NET Core makes a page with a token "no-store", and Back from the preview then loses the visitor's variables:
+        /// Firefox doesn't restore the fields, and browsers ask to resubmit the form of a page that answered a post.
+        /// </summary>
+        [TestMethod]
+        public async Task ThePagesWithFormsCanBeRestoredByBack()
+        {
+            using HttpClient client = _factory.Client();
+            string token = await TokenAsync(client);
+            const string Less = "@brand-primary: #00aa55;";
+            var pages = new Dictionary<string, HttpResponseMessage>
+            {
+                ["upload"] = await client.GetAsync(Base + "theme/upload"),
+                ["customize"] = await client.GetAsync(Base + "theme/customize?theme=default"),
+                ["preview"] = await client.PostAsync(Base + "theme/preview", Form(token, ("theme", "default"), ("lessContent", Less))),
+                ["back to customize"] = await client.PostAsync(Base + "theme/customize", Form(token, ("theme", "default"), ("lessContent", Less))),
+                ["an uploaded file customized"] = await client.PostAsync(Base + "theme/upload", Upload(token, "customize", "variables.less", Less)),
+            };
+            foreach ((string page, HttpResponseMessage response) in pages)
+            {
+                Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, page);
+                Token(await response.Content.ReadAsStringAsync());
+                CacheControlHeaderValue cache = response.Headers.CacheControl;
+                Assert.IsFalse(cache.NoStore, page + ": no-store");
+                Assert.IsTrue(cache.Private && cache.NoCache, page + ": the token stays out of shared caches");
+            }
+        }
+
         [TestMethod]
         public async Task ThePagesWithFormsSetOnlyTheAntiforgeryCookie()
         {

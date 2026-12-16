@@ -57,7 +57,9 @@ apps/theme-exporter/
   - dotless gets a file reader that refuses every file, because the app inlines the theme's own imports itself.
 - **Antiforgery tokens.** Every form carries an antiforgery token (`@Html.AntiForgeryToken()`), and every post is
   refused without it (`[ValidateAntiForgeryToken]`, 400). The keys that protect the tokens are kept in
-  `ThemeExporter:DataProtectionKeysPath` (see *Hosting*).
+  `ThemeExporter:DataProtectionKeysPath` (see *Hosting*). The pages with a token are sent as `private, no-cache`, not
+  with ASP.NET Core's `no-store`, with which Back from the preview loses the visitor's variables: Firefox doesn't
+  restore the fields, and browsers ask to resubmit the form of a page that was the response to a post.
 - **Preview:** the preview frame gets the compiled CSS as a `data:` URL, with its image and font URLs pointed at the
   theme's folder, so the CSS can't end the markup it is in. It runs the product's licensed `core`, `lob` and `dv`
   scripts.
@@ -139,7 +141,7 @@ The tests compile the product's real themes, so they need the npm package.
     reset (IgniteUI/ignite-ui#2236);
   - refused variables, uploads that are too large or not `.less`;
   - requests that try to read other files;
-  - the security headers, the antiforgery check and its cookie.
+  - the security headers, the antiforgery check and its cookie, and that Back can restore the pages with forms.
 
 `theme-exporter-ci.yml` runs them on pull requests that change the app, `apps/shared` or the samples browser's page
 assets, and checks that the app publishes.
