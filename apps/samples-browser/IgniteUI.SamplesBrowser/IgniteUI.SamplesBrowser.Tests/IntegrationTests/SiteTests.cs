@@ -81,6 +81,24 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         }
 
         [TestMethod]
+        public async Task SampleDescriptionLinksStartWithTheRootUrlOfTheRequest()
+        {
+            // "~" in a sample's description is the root URL of the site: the request's scheme, host and path base.
+            // The samples are cached; the root URL of the first request was kept in the cached description and
+            // given to every later request.
+            foreach (string scheme in new[] { "http", "https", "http" })
+            {
+                using HttpClient client = _english.CreateClient(new Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactoryClientOptions
+                {
+                    AllowAutoRedirect = false,
+                    BaseAddress = new System.Uri(scheme + "://localhost"),
+                });
+                string page = await client.GetStringAsync("/combo/keyboard-navigation");
+                StringAssert.Contains(page, "<a href=\"" + scheme + "://localhost/help/igcombo-keyboard-navigation\">", scheme);
+            }
+        }
+
+        [TestMethod]
         public async Task FileRoutesServeOnlyTheirFolder()
         {
             using HttpClient client = Client(_english);

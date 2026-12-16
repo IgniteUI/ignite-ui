@@ -59,6 +59,10 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
         public bool HasHelpTopics { get { return this.HelpTopics.Count() > 0; } }
         public bool HasForumLinks { get { return this.ForumLink != null; } }
         public Sample Sample { get; private set; }
+        /// <summary>The sample's description, with "~" replaced by the root URL of this request.</summary>
+        public string Description { get; private set; }
+        /// <summary>The sample's short description, with "~" replaced by the root URL of this request.</summary>
+        public string ShortDescription { get; private set; }
         public IEnumerable<HelpTopic> HelpTopics
         {
             get
@@ -160,16 +164,17 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.ViewModels
             this.Sample.Control.GenerateHelpLinks(this.Resources, config);
             this.Sample.LoadHelpTopics(config);
             this.Sample.LoadApiLinks(config);
-			this.Sample.Description = this.Url.ReplaceRelativeUrls(sample.Description);
-			if (this.Sample.ShortDescription != null)
+			// The sample is cached and shared by every request: the URLs of this request go into the view model.
+			this.Description = this.Url.ReplaceRelativeUrls(sample.Description);
+			if (sample.ShortDescription != null)
 			{
-				this.Sample.ShortDescription = this.Url.ReplaceRelativeUrls(sample.ShortDescription);
+				this.ShortDescription = this.Url.ReplaceRelativeUrls(sample.ShortDescription);
 			}
 
-            string val = sample.IsOverview ? sample.Control.Description : sample.Description;
-			if (!sample.IsOverview && sample.ShortDescription != null)
+            string val = sample.IsOverview ? sample.Control.Description : this.Description;
+			if (!sample.IsOverview && this.ShortDescription != null)
 			{
-				val = sample.ShortDescription + val;
+				val = this.ShortDescription + val;
 			}
             if (!string.IsNullOrEmpty(val))
                 val = val.Replace("\n", "").Replace("\r", "").Trim();

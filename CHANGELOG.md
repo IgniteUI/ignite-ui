@@ -44,6 +44,11 @@ adds an entry under "Unreleased" in the same pull request.
   on ASP.NET Core 1.0. Microsoft supports neither any more. Applications on .NET 5 or later are not
   affected; applications that run ASP.NET Core on .NET Framework can keep using an earlier version of
   the package. (#17)
+- igPopover: without a `contentTemplate`, the popover shows the title of its element as text, as the browser shows a
+  title, both on a single target and with `selectors`. A title with markup, such as `Line 1<br/><b>Line 2</b>`, used to
+  show formatted and now shows its tags; `<` and `&` in a title were read as markup and entities. To show the markup of
+  titles the page trusts, as before, set `contentTemplate: function () { return this.getAttribute("title"); }`. Use it
+  only for such titles: the result is rendered as HTML. A `contentTemplate` is still HTML. ([#2547](https://github.com/IgniteUI/ignite-ui/pull/2547))
 
 ### Removed
 
@@ -411,6 +416,11 @@ adds an entry under "Unreleased" in the same pull request.
   properties of undefined (reading 'files')`, and an upload created again on the same div posted a dropped file
   twice. Changing the `mode` option no longer binds another such handler, which made the upload add and post a
   dropped file twice. ([#2458](https://github.com/IgniteUI/ignite-ui/issues/2458))
+- igTree: a node whose primary key (when the bindings name a `primaryKey`) or value contains a quote keeps it in
+  its path and value. The quote ended the node's `data-path` or `data-value` attribute: a node keyed `O'Brien` got
+  the path `O`, and its children were lost. `nodeByPath`, `childrenByPath`, `expandToNode`, `removeAt` and drag and
+  drop work with such a node, also when a key has a backslash; a dragged node used to disappear from the tree.
+  ([#2547](https://github.com/IgniteUI/ignite-ui/pull/2547))
 
 ### Security
 

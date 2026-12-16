@@ -105,6 +105,24 @@ describe('igTree drag and drop', () => {
         expect(t.paths(t.children())).toEqual(['0', '1', '2', '3', '4']);
     });
 
+    // With a primaryKey, a node's path is made of the keys: the tree removes the dragged node by its path.
+    it('moves a node whose primary key has an apostrophe, with its data', async () => {
+        const $tree = createTree({
+            dataSource: [{ Name: 'O\'Brien' }, { Name: 'Smith' }, { Name: 'Jones' }],
+            bindings: { textKey: 'Name', primaryKey: 'Name' },
+            dragAndDrop: true,
+            dragAndDropSettings: { revertDuration: 0 },
+        });
+        const t = treeParts($tree);
+        const names = () => $tree.igTree('option', 'dataSource').root().data().map((item) => item.Name);
+
+        await dragNode(t.byText('O\'Brien'), () => dropPoint(t.byText('Jones'), 'after'));
+
+        expect(t.texts()).toEqual(['Smith', 'Jones', 'O\'Brien']);
+        expect(names()).toEqual(['Smith', 'Jones', 'O\'Brien']);
+        expect(t.paths()).toEqual(['Smith', 'Jones', 'O\'Brien']);
+    });
+
     it('moves a node dropped on the anchor of another node to the end of its children', async () => {
         const $tree = foodTree();
         const t = treeParts($tree);
