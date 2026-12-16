@@ -1,6 +1,0 @@
-{
-	"config": [
-		"<%= config.devTestsDir %>/splitter/**/*test*.htm*",
-		"<%= config.devTestsDir %>/tilemanager/tilemanager/*test*.htm*"
-	]
-}
