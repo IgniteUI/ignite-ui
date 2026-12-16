@@ -4,7 +4,7 @@
 // the view model keeps the removed tree's nodes in memory.
 import { afterEach, describe, expect, it } from 'vitest';
 import { treeParts } from '../../tree/tree.js';
-import { Item, itemsViewModel } from './data.js';
+import { Item, itemsViewModel, namesOf } from './data.js';
 import { FIELDS, bindOldView, cleanViews, handlersOn, loadKnockoutTree, subscriptionCounts } from './tree.js';
 
 const { ko } = await loadKnockoutTree();
@@ -27,6 +27,11 @@ function modelSubscriptions(model) {
         'the items': itemSubscriptions(model.data()),
         'the children\'s items': itemSubscriptions(model.hierarchicalData()),
     };
+}
+
+/** What the items of `model` and the tree on `$tree` hold: `modelSubscriptions` and the number of handlers on the tree. */
+function held(model, $tree) {
+    return { ...modelSubscriptions(model), 'handlers on the tree': handlersOn($tree[0]).length };
 }
 
 const NONE = { data: 0, children: 0, 'the items': 0, 'the children\'s items': 0 };
@@ -102,5 +107,28 @@ describe('igTree Knockout binding cleanup', () => {
         ko.cleanNode($root[0]);
 
         expect(modelSubscriptions(model)).toEqual(NONE);
+    });
+
+    // Trees bound to the same items hold the same, however the items came into them. The calls of addNode
+    // come last: a change through the view model renders nodes anew, with the bindings they need.
+    it('holds no more after items are added through the view model and with addNode than a tree bound to the same items anew', () => {
+        const { model, $tree } = bindTree();
+        const t = treeParts($tree);
+        model.data.push(new Item(7, 'Seven description'));
+        model.hierarchicalData.push(new Item(7, 'Seven child'));
+
+        $tree.igTree('addNode', new Item(8, 'Eight description'));
+        $tree.igTree('addNode', new Item(9, 'Nine description', model.hierarchicalData), 3);
+        $tree.igTree('addNode', new Item(8, 'Eight child'), t.node('0'));
+        $tree.igTree('addNode', new Item(9, 'Nine child'), t.node('0'));
+
+        const anew = itemsViewModel();
+        anew.hierarchicalData.push(new Item(7, 'Seven child'), new Item(8, 'Eight child'), new Item(9, 'Nine child'));
+        anew.data.splice(3, 0, new Item(9, 'Nine description', anew.hierarchicalData));
+        anew.data.push(new Item(7, 'Seven description'), new Item(8, 'Eight description'));
+        const { tree1 } = bindOldView(anew, ['tree1']);
+        expect(namesOf(model.data)).toEqual(namesOf(anew.data));
+        expect(namesOf(model.hierarchicalData)).toEqual(namesOf(anew.hierarchicalData));
+        expect(held(model, $tree)).toEqual(held(anew, tree1));
     });
 });

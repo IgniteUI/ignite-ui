@@ -101,4 +101,23 @@ describe('igTree Knockout binding: child items', () => {
             }
         }
     });
+
+    it('binds the first child added with addNode to a child node without children, and the child added to it after', () => {
+        const model = itemsViewModel();
+        const leaf = new Item(7, 'Seven child', window.ko.observableArray([]));
+        model.hierarchicalData.push(leaf);
+        const view = bindOldView(model, ['tree1']);
+        const t = treeParts(view.tree1);
+
+        view.tree1.igTree('addNode', new Item(1, 'One grandchild'), t.node('0_6'));
+        view.tree1.igTree('addNode', new Item(2, 'Two grandchild'), t.node('0_6'));
+        expect(namesOf(leaf.children)).toEqual(['One grandchild', 'Two grandchild']);
+        expect(nodeTexts(view.tree1, '0_6')).toEqual(['One grandchild', 'Two grandchild']);
+        expect(boundIndexes(view.tree1, leaf.children(), '0_6')).toEqual([0, 1]);
+
+        leaf.children()[0].name('Renamed');
+        expect(nodeTexts(view.tree1, '0_6')).toEqual(['Renamed', 'Two grandchild']);
+        leaf.children.push(new Item(3, 'Three grandchild'));
+        expect(nodeTexts(view.tree1, '0_6')).toEqual(['Renamed', 'Two grandchild', 'Three grandchild']);
+    });
 });

@@ -122,4 +122,25 @@ describe('igTree Knockout binding: root items', () => {
             expect(nodeTexts(view[name]), name).toEqual(['b', 'c', 'd']);
         }
     });
+
+    it('shows what changed in plain objects and arrays without Knockout being told when a root node is added with addNode', () => {
+        const { ko } = window;
+        const grandchild = { name: 'c', id: 3 };
+        const child = { name: 'b', id: 2, children: ko.observableArray([grandchild, { name: 'd', id: 4 }, { name: 'e', id: 5 }]) };
+        const root = { name: 'a', id: 1, children: ko.observableArray([child]) };
+        const { tree1 } = bindOldView({ data: ko.observableArray([root]) }, ['tree1']);
+
+        root.name = 'A';
+        grandchild.name = 'C';
+        child.children().splice(1, 1);
+        tree1.igTree('addNode', { name: 'f', id: 6 });
+
+        expect(nodeTexts(tree1)).toEqual(['A', 'f']);
+        expect(nodeTexts(tree1, '0')).toEqual(['b']);
+        expect(nodeTexts(tree1, '0_0')).toEqual(['C', 'e']);
+
+        grandchild.name = 'C again';
+        tree1.igTree('addNode', { name: 'g', id: 7 });
+        expect(nodeTexts(tree1, '0_0')).toEqual(['C again', 'e']);
+    });
 });
