@@ -185,13 +185,17 @@ class TypingsWriter {
         return /^ig\.\w+\.\w+$/.test(name) || /`\d+$/.test(word) ? 'any' : undefined;
     }
 
-    /** One type of several. A value that is read is not typed as null, so that code can use it directly. */
+    /**
+     * One type of several. A value that is read is not typed as null, so that code can use it directly.
+     * `alone` says which type becomes any when there is no other: an object whose members code reads.
+     */
     union(types, { given = false, alone = {} } = {}) {
         const list = types.filter((type) => type !== 'undefined' && (given || type !== 'null'));
-        if (!list.filter((type) => type !== 'null').length || list.includes('any')) {
+        const [first, ...others] = list.filter((type) => type !== 'null');
+        if (first === undefined || list.includes('any') || (!others.length && alone[first] === 'any')) {
             return 'any';
         }
-        return list.length === 1 ? alone[list[0]] ?? list[0] : list.join(' | ');
+        return list.join(' | ');
     }
 
     // --- Options ---------------------------------------------------------------------------------
@@ -432,6 +436,11 @@ class TypingsWriter {
             return `${doc}constructor(${parameters.join(', ')});`;
         });
         members.unshift(...constructors);
+        if (type.origin === 'comments') {
+            // $.ig.X = Base.extend({ … }): these classes have it from the base class of them all.
+            members.push(`${jsDoc('Makes a class that derives from this one, with the members given. A method that replaces one calls it with this._super.')}` +
+                'static extend<C extends new (...args: any[]) => any, T extends object>(this: C, members: T & ThisType<any>): IgExtendedClass<C, T>;');
+        }
         for (const property of type.properties.filter(({ name }) => IDENTIFIER.test(name))) {
             const value = property.type ? this.union(this.typesOf(property.type, { where: `${type.name}.${property.name}`, namespace })) : 'any';
             members.push(`${jsDoc(property.description)}${property.static ? 'static ' : ''}${property.name}: ${value};`);

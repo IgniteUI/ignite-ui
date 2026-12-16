@@ -7,6 +7,13 @@ type IgOptionName<T> = keyof { [K in keyof T as string extends K ? never : numbe
 /** The value of an option of a widget. */
 type IgOptionValue<T, K extends keyof T> = Exclude<T[K], undefined | null>;
 
+/** A class made with the extend method of another one: $.ig.EditorProvider.extend({ … }). */
+interface IgExtendedClass<C extends new (...args: any[]) => any, T> {
+    new (...args: any[]): Omit<InstanceType<C>, keyof T> & T;
+
+    extend<D extends new (...args: any[]) => any, U extends object>(this: D, members: U & ThisType<any>): IgExtendedClass<D, U>;
+}
+
 interface IgLoaderSettings {
     /** The path to the scripts of the product, the folder with the modules folder. */
     scriptPath: string;

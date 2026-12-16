@@ -30,6 +30,9 @@ const undocumented: IgCombo = { noMatchFoundText: "Nothing found" };
 const $grid: JQuery = $("#grid").igGrid(options);
 $("#combo").igCombo(undocumented);
 $("#tree").igTree();
+$("#save").igButton({ labelText: "Save", width: 80, icons: { primary: "ui-icon-disk" }, disabled: true, click: () => $grid.igGrid("dataBind") });
+const hoverClass: string = $("#save").igButton("option", "css").buttonHoverClasses;
+$("#save").igButton("option", "labelText", "Saved").igButton("option", "disabled", false);
 
 const cell: any = $grid.igGrid("cellById", 1, "Name");
 const width: string | number = $grid.igGrid("option", "width");
@@ -62,6 +65,31 @@ const source: Infragistics.JSONDataSource = new $.ig.JSONDataSource(settings);
 const view: any[] = source.dataView();
 const required: Infragistics.igValidatorRequiredRule = new $.ig.igValidatorRequiredRule($("#name").data("igValidator"));
 
+// An editor of the grid, the way the documentation of editorProvider shows it.
+const NumberProvider = $.ig.EditorProvider.extend({
+    createEditor: function (callbacks: object, key: string, editorOptions: object, tabIndex: number, format: string, element: JQuery) {
+        element = element || $('<input type="number" />');
+        this._super(callbacks, key, editorOptions, tabIndex, format, element);
+        this.editor = { element };
+        return element;
+    },
+    getValue: function () {
+        return Number(this.editor.element.val());
+    },
+});
+const provider = new NumberProvider();
+const entered: number = provider.getValue();
+// Members the class does not replace are those of the base class.
+const valid: any = provider.isValid();
+const RangeProvider = NumberProvider.extend({ minimum: 0 });
+const minimum: number = new RangeProvider().minimum + new RangeProvider().getValue();
+class TextProvider extends $.ig.EditorProviderText {
+    getValue(): string {
+        return "";
+    }
+}
+$grid.igGridUpdating({ columnSettings: [{ columnKey: "ProductID", editorProvider: provider }, { columnKey: "Name", editorProvider: new TextProvider() }] });
+
 const workbook: Infragistics.excel.Workbook = new $.ig.excel.Workbook($.ig.excel.WorkbookFormat.excel2007);
 const sheet: Infragistics.excel.Worksheet = workbook.worksheets().add("Sheet1");
 sheet.getCell("A1").value("Total");
@@ -72,5 +100,5 @@ const text: string = $.ig.formatter(new Date(), "date", "dd.MM.yyyy");
 
 export {
     wrongWidth, wrongColumns, cell, width, autoGenerate, wrongOption, rows, onSelectionChanged, onTileRendering, onFocus,
-    browserEvent, view, required, text,
+    browserEvent, view, required, hoverClass, entered, valid, minimum, text,
 };
