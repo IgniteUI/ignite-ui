@@ -14,8 +14,9 @@ is left. Concretely:
   `tests`. `npm ci && npm run build` builds it, `npm run lint` lints it with ESLint, and `npm test` runs its
   tests, Vitest specs in headless Chromium. `npm ci` needs the private feed (see *Private feed*).
 - The open-source npm package, `ignite-ui`, builds with `npm run build:open-source`
-  (`build/open-source-package.mjs`) into `dist/ignite-ui`. The build uses no private package. No workflow
-  builds or publishes the package yet (#2315).
+  (`build/open-source-package.mjs`) into `dist/ignite-ui`. The build uses no private package.
+  `npm-publish.yml` builds it from the tag of a published GitHub release and publishes it to npmjs.org with
+  npm's trusted publishing, which knows the workflow by its file name: do not rename it.
 - The old tooling of the open-source controls is gone: Grunt, karma, JSHint, JSCS, Travis and the QUnit tests in
   `tests/unit`, which were rewritten as Vitest specs (#2318). Do not bring any of it back. The `ignite-ui` package
   still ships a `bower.json`; it is one of the package's manifests in `build/packages`.
@@ -34,9 +35,10 @@ is left. Concretely:
   the required status checks on `master`, together with CodeQL, so do not give it path filters and do not
   rename its jobs without changing the branch protection. `mvc-ci.yml` builds, tests
   and packs `packages/mvc`: the ASP.NET Core wrapper on Ubuntu, the MVC 4 and MVC 5 wrappers on Windows with
-  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. No workflow here builds a release:
-  the one `docs/release-process.md` describes ended its runs with the built product as workflow artifacts, which
-  anyone can download from a public repository, so it was removed (#2315). `trigger-licensed-release.yml` only
+  Visual Studio's MSBuild, through the scripts in `packages/mvc/build`. Publishing a GitHub release
+  publishes the open-source package for real (`npm-publish.yml`), so never publish one as a test. No workflow
+  here builds a release of the whole product: the one `docs/release-process.md` describes ended its runs with
+  the built product as workflow artifacts, which anyone can download from a public repository, so it was removed (#2315). `trigger-licensed-release.yml` only
   tells the private `IgniteUI/igniteui-actions` repository that a release was published. The release is to be
   built there from the tag, but no workflow there does that yet (#2315). Do not add a workflow that uploads the product build as an artifact. `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it

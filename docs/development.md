@@ -148,7 +148,22 @@ from the few places where a newer version of a minifier writes the same code dif
 25.1.3 have `0.0.1` in their scripts and in `bower.json`, whatever their version, because their workflow
 set the version only in `package.json`: build with `--version 0.0.1` to compare with one of them.
 
-Nothing publishes the package from this repository yet (#2315).
+Publishing a GitHub release publishes the package:
+[`npm-publish.yml`](../.github/workflows/npm-publish.yml) builds it from the release's tag, with the tag as
+the version, and publishes it to npmjs.org. A pre-release gets the npm tag `next`, the newest release `latest`,
+and a service release of an older line the tag of its line (`release-25.2`), so that it does not become
+`latest`. A version older than the one such a tag is on gets a tag of its own (`release-25.2.3`), so no tag moves
+back. Run the workflow by hand with a version to try it: it does everything but publish.
+
+Publishing needs two settings outside the repository's files:
+
+- **The GitHub environment `npm`** (*Settings > Environments*), with required reviewers and *Deployment branches
+  and tags* limited to tags that match `*.*.*`. Set it up before the first release: GitHub creates a missing
+  environment by itself, without any protection.
+- **The trusted publisher of `ignite-ui` on npmjs.org**: this repository, `npm-publish.yml` and the environment
+  `npm`. An entry without the environment must be removed, because it trusts the workflow file on every branch.
+  npm cannot change an entry, only add and remove it, and a new one expires unless a version is published with it
+  within two days.
 
 ## Lint
 
@@ -226,8 +241,10 @@ package in `node_modules`, so a change to a control shows when the page is refre
 
 ## Releases
 
-[`release-process.md`](release-process.md) describes how a release is versioned, built and signed. It is
-not in effect at present: releases are being set up for this repository (#2315).
+Publishing a GitHub release publishes the open-source package to npmjs.org (see
+[Building the open-source package](#building-the-open-source-package)).
+[`release-process.md`](release-process.md) describes how a release of the whole product is versioned, built
+and signed. That part is not in effect at present: it is being set up (#2315).
 
 ## Branches
 
