@@ -132,6 +132,5 @@
 	<Sample>drag-and-drop-multiple-trees</Sample>
     <Sample>api-and-events</Sample>
     <Sample>typescript</Sample>
-    <Sample>angular</Sample>
   </TOC>
 </Component>

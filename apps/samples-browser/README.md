@@ -75,7 +75,7 @@ it from its content root (the project folder); only the folders above that hold 
     script goes here too).
 
   jQuery and the product come from the CDN (`IgCdnRoot`), as in the code viewer's full page. The data files
-  (through `/js-data/`), the AngularJS directives, the dock manager and the site's other files come from the public
+  (through `/js-data/`), the dock manager and the site's other files come from the public
   site of the page's language (`CanonicalUrlEn`, `CanonicalUrlJa`), whichever instance made the fiddle: jsFiddle
   cannot reach a local or staging site, and a saved fiddle keeps pointing at the public one. A data file or image
   that is new or changed shows in fiddles once the public site has it. The data files are requested with

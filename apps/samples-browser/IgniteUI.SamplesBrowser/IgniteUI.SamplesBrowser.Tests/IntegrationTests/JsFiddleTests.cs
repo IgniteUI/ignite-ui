@@ -200,8 +200,8 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             // From the public site, whichever instance made the fiddle: this one is http://localhost.
             // "../images/…" in the sample, the site's /images/… where the sample runs (/{control}/{sample}).
             StringAssert.Contains(Field(await client.GetStringAsync("/editors/with-igeditors/jsfiddle"), "html"), "<img src=\"https://www.igniteui.com/images/shoe.jpg\" />");
-            // Files the CDN does not have: igniteui-angularjs.
-            StringAssert.Contains(Field(await client.GetStringAsync("/combo/angular/jsfiddle"), "html"), "\"https://www.igniteui.com/igniteui/js/extensions/igniteui-angularjs.js\"");
+            // Files the CDN does not have: the dock manager.
+            StringAssert.Contains(Field(await client.GetStringAsync("/dock-manager/dock-manager/jsfiddle"), "html"), "'https://www.igniteui.com/igniteui/dockmanager/loader/index.mjs'");
 
             // A Japanese fiddle loads them from the Japanese site.
             using HttpClient ja = Client(_japanese);
