@@ -1,8 +1,7 @@
 // igValidator on the submit of a form: it stops the submit while a field has an error, shows the
 // errors of every field by default, and with showAllErrorsOnSubmit off only the first one.
 import { afterEach, describe, expect, it } from 'vitest';
-import { click } from '#harness';
-import { enter, focusAndBlur, html, recordSubmits, validate, loadValidator } from './validator.js';
+import { enter, focusAndBlur, html, recordSubmits, submitForm, validate, loadValidator } from './validator.js';
 
 const $ = await loadValidator();
 
@@ -16,7 +15,7 @@ function signUpForm() {
     validate($('#firstName'), { required: true });
     validate($('#email'), { required: true });
     validate($form, { onsubmit: true, required: true, fields: [{ selector: '#target1' }, { selector: '#target2' }] });
-    return { $form, submits: recordSubmits($form), submit: () => click($form.find('input[type=submit]')) };
+    return { $form, submits: recordSubmits($form), submit: () => submitForm($form) };
 }
 
 const shown = (selector, field) => $(selector).igValidator('isMessageDisplayed', field);

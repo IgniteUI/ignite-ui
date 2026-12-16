@@ -2,9 +2,9 @@
 // removeField (with the indications and the form's submit handler they bring), and a field whose
 // selector finds nothing.
 import { describe, expect, it } from 'vitest';
-import { click, recordEvents, track } from '#harness';
+import { recordEvents, track } from '#harness';
 import { createEditor } from '../editors/editors.js';
-import { TARGET, fields, fieldsForm, html, message, recordSubmits, validate, loadValidator } from './validator.js';
+import { TARGET, fields, fieldsForm, html, message, recordSubmits, submitForm, validate, loadValidator } from './validator.js';
 
 const $ = await loadValidator(['igTextEditor']);
 
@@ -26,7 +26,6 @@ function numericEditor(value) {
     return $editor.igNumericEditor({ value });
 }
 
-const submit = ($form) => click($form.find('input[type=submit]'));
 
 /** The values the validator on `$form` checked for the field `selector` on the validated events. */
 function checkedValues($form, selector) {
@@ -61,7 +60,7 @@ describe('igValidator fields', () => {
 
         expect($form.igValidator('option', 'fields')).toHaveLength(3);
         expect($('#numericEditor')[0]).not.toHaveClass(TARGET);
-        await submit($form);
+        await submitForm($form);
         expect(values()).toEqual([]);
         expect(submits).toEqual([true]);
     });
@@ -77,7 +76,7 @@ describe('igValidator fields', () => {
 
         expect($('#numericEditor')[0]).toHaveClass(TARGET);
         expect($('#numericEditor').data('igValidatorField')).toBeDefined();
-        await submit($form);
+        await submitForm($form);
         expect(values()).toEqual([6]);
     });
 
@@ -138,7 +137,7 @@ describe('igValidator fields', () => {
         $form.igValidator('addField', {
             selector: '#numericEditor', successMessage: 'Valid', required: true, number: true, onsubmit: true, onblur: false,
         });
-        await submit($form);
+        await submitForm($form);
 
         expect(message($form, 2)).toEqual({ state: 'success', text: 'Valid' });
     });
@@ -159,11 +158,11 @@ describe('igValidator fields and the submit of the form', () => {
         const values = checkedValues($form, '#nonSubmitEditor');
 
         $form.igValidator('updateField', 0, { selector: '#nonSubmitEditor', valueRange: [5, 6], onsubmit: true });
-        await submit($form);
+        await submitForm($form);
         expect(field('nonSubmitEditor').isValid).toBe(false);
 
         $form.igValidator('updateField', 0, { selector: '#nonSubmitEditor', valueRange: [5, 6], onsubmit: false });
-        await submit($form);
+        await submitForm($form);
         expect(values()).toEqual(['2']);
         expect(submits).toEqual([true, false]);
     });
@@ -172,11 +171,11 @@ describe('igValidator fields and the submit of the form', () => {
         const { $form, submits } = submitHandlerForm();
 
         $form.igValidator('addField', { selector: '#submitEditor', required: true, onsubmit: true });
-        await submit($form);
+        await submitForm($form);
         expect(field('submitEditor').isValid).toBe(false);
 
         $form.igValidator('removeField', '#submitEditor');
-        await submit($form);
+        await submitForm($form);
         expect(submits).toEqual([true, false]);
     });
 
@@ -186,9 +185,9 @@ describe('igValidator fields and the submit of the form', () => {
         $form.igValidator('updateField', 0, { onsubmit: false });
 
         $form.igValidator('option', 'onsubmit', false);
-        await submit($form);
+        await submitForm($form);
         $form.igValidator('option', 'onsubmit', true);
-        await submit($form);
+        await submitForm($form);
 
         expect(submits).toEqual([false, true]);
         // The first field, required and empty, has onsubmit off of its own.
