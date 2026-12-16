@@ -59,7 +59,7 @@ is left. Concretely:
   actions. A version has to be out for a month first, and for three months when it only raises the patch version
   (patch releases of the actions are skipped); security updates still come at once. A new .NET
   project is added to the list of its area in that file. Its pull requests get no
-  Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (#33); their old pipelines were classic Azure DevOps definitions on
+  Actions secrets, so the workflows that need the private feed fail on them. The apps have no deploy workflow yet (IgniteUI/igniteui-jquery#33); their old pipelines were classic Azure DevOps definitions on
   on-premises agents.
 - The remaining toolchains are old: classic (non-SDK) .NET Framework 4.x projects with `packages.config`
   for most of the .NET code. Bower is gone; do not add it back.
@@ -166,7 +166,7 @@ in the same pull request. The root `README.md` is the public face of the product
   falls more than 0.01 percentage points below that of the master commit it merges into: code a pull request
   adds or changes in `src/js` needs tests that keep coverage up. Do not add fixed thresholds, and do
   not raise the tolerance to get a change through.
-  In `packages/mvc`, the ASP.NET Core wrapper has xUnit tests (#18):
+  In `packages/mvc`, the ASP.NET Core wrapper has xUnit tests (IgniteUI/igniteui-jquery#18):
   `dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests` (net10.0, no
   private feed needed). They cover the defects fixed so far, not the whole wrapper. The samples browser's tests
   check some of the same behaviour end to end. The MVC 5 wrapper has a few smoke tests in
@@ -196,7 +196,8 @@ in the same pull request. The root `README.md` is the public face of the product
   every package and assembly version is derived, started by publishing a GitHub release whose tag is that
   version. Nothing in the repository is edited for a release; keep the version placeholders in the sources.
 - **No old build files.** The TFS and classic Azure DevOps build files, the `.nuget` restore folders and the
-  Octopus packaging were removed (#4). Do not bring them back: projects restore with `nuget restore` or
+  Octopus packaging were removed (IgniteUI/igniteui-jquery#4). Do not bring them back: projects restore with `nuget
+  restore` or
   `msbuild -restore`, and automation is the Node scripts and workflows. The ASP.NET Core apps take
   per-environment values from `appsettings.<Environment>.json` and environment variables.
 - **App secrets.** The ASP.NET Core apps leave their secrets empty in `appsettings.json`. Developers set them with
@@ -229,12 +230,16 @@ in the same pull request. The root `README.md` is the public face of the product
   are specific to it. A new rule must not match files that are tracked on purpose; check with
   `git ls-files -ci --exclude-standard`.
 - In a pull request, say what you ran to verify the change and what you could not verify. The pull
-  request template asks for both. Issues use the Bug or Work item forms in `.github/ISSUE_TEMPLATE`.
+  request template asks for both. Issues use the forms in `.github/ISSUE_TEMPLATE`: Bug, Feature request, Question
+  and Work item (build, test and maintenance work).
+- `#123` is an issue of this repository. The numbers of the private repository most of the code came from are not
+  the same: write its issues as `IgniteUI/igniteui-jquery#123`, also in comments. Older comments in the code still
+  have some of them without the name; those in `src` can also be issues of this repository.
 - **Changelog.** `CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with
   the sections Added, Changed, Breaking Changes, Deprecated, Removed, Fixed and Security. Start an entry
   with the control or package (`igGridPaging:`, `ASP.NET Core:`), write it for customers (what they
-  see, not how the code changed), and end it with the issue: a full link for a public IgniteUI/ignite-ui
-  issue, `(#123)` for an issue in this repository. Releases are listed newest first, with service
+  see, not how the code changed), and end it with a full link to the issue. Entries from before the merge name
+  issues of the private repository (`IgniteUI/igniteui-jquery#123`). Releases are listed newest first, with service
   releases of different lines interleaved by date; at release `Unreleased` becomes
   `<version> - <yyyy-mm-dd>`. The file is English only and is not part of the shipped packages. The
   documentation's General Changelog (help-topics-vnext) is the customer-facing copy; it was the source

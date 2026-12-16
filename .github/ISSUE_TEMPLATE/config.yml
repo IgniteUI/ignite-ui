@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Open-source controls (IgniteUI/ignite-ui)
-    url: https://github.com/IgniteUI/ignite-ui/issues
-    about: Bugs and changes in the open-source controls belong in the public repository.
+  - name: Support for licensed customers
+    url: https://www.infragistics.com/support
+    about: Infragistics' support answers questions and takes bug reports for the licensed product.
+  - name: Documentation
+    url: https://www.igniteui.com/help
+    about: The help topics and the API reference of the controls.
