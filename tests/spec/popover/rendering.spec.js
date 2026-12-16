@@ -70,6 +70,17 @@ describe('igPopover rendering', () => {
         expect(p.content().text()).toBe(expected($target));
     });
 
+    // The replacement the changelog gives to pages that put markup in titles they trust.
+    it('shows the markup of its element\'s title with a contentTemplate that returns the title', () => {
+        const $target = createPopover({ contentTemplate() { return this.getAttribute('title'); } }, { attrs: { title: 'Line 1<br/><b>Line 2</b>' } });
+        const p = popoverOf($target);
+
+        $target.igPopover('show');
+
+        expect(p.content().find('br')).toHaveLength(1);
+        expect(p.content().find('b').text()).toBe('Line 2');
+    });
+
     it.each([
         ['width and height', { width: 400, height: 300, maxWidth: '450px', maxHeight: '450px' }, [400, 300]],
         ['maxWidth and maxHeight over a larger width and height', { width: 600, height: 500, maxWidth: 450, maxHeight: '350px' }, [450, 350]],
