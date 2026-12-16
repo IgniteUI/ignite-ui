@@ -203,7 +203,8 @@
 	ko.bindingHandlers.igTreeNodeCollection = {
 		init: function (element, valueAccessor) {
 			var options = valueAccessor(), bindings = options.bindings, ds = options.value,
-				addHandler, deleteHandler, tree = $(element).closest(".ui-igtree"), bound, unbindHandlers;
+				addHandler, deleteHandler, tree = $(element).closest(".ui-igtree"), bound, unbindHandlers,
+				node = $(element).parent("li");
 			bound = setBoundTo(element, ds);
 			addHandler = function (event, ui) {
 				if (ui.element.attr("data-path").split(ui.owner.options.pathSeparator).length > 1) {
@@ -213,10 +214,11 @@
 			deleteHandler = function (event, ui) {
 
 				// #2538: the list tells Knockout also when the child was removed from it. The other lists of the
-				// array used to do it, also those the tree had replaced, whose handlers stayed bound.
+				// array used to do it, also those the tree had replaced, whose handlers stayed bound. The node of
+				// the list is taken beforehand: with the last child, the tree has taken the list out of it by now.
 				var parentPath = ui.path.substring(0, ui.path.lastIndexOf(ui.owner.options.pathSeparator));
 				if ($(element).children("li").length !== ds().length ||
-					parentPath === $(element).parent("li").attr("data-path")) {
+					parentPath === node.attr("data-path")) {
 					ds.valueHasMutated();
 				}
 			};

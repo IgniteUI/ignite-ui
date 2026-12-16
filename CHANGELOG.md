@@ -56,7 +56,8 @@ adds an entry under "Unreleased" in the same pull request.
   the tree replaced bound to the items. Each change added one more subscription to the observables of the items
   and more handlers to the tree, which kept the replaced nodes in memory until the item changed, also after the
   tree was removed. A child node removed with a tree's `removeAt` now disappears from the other trees and lists
-  bound to the same array also when no other node of that tree shows the array; they could keep showing it.
+  bound to the same array also when no other node of that tree shows the array, and when it was the last child;
+  they could keep showing it.
   A node added with a tree's `addNode` no longer binds the nodes the tree already shows once more; every added
   node left more subscriptions and handlers, and a change of an item was applied to its node once for each.
   A node that shows another item, or another array of children, after a node is added no longer also follows the

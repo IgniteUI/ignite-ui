@@ -166,4 +166,27 @@ describe('igTree Knockout binding: child items', () => {
         expect(child.hasClass('ui-draggable')).toBe(true);
         expect(() => tree.igTree('destroy')).not.toThrow();
     });
+
+    // The tree takes the list of children out with the last child. One node of each tree has the array here: with
+    // a second one, its list, which still shows the child, tells Knockout.
+    it.each([
+        ['an index', ['tree1', 'tree2', 'tree7', 'reference2'], 'data', 'hierarchicalData', '0', '0_0'],
+        ['a key', ['tree5', 'tree6', 'reference5'], 'primaryData', 'hierarchicalData2', '1', '1_1'],
+    ])('removes the last child, removed with removeAt by the path of %s, from every tree and list, and the expander', (_, names, roots, children, parent, path) => {
+        const model = itemsViewModel();
+        model[roots]().pop();
+        model[children]().splice(1);
+        const view = bindOldView(model, names);
+        const trees = names.filter((name) => name.startsWith('tree'));
+        const all = (count) => Object.fromEntries(names.map((name) => [name, count]));
+        expect(sizes(view, names, parent)).toEqual(all(1));
+
+        view[trees[0]].igTree('removeAt', path);
+
+        expect(model[children]()).toEqual([]);
+        expect(sizes(view, names, parent)).toEqual(all(0));
+        for (const name of trees) {
+            expect(treeParts(view[name]).expander(parent), name).toHaveLength(0);
+        }
+    });
 });
