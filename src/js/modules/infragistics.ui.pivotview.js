@@ -787,11 +787,33 @@
 				break;
 			case "width":
 			case "height":
-				$.Widget.prototype._setOption.call(this, arguments);
-				/*  Currently igSplitter does not support resizing.*/
-				this.splitter().element[ key ](value);
+				$.Widget.prototype._setOption.apply(this, arguments);
+				/*  Without a value the pivot view takes the size of its parent or its content.*/
+				this.element[ key ](value === null ? "" : value);
+				this._resizeSplitter(key);
 				this._setSize();
 				break;
+			}
+		},
+		_resizeSplitter: function (key) {
+			/* Gives the splitter the width or height of the pivot view. */
+			var splitter = this.splitter(), size = this.element[ key ](),
+				added = size - splitter.element[ key ](),
+				firstPanelWidth = splitter.firstPanel().width(),
+				secondPanelWidth = splitter.secondPanel().width();
+
+			splitter.option(key, size);
+			if (key !== "width") {
+				return;
+			}
+			/*  igSplitter shares a new width between its panels. The data selector keeps its width*/
+			/*  instead, unless that leaves no room for the pivot grid.*/
+			if (this.options.dataSelectorPanel.location === "right") {
+				if (firstPanelWidth + added > 0) {
+					splitter.setFirstPanelSize(firstPanelWidth + added);
+				}
+			} else if (secondPanelWidth + added > 0) {
+				splitter.setFirstPanelSize(firstPanelWidth);
 			}
 		},
 		_setSize: function () {
