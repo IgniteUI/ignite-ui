@@ -123,6 +123,8 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   clicks, cut, copy and paste. They stayed in jQuery's data cache after the frame was gone, so every destroyed editor
   stayed in memory.
   ([#2528](https://github.com/IgniteUI/ignite-ui/issues/2528))
+- igPivotDataSelector, igPivotView: with jQuery 3.5 and later, the icons of the metadata tree are in front of the
+  captions again. They lay over the first letters. ([#2571](https://github.com/IgniteUI/ignite-ui/issues/2571))
 - igScroll: holding the mouse button on the track of a custom scrollbar stops at the pointer also when a page moves
   the thumb farther than its own length, as the default page (`bigIncrementStep` not set) does unless the thumb is
   at its minimum size. Since 18.1 the thumb could jump over the pointer there, and the content scrolled on to its

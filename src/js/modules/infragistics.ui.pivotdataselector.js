@@ -1193,7 +1193,7 @@
 				bindings: {
 					nodeContentTemplate:
 						"<span class='ui-igpivot-metadataitem' data-name='${name}' data-type='${type}'>" +
-						"<span class='${image}'/>${caption}</span>",
+						"<span class='${image}'></span>${caption}</span>",
 					childDataProperty: "children"
 				},
 				rendered: function(evt, ui) {
