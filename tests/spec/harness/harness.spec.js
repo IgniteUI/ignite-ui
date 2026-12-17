@@ -1,10 +1,24 @@
 // Checks the test harness itself, so a failure here points at the harness and not at a control.
 import { describe, expect, inject, it } from 'vitest';
-import { HttpResponse, createGrid, fakeRemote, fixture, http, loadIgnite, mount, waitForEvent } from '#harness';
+import { HttpResponse, createGrid, fakeRemote, fixture, hover, http, loadIgnite, mount, parkPointer, waitForEvent } from '#harness';
 
 const $ = await loadIgnite({ modules: ['igGrid'] });
 
+// Read before any test moves the pointer.
+const hoveredAtStart = document.querySelectorAll(':hover').length;
+
 describe('test harness', () => {
+    it('starts a spec file with the pointer over nothing, wherever the last file left it', async () => {
+        expect(hoveredAtStart).toBe(0);
+
+        const $box = $('<div></div>').css({ width: 100, height: 20 }).appendTo(fixture());
+        await hover($box);
+        expect($box[0].matches(':hover')).toBe(true);
+
+        await parkPointer();
+        expect(document.querySelectorAll(':hover')).toHaveLength(0);
+    });
+
     it('loads the jQuery line the project asks for', () => {
         const line = inject('jquery');
         expect($.fn.jquery.startsWith(`${line}.`)).toBe(true);

@@ -13,7 +13,10 @@ import { jqueryFiles } from '../../harness/server/jquery.mjs';
 /** Where the loader finds the product: PRODUCT_FOLDER of harness/server/product-folder.mjs. */
 export const PRODUCT = { scriptPath: '/product/js/', cssPath: '/product/css/' };
 
-const TIMEOUT = 10000;
+// How long `ready` may take before callLoader gives up, so that a loader that waits forever fails with a
+// message. It is no measure of the loader: igTreeGrid.* and igDataChart.* are 78 scripts, which take 2 to 3 s
+// on a machine with nothing else to do and took over 10 s in a full run on a busy one.
+const TIMEOUT = 60000;
 
 // Scripts and style sheets that have loaded; a classic script fires `load` after it has run. `load`
 // does not bubble and never reaches window, so it is caught on the way down at document.

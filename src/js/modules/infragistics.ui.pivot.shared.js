@@ -488,7 +488,8 @@
 											.closest(".ui-igpivot-metadataitem")
 											.find("span[data-role='caption']"),
 								markup = $($this._const.dragHelperMarkup
-											.replace("{0}", target.text()));
+											.replace("{0}", ""));
+							markup.find("strong").text(target.text());
 							markup.addClass($this.css.invalidDropIndicator)
 								.find("span")
 								.addClass("ui-icon");

@@ -151,7 +151,11 @@
                 var submittedValues = $("#form").serializeArray();
                 $(".p").remove();
                 for (var i = 0 ; i < submittedValues.length; i++) {
-                    $("#results").append("<p class='p'><span class='header'>" + headers[i].textContent + ": " + "</span>  <strong>" + submittedValues[i].value + "</strong></p>");
+                    $("<p class='p'></p>")
+                        .append($("<span class='header'></span>").text(headers[i].textContent + ": "))
+                        .append("  ")
+                        .append($("<strong></strong>").text(submittedValues[i].value))
+                        .appendTo("#results");
                 }
                 return false;
             });

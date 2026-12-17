@@ -83,6 +83,29 @@ describe('igPopover with selectors', () => {
         }
     });
 
+    // A title is text: the browser's own tooltip shows "<b>" in it as it is.
+    it('shows the title of a matching element as text, "<" and "&" included', async () => {
+        const $container = createPopover({ selectors: '[title]', showOn: 'click' }, { html: '<span title="Fish &amp; &lt;b&gt;chips&lt;/b&gt;">Menu</span>' });
+        const p = popoverOf($container);
+
+        await showFor($container, $container.find('span')[0]);
+
+        expect(p.content().text()).toBe('Fish & <b>chips</b>');
+        expect(p.content().children()).toHaveLength(0);
+    });
+
+    // The replacement the changelog gives to pages that put markup in titles they trust.
+    it('shows the markup of a matching element\'s title with a contentTemplate that returns the title', async () => {
+        const $container = createPopover({ selectors: '[title]', showOn: 'click', contentTemplate() { return this.getAttribute('title'); } },
+            { html: '<span title="Line 1&lt;br/&gt;&lt;b&gt;Line 2&lt;/b&gt;">Menu</span>' });
+        const p = popoverOf($container);
+
+        await showFor($container, $container.find('span')[0]);
+
+        expect(p.content().find('br')).toHaveLength(1);
+        expect(p.content().find('b').text()).toBe('Line 2');
+    });
+
     // Bug 192052: a popover on an element without an id, for several items.
     it('shows for the items of an element without an id, and renders its popover without ids', async () => {
         const $nav = window.jQuery('<nav></nav>').appendTo(fixture());

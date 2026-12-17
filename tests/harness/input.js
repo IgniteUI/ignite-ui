@@ -6,7 +6,7 @@
 // Prefer these to `$(el).trigger('mousedown')`: a synthetic jQuery event skips native handlers and
 // default actions and lets a test pass for input no user could produce. Use `trigger` (below) only
 // when no real input can produce the event, and say why in the test.
-import { userEvent } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 
 function element(target) {
     const node = target?.jquery ? target[0] : target;
@@ -71,6 +71,15 @@ export function hoverExactly(target, options) {
 /** Moves the pointer off the element. */
 export function unhover(target, options) {
     return userEvent.unhover(element(target), options);
+}
+
+/**
+ * Moves the pointer out of the page, where it is over nothing. The harness does it before each spec file
+ * (setup.js): the files of a worker follow each other in one browser page, and the pointer stays where the
+ * last of them left it, so a widget that rendered there was hovered from the start.
+ */
+export function parkPointer() {
+    return commands.igParkPointer();
 }
 
 /**

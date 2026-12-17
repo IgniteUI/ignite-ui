@@ -11,9 +11,9 @@ const { ko } = await loadKnockoutTree();
 
 afterEach(cleanViews);
 
-/** The subscriptions of all the observables of the items, summed up. */
-function itemSubscriptions(items) {
-    return items.reduce((sum, item) => sum + FIELDS.reduce((count, field) => count + item[field].getSubscriptionsCount(), 0), 0);
+/** The subscriptions of all the observables of the items, or of their `fields`, summed up. */
+function itemSubscriptions(items, fields = FIELDS) {
+    return items.reduce((sum, item) => sum + fields.reduce((count, field) => count + item[field].getSubscriptionsCount(), 0), 0);
 }
 
 /**
@@ -148,5 +148,70 @@ describe('igTree Knockout binding cleanup', () => {
         expect(itemSubscriptions(children())).toBe(0);
         expect(itemSubscriptions([second])).toBe(0);
         expect(handlersOn($tree[0])).toHaveLength(handlers);
+    });
+});
+
+/**
+ * Ways to take nodes out of a tree: what, the tree of the old page, how (`remove`), and the same done to
+ * the arrays of a view model that no tree is bound to yet (`take`). tree1 shows `data`, whose first and
+ * sixth item have the same children, and tree5 `primaryData`, whose first and third have, by keys.
+ */
+const REMOVALS = [
+    ['a root node with children', 'tree1', ($tree) => $tree.igTree('removeAt', '0'), (roots) => roots.splice(0, 1)],
+    ['a root node without children', 'tree1', ($tree) => $tree.igTree('removeAt', '2'), (roots) => roots.splice(2, 1)],
+    ['a child node', 'tree1', ($tree) => $tree.igTree('removeAt', '0_1'), (_, children) => children.splice(1, 1)],
+    ['every child node, one by one', 'tree1', ($tree, model) => {
+        while (model.hierarchicalData().length) {
+            $tree.igTree('removeAt', '0_0');
+        }
+    }, (_, children) => children.splice(0)],
+    ['every child node, one by one, before new ones are added with addNode', 'tree1', ($tree, model) => {
+        // The sixth item has the same children.
+        $tree.igTree('removeAt', '5');
+        while (model.hierarchicalData().length) {
+            $tree.igTree('removeAt', '0_0');
+        }
+        ['One new', 'Two new'].forEach((name, index) => $tree.igTree('addNode', new Item(index, name), treeParts($tree).node('0')));
+    }, (roots, children) => [roots.splice(5, 1), children.splice(0, 6, new Item(0, 'One new'), new Item(1, 'Two new'))]],
+    ['every child node, through the view model', 'tree1', (_, model) => model.hierarchicalData.removeAll(), (_, children) => children.splice(0)],
+    ['every child node, through the view model, before new ones are pushed', 'tree1', (_, model) => {
+        model.hierarchicalData.removeAll();
+        ['One new', 'Two new'].forEach((name, index) => model.hierarchicalData.push(new Item(index, name)));
+    }, (_, children) => children.splice(0, 6, new Item(0, 'One new'), new Item(1, 'Two new'))],
+    ['nodes by their value', 'tree1', ($tree) => $tree.igTree('removeNodesByValue', '2'), (roots, children) => [roots, children].forEach((items) => items.splice(1, 1))],
+    ['a root node by its key', 'tree5', ($tree) => $tree.igTree('removeAt', '2'), (roots) => roots.splice(1, 1)],
+    ['a root node with children by its key', 'tree5', ($tree) => $tree.igTree('removeAt', '3'), (roots) => roots.splice(2, 1)],
+    ['a child node by its key', 'tree5', ($tree) => $tree.igTree('removeAt', '3_2'), (_, children) => children.splice(1, 1)],
+];
+
+describe('igTree Knockout binding cleanup of removed nodes', () => {
+    it.each(REMOVALS)('keeps no binding of %s that is removed', (_, name, remove, take) => {
+        const [roots, children] = name === 'tree5' ? ['primaryData', 'hierarchicalData2'] : ['data', 'hierarchicalData'];
+        const holds = (model, $tree) => ({
+            ...subscriptionCounts({ roots: model[roots], children: model[children] }),
+            'the root items': itemSubscriptions(model[roots]()),
+            'the child items': itemSubscriptions(model[children]()),
+            'handlers on the tree': handlersOn($tree[0]).length,
+        });
+        const model = itemsViewModel();
+        const items = [...model[roots](), ...model[children]()];
+        const view = bindOldView(model, [name]);
+
+        remove(view[name], model);
+
+        const anew = itemsViewModel();
+        take(anew[roots](), anew[children]());
+        const { [name]: $anew } = bindOldView(anew, [name]);
+        const left = [...model[roots](), ...model[children]()];
+        expect(left.map((item) => item.name())).toEqual([...anew[roots](), ...anew[children]()].map((item) => item.name()));
+        expect(holds(model, view[name])).toEqual(holds(anew, $anew));
+        // The nodes after a removed one read its key to find their own item, and stay subscribed to it; they are
+        // in the tree. The removed node was subscribed to the other fields too.
+        const removed = items.filter((item) => !left.includes(item));
+        expect(itemSubscriptions(removed, name === 'tree5' ? ['name', 'url', 'image'] : FIELDS)).toBe(0);
+
+        ko.cleanNode(view.root[0]);
+        expect(subscriptionCounts({ roots: model[roots], children: model[children] })).toEqual({ roots: 0, children: 0 });
+        expect(itemSubscriptions(items)).toBe(0);
     });
 });

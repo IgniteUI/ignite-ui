@@ -22,10 +22,9 @@ namespace Infragistics.ThemeExporter.Controllers
     /// in the form and post them with every step; the preview CSS and every download are built in the response. There
     /// is no session and no per-visitor folder, so any instance can serve any request and no request names a file.
     ///
-    /// No antiforgery tokens: the app has no sign-in, cookies or state, so a cross-site post can do nothing a visitor
-    /// could not do themselves, and tokens would make every instance share data protection keys.
+    /// Every post carries the antiforgery token of the page's form (@Html.AntiForgeryToken()) and is refused without it.
+    /// The instances share the keys that protect the tokens through ThemeExporter:DataProtectionKeysPath (Program.cs).
     /// </summary>
-    [IgnoreAntiforgeryToken]
     public sealed class ThemeExporterController : Controller
     {
         private const string ThemeRoute = "{theme:regex(^(default|superhero|flatly|yeti)$)}";
@@ -72,6 +71,7 @@ namespace Infragistics.ThemeExporter.Controllers
         /// <summary>The preview of customized variables (the preview page posts them into its frame).</summary>
         [HttpPost("theme/widgets")]
         [RequestSizeLimit(4 * 1024 * 1024)]
+        [ValidateAntiForgeryToken]
         public IActionResult Widgets([FromForm] string theme, [FromForm] string lessContent)
         {
             string source = ProductThemes.SourceTheme(theme);
@@ -95,6 +95,7 @@ namespace Infragistics.ThemeExporter.Controllers
         /// <summary>Back to customizing (from the preview, or "Reset to defaults" of an uploaded file).</summary>
         [HttpPost("theme/customize")]
         [RequestSizeLimit(4 * 1024 * 1024)]
+        [ValidateAntiForgeryToken]
         public IActionResult Customize([FromForm] string theme, [FromForm] string lessContent, [FromForm] string originalContent)
         {
             string name = Name(theme);
@@ -106,6 +107,7 @@ namespace Infragistics.ThemeExporter.Controllers
         /// <summary>The preview of customized variables: they are compiled once here, so an error goes back to customizing.</summary>
         [HttpPost("theme/preview")]
         [RequestSizeLimit(4 * 1024 * 1024)]
+        [ValidateAntiForgeryToken]
         public IActionResult Preview([FromForm] string theme, [FromForm] string lessContent, [FromForm] string originalContent)
         {
             string name = Name(theme);
@@ -124,6 +126,7 @@ namespace Infragistics.ThemeExporter.Controllers
         [HttpPost("theme/upload")]
         [RequestSizeLimit(1024 * 1024)]
         [RequestFormLimits(MultipartBodyLengthLimit = 1024 * 1024)]
+        [ValidateAntiForgeryToken]
         public IActionResult Upload(IFormFile file, [FromForm] string mode)
         {
             if (file == null || file.Length == 0)
@@ -164,6 +167,7 @@ namespace Infragistics.ThemeExporter.Controllers
         /// <summary>A customized theme's download, built from the posted variables.</summary>
         [HttpPost("theme/download")]
         [RequestSizeLimit(4 * 1024 * 1024)]
+        [ValidateAntiForgeryToken]
         public IActionResult Download([FromForm] string theme, [FromForm] string lessContent, [FromForm] string kind)
         {
             string name = Name(theme);

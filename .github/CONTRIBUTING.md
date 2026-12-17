@@ -1,96 +1,131 @@
-# Overview  
-Ignite UI for jQuery OSS version accepts contributions, as long as they follow the guidelines explained below. When contributing you would have to follow these steps:
+# Contributing to Ignite UI for jQuery
 
-1. Fork the repository
-2. Perform the changes in your fork
-3. Create a pull request with your changes and reference the issue you're working on
+This repository holds all of Ignite UI for jQuery: the open-source controls, the commercial controls, the ASP.NET
+MVC and ASP.NET Core wrappers, the samples, some apps and the build. [`LICENSE`](../LICENSE) says which files are open
+source. [`docs/development.md`](../docs/development.md) describes the layout and how to build, lint and test.
 
-Your pull request will undergo a review and if approved will be merged. All checks for the pull request should pass before a pull request is merged.
+## Issues
 
-In order to perform all the necessary checks before pulling your changes in, you need to run  
+Open an issue with one of the forms:
 
-    npm ci
-    npm run lint
-    npm test
+| Form | For |
+|---|---|
+| Bug | something that does not work as it should |
+| Feature request | something the product should be able to do |
+| Question | how to do something with the controls |
+| Work item | build, test and maintenance work, by the people who work on this repository |
 
-# Workflow
-When working on an issue for the Ignite UI for jQuery repository, you need to be aware of and to follow a correct status workflow. We have created a number of status labels in order to communicate well what the current status of a single issue/pull request is. The statuses are as follows:
+A good bug report has the smallest code that shows the problem, the expected and the actual result, and the versions.
 
-## Development - applicable to issues and pull requests
-1. `status: in-review` this is the initial status of an issue. If the label is not placed, go ahead and place it.
-2. `status: in-development` this is the status once you start working on an issue. Assign the issue to yourself if it hasn't been assigned already and remove the previous status and assign it an in development status.
-3. `status: by-design` this is the status of an issue that has been reviewed and has been determined that the current design of the feature is such that the issue describes the correct behavior as incorrect. Remove other statuses and place this status if you've reviewed the issue.
-4. `status: third-party-issue` this is the status of an issue that has been reviewed, has been determined to be an issue, but the root case is not in the Ignite UI for jQuery code. Example would be browser specific bugs caused by the particular browser's rendering or JavaScript engines. Remove other statuses and place only this one if you're the one performing the investigation.
-5. `status: not-to-fix` this is the status of issues that derive from our code, but have been decided to leave as is. This is done when fixes require general design and/or architecture changes and are very risky.
-6. `status: duplicate` this is the status of issues that are duplicates of another issue. When applying the duplicate status, make sure to reference the duplicated issue in a comment.
-7. `status: resolved` apply this status once you've resolved the issue you're working on and you have an open pull request to all applicable branches.
+Add the label of the control or area too (`grid`, `combo`, `themes`, …).
 
-## Testing - applicable to pull requests
-1. `status: awaiting-test` this is the initial status of pull requests. If you're performing the pull request, please place this status on it. Pull requests are accepted if and only if all status checks pass, review is performed, and the pull request has been tested and contains `status: verified`.
-2. `status: in-test` place this status once you pick up the pull request for testing.
-3. `status: verified` place this status once you've tested the pull request, have verified that the issue is fixed, and have included all necessary automated tests for the issue.
-4. `status: not-fixed` place this status once you've tested the pull request and you are still able to reproduce the issue it's attempting to fix. Then assign the developer back on the pull request.
+## Status labels
 
-## Localization - applicable to issues and pull requests
-1. `status: pending-localization` this status tells that there are changes in the localization strings that need to be translated. When you make such changes, put this status badge without removing the other applicable ones and assign a person to do the translations.
-2. `status: localized` this status is for issues that were with a pending translation status and have already been localized. Place this status label once these translation changes have been included in the current pull request, or the changes are already pulled with a different pull request.
+The `status:` labels say where an issue or a pull request stands. Set them as you go, and remove the one before.
+
+### Development, on issues and pull requests
+
+| Label | When |
+|---|---|
+| `status: in-review` | The first status of an issue. Set it if it is missing. |
+| `status: in-development` | You start to work on the issue. Assign it to yourself if nobody has it. |
+| `status: resolved` | You have fixed it and there is an open pull request for every branch it applies to. |
+
+A review can also end without a fix. Then one of these is the only status:
+
+| Label | When |
+|---|---|
+| `status: by-design` | What the issue describes is how the feature is meant to work. |
+| `status: third-party-issue` | It is a problem, but its cause is not in our code, for example in how a browser renders or runs scripts. |
+| `status: not-to-fix` | The cause is in our code, but it stays as it is, because a fix would need a change of the design and be very risky. |
+| `status: cannot-reproduce` | The steps do not show the problem. |
+| `status: duplicate` | Another issue describes the same. Link to it in a comment. |
+
+### Testing, on pull requests
+
+| Label | When |
+|---|---|
+| `status: awaiting-test` | The first status of a pull request. Set it when you open one. |
+| `status: in-test` | You start to test the pull request. |
+| `status: verified` | You have tested it, the issue is fixed, and the automated tests it needs are in. |
+| `status: not-fixed` | You have tested it and can still reproduce the issue. Assign the developer again. |
+
+### Localization, on issues and pull requests
+
+| Label | When |
+|---|---|
+| `status: pending-localization` | The change adds or changes texts that need a translation. Keep the other status, and assign someone to translate. |
+| `status: localized` | The translations are in this pull request, or were merged with another one. |
 
 ## Severity
 
-When logging issue you should assign `severity:` label. If you cannot determine the issue severity use the `severity: medium` as initial label and a developer will re-evaluate it when doing investigation.
+Every bug gets a `severity:` label. When in doubt, start with medium; a developer looks at it again while investigating.
 
-1. `severity: low` the issue is unnoticeable or barely noticeable in uncommon interactions with the feature. The issue does not affect end-user experience, or any of the general functionalities of the feature. The feature works fine if the issue persists to exist.
-2. `severity: medium` the issue is noticeable, but only in certain scenarios, which are not commonly anticipated. The issue affects end-user experience to a lesser degree, but does not affect the general functionalities of the feature. The feature behaviors may be affected by this issue when new behaviors are added, or new integration scenarios are developed.
-3. `severity: high` the issue is noticeable in common interaction scenarios. The issue affects the end-user experience significantly, and affects one or more of the general functionalities of the feature. The feature behaviors are affected by the issue, causing one or more of the behaviors to malfunction.
-4. `severity: critical` the issue appears in a core interaction scenarios (80% use-cases). The issue is immediately noticeable by end-users and stops their interaction flow (an exception is thrown which prevents the user to continue their work with the UI, or breaks the UI completely). The issues affects one or more of the core functionalities of the feature causing them or the entire feature to stop functioning. 
+| Label | Meaning |
+|---|---|
+| `severity: low` | Not or barely noticeable, in uncommon use. The feature works. |
+| `severity: medium` | Noticeable, but only in scenarios that are not common. The main functions of the feature work; new behavior or integrations can be affected. |
+| `severity: high` | Noticeable in common scenarios. It affects users significantly, and one or more of the main functions of the feature do not work as they should. |
+| `severity: critical` | In the core scenarios (80% of the use). Users notice it at once and cannot go on, for example because an exception is thrown or the UI breaks. |
 
-# Fixing a bug  
-When fixing a bug you need to follow these guidelines:
+## Changes
 
-1. Leave a comment above your change in the format `<initials> <date> <Issue Number|Issue Link> <Comment for the change>`
-   * e.g. `K.D. June 28th, 2016 #1234 Adding this comment as an example`
-   * e.g. `K.D. June 28th, 2016 https://github.com/IgniteUI/ignite-ui/issues/1234 Adding this comment as an example`
-2. Write unit tests that cover your change. The test should fail prior to your change and pass after it
-3. Run the lint and the tests (`npm run lint`, `npm test`) and make sure they all pass
-4. Pull request your changes and reference the issue. Use the following title/description format.
-   * Title: `<Issue Number> <Change Title>` Description: `closes <Issue Number> <Longer Description>`
-   * e.g. Title: `#123 Changing foo to bar` Description: `closes #123`
-5. Don't forget to make the necessary status updates, as described in the workflow section.
+1. **Branch** from `master`, in this repository (`<user>/<topic>`) or in a fork.
+2. **Make the change**, for one issue only. Open another issue for anything else you find. Public options, methods,
+   events, global names and the files of the packages stay as they are, unless the issue asks for it.
+3. **Test it.** A bug fix has a test that fails without it and passes with it; new code has tests that cover it.
+   [`tests/README.md`](../tests/README.md) says how to write them. CI fails when the coverage falls.
+4. **Document** new public options, methods and events in their doc comments, as the
+   [API documentation guidelines](https://github.com/IgniteUI/ignite-ui/wiki/API-Documentation-Guidelines) describe.
+   English and Japanese texts ship together.
+5. **Add an entry** under *Unreleased* in [`CHANGELOG.md`](../CHANGELOG.md), if the change fixes a bug or adds a feature
+   in the controls or the wrappers. The comment at the top of the file says how.
+6. **Run the checks:**
 
-When bug fixes are applicable to multiple branches, there will be additional steps between 3 and 4. So if let’s say we have a 16.2, 17.1, and a master branch the process will look like this:
+   ```bash
+   npm ci
+   npm run lint
+   npm test
+   ```
 
-1.	If the bug is in 16.2, then switch the branch your branching from to 16.2. For code example purposes let's say the new branch is called `fixing-bug-162`.
-2.	Commit your changes to your `fixing-bug-162` branch.
-3.	Push and PR to the 16.2 branch.
-4.	Switch to the 17.1 branch.
-5.  Create a new branch.  For code example purposes let's say the new branch is called `fixing-bug-171`.
-6.  Cherry pick your commit from the `fixing-bug-162` branch: `git cherry-pick fixing-bug-162`
-7.  Push to your `fixing-bug-171` branch and PR to the 17.1 branch.
-8.	Repeat steps 4-7 for all other applicable branches including `master`.
+7. **Commit** with a message of the form `type(scope): summary`, with the control or area as the scope:
+   `fix(igHGrid): pass callbacks to each grid`.
+8. **Open a pull request** against `master`, with a title of the same form. The description names the issue it closes
+   (`Closes #123`), or `Part of #123` when more is left to do. The template asks what you verified and what you could
+   not.
 
-# New feature development
-In order to contribute code to a new feature, you need to follow these guidelines.
+Remember the labels: `status: resolved` on the issue, once there is a pull request for every branch it applies to, and
+`status: awaiting-test` on the pull request.
 
-1. Work on implementation in your fork
-2. Follow a test-driven development process (TDD) to ensure full code coverage, or make sure that you include unit tests that cover all of the newly added code
-3. Document all newly added public methods, events, and options [Documentation Guideline](https://github.com/IgniteUI/ignite-ui/wiki/API-Documentation-Guidelines)
-4. Make sure all static code analysis and unit tests pass before opening a pull request
-5. Reference the issue you've been working on in your pull request
-6. Don't forget to make the necessary status updates, as described in the workflow section.
+A pull request is merged when its checks pass, it is approved, and it has been tested and has `status: verified`.
 
-# Testing a PR
-In order to test a pull request that is awaiting test, perform the following actions.
+**From a fork:** `npm ci` needs access to Infragistics' private package feed at present, so the commands above, and
+the checks that need the feed, do not work without it.
+[#2315](https://github.com/IgniteUI/ignite-ui/issues/2315) tracks a setup that does. Say in the pull request what you
+could not run.
 
-1. Checkout the master branch locally. *Depending on the PR target this can also be a version branch.*
-2. Verify that the issue describes correctly the current behavior of the feature/control.
-3. If you reproduce the issue, checkout the pull request locally.
+### Fixes for earlier versions
 
-  Replace the `<PULL_ID>` with the respective pull number in the following:
-  ```bash
-  git fetch IgniteUI +refs/pull/<PULL_ID>/merge
-  git checkout -qf FETCH_HEAD
-  ```
-  > Note that the above assumes the remote for this repo is "IgniteUI" but "https://github.com/IgniteUI/ignite-ui.git" can be used as well. This uses a detached and temporary ref to quickly get PR merged state the same as the CI builds so there's no branch to dispose of after switching away. If you do want to make some changes, consider creating a branch from the pull request one or check out the [Checking out pull requests locally](https://help.github.com/articles/checking-out-pull-requests-locally/) article.
-4. Verify that the expected behavior is observed with the changes in the pull request.
-5. Return the pull request in a not fixed state if you're still reproducing the issue.
-6. Don't forget to make the necessary status updates, as described in the workflow section.
+The branches named after a version (`24.1`, `23.1`, …) are for the service releases of that version. When a fix applies to
+several versions, make it in the oldest one first and take it from there to each newer one and to `master`:
+
+1. Branch from the oldest version it applies to, and open a pull request against that version's branch.
+2. Branch from the next version, take the commit over with `git cherry-pick <commit>`, and open a pull request
+   against that version's branch.
+3. Repeat the second step up to `master`.
+
+## Testing a pull request
+
+1. Set `status: in-test` on the pull request.
+2. On the branch the pull request goes into, follow the steps of the issue and see the problem. Check that the issue
+   describes it correctly.
+3. Check out the pull request merged into that branch, as CI builds it:
+
+   ```bash
+   git fetch https://github.com/IgniteUI/ignite-ui.git +refs/pull/<number>/merge
+   git checkout -q FETCH_HEAD
+   ```
+
+   To change something, check out the pull request's own branch instead: `gh pr checkout <number>`.
+4. Follow the steps again, and say in the pull request what you tried and what happened.
+5. Set `status: verified` when the issue is fixed, or `status: not-fixed` when you can still reproduce it.

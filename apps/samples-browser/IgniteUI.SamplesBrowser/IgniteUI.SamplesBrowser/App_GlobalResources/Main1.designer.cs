@@ -1497,15 +1497,6 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to React.
-        /// </summary>
-        internal static string React {
-            get {
-                return ResourceManager.GetString("React", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to EN.
         /// </summary>
         internal static string Request_Culture {

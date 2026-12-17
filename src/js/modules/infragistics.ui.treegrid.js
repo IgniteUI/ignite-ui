@@ -930,7 +930,7 @@
 				}
 				if (rowId) {
 					/* M.H. 1 Mar 2016 Fix for bug 214904: Exception is thrown when moving column from Unfixed to Fixed to area and afterwards trying to collapse */
-					$tr = $("#" + rowId.replace(/(:|\.|\[|\]|,|\/)/g, "\\$1"));
+					$tr = $(document.getElementById(rowId));
 					if ($tr.length) {
 						if ($ae.is("tr")) {
 							$ae = $tr;

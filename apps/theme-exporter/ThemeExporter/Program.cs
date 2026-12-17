@@ -5,10 +5,12 @@ using System.IO;
 using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
+using System.Threading.Tasks;
 using Infragistics.IgniteUI.IgChrome;
 using Infragistics.ThemeExporter.Application;
 using Infragistics.ThemeExporter.Application.Themes;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Configuration;
@@ -49,6 +51,17 @@ builder.Services.AddSingleton<ProductThemes>();
 builder.Services.AddSingleton<ThemeCompiler>();
 builder.Services.AddSingleton<ThemePackager>();
 
+// The keys that protect the antiforgery tokens of the forms. Instances behind one load balancer must share them:
+// ThemeExporter:DataProtectionKeysPath on a shared volume. Without it each instance has its own, and a form posted to
+// another instance than the one that served it is refused.
+string keysPath = configuration[ThemeExporterOptions.SectionName + ":" + nameof(ThemeExporterOptions.DataProtectionKeysPath)];
+if (!string.IsNullOrWhiteSpace(keysPath))
+{
+    builder.Services.AddDataProtection()
+        .SetApplicationName("igniteui-theme-exporter")
+        .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+}
+
 builder.Services.AddControllersWithViews();
 // Japanese text as it is, not as character references, as in the samples browser.
 builder.Services.Configure<WebEncoderOptions>(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
@@ -74,6 +87,22 @@ app.Use((context, next) =>
     context.Response.Headers["X-Frame-Options"] = "SAMEORIGIN";
     context.Response.Headers["Content-Security-Policy"] = "frame-ancestors 'self'";
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    return next(context);
+});
+
+// ASP.NET Core sends every page with an antiforgery token as "no-cache, no-store". With "no-store", Back from the preview
+// loses the visitor's variables: Firefox doesn't restore the fields, and browsers ask to resubmit the form when the
+// customize page was the response to a post. "private" still keeps the token out of shared caches. The header is set when
+// the token is made, so it can only be changed as the response starts.
+app.Use((context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        IHeaderDictionary headers = context.Response.Headers;
+        if (context.Response.StatusCode == StatusCodes.Status200OK && headers.CacheControl.ToString().Contains("no-store", StringComparison.OrdinalIgnoreCase))
+            headers.CacheControl = "private, no-cache";
+        return Task.CompletedTask;
+    });
     return next(context);
 });
 

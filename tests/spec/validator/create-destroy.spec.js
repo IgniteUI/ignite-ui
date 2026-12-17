@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { click, fixture, recordEvents, track } from '#harness';
 import { createEditor } from '../editors/editors.js';
 import {
-    TARGET, clickOutside, enter, fields, fieldsForm, focusAndBlur, html, message, recordSubmits, validate, validatedInput, validatorHandlers,
-    loadValidator,
+    TARGET, clickOutside, enter, fields, fieldsForm, focusAndBlur, html, message, recordSubmits, submitForm, validate, validatedInput,
+    validatorHandlers, loadValidator,
 } from './validator.js';
 
 const $ = await loadValidator(['igTextEditor']);
@@ -108,11 +108,11 @@ describe('igValidator destroy', () => {
     it('lets its form submit once it is destroyed', async () => {
         const $form = validate(fieldsForm(), { required: true, onsubmit: true, fields: fields() });
         const submits = recordSubmits($form);
-        await click($form.find('input[type=submit]'));
+        await submitForm($form);
 
         $form.igValidator('destroy');
         expect(validatorHandlers($form[0])).toEqual([]);
-        await click($form.find('input[type=submit]'));
+        await submitForm($form);
 
         expect(submits).toEqual([true, false]);
     });
@@ -267,7 +267,7 @@ describe('igValidator destroy on a group of checkboxes or radios', () => {
 
         expect(leftOn($('#first'))).toEqual(NOTHING);
         expectKept($('#yes'), $no);
-        await click($form.find('input[type=submit]'));
+        await submitForm($form);
         expect(submits).toEqual([true]);
         expect(message($no)?.state).toBe('error');
     });
