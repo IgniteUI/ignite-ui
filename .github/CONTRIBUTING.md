@@ -102,9 +102,9 @@ A pull request is merged when its checks pass, it is approved, and it has been t
 **From a fork:** the commands above work without access to Infragistics' private package feed. `npm ci` then leaves out
 the data visualization modules, and `npm test` the specs that need them. Build the product with
 `npm run build:contributor`; the
-[development guide](../docs/development.md#without-access-to-the-private-feed) says what it contains. The tests and the
-product build among the checks of the pull request still need the feed, and fail for a fork at present. Say in the pull
-request what you could not run.
+[development guide](../docs/development.md#without-access-to-the-private-feed) says what it contains. The checks of your
+pull request run in the same way, and do not compare the coverage: make sure yourself that your change has tests. Say in
+the pull request what you could not run.
 
 ### Fixes for earlier versions
 
