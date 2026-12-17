@@ -35,8 +35,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.x'
-          cache: npm
-          cache-dependency-path: apps/samples-browser/IgniteUI.SamplesBrowser/IgniteUI.SamplesBrowser/package-lock.json
+          package-manager-cache: false # it would keep the private packages
       # The committed .npmrc only maps the @infragistics scope to the feed. The token goes into a
       # temporary npm configuration outside the workspace.
       - name: Authenticate to the private npm feed

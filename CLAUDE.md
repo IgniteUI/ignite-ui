@@ -43,7 +43,8 @@ is left. Concretely:
   build and pack scripts, `.github/scripts`, `.github/signing` and `.config/dotnet-tools.json` at the tag, and no
   workflow here covers all of them: when you change or move one, try a dry run there. The product is not built for a
   release here because anyone can download the artifacts of a public repository: do not add a workflow that uploads
-  the product build as an artifact. `samples-browser-ci.yml`
+  the product build as an artifact. For the same reason no workflow puts the private packages in a cache: the ones that
+  install them turn the npm cache of setup-node off (`package-manager-cache: false`). `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
