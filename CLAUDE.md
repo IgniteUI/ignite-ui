@@ -122,8 +122,9 @@ in the same pull request. The root `README.md` is the public face of the product
   cause. `KNOWN_UNPARSABLE` in `build/build.mjs` is only for the zh-Hans/zh-Hant files the xplatform
   package generates incorrectly; do not add files to it to get a build through.
 - **Output shape.** `dist/` is generated, never committed: `dist/RELEASE` and `dist/TRIAL`, each with
-  `en` and `ja`, plus `dist/RELEASE/debug` with unminified files. Trial builds include `licensing.js`, `licensing.css` and the trial watermark;
-  release builds exclude them. `dist/ignite-ui` is the open-source package. Each build removes and writes
+  `en` and `ja`, plus `dist/RELEASE/debug` with unminified files. Trial builds have the trial watermark
+  (`infragistics.trial-watermark.js`) inside `infragistics.ui.widget.js` and `infragistics.core.js`; release builds do not. In `src` the
+  commercial controls name it as a dependency, on lines marked `// REMOVE_FROM_BUILD` that every build drops. `dist/ignite-ui` is the open-source package. Each build removes and writes
   only its own folders, so neither undoes the other, and the pack scripts' output stays too.
 - **Open-source package.** `build/open-source-package.mjs` builds `ignite-ui` from the scripts and the
   `css` folder among the files `build/open-source.mjs` lists, the manifests in `build/packages`

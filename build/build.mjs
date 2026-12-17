@@ -12,7 +12,7 @@
 // and produces:
 //   dist/RELEASE/debug   unminified files
 //   dist/RELEASE/en|ja   minified files and combined bundles, English and Japanese
-//   dist/TRIAL/en|ja     the same with the licensing module added
+//   dist/TRIAL/en|ja     the same with the trial watermark in the base widget
 //
 // Only those two folders are removed and written. `dist/` also holds the open-source package
 // (open-source-package.mjs) and what the pack scripts write; this build leaves them alone.
@@ -21,8 +21,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createBundleConfig } from './bundles.mjs';
-import { copyFile, expand, readText, writeText } from './fs-utils.mjs';
+import { addTrialWatermark, createBundleConfig } from './bundles.mjs';
+import { expand, readText, writeText } from './fs-utils.mjs';
 import { OPEN_SOURCE } from './open-source.mjs';
 import {
     concat, copy, minifyScripts, minifyStyles, resolveVersion, stamper, step, withDefaultLocale,
@@ -63,6 +63,26 @@ function requireSource(dir, hint) {
     }
 }
 
+/**
+ * The watermark must be in the base widget and the core bundle of the trial build, and in no other script. A control
+ * that still names it as a dependency would not load at all, because the product does not ship the file.
+ */
+function checkTrialWatermark() {
+    const expected = ['en', 'ja'].flatMap((language) => [
+        `TRIAL/${language}/js/infragistics.core.js`,
+        `TRIAL/${language}/js/modules/infragistics.ui.widget.js`,
+    ]);
+    const found = expand(['RELEASE/**/*.js', 'TRIAL/**/*.js'], { cwd: './dist/' })
+        .filter((file) => /trial-?watermark/i.test(readText(`./dist/${file}`)));
+    const wrong = [
+        ...found.filter((file) => !expected.includes(file)).map((file) => `  ${file} has it`),
+        ...expected.filter((file) => !found.includes(file)).map((file) => `  ${file} does not have it`),
+    ];
+    if (wrong.length) {
+        throw new Error(`The trial watermark is not where it belongs:\n${wrong.join('\n')}`);
+    }
+}
+
 async function build() {
     const started = Date.now();
     // Read first thing in build(), so that a bad --version is reported like any other build error.
@@ -96,27 +116,28 @@ async function build() {
     // The combined bundles are built from the package's regular modules, so these replace the
     // debug ones for now; step 5 puts the debug modules back.
     step('Data visualization modules', copy({ cwd: XPLAT, src: dvFiles, dest: DEBUG, process: stamp }));
-    // The licensing module goes only into the trial files, where the bundles add it.
-    step('Modules of this repository', copy({ cwd: SRC, src: ['js/**/*.js', '!js/modules/licensing.js'], dest: DEBUG, process: stamp }));
+    // The trial watermark is not a file of the product; step 4 puts it into the trial build's base widget.
+    step('Modules of this repository', copy({ cwd: SRC, src: ['js/**/*.js', '!js/modules/infragistics.trial-watermark.js'], dest: DEBUG, process: stamp }));
 
-    // 3. Style sheets and images. Release builds leave out the licensing style sheet and the trial
-    //    watermark; the Japanese trial build uses the Japanese watermark under the common name.
-    const releaseCss = ['css/**', '!css/structure/images/trial*.png', '!css/structure/modules/licensing.css'];
-    copy({ cwd: SRC, src: releaseCss, dest: './dist/RELEASE/en' });
-    copy({ cwd: SRC, src: releaseCss, dest: './dist/RELEASE/ja' });
-    copy({ cwd: SRC, src: ['css/**', '!css/structure/images/trial_JP.png'], dest: './dist/TRIAL/en' });
-    copy({ cwd: SRC, src: ['css/**', '!css/structure/images/trial*.png'], dest: './dist/TRIAL/ja' });
-    copyFile(`${SRC}css/structure/images/trial_JP.png`, './dist/TRIAL/ja/css/structure/images/trial.png');
-    step('Style sheets and images', copy({ cwd: SRC, src: releaseCss, dest: DEBUG }));
+    // 3. Style sheets and images.
+    for (const output of ['RELEASE/en', 'RELEASE/ja', 'TRIAL/en', 'TRIAL/ja']) {
+        copy({ cwd: SRC, src: 'css/**', dest: `./dist/${output}` });
+    }
+    step('Style sheets and images', copy({ cwd: SRC, src: 'css/**', dest: DEBUG }));
 
-    // 4. The scripts for each language, with the loader's default locale set.
+    // 4. The scripts for each language, with the loader's default locale set. The base widget of the
+    //    trial build gets the watermark.
     for (const [dest, locale] of [['./dist/RELEASE/en/js', 'en'], ['./dist/RELEASE/ja/js', 'ja'],
         ['./dist/TRIAL/en/js', 'en'], ['./dist/TRIAL/ja/js', 'ja']]) {
         copy({ cwd: `${DEBUG}js/`, src: '**/*.js', dest, process: withDefaultLocale(locale) });
     }
+    for (const language of ['en', 'ja']) {
+        const widget = `./dist/TRIAL/${language}/js/modules/infragistics.ui.widget.js`;
+        writeText(widget, addTrialWatermark(readText(widget)));
+    }
 
-    // 5. Combined files: locale bundles, locale text merged into each module, the core / lob / dv
-    //    and other bundles, and the licensing module appended for trial builds.
+    // 5. Combined files: locale bundles, locale text merged into each module, and the core / lob / dv
+    //    and other bundles.
     const bundles = createBundleConfig();
     let combined = 0;
     for (const target of Object.values(bundles.concat)) {
@@ -144,11 +165,8 @@ async function build() {
     }
     step('Left unminified (KNOWN_UNPARSABLE)', unparsable.length);
 
-    // 7. Style sheets: minify each one, build the combined structure style sheet per output, and
-    //    append the licensing styles to every module style sheet of the trial builds.
-    const trialModuleStyles = bundles.cssmin.trialModules;
-    const styles = expand(['RELEASE/**/*.css', 'TRIAL/**/*.css', '!**/*.min.css', '!RELEASE/debug/**/*',
-        '!TRIAL/**/modules/*.css'], { cwd: './dist/' });
+    // 7. Style sheets: minify each one and build the combined structure style sheet per output.
+    const styles = expand(['RELEASE/**/*.css', 'TRIAL/**/*.css', '!**/*.min.css', '!RELEASE/debug/**/*'], { cwd: './dist/' });
     for (const file of styles) {
         minifyStyles(`./dist/${file}`, [`./dist/${file}`]);
     }
@@ -157,10 +175,9 @@ async function build() {
         minifyStyles(`${structure}/infragistics.css`, expand(`${structure}/modules/*.css`), { rebase: true });
     }
     minifyStyles(`${DEBUG}css/structure/infragistics.css`, expand(`${DEBUG}css/structure/modules/*.css`), { rebase: true, level: 0 });
-    for (const [dest, sources] of Object.entries(trialModuleStyles)) {
-        minifyStyles(dest, sources);
-    }
-    step('Minified style sheets', styles.length + 5 + Object.keys(trialModuleStyles).length);
+    step('Minified style sheets', styles.length + 5);
+
+    checkTrialWatermark();
 
     const total = expand(FLAVORS.map((flavor) => `${flavor}/**/*`), { cwd: './dist/' }).length;
     console.log(`\nDone: ${total} files in dist/RELEASE and dist/TRIAL, ${((Date.now() - started) / 1000).toFixed(1)} s`);

@@ -31,11 +31,15 @@ export function resolveVersion() {
     return value;
 }
 
-/** Returns a function that replaces the version and year placeholders the sources carry. */
+/**
+ * Returns a function that replaces the version and year placeholders the sources carry, and drops
+ * the lines only the sources need, marked `// REMOVE_FROM_BUILD`.
+ */
 export function stamper(version) {
     const year = new Date().getFullYear();
     // Only the first `<year>` is replaced, as the build has always done.
-    return (content) => content.replace(/<build_number>/g, version).replace('<year>', year);
+    return (content) => content.replace(/^.*\/\/ REMOVE_FROM_BUILD\r?\n/gm, '')
+        .replace(/<build_number>/g, version).replace('<year>', year);
 }
 
 /** Sets the loader's default locale. */
