@@ -20,7 +20,7 @@ export async function pivotPage(options = {}) {
         dataSource: sales(), metadata: salesMetadata(),
         rows: '[Date].[Dates]', columns: '[Seller].[Seller]', measures: '[Measures].[UnitsSold]',
     });
-    const $left = $('<div>').css({ float: 'left', width: 230 }).appendTo(fixture());
+    const $left = $('<div>').css({ float: 'left', width: 250 }).appendTo(fixture());
     const $right = $('<div>').css({ float: 'left', width: 680 }).appendTo(fixture());
     const $selector = mount('igPivotDataSelector', { dataSource, ...options }, { parent: $left });
     const $grid = mount('igPivotGrid', { dataSource, ...options }, { tag: 'table', parent: $right });
