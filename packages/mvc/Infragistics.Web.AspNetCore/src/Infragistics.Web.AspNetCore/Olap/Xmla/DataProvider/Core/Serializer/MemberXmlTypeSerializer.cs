@@ -17,22 +17,24 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache[MemberConstants.CatalogName] = XName.Get(MemberConstants.CatalogName, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.CubeName] = XName.Get(MemberConstants.CubeName, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.MemberName] = XName.Get(MemberConstants.MemberName, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.MemberUniqueName] = XName.Get(MemberConstants.MemberUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.MemberType] = XName.Get(MemberConstants.MemberType, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.DimensionUniqueName] = XName.Get(MemberConstants.DimensionUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.HierarchyUniqueName] = XName.Get(MemberConstants.HierarchyUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.LevelUniqueName] = XName.Get(MemberConstants.LevelUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.MemberCaption] = XName.Get(MemberConstants.MemberCaption, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.Description] = XName.Get(MemberConstants.Description, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.LevelNumber] = XName.Get(MemberConstants.LevelNumber, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.ChildrenCardinality] = XName.Get(MemberConstants.ChildrenCardinality, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.ParentUniqueName] = XName.Get(MemberConstants.ParentUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.Scope] = XName.Get(MemberConstants.Scope, XmlaNamespace.Rowset);
-            XNamesCache[MemberConstants.ParentLevel] = XName.Get(MemberConstants.ParentLevel, XmlaNamespace.Rowset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names[MemberConstants.CatalogName] = XName.Get(MemberConstants.CatalogName, XmlaNamespace.Rowset);
+            names[MemberConstants.CubeName] = XName.Get(MemberConstants.CubeName, XmlaNamespace.Rowset);
+            names[MemberConstants.MemberName] = XName.Get(MemberConstants.MemberName, XmlaNamespace.Rowset);
+            names[MemberConstants.MemberUniqueName] = XName.Get(MemberConstants.MemberUniqueName, XmlaNamespace.Rowset);
+            names[MemberConstants.MemberType] = XName.Get(MemberConstants.MemberType, XmlaNamespace.Rowset);
+            names[MemberConstants.DimensionUniqueName] = XName.Get(MemberConstants.DimensionUniqueName, XmlaNamespace.Rowset);
+            names[MemberConstants.HierarchyUniqueName] = XName.Get(MemberConstants.HierarchyUniqueName, XmlaNamespace.Rowset);
+            names[MemberConstants.LevelUniqueName] = XName.Get(MemberConstants.LevelUniqueName, XmlaNamespace.Rowset);
+            names[MemberConstants.MemberCaption] = XName.Get(MemberConstants.MemberCaption, XmlaNamespace.Rowset);
+            names[MemberConstants.Description] = XName.Get(MemberConstants.Description, XmlaNamespace.Rowset);
+            names[MemberConstants.LevelNumber] = XName.Get(MemberConstants.LevelNumber, XmlaNamespace.Rowset);
+            names[MemberConstants.ChildrenCardinality] = XName.Get(MemberConstants.ChildrenCardinality, XmlaNamespace.Rowset);
+            names[MemberConstants.ParentUniqueName] = XName.Get(MemberConstants.ParentUniqueName, XmlaNamespace.Rowset);
+            names[MemberConstants.Scope] = XName.Get(MemberConstants.Scope, XmlaNamespace.Rowset);
+            names[MemberConstants.ParentLevel] = XName.Get(MemberConstants.ParentLevel, XmlaNamespace.Rowset);
+            XNamesCache = names;
         }
 
         public Member Deserialize(XNode node)

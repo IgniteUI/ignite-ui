@@ -29,7 +29,7 @@ namespace Infragistics.Olap
 
         public override object ToJsonObject(Axis o)
         {
-            object[] tuples = ArrayJsonSerializer.Instance.ToJsonArray(o.Tuples);
+            object[] tuples = ArrayJsonSerializer.Instance.ToJsonArray(o.Tuples, TupleJsonTypeSeriazlier.Instance);
 
             object jsonObj = JsonSerializerUtils.CreateObject();
             JsonSerializerUtils.SetObjectProperty(jsonObj, "n", o.Name);

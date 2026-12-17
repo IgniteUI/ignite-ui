@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Text;
-using Newtonsoft.Json;
 
 #if TINYCLR
 using System.IGLinq;
@@ -23,15 +22,16 @@ namespace Infragistics.Olap
             string s, 
             IJsonTypeSerializer<T> jsonSerializer)
         {
-            object[] arr = (object[])JsonConvert.DeserializeObject(s);
+            object[] arr = (object[])JsonSerializerUtils.Parse(s);
             return this.FromJsonArray(arr, jsonSerializer);
         }
 
         public string Serialize<T>(
-            IEnumerable<T> items)
+            IEnumerable<T> items,
+            IJsonTypeSerializer<T> jsonSerializer)
         {
-            object[] resArr = this.ToJsonArray(items);
-            return JsonConvert.SerializeObject(resArr);
+            object[] resArr = this.ToJsonArray(items, jsonSerializer);
+            return JsonSerializerUtils.Stringify(resArr);
         }
 
         public IList<T> FromJsonArray<T>(object[] arr, IJsonTypeSerializer<T> jsonSerializer)
@@ -46,14 +46,14 @@ namespace Infragistics.Olap
             return result;
         }
 
-        public object[] ToJsonArray<T>(IEnumerable<T> list)
+        public object[] ToJsonArray<T>(IEnumerable<T> list, IJsonTypeSerializer<T> jsonSerializer)
         {
             T[] arr = list.ToArray();
             object[] resArr = new object[arr.Length];
 
             for (int i = 0; i < arr.Length; i++)
             {
-                resArr[i] = JsonConvert.SerializeObject(arr[i]);
+                resArr[i] = jsonSerializer.ToJsonObject(arr[i]);
             }
 
             return resArr;

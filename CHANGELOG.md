@@ -307,6 +307,10 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   wrote an empty body, because its `Value` property hid `JsonResult.Value`. `Value` is now
   `JsonResult.Value`. `LargeJsonResult` and `ComboJsonResult` also finish only when the whole body is
   written, so large answers are no longer cut off. (IgniteUI/igniteui-jquery#67)
+- ASP.NET Core: the pivot grid, pivot view and pivot data selector get their data from an action with
+  `[XmlaDataSourceAction]`, as with the ASP.NET MVC wrappers. Every request to such an action failed, also with
+  `AllowSynchronousIO` set: the attribute could neither read the client's requests nor ask the XMLA server.
+  ([#2565](https://github.com/IgniteUI/ignite-ui/issues/2565))
 - ASP.NET Core: the TileManager helper sets igTileManager's `splitterOptions` (enabled, collapsible,
   collapsed and the splitter's events) with `SplitterOptions(...)`, as the ASP.NET MVC helper does.
   Views ported from ASP.NET MVC that used it did not compile. (IgniteUI/igniteui-jquery#68)
