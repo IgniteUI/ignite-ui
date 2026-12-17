@@ -91,6 +91,8 @@ namespace Infragistics.Olap.Xmla
                 Credentials = credentials,
                 // A shared client must not send one user's cookies with another's request. The MVC wrappers use none either.
                 UseCookies = false,
+                // The limit ASP.NET sets for the MVC wrappers; more requests wait. msmdpump.dll answers 503 to many at once.
+                MaxConnectionsPerServer = 12 * Environment.ProcessorCount,
                 // Follows changes in DNS.
                 PooledConnectionLifetime = TimeSpan.FromMinutes(5)
             };
