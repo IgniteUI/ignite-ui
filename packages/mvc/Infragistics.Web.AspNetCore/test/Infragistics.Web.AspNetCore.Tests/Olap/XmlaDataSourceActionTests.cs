@@ -18,21 +18,21 @@ namespace Infragistics.Web.AspNetCore.Tests.Olap
     public class XmlaController : Controller
     {
         [XmlaDataSourceAction]
-        [HttpPost("xmla")]
+        [Route("xmla")]
         public ActionResult Data(string server)
         {
             return View(new XmlaDataSourceModel { ServerUrl = server });
         }
 
         [XmlaDataSourceAction]
-        [HttpPost("xmla/credentials")]
+        [Route("xmla/credentials")]
         public ActionResult DataWithCredentials(string server)
         {
             return View(new XmlaDataSourceModel { ServerUrl = server, ServerCredentials = new NetworkCredential("ann", "secret") });
         }
 
         [XmlaDataSourceAction]
-        [HttpPost("xmla/serializers")]
+        [Route("xmla/serializers")]
         public ActionResult DataWithSerializers(string server)
         {
             return View(new XmlaDataSourceModel
@@ -44,7 +44,7 @@ namespace Infragistics.Web.AspNetCore.Tests.Olap
         }
 
         [XmlaDataSourceAction]
-        [HttpPost("xmla/failing")]
+        [Route("xmla/failing")]
         public ActionResult Failing()
         {
             throw new InvalidOperationException("The action failed.");
