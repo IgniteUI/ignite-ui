@@ -66,6 +66,10 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 - igPivotDataSelector, igPivotGrid, igPivotView: the box shown while an item is dragged shows the item's whole
   caption when the caption contains `$'`, `$&` or `` $` ``, such as `Revenue ($'000)`. It showed part of the caption
   followed by markup. ([#2545](https://github.com/IgniteUI/ignite-ui/pull/2545))
+- igPivotDataSelector, igPivotGrid, igPivotView: the measures of the data selector have their caption again, in
+  English and fourteen other languages, and the "Defer Update" check box its label in Japanese. The French pivot grid
+  shows its text in an empty measures area, and misspelled French, Spanish and German texts are corrected. The texts
+  had been damaged since 2017. ([#2570](https://github.com/IgniteUI/ignite-ui/issues/2570))
 - igTree Knockout binding: a change of the data source, or of an array of children, no longer leaves the nodes
   the tree replaced bound to the items. Each change added one more subscription to the observables of the items
   and more handlers to the tree, which kept the replaced nodes in memory until the item changed, also after the

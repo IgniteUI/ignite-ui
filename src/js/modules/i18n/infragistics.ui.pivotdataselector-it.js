@@ -27,7 +27,7 @@
                 measureGroupAll: "(Tutti)",
                 rows: "Righe",
                 columns: "Colonne",
-                measuren: "Misura",
+                measures: "Misura",
                 filters: "Filtri",
                 deferUpdate: "Rinvia aggiornamento",
                 updateLayout: "Aggiorna layout",

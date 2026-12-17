@@ -27,7 +27,7 @@
                 measureGroupAll: "(Toate)",
                 rows: "Rânduri",
                 columns: "Coloane",
-                measuren: "Measuren",
+                measures: "Măsuri",
                 filters: "Filtre",
                 deferUpdate: "Amânați actualizarea",
                 updateLayout: "Actualizați aspectul",

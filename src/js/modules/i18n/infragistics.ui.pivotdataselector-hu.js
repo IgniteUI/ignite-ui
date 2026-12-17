@@ -27,7 +27,7 @@
                 measureGroupAll: "(Összes)",
                 rows: "Sorok",
                 columns: "Oszlopok",
-                measuren: "Mértékek",
+                measures: "Mértékek",
                 filters: "Szűrők",
                 deferUpdate: "Frissítés később",
                 updateLayout: "Elrendezés frissítése",
