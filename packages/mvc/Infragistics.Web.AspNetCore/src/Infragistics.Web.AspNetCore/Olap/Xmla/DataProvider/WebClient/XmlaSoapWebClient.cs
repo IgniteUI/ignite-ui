@@ -19,6 +19,7 @@ namespace Infragistics.Olap.Xmla
     using System.Net.Http.Headers;
     using System.Threading;
     using System.Threading.Tasks;
+    using Microsoft.Extensions.Caching.Memory;
 #endif
 #endif
 
@@ -35,6 +36,11 @@ namespace Infragistics.Olap.Xmla
         // Shared, so that the requests reuse their connections. The handler keeps the connections of each Windows identity
         // apart, so it is safe with impersonation.
         private static readonly HttpClient DefaultCredentialsClient = CreateClient(CredentialCache.DefaultCredentials);
+
+        // The same for the users of ServerCredentials, a client each. A client nobody used for a while is dropped, not
+        // disposed: a long query may still use it, and its idle connections are closed by then.
+        private static readonly MemoryCache UserClients = new MemoryCache(new MemoryCacheOptions());
+        private static readonly TimeSpan UserClientIdleTime = TimeSpan.FromMinutes(5);
 
         #endregion // Members
 
@@ -75,13 +81,37 @@ namespace Infragistics.Olap.Xmla
         #region GetClient
 
         /// <summary>
-        /// Gets the client for requests with the given credentials, or with those of the process when they are null. The
-        /// caller disposes it when it is not shared.
+        /// Gets the client for requests with the given credentials, or with those of the process when they are null.
+        /// Requests of the same user share one. The caller disposes it when it is not shared.
         /// </summary>
         internal static HttpClient GetClient(ICredentials credentials, out bool shared)
         {
-            shared = credentials == null;
-            return shared ? DefaultCredentialsClient : CreateClient(credentials);
+            shared = true;
+            if (credentials == null || credentials == CredentialCache.DefaultCredentials)
+            {
+                return DefaultCredentialsClient;
+            }
+
+            if (credentials is NetworkCredential user)
+            {
+                // By value, as an action usually creates the credentials for each request. With the password, as the server
+                // can keep a connection signed in: a wrong password must not get one that the right password opened.
+                var key = (user.Domain, user.UserName, user.Password);
+                // The cache alone would let simultaneous first requests create a client each.
+                lock (UserClients)
+                {
+                    return UserClients.GetOrCreate(key, entry =>
+                    {
+                        entry.SlidingExpiration = UserClientIdleTime;
+                        // A copy, as the application can change its object.
+                        return CreateClient(new NetworkCredential(key.UserName, key.Password, key.Domain));
+                    });
+                }
+            }
+
+            // Other kinds, such as a CredentialCache, do not tell which users they hold.
+            shared = false;
+            return CreateClient(credentials);
         }
 
         private static HttpClient CreateClient(ICredentials credentials)

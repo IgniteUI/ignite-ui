@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -25,10 +26,10 @@ namespace Infragistics.Web.AspNetCore.Tests.Olap
         }
 
         [XmlaDataSourceAction]
-        [Route("xmla/credentials")]
-        public ActionResult DataWithCredentials(string server)
+        [Route("xmla/credentials/{password=secret}")]
+        public ActionResult DataWithCredentials(string server, string password)
         {
-            return View(new XmlaDataSourceModel { ServerUrl = server, ServerCredentials = new NetworkCredential("ann", "secret") });
+            return View(new XmlaDataSourceModel { ServerUrl = server, ServerCredentials = new NetworkCredential("ann", password) });
         }
 
         [XmlaDataSourceAction]
@@ -168,6 +169,38 @@ namespace Infragistics.Web.AspNetCore.Tests.Olap
         }
 
         [Fact]
+        public async Task ReusesTheConnectionForRequestsWithTheSameCredentials()
+        {
+            ConcurrentQueue<string> connections = new ConcurrentQueue<string>();
+            await using FakeXmlaServer server = await StartServerWithSignInAsync(connections);
+            await using TestSite site = await TestSite.StartAsync();
+
+            for (int i = 0; i < 3; i++)
+            {
+                await ReadAsync(await PostAsync(site, "/xmla/credentials", server, CatalogsRequest));
+            }
+
+            Assert.Single(connections.Distinct());
+        }
+
+        // A server can keep a connection signed in, as with NTLM, so it must not get a request with other credentials.
+        [Fact]
+        public async Task DoesNotShareTheConnectionWithOtherCredentials()
+        {
+            ConcurrentQueue<string> connections = new ConcurrentQueue<string>();
+            await using FakeXmlaServer server = await StartServerWithSignInAsync(connections);
+            await using TestSite site = await TestSite.StartAsync();
+
+            await ReadAsync(await PostAsync(site, "/xmla/credentials", server, CatalogsRequest));
+            string[] first = connections.ToArray();
+            connections.Clear();
+            await ReadAsync(await PostAsync(site, "/xmla/credentials/other", server, CatalogsRequest));
+
+            Assert.NotEmpty(connections);
+            Assert.Empty(connections.Intersect(first));
+        }
+
+        [Fact]
         public async Task UsesTheSerializersOfTheModel()
         {
             await using FakeXmlaServer server = await FakeXmlaServer.StartAsync(FakeXmlaServer.Result("Discover", FakeXmlaServer.Rowset, ""));
@@ -232,6 +265,23 @@ namespace Infragistics.Web.AspNetCore.Tests.Olap
                 await Assert.ThrowsAsync<InvalidOperationException>(() => PostAsync(site, "/xmla/failing", server, CatalogsRequest));
 
             Assert.Equal("The action failed.", error.Message);
+        }
+
+        /// <summary>Starts a server that takes any user with Basic authentication and notes the connection of each request.</summary>
+        private static Task<FakeXmlaServer> StartServerWithSignInAsync(ConcurrentQueue<string> connections)
+        {
+            return FakeXmlaServer.StartAsync(context =>
+            {
+                connections.Enqueue(context.Connection.Id);
+                if (context.Request.Headers.Authorization.Count > 0)
+                {
+                    return FakeXmlaServer.Result("Discover", FakeXmlaServer.Rowset, "<row><CATALOG_NAME>Sales</CATALOG_NAME></row>")(context);
+                }
+
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                context.Response.Headers.WWWAuthenticate = "Basic realm=\"olap\"";
+                return Task.CompletedTask;
+            });
         }
 
         private static Task<HttpResponseMessage> PostAsync(TestSite site, string path, FakeXmlaServer server, string request)
