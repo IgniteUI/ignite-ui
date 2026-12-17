@@ -117,7 +117,7 @@
 		destroy: function () {
 		/*
 		```
-			$(".selector").igTreeGridResizing("destroy");
+			$(".selector").igTreeGridRowSelectors("destroy");
 		```
 		*/
 			this._superApply(arguments);
