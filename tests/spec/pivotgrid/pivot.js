@@ -85,6 +85,24 @@ export function pivotTable($grid) {
     };
 }
 
+/**
+ * How wide what the grid shows is, in whole pixels: the tables of the `headers` and the `rows`, the cell in the
+ * `lastColumn`, and whether the user can scroll to what does not fit (`scrolls`). For a grid with a height: it has
+ * a table and a horizontal scrollbar of its own then.
+ */
+export function gridWidths($grid) {
+    const $ = jq();
+    const grid = $grid.igPivotGrid('grid');
+    const width = (element) => Math.round(element.getBoundingClientRect().width);
+    const $scroller = $(`#${$grid.attr('id')}_hscroller`);
+    return {
+        headers: width(grid.headersTable()[0]),
+        rows: width($grid[0]),
+        lastColumn: width($grid.find('tbody tr').first().children().last()[0]),
+        scrolls: $scroller.is(':visible') && $scroller[0].scrollWidth > $scroller[0].clientWidth,
+    };
+}
+
 /** The header cells of a member, in the rows and the columns: more than one when headers are not compact. */
 export function memberHeaders($grid, caption) {
     return container($grid).find('th.ui-igpivotgrid-header').filter((_, th) => th.title === caption);

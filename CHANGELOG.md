@@ -181,6 +181,10 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 - igCombo: `destroy` stops the timers that process typed and pasted text. A combo destroyed within a quarter of a
   second of a key press used to open its removed drop-down afterwards and start a timer that never stopped, which
   kept the combo in memory. ([#2329](https://github.com/IgniteUI/ignite-ui/issues/2329))
+- igPivotGrid, igPivotView: with jQuery 3, the last column, usually the total, keeps its width when the columns need
+  more room than the pivot grid has. It was 0 pixels wide in a pivot grid without a height, and after the width of a
+  pivot grid changed, such as when the data selector of an igPivotView is collapsed or expanded. The horizontal
+  scrollbar disappeared then too. ([#2576](https://github.com/IgniteUI/ignite-ui/issues/2576))
 - igToolbar: can be created with jQuery 3 and 4 on a page without igCombo, such as one where the loader loaded
   only igToolbar. It threw `Syntax error, unrecognized expression: unsupported pseudo: ui-igCombo`.
   ([#2338](https://github.com/IgniteUI/ignite-ui/issues/2338))
