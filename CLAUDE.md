@@ -44,7 +44,8 @@ is left. Concretely:
   build and pack scripts, `.github/scripts`, `.github/signing` and `.config/dotnet-tools.json` at the tag, and no
   workflow here covers all of them: when you change or move one, try a dry run there. The product is not built for a
   release here because anyone can download the artifacts of a public repository: do not add a workflow that uploads
-  the product build as an artifact. `samples-browser-ci.yml`
+  the product build as an artifact. For the same reason no workflow puts the private packages in a cache: the ones that
+  install them turn the npm cache of setup-node off (`package-manager-cache: false`). `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
@@ -248,7 +249,10 @@ in the same pull request. The root `README.md` is the public face of the product
 - **Changelog.** `CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with
   the sections Added, Changed, Breaking Changes, Deprecated, Removed, Fixed and Security. Start an entry
   with the control or package (`igGridPaging:`, `ASP.NET Core:`), write it for customers (what they
-  see, not how the code changed), and end it with a full link to the issue. Entries from before the merge name
+  see, not how the code changed), and end it with a full link to the issue. A section with many entries, such
+  as Fixed, is divided by area under `####` headings (Grids & Lists, Editors, ASP.NET MVC & ASP.NET Core and the
+  others the comment at the top of the file lists): put an entry in its area, next to the others of its control,
+  not at the top or the end of the section. Entries from before the merge name
   issues of the private repository (`IgniteUI/igniteui-jquery#123`). Releases are listed newest first, with service
   releases of different lines interleaved by date; at release `Unreleased` becomes
   `<version> - <yyyy-mm-dd>`. The file is English only and is not part of the shipped packages. The
