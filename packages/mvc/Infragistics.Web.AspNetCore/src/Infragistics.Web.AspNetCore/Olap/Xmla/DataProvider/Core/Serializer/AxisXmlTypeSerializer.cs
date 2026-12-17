@@ -16,9 +16,11 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache["0"] = XName.Get("Tuple", XmlaNamespace.MdDataset);
-            XNamesCache["1"] = XName.Get("Tuples", XmlaNamespace.MdDataset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names["0"] = XName.Get("Tuple", XmlaNamespace.MdDataset);
+            names["1"] = XName.Get("Tuples", XmlaNamespace.MdDataset);
+            XNamesCache = names;
         }
 
         public Axis Deserialize(XNode node)
@@ -55,8 +57,10 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache["0"] = XName.Get("Member", XmlaNamespace.MdDataset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names["0"] = XName.Get("Member", XmlaNamespace.MdDataset);
+            XNamesCache = names;
         }
 
         public Tuple Deserialize(XNode node)
@@ -94,12 +98,14 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache["0"] = XName.Get("UName", XmlaNamespace.MdDataset);
-            XNamesCache["1"] = XName.Get("LName", XmlaNamespace.MdDataset);
-            XNamesCache["2"] = XName.Get("Caption", XmlaNamespace.MdDataset);
-            XNamesCache["3"] = XName.Get("LNum", XmlaNamespace.MdDataset);
-            XNamesCache["4"] = XName.Get("DisplayInfo", XmlaNamespace.MdDataset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names["0"] = XName.Get("UName", XmlaNamespace.MdDataset);
+            names["1"] = XName.Get("LName", XmlaNamespace.MdDataset);
+            names["2"] = XName.Get("Caption", XmlaNamespace.MdDataset);
+            names["3"] = XName.Get("LNum", XmlaNamespace.MdDataset);
+            names["4"] = XName.Get("DisplayInfo", XmlaNamespace.MdDataset);
+            XNamesCache = names;
         }
 
         public AxisMember Deserialize(XNode node)

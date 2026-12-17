@@ -58,8 +58,8 @@ namespace Infragistics.Olap
 #endif
             if (!o.IsEmpty)
             {
-                object[] axes = ArrayJsonSerializer.Instance.ToJsonArray(o.Axes);
-                object[] cells = ArrayJsonSerializer.Instance.ToJsonArray(o.Cells);
+                object[] axes = ArrayJsonSerializer.Instance.ToJsonArray(o.Axes, AxisJsonTypeSeriazlier.Instance);
+                object[] cells = ArrayJsonSerializer.Instance.ToJsonArray(o.Cells, CellJsonTypeSeriazlier.Instance);
 
                 JsonSerializerUtils.SetObjectProperty(jsonObj, "a", axes);
                 JsonSerializerUtils.SetObjectProperty(jsonObj, "c", cells);

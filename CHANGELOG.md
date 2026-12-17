@@ -442,6 +442,10 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   wrote an empty body, because its `Value` property hid `JsonResult.Value`. `Value` is now
   `JsonResult.Value`. `LargeJsonResult` and `ComboJsonResult` also finish only when the whole body is
   written, so large answers are no longer cut off. (IgniteUI/igniteui-jquery#67)
+- ASP.NET Core: the pivot grid, pivot view and pivot data selector get their data from an action with
+  `[XmlaDataSourceAction]`, as with the ASP.NET MVC wrappers. Every request to such an action failed, also with
+  `AllowSynchronousIO` set: the attribute could neither read the client's requests nor ask the XMLA server.
+  ([#2565](https://github.com/IgniteUI/ignite-ui/issues/2565))
 - ASP.NET Core: `TreeModel.GetData(path, binding)` answers igTree's load on demand requests with the child
   nodes' fields. It answered with an empty object per child, so expanding a node showed blank nodes.
   (IgniteUI/igniteui-jquery#60)
