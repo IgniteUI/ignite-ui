@@ -11,21 +11,27 @@ import { sales, salesMetadata } from './data.js';
 const jq = () => window.jQuery;
 
 /**
- * Creates the data source, with Date on the rows, Seller on the columns and the measure Units Sold, and
- * both widgets with `options`, and resolves once the grid shows the result.
+ * A data source of the sales, with Date on the rows, Seller on the columns and the measure Units Sold.
+ * `options` are added to its options.
  */
-export async function pivotPage(options = {}) {
-    const $ = jq();
-    const dataSource = new $.ig.OlapFlatDataSource({
+export function salesDataSource(options = {}) {
+    return new (jq().ig.OlapFlatDataSource)({
         dataSource: sales(), metadata: salesMetadata(),
         rows: '[Date].[Dates]', columns: '[Seller].[Seller]', measures: '[Measures].[UnitsSold]',
+        ...options,
     });
+}
+
+/** Creates both widgets with `options` on one `salesDataSource()` and resolves once the grid shows its result. */
+export async function pivotPage(options = {}) {
+    const $ = jq();
+    const dataSource = salesDataSource();
     const $left = $('<div>').css({ float: 'left', width: 250 }).appendTo(fixture());
     const $right = $('<div>').css({ float: 'left', width: 680 }).appendTo(fixture());
     const $selector = mount('igPivotDataSelector', { dataSource, ...options }, { parent: $left });
     const $grid = mount('igPivotGrid', { dataSource, ...options }, { tag: 'table', parent: $right });
     await expect.poll(() => pivotTable($grid)).toEqual(COLLAPSED);
-    return { $grid, $selector };
+    return { $grid, $selector, dataSource };
 }
 
 /** What the grid of `pivotPage` shows at first (see `pivotTable`). */
