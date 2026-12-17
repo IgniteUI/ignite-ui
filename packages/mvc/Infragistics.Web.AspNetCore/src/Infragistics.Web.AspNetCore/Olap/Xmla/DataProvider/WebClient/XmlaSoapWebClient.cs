@@ -32,6 +32,10 @@ namespace Infragistics.Olap.Xmla
 
         private static List<string> _registeredPrefixes;
 
+        // Shared, so that the requests reuse their connections. The handler keeps the connections of each Windows identity
+        // apart, so it is safe with impersonation.
+        private static readonly HttpClient DefaultCredentialsClient = CreateClient(CredentialCache.DefaultCredentials);
+
         #endregion // Members
 
         #region Constructors
@@ -67,6 +71,34 @@ namespace Infragistics.Olap.Xmla
 #endif
 
         #endregion // RegisterPrefix
+
+        #region GetClient
+
+        /// <summary>
+        /// Gets the client for requests with the given credentials, or with those of the process when they are null. The
+        /// caller disposes it when it is not shared.
+        /// </summary>
+        internal static HttpClient GetClient(ICredentials credentials, out bool shared)
+        {
+            shared = credentials == null;
+            return shared ? DefaultCredentialsClient : CreateClient(credentials);
+        }
+
+        private static HttpClient CreateClient(ICredentials credentials)
+        {
+            SocketsHttpHandler handler = new SocketsHttpHandler
+            {
+                Credentials = credentials,
+                // A shared client must not send one user's cookies with another's request. The MVC wrappers use none either.
+                UseCookies = false,
+                // Follows changes in DNS.
+                PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+            };
+            // No timeout, as in the MVC wrappers: how long a query may run is up to the XMLA server.
+            return new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
+        }
+
+        #endregion // GetClient
 
         #endregion // Methods
     }
@@ -215,11 +247,9 @@ namespace Infragistics.Olap.Xmla
         {
             T result = null;
             Exception error = null;
+            HttpClient client = GetClient(this.Credentials, out bool shared);
             try
             {
-                using (HttpClientHandler handler = new HttpClientHandler { Credentials = this.Credentials ?? CredentialCache.DefaultCredentials })
-                // No timeout, as in the MVC wrappers: how long a query may run is up to the XMLA server.
-                using (HttpClient client = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan })
                 using (HttpRequestMessage message = new HttpRequestMessage(HttpMethod.Post, this.ServerUri))
                 {
                     message.Headers.Add("UserAgent", "XmlaClient");
@@ -240,6 +270,13 @@ namespace Infragistics.Olap.Xmla
             catch (Exception e)
             {
                 error = e;
+            }
+            finally
+            {
+                if (!shared)
+                {
+                    client.Dispose();
+                }
             }
 
             this._requestCompleted = true;
