@@ -2,7 +2,7 @@
 // when the pivot view is created, when the user moves the bar or collapses the data selector, and when the
 // width or the height changes.
 import { describe, expect, it } from 'vitest';
-import { clickExactly, loadIgnite } from '#harness';
+import { clickExactly, fixture, loadIgnite } from '#harness';
 import { collectionBindingBlockedByXplatformDefect, FLAT_DATA_SOURCE } from '../olap/olap.js';
 import { expand, gridWidths } from '../pivotgrid/pivot.js';
 import { BAR_SIZE, collapseButton, dragBar } from '../splitter/splitter.js';
@@ -47,6 +47,22 @@ describe('igPivotView layout', () => {
 
     it('takes the size of the data selector from dataSelectorPanel.size', () => {
         expect(layout(pivotView({ dataSelectorPanel: { size: 400 } }))).toEqual(layoutOf({ dataSelector: 400 }));
+    });
+
+    // The splitter used to take the percentage again, of the pivot view.
+    it.each([
+        { width: '50%', height: '25%', pixels: { width: 600, height: 200 } },
+        { width: '100%', height: '100%', pixels: { width: 1200, height: 800 } },
+        { width: '50%', height: 400, pixels: { width: 600, height: 400 } },
+        { width: 700, height: '50%', pixels: { width: 700, height: 400 } },
+    ])('takes a width of $width and a height of $height of its parent', ({ width, height, pixels }) => {
+        const $parent = $('<div>').css({ width: 1200, height: 800 }).appendTo(fixture());
+
+        for (const location of ['right', 'left']) {
+            const $view = pivotView({ width, height, dataSelectorPanel: { location } }, { parent: $parent });
+
+            expect(layout($view), location).toEqual(layoutOf({ location, ...pixels }));
+        }
     });
 
     it('gives the grid the whole width when the data selector is collapsed from the start', () => {
@@ -105,13 +121,22 @@ describe('igPivotView width and height', () => {
         // Without a width the pivot view is as wide as its parent.
         { width: null, pixels: 1200 },
     ])('takes the width $width', ({ width, pixels }) => {
-        const $parent = $('<div>').css({ width: 1200 }).appendTo(pivotView().parent());
+        const $parent = $('<div>').css({ width: 1200 }).appendTo(fixture());
         const $view = pivotView({}, { parent: $parent });
 
         $view.igPivotView('option', 'width', width);
 
         expect($view.igPivotView('option', 'width')).toBe(width);
         expect(layout($view)).toEqual(layoutOf({ width: pixels }));
+    });
+
+    it('gives a new width to the grid of a pivot view that was created with a percentage', () => {
+        const $parent = $('<div>').css({ width: 1200, height: 800 }).appendTo(fixture());
+        const $view = pivotView({ width: '50%', height: '50%' }, { parent: $parent });
+
+        $view.igPivotView('option', 'width', '75%');
+
+        expect(layout($view)).toEqual(layoutOf({ width: 900, height: 400 }));
     });
 
     it('keeps the width the user gave the data selector', async () => {

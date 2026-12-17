@@ -739,8 +739,8 @@
 			}));
 			/*  2. Create the splitter.*/
 			splitter.igSplitter({
-				width: this.options.width || this.element.width(),
-				height: this.options.height || this.element.height(),
+				width: this._splitterSize("width"),
+				height: this._splitterSize("height"),
 				panels: panels
 			}).on("igsplitterresizeended igsplitterexpanded igsplittercollapsed", function () {
 				$this._setSize();
@@ -795,25 +795,24 @@
 				break;
 			}
 		},
+		_splitterSize: function (key) {
+			/* Returns the width or height the splitter is created with. A percentage is of the parent of the
+			pivot view, which the pivot view has taken already: the splitter fills the pivot view. */
+			var size = this.options[ key ];
+			return (/%/).test(size) ? "100%" : size || this.element[ key ]();
+		},
 		_resizeSplitter: function (key) {
 			/* Gives the splitter the width or height of the pivot view. */
 			var splitter = this.splitter(), size = this.element[ key ](),
-				added = size - splitter.element[ key ](),
-				firstPanelWidth = splitter.firstPanel().width(),
-				secondPanelWidth = splitter.secondPanel().width();
+				dataSelectorWidth = this.dataSelector().option("width"),
+				pivotGridWidth = size - splitter._getSplitBarSize() - dataSelectorWidth;
 
 			splitter.option(key, size);
-			if (key !== "width") {
-				return;
-			}
 			/*  igSplitter shares a new width between its panels. The data selector keeps its width*/
 			/*  instead, unless that leaves no room for the pivot grid.*/
-			if (this.options.dataSelectorPanel.location === "right") {
-				if (firstPanelWidth + added > 0) {
-					splitter.setFirstPanelSize(firstPanelWidth + added);
-				}
-			} else if (secondPanelWidth + added > 0) {
-				splitter.setFirstPanelSize(firstPanelWidth);
+			if (key === "width" && pivotGridWidth > 0) {
+				splitter.setFirstPanelSize(this.options.dataSelectorPanel.location === "right" ?
+					pivotGridWidth : dataSelectorWidth);
 			}
 		},
 		_setSize: function () {

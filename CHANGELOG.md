@@ -384,7 +384,8 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   ([#2397](https://github.com/IgniteUI/ignite-ui/issues/2397))
 - igPivotView: setting `width` or `height` at runtime resizes the pivot grid and the data selector. It resized only the
   splitter around them, and the option kept its old value. The data selector keeps its width, and the pivot grid takes
-  the rest. ([#2578](https://github.com/IgniteUI/ignite-ui/pull/2578))
+  the rest. A pivot view created with a width or a height in percent no longer applies it twice: with `width: "50%"`
+  the grid and the data selector had only a quarter of the parent. ([#2578](https://github.com/IgniteUI/ignite-ui/pull/2578))
 - igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` after the tile manager is created throws
   "Error setting option." again, in the tile manager's language. Since 17.2 the error had an empty message, unless
   the `locale` option gave it one, which it still does.
