@@ -49,7 +49,7 @@ The library also holds two more things the apps share:
 
 Do not edit `ig-chrome/` by hand. The marketing site's deploy is to update it the way it updates the
 documentation repositories: its `sync-chrome` job runs the sync script on the export it just deployed, and
-opens a pull request when the build changed. What that job needs for this repository is in #75.
+opens a pull request when the build changed. What that job needs for this repository is in IgniteUI/igniteui-jquery#75.
 
 To update it by hand:
 

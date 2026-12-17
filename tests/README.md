@@ -305,7 +305,7 @@ open-source tests, one control's folder or one test file of a large folder.
   the state you need and no longer `:animated` (`expect.poll`, as `selectLayout` in
   `spec/grid/groupby/group-by-dialog.js` does), or wait for the widget's event for the end of the
   animation. Do not wait for the first of several events either (one filter per key press): wait for
-  the one that matches the state. Tests that still fail now and then are tracked in #139.
+  the one that matches the state. Tests that still fail now and then are tracked in IgniteUI/igniteui-jquery#139.
 - **Scrollbars take room, as they do for users.** Playwright starts headless Chromium with
   `--hide-scrollbars`; `vitest.config.mjs` turns that off, and a harness test fails if scrollbars are
   hidden again. Take sizes that depend on a scrollbar from `$.ig.util.getScrollWidth()` and

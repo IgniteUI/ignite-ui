@@ -4,13 +4,13 @@
 # It runs when a pull request is opened, not on each push, so a label somebody takes off stays off. It only adds
 # labels. Run it by hand to label a pull request that has changed a lot since, or that was opened before this existed.
 #
-# pull_request_target: a pull request from a fork has no token that can set labels. This event has one, so the job
-# must never check out or run anything of the pull request. It does not: the action asks GitHub for the names of the
-# changed files, and its configuration is the one of the base branch.
+# GitHub gives a pull request from a fork a token that cannot set labels, so the job is skipped for those: run it by
+# hand to label one. Do not change the event to pull_request_target to get around that. GitHub blocks that event on
+# public repositories by default, because it runs with write access for code from outside.
 name: label pull requests
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened]
   workflow_dispatch:
     inputs:
@@ -24,6 +24,7 @@ permissions: {}
 jobs:
   label:
     name: Label
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

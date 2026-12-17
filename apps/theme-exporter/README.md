@@ -9,7 +9,8 @@ Bootstrap 3 theme. Customers can:
 - upload their own Bootstrap `variables.less`, then download the matching theme right away or customize it first.
 
 A download is the whole theme (LESS, compiled CSS and images), its LESS files, or the compiled CSS. The app runs on
-ASP.NET Core on .NET 10, in English and Japanese. It was ported from the ASP.NET MVC 5 app in #203.
+ASP.NET Core on .NET 10, in English and Japanese. It was ported from the ASP.NET MVC 5 app in
+IgniteUI/igniteui-jquery#203.
 
 ```
 apps/theme-exporter/
@@ -48,7 +49,7 @@ apps/theme-exporter/
   - The customize, preview and upload pages carry the visitor's variables in their form and post them with every step.
   - Each preview and download is built in the response.
   - So any instance can serve any request, and no request names a file.
-  - The MVC 5 app's `Download?fileLocation=` path injection (#81) went with its folders.
+  - The MVC 5 app's `Download?fileLocation=` path injection (IgniteUI/igniteui-jquery#81) went with its folders.
 - **A visitor's variables are data, not LESS:**
   - only `@name: value;` lines are read;
   - a value that could end the statement, open a block, start a comment, import or read a file (`@import`, `url(`,
@@ -97,7 +98,8 @@ becomes `__` (for example `Localization__Culture`).
 
 ## Hosting
 
-The app runs on Linux, like the other igniteui.com apps on AWS. The deploy job is not part of this repository yet (#33).
+The app runs on Linux, like the other igniteui.com apps on AWS. The deploy job is not part of this repository yet
+(IgniteUI/igniteui-jquery#33).
 
 ```sh
 cd apps/theme-exporter/ThemeExporter
