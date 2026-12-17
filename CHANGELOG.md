@@ -382,6 +382,9 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   is set. With `useSingleRequest`, the event had the ids of the files as its `errorMessage` and the message as its
   `fileId`; it now has the message as `errorMessage` and the ids as `fileId`.
   ([#2397](https://github.com/IgniteUI/ignite-ui/issues/2397))
+- igPivotView: setting `width` or `height` at runtime resizes the pivot grid and the data selector. It resized only the
+  splitter around them, and the option kept its old value. The data selector keeps its width, and the pivot grid takes
+  the rest. ([#2578](https://github.com/IgniteUI/ignite-ui/pull/2578))
 - igTileManager: setting `splitterOptions` with `collapsed` or `collapsible` after the tile manager is created throws
   "Error setting option." again, in the tile manager's language. Since 17.2 the error had an empty message, unless
   the `locale` option gave it one, which it still does.
