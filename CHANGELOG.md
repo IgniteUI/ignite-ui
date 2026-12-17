@@ -178,6 +178,11 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   `collapsing` on the destroyed widget. igColorPickerSplitButton, which threw `cannot call methods on igPopover
   prior to initialization` when destroyed with its colour picker open, is fixed with it.
   ([#2337](https://github.com/IgniteUI/ignite-ui/issues/2337))
+- igPivotGrid, igPivotDataSelector, igPivotView: `destroy` and setting `dataSource` or `dataSourceOptions` remove every
+  handler from the old data source. They stayed, so a page that kept the data source also kept the destroyed pivot
+  grid in memory, and updating the old data source rendered the grid again. Destroying the data selector before
+  remote data arrives no longer throws, a hidden pivot grid that is destroyed stops its timer, and the data selector's
+  element stops being a drop target. ([#2574](https://github.com/IgniteUI/ignite-ui/issues/2574))
 - igCombo: `destroy` stops the timers that process typed and pasted text. A combo destroyed within a quarter of a
   second of a key press used to open its removed drop-down afterwards and start a timer that never stopped, which
   kept the combo in memory. ([#2329](https://github.com/IgniteUI/ignite-ui/issues/2329))

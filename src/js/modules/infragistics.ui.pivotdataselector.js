@@ -1364,14 +1364,19 @@
 		},
 		_clearDataSource: function () {
 			if (this._ds) {
-				$(this._ds).off("updated.dataselector");
+				$(this._ds)
+					.off("initialized.dataselector" + this.timestamp)
+					.off("updated.dataselector" + this.timestamp);
 
-				this._ds.unbindCollectionChanged({
-					filters: this._onFiltersChanged,
-					rowAxis: this._onRowAxisChanged,
-					columnAxis: this._onColumnAxisChanged,
-					measures: this._onMeasuresChanged
-				});
+				/*  Before it is initialized the data source has no collections to unbind from.*/
+				if (this._ds.isInitialized()) {
+					this._ds.unbindCollectionChanged({
+						filters: this._onFiltersChanged,
+						rowAxis: this._onRowAxisChanged,
+						columnAxis: this._onColumnAxisChanged,
+						measures: this._onMeasuresChanged
+					});
+				}
 			}
 
 			/*  Clear the filter members cache.*/
@@ -1695,8 +1700,9 @@
 			*/
 			this._clearDataSource();
 			this.element.removeClass(this.css.dataSelector);
-			$(this._ds).off("updated.dataselector" + this.timestamp);
-			$(this._ds).off("initialized.dataselector" + this.timestamp);
+			if (this.element.data(_droppable)) {
+				this.element.droppable("destroy");
+			}
 			this._superApply(arguments);
 			return this;
 		},

@@ -1824,6 +1824,10 @@
 				this._onGridUpdated();
 			} else {
 				this._updateGrid(true).always(function () {
+					/*  By now the grid can be destroyed or have another data source.*/
+					if ($this._ds !== dataSource || !$this.grid()) {
+						return;
+					}
 					dataSource.bindCollectionChanged({
 						filters: $this._onFiltersChanged,
 						rowAxis: $this._onRowAxisChanged,
@@ -1849,20 +1853,29 @@
 		_clearDataSource: function () {
 			var grid = this.grid();
 
-			if (this._ds) {
-				$(this._ds).off("updated.pivotgrid");
-
-				this._ds.unbindCollectionChanged({
-					filters: this._onFiltersChanged,
-					rowAxis: this._onRowAxisChanged,
-					columnAxis: this._onColumnAxisChanged,
-					measures: this._onMeasuresChanged
-				});
-			}
+			this._unbindDataSource();
 
 			if (grid) {
 				grid.destroy();
 				this.element.empty();
+			}
+		},
+		_unbindDataSource: function () {
+			/* Removes the grid's handlers from the data source, which can outlive the grid. */
+			if (this._ds) {
+				$(this._ds)
+					.off("initialized.pivotgrid" + this.timestamp)
+					.off("updated.pivotgrid" + this.timestamp);
+
+				/*  Before it is initialized the data source has no collections to unbind from.*/
+				if (this._ds.isInitialized()) {
+					this._ds.unbindCollectionChanged({
+						filters: this._onFiltersChanged,
+						rowAxis: this._onRowAxisChanged,
+						columnAxis: this._onColumnAxisChanged,
+						measures: this._onMeasuresChanged
+					});
+				}
 			}
 		},
 		_createTableView: function (dataSource) {
@@ -4046,13 +4059,13 @@
 			```
 			*/
 			var grid = this.grid();
+			clearInterval(this._visId);
 			if (grid) {
 				grid.destroy();
 			}
 			$("#" + this.element.attr("id") + "_container_block").remove();
 			this.element.removeClass(this.css.pivotGrid);
-			$(this._ds).off("initialized.pivotgrid" + this.timestamp);
-			$(this._ds).off("updated.pivotgrid" + this.timestamp);
+			this._unbindDataSource();
 			this._superApply(arguments);
 		},
 		_triggerPivotGridHeadersRendered: function (evt, ui) {
