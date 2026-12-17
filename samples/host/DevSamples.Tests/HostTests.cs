@@ -118,7 +118,6 @@ public sealed class HostTests
 
         string structure = await client.GetStringAsync("/ig/css/structure/infragistics.css");
         StringAssert.Contains(structure, "@import url(\"modules/infragistics.ui.grid.css\");");
-        Assert.IsFalse(structure.Contains("licensing.css", StringComparison.Ordinal));
     }
 
     [TestMethod]

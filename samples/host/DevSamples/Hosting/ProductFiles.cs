@@ -106,10 +106,10 @@ public static partial class ProductFiles
 
     private static string StructureStyles(ProductSources sources)
     {
-        // The build combines structure/modules/*.css into structure/infragistics.css; the release build leaves out licensing.css.
+        // The build combines structure/modules/*.css into structure/infragistics.css.
         var imports = new StringBuilder("/* structure/infragistics.css: the module style sheets, served from the sources by the dev samples host. */\n");
         foreach (IFileInfo file in sources.Styles.GetDirectoryContents("structure/modules")
-            .Where(f => !f.IsDirectory && f.Name.EndsWith(".css", StringComparison.OrdinalIgnoreCase) && !f.Name.Equals("licensing.css", StringComparison.OrdinalIgnoreCase)))
+            .Where(f => !f.IsDirectory && f.Name.EndsWith(".css", StringComparison.OrdinalIgnoreCase)))
         {
             imports.Append("@import url(\"modules/").Append(file.Name).Append("\");\n");
         }

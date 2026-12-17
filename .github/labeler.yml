@@ -560,7 +560,7 @@ cdn:
 licensing:
   - changed-files:
       - any-glob-to-any-file:
-          - src/js/modules/licensing.js
+          - src/js/modules/infragistics.trial-watermark.js
 
 documentation:
   - changed-files:
