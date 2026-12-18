@@ -1,22 +1,11 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <doc>
     <assembly>
-        <name>Infragistics.Olap.DataProvider.Adomd.Mvc</name>
+        <name>Infragistics.Olap.DataProvider.Adomd.AspNetCore</name>
     </assembly>
     <members>
         <member name="P:Infragistics.Olap.Adomd.Core.AdomdDataProvider.ConnectionString">
             <summary>ADOMD 接続文字列を取得または設定します。</summary>
-        </member>
-        <member name="T:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute">
-            <summary>XMLA サービスの要求を処理する操作の属性。</summary>
-        </member>
-        <member name="M:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute.OnActionExecuted(System.Web.Mvc.ActionExecutedContext)">
-            <summary>操作メソッドが実行された後に呼び出されます。</summary>
-            <param name="filterContext">フィルター コンテキスト。</param>
-        </member>
-        <member name="M:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute.OnActionExecuting(System.Web.Mvc.ActionExecutingContext)">
-            <summary>操作メソッドが実行する前に呼び出されます。</summary>
-            <param name="filterContext">フィルター コンテキスト。</param>
         </member>
         <member name="T:Infragistics.Web.Mvc.AdomdDataSourceModel">
             <summary><see cref="T:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute" /> を含むコントローラーの操作の操作結果に提供されたモデル クラス。</summary>
@@ -29,6 +18,14 @@
         </member>
         <member name="P:Infragistics.Web.Mvc.AdomdDataSourceModel.ResponseSerializer">
             <summary>応答を処理するために使用するシリアライザーを取得または設定します。</summary>
+        </member>
+        <member name="T:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute">
+            <summary>ADOMD.NET データ ソースの要求を処理する操作の属性。</summary>
+        </member>
+        <member name="M:Infragistics.Web.Mvc.AdomdDataSourceActionAttribute.OnActionExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate)">
+            <summary><see cref="T:Infragistics.Web.Mvc.AdomdDataSourceModel" /> を提供する操作を実行し、ADOMD.NET データ ソースのデータで要求に応答します。</summary>
+            <param name="context">操作のコンテキスト。</param>
+            <param name="next">次のフィルターまたは操作を実行します。</param>
         </member>
     </members>
 </doc>
