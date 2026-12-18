@@ -131,9 +131,12 @@ file, import the modules by their path: `@infragistics/ignite-ui-full/en/esm/inf
 (`dist/*/package.json`; the one in `build/package` has none): `./grid` for English, `./en/grid` and
 `./ja/grid` by language. With `exports`, Node and the bundlers resolve only the paths the map lists, so it
 also lists everything the package had before: `./*` for every file by its path, and the script folders
-(`en/js`, `ja/js`, `debug/js`) once more without the `.js`, as `require` and the bundlers found them. The
-build fails when a short path would take the place of an existing file or folder. There is no entry for
-the package itself: one module with every control could not leave out the unused ones.
+(`en/js`, `ja/js`, `debug/js`) once more without the `.js`, as `require` and the bundlers found them. Each
+folder below a script folder has a path to itself too (`./en/js/modules/i18n`): webpack asks for folders, for
+`require.context` and for an `import()` whose path is a template literal, and the pattern without `.js` would
+take a folder for a script. The build fails when a short path would take the place of an existing file or
+folder. There is no entry for the package itself: one module with every control could not leave out the
+unused ones.
 
 A page without a bundler maps `jquery`, and the short paths it uses, with an import map.
 

@@ -13,8 +13,8 @@ const JQUERY = '/node_modules/jquery-4/dist-module/jquery.module.js';
 const PACKAGE = '/dist/RELEASE/';
 
 const manifest = esmLine ? await (await fetch(`${PACKAGE}package.json`)).json() : { exports: {} };
-// The paths of "exports" without a pattern are the short ones; the patterns keep the old paths.
-const shortPaths = Object.entries(manifest.exports).filter(([path]) => !path.includes('*'));
+// The paths of "exports" that lead to an entry point are the short ones; the others keep the old paths.
+const shortPaths = Object.entries(manifest.exports).filter(([, target]) => target.includes('/esm/controls/'));
 const imports = { jquery: JQUERY };
 for (const [path, target] of shortPaths) {
     imports[manifest.name + path.slice(1)] = PACKAGE + target.slice(2);
@@ -93,6 +93,17 @@ describe.runIf(esmLine)('ES module build, entry points of the controls', () => {
             expect(manifest.exports[`./ja/${control}`], control).toBe(`./ja/esm/controls/${control}.js`);
         }
         expect(shortPaths.length).toBe(controls.length * 3);
+    });
+
+    it('keeps the folders of the classic scripts resolving', () => {
+        // webpack asks for a folder when a page uses require.context(), or an import() whose path is
+        // a template literal. Without a path of its own, a folder would be taken for a script.
+        const folders = ['extensions', 'i18n', 'modules', 'modules/encoding', 'modules/i18n', 'modules/i18n/regional'];
+        for (const scripts of ['en/js', 'ja/js', 'debug/js']) {
+            for (const folder of folders) {
+                expect(manifest.exports[`./${scripts}/${folder}`], `${scripts}/${folder}`).toBe(`./${scripts}/${folder}`);
+            }
+        }
     });
 
     it.each(controls)('%s brings what it needs and no global jQuery', async (control) => {

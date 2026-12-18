@@ -547,13 +547,29 @@ function writePackageExports({ root, languages, controls }) {
         .filter((entry) => entry.isDirectory() && fs.existsSync(`${root}${entry.name}/js`))
         .map((entry) => `${entry.name}/js`);
     for (const folder of folders) {
-        const other = expand('**/*', { cwd: `${root}${folder}/` }).filter((file) => !file.endsWith('.js'));
+        const scripts = expand('**/*', { cwd: `${root}${folder}/` });
+        const other = scripts.filter((file) => !file.endsWith('.js'));
         if (other.length) {
             throw new Error(`${root}${folder} has files that are not scripts (${other[0]}, …); ` +
                 'the "exports" of the package would not find them.');
         }
         exports[`./${folder}/*.js`] = `./${folder}/*.js`;
         exports[`./${folder}/*`] = `./${folder}/*.js`;
+        // The second pattern would give a folder an extension too ("./en/js/modules/i18n" would
+        // become "./en/js/modules/i18n.js"), and webpack asks for folders: for require.context(),
+        // and for an import() whose path is a template literal. An exact path wins over a
+        // pattern, so each folder gets one, to itself.
+        const subfolders = new Set(scripts.flatMap((file) => {
+            const parts = file.split('/').slice(0, -1);
+            return parts.map((_, index) => parts.slice(0, index + 1).join('/'));
+        }));
+        for (const subfolder of [...subfolders].sort()) {
+            if (scripts.includes(`${subfolder}.js`)) {
+                throw new Error(`${root}${folder} has both the folder ${subfolder} and the script ${subfolder}.js; ` +
+                    'the "exports" of the package can keep only one of the two paths.');
+            }
+            exports[`./${folder}/${subfolder}`] = `./${folder}/${subfolder}`;
+        }
     }
     // Everything else by its own path: style sheets, images, the ES modules, package.json.
     exports['./*'] = './*';
