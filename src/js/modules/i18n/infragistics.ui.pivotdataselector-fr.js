@@ -30,7 +30,8 @@
                 measures: "Mesures",
                 filters: "Filtres",
                 deferUpdate: "Différer la mise à jour",
-                updateLayout: "Mettre à jour la disposition"
+                updateLayout: "Mettre à jour la disposition",
+                selectAll: "Sélectionner tout"
     };
 
     $.ig.PivotDataSelector.locale = $.ig.PivotDataSelector.locale || $.ig.locale.fr.PivotDataSelector;

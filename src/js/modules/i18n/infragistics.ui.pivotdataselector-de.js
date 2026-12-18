@@ -20,14 +20,14 @@
 	$.ig.locale.de = $.ig.locale.de || {};
 
     $.ig.locale.de.PivotDataSelector = {
-                invalidBaseElement: " wird nicht als Basiselement unterstützt. Stattddesen DIV verwenden.",
+                invalidBaseElement: " wird nicht als Basiselement unterstützt. Stattdessen DIV verwenden.",
                 catalog: "Katalog",
                 cube: "Cube",
                 measureGroup: "Measuregruppe",
                 measureGroupAll: "(Alle)",
                 rows: "Zeilen",
                 columns: "Spalten",
-                measurde: "Measurde",
+                measures: "Measures",
                 filters: "Filter",
                 deferUpdate: "Aktualisierung verzögern",
                 updateLayout: "Layout aktualisieren",

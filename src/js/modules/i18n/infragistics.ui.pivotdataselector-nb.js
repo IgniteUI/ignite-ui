@@ -27,7 +27,7 @@
                 measureGroupAll: "(Alle)",
                 rows: "Rader",
                 columns: "Kolonner",
-                measuren: "Measuren",
+                measures: "Målinger",
                 filters: "Filtre",
                 deferUpdate: "Utsett oppdatering",
                 updateLayout: "Oppdater oppsett",
