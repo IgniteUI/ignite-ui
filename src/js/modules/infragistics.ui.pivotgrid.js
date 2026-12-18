@@ -1744,7 +1744,13 @@
 						grid.option(key, value);
 						/* M.H. 28 Nov 2016 Fix for bug 212672: Headers and rows don't extend full length of grid after collapsing seperator. */
 						lastCol = grid.element.find(">colgroup>col:last")[ 0 ];
-						grid._setGridContentWidth((lastCol && lastCol.style.width === "auto") ? value : w);
+						if (lastCol && lastCol.style.width === "auto") {
+							w = value;
+						} else if (this._columnsWidth) {
+							/*  The columns need more room than the grid has.*/
+							w = this._columnsWidth;
+						}
+						grid._setGridContentWidth(w);
 						grid._hscrollbarcontent().css("overflow-y", "hidden");
 					}
 					break;
@@ -2515,6 +2521,8 @@
 		},
 		_renderEmptyGrid: function () {
 			var options;
+			/*  The empty grid has no pivot headers: the width of the last data's columns does not apply to it.*/
+			this._columnsWidth = null;
 			options = $.extend(true, {}, this.options.gridOptions);
 			options.width = this.options.width;
 			options.height = this.options.height;
@@ -3032,9 +3040,9 @@
 					parent.remove();
 				});
 				/*  Distribute the width between the extra columns.*/
-				table.find("col:lt(" + extraColsCount + ")")
-					.width(Math.ceil(maxWidth / extraColsCount));
-				extraColsWidth = maxWidth;
+				maxWidth = Math.ceil(maxWidth / extraColsCount);
+				table.find("col:lt(" + extraColsCount + ")").width(maxWidth);
+				extraColsWidth = maxWidth * extraColsCount;
 			}
 
 			/*  Measure the grid's headers if the grid is rendered using several tables.*/
@@ -3068,8 +3076,11 @@
 				/*  Remove the measuring element from the DOM.*/
 				measureTh.remove();
 			}
+			/*  Not a number with gridOptions.defaultColumnWidth: the headers are not measured then.*/
+			this._columnsWidth = extraColsWidth + colsWidth;
+			/*  jQuery 3 returns fractions: a table as wide as its columns can be 0.06 pixels wider than their sum.*/
 			if (table.find("col").length - extraColsCount === 1 ||
-				(extraColsWidth + colsWidth) < table.width()) {
+				this._columnsWidth < Math.floor(table.width())) {
 				/*  Set the width of the last column to auto so it can stretch to fill the remaining space.*/
 				table.find("col:last").width("auto");
 			}

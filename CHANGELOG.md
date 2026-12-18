@@ -150,6 +150,10 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 - igPivotDataSelector, igPivotGrid, igPivotView: the box shown while an item is dragged shows the item's whole
   caption when the caption contains `$'`, `$&` or `` $` ``, such as `Revenue ($'000)`. It showed part of the caption
   followed by markup. ([#2545](https://github.com/IgniteUI/ignite-ui/pull/2545))
+- igPivotGrid, igPivotView: with jQuery 3, the last column, usually the total, keeps its width when the columns need
+  more room than the pivot grid has. It was 0 pixels wide in a pivot grid without a height, and after the width of a
+  pivot grid changed, such as when the data selector of an igPivotView is collapsed or expanded. The horizontal
+  scrollbar disappeared then too. ([#2576](https://github.com/IgniteUI/ignite-ui/issues/2576))
 - igTree: with `checkboxMode: "triState"`, the data item of a node that loses a child (`removeAt`,
   `removeNodesByValue`, or a child dragged away) gets the same checked state as its checkbox. It kept the state from
   before: a checked node that lost its last child was shown unchecked, but took two clicks to be checked, and was
