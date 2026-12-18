@@ -2157,8 +2157,8 @@ $.ui.igValidator.defaults = {
 	emailRegEx: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
 };
 
-/* Base class used by all validator rules */
 $.ig.igValidatorBaseRule = $.ig.igValidatorBaseRule || Class.extend({
+	/* Base class used by all validator rules */
 	/* type="string" The name of the rule matching the respective option name */
 	name: "base",
 	/* type="array" Items produced and stored during validation, to be used for message formatting before next validation call */

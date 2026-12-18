@@ -17,16 +17,18 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache[HierarchyConstants.HierarchyName] = XName.Get(HierarchyConstants.HierarchyName, XmlaNamespace.Rowset);
-            XNamesCache[HierarchyConstants.HierarchyUniqueName] = XName.Get(HierarchyConstants.HierarchyUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[HierarchyConstants.HierarchyCaption] = XName.Get(HierarchyConstants.HierarchyCaption, XmlaNamespace.Rowset);
-            XNamesCache[HierarchyConstants.Description] = XName.Get(HierarchyConstants.Description, XmlaNamespace.Rowset);
-            XNamesCache[HierarchyConstants.DefaultMember] = XName.Get(HierarchyConstants.DefaultMember, XmlaNamespace.Rowset);
-            XNamesCache[HierarchyConstants.AllMember] = XName.Get(HierarchyConstants.AllMember, XmlaNamespace.Rowset);
-            XNamesCache[HierarchyConstants.DimensionUniqueName] = XName.Get(HierarchyConstants.DimensionUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[HierarchyConstants.HierarchyDisplayFolder] = XName.Get(HierarchyConstants.HierarchyDisplayFolder, XmlaNamespace.Rowset);
-            XNamesCache[HierarchyConstants.HierarchyOrigin] = XName.Get(HierarchyConstants.HierarchyOrigin, XmlaNamespace.Rowset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names[HierarchyConstants.HierarchyName] = XName.Get(HierarchyConstants.HierarchyName, XmlaNamespace.Rowset);
+            names[HierarchyConstants.HierarchyUniqueName] = XName.Get(HierarchyConstants.HierarchyUniqueName, XmlaNamespace.Rowset);
+            names[HierarchyConstants.HierarchyCaption] = XName.Get(HierarchyConstants.HierarchyCaption, XmlaNamespace.Rowset);
+            names[HierarchyConstants.Description] = XName.Get(HierarchyConstants.Description, XmlaNamespace.Rowset);
+            names[HierarchyConstants.DefaultMember] = XName.Get(HierarchyConstants.DefaultMember, XmlaNamespace.Rowset);
+            names[HierarchyConstants.AllMember] = XName.Get(HierarchyConstants.AllMember, XmlaNamespace.Rowset);
+            names[HierarchyConstants.DimensionUniqueName] = XName.Get(HierarchyConstants.DimensionUniqueName, XmlaNamespace.Rowset);
+            names[HierarchyConstants.HierarchyDisplayFolder] = XName.Get(HierarchyConstants.HierarchyDisplayFolder, XmlaNamespace.Rowset);
+            names[HierarchyConstants.HierarchyOrigin] = XName.Get(HierarchyConstants.HierarchyOrigin, XmlaNamespace.Rowset);
+            XNamesCache = names;
         }
 
         public Hierarchy Deserialize(XNode node)
