@@ -154,6 +154,10 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   more room than the pivot grid has. It was 0 pixels wide in a pivot grid without a height, and after the width of a
   pivot grid changed, such as when the data selector of an igPivotView is collapsed or expanded. The horizontal
   scrollbar disappeared then too. ([#2576](https://github.com/IgniteUI/ignite-ui/issues/2576))
+- igPivotView: setting `width` or `height` at runtime resizes the pivot grid and the data selector. It resized only the
+  splitter around them, and the option kept its old value. The data selector keeps its width, and the pivot grid takes
+  the rest. A pivot view created with a width or a height in percent no longer applies it twice: with `width: "50%"`
+  the grid and the data selector had only a quarter of the parent. ([#2578](https://github.com/IgniteUI/ignite-ui/pull/2578))
 - igTree: with `checkboxMode: "triState"`, the data item of a node that loses a child (`removeAt`,
   `removeNodesByValue`, or a child dragged away) gets the same checked state as its checkbox. It kept the state from
   before: a checked node that lost its last child was shown unchecked, but took two clicks to be checked, and was
