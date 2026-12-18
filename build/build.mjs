@@ -20,7 +20,8 @@
 // have no access to the feed, the build says so and builds without them: it leaves out what is made of them
 // (dv.mjs) and writes only dist/TRIAL, so nothing it makes is without the trial watermark. --without-dv, which
 // `npm run build:contributor` passes, does the same where the package is installed. On CI a missing package
-// fails the build instead: there it means that the token of the feed is missing or has expired.
+// fails the build instead: there it means that the token of the feed is missing or has expired. The exception is a
+// fork, which gets no token: the workflow sets WITHOUT_DV for it.
 //
 // Only those two folders are removed and written. `dist/` also holds the open-source package
 // (open-source-package.mjs) and what the pack scripts write; this build leaves them alone.
@@ -74,7 +75,7 @@ function hasDv() {
     if (fs.existsSync(XPLAT)) {
         return true;
     }
-    if (process.env.CI) {
+    if (process.env.CI && process.env.WITHOUT_DV !== 'true') {
         throw new Error(`Missing ${XPLAT}. \`npm ci\` skips the package when it cannot download it from the private ` +
             'feed: check the token of the feed.');
     }

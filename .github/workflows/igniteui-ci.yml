@@ -6,6 +6,13 @@
 #
 # No job uploads the product build: the artifacts of a public repository can be downloaded by anyone.
 #
+# A fork has no access to this repository's secrets, neither in its own runs nor in a pull request it opens here,
+# so its jobs cannot download the private package with the data visualization modules,
+# @infragistics/ignite-ui-xplatform. They run without it (WITHOUT_DV): the tests leave out the specs that need
+# it, `npm run build` builds the product without it, and the coverage, which is lower without those specs, is
+# neither compared nor published. For a pull request from a fork, the run on master after the merge is
+# the first to check the rest.
+#
 # The jobs are required status checks on master (Lint, Product build, Coverage and the three Tests
 # jobs; the API extractor job is not one of them), so the workflow runs on every pull request, whatever
 # it changes: a required check that never starts keeps a pull request from merging. Renaming a job here
@@ -37,6 +44,8 @@ concurrency:
 
 env:
   NODE_VERSION: '26.x' # current LTS; Vitest needs 22.12 or later
+  # 'true' in a fork, and for a pull request from one. Not for a missing or expired token: that has to fail the run.
+  WITHOUT_DV: ${{ github.repository != 'IgniteUI/ignite-ui' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
 
 jobs:
   lint:
@@ -53,6 +62,7 @@ jobs:
           package-manager-cache: false # it would keep the private packages
       # npm ci installs the whole lock file, the private packages included.
       - name: Authenticate to the private feed
+        if: ${{ env.WITHOUT_DV != 'true' }}
         run: |
           echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
           npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
@@ -90,6 +100,7 @@ jobs:
       # The committed .npmrc only maps the @infragistics scope to the feed. The token goes into a
       # temporary npm configuration outside the workspace.
       - name: Authenticate to the private feed
+        if: ${{ env.WITHOUT_DV != 'true' }}
         run: |
           echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
           npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
@@ -115,11 +126,11 @@ jobs:
         run: npm run ${{ matrix.coverage && 'test:coverage' || 'test' }} -- --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/junit.xml
       # The full coverage of src/js goes to coveralls.io, which shows it per file and line and reports
       # the change on the pull request. The Coverage job below is what fails a pull request.
-      # A fork's own runs do not publish. A pull request from a fork does, as it always did here: its
-      # token can only read, which is all Coveralls needs for a public repository. A run that wrote
-      # no report (a failed install) has nothing to send.
+      # A fork's own runs do not publish, and neither does a pull request from a fork: without the specs it
+      # leaves out, its coverage would show as a fall. A run that wrote no report (a failed install) has
+      # nothing to send.
       - name: Publish the coverage to coveralls.io
-        if: ${{ !cancelled() && matrix.coverage && github.repository == 'IgniteUI/ignite-ui' && hashFiles('coverage/lcov.info') != '' }}
+        if: ${{ !cancelled() && matrix.coverage && github.repository == 'IgniteUI/ignite-ui' && env.WITHOUT_DV != 'true' && hashFiles('coverage/lcov.info') != '' }}
         uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
         with:
           file: coverage/lcov.info
@@ -150,7 +161,8 @@ jobs:
   # the coverage summary of the latest master run whose commit that master commit contains: master runs
   # only when the product, its tests or this workflow change, so that run measured the same code and tests.
   # The search goes through every coverage summary of master that has not expired (90 days). Without a
-  # baseline (none yet, or all expired) the job passes with a notice.
+  # baseline (none yet, or all expired) the job passes with a notice. So it does for a fork,
+  # whose tests leave out the specs that need the private package.
   coverage:
     name: Coverage
     needs: test
@@ -173,8 +185,12 @@ jobs:
         with:
           name: coverage-summary
           path: ${{ runner.temp }}/current
+      - name: Say that the coverage of a fork is not compared
+        if: ${{ env.WITHOUT_DV == 'true' }}
+        run: echo "::notice title=Coverage not compared::The tests of a fork leave out the specs that need the private package, so the coverage cannot be compared with master. Check that the change has tests."
       - name: Download the coverage summary of master
         id: baseline
+        if: ${{ env.WITHOUT_DV != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -220,6 +236,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false # it would keep the private packages
       - name: Authenticate to the private feed
+        if: ${{ env.WITHOUT_DV != 'true' }}
         run: |
           echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
           npm config set "//packages.infragistics.com/npm/js-licensed/:_auth" "$NPM_TOKEN" --userconfig "$RUNNER_TEMP/.npmrc"
@@ -227,9 +244,10 @@ jobs:
           NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
       - run: npm ci
       - run: npm run build
-      # The build without the private package, which `npm run build` makes for those who do not have it. The
-      # package is installed here, so this forces it.
+      # The build without the private package, which `npm run build` makes for those who do not have it. Where the
+      # package is installed this forces it; for a fork the build above was this one already.
       - run: npm run build:contributor
+        if: ${{ env.WITHOUT_DV != 'true' }}
 
   # The API extractor is self-contained (its own package.json, public dependencies only), so it needs
   # no private feed. Its tests run over fixtures; the lint job above covers its scripts.

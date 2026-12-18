@@ -56,7 +56,7 @@ is left. Concretely:
   lists of the build change. `label-pull-requests.yml` labels a pull request when it is opened, by the files it
   changes: `.github/labeler.yml` has the paths of each label. It skips pull
   requests from forks, whose token cannot set labels; run it by hand for those. CodeQL scans JavaScript and
-  C# on every pull request through the default setup in the repository's security settings; do not add
+  C# on every pull request, except those from forks, through the default setup in the repository's security settings; do not add
   a CodeQL workflow, GitHub rejects its results while the default setup is on. Dependabot
   (`.github/dependabot.yml`) offers version updates four times a year, one pull request per area with its minor
   and patch updates: the npm dependencies of the root `package.json`, of the API extractor (`tools/api-extract`) and of
@@ -118,9 +118,12 @@ in the same pull request. The root `README.md` is the public face of the product
   and builds the product without it and the combined files made of it; `npm run build:contributor`
   (`build.mjs --without-dv`) does the same where the package is installed. It leaves only `dist/TRIAL`, so what it
   makes always has the trial watermark, and its `package.json` is private so that it cannot be published.
-  `build/dv.mjs` names what is left out; any other missing file still fails the build. CI runs `build:contributor`
-  after the product build. Specs that need the package are listed in `tests/harness/server/dv.mjs` and do not run
-  when it is missing. On CI a missing package fails the build and the tests: it means an expired token.
+  `build/dv.mjs` names what is left out; any other missing file still fails the build. Where the package is installed,
+  CI runs `build:contributor` after the product build. Specs that need the package are listed in
+  `tests/harness/server/dv.mjs` and do not run when it is missing. On CI a missing package fails the build and the
+  tests, as it means an expired token, except for a fork (its own runs and its pull requests here), which gets no
+  secrets: `igniteui-ci.yml` then sets `WITHOUT_DV`, runs those fewer specs and only the build without the package,
+  and does not compare the coverage.
 - **Checking a build change.** The output for a released version can be compared with the published
   package: `npm run build -- --version <version>` and diff `dist/RELEASE` against
   `@infragistics/ignite-ui-full@<version>`. The file lists must match; unminified files must match

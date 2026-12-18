@@ -30,13 +30,14 @@ export function hasDv() {
 
 /**
  * The specs to leave out of the run: none when the package is there. On CI a missing package fails the run,
- * so that an expired token cannot pass for a green one.
+ * so that an expired token cannot pass for a green one, unless the workflow says that it runs without the
+ * package (WITHOUT_DV), as it does for a fork.
  */
 export function specsToLeaveOut() {
     if (hasDv()) {
         return [];
     }
-    if (process.env.CI) {
+    if (process.env.CI && process.env.WITHOUT_DV !== 'true') {
         throw new Error('@infragistics/ignite-ui-xplatform is not installed. `npm ci` skips it when it cannot ' +
             'download it: check the token of the private feed.');
     }
