@@ -168,6 +168,16 @@ describe('igPivotView width and height', () => {
         expect(grid.width).toBeGreaterThan(0);
         expect(dataSelector.width).toBeGreaterThan(0);
     });
+
+    it.each(['right', 'left'])('gives the data selector on the %s its width back when there is room again', (location) => {
+        const $view = pivotView({ dataSelectorPanel: { location } });
+
+        $view.igPivotView('option', 'width', 200);
+        $view.igPivotView('option', 'height', 300);
+        $view.igPivotView('option', 'width', WIDTH);
+
+        expect(layout($view)).toEqual(layoutOf({ location, height: 300 }));
+    });
 });
 
 describe.skipIf(collectionBindingBlockedByXplatformDefect())('igPivotView grid width', () => {
