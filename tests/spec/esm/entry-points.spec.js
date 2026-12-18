@@ -174,7 +174,9 @@ describe.runIf(esmLine)('ES module build, entry points of the controls', () => {
             const $grid = $("<table id='grid'></table>").appendTo(document.body);
             $grid.one("iggridrendered", () => report({
                 pager: $(".ui-iggrid-pagerrecordslabel").text(),
-                regional: typeof $.ig.regional.ja,
+                settings: typeof $.ig.regional.ja,
+                regional: $.ig.util.regional,
+                currency: $.ig.regional.defaults.currencySymbol,
             }));
             $grid.igGrid({
                 autoGenerateColumns: true, dataSource: [{ id: 1, name: "a" }, { id: 2, name: "b" }],
@@ -182,7 +184,21 @@ describe.runIf(esmLine)('ES module build, entry points of the controls', () => {
             });`);
 
         expect(result.pager).toContain('レコード');
-        expect(result.regional).toBe('object');
+        expect(result.settings).toBe('object');
+        // The grid framework names the English regional settings; they must not come back.
+        expect(result.regional).toBe('ja');
+        expect(result.currency).toBe('¥');
+    });
+
+    it('leaves the regional settings a page chose before it imported the grid', async () => {
+        const result = await inFrame(`
+            const { default: $ } = await import("${PACKAGE}en/esm/infragistics.core.js");
+            await import("${PACKAGE}en/esm/modules/i18n/regional/infragistics.ui.regional-de.js");
+            const chosen = $.ig.util.regional;
+            await import(${specifier('grid')});
+            report({ chosen, regional: $.ig.util.regional, currency: $.ig.regional.defaults.currencySymbol });`);
+
+        expect(result).toEqual({ chosen: 'de', regional: 'de', currency: '€' });
     });
 
     it('draws a chart from "/data-chart" alone', async () => {

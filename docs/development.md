@@ -146,6 +146,11 @@ jQuery from a global. `infragistics.loader.js` and the unminified `debug` output
 
 **What the ES modules leave out.**
 
+- No module imports the English regional settings (`modules/i18n/regional/infragistics.ui.regional-en.js`),
+  although the grid framework names them as a dependency. They are the settings the product starts with, and
+  the module also makes them current again, which would undo the Japanese settings of the Japanese output, or
+  the ones an application chose before it imported the grid. The combined files never carried that file. An
+  application can still import it itself.
 - The CDN archive (`npm run pack:cdn`) carries no `esm/` folder: the modules import jQuery by the name
   `jquery`, which a browser cannot find on a CDN.
 

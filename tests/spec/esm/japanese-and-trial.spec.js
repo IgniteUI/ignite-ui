@@ -32,8 +32,11 @@ describe.runIf(esmLine)('ES module build, other outputs', () => {
         await rendered;
 
         expect($grid.closest('.ui-iggrid').find('.ui-iggrid-pagerrecordslabel').text()).toContain('レコード');
-        // The Japanese core file carries the Japanese regional settings, as the classic one does.
+        // The Japanese core file carries the Japanese regional settings, as the classic one does,
+        // and they are still the current ones after the grid's modules, which name the English ones.
         expect($.ig.regional.ja).toBeTypeOf('object');
+        expect($.ig.util.regional).toBe('ja');
+        expect($.ig.regional.defaults.currencySymbol).toBe('¥');
         $grid.igGrid('destroy');
         expect(window.jQuery).toBeUndefined();
     });

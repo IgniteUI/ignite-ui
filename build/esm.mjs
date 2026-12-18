@@ -66,6 +66,12 @@ const JQUERY_NAMES = new Set(['jquery', 'jquery.js']);
 // AMD names of the whole of jQuery UI, as a page that loads jquery-ui.js has it.
 const JQUERY_UI_NAMES = new Set(['jquery-ui', 'jquery-ui.js']);
 
+// Modules no ES module imports, although a script names them as a dependency. The grid framework
+// names the English regional settings. They are the ones the product starts with, and the module
+// also makes them current again, which would undo the Japanese settings of the Japanese output or
+// the ones an application chose before it imported the grid. The combined files never carried it.
+const NOT_IMPORTED = new Set(['modules/i18n/regional/infragistics.ui.regional-en.js']);
+
 // What the globals branch of a wrapper may pass to its factory, and what each is in an ES module.
 const FACTORY_ARGUMENTS = {
     jQuery: 'jQuery',
@@ -633,7 +639,10 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
             if (!target) {
                 throw new Error(`${js}${file} depends on "${name}", which is not among the scripts.`);
             }
-            return target === file ? null : relativeSpecifier(file, target);
+            if (target === file || NOT_IMPORTED.has(target)) {
+                return null;
+            }
+            return relativeSpecifier(file, target);
         };
         const source = readText(js + file);
         const key = `${file}\0${source}`;
