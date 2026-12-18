@@ -27,7 +27,7 @@
                 measureGroupAll: "(Todos)",
                 rows: "Linhas",
                 columns: "Colunas",
-                measuren: "Medido",
+                measures: "Medido",
                 filters: "Filtros",
                 deferUpdate: "Adiar atualização",
                 updateLayout: "Atualizar esquema",

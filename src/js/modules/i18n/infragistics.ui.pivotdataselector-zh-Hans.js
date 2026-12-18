@@ -27,7 +27,7 @@
                 measureGroupAll: "(全部)",
                 rows: "行",
                 columns: "列",
-                measuren: "度量",
+                measures: "度量",
                 filters: "筛选器",
                 deferUpdate: "推迟更新",
                 updateLayout: "更新布局",

@@ -20,12 +20,12 @@
 	$.ig.locale.fr = $.ig.locale.fr || {};
 
     $.ig.locale.fr.PivotGrid = {
-		filtersHeader: "Placer lfr champs de filtre ici",
-		measurfrHeader: "Placer lfr éléments de donnéfr ici",
-		rowsHeader: "Placer lfr champs de ligne ici",
-		columnsHeader: "Placer lfr champs de colonne ici",
+		filtersHeader: "Placer les champs de filtre ici",
+		measuresHeader: "Placer les éléments de données ici",
+		rowsHeader: "Placer les champs de ligne ici",
+		columnsHeader: "Placer les champs de colonne ici",
 		disabledFiltersHeader: "Champs de filtre",
-		disabledMeasurfrHeader: "Éléments de donnéfr",
+		disabledMeasuresHeader: "Éléments de données",
 		disabledRowsHeader: "Champs de ligne",
 		disabledColumnsHeader: "Champs de colonne",
 		noSuchAxis: "Aucun axe de ce type"

@@ -42,7 +42,7 @@
     $.ig = $.ig || {};
 
 	$.ig.GridExcelExporter = $.ig.GridExcelExporter || Class.extend({
-	    /* Callback for the exporter events */
+	    /* type="object" Callback for the exporter events */
 	    callbacks: {
 	        /* type="function" A function to call after the cell is exported.
 			Function takes arguments sender and args.
@@ -133,7 +133,7 @@
             ```
 			*/
 	        headerCellExporting: null,
-	        /* type="function" cancel="true" A function to call after the row is exported.
+	        /* type="function" A function to call after the row is exported.
 			Function takes arguments sender and args.
 			Use args.rowId to get key or index of row.
 			Use args.element to get row TR element.

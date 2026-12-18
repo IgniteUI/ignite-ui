@@ -27,7 +27,7 @@
                 measureGroupAll: "(Všechno)",
                 rows: "Řádky",
                 columns: "Sloupce",
-                measuren: "Měřeno",
+                measures: "Měřeno",
                 filters: "Filtry",
                 deferUpdate: "Odložit aktualizaci",
                 updateLayout: "Aktualizovat rozložení",

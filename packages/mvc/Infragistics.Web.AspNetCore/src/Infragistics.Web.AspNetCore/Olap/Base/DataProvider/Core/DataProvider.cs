@@ -174,12 +174,15 @@ namespace Infragistics.Olap.Xmla.Core
             }
             else
             {
-                DiscoverResponseResult result = e.Result;
-                if (result != null)
+                try
                 {
                     ArraySerializer arrSer = new ArraySerializer();
                     IEnumerable<T> x = arrSer.Deserialize(e.Result.Return, XName.Get("row", XmlaNamespace.Rowset), ser);
                     tcs.SetResult(x);
+                }
+                catch (System.Exception error)
+                {
+                    tcs.SetException(error);
                 }
             }
         }
@@ -199,11 +202,14 @@ namespace Infragistics.Olap.Xmla.Core
             }
             else
             {
-                ExecuteResponseResult result = e.Result;
-                if (result != null)
+                try
                 {
                     T x = ser.Deserialize(e.Result.Return);
                     tcs.SetResult(x);
+                }
+                catch (System.Exception error)
+                {
+                    tcs.SetException(error);
                 }
             }
         }
