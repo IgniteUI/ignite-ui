@@ -1358,20 +1358,27 @@
 					columnAxis: this._onColumnAxisChanged,
 					measures: this._onMeasuresChanged
 				});
+				this._collectionsBound = true;
 			} else {
 				dataSource.initialize();
 			}
 		},
 		_clearDataSource: function () {
 			if (this._ds) {
-				$(this._ds).off("updated.dataselector");
+				$(this._ds)
+					.off("initialized.dataselector" + this.timestamp)
+					.off("updated.dataselector" + this.timestamp);
 
-				this._ds.unbindCollectionChanged({
-					filters: this._onFiltersChanged,
-					rowAxis: this._onRowAxisChanged,
-					columnAxis: this._onColumnAxisChanged,
-					measures: this._onMeasuresChanged
-				});
+				/*  Not isInitialized(): the data selector binds also to a data source that fails to initialize.*/
+				if (this._collectionsBound) {
+					this._ds.unbindCollectionChanged({
+						filters: this._onFiltersChanged,
+						rowAxis: this._onRowAxisChanged,
+						columnAxis: this._onColumnAxisChanged,
+						measures: this._onMeasuresChanged
+					});
+					this._collectionsBound = false;
+				}
 			}
 
 			/*  Clear the filter members cache.*/
@@ -1392,6 +1399,7 @@
 				columnAxis: this._onColumnAxisChanged,
 				measures: this._onMeasuresChanged
 			});
+			this._collectionsBound = true;
 
 			this._triggerDataSourceInitialized(evt, args);
 
@@ -1695,8 +1703,9 @@
 			*/
 			this._clearDataSource();
 			this.element.removeClass(this.css.dataSelector);
-			$(this._ds).off("updated.dataselector" + this.timestamp);
-			$(this._ds).off("initialized.dataselector" + this.timestamp);
+			if (this.element.data(_droppable)) {
+				this.element.droppable("destroy");
+			}
 			this._superApply(arguments);
 			return this;
 		},

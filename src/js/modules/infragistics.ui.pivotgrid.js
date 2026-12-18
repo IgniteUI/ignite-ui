@@ -1826,16 +1826,22 @@
 					columnAxis: this._onColumnAxisChanged,
 					measures: this._onMeasuresChanged
 				});
+				this._collectionsBound = true;
 
 				this._onGridUpdated();
 			} else {
 				this._updateGrid(true).always(function () {
+					/*  By now the grid can be destroyed (destroy clears _ds) or have another data source.*/
+					if ($this._ds !== dataSource) {
+						return;
+					}
 					dataSource.bindCollectionChanged({
 						filters: $this._onFiltersChanged,
 						rowAxis: $this._onRowAxisChanged,
 						columnAxis: $this._onColumnAxisChanged,
 						measures: $this._onMeasuresChanged
 					});
+					$this._collectionsBound = true;
 				});
 			}
 		},
@@ -1855,20 +1861,30 @@
 		_clearDataSource: function () {
 			var grid = this.grid();
 
-			if (this._ds) {
-				$(this._ds).off("updated.pivotgrid");
-
-				this._ds.unbindCollectionChanged({
-					filters: this._onFiltersChanged,
-					rowAxis: this._onRowAxisChanged,
-					columnAxis: this._onColumnAxisChanged,
-					measures: this._onMeasuresChanged
-				});
-			}
+			this._unbindDataSource();
 
 			if (grid) {
 				grid.destroy();
 				this.element.empty();
+			}
+		},
+		_unbindDataSource: function () {
+			/* Removes the grid's handlers from the data source, which can outlive the grid. */
+			if (this._ds) {
+				$(this._ds)
+					.off("initialized.pivotgrid" + this.timestamp)
+					.off("updated.pivotgrid" + this.timestamp);
+
+				/*  Not isInitialized(): the grid binds also to a data source that fails to initialize.*/
+				if (this._collectionsBound) {
+					this._ds.unbindCollectionChanged({
+						filters: this._onFiltersChanged,
+						rowAxis: this._onRowAxisChanged,
+						columnAxis: this._onColumnAxisChanged,
+						measures: this._onMeasuresChanged
+					});
+					this._collectionsBound = false;
+				}
 			}
 		},
 		_createTableView: function (dataSource) {
@@ -4057,13 +4073,15 @@
 			```
 			*/
 			var grid = this.grid();
+			clearInterval(this._visId);
 			if (grid) {
 				grid.destroy();
 			}
 			$("#" + this.element.attr("id") + "_container_block").remove();
 			this.element.removeClass(this.css.pivotGrid);
-			$(this._ds).off("initialized.pivotgrid" + this.timestamp);
-			$(this._ds).off("updated.pivotgrid" + this.timestamp);
+			this._unbindDataSource();
+			/*  A data source still initializing then does not get this grid's handlers when it is done (_setDataSource).*/
+			this._ds = null;
 			this._superApply(arguments);
 		},
 		_triggerPivotGridHeadersRendered: function (evt, ui) {

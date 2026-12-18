@@ -145,6 +145,11 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 - igHierarchicalGrid: with continuous virtualization, expand animations turned off and more than one
   child layout, the vertical scrollbar takes the full height of the expanded rows. It grew by less, so
   with enough rows expanded the records after them could not be scrolled to. (IgniteUI/igniteui-jquery#134)
+- igPivotGrid, igPivotDataSelector, igPivotView: `destroy` and setting `dataSource` or `dataSourceOptions` remove every
+  handler from the old data source. They stayed, so a page that kept the data source also kept the destroyed pivot
+  grid in memory, and updating the old data source rendered the grid again. Destroying the data selector before
+  remote data arrives no longer throws, a hidden pivot grid that is destroyed stops its timer, and the data selector's
+  element stops being a drop target. ([#2574](https://github.com/IgniteUI/ignite-ui/issues/2574))
 - igPivotDataSelector, igPivotView: with jQuery 3.5 and later, the icons of the metadata tree are in front of the
   captions again. They lay over the first letters. ([#2571](https://github.com/IgniteUI/ignite-ui/issues/2571))
 - igPivotDataSelector, igPivotGrid, igPivotView: the box shown while an item is dragged shows the item's whole
