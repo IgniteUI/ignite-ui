@@ -23,8 +23,8 @@ export const DEFAULT_JQUERY = '3';
 // Specs an ES module line leaves out, as globs relative to the package root: what they check is not
 // in the ES module build, or cannot be reached in it.
 const NOT_FOR_ES_MODULES = [
-    // The Knockout extensions import Knockout, which is published as a script only. A bundler can
-    // import that; a page, as the tests are, cannot.
+    // The Knockout extensions have no ES modules: Knockout takes jQuery from a global only
+    // (NO_ES_MODULE in build/esm.mjs).
     'tests/spec/knockout/**',
     // The loader, which adds script elements, and the combined files as the scripts they are made
     // of. Both are classic scripts and need jQuery UI as a file.

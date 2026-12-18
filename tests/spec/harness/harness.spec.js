@@ -66,7 +66,7 @@ describe('test harness', () => {
         await expect(loadIgnite({ modules: ['igGrid'], libraries: ['handlebars'] })).rejects.toThrow('Unknown library "handlebars"');
     });
 
-    // Not on the ES module line: a page cannot import Knockout (NOT_FOR_ES_MODULES in jquery.mjs).
+    // Not on the ES module line, which has no Knockout extensions (NOT_FOR_ES_MODULES in jquery.mjs).
     it.skipIf(inject('jquery').endsWith('-esm'))('loads a library a module names in its AMD wrapper without being asked', async () => {
         // The Knockout extensions depend on "knockout".
         expect(window.ko).toBeUndefined();

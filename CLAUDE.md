@@ -145,7 +145,10 @@ in the same pull request. The root `README.md` is the public face of the product
   `package.json` gets `exports`: short paths (`./grid`, `./ja/grid`) and patterns that keep every existing
   path resolving. The classic files must stay byte-identical. The build fails when a module would read
   jQuery from a global, when the loader names a script that has no ES module, and when a short path would
-  take the place of an existing file.
+  take the place of an existing file. The Knockout extensions get no ES modules (`NO_ES_MODULE`: Knockout takes
+  jQuery from a global only), no module imports the English regional settings (`NOT_IMPORTED`: they would undo
+  another output's or the application's), and the CDN archive leaves `esm/` out. `docs/development.md` has the
+  reasons.
 - **Version stamping.** Source files carry `<build_number>` and `<year>` placeholders that the build
   replaces. Keep the placeholders in source. The version in the root `package.json` is a
   placeholder too (`0.0.1`); release builds pass the real one with `--version`.

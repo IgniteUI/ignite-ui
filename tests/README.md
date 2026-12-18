@@ -54,8 +54,8 @@ import map made from the `exports` of `dist/RELEASE/package.json`.
 The line leaves out the specs it cannot run (`NOT_FOR_ES_MODULES` in
 [`harness/server/jquery.mjs`](harness/server/jquery.mjs)):
 
-- `spec/knockout`, and the Knockout test in `spec/harness/harness.spec.js`. The Knockout extensions import
-  Knockout, which is published as a script only: a bundler can import it, a page cannot.
+- `spec/knockout`, and the Knockout test in `spec/harness/harness.spec.js`. The Knockout extensions have no ES
+  modules, because Knockout takes jQuery from a global only (`NO_ES_MODULE` in `build/esm.mjs`).
 - `spec/loader`, `spec/toolbar/loader.spec.js` and `spec/bundles`. The loader and the combined files are classic
   scripts and need jQuery UI as a file.
 - `spec/gauge/radial-gauge.spec.js`, `spec/olap/base/sorting.spec.js` and `spec/olap/flatdata/provider.spec.js`.

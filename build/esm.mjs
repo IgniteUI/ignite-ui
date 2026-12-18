@@ -66,6 +66,13 @@ const JQUERY_NAMES = new Set(['jquery', 'jquery.js']);
 // AMD names of the whole of jQuery UI, as a page that loads jquery-ui.js has it.
 const JQUERY_UI_NAMES = new Set(['jquery-ui', 'jquery-ui.js']);
 
+// Libraries a script can depend on that do not work on a page without a global jQuery. A script
+// that names one in its AMD wrapper gets no ES module; applications that use it stay on the classic
+// scripts. Knockout is published as a script only, and it takes jQuery from `window.jQuery` alone:
+// without that global it works without jQuery, so it neither sees the events jQuery triggers nor
+// cleans up jQuery's data when it removes elements, and the Knockout extensions need both.
+const NO_ES_MODULE = new Set(['knockout']);
+
 // Modules no ES module imports, although a script names them as a dependency. The grid framework
 // names the English regional settings. They are the ones the product starts with, and the module
 // also makes them current again, which would undo the Japanese settings of the Japanese output or
@@ -77,7 +84,6 @@ const FACTORY_ARGUMENTS = {
     jQuery: 'jQuery',
     // The namespace root infragistics.util.js keeps in window.igRoot. It is the page's jQuery.
     igRoot: 'jQuery',
-    ko: 'ko',
     undefined: 'undefined',
 };
 
@@ -202,7 +208,7 @@ function factoryArguments({ factory, fallback }, code, file) {
     }
     // Otherwise by the names of the factory's parameters (jQuery Color: `factory(root.jQuery)`).
     return factory.params.map((parameter) => {
-        const value = { $: 'jQuery', jQuery: 'jQuery', ko: 'ko', undefined: 'undefined' }[parameter.name];
+        const value = { $: 'jQuery', jQuery: 'jQuery', undefined: 'undefined' }[parameter.name];
         if (!value) {
             throw new Error(`${file}: cannot tell what the factory parameter "${parameter.name}" is.`);
         }
@@ -246,8 +252,9 @@ function undeclaredNames(code, file) {
  * @param {(name: string) => string} options.resolve Turns an AMD dependency name, other than
  *   jQuery's, into the specifier to import.
  * @param {string} [options.jquery="jquery"] The specifier jQuery is imported from.
- * @returns {{ code: string, imports: string[], lookups: string[] }} The module, the specifiers it
- *   imports besides jQuery, and the names of the global jQuery lookups that were replaced.
+ * @returns {{ code: string, imports: string[], lookups: string[] } | { needs: string }} The module,
+ *   the specifiers it imports besides jQuery, and the names of the global jQuery lookups that were
+ *   replaced. Or, for a script that gets no ES module, the library it needs (see NO_ES_MODULE).
  */
 export function toEsModule(code, { file, resolve, jquery = 'jquery' }) {
     let ast;
@@ -260,9 +267,12 @@ export function toEsModule(code, { file, resolve, jquery = 'jquery' }) {
     if (!wrappers.length) {
         throw new Error(`${file}: no UMD wrapper found, so it cannot be made an ES module.`);
     }
+    const needs = wrappers.flatMap((wrapper) => wrapper.dependencies).find((name) => NO_ES_MODULE.has(name));
+    if (needs) {
+        return { needs };
+    }
 
     const imports = [];
-    let knockout = false;
     const edits = [];
     for (const statement of ast.body) {
         if (statement.directive === 'use strict') {
@@ -275,17 +285,12 @@ export function toEsModule(code, { file, resolve, jquery = 'jquery' }) {
             if (JQUERY_NAMES.has(name)) {
                 continue;
             }
-            if (name === 'knockout') {
-                knockout = true;
-                continue;
-            }
             const specifier = resolve(name);
             if (specifier && !imports.includes(specifier)) {
                 imports.push(specifier);
             }
         }
         const args = factoryArguments(wrapper, code, file);
-        knockout ||= args.includes('ko');
         const { statement, factory } = wrapper;
         edits.push({
             start: statement.start,
@@ -298,9 +303,6 @@ export function toEsModule(code, { file, resolve, jquery = 'jquery' }) {
     const lookups = [];
     const render = (outerDollar) => {
         const head = [`import jQuery from ${JSON.stringify(jquery)};`];
-        if (knockout) {
-            head.push('import ko from "knockout";');
-        }
         head.push(...imports.map((specifier) => `import ${JSON.stringify(specifier)};`));
         if (outerDollar) {
             head.push('let $ = jQuery;');
@@ -618,7 +620,12 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
     }
 
     const lookups = new Set();
+    // The scripts that get no ES module, each with the library it needs, and the scripts every
+    // other one imports.
+    const leftOut = new Map();
+    const imported = new Map();
     for (const file of files) {
+        const targets = [];
         const resolve = (written) => {
             const name = MISSPELLED_DEPENDENCIES[written] ?? written;
             if (JQUERY_UI_NAMES.has(name)) {
@@ -642,17 +649,32 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
             if (target === file || NOT_IMPORTED.has(target)) {
                 return null;
             }
+            targets.push(target);
             return relativeSpecifier(file, target);
         };
         const source = readText(js + file);
         const key = `${file}\0${source}`;
         if (!cache.has(key)) {
-            cache.set(key, toEsModule(source, { file: js + file, resolve }));
+            cache.set(key, { ...toEsModule(source, { file: js + file, resolve }), targets });
         }
         const module = cache.get(key);
+        if (module.needs) {
+            leftOut.set(file, module.needs);
+            continue;
+        }
+        imported.set(file, module.targets);
         module.lookups.forEach((name) => lookups.add(name));
         writeText(esm + file, module.code);
     }
+    // A script that is left out must not be missed: nothing that became a module may import it.
+    for (const [file, targets] of imported) {
+        const missing = targets.find((target) => leftOut.has(target));
+        if (missing) {
+            throw new Error(`${js}${file} depends on ${missing}, which gets no ES module because it needs ` +
+                `${leftOut.get(missing)}.`);
+        }
+    }
+    const modules = files.filter((file) => !leftOut.has(file));
     // toEsModule() fails on a lookup it does not know. One that is no longer found means the
     // sources changed, and the namespace root may not be the imported jQuery any more.
     const stale = GLOBAL_JQUERY_LOOKUPS.filter(({ name }) => !lookups.has(name));
@@ -667,7 +689,7 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
     for (const { dest, src } of bundles) {
         const names = src.map((file) => file.match(/\/js\/(.+)$/)[1])
             .filter((file) => !file.startsWith('i18n/') && file !== 'modules/licensing.js');
-        const missing = names.filter((file) => !files.includes(file));
+        const missing = names.filter((file) => !modules.includes(file));
         if (missing.length) {
             throw new Error(`${dest} combines modules that have no ES module:\n  ${missing.join('\n  ')}`);
         }
@@ -684,7 +706,10 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
         regional: [...regional],
         // The loader names one script in another case than its file has
         // (infragistics.datachart_domainchart.js), which only a case-insensitive server forgives.
-        resolve: (script) => byPath.get(script.toLowerCase()),
+        resolve: (script) => {
+            const file = byPath.get(script.toLowerCase());
+            return leftOut.has(file) ? undefined : file;
+        },
     });
     for (const [name, control] of controls) {
         writeText(`${esm}${CONTROLS}${name}.js`, entryPoint(control));
@@ -700,7 +725,11 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
     // Marks the folder's .js files as ES modules for Node and for bundlers, whatever the package
     // itself says.
     writeText(`${esm}package.json`, `${JSON.stringify({ type: 'module' }, null, 2)}\n`);
-    return { count: files.length + bundles.length + controls.size + jqueryUi.size, controls: [...controls.keys()] };
+    return {
+        count: modules.length + bundles.length + controls.size + jqueryUi.size,
+        controls: [...controls.keys()],
+        leftOut: leftOut.size,
+    };
 }
 
 /**
@@ -714,13 +743,13 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
  * @param {object} options.bundles What createBundleConfig() returned.
  * @param {Set<string>} options.skip Names of scripts that are not valid JavaScript.
  * @param {(code: string, file: string) => Promise<string>} options.minify Minifies an ES module.
- * @returns {Promise<{ files: number, paths: number }>} How many files were written, and how many
- *   short paths the packages got.
+ * @returns {Promise<{ files: number, paths: number, leftOut: number }>} How many files were written,
+ *   how many short paths the packages got, and how many scripts got no ES module (NO_ES_MODULE).
  */
 export async function buildEsModules({ packages, languages, bundles, skip, minify }) {
     const jqueryUi = await jqueryUiModules(minify);
     const cache = new Map();
-    const result = { files: 0, paths: 0 };
+    const result = { files: 0, paths: 0, leftOut: 0 };
     for (const root of packages) {
         const controls = new Map();
         for (const language of languages) {
@@ -729,6 +758,7 @@ export async function buildEsModules({ packages, languages, bundles, skip, minif
                 .filter((target) => target.src && target.dest.startsWith(`${output}js/`));
             const written = writeOutput({ output, bundles: combined, skip, jqueryUi, cache });
             result.files += written.count;
+            result.leftOut += written.leftOut;
             controls.set(language, written.controls);
         }
         result.paths += writePackageExports({ root, languages, controls });

@@ -81,6 +81,18 @@ describe.runIf(esmLine)('ES module build without a global jQuery', () => {
         }
     });
 
+    it('has no ES modules of the Knockout extensions', async () => {
+        // Knockout takes jQuery from a global only, so they stay classic scripts (NO_ES_MODULE in
+        // build/esm.mjs).
+        const extensions = ['datasource.knockoutjs', 'ui.combo.knockout-extensions', 'ui.datachart.knockout-extensions',
+            'ui.editors.knockout-extensions', 'ui.grid.knockout-extensions', 'ui.tree.knockout-extensions'];
+        for (const name of extensions) {
+            const file = `extensions/infragistics.${name}.js`;
+            expect((await fetch(`/dist/RELEASE/en/js/${file}`)).status, `classic ${file}`).toBe(200);
+            expect((await fetch(ESM + file)).status, `ES module ${file}`).toBe(404);
+        }
+    });
+
     it('renders a grid, and sorts and pages it', async () => {
         const $grid = await createGrid({
             columns: productColumns(), autoGenerateColumns: false, primaryKey: 'ID', dataSource: products(),

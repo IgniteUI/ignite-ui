@@ -175,6 +175,7 @@ async function build() {
         minify: minifyModule,
     });
     step('ES modules', esModules.files);
+    step('No ES module (they need Knockout)', esModules.leftOut);
     step('Short paths to the controls', esModules.paths, 'paths');
 
     const total = expand(FLAVORS.map((flavor) => `${flavor}/**/*`), { cwd: './dist/' }).length;

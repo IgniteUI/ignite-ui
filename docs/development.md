@@ -146,6 +146,11 @@ jQuery from a global. `infragistics.loader.js` and the unminified `debug` output
 
 **What the ES modules leave out.**
 
+- The Knockout extensions (`extensions/*knockout*`) have no ES modules. Knockout is published as a script only
+  and takes jQuery from `window.jQuery` alone. On a page without that global it works without jQuery: it does
+  not see the events jQuery triggers and does not clean up jQuery's data when it removes elements, and the
+  extensions need both. An application that uses Knockout stays on the classic scripts. The build fails when
+  another module depends on a script that is left out for this reason (`NO_ES_MODULE` in `build/esm.mjs`).
 - No module imports the English regional settings (`modules/i18n/regional/infragistics.ui.regional-en.js`),
   although the grid framework names them as a dependency. They are the settings the product starts with, and
   the module also makes them current again, which would undo the Japanese settings of the Japanese output, or
