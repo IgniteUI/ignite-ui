@@ -145,9 +145,19 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 - igHierarchicalGrid: with continuous virtualization, expand animations turned off and more than one
   child layout, the vertical scrollbar takes the full height of the expanded rows. It grew by less, so
   with enough rows expanded the records after them could not be scrolled to. (IgniteUI/igniteui-jquery#134)
+- igPivotDataSelector, igPivotView: with jQuery 3.5 and later, the icons of the metadata tree are in front of the
+  captions again. They lay over the first letters. ([#2571](https://github.com/IgniteUI/ignite-ui/issues/2571))
 - igPivotDataSelector, igPivotGrid, igPivotView: the box shown while an item is dragged shows the item's whole
   caption when the caption contains `$'`, `$&` or `` $` ``, such as `Revenue ($'000)`. It showed part of the caption
   followed by markup. ([#2545](https://github.com/IgniteUI/ignite-ui/pull/2545))
+- igPivotGrid, igPivotView: with jQuery 3, the last column, usually the total, keeps its width when the columns need
+  more room than the pivot grid has. It was 0 pixels wide in a pivot grid without a height, and after the width of a
+  pivot grid changed, such as when the data selector of an igPivotView is collapsed or expanded. The horizontal
+  scrollbar disappeared then too. ([#2576](https://github.com/IgniteUI/ignite-ui/issues/2576))
+- igPivotView: setting `width` or `height` at runtime resizes the pivot grid and the data selector. It resized only the
+  splitter around them, and the option kept its old value. The data selector keeps its width, and the pivot grid takes
+  the rest. A pivot view created with a width or a height in percent no longer applies it twice: with `width: "50%"`
+  the grid and the data selector had only a quarter of the parent. ([#2578](https://github.com/IgniteUI/ignite-ui/pull/2578))
 - igPivotDataSelector, igPivotGrid, igPivotView: the measures of the data selector have their caption again, in
   English and fourteen other languages, and the "Defer Update" check box its label in Japanese. The French pivot grid
   shows its text in an empty measures area, and misspelled French, Spanish and German texts are corrected. The texts
