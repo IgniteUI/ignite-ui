@@ -8,6 +8,8 @@
 //              its label (0-beta.1/).
 //   latest/    the English trial files (dist/TRIAL/en)
 // The scripts and style sheets are gzipped under their own names, because the CDN serves them gzipped.
+// The ES modules (esm/) stay out: they import jQuery by the name `jquery`, which a browser cannot find
+// on a CDN, so they are for the npm packages and their bundlers.
 // The archive goes to <out> (dist/cdn by default).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,9 +36,12 @@ const out = path.resolve(values.out ?? './dist/cdn');
 
 const files = {};
 
-/** Adds every file under `from` to the archive under `to`, the scripts and style sheets gzipped. */
+/**
+ * Adds every file under `from`, apart from the ES modules, to the archive under `to`, the scripts and
+ * style sheets gzipped.
+ */
 function addOutput(from, to) {
-    const found = expand(['**/*'], { cwd: from });
+    const found = expand(['**/*', '!esm/**'], { cwd: from });
     if (found.length === 0) {
         throw new Error(`${from} is empty; run npm run build -- --version ${values.version} first.`);
     }

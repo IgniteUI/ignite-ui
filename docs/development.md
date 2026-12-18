@@ -144,6 +144,11 @@ A page without a bundler maps `jquery`, and the short paths it uses, with an imp
 code inside is the minified code of the classic file. The build fails when a module would still read
 jQuery from a global. `infragistics.loader.js` and the unminified `debug` output have no ES modules.
 
+**What the ES modules leave out.**
+
+- The CDN archive (`npm run pack:cdn`) carries no `esm/` folder: the modules import jQuery by the name
+  `jquery`, which a browser cannot find on a CDN.
+
 The build fails when:
 
 - a script is not valid JavaScript. The exception is the zh-Hans and zh-Hant locale files that the data
