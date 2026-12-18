@@ -1,6 +1,7 @@
-// The build without the data visualization modules, `npm run build:contributor`: what it leaves out of the
-// product, because it comes from @infragistics/ignite-ui-xplatform. That package is on a private feed, so a
-// contributor who works from a fork does not have it.
+// The build without the data visualization modules, which `npm run build` makes when their package is not installed,
+// and `npm run build:contributor` makes anyway: what it leaves out of the product, because it comes from
+// @infragistics/ignite-ui-xplatform. That package is on a private feed, so a contributor who works from a fork does
+// not have it.
 //
 // The lists name the files on purpose. Any other file a bundle list names and the build does not find is a
 // module of this repository that was renamed or removed, and fails this build as it fails the product build.
@@ -40,7 +41,7 @@ const MODULES = new Set([
  * @param {object} concat The combined files, by name.
  * @returns {number} How many combined files were taken out.
  */
-export function leaveOutXplatform(concat) {
+export function leaveOutDv(concat) {
     let removed = 0;
     for (const [name, target] of Object.entries(concat)) {
         if (!target.src) {

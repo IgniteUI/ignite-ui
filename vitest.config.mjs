@@ -11,7 +11,7 @@ import { playwright } from '@vitest/browser-playwright';
 import { configDefaults, defineConfig } from 'vitest/config';
 import { selectJQueryLines } from './tests/harness/server/jquery.mjs';
 import { igniteCommands, igniteTestServer } from './tests/harness/server/plugin.mjs';
-import { specsToLeaveOut } from './tests/harness/server/xplatform.mjs';
+import { specsToLeaveOut } from './tests/harness/server/dv.mjs';
 
 export default defineConfig({
     plugins: [igniteTestServer()],

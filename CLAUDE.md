@@ -12,8 +12,8 @@ is left. Concretely:
 
 - The product builds at the root: the controls are in `src`, the build scripts in `build` and the tests in
   `tests`. `npm ci && npm run build` builds it, `npm run lint` lints it with ESLint, and `npm test` runs its
-  tests, Vitest specs in headless Chromium. `npm run build` needs a package from the private feed (see *Private
-  feed*); `npm run build:contributor` builds without it.
+  tests, Vitest specs in headless Chromium. Without a package from the private feed (see *Private feed*),
+  `npm run build` builds the product without the data visualization modules (see *Contributor build*).
 - The open-source npm package, `ignite-ui`, builds with `npm run build:open-source`
   (`build/open-source-package.mjs`) into `dist/ignite-ui`. The build uses no private package.
   `npm-publish.yml` builds it from the tag of a published GitHub release and publishes it to npmjs.org with
@@ -44,7 +44,8 @@ is left. Concretely:
   build and pack scripts, `.github/scripts`, `.github/signing` and `.config/dotnet-tools.json` at the tag, and no
   workflow here covers all of them: when you change or move one, try a dry run there. The product is not built for a
   release here because anyone can download the artifacts of a public repository: do not add a workflow that uploads
-  the product build as an artifact. `samples-browser-ci.yml`
+  the product build as an artifact. For the same reason no workflow puts the private packages in a cache: the ones that
+  install them turn the npm cache of setup-node off (`package-manager-cache: false`). `samples-browser-ci.yml`
   builds and tests `apps/samples-browser` on Ubuntu, with the net10.0 build of the ASP.NET Core wrapper it
   builds from source, when the app, `apps/shared` or `packages/mvc` changes. `script-combiner-ci.yml` builds,
   tests and publishes `apps/script-combiner` on Ubuntu when the app or `apps/shared` changes; its tests use a
@@ -111,14 +112,16 @@ in the same pull request. The root `README.md` is the public face of the product
   One exception is kept from the old build, so that the output does not change: in `dist/RELEASE/debug` the
   localization files of the commercial controls are the xplatform package's (see the comment in
   `build.mjs`). The bundle definitions in `build/bundles.mjs` are order-sensitive.
-- **Contributor build.** `npm run build:contributor` (`build.mjs --without-xplatform`) is for forks, which have no access
-  to the private feed: the product without the xplatform package and the combined files made of it. It leaves only
-  `dist/TRIAL`, so what it makes always has the trial watermark, and its `package.json` is private so that it cannot be
-  published. `build/xplatform.mjs` names what is left out; any other missing file still fails the build. CI runs it
-  after the product build. Specs that need the package are listed in `tests/harness/server/xplatform.mjs` and do not run
-  when it is missing. On CI a missing package fails the run, except for a fork (its own runs and its pull requests
-  here), which gets no secrets: `igniteui-ci.yml` then sets `WITHOUT_XPLATFORM`, runs those fewer specs and only the contributor build, and does
-  not compare the coverage.
+- **Contributor build.** Forks have no access to the private feed. Without the xplatform package, `npm run build` says so
+  and builds the product without it and the combined files made of it; `npm run build:contributor`
+  (`build.mjs --without-dv`) does the same where the package is installed. It leaves only `dist/TRIAL`, so what it
+  makes always has the trial watermark, and its `package.json` is private so that it cannot be published.
+  `build/dv.mjs` names what is left out; any other missing file still fails the build. Where the package is installed,
+  CI runs `build:contributor` after the product build. Specs that need the package are listed in
+  `tests/harness/server/dv.mjs` and do not run when it is missing. On CI a missing package fails the build and the
+  tests, as it means an expired token, except for a fork (its own runs and its pull requests here), which gets no
+  secrets: `igniteui-ci.yml` then sets `WITHOUT_DV`, runs those fewer specs and only the build without the package,
+  and does not compare the coverage.
 - **Checking a build change.** The output for a released version can be compared with the published
   package: `npm run build -- --version <version>` and diff `dist/RELEASE` against
   `@infragistics/ignite-ui-full@<version>`. The file lists must match; unminified files must match
@@ -250,7 +253,10 @@ in the same pull request. The root `README.md` is the public face of the product
 - **Changelog.** `CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with
   the sections Added, Changed, Breaking Changes, Deprecated, Removed, Fixed and Security. Start an entry
   with the control or package (`igGridPaging:`, `ASP.NET Core:`), write it for customers (what they
-  see, not how the code changed), and end it with a full link to the issue. Entries from before the merge name
+  see, not how the code changed), and end it with a full link to the issue. A section with many entries, such
+  as Fixed, is divided by area under `####` headings (Grids & Lists, Editors, ASP.NET MVC & ASP.NET Core and the
+  others the comment at the top of the file lists): put an entry in its area, next to the others of its control,
+  not at the top or the end of the section. Entries from before the merge name
   issues of the private repository (`IgniteUI/igniteui-jquery#123`). Releases are listed newest first, with service
   releases of different lines interleaved by date; at release `Unreleased` becomes
   `<version> - <yyyy-mm-dd>`. The file is English only and is not part of the shipped packages. The

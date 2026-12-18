@@ -100,11 +100,10 @@ Remember the labels: `status: resolved` on the issue, once there is a pull reque
 A pull request is merged when its checks pass, it is approved, and it has been tested and has `status: verified`.
 
 **From a fork:** the commands above work without access to Infragistics' private package feed. `npm ci` then leaves out
-the data visualization modules, and `npm test` the specs that need them. Build the product with
-`npm run build:contributor`; the
-[development guide](../docs/development.md#without-access-to-the-private-feed) says what it contains. The checks of your
-pull request run in the same way, and do not compare the coverage: make sure yourself that your change has tests. Say in
-the pull request what you could not run.
+the data visualization modules, `npm test` the specs that need them, and `npm run build` builds the product without
+them; the [development guide](../docs/development.md#without-access-to-the-private-feed) says what it contains. The checks
+of your pull request run in the same way, and do not compare the coverage: make sure yourself that your change has
+tests. Say in the pull request what you could not run.
 
 ### Fixes for earlier versions
 

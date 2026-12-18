@@ -2,7 +2,8 @@
 //
 //   npm run build                         uses the version in package.json, a placeholder (0.0.1)
 //   npm run build -- --version 25.1.100   stamps the given version, as a release build does
-//   npm run build:contributor             builds without the data visualization modules, trial only
+//   npm run build:contributor             builds without the data visualization modules, trial only, even
+//                                         where they are installed
 //
 // An empty or malformed --version fails the build instead of falling back to package.json.
 //
@@ -15,10 +16,12 @@
 //   dist/RELEASE/en|ja   minified files and combined bundles, English and Japanese
 //   dist/TRIAL/en|ja     the same with the licensing module added
 //
-// The data visualization modules come from a private feed. `npm run build:contributor`, which is this build with
-// --without-xplatform, is for those who have no access to it: it leaves out what is made of them
-// (xplatform.mjs) and writes only dist/TRIAL, so nothing it makes is without the trial watermark. It does
-// the same whether the package is installed or not.
+// The data visualization modules come from a private feed. When their package is not installed, as for those who
+// have no access to the feed, the build says so and builds without them: it leaves out what is made of them
+// (dv.mjs) and writes only dist/TRIAL, so nothing it makes is without the trial watermark. --without-dv, which
+// `npm run build:contributor` passes, does the same where the package is installed. On CI a missing package
+// fails the build instead: there it means that the token of the feed is missing or has expired. The exception is a
+// fork, which gets no token: the workflow sets WITHOUT_DV for it.
 //
 // Only those two folders are removed and written. `dist/` also holds the open-source package
 // (open-source-package.mjs) and what the pack scripts write; this build leaves them alone.
@@ -33,7 +36,7 @@ import { OPEN_SOURCE } from './open-source.mjs';
 import {
     concat, copy, minifyScripts, minifyStyles, readOptions, stamper, step, withDefaultLocale,
 } from './steps.mjs';
-import { leaveOutXplatform } from './xplatform.mjs';
+import { leaveOutDv } from './dv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
@@ -64,25 +67,34 @@ const KNOWN_UNPARSABLE = new Set([
     'infragistics.undo-zh-Hant.js',
 ]);
 
-function requireSource(dir, hint) {
-    if (!fs.existsSync(dir)) {
-        throw new Error(`Missing ${dir}. ${hint}`);
+/**
+ * Whether the data visualization package is installed. `npm ci` goes on without it when it cannot download it, so it
+ * is missed only here.
+ */
+function hasDv() {
+    if (fs.existsSync(XPLAT)) {
+        return true;
     }
+    if (process.env.CI && process.env.WITHOUT_DV !== 'true') {
+        throw new Error(`Missing ${XPLAT}. \`npm ci\` skips the package when it cannot download it from the private ` +
+            'feed: check the token of the feed.');
+    }
+    console.warn('@infragistics/ignite-ui-xplatform is not installed, so this build leaves out the data visualization ' +
+        'modules and makes\nonly the trial files (docs/development.md, "Without access to the private feed"). To build ' +
+        'everything, sign in to\nthe private feed (docs/development.md, "Prerequisites") and run `npm ci` again.\n');
+    return false;
 }
 
 async function build() {
     const started = Date.now();
     // Read first thing in build(), so that a bad --version is reported like any other build error.
-    const { version, 'without-xplatform': withoutXplatform } = readOptions({
-        'without-xplatform': { type: 'boolean', default: false },
+    const { version, 'without-dv': withoutDvOption } = readOptions({
+        'without-dv': { type: 'boolean', default: false },
     });
-    if (withoutXplatform) {
+    const withoutDv = withoutDvOption || !hasDv();
+    if (withoutDv) {
         console.log(`Building Ignite UI for jQuery ${version} without the data visualization modules\n`);
     } else {
-        // `npm ci` goes on without the package when it cannot download it, so it is missed only here.
-        requireSource(XPLAT, 'The package comes from the private feed, and `npm ci` skips it when you are not signed in ' +
-            'or have no access: sign in (docs/development.md, "Prerequisites") and run `npm ci` again, or build ' +
-            'without it with `npm run build:contributor`.');
         console.log(`Building Ignite UI for jQuery ${version}\n`);
     }
     const stamp = stamper(version);
@@ -93,7 +105,7 @@ async function build() {
         copy({ cwd: `${PACKAGE_FILES}${flavor}/`, src: '**/*', dest: `./dist/${flavor}/` });
         const manifest = JSON.parse(readText(`./dist/${flavor}/package.json`));
         manifest.version = version;
-        if (withoutXplatform) {
+        if (withoutDv) {
             // npm refuses to publish a private package.
             manifest.private = true;
         }
@@ -107,7 +119,7 @@ async function build() {
     //    outputs and the combined files get the ones of `src/`, and the debug folder ends up
     //    with the package's, as it always has.
     const openSource = new Set(expand(OPEN_SOURCE, { cwd: SRC }));
-    const dvFiles = withoutXplatform ? [] : expand('js/modules/**/*.js', { cwd: XPLAT })
+    const dvFiles = withoutDv ? [] : expand('js/modules/**/*.js', { cwd: XPLAT })
         .filter((file) => !openSource.has(file))
         .concat('js/extensions/infragistics.ui.datachart.knockout-extensions.js');
     const copyDvDebug = () => copy({ cwd: `${XPLAT}Debug/`, src: dvFiles, dest: DEBUG, process: stamp });
@@ -138,8 +150,8 @@ async function build() {
     // 5. Combined files: locale bundles, locale text merged into each module, the core / lob / dv
     //    and other bundles, and the licensing module appended for trial builds.
     const bundles = createBundleConfig();
-    if (withoutXplatform) {
-        step('Combined files left out', leaveOutXplatform(bundles.concat));
+    if (withoutDv) {
+        step('Combined files left out', leaveOutDv(bundles.concat));
     }
     let combined = 0;
     for (const target of Object.values(bundles.concat)) {
@@ -187,7 +199,7 @@ async function build() {
 
     // 8. The trial files are made from the ones in dist/RELEASE, which have no watermark.
     let outputs = FLAVORS;
-    if (withoutXplatform) {
+    if (withoutDv) {
         fs.rmSync('./dist/RELEASE', { recursive: true, force: true });
         outputs = ['TRIAL'];
     }
