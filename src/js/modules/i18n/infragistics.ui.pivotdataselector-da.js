@@ -27,7 +27,7 @@
                 measureGroupAll: "(Alle)",
                 rows: "Rækker",
                 columns: "Kolonner",
-                measuren: "Mål",
+                measures: "Mål",
                 filters: "Filtre",
                 deferUpdate: "Udskyd opdatering",
                 updateLayout: "Opdater layout",

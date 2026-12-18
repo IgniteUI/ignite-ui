@@ -8851,12 +8851,12 @@
 			return this;
 		}
 	});
-	/* the idea of the mashup data source is to combine several flat data sources from different locations into a single one
-	primary key matching is performed if keys are defined in the respective flat DataSource instances
-	after the mashup is processed, a combined data view and data instances are created and paging / sorting / filtering can work *locally* on the mashup
-	when some of the mashup sources is remote, callbacks are executed in order, and the final data binding part to combine the mashup
-	is called only when all of the individual data sources are data bound */
 	$.ig.MashupDataSource = $.ig.MashupDataSource || $.ig.DataSource.extend({
+		/* the idea of the mashup data source is to combine several flat data sources from different locations into a single one
+		primary key matching is performed if keys are defined in the respective flat DataSource instances
+		after the mashup is processed, a combined data view and data instances are created and paging / sorting / filtering can work *locally* on the mashup
+		when some of the mashup sources is remote, callbacks are executed in order, and the final data binding part to combine the mashup
+		is called only when all of the individual data sources are data bound */
 		// the mashup data source is an array of flat data sources, which could be anything: local / remote / XML / JSON, etc.
 		// if an element in the dataSource array is not of type $.ig.DataSource, then it is assumed to be in the following format:
 		// {options }

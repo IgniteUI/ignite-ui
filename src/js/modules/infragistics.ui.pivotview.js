@@ -443,7 +443,7 @@
 				/* type="number" The indentation for every level row when the rowHeadersLayout is set to 'compact'.
 				*/
 				compactRowHeaderIndentation: 20, // default indentation for every level when rows are rendered in a "tree"-view structure in a compact way
-				/* typle="number" Specifies the width of the row headers.
+				/* type="number" Specifies the width of the row headers.
 				*/
 				defaultRowHeaderWidth: 200,
 				/* type="bool" Enables sorting of the value cells in columns.

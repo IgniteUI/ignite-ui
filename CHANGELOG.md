@@ -158,6 +158,10 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   splitter around them, and the option kept its old value. The data selector keeps its width, and the pivot grid takes
   the rest. A pivot view created with a width or a height in percent no longer applies it twice: with `width: "50%"`
   the grid and the data selector had only a quarter of the parent. ([#2578](https://github.com/IgniteUI/ignite-ui/pull/2578))
+- igPivotDataSelector, igPivotGrid, igPivotView: the measures of the data selector have their caption again, in
+  English and fourteen other languages, and the "Defer Update" check box its label in Japanese. The French pivot grid
+  shows its text in an empty measures area, and misspelled French, Spanish and German texts are corrected. The texts
+  had been damaged since 2017. ([#2570](https://github.com/IgniteUI/ignite-ui/issues/2570))
 - igTree: with `checkboxMode: "triState"`, the data item of a node that loses a child (`removeAt`,
   `removeNodesByValue`, or a child dragged away) gets the same checked state as its checkbox. It kept the state from
   before: a checked node that lost its last child was shown unchecked, but took two clicks to be checked, and was
@@ -452,6 +456,10 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
   wrote an empty body, because its `Value` property hid `JsonResult.Value`. `Value` is now
   `JsonResult.Value`. `LargeJsonResult` and `ComboJsonResult` also finish only when the whole body is
   written, so large answers are no longer cut off. (IgniteUI/igniteui-jquery#67)
+- ASP.NET Core: the pivot grid, pivot view and pivot data selector get their data from an action with
+  `[XmlaDataSourceAction]`, as with the ASP.NET MVC wrappers. Every request to such an action failed, also with
+  `AllowSynchronousIO` set: the attribute could neither read the client's requests nor ask the XMLA server.
+  ([#2565](https://github.com/IgniteUI/ignite-ui/issues/2565))
 - ASP.NET Core: `TreeModel.GetData(path, binding)` answers igTree's load on demand requests with the child
   nodes' fields. It answered with an empty object per child, so expanding a node showed blank nodes.
   (IgniteUI/igniteui-jquery#60)

@@ -102,7 +102,7 @@
 			```
 			*/
 			showDelay: 500,
-			/* Type="integer" The time in milliseconds after which tooltip hides when mouse
+			/* type="integer" The time in milliseconds after which tooltip hides when mouse
 			cursor gets outside of the cell.
 			```
 				//Initialize

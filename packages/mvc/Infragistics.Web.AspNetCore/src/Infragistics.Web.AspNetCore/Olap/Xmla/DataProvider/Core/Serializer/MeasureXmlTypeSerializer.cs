@@ -17,15 +17,17 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache[MeasureConstants.MeasureName] = XName.Get(MeasureConstants.MeasureName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureConstants.MeasureUniqueName] = XName.Get(MeasureConstants.MeasureUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureConstants.MeasureCaption] = XName.Get(MeasureConstants.MeasureCaption, XmlaNamespace.Rowset);
-            XNamesCache[MeasureConstants.Description] = XName.Get(MeasureConstants.Description, XmlaNamespace.Rowset);
-            XNamesCache[MeasureConstants.DefaultFormatString] = XName.Get(MeasureConstants.DefaultFormatString, XmlaNamespace.Rowset);
-            XNamesCache[MeasureConstants.MeasureGroupName] = XName.Get(MeasureConstants.MeasureGroupName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureConstants.MeasureAggregator] = XName.Get(MeasureConstants.MeasureAggregator, XmlaNamespace.Rowset);
-            XNamesCache[MeasureConstants.MeasureDisplayFolder] = XName.Get(MeasureConstants.MeasureDisplayFolder, XmlaNamespace.Rowset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names[MeasureConstants.MeasureName] = XName.Get(MeasureConstants.MeasureName, XmlaNamespace.Rowset);
+            names[MeasureConstants.MeasureUniqueName] = XName.Get(MeasureConstants.MeasureUniqueName, XmlaNamespace.Rowset);
+            names[MeasureConstants.MeasureCaption] = XName.Get(MeasureConstants.MeasureCaption, XmlaNamespace.Rowset);
+            names[MeasureConstants.Description] = XName.Get(MeasureConstants.Description, XmlaNamespace.Rowset);
+            names[MeasureConstants.DefaultFormatString] = XName.Get(MeasureConstants.DefaultFormatString, XmlaNamespace.Rowset);
+            names[MeasureConstants.MeasureGroupName] = XName.Get(MeasureConstants.MeasureGroupName, XmlaNamespace.Rowset);
+            names[MeasureConstants.MeasureAggregator] = XName.Get(MeasureConstants.MeasureAggregator, XmlaNamespace.Rowset);
+            names[MeasureConstants.MeasureDisplayFolder] = XName.Get(MeasureConstants.MeasureDisplayFolder, XmlaNamespace.Rowset);
+            XNamesCache = names;
         }
 
         public Measure Deserialize(XNode node)
