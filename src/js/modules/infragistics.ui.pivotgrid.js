@@ -2521,6 +2521,8 @@
 		},
 		_renderEmptyGrid: function () {
 			var options;
+			/*  The empty grid has no pivot headers: the width of the last data's columns does not apply to it.*/
+			this._columnsWidth = null;
 			options = $.extend(true, {}, this.options.gridOptions);
 			options.width = this.options.width;
 			options.height = this.options.height;

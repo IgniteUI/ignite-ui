@@ -59,6 +59,19 @@ describe.skipIf(collectionBindingBlockedByXplatformDefect())('igPivotGrid column
         expect(gridWidths($grid)).toEqual(widths);
     });
 
+    it('forgets the widths of the columns when the data goes away', async () => {
+        const $grid = await sellersGrid();
+        const $empty = mount('igPivotGrid', { dataSource: null, width: 750, height: 300 }, { tag: 'table' });
+        const tableWidth = ($table) => Math.round($table[0].getBoundingClientRect().width);
+
+        $grid.igPivotGrid('option', 'dataSource', null);
+        for (const width of [600, 900]) {
+            $grid.igPivotGrid('option', 'width', width);
+            $empty.igPivotGrid('option', 'width', width);
+            expect(tableWidth($grid), `at ${width} pixels`).toBe(tableWidth($empty));
+        }
+    });
+
     it('fills the grid when the columns need less room than it has', () => {
         const $grid = mount('igPivotGrid', { dataSource: salesDataSource(), width: 750, height: 300 }, { tag: 'table' });
 
