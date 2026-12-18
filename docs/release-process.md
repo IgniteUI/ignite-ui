@@ -84,7 +84,8 @@ If the licensed release did not start, run *trigger licensed release* by hand wi
    - the CDN archive (`npm run pack:cdn`), laid out as the Azure DevOps build laid it out: the English licensed files,
      with the TypeScript definitions in `typings/`, under `<patch>/` (`0-beta.1/` for a pre-release; the old build used
      its build counter), and the English trial files under `latest/`. The scripts and style sheets are gzipped under
-     their own names, as the CDN serves them.
+     their own names, as the CDN serves them. The ES modules (`esm/`) are not in the archive: they import jQuery by
+     the name `jquery`, which a browser cannot find on a CDN.
 3. **Builds the wrappers** (`packages/mvc`, Windows): MVC 4 and MVC 5 with Visual Studio's MSBuild, and the ASP.NET
    Core wrapper with the dotnet CLI (`npm run build`). They are strong-named with the organization's key, which the
    job writes from the `IG_STRONG_NAME_KEY` secret to a temporary file and deletes afterwards. The same job builds the

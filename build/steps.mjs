@@ -127,6 +127,21 @@ export async function minifyScripts(files, { cwd, asciiOnly, comments = KEPT_COM
     return files.length;
 }
 
+/** Minifies an ES module the way the scripts are minified. */
+export async function minifyModule(code, file) {
+    try {
+        const result = await minify(code, {
+            module: true,
+            compress: false,
+            mangle: false,
+            format: { ascii_only: true, comments: KEPT_COMMENTS },
+        });
+        return result.code;
+    } catch (error) {
+        throw new Error(`Could not minify ${file}: ${error.message}`, { cause: error });
+    }
+}
+
 /**
  * Minifies style sheets into `dest`. More than one source is combined in the order given.
  * `compatibility` names the browsers clean-css keeps declarations for.
