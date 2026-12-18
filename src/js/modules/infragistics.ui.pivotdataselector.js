@@ -1358,6 +1358,7 @@
 					columnAxis: this._onColumnAxisChanged,
 					measures: this._onMeasuresChanged
 				});
+				this._collectionsBound = true;
 			} else {
 				dataSource.initialize();
 			}
@@ -1368,14 +1369,15 @@
 					.off("initialized.dataselector" + this.timestamp)
 					.off("updated.dataselector" + this.timestamp);
 
-				/*  Before it is initialized the data source has no collections to unbind from.*/
-				if (this._ds.isInitialized()) {
+				/*  Not isInitialized(): the data selector binds also to a data source that fails to initialize.*/
+				if (this._collectionsBound) {
 					this._ds.unbindCollectionChanged({
 						filters: this._onFiltersChanged,
 						rowAxis: this._onRowAxisChanged,
 						columnAxis: this._onColumnAxisChanged,
 						measures: this._onMeasuresChanged
 					});
+					this._collectionsBound = false;
 				}
 			}
 
@@ -1397,6 +1399,7 @@
 				columnAxis: this._onColumnAxisChanged,
 				measures: this._onMeasuresChanged
 			});
+			this._collectionsBound = true;
 
 			this._triggerDataSourceInitialized(evt, args);
 

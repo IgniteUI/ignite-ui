@@ -1826,12 +1826,13 @@
 					columnAxis: this._onColumnAxisChanged,
 					measures: this._onMeasuresChanged
 				});
+				this._collectionsBound = true;
 
 				this._onGridUpdated();
 			} else {
 				this._updateGrid(true).always(function () {
-					/*  By now the grid can be destroyed or have another data source.*/
-					if ($this._ds !== dataSource || !$this.grid()) {
+					/*  By now the grid can be destroyed (destroy clears _ds) or have another data source.*/
+					if ($this._ds !== dataSource) {
 						return;
 					}
 					dataSource.bindCollectionChanged({
@@ -1840,6 +1841,7 @@
 						columnAxis: $this._onColumnAxisChanged,
 						measures: $this._onMeasuresChanged
 					});
+					$this._collectionsBound = true;
 				});
 			}
 		},
@@ -1873,14 +1875,15 @@
 					.off("initialized.pivotgrid" + this.timestamp)
 					.off("updated.pivotgrid" + this.timestamp);
 
-				/*  Before it is initialized the data source has no collections to unbind from.*/
-				if (this._ds.isInitialized()) {
+				/*  Not isInitialized(): the grid binds also to a data source that fails to initialize.*/
+				if (this._collectionsBound) {
 					this._ds.unbindCollectionChanged({
 						filters: this._onFiltersChanged,
 						rowAxis: this._onRowAxisChanged,
 						columnAxis: this._onColumnAxisChanged,
 						measures: this._onMeasuresChanged
 					});
+					this._collectionsBound = false;
 				}
 			}
 		},
@@ -4077,6 +4080,8 @@
 			$("#" + this.element.attr("id") + "_container_block").remove();
 			this.element.removeClass(this.css.pivotGrid);
 			this._unbindDataSource();
+			/*  A data source still initializing then does not get this grid's handlers when it is done (_setDataSource).*/
+			this._ds = null;
 			this._superApply(arguments);
 		},
 		_triggerPivotGridHeadersRendered: function (evt, ui) {

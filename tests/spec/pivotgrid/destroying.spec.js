@@ -4,30 +4,59 @@
 // https://github.com/IgniteUI/ignite-ui/issues/2574
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fakeRemote, fixture, http, HttpResponse, loadIgnite, mount, recordEvents } from '#harness';
-import { collectionBindingBlockedByXplatformDefect, FLAT_DATA_SOURCE, updated } from '../olap/olap.js';
+import { collectionBindingBlockedByXplatformDefect, FLAT_DATA_SOURCE, updated, XMLA_DATA_SOURCE } from '../olap/olap.js';
+import { CATALOG, CUBE, soapFault, xmlaServer, xmlResponse } from '../olap/xmla/xmla.js';
 import { sales } from './data.js';
 import { captions, clickRemove, COLLAPSED, gridArea, pivotPage, pivotTable, rendered, salesDataSource, selectorArea } from './pivot.js';
 
-const $ = await loadIgnite({ modules: ['igPivotGrid', 'igPivotDataSelector', ...FLAT_DATA_SOURCE] });
+const $ = await loadIgnite({ modules: ['igPivotGrid', 'igPivotDataSelector', ...FLAT_DATA_SOURCE, ...XMLA_DATA_SOURCE] });
 
 afterEach(() => {
     vi.restoreAllMocks();
 });
 
+/** The collections of a data source the widgets bind to: the filters, the rows, the columns and the measures. */
+const COLLECTIONS = ['_filters', '_rowAxis', '_columnAxis', '_measures'];
+
+/** The handlers on a collection of a data source. */
+function collectionHandlers(dataSource, name) {
+    // A $.ig.Delegate: a function, which lists its handlers when it is made of several.
+    const changed = dataSource.dataSource()[name].collectionChanged;
+    if (!changed?.enumerate) {
+        return changed ? [changed] : [];
+    }
+    const list = [];
+    changed.enumerate(list);
+    return list;
+}
+
 /**
- * How many handlers are on the events of a data source and on its collections, the filters, the rows, the
- * columns and the measures. Once it is initialized, the data source has one of its own on each collection.
+ * How many handlers are on the events of a data source and on its collections. Once it is initialized, the
+ * data source has one of its own on each collection.
  */
 function handlers(dataSource) {
     const events = Object.values($._data(dataSource, 'events') ?? {}).flat().length;
-    const [filters, rows, columns, measures] = ['_filters', '_rowAxis', '_columnAxis', '_measures'].map((name) => {
-        // A $.ig.Delegate: a function, which lists its handlers when it is made of several.
-        const changed = dataSource.dataSource()[name].collectionChanged;
-        const list = [];
-        changed?.enumerate?.(list);
-        return list.length || (changed ? 1 : 0);
-    });
+    const [filters, rows, columns, measures] = COLLECTIONS.map((name) => collectionHandlers(dataSource, name).length);
     return { events, filters, rows, columns, measures };
+}
+
+/**
+ * A function that counts the handlers of the widget on `$element` on the collections of a data source: four
+ * once it is bound to them. It keeps counting them after the widget is destroyed.
+ */
+function widgetHandlers(dataSource, $element, widget) {
+    const instance = $element[widget]('instance');
+    const own = [instance._onFiltersChanged, instance._onRowAxisChanged, instance._onColumnAxisChanged, instance._onMeasuresChanged];
+    return () => COLLECTIONS.flatMap((name) => collectionHandlers(dataSource, name)).filter((handler) => own.includes(handler)).length;
+}
+
+/**
+ * An igOlapXmlaDataSource whose server answers every request with a fault, so that it fails to initialize.
+ * It has its collections from the start, and the widgets bind to them also when it fails.
+ */
+async function failingXmlaDataSource() {
+    await xmlaServer({ answer: () => xmlResponse(soapFault('The server is not available.')) });
+    return new $.ig.OlapXmlaDataSource({ serverUrl: '/xmla', catalog: CATALOG, cube: CUBE });
 }
 
 /** The handlers of an initialized data source no widget uses, and of one that one widget uses. */
@@ -109,6 +138,34 @@ describe.skipIf(collectionBindingBlockedByXplatformDefect())('destroying the piv
 
         expect(handlers(dataSource)).toEqual(UNUSED);
     });
+
+    it.each(WIDGETS)('leaves no handler of %s on a data source that failed to initialize', async (widget) => {
+        const dataSource = await failingXmlaDataSource();
+        const $element = pivotWidget(widget, dataSource);
+        const bound = widgetHandlers(dataSource, $element, widget);
+        await expect.poll(bound).toBe(4);
+        expect(dataSource.isInitialized()).toBe(false);
+
+        $element[widget]('destroy');
+
+        expect(bound()).toBe(0);
+    });
+
+    // An igOlapXmlaDataSource that is initializing gives each call of `initialize` the same task, so the
+    // destroyed grid hears that it is done, before the grid created after it does.
+    it('does not bind a grid destroyed before the data arrives when another one is created on its element', async () => {
+        await xmlaServer();
+        const dataSource = new $.ig.OlapXmlaDataSource({ serverUrl: '/xmla', catalog: CATALOG, cube: CUBE });
+        const $element = pivotWidget('igPivotGrid', dataSource);
+        const destroyed = widgetHandlers(dataSource, $element, 'igPivotGrid');
+        $element.igPivotGrid('destroy');
+
+        $element.igPivotGrid({ dataSource });
+        await expect.poll(widgetHandlers(dataSource, $element, 'igPivotGrid')).toBe(4);
+
+        expect(destroyed()).toBe(0);
+        expect(dataSource.isInitialized()).toBe(true);
+    });
 });
 
 describe.skipIf(collectionBindingBlockedByXplatformDefect())('giving the pivot widgets another data source', () => {
@@ -133,6 +190,17 @@ describe.skipIf(collectionBindingBlockedByXplatformDefect())('giving the pivot w
         await expect.poll(() => old.isInitialized()).toBe(true);
 
         expect(handlers(old)).toEqual(UNUSED);
+    });
+
+    it.each(WIDGETS)('leaves no handler of %s on an old one that failed to initialize', async (widget) => {
+        const old = await failingXmlaDataSource();
+        const $element = pivotWidget(widget, old);
+        const bound = widgetHandlers(old, $element, widget);
+        await expect.poll(bound).toBe(4);
+
+        $element[widget]('option', 'dataSource', salesDataSource());
+
+        expect(bound()).toBe(0);
     });
 
     it('does not render the grid when the old one is updated', async () => {
