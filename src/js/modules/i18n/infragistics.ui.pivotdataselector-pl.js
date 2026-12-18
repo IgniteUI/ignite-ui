@@ -27,7 +27,7 @@
                 measureGroupAll: "(Wszystko)",
                 rows: "Wiersze",
                 columns: "Kolumny",
-                measuren: "Miary",
+                measures: "Miary",
                 filters: "Filtry",
                 deferUpdate: "Odrocz aktualizację",
                 updateLayout: "Zaktualizuj układ",

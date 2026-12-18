@@ -27,7 +27,7 @@
                 measureGroupAll: "(Alle)",
                 rows: "Rijen",
                 columns: "Kolommen",
-                measuren: "Meetwaarden",
+                measures: "Meetwaarden",
                 filters: "Filters",
                 deferUpdate: "Update uitstellen",
                 updateLayout: "Lay-out bijwerken",

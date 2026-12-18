@@ -1,6 +1,4 @@
-﻿using System.Xml;
-using System.Xml.Linq;
-using System.Xml.Serialization;
+﻿using System.Xml.Linq;
 using Infragistics.Olap.Xmla.Core.Serializer;
 
 namespace Infragistics.Olap.Xmla
@@ -16,9 +14,12 @@ namespace Infragistics.Olap.Xmla
 #if !WPF && !MVC
     using System.Net.Browser;
 #else
-
-    using Newtonsoft.Json;
+    using System.Linq;
     using System.Net.Http;
+    using System.Net.Http.Headers;
+    using System.Threading;
+    using System.Threading.Tasks;
+    using Microsoft.Extensions.Caching.Memory;
 #endif
 #endif
 
@@ -31,6 +32,15 @@ namespace Infragistics.Olap.Xmla
         #region Members
 
         private static List<string> _registeredPrefixes;
+
+        // Shared, so that the requests reuse their connections. The handler keeps the connections of each Windows identity
+        // apart, so it is safe with impersonation.
+        private static readonly HttpClient DefaultCredentialsClient = CreateClient(CredentialCache.DefaultCredentials);
+
+        // The same for the users of ServerCredentials, a client each. A client nobody used for a while is dropped, not
+        // disposed: a long query may still use it, and its idle connections are closed by then.
+        private static readonly MemoryCache UserClients = new MemoryCache(new MemoryCacheOptions());
+        private static readonly TimeSpan UserClientIdleTime = TimeSpan.FromMinutes(5);
 
         #endregion // Members
 
@@ -68,6 +78,60 @@ namespace Infragistics.Olap.Xmla
 
         #endregion // RegisterPrefix
 
+        #region GetClient
+
+        /// <summary>
+        /// Gets the client for requests with the given credentials, or with those of the process when they are null.
+        /// Requests of the same user share one. The caller disposes it when it is not shared.
+        /// </summary>
+        internal static HttpClient GetClient(ICredentials credentials, out bool shared)
+        {
+            shared = true;
+            if (credentials == null || credentials == CredentialCache.DefaultCredentials)
+            {
+                return DefaultCredentialsClient;
+            }
+
+            if (credentials is NetworkCredential user)
+            {
+                // By value, as an action usually creates the credentials for each request. With the password, as the server
+                // can keep a connection signed in: a wrong password must not get one that the right password opened.
+                var key = (user.Domain, user.UserName, user.Password);
+                // The cache alone would let simultaneous first requests create a client each.
+                lock (UserClients)
+                {
+                    return UserClients.GetOrCreate(key, entry =>
+                    {
+                        entry.SlidingExpiration = UserClientIdleTime;
+                        // A copy, as the application can change its object.
+                        return CreateClient(new NetworkCredential(key.UserName, key.Password, key.Domain));
+                    });
+                }
+            }
+
+            // Other kinds, such as a CredentialCache, do not tell which users they hold.
+            shared = false;
+            return CreateClient(credentials);
+        }
+
+        private static HttpClient CreateClient(ICredentials credentials)
+        {
+            SocketsHttpHandler handler = new SocketsHttpHandler
+            {
+                Credentials = credentials,
+                // A shared client must not send one user's cookies with another's request. The MVC wrappers use none either.
+                UseCookies = false,
+                // The limit ASP.NET sets for the MVC wrappers; more requests wait. msmdpump.dll answers 503 to many at once.
+                MaxConnectionsPerServer = 12 * Environment.ProcessorCount,
+                // Follows changes in DNS.
+                PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+            };
+            // No timeout, as in the MVC wrappers: how long a query may run is up to the XMLA server.
+            return new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
+        }
+
+        #endregion // GetClient
+
         #endregion // Methods
     }
     #endregion // XmlaSoapWebClient
@@ -81,7 +145,7 @@ namespace Infragistics.Olap.Xmla
     {
         #region Members
 
-        private HttpClient _httpClient;
+        private readonly Encoding _encoding;
         private bool _requestCompleted;
 
         #endregion // Members
@@ -95,14 +159,8 @@ namespace Infragistics.Olap.Xmla
         /// <param name="encoding">The encoding.</param>
         public XmlaSoapWebClient(Uri serverUri, Encoding encoding)
         {
-            this._httpClient = new HttpClient();
-#if DEBUG && WPF
-            this._webClient.Proxy = WebRequest.DefaultWebProxy;
-#endif
-          //  this._httpClient.Encoding = encoding;
-            //this._httpClient.UploadStringCompleted += this.RequestAsyncCompleted;
+            this._encoding = encoding;
             this.ServerUri = serverUri;
-
         }
 
         #endregion
@@ -182,51 +240,11 @@ namespace Infragistics.Olap.Xmla
         /// <param name="userData">The user provided object.</param>
         public void RequestAsync(IXmlaSoapMethod xmlaSoapMethod, object userData)
         {
-#if !WPF && !TINYCLR && !MVC
-            if (DesignerProperties.IsInDesignTool)
-            {
-                return;
-            }
-#endif
             XmlaSoapMessageBuilder messageBuilder = new XmlaSoapMessageBuilder();
             messageBuilder.XmlaMethod = xmlaSoapMethod;
 
-            string xmlaRequest = messageBuilder.Build();
-
-
-#if !WPF && !TINYCLR && !MVC
-            if (RegisterPrefix(this.ServerUri.AbsoluteUri))
-            {
-#endif
-
-                if (this.Credentials != null)
-                {
-#if !WPF && !TINYCLR && !MVC
-                    this._webClient.UseDefaultCredentials = false;
-                    this._webClient.Credentials = this.Credentials;
-                    
-#else
-                    //CredentialCache cache = new CredentialCache();
-                    //cache.Add(this.ServerUri, "Digest", this.Credentials);
-                    //cache.Add(this.ServerUri, "Basic", this.Credentials);
-                    //cache.Add(this.ServerUri, "NTLM", this.Credentials);
-                    //this._webClient.Credentials = cache;  
-
-                  //  this._httpClient.Credentials = this.Credentials;
-#endif
-                }
-                else
-                {
-                    //this._httpClient.Credentials = null;
-#if !TINYCLR
-                   // this._httpClient.UseDefaultCredentials = true;
-#endif
-                }
-                HttpRequestMessage message = new HttpRequestMessage(HttpMethod.Post, this.ServerUri);
-                this._httpClient.SendAsync(message);
-#if !WPF && !TINYCLR && !MVC
-            }
-#endif
+            // Not awaited: RequestCompleted reports the result and any error.
+            _ = this.SendAsync(messageBuilder.Build(), userData);
         }
 
         #endregion // RequestAsync
@@ -255,109 +273,91 @@ namespace Infragistics.Olap.Xmla
 
         #region Private Methods
 
-        #region RequestAsyncCompleted
+        #region SendAsync
 
-        //private void RequestAsyncCompleted(object sender, UploadStringCompletedEventArgs e)
-        //{
-        //    this._requestCompleted = true;
-        //    this.OnRequestCompletedImpl(e);
-        //}
+        private async Task SendAsync(string xmlaRequest, object userData)
+        {
+            T result = null;
+            Exception error = null;
+            HttpClient client = GetClient(this.Credentials, out bool shared);
+            try
+            {
+                using (HttpRequestMessage message = new HttpRequestMessage(HttpMethod.Post, this.ServerUri))
+                {
+                    message.Headers.Add("UserAgent", "XmlaClient");
+                    message.Headers.Add("SOAPAction", "urn:schemas-microsoft-com:xml-analysis:Execute");
+                    message.Content = new ByteArrayContent(this._encoding.GetBytes(xmlaRequest));
+                    message.Content.Headers.ContentType = new MediaTypeHeaderValue("text/xml");
 
-        #endregion // RequestAsyncCompleted
+                    using (HttpResponseMessage response = await client.SendAsync(message).ConfigureAwait(false))
+                    {
+                        response.EnsureSuccessStatusCode();
+                        using (Stream stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
+                        {
+                            result = ReadResponse(XDocument.Load(stream));
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                error = e;
+            }
+            finally
+            {
+                if (!shared)
+                {
+                    client.Dispose();
+                }
+            }
 
-        #region OnRequestCompletedImpl
+            this._requestCompleted = true;
+            this.OnRequestCompleted(new RequestCompletedEventArgs<T>(result, error, false, userData));
+        }
 
-//        private void OnRequestCompletedImpl(UploadStringCompletedEventArgs e)
-//        {
-//            T result = null;
-//            Exception faultException = null;
-//            Exception error = null;
-//            if (!e.Cancelled && e.Error == null)
-//            {
-//                try
-//                {
-//                    XDocument resultDocument = XDocument.Parse(e.Result);
-//                    var envelope =
-//                        resultDocument.Element(XName.Get("Envelope", "http://schemas.xmlsoap.org/soap/envelope/"));
-//                    var body = envelope.Element(XName.Get("Body", "http://schemas.xmlsoap.org/soap/envelope/"));
-//                    var faultElement = body.Element(XName.Get("Fault", "http://schemas.xmlsoap.org/soap/envelope/"));
-//                    if (faultElement != null)
-//                    {
-//                        XmlaSoapFaultXmlTypeSerializer faultSerializer = new XmlaSoapFaultXmlTypeSerializer();
-//                        XmlaSoapFault fault = (XmlaSoapFault)faultSerializer.Deserialize(faultElement);
+        #endregion // SendAsync
 
-//                        faultException = new Exception(fault.FaultString);
-//                            //new FaultException<XmlaSoapFault>(
-//                            //    fault,
-//                            //    new FaultReason(fault.FaultString),
-//                            //    new FaultCode(fault.FaultCode),
-//                            //    null);
-//                    }
-//                    else
-//                    {
-//                        if (typeof(T) == typeof(DiscoverResponseResult))
-//                        {
-//                            XElement discoverResponse =
-//                                body.Element(XName.Get("DiscoverResponse", XmlaNamespace.Analysis));
-//                            XElement returnElement =
-//                                discoverResponse.Element(XName.Get("return", XmlaNamespace.Analysis));
-//                            XElement root = returnElement.Element(XName.Get("root", XmlaNamespace.Rowset));
-//                            DiscoverResponseResult discoverResponseResult = new DiscoverResponseResult();
-//                            discoverResponseResult.Return = root;
-//                            result = (T)(IXmlaMethodResult)discoverResponseResult;
-//                        }
-//                        //TODO: implement the Execute method
+        #region ReadResponse
 
-//                        if (typeof(T) == typeof(ExecuteResponseResult))
-//                        {
-//                            XElement response = body.Element(XName.Get("ExecuteResponse", XmlaNamespace.Analysis));
-//                            XElement returnElement = response.Element(XName.Get("return", XmlaNamespace.Analysis));
-//                            XElement root = returnElement.Element(XName.Get("root", XmlaNamespace.MdDataset));
-//                            ExecuteResponseResult executeResponseResult = new ExecuteResponseResult();
-//                            executeResponseResult.Return = root;
+        private static T ReadResponse(XDocument response)
+        {
+            const string SoapNamespace = "http://schemas.xmlsoap.org/soap/envelope/";
+            XElement envelope = response.Element(XName.Get("Envelope", SoapNamespace));
+            XElement body = envelope?.Element(XName.Get("Body", SoapNamespace));
+            if (body == null)
+            {
+                throw new InvalidDataException("The XMLA server's response is not a SOAP message.");
+            }
 
-//                            //XmlSerializer xmlSerializer = new XmlSerializer(typeof(T));
-//                            //result = (T)xmlSerializer.Deserialize(new StringReader(response.ToString()));
-//                            result = (T)(IXmlaMethodResult)executeResponseResult;
-//                        }
-//#if !TINYCLR
-//                        Session session = null;
-//                        XElement sessionElement = resultDocument.Element(XName.Get("Session", XmlaNamespace.Analysis));
-//                        if (sessionElement != null)
-//                        {
-                            
-                          
-//                            session =
-//                                (Session)JsonConvert.DeserializeObject(sessionElement.ToString());
-//                        }
-//                        if (session != null)
-//                        {
-//                            result.SessionId = session.SessionId;
-//                        }
-//#endif
-//                    }
-//                }
-//                catch (Exception e_)
-//                {
-//#if TINYCLR
-//                    //WORKAROUND: translator can't translate captured exceptions properly
-//                    error = (Exception)Script.Literal(@"e_");
-//#else
-//                    error = e_;
-//#endif
-//                }
-//            }
-            
-//            if (error == null)
-//            {
-//                error = e.Error != null ? e.Error : faultException;
-//            }
+            XElement faultElement = body.Element(XName.Get("Fault", SoapNamespace));
+            if (faultElement != null)
+            {
+                throw new Exception(new XmlaSoapFaultXmlTypeSerializer().Deserialize(faultElement).FaultString);
+            }
 
-//            RequestCompletedEventArgs<T> args = new RequestCompletedEventArgs<T>(result, error, e.Cancelled, e.UserState);
-//            this.OnRequestCompleted(args);
-//        }
+            // <DiscoverResponse> or <ExecuteResponse>, <return>, <root>. The namespace of <root> tells what the result is.
+            XElement root = body.Elements().FirstOrDefault()
+                ?.Element(XName.Get("return", XmlaNamespace.Analysis))
+                ?.Elements().FirstOrDefault(e => e.Name.LocalName == "root");
+            if (root == null)
+            {
+                throw new InvalidDataException("The XMLA server's response has no result.");
+            }
 
-        #endregion // OnRequestCompletedImpl
+            IXmlaMethodResult result;
+            if (typeof(T) == typeof(DiscoverResponseResult))
+            {
+                result = new DiscoverResponseResult { Return = root };
+            }
+            else
+            {
+                result = new ExecuteResponseResult { Return = root };
+            }
+
+            return (T)result;
+        }
+
+        #endregion // ReadResponse
 
         #endregion // Private Methods
 
@@ -365,13 +365,4 @@ namespace Infragistics.Olap.Xmla
     }
 
     #endregion // XmlaSoapWebClient<T>
-
-    internal class Session
-    {
-        public string SessionId
-        {
-            get;
-            set;
-        }
-    }
 }

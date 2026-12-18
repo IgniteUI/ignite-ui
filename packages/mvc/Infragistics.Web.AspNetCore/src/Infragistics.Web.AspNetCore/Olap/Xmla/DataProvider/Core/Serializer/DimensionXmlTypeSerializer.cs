@@ -17,13 +17,15 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache[DimensionConstants.DimensionName] = XName.Get(DimensionConstants.DimensionName, XmlaNamespace.Rowset);
-            XNamesCache[DimensionConstants.DimensionUniqueName] = XName.Get(DimensionConstants.DimensionUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[DimensionConstants.DimensionCaption] = XName.Get(DimensionConstants.DimensionCaption, XmlaNamespace.Rowset);
-            XNamesCache[DimensionConstants.Description] = XName.Get(DimensionConstants.Description, XmlaNamespace.Rowset);
-            XNamesCache[DimensionConstants.DimensionType] = XName.Get(DimensionConstants.DimensionType, XmlaNamespace.Rowset);
-            XNamesCache[DimensionConstants.DefaultHierarchy] = XName.Get(DimensionConstants.DefaultHierarchy, XmlaNamespace.Rowset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names[DimensionConstants.DimensionName] = XName.Get(DimensionConstants.DimensionName, XmlaNamespace.Rowset);
+            names[DimensionConstants.DimensionUniqueName] = XName.Get(DimensionConstants.DimensionUniqueName, XmlaNamespace.Rowset);
+            names[DimensionConstants.DimensionCaption] = XName.Get(DimensionConstants.DimensionCaption, XmlaNamespace.Rowset);
+            names[DimensionConstants.Description] = XName.Get(DimensionConstants.Description, XmlaNamespace.Rowset);
+            names[DimensionConstants.DimensionType] = XName.Get(DimensionConstants.DimensionType, XmlaNamespace.Rowset);
+            names[DimensionConstants.DefaultHierarchy] = XName.Get(DimensionConstants.DefaultHierarchy, XmlaNamespace.Rowset);
+            XNamesCache = names;
         }
 
         public Dimension Deserialize(XNode node)
