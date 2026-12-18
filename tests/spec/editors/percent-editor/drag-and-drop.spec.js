@@ -5,9 +5,7 @@
 // minValue puts the limit, multiplied by the display factor, into the field.
 //
 // A drop goes through the same code as a paste (igPercentEditor's `_insert`), with the dragged text in
-// the drag's own data. These tests drop rather than paste because the clipboard is shared with the
-// spec files that run at the same time: a copy here spoils a paste there (Ctrl+V in the numeric
-// editors is tested in ../numeric-editor/paste.spec.js).
+// the drag's own data. Ctrl+V in the numeric editors is tested in ../numeric-editor/paste.spec.js.
 import { describe, expect, it } from 'vitest';
 import { createEditor, outside } from '../editors.js';
 import { loadEditorsWithGerman } from '../numeric-editor/numeric-editor.js';

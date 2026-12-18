@@ -1,20 +1,17 @@
 name: Bug
-description: Something in the controls, the wrappers, the apps or the build does not work as it should.
+description: Something in the controls, the wrappers, the packages or the apps does not work as it should.
 type: Bug
+labels: [bug]
 body:
-  - type: markdown
-    attributes:
-      value: >
-        Controls that live in the public [IgniteUI/ignite-ui](https://github.com/IgniteUI/ignite-ui)
-        repository are fixed there: report bugs in them in that repository.
   - type: dropdown
     id: area
     attributes:
       label: Area
       options:
-        - packages/igniteui (licensed controls, product build)
-        - packages/mvc (MVC and ASP.NET Core wrappers)
-        - apps (samples browser, script combiner, theme exporter)
+        - Controls (src)
+        - ASP.NET MVC and ASP.NET Core wrappers (packages/mvc)
+        - Build, npm and NuGet packages
+        - Apps (samples browser, script combiner, theme exporter) and dev samples
         - Documentation
         - Repository, CI or release
     validations:
@@ -23,14 +20,14 @@ body:
     id: what
     attributes:
       label: What is wrong
-      description: What happens, and why it is wrong.
+      description: What happens, in which control, and why it is wrong. Screenshots help.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: Reproduce
-      description: The smallest steps or code that show it, with the expected and the actual result.
+      description: The smallest steps or code that show it, with the expected and the actual result. You can attach a sample.
       value: |
         ```js
         ```
@@ -43,7 +40,10 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: Product version or commit, jQuery and jQuery UI, browser, .NET version, as far as they matter.
+      description: Ignite UI version or commit, jQuery and jQuery UI, browser, .NET version, as far as they matter.
+      placeholder: Ignite UI 25.1.3, jQuery 3.8.0, jQuery UI 1.14.1, Chrome 143
+    validations:
+      required: true
   - type: textarea
     id: cause
     attributes:

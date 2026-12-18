@@ -1,15 +1,11 @@
-// What the igMaskEditor specs need beyond the editors' page object (../editors.js): the clipboard,
-// dragging text onto the field, and the masks' vocabulary.
+// What the igMaskEditor specs need beyond the editors' page object (../editors.js): dragging text
+// onto the field, and the masks' vocabulary.
 //
 // A mask (`inputMask`) is a string of filter flags and literals. While the editor has focus the field
 // shows the edit text: the mask with a prompt (`unfilledCharsPrompt`, "_") in every position the user
 // can fill, and the literals as they are. Typing fills the position at the caret and moves the caret
 // past the next literals. Without focus the field shows the display text, where an empty required
 // position shows `padChar` and an empty optional one is left out. The value depends on `dataMode`.
-//
-// `copyText` and `paste` are the same as in the igTextEditor specs (pull request #2351), which are not
-// on this branch yet; they can move into ../editors.js once both are in.
-import { expect } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { delay, dragAndDrop, fixture } from '#harness';
 
@@ -30,45 +26,6 @@ export const MESSAGES = {
     runtimeOption: (option) => `Runtime changes are not allowed for the following option: ${option}`,
     noSuchMethod: 'The mask editor does not support this method.',
 };
-
-/**
- * Puts `text` on the clipboard the way a user does: selects it in a text box of its own and presses
- * Ctrl+C (Cmd+C on macOS). That moves the focus, so copy before you focus the editor to paste into:
- * an editor that loses focus with required positions empty reverts its text.
- */
-export async function copyText(text) {
-    const box = document.createElement('textarea');
-    box.value = text;
-    Object.assign(box.style, { position: 'fixed', left: '0', top: '0' });
-    document.body.appendChild(box);
-    try {
-        box.focus();
-        box.select();
-        await userEvent.copy();
-    } finally {
-        box.remove();
-    }
-}
-
-/**
- * Pastes what is on the clipboard into what has focus with Ctrl+V (Cmd+V on macOS), and resolves
- * once the editor has handled it: an editor reads the field 10 ms after the paste event, on a timer.
- */
-export async function paste() {
-    let pasted = false;
-    const listener = () => {
-        pasted = true;
-    };
-    document.addEventListener('paste', listener, true);
-    try {
-        await userEvent.paste();
-    } finally {
-        document.removeEventListener('paste', listener, true);
-    }
-    expect(pasted, 'Ctrl+V fired no paste event').toBe(true);
-    // The editor's own timer for the paste started before this one, so it has run when this ends.
-    await delay(10);
-}
 
 /**
  * A piece of the page the user can drag `text` from: a draggable element in the fixture that puts

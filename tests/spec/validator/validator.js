@@ -6,7 +6,7 @@
 // The validator checks a field on blur (`onblur`, on by default), on each key, change, cut, paste,
 // drop and dragend (`onchange`), and on the submit of its form (`onsubmit`); and on demand with
 // `validate` (shows the message) and `isValid` (does not).
-import { onTestFinished } from 'vitest';
+import { expect, onTestFinished } from 'vitest';
 import { click, fixture, loadIgnite, press, track, uniqueId } from '#harness';
 import { clickOutside } from '../editors/editors.js';
 
@@ -71,14 +71,31 @@ export function recordSubmits($form) {
     return stopped;
 }
 
+/**
+ * Waits until no message is fading in or out. The messages take room in the form: when one has faded out,
+ * what is after it moves up, and a click that presses on a button before that and releases after it is no
+ * click to the browser. The helpers below wait for it before they click.
+ */
+export function messagesSettled() {
+    return expect.poll(() => window.jQuery(':animated').length, { message: 'a message is still fading', timeout: 5000 }).toBe(0);
+}
+
+/** Submits `$form` with its submit button. */
+export async function submitForm($form) {
+    await messagesSettled();
+    await click($form.find('input[type=submit]'));
+}
+
 /** Clicks into `$field` (focusing it) and then outside, which blurs it. */
 export async function focusAndBlur($field) {
+    await messagesSettled();
     await click($field);
     await clickOutside();
 }
 
 /** Replaces the text of `$input` with `text` by typing (Ctrl+A first), then leaves it. */
 export async function enter($input, text) {
+    await messagesSettled();
     await click($input);
     await press('{Control>}a{/Control}');
     await press(text === '' ? '{Backspace}' : text);

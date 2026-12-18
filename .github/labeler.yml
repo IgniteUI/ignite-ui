@@ -1,0 +1,587 @@
+# Which labels a pull request gets for the files it changes: the configuration of actions/labeler, which
+# label-pull-requests.yml runs. One file that matches one of the paths of a label is enough to get it.
+#
+# A new control, grid feature or app gets a label of its own, and its paths here. Create the label first.
+
+# A change that would get more labels than this is about none of them in particular, such as one of the test harness
+# that touches the specs of many controls. It gets no label.
+changed-files-labels-limit: 5
+
+# Controls
+
+color-picker:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.colorpicker.js
+          - tests/spec/colorpicker/**
+
+color-picker-split-button:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.colorpickersplitbutton.js
+          - tests/spec/colorpickersplitbutton/**
+
+combo:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.combo.js
+          - tests/spec/combo/**
+          - src/js/extensions/infragistics.ui.combo.knockout-extensions.js
+          - tests/spec/knockout/combo/**
+
+dialog:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.dialog.js
+          - tests/spec/dialog/**
+
+html-editor:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.htmleditor.js
+          - tests/spec/htmleditor/**
+
+layout-manager:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.layoutmanager.js
+          - tests/spec/layoutmanager/**
+
+notifier:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.notifier.js
+          - tests/spec/notifier/**
+
+popover:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.popover.js
+          - tests/spec/popover/**
+
+rating:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.rating.js
+          - tests/spec/rating/**
+
+scheduler:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.scheduler.js
+          - tests/spec/scheduler/**
+
+scroll:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.scroll.js
+          - tests/spec/scroll/**
+
+shared:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.shared.js
+          - src/js/modules/infragistics.ui.widget.js
+
+split-button:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.splitbutton.js
+          - tests/spec/splitbutton/**
+
+splitter:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.splitter.js
+          - tests/spec/splitter/**
+
+tile-manager:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.tilemanager.js
+          - tests/spec/tilemanager/**
+
+toolbar:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.toolbar.js
+          - tests/spec/toolbar/**
+
+toolbar-button:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.toolbarbutton.js
+          - tests/spec/toolbarbutton/**
+
+tree:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.tree.js
+          - tests/spec/tree/**
+          - src/js/extensions/infragistics.ui.tree.knockout-extensions.js
+          - tests/spec/knockout/tree/**
+
+upload:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.upload.js
+          - tests/spec/upload/**
+          - packages/mvc/ignite-ui-mvc-lob/FileUpload*/**
+
+validator:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.validator.js
+          - tests/spec/validator/**
+
+video-player:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.videoplayer.js
+          - tests/spec/videoplayer/**
+
+zoombar:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.zoombar.js
+          - tests/spec/zoombar/**
+
+# Editors
+
+editors:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.editors.js
+          - tests/spec/editors/*
+          - tests/spec/editors/aria-rendering/**
+          - tests/spec/editors/base-editor/**
+          - src/js/extensions/infragistics.ui.editors.knockout-extensions.js
+          - tests/spec/knockout/editors/**
+
+checkbox-editor:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/checkbox-editor/**
+          - tests/spec/knockout/checkbox-editor/**
+
+currency-editor:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/currency-editor/**
+          - tests/spec/knockout/currency-editor/**
+
+date-editor:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/date-editor/**
+          - tests/spec/knockout/date-editor/**
+
+date-picker:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/date-picker/**
+          - tests/spec/knockout/date-picker/**
+
+mask-editor:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/mask-editor/**
+          - tests/spec/knockout/mask-editor/**
+
+numeric-editor:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/numeric-editor/**
+          - tests/spec/knockout/numeric-editor/**
+
+percent-editor:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/percent-editor/**
+          - tests/spec/knockout/percent-editor/**
+
+text-editor:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/text-editor/**
+          - tests/spec/knockout/text-editor/**
+
+time-picker:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/editors/time-picker/**
+          - tests/spec/knockout/time-picker/**
+
+# Grids
+
+grid:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.framework.js
+          - src/js/modules/infragistics.ui.grid.shared.js
+          - tests/spec/grid/framework/**
+          - tests/spec/grid/databinding/**
+          - tests/spec/grid/checkboxes/**
+          - tests/spec/grid/templating/**
+          - tests/spec/grid/scroll/**
+          - src/js/extensions/infragistics.ui.grid.knockout-extensions.js
+          - tests/spec/knockout/grid/**
+
+'grid: append-rows-on-demand':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.appendrowsondemand.js
+          - tests/spec/grid/appendrowsondemand/**
+
+'grid: cell-merging':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.cellmerging.js
+          - tests/spec/grid/cellmerging/**
+
+'grid: column-fixing':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.columnfixing.js
+          - src/js/modules/infragistics.ui.treegrid.columnfixing.js
+          - tests/spec/grid/columnfixing/**
+
+'grid: column-moving':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.columnmoving.js
+          - src/js/modules/infragistics.ui.treegrid.columnmoving.js
+          - tests/spec/grid/columnmoving/**
+
+'grid: feature-chooser':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.featurechooser.js
+
+'grid: filtering':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.filtering.js
+          - src/js/modules/infragistics.ui.treegrid.filtering.js
+          - tests/spec/grid/filtering/**
+
+'grid: group-by':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.groupby.js
+          - tests/spec/grid/groupby/**
+
+'grid: hiding':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.hiding.js
+          - src/js/modules/infragistics.ui.treegrid.hiding.js
+          - tests/spec/grid/hiding/**
+
+'grid: hierarchical-grid':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.hierarchical.js
+          - tests/spec/grid/hierarchical/**
+
+'grid: multi-column-headers':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.multicolumnheaders.js
+          - src/js/modules/infragistics.ui.treegrid.multicolumnheaders.js
+          - tests/spec/grid/multicolumnheaders/**
+
+'grid: paging':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.paging.js
+          - src/js/modules/infragistics.ui.treegrid.paging.js
+          - tests/spec/grid/paging/**
+
+'grid: resizing':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.resizing.js
+          - src/js/modules/infragistics.ui.treegrid.resizing.js
+          - tests/spec/grid/resizing/**
+
+'grid: responsive':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.responsive.js
+          - tests/spec/grid/responsive/**
+
+'grid: row-selectors':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.rowselectors.js
+          - src/js/modules/infragistics.ui.treegrid.rowselectors.js
+          - tests/spec/grid/rowselectors/**
+
+'grid: selection':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.selection.js
+          - src/js/modules/infragistics.ui.treegrid.selection.js
+          - tests/spec/grid/selection/**
+
+'grid: sorting':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.sorting.js
+          - src/js/modules/infragistics.ui.treegrid.sorting.js
+          - tests/spec/grid/sorting/**
+
+'grid: summaries':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.summaries.js
+          - tests/spec/grid/summaries/**
+
+'grid: tooltips':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.tooltips.js
+          - src/js/modules/infragistics.ui.treegrid.tooltips.js
+          - tests/spec/grid/tooltips/**
+
+'grid: tree-grid':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.treegrid.js
+          - tests/spec/treegrid/**
+
+'grid: unbound-columns':
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/grid/unboundcolumns/**
+
+'grid: updating':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.grid.updating.js
+          - src/js/modules/infragistics.ui.treegrid.updating.js
+          - tests/spec/grid/updating/**
+
+virtualization:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/grid/virtualization/**
+
+excel-exporter:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.gridexcelexporter.js
+          - tests/spec/gridexcelexporter/**
+
+# Pivot and OLAP
+
+pivot-grid:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.pivotgrid.js
+          - src/js/modules/infragistics.ui.pivot.shared.js
+
+pivot-data-selector:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.pivotdataselector.js
+
+pivot-view:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.ui.pivotview.js
+
+olap:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/olap/**
+          - packages/mvc/ignite-ui-mvc-lob/Olap/**
+
+# Charts, maps and gauges (data visualization package)
+
+charts:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/spec/chart/**
+
+# Framework and libraries
+
+datasource:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.datasource.js
+          - tests/spec/datasource/**
+
+knockout:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/extensions/**
+          - tests/spec/knockout/**
+
+loader:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/infragistics.loader.js
+          - tests/spec/loader/**
+
+templating:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.templating*.js
+          - tests/spec/templating/**
+
+util:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/infragistics.util*.js
+          - tests/spec/util/**
+
+localization:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/i18n/**
+          - tests/spec/locale/**
+          - tests/spec/regional/**
+
+# Server-side wrappers
+
+aspnet-core:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/mvc/Infragistics.Web.AspNetCore/**
+          - packages/mvc/ignite-ui-mvc-dv/Infragistics.Web.Mvc.Dnx/**
+          - packages/mvc/ignite-ui-mvc-lob/FileUpload.Dnx/**
+
+aspnet-mvc:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/mvc/Infragistics.Web.Mvc*/**
+          - packages/mvc/ignite-ui-mvc-dv/Infragistics.Web.Mvc/**
+          - packages/mvc/ignite-ui-mvc-lob/FileUpload/**
+
+# Themes and styles
+
+'theme: bootstrap':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/css/themes/bootstrap*/**
+
+'theme: infragistics':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/css/themes/infragistics/**
+
+'theme: infragistics-2012':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/css/themes/infragistics2012/**
+
+'theme: ios':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/css/themes/ios/**
+
+'theme: metro':
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/css/themes/metro/**
+
+styling:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/css/structure/**
+
+# Apps and samples
+
+'app: samples-browser':
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/samples-browser/**
+
+'app: script-combiner':
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/script-combiner/**
+
+'app: theme-exporter':
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/theme-exporter/**
+
+'app: shared':
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/shared/**
+
+dev-samples:
+  - changed-files:
+      - any-glob-to-any-file:
+          - samples/**
+
+# Build, release and repository
+
+build:
+  - changed-files:
+      - any-glob-to-any-file:
+          - build/**
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/workflows/**
+
+release:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/release-process.md
+          - .github/signing/**
+          - .github/scripts/**
+
+npm:
+  - changed-files:
+      - any-glob-to-any-file:
+          - build/package/**
+          - build/packages/**
+
+nuget:
+  - changed-files:
+      - any-glob-to-any-file:
+          - build/nuget.mjs
+          - IgniteUI*.nuspec
+          - IgniteUI.targets
+          - packages/mvc/build/**
+
+cdn:
+  - changed-files:
+      - any-glob-to-any-file:
+          - build/cdn.mjs
+
+licensing:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/js/modules/licensing.js
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/**
+          - README.md
+          - .github/CONTRIBUTING.md
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/harness/**
+          - vitest.config.mjs
+
+code-style:
+  - changed-files:
+      - any-glob-to-any-file:
+          - eslint.config.mjs
+          - .editorconfig
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/dependabot.yml

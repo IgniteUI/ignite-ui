@@ -1744,7 +1744,13 @@
 						grid.option(key, value);
 						/* M.H. 28 Nov 2016 Fix for bug 212672: Headers and rows don't extend full length of grid after collapsing seperator. */
 						lastCol = grid.element.find(">colgroup>col:last")[ 0 ];
-						grid._setGridContentWidth((lastCol && lastCol.style.width === "auto") ? value : w);
+						if (lastCol && lastCol.style.width === "auto") {
+							w = value;
+						} else if (this._columnsWidth) {
+							/*  The columns need more room than the grid has.*/
+							w = this._columnsWidth;
+						}
+						grid._setGridContentWidth(w);
 						grid._hscrollbarcontent().css("overflow-y", "hidden");
 					}
 					break;
@@ -1820,16 +1826,22 @@
 					columnAxis: this._onColumnAxisChanged,
 					measures: this._onMeasuresChanged
 				});
+				this._collectionsBound = true;
 
 				this._onGridUpdated();
 			} else {
 				this._updateGrid(true).always(function () {
+					/*  By now the grid can be destroyed (destroy clears _ds) or have another data source.*/
+					if ($this._ds !== dataSource) {
+						return;
+					}
 					dataSource.bindCollectionChanged({
 						filters: $this._onFiltersChanged,
 						rowAxis: $this._onRowAxisChanged,
 						columnAxis: $this._onColumnAxisChanged,
 						measures: $this._onMeasuresChanged
 					});
+					$this._collectionsBound = true;
 				});
 			}
 		},
@@ -1849,20 +1861,30 @@
 		_clearDataSource: function () {
 			var grid = this.grid();
 
-			if (this._ds) {
-				$(this._ds).off("updated.pivotgrid");
-
-				this._ds.unbindCollectionChanged({
-					filters: this._onFiltersChanged,
-					rowAxis: this._onRowAxisChanged,
-					columnAxis: this._onColumnAxisChanged,
-					measures: this._onMeasuresChanged
-				});
-			}
+			this._unbindDataSource();
 
 			if (grid) {
 				grid.destroy();
 				this.element.empty();
+			}
+		},
+		_unbindDataSource: function () {
+			/* Removes the grid's handlers from the data source, which can outlive the grid. */
+			if (this._ds) {
+				$(this._ds)
+					.off("initialized.pivotgrid" + this.timestamp)
+					.off("updated.pivotgrid" + this.timestamp);
+
+				/*  Not isInitialized(): the grid binds also to a data source that fails to initialize.*/
+				if (this._collectionsBound) {
+					this._ds.unbindCollectionChanged({
+						filters: this._onFiltersChanged,
+						rowAxis: this._onRowAxisChanged,
+						columnAxis: this._onColumnAxisChanged,
+						measures: this._onMeasuresChanged
+					});
+					this._collectionsBound = false;
+				}
 			}
 		},
 		_createTableView: function (dataSource) {
@@ -2515,6 +2537,8 @@
 		},
 		_renderEmptyGrid: function () {
 			var options;
+			/*  The empty grid has no pivot headers: the width of the last data's columns does not apply to it.*/
+			this._columnsWidth = null;
 			options = $.extend(true, {}, this.options.gridOptions);
 			options.width = this.options.width;
 			options.height = this.options.height;
@@ -3000,8 +3024,8 @@
 							".ui-igpivot-droparea[data-role=filters]")
 						.each(function (ind, el) {
 						/*  Wrap the drop area with a DIV and make it an igScroll.*/
-						areaWrapper = $("<div id='" + $(el).attr("data-role") +
-										"_wrapper' style='overflow: hidden;'></div>")
+						areaWrapper = $("<div style='overflow: hidden;'></div>")
+										.attr("id", $(el).attr("data-role") + "_wrapper")
 										.css("width", $(el).width() + "px")
 										.css("height", $(el).height() + "px");
 						$(el).wrap(areaWrapper).parent("div").igScroll();
@@ -3032,9 +3056,9 @@
 					parent.remove();
 				});
 				/*  Distribute the width between the extra columns.*/
-				table.find("col:lt(" + extraColsCount + ")")
-					.width(Math.ceil(maxWidth / extraColsCount));
-				extraColsWidth = maxWidth;
+				maxWidth = Math.ceil(maxWidth / extraColsCount);
+				table.find("col:lt(" + extraColsCount + ")").width(maxWidth);
+				extraColsWidth = maxWidth * extraColsCount;
 			}
 
 			/*  Measure the grid's headers if the grid is rendered using several tables.*/
@@ -3068,8 +3092,11 @@
 				/*  Remove the measuring element from the DOM.*/
 				measureTh.remove();
 			}
+			/*  Not a number with gridOptions.defaultColumnWidth: the headers are not measured then.*/
+			this._columnsWidth = extraColsWidth + colsWidth;
+			/*  jQuery 3 returns fractions: a table as wide as its columns can be 0.06 pixels wider than their sum.*/
 			if (table.find("col").length - extraColsCount === 1 ||
-				(extraColsWidth + colsWidth) < table.width()) {
+				this._columnsWidth < Math.floor(table.width())) {
 				/*  Set the width of the last column to auto so it can stretch to fill the remaining space.*/
 				table.find("col:last").width("auto");
 			}
@@ -4046,13 +4073,15 @@
 			```
 			*/
 			var grid = this.grid();
+			clearInterval(this._visId);
 			if (grid) {
 				grid.destroy();
 			}
 			$("#" + this.element.attr("id") + "_container_block").remove();
 			this.element.removeClass(this.css.pivotGrid);
-			$(this._ds).off("initialized.pivotgrid" + this.timestamp);
-			$(this._ds).off("updated.pivotgrid" + this.timestamp);
+			this._unbindDataSource();
+			/*  A data source still initializing then does not get this grid's handlers when it is done (_setDataSource).*/
+			this._ds = null;
 			this._superApply(arguments);
 		},
 		_triggerPivotGridHeadersRendered: function (evt, ui) {

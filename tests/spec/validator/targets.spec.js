@@ -3,7 +3,7 @@
 // types (threshold), and after a cut, a paste, a drop and a dragend.
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { click, press, recordEvents, trigger, type } from '#harness';
+import { click, cut, paste, press, recordEvents, trigger, type } from '#harness';
 import { clickOutside, focusAndBlur, html, validate, loadValidator } from './validator.js';
 
 const $ = await loadValidator();
@@ -67,6 +67,22 @@ describe('igValidator checkboxes and radios', () => {
         await click($('#radioOption2'));
 
         expect(events.at(-1).ui).toMatchObject({ valid: true, value: ['Option 2'] });
+        await clickOutside();
+    });
+
+    // ASP.NET MVC names the inputs of a model's properties and collections like the first two.
+    it.each(['Order.Tags', 'Order.Items[0].Tags', 'it\'s "quoted"'])('finds the group of checkboxes named %s', async (name) => {
+        const $form = html('<form action=""></form>');
+        for (const value of ['1', '2']) {
+            $('<input type="checkbox">').attr({ name, value, id: `box${value}` }).appendTo($form);
+        }
+        const $box2 = validate($('#box2'), { required: true, onchange: true, lengthRange: [2] });
+
+        await click($('#box1'));
+        expect($box2.igValidator('getErrorMessages')).toEqual(['At least 2 item(s) should be selected']);
+        await click($box2);
+
+        expect($box2.igValidator('getErrorMessages')).toEqual([]);
         await clickOutside();
     });
 });
@@ -151,9 +167,9 @@ describe('igValidator text fields', () => {
         $input.igValidator('option', 'onchange', true);
         const events = recordEvents($input, ['igvalidatorvalidating']);
 
-        await press('{Control>}x{/Control}');
+        await cut();
         await expect.poll(() => values(events)).toEqual(['', '']);
-        await press('{Control>}v{/Control}');
+        await paste();
 
         await expect.poll(() => values(events)).toEqual(['', '', '3333333333', '3333333333']);
     });

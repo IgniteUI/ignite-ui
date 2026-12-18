@@ -3688,7 +3688,7 @@
 			paramType="string" ColumnKey
 			paramType="array" Array of column methods objects
 			paramType="object" Object which represents result
-			dataType="string" represents dataType for the current column
+			paramType="string" represents dataType for the current column
 			*/
 			var i, j, val,
 				o = this.options,

@@ -81,6 +81,24 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         }
 
         [TestMethod]
+        public async Task SampleDescriptionLinksStartWithTheRootUrlOfTheRequest()
+        {
+            // "~" in a sample's description is the root URL of the site: the request's scheme, host and path base.
+            // The samples are cached; the root URL of the first request was kept in the cached description and
+            // given to every later request.
+            foreach (string scheme in new[] { "http", "https", "http" })
+            {
+                using HttpClient client = _english.CreateClient(new Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactoryClientOptions
+                {
+                    AllowAutoRedirect = false,
+                    BaseAddress = new System.Uri(scheme + "://localhost"),
+                });
+                string page = await client.GetStringAsync("/combo/keyboard-navigation");
+                StringAssert.Contains(page, "<a href=\"" + scheme + "://localhost/help/igcombo-keyboard-navigation\">", scheme);
+            }
+        }
+
+        [TestMethod]
         public async Task FileRoutesServeOnlyTheirFolder()
         {
             using HttpClient client = Client(_english);
@@ -89,9 +107,10 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/js-data/Customers")).StatusCode);
             Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/TypeScriptSamples/grid/typescript.js")).StatusCode);
 
-            // "..%5C" is "..\": on Windows it reached .js files outside the folder (here Scripts/jquery-3.4.1.js).
-            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js/..%5CScripts%5Cjquery-3.4.1")).StatusCode);
-            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js-data/..%5CScripts%5Cjquery-3.4.1")).StatusCode);
+            // "..%5C" is "..\": on Windows it reached .js files outside the folder (here data-files/Customers.js and
+            // js/map-helper.js, which the routes above serve from their own folders).
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js/..%5Cdata-files%5CCustomers")).StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/js-data/..%5Cjs%5Cmap-helper")).StatusCode);
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/TypeScriptSamples/..%5Cjs%5Cgrid/typescript.js")).StatusCode);
             // An unknown control was a NullReferenceException (500).
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/TypeScriptSamples/no-such-control/typescript.js")).StatusCode);

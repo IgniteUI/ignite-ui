@@ -171,9 +171,8 @@ void ServeFolder(IApplicationBuilder pipeline, string requestPath, string direct
     });
 }
 
-// Before /igniteui: the dock manager and the AngularJS directives used to be copied into the same folder.
+// Before /igniteui: the dock manager used to be copied into the same folder.
 ServeFolder(app, "/igniteui/dockmanager", Path.Combine(nodeModules, "@infragistics", "igniteui-dockmanager"));
-ServeFolder(app, "/igniteui/js/extensions", Path.Combine(nodeModules, "igniteui-angularjs"));
 // The ASP.NET Core SignalR client of grid/binding-real-time-data (was Scripts/jquery.signalR-1.1.4.min.js).
 ServeFolder(app, "/Scripts/signalr", Path.Combine(nodeModules, "@microsoft", "signalr", "dist", "browser"));
 app.UseWhen(context => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja",
@@ -184,7 +183,7 @@ ServeFolder(app, "/igniteui", Path.Combine(clientFiles, "en"));
 app.UseWhen(context => context.Request.Path.StartsWithSegments("/js"), js => js.UseSampleText(SampleText.ForSharedScripts));
 
 // The site's own static files. Only these folders are public (App_Data, Views, Controllers, … are not).
-foreach (string folder in new[] { "css", "js", "images", "HtmlSamples", "data-files", "data-files-ja", "AngularSamples", "ReactSamples", "TypeScriptSamples", "Scripts" })
+foreach (string folder in new[] { "css", "js", "images", "HtmlSamples", "data-files", "data-files-ja", "AngularSamples", "TypeScriptSamples" })
 {
     ServeFolder(app, "/" + folder, Path.Combine(environment.ContentRootPath, folder));
 }

@@ -59,6 +59,8 @@ describe('igPopover rendering', () => {
             { contentTemplate() { return `For ${this.id}`; } }, {}, ($target) => `For ${$target.attr('id')}`,
         ],
         ['the title of its element without a contentTemplate', {}, { attrs: { title: 'From the title' } }, () => 'From the title'],
+        // A title is text: the browser's own tooltip shows "<b>" in it as it is.
+        ['the title of its element as text, "<" and "&" included', {}, { attrs: { title: 'Fish & <b>chips</b>' } }, () => 'Fish & <b>chips</b>'],
     ])('shows %s', (_, options, element, expected) => {
         const $target = createPopover(options, element);
         const p = popoverOf($target);
@@ -66,6 +68,17 @@ describe('igPopover rendering', () => {
         $target.igPopover('show');
 
         expect(p.content().text()).toBe(expected($target));
+    });
+
+    // The replacement the changelog gives to pages that put markup in titles they trust.
+    it('shows the markup of its element\'s title with a contentTemplate that returns the title', () => {
+        const $target = createPopover({ contentTemplate() { return this.getAttribute('title'); } }, { attrs: { title: 'Line 1<br/><b>Line 2</b>' } });
+        const p = popoverOf($target);
+
+        $target.igPopover('show');
+
+        expect(p.content().find('br')).toHaveLength(1);
+        expect(p.content().find('b').text()).toBe('Line 2');
     });
 
     it.each([

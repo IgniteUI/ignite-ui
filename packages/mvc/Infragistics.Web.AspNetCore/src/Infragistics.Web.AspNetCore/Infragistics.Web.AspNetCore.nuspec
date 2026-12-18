@@ -28,7 +28,7 @@
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="9.0.0" exclude="Build,Analyzers" />
 			</group>
 			<group targetFramework=".NET10.0">
-				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="10.0.0" exclude="Build,Analyzers" />
+				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="10.0.16" exclude="Build,Analyzers" />
 			</group>
 		</dependencies>
 	</metadata>

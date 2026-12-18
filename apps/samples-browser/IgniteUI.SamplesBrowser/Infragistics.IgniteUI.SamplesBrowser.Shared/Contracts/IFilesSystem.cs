@@ -12,7 +12,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Contracts
         string TypeScriptSourcePath(string samplePath, string componentPath);
         string AngularSourcePath(string samplePath, string componentPath);
         string AngularModuleSourcePath(string samplePath, string componentPath);
-        string ReactSourcePath(string samplePath, string componentPath);
         string DataFileDirectoryName { get; }
         string DataDirectory { get; }
         string IndexMetadataFile { get; }

@@ -29,7 +29,7 @@
                     <h1 id="sample-title" class="pageTitle">@Model.Sample.Control.Name - <span>@Model.Sample.Title</span></h1>
 			</div>
 			<div id="sampleShortDescription" class="igsb-sample-desc">
-				@Html.Raw(Model.Sample.ShortDescription)
+				@Html.Raw(Model.ShortDescription)
 			</div>
             <div id="dvLoading" class="loaderCss" style="display: none"></div>
             @{
@@ -40,7 +40,7 @@
                 @await Html.PartialAsync("_RunningSample", Model)
             </div>
             <div id="sampleDescription" class="igsb-sample-desc">
-                @Html.Raw(Model.Sample.Description)
+                @Html.Raw(Model.Description)
             </div>
             
 			<div id="bottomSection" class="bottomSection">

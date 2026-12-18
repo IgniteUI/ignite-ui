@@ -35,6 +35,8 @@ const part = ($upload, suffix) => jq()(`#${$upload.attr('id')}${suffix}`);
 export const initBrowseButton = ($upload) => part($upload, '_ibb');
 /** The browse button of the container shown once a file is chosen. */
 export const browseButton = ($upload) => part($upload, '_bb');
+/** The file input of a browse button, which the button moves under the pointer. */
+export const fileInput = ($button) => jq()(`#${$button.attr('id')}_fp`);
 export const fileContainer = ($upload) => part($upload, '_fc');
 /** The row of the file with `fileId`. */
 export const fileRow = ($upload, fileId) => part($upload, `_${fileId}__fus`);

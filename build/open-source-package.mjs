@@ -8,7 +8,7 @@
 //
 // Inputs:
 //   - the scripts and the `css` folder among the files of `src/` that build/open-source.mjs lists
-//   - the package's manifests, build/packages/package.json and bower.json
+//   - the package's manifests, package.json and bower.json in build/packages
 //   - LICENSE and README.md
 //
 // Output: dist/ignite-ui, the folder to publish, named after the package. Only that folder is
@@ -38,9 +38,8 @@ process.chdir(ROOT);
 const SRC = './src/';
 const OUT = './dist/ignite-ui/';
 
-// The package's own files. The manifests get the version; the other two are copied. The manifests
-// are still where the Grunt build read them.
-const MANIFESTS = { 'package.json': './build/packages/package.json', 'bower.json': './bower.json' };
+// The package's own files. The manifests get the version; the other two are copied.
+const MANIFESTS = { 'package.json': './build/packages/package.json', 'bower.json': './build/packages/bower.json' };
 const DOCUMENTS = { 'LICENSE': './LICENSE', 'README.md': './README.md' };
 
 // The languages the controls are translated to. Each gets a file with the text of every control.

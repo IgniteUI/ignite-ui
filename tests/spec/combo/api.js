@@ -1,6 +1,6 @@
 // What the igCombo API specs need on top of combo.js, data.js and remote.js: the form the combo submits
-// in, where its parts are on the screen, a place to move the focus to, a guarded paste, the message of
-// its validator, and the data sets only these specs use.
+// in, where its parts are on the screen, a place to move the focus to, a paste, the message of its
+// validator, and the data sets only these specs use.
 //
 //   formOf($combo), submitted($combo)  the form the combo is in (moved into one if it is not), and what
 //                                      that form would submit: [name, value] pairs
@@ -11,9 +11,7 @@
 //   validatorMessage($combo)           what the combo's igValidator shows: { state, text } or null
 //   languages(), members()             the programming languages and the people with countries of the
 //                                      old page
-import { expect } from 'vitest';
-import { userEvent } from 'vitest/browser';
-import { fixture } from '#harness';
+import { copyText, fixture, paste } from '#harness';
 import { comboParts } from './combo.js';
 
 /**
@@ -63,53 +61,16 @@ export function outsideButton() {
     return button;
 }
 
-/** Puts `text` on the clipboard with a real copy (Ctrl+C) from a temporary text area. */
-async function copyText(text) {
-    const box = document.createElement('textarea');
-    box.value = text;
-    Object.assign(box.style, { position: 'fixed', left: '0', top: '0' });
-    document.body.appendChild(box);
-    try {
-        box.focus();
-        box.select();
-        await userEvent.copy();
-    } finally {
-        box.remove();
-    }
-}
-
 /**
- * Copies `text` and pastes it with Ctrl+V into `field`, which is focused first. The combo reads the
- * field on a timer after the paste event; wait for what it does with the text.
- *
- * Spec files run side by side and share the browser's clipboard, so another file's copy can come
- * between this copy and this paste (seen with the editors' paste specs). A paste of anything but `text`
- * is stopped before the browser and the combo see it, and the copy and the paste are done again.
+ * Copies `text` and pastes it with Ctrl+V into `field`, which is focused first (the copy moves the
+ * focus). The combo reads the field on a timer after the paste event; wait for what it does with the
+ * text. The spec files that are running share the browser's clipboard: `copyText` of the harness
+ * takes it for this file until the paste.
  */
-export async function pasteText(field, text, attempts = 5) {
-    for (let attempt = 1; attempt <= attempts; attempt++) {
-        await copyText(text);
-        field.focus();
-        let pasted = null;
-        const listener = (event) => {
-            pasted = event.clipboardData.getData('text/plain');
-            if (pasted !== text) {
-                event.preventDefault();
-                event.stopImmediatePropagation();
-            }
-        };
-        document.addEventListener('paste', listener, true);
-        try {
-            await userEvent.paste();
-        } finally {
-            document.removeEventListener('paste', listener, true);
-        }
-        expect(pasted, 'Ctrl+V fired no paste event').not.toBeNull();
-        if (pasted === text) {
-            return;
-        }
-    }
-    throw new Error(`another spec took the clipboard before each of ${attempts} pastes of ${JSON.stringify(text)}`);
+export async function pasteText(field, text) {
+    await copyText(text);
+    field.focus();
+    await paste();
 }
 
 /**

@@ -662,7 +662,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
             code.TypeScript = GetTypeScript(FileSystem.TypeScriptSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
             code.Angular = GetTypeScript(FileSystem.AngularSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
             code.AngularModule = GetTypeScript(FileSystem.AngularModuleSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
-            code.React = GetTypeScript(FileSystem.ReactSourcePath(Sample.SamplePathResolved, Sample.ControlPathResolved), this.Sample, options);
 
             if (!sample.IsAspNetMvc && options.ParseSeparatedCode)
             {

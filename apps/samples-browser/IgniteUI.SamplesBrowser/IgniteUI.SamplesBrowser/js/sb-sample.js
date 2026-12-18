@@ -139,7 +139,7 @@ function ReloadContent(contents) {
 }
 
 function UpdateContent(contents) {
-	var htmlContent, noSrcScripts, bottomSection, ngApp;
+	var htmlContent, noSrcScripts, bottomSection;
 	if (contents) {
 		htmlContent = contents.htmlContent;
 		bottomSection = contents.bottomSection;
@@ -162,13 +162,6 @@ function UpdateContent(contents) {
 
 		elem = $('#sampleContainer').show();
 		$('#sampleContainer').html(htmlContent);
-
-		//if the sample is with angular bootsrap it
-		if (window.angular && angular.bootstrap &&
-				$('#sampleContainer [ng-app]').length !== 0) {
-			ngApp = $('#sampleContainer [ng-app]');
-			angular.bootstrap(ngApp, [ngApp.attr('ng-app')]);
-		}
 	}
 
 	if (elem) {
