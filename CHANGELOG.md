@@ -145,6 +145,8 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 - igHierarchicalGrid: with continuous virtualization, expand animations turned off and more than one
   child layout, the vertical scrollbar takes the full height of the expanded rows. It grew by less, so
   with enough rows expanded the records after them could not be scrolled to. (IgniteUI/igniteui-jquery#134)
+- igPivotDataSelector, igPivotView: with jQuery 3.5 and later, the icons of the metadata tree are in front of the
+  captions again. They lay over the first letters. ([#2571](https://github.com/IgniteUI/ignite-ui/issues/2571))
 - igPivotDataSelector, igPivotGrid, igPivotView: the box shown while an item is dragged shows the item's whole
   caption when the caption contains `$'`, `$&` or `` $` ``, such as `Revenue ($'000)`. It showed part of the caption
   followed by markup. ([#2545](https://github.com/IgniteUI/ignite-ui/pull/2545))
