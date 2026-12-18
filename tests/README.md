@@ -27,7 +27,7 @@ Then, at the root of the repository:
 The data visualization modules come from `@infragistics/ignite-ui-xplatform`, on a private feed. `npm ci` goes on
 without the package when it cannot download it, and `npm test` then leaves out the specs that need it: the charts, the
 gauges, the OLAP data sources, the scheduler, the Excel exporter, the zoom bar and a few others, 52 of the 734 spec files
-at the time of writing. [`harness/server/xplatform.mjs`](harness/server/xplatform.mjs) lists them; a new spec that loads
+at the time of writing. [`harness/server/dv.mjs`](harness/server/dv.mjs) lists them; a new spec that loads
 one of those modules has to match a line there. On CI nothing is left out: a missing package fails the run.
 
 ### jQuery versions

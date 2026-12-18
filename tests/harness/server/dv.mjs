@@ -24,7 +24,7 @@ const SPECS = [
 ];
 
 /** Whether the package is installed. */
-export function hasXplatform() {
+export function hasDv() {
     return fs.existsSync(path.join(ROOT, SOURCES.find(({ name }) => name === 'xplat').dir));
 }
 
@@ -33,7 +33,7 @@ export function hasXplatform() {
  * so that an expired token cannot pass for a green one.
  */
 export function specsToLeaveOut() {
-    if (hasXplatform()) {
+    if (hasDv()) {
         return [];
     }
     if (process.env.CI) {

@@ -63,7 +63,7 @@ empty or malformed `--version` fails the build.
 |---|---|
 | `build/build.mjs` | The build, step by step |
 | `build/bundles.mjs` | Which modules go into which combined file, in order, and how each is prepared |
-| `build/xplatform.mjs` | What `npm run build:contributor` leaves out (see [below](#without-access-to-the-private-feed)) |
+| `build/dv.mjs` | What the build leaves out without the data visualization package (see [below](#without-access-to-the-private-feed)) |
 | `build/open-source.mjs` | The open-source files of `src` |
 | `build/steps.mjs` | The steps the builds are made of: stamping, copying, combining and minifying files |
 | `build/fs-utils.mjs` | File and glob helpers |
@@ -101,7 +101,8 @@ The build fails when:
   shipped unminified;
 - a bundle list in `build/bundles.mjs` names a file that does not exist;
 - a style sheet cannot be minified without losing part of it (any error or warning from clean-css);
-- the data visualization package is not installed.
+- the data visualization package is not installed and the build runs on CI (`CI` is set). Anywhere else the
+  build then makes the product without it (see [below](#without-access-to-the-private-feed)).
 
 ## Without access to the private feed
 
@@ -113,11 +114,12 @@ npm ci
 npm run lint
 npx playwright install chromium   # once, for the tests
 npm test                          # the specs that do not need the missing modules
-npm run build:contributor         # the product without them, into dist/TRIAL
+npm run build                     # the product without them, into dist/TRIAL
 ```
 
-`npm run build:contributor` makes the English and Japanese trial files, which show the trial watermark on the page. It
-takes `--version` as the product build does, and removes `dist/RELEASE`, where that build puts the licensed files.
+Without the data visualization package, `npm run build` says so and makes the English and Japanese trial files, which
+show the trial watermark on the page. It removes `dist/RELEASE`, where the full build puts the licensed files.
+`npm run build:contributor` makes the same where the package is installed, to see what a fork gets.
 
 | | Without the data visualization modules |
 |---|---|

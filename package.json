@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "node build/build.mjs",
-    "build:contributor": "node build/build.mjs --without-xplatform",
+    "build:contributor": "node build/build.mjs --without-dv",
     "build:open-source": "node build/open-source-package.mjs",
     "lint": "eslint",
     "test": "vitest run",
