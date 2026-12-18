@@ -29,7 +29,7 @@ import { replaceAMDWraps } from './bundles.mjs';
 import { expand, readText, writeText } from './fs-utils.mjs';
 import { OPEN_SOURCE } from './open-source.mjs';
 import {
-    concat, minifyScripts, minifyStyles, resolveVersion, stamper, step, withDefaultLocale,
+    concat, minifyScripts, minifyStyles, readOptions, stamper, step, withDefaultLocale,
 } from './steps.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -253,7 +253,7 @@ function checkPackage() {
 async function build() {
     const started = Date.now();
     // Read first thing in build(), so that a bad --version is reported like any other build error.
-    const version = resolveVersion();
+    const { version } = readOptions();
     console.log(`Building the open-source package, ignite-ui ${version}\n`);
     const stamp = stamper(version);
     const setDefaultLocale = withDefaultLocale('en');

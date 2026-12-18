@@ -8,9 +8,10 @@
 // JQUERY=4 (or 3, 1.9, a comma-separated list, or all) picks the jQuery line; see
 // tests/harness/server/jquery.mjs.
 import { playwright } from '@vitest/browser-playwright';
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import { selectJQueryLines } from './tests/harness/server/jquery.mjs';
 import { igniteCommands, igniteTestServer } from './tests/harness/server/plugin.mjs';
+import { specsToLeaveOut } from './tests/harness/server/dv.mjs';
 
 export default defineConfig({
     plugins: [igniteTestServer()],
@@ -21,6 +22,8 @@ export default defineConfig({
     },
     test: {
         include: ['tests/spec/**/*.spec.js'],
+        // The ones that need the private package, when it is not installed.
+        exclude: [...configDefaults.exclude, ...specsToLeaveOut()],
         setupFiles: ['tests/harness/setup.js'],
         // Rendering a grid is quick, but some specs wait on product timers and remote responses.
         testTimeout: 15000,

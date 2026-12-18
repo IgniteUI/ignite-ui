@@ -99,10 +99,11 @@ Remember the labels: `status: resolved` on the issue, once there is a pull reque
 
 A pull request is merged when its checks pass, it is approved, and it has been tested and has `status: verified`.
 
-**From a fork:** `npm ci` needs access to Infragistics' private package feed at present, so the commands above, and
-the checks that need the feed, do not work without it.
-[#2315](https://github.com/IgniteUI/ignite-ui/issues/2315) tracks a setup that does. Say in the pull request what you
-could not run.
+**From a fork:** the commands above work without access to Infragistics' private package feed. `npm ci` then leaves out
+the data visualization modules, `npm test` the specs that need them, and `npm run build` builds the product without
+them; the [development guide](../docs/development.md#without-access-to-the-private-feed) says what it contains. The tests and the
+product build among the checks of the pull request still need the feed, and fail for a fork at present. Say in the pull
+request what you could not run.
 
 ### Fixes for earlier versions
 
