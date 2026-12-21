@@ -5,7 +5,7 @@
   "description": "Client-side dependencies of the samples browser. The app serves them from node_modules (see Program.cs); nothing is copied. TypeScript compiles the TypeScript samples (tsconfig.json; the dotnet build runs it).",
   "repository": {
     "type": "git",
-    "url": "https://github.com/IgniteUI/igniteui-jquery.git",
+    "url": "https://github.com/IgniteUI/ignite-ui.git",
     "directory": "apps/samples-browser"
   },
   "scripts": {

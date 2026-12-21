@@ -5,7 +5,7 @@
   "description": "The product files of the theme exporter: the Bootstrap 3 theme LESS it compiles and the scripts and styles its preview runs. The app reads them from node_modules (see Program.cs); nothing is copied.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/IgniteUI/igniteui-jquery.git",
+    "url": "https://github.com/IgniteUI/ignite-ui.git",
     "directory": "apps/theme-exporter"
   },
   "dependencies": {
