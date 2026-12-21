@@ -140,7 +140,10 @@ in the same pull request. The root `README.md` is the public face of the product
   their scripts and `bower.json`; compare with a build made with `--version 0.0.1`.
 - **ES modules (prototype).** `build/esm.mjs` writes the finished scripts of each output again as ES
   modules, to `esm/` next to `js/`. Only the UMD wrapper of a script is replaced. jQuery UI (MIT) is converted
-  the same way from the `jquery-ui` dependency into `esm/vendor/jquery-ui`; do not commit jQuery UI sources.
+  the same way from the `jquery-ui` dependency, once per package, into `dist/*/esm/vendor/jquery-ui`; do not
+  commit jQuery UI sources. A page must have jQuery UI once, so no output gets a copy of its own, and the
+  package has a path to its copy for applications that use jQuery UI themselves (`./jquery-ui`,
+  `./jquery-ui/widgets/sortable`).
   `esm/controls` has an entry point per control, generated from the loader's table, and the built
   `package.json` gets `exports`: short paths (`./grid`, `./ja/grid`) and patterns that keep every existing
   path resolving. The classic files must stay byte-identical. The build fails when a module would read
