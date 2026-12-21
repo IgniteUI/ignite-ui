@@ -176,7 +176,7 @@ describe('igGridTooltips with the tooltip style', () => {
         expect(ruler(), 'ruler').toHaveLength(0);
     });
 
-    // #210: igGridTooltips binds its mouse handlers on the grid's <tbody>, and destroy has to unbind
+    // IgniteUI/igniteui-jquery#210: igGridTooltips binds its mouse handlers on the grid's <tbody>, and destroy has to unbind
     // them there and clear its timers. Left behind, the handlers kept the destroyed feature in memory,
     // and its events kept firing.
     it('leaves no handlers on the rows and fires no events once it is destroyed', async () => {

@@ -10,7 +10,7 @@ using Xunit;
 
 namespace Infragistics.Web.AspNetCore.Tests.Upload
 {
-    /// <summary>The handler of igUpload's status requests (UseUploadHandlerMiddleware, #63).</summary>
+    /// <summary>The handler of igUpload's status requests (UseUploadHandlerMiddleware, IgniteUI/igniteui-jquery#63).</summary>
     [Collection(UploadCollection.Name)]
     public class UploadStatusHandlerTests
     {

@@ -21,7 +21,7 @@ describe('igGridFiltering filter method', () => {
         expect(filterButton($grid, 'ProductID').attr('title')).toBe('Equals filter applied');
     });
 
-    // #250: without a header there is no filter row and so no filter editors. In simple mode,
+    // IgniteUI/igniteui-jquery#250: without a header there is no filter row and so no filter editors. In simple mode,
     // _setEditorsWidth asked every visible column's editor provider for its editor, and rendering
     // threw. A regression since 18.2.
     it('renders a grid without a header in simple mode and filters it through the API', async () => {

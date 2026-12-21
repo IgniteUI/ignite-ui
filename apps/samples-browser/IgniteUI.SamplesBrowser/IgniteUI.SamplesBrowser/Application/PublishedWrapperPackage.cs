@@ -6,7 +6,7 @@ namespace IgniteUI.SamplesBrowser
 {
     /// <summary>
     /// The build against the published wrapper package (-p:IgniteUIWrapperSource=package, IGNITEUI_WRAPPER_PACKAGE): the
-    /// package's TileManagerWrapper has no SplitterOptions (#68, added in packages/mvc), so that the view of
+    /// package's TileManagerWrapper has no SplitterOptions (IgniteUI/igniteui-jquery#68, added in packages/mvc), so that the view of
     /// tile-manager/aspnet-mvc-helper compiles, this one accepts the options and leaves the package's default splitter
     /// (enabled and expanded, not collapsible).
     /// </summary>

@@ -211,7 +211,7 @@ describe('igGridExcelExporter: an igGrid with features', () => {
         });
     });
 
-    // #235: every export wrote the gridFeatureOptions of its grid's features ("applied") into the
+    // IgniteUI/igniteui-jquery#235: every export wrote the gridFeatureOptions of its grid's features ("applied") into the
     // defaults that later exports start from.
     it('starts every export from the default gridFeatureOptions, whatever grids were exported before', async () => {
         const columns = () => [

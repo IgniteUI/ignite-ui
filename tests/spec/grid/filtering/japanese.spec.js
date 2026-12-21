@@ -71,7 +71,7 @@ describe('igGridFiltering with the Japanese resources', () => {
         expect(filterInput($grid, 'colD').val()).toBe('True');
     });
 
-    // #131: the Japanese text spelled its placeholder ${columName}, so the label showed the placeholder
+    // IgniteUI/igniteui-jquery#131: the Japanese text spelled its placeholder ${columName}, so the label showed the placeholder
     // instead of the column's name.
     it('names the column in the aria-label of each filter editor', async () => {
         const $grid = await japaneseGrid();

@@ -11,7 +11,7 @@ import { dropDownItems, pager } from '../paging/pager.js';
 
 await loadIgnite({ modules: ['igGridGroupBy', 'igGridPaging', 'igGridFiltering'] });
 
-// #142 adds evenStockColumns() to data.js; until it is merged, the same columns are defined here.
+// IgniteUI/igniteui-jquery#142 adds evenStockColumns() to data.js; until it is merged, the same columns are defined here.
 /** The columns of `stockProducts()` with `IsEven` in place of `InStock`. */
 function evenStockColumns() {
     return stockColumns().map((column) => (column.key === 'InStock' ? { headerText: 'Is Even', key: 'IsEven', dataType: 'bool' } : column));

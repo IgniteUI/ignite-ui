@@ -5740,7 +5740,7 @@
 			var opts = this.options.rowEditDialogOptions, colgroup, tmpl;
 			this._clearEditorsFromContainer(content);
 			content.empty();
-			/* #177: jsRender's output keeps the white space around a template (for example the line break
+			/* IgniteUI/igniteui-jquery#177: jsRender's output keeps the white space around a template (for example the line break
 			after a <script> tag), and jQuery 1.9 reads a string that does not start with "<" as a selector */
 			if (opts.dialogTemplateSelector) {
 				tmpl = $(opts.dialogTemplateSelector);
@@ -5769,7 +5769,7 @@
 				cols = $.grep(cols, function (col) { return !col.readOnly; });
 			}
 			/* we need to render the template */
-			/* #177: trim jsRender's output, see _renderDialogContent */
+			/* IgniteUI/igniteui-jquery#177: trim jsRender's output, see _renderDialogContent */
 			if (opts.editorsTemplateSelector) {
 				tmpl = $(opts.editorsTemplateSelector);
 				tmplParent.append($(this._jsr ?
@@ -6320,7 +6320,7 @@
 					"iggridrendered.updating": this._gridHandlers.rendered
 				});
 			}
-			/* #218: the handlers that start editing, bound by _registerTriggers; there is no
+			/* IgniteUI/igniteui-jquery#218: the handlers that start editing, bound by _registerTriggers; there is no
 			_handlers.click, and off({ click: undefined }) removed every click handler on the container */
 			this.grid.container().off(".triggers");
 		},

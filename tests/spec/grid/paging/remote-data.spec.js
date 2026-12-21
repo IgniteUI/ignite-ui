@@ -71,7 +71,7 @@ describe('igGridPaging with remote data', () => {
             expect(pager($grid).label().text()).toBe('61 - 77 of 77 records');
         });
 
-        // #71: the grid reuses the data source instance it was given, so destroy() has to switch its
+        // IgniteUI/igniteui-jquery#71: the grid reuses the data source instance it was given, so destroy() has to switch its
         // paging off before rebinding.
         it('requests every record once when paging is destroyed', async () => {
             const requests = await productsEndpoint();

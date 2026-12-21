@@ -78,7 +78,7 @@ export async function selectLayout($grid, path) {
     // The drop-down slides open and closed in 400ms and ignores clicks while it slides (on purpose:
     // _toggleDropDown returns while it animates). A node clicked during the opening slide selects
     // the layout but leaves the drop-down open over the column lists, where it takes the next click
-    // (#139); a click on the field while it closes does not open it. So wait for each slide to end.
+    // (IgniteUI/igniteui-jquery#139); a click on the field while it closes does not open it. So wait for each slide to end.
     const dropDown = dialog.layoutsDropDown;
     const settled = (shown) => () => dropDown().is(shown ? ':visible' : ':hidden') && !dropDown().is(':animated');
     await expect.poll(() => dropDown().is(':animated'), { timeout: 5000 }).toBe(false);

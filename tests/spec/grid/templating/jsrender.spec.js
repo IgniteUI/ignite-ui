@@ -264,7 +264,7 @@ describe('igGridUpdating row edit dialog templates with jsRender', () => {
         expect(dialogEditors($grid)).toEqual(EDITORS_FROM_TEMPLATE);
     });
 
-    // #177: on jQuery 1.9 opening the dialog threw "Syntax error, unrecognized expression: <tr …". The
+    // IgniteUI/igniteui-jquery#177: on jQuery 1.9 opening the dialog threw "Syntax error, unrecognized expression: <tr …". The
     // template in the <script> starts with white space, as the old page's did, and igGridUpdating passed
     // jsRender's output to $() untrimmed; jQuery 1.9 takes a string that does not start with "<" for a
     // selector.

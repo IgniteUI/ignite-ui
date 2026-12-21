@@ -45,7 +45,7 @@ namespace Infragistics.Web.AspNetCore.Tests.Grid
     }
 
     /// <summary>
-    /// The paging and sorting of grid data requests sent with POST (#66): the model applies them although it reads them
+    /// The paging and sorting of grid data requests sent with POST (IgniteUI/igniteui-jquery#66): the model applies them although it reads them
     /// from the body asynchronously.
     /// </summary>
     public class GridPostRequestTests

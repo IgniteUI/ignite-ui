@@ -1718,7 +1718,7 @@ namespace Infragistics.Web.Mvc
         public void DataBind()
         {
             this.PreprocessDataSource();
-            // Wait for the request's parameters: the records were rendered before they were applied (#66). ASP.NET Core has
+            // Wait for the request's parameters: the records were rendered before they were applied (IgniteUI/igniteui-jquery#66). ASP.NET Core has
             // no synchronization context, so blocking here does not deadlock.
             this.DataBindInternal().GetAwaiter().GetResult();
             this.DataBindRecords();

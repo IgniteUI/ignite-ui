@@ -1383,7 +1383,7 @@
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
-  <!-- Strong naming needs the organization's key, which only release builds have (#162). They pass it with
+  <!-- Strong naming needs the organization's key, which only release builds have (IgniteUI/igniteui-jquery#162). They pass it with
        -p:AssemblyOriginatorKeyFile=<path>; local and pull-request builds are not strong-named. -->
   <PropertyGroup Condition="'$(AssemblyOriginatorKeyFile)' != ''">
     <SignAssembly>true</SignAssembly>

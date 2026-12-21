@@ -15,7 +15,7 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
 {
     /// <summary>
     /// The running app: the page lists the versions of the user's flavor, the download is licensed only for an eligible
-    /// user whatever the page posts (#190), versions are only those offered (#81), and the file list, both languages,
+    /// user whatever the page posts (IgniteUI/igniteui-jquery#190), versions are only those offered (IgniteUI/igniteui-jquery#81), and the file list, both languages,
     /// the antiforgery check, the sign-in and the security headers.
     /// </summary>
     [TestClass]
@@ -115,7 +115,7 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
             Assert.IsFalse(js.Contains("igtrialwatermark", StringComparison.Ordinal));
         }
 
-        /// <summary>#190: the page's "r" field and IsTrial=False do not make a download licensed.</summary>
+        /// <summary>IgniteUI/igniteui-jquery#190: the page's "r" field and IsTrial=False do not make a download licensed.</summary>
         [TestMethod]
         public async Task ATrialUserGetsTheTrialBuildWhateverThePagePosts()
         {
@@ -131,7 +131,7 @@ namespace Infragistics.ScriptCombiner.Tests.IntegrationTests
             Assert.AreEqual("True", Field(await response.Content.ReadAsStringAsync(), "IsTrial"));
         }
 
-        /// <summary>#81: a version is one of those offered; nothing from the request becomes a path.</summary>
+        /// <summary>IgniteUI/igniteui-jquery#81: a version is one of those offered; nothing from the request becomes a path.</summary>
         [TestMethod]
         public async Task OnlyOfferedVersionsAreServed()
         {

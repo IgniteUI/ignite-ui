@@ -31,7 +31,7 @@ function updatingHandlers($grid) {
 }
 
 describe('igGridUpdating destroy', () => {
-    // #218: destroy unbinds the handlers that start editing (namespace "triggers") from the grid's
+    // IgniteUI/igniteui-jquery#218: destroy unbinds the handlers that start editing (namespace "triggers") from the grid's
     // container. Left behind, they kept the destroyed feature in memory, and F2 or Enter in a cell
     // threw in them.
     it.each([
@@ -46,7 +46,7 @@ describe('igGridUpdating destroy', () => {
         expect(updatingHandlers($grid), 'handlers after destroy').toEqual([]);
     });
 
-    // #218: destroy removed every click handler on the grid's container, also those of the
+    // IgniteUI/igniteui-jquery#218: destroy removed every click handler on the grid's container, also those of the
     // application.
     it('keeps a click handler the application bound on the grid\'s container', async () => {
         const $grid = await grid();

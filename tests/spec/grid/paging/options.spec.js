@@ -67,7 +67,7 @@ describe('igGridPaging options after initialization', () => {
             .toThrow(`${option} cannot be edited after initialization. Its value should be set during initialization.`);
     });
 
-    // #72: the refused value used to be stored, and the next bind handed `type: "remote"` to the data source.
+    // IgniteUI/igniteui-jquery#72: the refused value used to be stored, and the next bind handed `type: "remote"` to the data source.
     it('keeps its type and keeps paging locally when a change of type is refused', async () => {
         const $grid = await pagedGrid();
 
@@ -91,7 +91,7 @@ describe('igGridPaging destroy', () => {
         expect($(`#${$grid.attr('id')}_container .ui-iggrid-pager`)).toHaveLength(0);
     });
 
-    // #70. (The old QUnit test looked inside the <table> and could not fail.)
+    // IgniteUI/igniteui-jquery#70. (The old QUnit test looked inside the <table> and could not fail.)
     it('removes the page size drop-down above the grid', async () => {
         const $grid = await pagedGrid();
         expect(pager($grid).pageSizeAbove()).toHaveLength(1);
@@ -101,7 +101,7 @@ describe('igGridPaging destroy', () => {
         expect(pager($grid).pageSizeAbove()).toHaveLength(0);
     });
 
-    // #71: destroy() used to call pageSize(0), which pageSize() treats as a read, so nothing rebound.
+    // IgniteUI/igniteui-jquery#71: destroy() used to call pageSize(0), which pageSize() treats as a read, so nothing rebound.
     it('shows every row once paging is destroyed', async () => {
         const $grid = await pagedGrid();
         expect(dataRows($grid)).toHaveLength(10);

@@ -29,12 +29,12 @@ public sealed class BrowserTests
     };
 
     /// <summary>
-    /// Samples that fail because of a defect of the product, logged under #35. They must keep failing: when one works,
+    /// Samples that fail because of a defect of the product, logged under IgniteUI/igniteui-jquery#35. They must keep failing: when one works,
     /// the test fails until it is taken off this list.
     /// </summary>
     private static readonly Dictionary<string, string> KnownProductBugs = new()
     {
-        ["/samples/grid/filtering/basic.html"] = "#266: an igScroll created inside a grid with remote data runs the grid's igscrollrendered handler before the grid's own igScroll exists",
+        ["/samples/grid/filtering/basic.html"] = "#2587: an igScroll created inside a grid with remote data runs the grid's igscrollrendered handler before the grid's own igScroll exists",
     };
 
     private static WebApplicationFactory<Program> factory = null!;

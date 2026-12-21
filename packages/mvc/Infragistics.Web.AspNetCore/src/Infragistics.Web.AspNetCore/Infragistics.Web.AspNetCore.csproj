@@ -13,7 +13,7 @@
     <TargetFrameworks Condition="'$(SolutionName)' == 'Infragistics.IgniteUI.SamplesBrowser'">net10.0</TargetFrameworks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AssemblyName>Infragistics.Web.AspNetCore</AssemblyName>
-    <!-- Strong naming needs the organization's key, which only release builds have (#162). They pass it with
+    <!-- Strong naming needs the organization's key, which only release builds have (IgniteUI/igniteui-jquery#162). They pass it with
          -p:AssemblyOriginatorKeyFile=<path> and the assembly is fully signed; local and pull-request builds are not
          strong-named. -->
     <SignAssembly Condition="'$(AssemblyOriginatorKeyFile)' != ''">true</SignAssembly>

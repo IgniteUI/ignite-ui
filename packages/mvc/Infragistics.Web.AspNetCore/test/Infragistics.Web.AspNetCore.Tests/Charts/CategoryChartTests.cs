@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Infragistics.Web.AspNetCore.Tests.Charts
 {
-    /// <summary>The markup of the CategoryChart helper (#59).</summary>
+    /// <summary>The markup of the CategoryChart helper (IgniteUI/igniteui-jquery#59).</summary>
     public class CategoryChartTests
     {
         public class Sale

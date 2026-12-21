@@ -8,7 +8,7 @@ import { expectOrder, openMovingDropDown, productsGrid } from './moving.js';
 const $ = await loadIgnite({ modules: ['igGridColumnMoving'] });
 
 describe('igGridColumnMoving moving dialog', () => {
-    // #238: the dialog renders its items with {{if}}, which only infragistics.templating.advanced
+    // IgniteUI/igniteui-jquery#238: the dialog renders its items with {{if}}, which only infragistics.templating.advanced
     // handles, and igGridColumnMoving's define did not list that module: the items showed the
     // template's markup, and their Move up and Move down buttons threw.
     it('lists the columns and moves one up with the Move up button of its item', async () => {

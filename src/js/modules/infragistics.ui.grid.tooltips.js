@@ -501,7 +501,7 @@
 					$(".selector").%%WidgetName%%("destroy");
 				```
 			*/
-			/* #210: a show or hide still pending would run on the removed tooltip, and the mouse
+			/* IgniteUI/igniteui-jquery#210: a show or hide still pending would run on the removed tooltip, and the mouse
 			handlers are bound on the tbody of the grid and of its fixed part (fixedTable returns the
 			grid's table when no column is fixed), which .off on the grid's table does not reach */
 			clearTimeout(this.timeoutShowing);

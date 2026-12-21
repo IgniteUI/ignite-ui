@@ -114,7 +114,7 @@ describe('igGridTooltips with the popover style', () => {
         expect(ruler(), 'ruler').toHaveLength(0);
     });
 
-    // #210: destroy unbinds the mouse handlers from the grid's <tbody> and clears its timers. Left
+    // IgniteUI/igniteui-jquery#210: destroy unbinds the mouse handlers from the grid's <tbody> and clears its timers. Left
     // behind, they kept the destroyed feature in memory and called its removed igPopover, which threw;
     // the test cancels tooltipShowing and tooltipHiding so that a regression stops before that and
     // fails on the events instead of an uncaught error.

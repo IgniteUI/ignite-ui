@@ -21,7 +21,7 @@ function bridgeHandlers($grid, bridge) {
 }
 
 describe('igGridKnockoutBridge destroy', () => {
-    // #245: destroy left the handler of iggridcolumnfixingcolumnfixed, which kept the destroyed bridge in memory.
+    // IgniteUI/igniteui-jquery#245: destroy left the handler of iggridcolumnfixingcolumnfixed, which kept the destroyed bridge in memory.
     it('leaves none of its handlers on the table when it is destroyed', async () => {
         const { $grid, bridge } = await boundGrid();
         expect(bridgeHandlers($grid, bridge), 'handlers before destroy').toContain('iggridcolumnfixingcolumnfixed');
@@ -31,7 +31,7 @@ describe('igGridKnockoutBridge destroy', () => {
         expect(bridgeHandlers($grid, bridge), 'handlers after destroy').toEqual([]);
     });
 
-    // #245: the bridge outlived the grid, with its handlers on the table and the destroyed grid as its parent.
+    // IgniteUI/igniteui-jquery#245: the bridge outlived the grid, with its handlers on the table and the destroyed grid as its parent.
     it('is destroyed with the grid', async () => {
         const { $grid, bridge } = await boundGrid();
 

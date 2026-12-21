@@ -5108,7 +5108,7 @@ groupedColumns: this._tempGroupedColumns,
 		},
 		_rebind: function () {
 			if (this._restoringGroupBy) {
-				/* #149, #145: _restoreGroupBy ungroups unbound columns while the grid binds its data, and the
+				/* IgniteUI/igniteui-jquery#149, IgniteUI/igniteui-jquery#145: _restoreGroupBy ungroups unbound columns while the grid binds its data, and the
 				grid binds and renders the data right after its features. Rebinding here ran a second, nested
 				dataBind that left the unbound columns empty, and while the grid was created it showed a
 				loading indicator that did not exist yet. */
@@ -5805,7 +5805,7 @@ groupedColumns: this._tempGroupedColumns,
 					this.grid.dataSource.settings.sorting.expressions = se;
 					this.grid.dataSource.settings.sorting.defaultFields = se;
 
-					/* #149: ungroupByColumn removes the column from options.groupedColumns, which is the
+					/* IgniteUI/igniteui-jquery#149: ungroupByColumn removes the column from options.groupedColumns, which is the
 					same array as _optionsGC, so walk a copy; and it must not rebind the data (see _rebind) */
 					gcs = this._optionsGC.slice(0);
 					this._restoringGroupBy = true;

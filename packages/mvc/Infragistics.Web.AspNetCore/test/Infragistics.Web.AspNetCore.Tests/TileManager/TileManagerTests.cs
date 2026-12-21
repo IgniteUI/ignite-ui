@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Infragistics.Web.AspNetCore.Tests.TileManager
 {
-    /// <summary>The splitter options of the TileManager helper (#68).</summary>
+    /// <summary>The splitter options of the TileManager helper (IgniteUI/igniteui-jquery#68).</summary>
     public class TileManagerTests
     {
         private static async Task<string> RenderAsync(System.Func<TileManagerWrapper, TileManagerWrapper> options)

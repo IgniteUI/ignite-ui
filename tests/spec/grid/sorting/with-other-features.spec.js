@@ -207,7 +207,7 @@ describe('igGridSorting with igGridFiltering', () => {
         expect([shown.slice(0, 4), shown.slice(4)].map((part) => part.toSorted((a, b) => a - b))).toEqual([[4, 6, 7, 8], [5, 9]]);
     });
 
-    // #189: Apply in the sorting dialog bound only the data source again when it removed the last sort,
+    // IgniteUI/igniteui-jquery#189: Apply in the sorting dialog bound only the data source again when it removed the last sort,
     // and the rows the filter hides came back.
     it('keeps the filter when the last sorted column is unsorted in the sorting dialog', async () => {
         const $grid = await productsGrid({

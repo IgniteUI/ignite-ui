@@ -32,8 +32,8 @@ namespace Infragistics.Web.AspNetCore.Tests.Grid
     }
 
     /// <summary>
-    /// The features that make GridModel.GetData() fail without the request (#65): those whose TransformDataSource reads
-    /// the request's parameters, by each feature's own rule for its Type, also in child layouts (review of #106).
+    /// The features that make GridModel.GetData() fail without the request (IgniteUI/igniteui-jquery#65): those whose TransformDataSource reads
+    /// the request's parameters, by each feature's own rule for its Type, also in child layouts (review of IgniteUI/igniteui-jquery#106).
     /// </summary>
     public class GridRemoteFeatureTests
     {

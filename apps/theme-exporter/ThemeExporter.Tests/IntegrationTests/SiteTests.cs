@@ -133,7 +133,7 @@ namespace Infragistics.ThemeExporter.Tests.IntegrationTests
             Assert.AreEqual("infragistics.LESS.default.zip", less.Content.Headers.ContentDisposition.FileName);
         }
 
-        /// <summary>#81: a download names a theme and a kind, never a file.</summary>
+        /// <summary>IgniteUI/igniteui-jquery#81: a download names a theme and a kind, never a file.</summary>
         [TestMethod]
         public async Task NoRequestReadsAFileOutsideTheProduct()
         {

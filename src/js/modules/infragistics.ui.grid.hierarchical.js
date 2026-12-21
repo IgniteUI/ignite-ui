@@ -3631,7 +3631,7 @@ parentrow: parentrow,
 					}
 				}
 				/* render separators only for created child grids, before _expand: without animations it
-				measures the expanded row at once, and the virtual scrollbar must include the separators (#134) */
+				measures the expanded row at once, and the virtual scrollbar must include the separators (IgniteUI/igniteui-jquery#134) */
 				for (i = 1; i < createdChildGrids.length; i++) {
 					tmpgrid = createdChildGrids[ i ].data("igGrid");
 					if (tmpgrid) {

@@ -373,7 +373,7 @@
 			worksheetName: "Sheet1"
 		},
 		init: function () {
-			// #235: a deep copy, so that _enableFeaturesAsInGrid writes into this exporter's gridFeatureOptions,
+			// IgniteUI/igniteui-jquery#235: a deep copy, so that _enableFeaturesAsInGrid writes into this exporter's gridFeatureOptions,
 			// not into the defaults every later export starts from
 			this.settings = $.extend(true, {}, this.settings);
 			this.callbacks = $.extend({}, this.callbacks);
@@ -722,7 +722,7 @@ xlRow: xlRow
 				this._exportedProps = [];
 			}
 
-			// #236: child rows move the table's end as they are written (_shouldResizeTableRegion);
+			// IgniteUI/igniteui-jquery#236: child rows move the table's end as they are written (_shouldResizeTableRegion);
 			// the top-level records after the last child row belong to the table too
 			if (wasRowExportingCancelled || this._shouldResizeTableRegion) {
 				this._recalculateTableEnd();
@@ -1090,7 +1090,7 @@ xlRow: xlRow
 			    if (!isHeader && gridColumn.dataType === "date" &&
 					$.ig.util.getType(cellValue) === "string") {
 					// H.P. February 5th 2019 fix bug #260932 - IgGridExcelExporter does not properly parse ISo 8601 date string
-					// #231: Date.parse cannot read the "/Date(milliseconds)/" strings of the MVC wrapper (bug 238473)
+					// IgniteUI/igniteui-jquery#231: Date.parse cannot read the "/Date(milliseconds)/" strings of the MVC wrapper (bug 238473)
 					jsonDate = /^\/Date\((-?\d+)/.exec(cellValue);
 					cellValue = jsonDate ? new Date(parseInt(jsonDate[ 1 ], 10)) : new Date(Date.parse(cellValue));
 			    }

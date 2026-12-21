@@ -13,7 +13,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
 {
     /// <summary>
     /// The samples' server side through the ASP.NET Core wrappers of this repository (packages/mvc), in English and
-    /// Japanese: the defects of #57 that showed in the samples. Left out of the build against the published package
+    /// Japanese: the defects of IgniteUI/igniteui-jquery#57 that showed in the samples. Left out of the build against the published package
     /// (-p:IgniteUIWrapperSource=package), which still has them. The wrapper's own tests are in
     /// packages/mvc/Infragistics.Web.AspNetCore/test.
     /// </summary>
@@ -49,7 +49,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             return client;
         }
 
-        // The requests of the tree grid samples (#58), as igTreeGrid sends them.
+        // The requests of the tree grid samples (IgniteUI/igniteui-jquery#58), as igTreeGrid sends them.
         private const string TreeGridOptions = "pk=ID&dataLevelKey=__ig_options.dataLevel&expandedKey=__ig_options.expanded&childDataKey=Employees&initialExpandDepth=-1";
         private const string TreeGridFeatures = "sorting.fromLevel=0&sorting.toLevel=-1&filtering.fromLevel=0&filtering.toLevel=-1&__matchFiltering=__matchFiltering"
             + "&filtering.displayMode=showWithAncestors&page=0&pageSize=3&paging.mode=rootLevelOnly&paging.contextRowMode=none&" + TreeGridOptions;
@@ -82,7 +82,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [TestMethod]
         public async Task CategoryChartSampleRendersTheChartsContainer()
         {
-            // #59: the helper wrote the text "Microsoft.AspNetCore.Mvc.Rendering.TagBuilder" instead of the container.
+            // IgniteUI/igniteui-jquery#59: the helper wrote the text "Microsoft.AspNetCore.Mvc.Rendering.TagBuilder" instead of the container.
             foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
             {
                 using HttpClient client = Client(factory);
@@ -96,7 +96,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [TestMethod]
         public async Task TreeLoadOnDemandAnswersWithTheProducts()
         {
-            // #60: expanding a category of tree/aspnet-mvc-load-on-demand got one empty object per product.
+            // IgniteUI/igniteui-jquery#60: expanding a category of tree/aspnet-mvc-load-on-demand got one empty object per product.
             const string url = "/aspnet/Tree/tree-data-on-demand?&path=ID:1/@Products"
                 + "&binding=textKey:ProductName,primaryKey:ID,valueKey:ID,expandedKey:__expanded__,checkedKey:__checked__&depth=0";
             foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
@@ -135,7 +135,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [TestMethod]
         public async Task UploadOfTheSameFileAgainIsRefusedWithTheSamplesMessage()
         {
-            // #61: the answer was UTF-16, which igUpload cannot read, so the refused upload of
+            // IgniteUI/igniteui-jquery#61: the answer was UTF-16, which igUpload cannot read, so the refused upload of
             // file-upload/upload-progress-manager (serverID3) looked uploaded.
             foreach ((SamplesBrowserFactory factory, string message) in new[]
             {
@@ -160,7 +160,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [TestMethod]
         public async Task UploadOverTheSizeLimitIsReportedAsTooLarge()
         {
-            // #62: without the app's buffering, the module's synchronous flush failed on this path.
+            // IgniteUI/igniteui-jquery#62: without the app's buffering, the module's synchronous flush failed on this path.
             foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
             {
                 using HttpClient client = Client(factory);
@@ -177,7 +177,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [TestMethod]
         public async Task UploadStatusHandlerAnswersOnlyItsPath()
         {
-            // #63: the handler answered every request with key and command parameters, whatever its path, and the
+            // IgniteUI/igniteui-jquery#63: the handler answered every request with key and command parameters, whatever its path, and the
             // rest of the pipeline then ran on the started response.
             foreach ((SamplesBrowserFactory factory, string message) in new[]
             {
@@ -209,7 +209,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [DataRow("/htmlsamples/grid/customize-updating.html", DisplayName = "grid/customize-updating on its own")]
         public async Task UploadStatusOfAPageInAFolderIsAnswered(string page)
         {
-            // The review of #63's fix: grid/customize-updating's igUpload has the default URLs, which are relative to the
+            // The review of IgniteUI/igniteui-jquery#63's fix: grid/customize-updating's igUpload has the default URLs, which are relative to the
             // page, so its status requests go to /grid/IGUploadStatusHandler.ashx; the handler answered only the root's.
             string status = new Uri(new Uri("http://localhost" + page), "IGUploadStatusHandler.ashx").AbsolutePath;
             string module = new Uri(new Uri("http://localhost" + page), UploadModule.TrimStart('/')).AbsolutePath;
@@ -242,7 +242,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [TestMethod]
         public async Task HierarchicalGridSamplesPageSortAndFilterOnTheServer()
         {
-            // #65: GetData() ignored these parameters unless the model was created with the request, as the samples' are.
+            // IgniteUI/igniteui-jquery#65: GetData() ignored these parameters unless the model was created with the request, as the samples' are.
             foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
             {
                 using HttpClient client = AjaxClient(factory);
@@ -266,7 +266,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [TestMethod]
         public async Task GridAndComboDataActionsWriteTheirWholeAnswer()
         {
-            // #67: LargeJsonResult (and ComboJsonResult) completed before the body was written.
+            // IgniteUI/igniteui-jquery#67: LargeJsonResult (and ComboJsonResult) completed before the body was written.
             foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
             {
                 using HttpClient client = AjaxClient(factory);
@@ -284,7 +284,7 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         [TestMethod]
         public async Task TileManagerSampleHasACollapsibleSplitter()
         {
-            // #68: the wrapper had no SplitterOptions, so the sample's view could not set them.
+            // IgniteUI/igniteui-jquery#68: the wrapper had no SplitterOptions, so the sample's view could not set them.
             foreach (SamplesBrowserFactory factory in new[] { _english, _japanese })
             {
                 using HttpClient client = Client(factory);

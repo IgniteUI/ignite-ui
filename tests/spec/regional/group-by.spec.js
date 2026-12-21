@@ -83,7 +83,7 @@ describe('igGridGroupBy with the regional option', () => {
         expect(shownSummaries($grid)).toEqual(expectedSummaries('en-GB', 'de'));
     });
 
-    // #229: after a change of the regional option, a grouped grid with group summaries wrote the
+    // IgniteUI/igniteui-jquery#229: after a change of the regional option, a grouped grid with group summaries wrote the
     // values of the records into the summary rows and into the data rows of other records.
     it("formats the cells and the group summaries again when the grid's regional option changes", async () => {
         const $grid = await groupedGrid({ groupBy: { groupSummaries: true } });

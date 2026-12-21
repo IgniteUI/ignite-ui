@@ -206,8 +206,8 @@ app.UseWhen(context => context.Request.Path.Value.Contains("ig_fua34sf345sdf13sd
 #if IGNITEUI_WRAPPER_PACKAGE
     // Workarounds for two defects of the published package's UploadModuleMiddleware, fixed in packages/mvc:
     //  - it writes its XML answer as UTF-16 bytes, which igUpload cannot read, so server-side errors and messages (file
-    //    too large, upload cancelled by a server event) never reached the page (#61);
-    //  - it flushes the response synchronously, which Kestrel refuses (#62).
+    //    too large, upload cancelled by a server event) never reached the page (IgniteUI/igniteui-jquery#61);
+    //  - it flushes the response synchronously, which Kestrel refuses (IgniteUI/igniteui-jquery#62).
     // The answer is buffered (so the flush goes to memory) and re-encoded as UTF-8, as the MVC 5 module wrote it.
     upload.Use(async (context, next) =>
     {
@@ -243,7 +243,7 @@ app.MapWhen(IsUploadStatusRequest, status =>
     status.UseSampleText(context => SampleText.ForControl(context, "file-upload"));
     status.UseUploadHandlerMiddleware();
     // The published package's handler answers any request with key/command parameters and then calls the next
-    // middleware (#63, fixed in packages/mvc): give it a branch of its own and end the branch there.
+    // middleware (IgniteUI/igniteui-jquery#63, fixed in packages/mvc): give it a branch of its own and end the branch there.
     status.Run(context => Task.CompletedTask);
 });
 #else

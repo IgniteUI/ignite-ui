@@ -160,7 +160,7 @@
 				iggriddatarendered: handler,
 				iggridvirtualrecordsrender: handler,
 				iggridcolumnscollectionmodified: handler,
-				/* #245: every handler _bridgeGrid binds */
+				/* IgniteUI/igniteui-jquery#245: every handler _bridgeGrid binds */
 				iggridcolumnfixingcolumnfixed: handler,
 				igcontroldestroyed: this._gridDestroyedHandler
 				/* iggriduisoftdirty: handler,
@@ -497,7 +497,7 @@
 			});
 		},
 		_gridDestroyed: function (evt) {
-			/* #245: the bridge goes with its grid. The event bubbles up from the grids of child layouts,
+			/* IgniteUI/igniteui-jquery#245: the bridge goes with its grid. The event bubbles up from the grids of child layouts,
 			which have bridges of their own. */
 			if (evt.target === this.element[ 0 ]) {
 				this.destroy();

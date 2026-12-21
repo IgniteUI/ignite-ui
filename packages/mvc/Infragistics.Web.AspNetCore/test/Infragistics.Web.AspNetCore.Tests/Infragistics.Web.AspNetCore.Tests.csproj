@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Tests of the ASP.NET Core wrappers (Infragistics.Web.AspNetCore, #18): the markup and scripts the helpers render,
+    Tests of the ASP.NET Core wrappers (Infragistics.Web.AspNetCore, IgniteUI/igniteui-jquery#18): the markup and scripts the helpers render,
     the data the models and action filters answer with, and the upload middleware, against in-memory data and an
     in-memory server (TestServer). They run on net10.0 against the wrapper's net10.0 build:
       dotnet test packages/mvc/Infragistics.Web.AspNetCore/test/Infragistics.Web.AspNetCore.Tests

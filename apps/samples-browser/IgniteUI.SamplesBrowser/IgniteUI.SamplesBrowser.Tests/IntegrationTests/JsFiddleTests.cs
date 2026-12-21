@@ -13,7 +13,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
 {
     /// <summary>
-    /// "Show In JsFiddle" in the code viewer (#78): the link, and the page at /{control}/{sample}/jsfiddle that posts the
+    /// "Show In JsFiddle" in the code viewer (IgniteUI/igniteui-jquery#78): the link, and the page at /{control}/{sample}/jsfiddle that posts the
     /// sample to jsFiddle, in English and in Japanese.
     /// </summary>
     [TestClass]

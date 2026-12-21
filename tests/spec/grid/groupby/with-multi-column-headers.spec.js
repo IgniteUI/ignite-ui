@@ -145,7 +145,7 @@ describe('igGridGroupBy with igGridMultiColumnHeaders', () => {
             expect(shownColumnKeys($grid)).toEqual(COLUMN_KEYS);
         });
 
-        // #149: after that dataBind every cell of the unbound column was empty until the next dataBind.
+        // IgniteUI/igniteui-jquery#149: after that dataBind every cell of the unbound column was empty until the next dataBind.
         // Ungrouping ran a second, nested dataBind inside it.
         it('shows the values of the unbound column after dataBind ungroups it', async () => {
             const $grid = await groupedByUnbound();
@@ -159,7 +159,7 @@ describe('igGridGroupBy with igGridMultiColumnHeaders', () => {
                 .toEqual(rows.map((row) => String(Number(row.getAttribute('data-id')) % 3)));
         });
 
-        // #149: with two grouped unbound columns, the one after the first ungrouped column was skipped
+        // IgniteUI/igniteui-jquery#149: with two grouped unbound columns, the one after the first ungrouped column was skipped
         // (the loop walked the array ungroupByColumn removes from).
         it('ungroups every grouped unbound column on dataBind and shows their values', async () => {
             const $grid = await stockGrid({
@@ -185,7 +185,7 @@ describe('igGridGroupBy with igGridMultiColumnHeaders', () => {
             expect(rows.map((row) => cellOf(window.jQuery(row), 'Parity').text())).toEqual(rows.map((row) => String(id(row) % 2)));
         });
 
-        // #145: creating the grid threw "Cannot read properties of undefined (reading 'show')". It now
+        // IgniteUI/igniteui-jquery#145: creating the grid threw "Cannot read properties of undefined (reading 'show')". It now
         // starts ungrouped, as every data bind leaves it: with local grouping the unbound values do
         // not exist yet when the data is grouped (_restoreGroupBy, since bug 166528).
         it('creates a grid set to be grouped by it from the start, ungrouped and with its values', async () => {
