@@ -131,8 +131,10 @@ it from its content root (the project folder); only the folders above that hold 
   URLs and answers: `products` (and `products/{id}`), `employees`, `categories`, `invoices`, `customers`,
   `customers-with-orders`, `orders` (with PUT, POST and DELETE for grid/rest-editing) and `gridperformance`.
   The HTML samples load it from `https://www.igniteui.com/api/…` with JSONP: a GET with `callback=` is answered
-  as `callback({ "d" : { "results": … }})`. The OData v3 query options that igDataSource and igCombo send
-  (`$filter`, `$orderby`, `$skip`, `$top`, `$select`, `$inlinecount=allpages`) are applied by
+  as `callback({ "d" : { "results": … }})`. A sample with `callback=?` in its URL sets no `responseDataType`, or
+  `"jsonp"`: with `"json"`, jQuery still sends a JSONP request and igDataSource fails on the answer. The OData v3
+  query options that igDataSource and igCombo send (`$filter`, `$orderby`, `$skip`, `$top`, `$select`,
+  `$inlinecount=allpages`) are applied by
   `Application/Model/Util/ODataQuery.cs`; ASP.NET Core OData supports only OData v4, which has no
   `$inlinecount` or `substringof`. Differences from the old service: with `$filter`, `$inlinecount` counts the
   filtered records (it counted all of them); JSONP is served as `application/javascript`; the callback must be
