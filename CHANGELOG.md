@@ -225,6 +225,11 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 - Editors: `destroy` of an editor created on a `<div>` removes the editor's `mousemove` handler from the element,
   and igCheckboxEditor's `keyup` and `keypress` handlers too. They used to stay, which kept the destroyed editor in
   memory and its events firing. ([#2321](https://github.com/IgniteUI/ignite-ui/issues/2321))
+- Editors: with jQuery 1.9, destroying an editor created on an `<input>` or a `<span>` no longer throws
+  `NotFoundError: Failed to execute 'insertBefore' on 'Node'` while an igValidator that the page created on the
+  editor's element or on its form validates it. `destroy` stopped half way and took the element the editor was
+  created on out of the page. An editor's own validator, from `validatorOptions`, was not affected.
+  ([#2309](https://github.com/IgniteUI/ignite-ui/issues/2309))
 - igCheckboxEditor: a click on the `<label>` of a read-only checkbox no longer changes what its form submits. The
   checkbox kept its state, but its hidden input was toggled, so the form sent a value the checkbox did not show, or
   left out the one it showed. A script that clicked the input did the same.

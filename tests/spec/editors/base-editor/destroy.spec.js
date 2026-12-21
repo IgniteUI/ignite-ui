@@ -1,6 +1,6 @@
 // igBaseEditor: destroy gives the page back the element the editor was created on, as it was.
 import { describe, expect, it } from 'vitest';
-import { fixture } from '#harness';
+import { fixture, track } from '#harness';
 import { createEditor, loadEditors } from '../editors.js';
 
 const $ = await loadEditors();
@@ -41,5 +41,28 @@ describe('igBaseEditor destroy', () => {
 
         expect(handlers(editor.element[0])).toEqual({});
         expect(editor.element.children()).toHaveLength(0);
+    });
+
+    // #2309: until it was fixed, with jQuery 1.9 destroy threw while an igValidator the page created
+    // validated the editor, and the element was left out of the page. The validator shows its message
+    // with an igNotifier on the editor's container, right after the container.
+    it.each([
+        ['input', 'element'], ['input', 'form'], ['span', 'element'], ['span', 'form'],
+    ])('gives back the <%s> in its place when an igValidator on the %s validates it', (tag, on) => {
+        const $form = $('<form action=""></form>').appendTo(fixture());
+        const editor = createEditor('igTextEditor', {}, { tag, parent: $form[0] });
+        const next = $('<input type="text">').appendTo($form)[0];
+        if (on === 'element') {
+            track(editor.element, 'igValidator').igValidator({ required: true });
+        } else {
+            track($form, 'igValidator').igValidator({ fields: [{ selector: editor.element, required: true }] });
+        }
+        const element = editor.element[0];
+        expect(editor.container().next()[0]).toHaveClass('ui-ignotify');
+
+        expect(() => editor.call('destroy')).not.toThrow();
+
+        expect(element.outerHTML).toBe(`<${tag} id="${element.id}">${tag === 'input' ? '' : `</${tag}>`}`);
+        expect([...$form[0].childNodes]).toEqual([element, next]);
     });
 });
