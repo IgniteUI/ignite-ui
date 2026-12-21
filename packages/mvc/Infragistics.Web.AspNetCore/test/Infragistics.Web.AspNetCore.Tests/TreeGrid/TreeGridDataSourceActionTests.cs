@@ -20,7 +20,7 @@ namespace Infragistics.Web.AspNetCore.Tests.TreeGrid
         }
     }
 
-    /// <summary>[TreeGridDataSourceAction] on the tree grid's AJAX requests (#58).</summary>
+    /// <summary>[TreeGridDataSourceAction] on the tree grid's AJAX requests (IgniteUI/igniteui-jquery#58).</summary>
     public class TreeGridDataSourceActionTests
     {
         private const string TreeGridRequest = "/treegrid/data?pk=ID&childDataKey=Employees&initialExpandDepth=-1";

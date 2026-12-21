@@ -132,7 +132,7 @@ describe('igGridExcelExporter: an igHierarchicalGrid', () => {
         }));
     });
 
-    // #231: a date the data holds as a "/Date(…)/" string, as the MVC wrapper sends it, is exported as
+    // IgniteUI/igniteui-jquery#231: a date the data holds as a "/Date(…)/" string, as the MVC wrapper sends it, is exported as
     // a date (bug 238473); from the fix for bug 260932 (ISO 8601 strings) on it was exported as "NaN".
     it('exports dates the data holds as /Date(…)/ strings as Excel dates', async () => {
         const created = (id) => 1448357320508 + id * 86400000;

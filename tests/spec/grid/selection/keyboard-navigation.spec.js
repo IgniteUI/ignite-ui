@@ -130,7 +130,7 @@ describe('igGridSelection keyboard navigation', () => {
             expect(scrollPosition($grid)).toEqual({ top: 0, left: 0 });
         });
 
-        // #180: the first Left or Right that wrapped around after a cell was selected through the API,
+        // IgniteUI/igniteui-jquery#180: the first Left or Right that wrapped around after a cell was selected through the API,
         // without a click, threw: the selection history a click starts was missing.
         it('goes from a first cell selected with selectCell to the last cell of the last row with Left', async () => {
             const $grid = await smallGrid();
@@ -147,7 +147,7 @@ describe('igGridSelection keyboard navigation', () => {
             expect(inView($grid, cellOf($grid, 59, 'SafetyStockLevel'))).toBe('in view');
         });
 
-        // #180, the other direction.
+        // IgniteUI/igniteui-jquery#180, the other direction.
         it('goes from a last cell selected with selectCell to the first cell of the next row with Right', async () => {
             const $grid = await smallGrid();
             const last = $grid.igGrid('option', 'columns').length - 1;

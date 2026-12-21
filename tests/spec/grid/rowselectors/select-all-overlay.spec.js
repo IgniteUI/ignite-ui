@@ -30,7 +30,7 @@ const headerCheckbox = ($grid) => $grid.igGrid('headersTable').find("th.ui-iggri
 const overlay = ($grid, kind) => $grid.igGrid('container').find(`#${$grid.attr('id')}_${kind}_all_overlay`);
 
 describe('igGridRowSelectors select-all overlay', () => {
-    // #133, a jQuery 4 regression: changeLocale finds the overlay by its
+    // IgniteUI/igniteui-jquery#133, a jQuery 4 regression: changeLocale finds the overlay by its
     // data-rs-overlay attribute, which jQuery 4's .attr(name, false) removes from the deselect-all
     // overlay, so that overlay kept its old text.
     it('takes new texts from changeLocale, also in the deselect-all overlay', async () => {

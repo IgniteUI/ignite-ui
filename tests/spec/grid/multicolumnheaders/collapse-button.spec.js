@@ -110,7 +110,7 @@ describe('igGridMultiColumnHeaders collapse button', () => {
         expect(shownColumnKeys($grid)).toEqual(['CompanyName', 'ContactName', 'City']);
     });
 
-    // #133, a jQuery 4 regression: the buttons are found by their
+    // IgniteUI/igniteui-jquery#133, a jQuery 4 regression: the buttons are found by their
     // data-expanded-state attribute, which jQuery 4's .attr(name, false) removes, so a collapsed
     // group's button kept the "Expand" tooltip after it was expanded again.
     it('says what a click will do in its tooltip, also after the group is collapsed and expanded', async () => {
@@ -127,7 +127,7 @@ describe('igGridMultiColumnHeaders collapse button', () => {
         expect(tooltips()).toEqual(['Collapse', 'Expand']);
     });
 
-    // #133: changeLocale finds the buttons the same way, so on jQuery 4 it skipped
+    // IgniteUI/igniteui-jquery#133: changeLocale finds the buttons the same way, so on jQuery 4 it skipped
     // the button of a collapsed group.
     it('takes new tooltips from changeLocale, also on the button of a collapsed group', async () => {
         const $grid = await customersGrid();

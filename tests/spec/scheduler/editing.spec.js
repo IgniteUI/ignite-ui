@@ -100,7 +100,7 @@ describe.skipIf(dialogBlocked)('igScheduler editing an appointment in the appoin
         await waitHidden(appointmentPopover);
     });
 
-    // #293: the class was set with jQuery UI's dialogClass option, which jQuery UI 1.14 ignores.
+    // IgniteUI/igniteui-jquery#293: the class was set with jQuery UI's dialogClass option, which jQuery UI 1.14 ignores.
     it('gives the appointment dialog its class, whose styles make it 500px wide', async () => {
         const { $scheduler, appointment } = await schedulerWithAppointment();
 

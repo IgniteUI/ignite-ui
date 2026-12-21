@@ -35,7 +35,7 @@ namespace Infragistics.Web.AspNetCore.Tests.Upload
         [Fact]
         public async Task AnswersARefusedUploadWithTheErrorAndTheServerMessageInUtf8()
         {
-            // #61: the answer was UTF-16, so igUpload never saw <error> and the refused upload looked uploaded.
+            // IgniteUI/igniteui-jquery#61: the answer was UTF-16, so igUpload never saw <error> and the refused upload looked uploaded.
             const string message = "既にアップロードされています: a.txt";
             UploadProgressManager.Instance.AddStartingUploadEventHandler("utf8-refuse", (sender, args) =>
             {
@@ -54,7 +54,7 @@ namespace Infragistics.Web.AspNetCore.Tests.Upload
             Assert.False(System.IO.File.Exists(System.IO.Path.Combine(site.Folder, "a.txt")));
         }
 
-        // #62: the server of these tests refuses synchronous I/O, as Kestrel and IIS do by default.
+        // IgniteUI/igniteui-jquery#62: the server of these tests refuses synchronous I/O, as Kestrel and IIS do by default.
 
         [Fact]
         public async Task AnswersTheFileSizeProbeWithoutSynchronousIO()

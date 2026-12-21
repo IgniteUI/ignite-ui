@@ -9,7 +9,7 @@ using Xunit;
 
 namespace Infragistics.Web.AspNetCore.Tests.Tree
 {
-    /// <summary>The data TreeModel answers igTree's load on demand requests with (#60).</summary>
+    /// <summary>The data TreeModel answers igTree's load on demand requests with (IgniteUI/igniteui-jquery#60).</summary>
     public class TreeModelTests
     {
         // What igTree sends for its bindings.

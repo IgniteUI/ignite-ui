@@ -8,7 +8,7 @@
 		<requireLicenseAcceptance>false</requireLicenseAcceptance>
 		<description>Infragistics.Web.AspNetCore$lang$ Class Library $ConfigName$</description>
 		<!-- No dependency on the IgniteUI package (the client files, with its jQuery packages): projects of these target
-		     frameworks cannot use its content/ folder, and get the client files from npm or the CDN (#69). -->
+		     frameworks cannot use its content/ folder, and get the client files from npm or the CDN (IgniteUI/igniteui-jquery#69). -->
 		<dependencies>
 			<group targetFramework=".NET5.0">
 				<dependency id="Microsoft.AspNetCore.Mvc.NewtonsoftJson" version="5.0.0" exclude="Build,Analyzers" />

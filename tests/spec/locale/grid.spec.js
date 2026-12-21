@@ -139,7 +139,7 @@ describe('igGrid in other languages', () => {
             expect($overlay.find('a[data-rs-select-all]').text()).toBe(selectAll);
         });
 
-        // #237: the Bulgarian deselectedRecordsText had the placeholder ${checked}, where
+        // IgniteUI/igniteui-jquery#237: the Bulgarian deselectedRecordsText had the placeholder ${checked}, where
         // igGridRowSelectors puts the number of deselected records in ${unchecked}.
         it.each(LANGUAGES)('offers to deselect the records of every page in $name, with the number of records deselected', async ({ language }) => {
             const $grid = await productsGrid({
@@ -276,7 +276,7 @@ describe('igGrid in other languages', () => {
             expect(chooser.cancelButton().text()).toBe(t('columnChooserButtonCancelText'));
         });
 
-        // #237: the Japanese resources had columnChooserShowText and columnChooserHideText swapped, so
+        // IgniteUI/igniteui-jquery#237: the Japanese resources had columnChooserShowText and columnChooserHideText swapped, so
         // the button that hides a column read 表示 (show) and the one that shows it 非表示 (hide).
         it('labels the column chooser button that hides a column 非表示 and the one that shows it 表示 in Japanese', async () => {
             const $grid = await hidingAndMovingGrid('ja');

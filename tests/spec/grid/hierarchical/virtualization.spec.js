@@ -110,7 +110,7 @@ describe('igHierarchicalGrid with continuous virtualization', () => {
         }
     });
 
-    // #134: without expand animations, the scrollbar grew by the height of a row's child grids
+    // IgniteUI/igniteui-jquery#134: without expand animations, the scrollbar grew by the height of a row's child grids
     // without the separator between them, which was added after the row was measured. With enough
     // rows expanded, the scrollbar ended before the records the grid had not rendered yet, and they
     // could not be scrolled to.

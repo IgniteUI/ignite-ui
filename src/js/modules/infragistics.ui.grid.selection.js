@@ -1678,7 +1678,7 @@
 				hierRowSkip = this.options.skipChildren ? "[data-container=true]" : "",
 				lastSmallSelection;
 
-			/* #180: a cell can become active without a click (selectCell, selectCellById, focus), and then
+			/* IgniteUI/igniteui-jquery#180: a cell can become active without a click (selectCell, selectCellById, focus), and then
 			the selection history that _mouseUp starts is missing; the code that wraps Left and Right around
 			to another row reads it. Start it from the active cell, as a click on it would. */
 			if (!this._selectionHistory || !this._selectionHistory.length) {

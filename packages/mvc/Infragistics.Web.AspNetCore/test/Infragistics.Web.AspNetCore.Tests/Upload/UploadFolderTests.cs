@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Infragistics.Web.AspNetCore.Tests.Upload
 {
-    /// <summary>Where the upload middleware writes the files (UploadAppSettings.FileUploadPath, #64).</summary>
+    /// <summary>Where the upload middleware writes the files (UploadAppSettings.FileUploadPath, IgniteUI/igniteui-jquery#64).</summary>
     [Collection(UploadCollection.Name)]
     public class UploadFolderTests
     {

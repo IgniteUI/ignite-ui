@@ -65,7 +65,7 @@ describe('igLoader with wildcard resources', () => {
         expect(duplicates(loaded.scripts)).toEqual([]);
         expect(duplicates(loaded.styles)).toEqual([]);
         // Left out: the AMD wrapper of the tree grid's multi-column headers misspells a dependency
-        // (`./infragistics.ui.grid.mullticolumnheaders`, listed in #14), so its dependencies cannot be
+        // (`./infragistics.ui.grid.mullticolumnheaders`, listed in IgniteUI/igniteui-jquery#14), so its dependencies cannot be
         // read (the resource map names the right file); the wrapper of the annotation module names
         // the visual data modules, which it does not need to load and `igDataChart.*` loads after it.
         const unchecked = ['modules/infragistics.ui.treegrid.multicolumnheaders.js', 'modules/infragistics.datachart_annotation.js'];

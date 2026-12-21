@@ -1325,7 +1325,7 @@
 						return;
 					}
 					len = currColumn.children.length;
-					/* #127: the children need their own index; reusing i skipped the keys after a multi-column
+					/* IgniteUI/igniteui-jquery#127: the children need their own index; reusing i skipped the keys after a multi-column
 					header, or looped forever when the header came later in the list than it has children. */
 					for (j = 0; j < len; j++) {
 						cols.push(currColumn.children[ j ].key);

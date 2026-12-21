@@ -79,7 +79,7 @@ describe('igGridExcelExporter: an igTreeGrid', () => {
         expect(tableSummary(worksheet)).toEqual({ name: 'Table1', style: 'TableStyleMedium1', range: `A1:F${rows.length + 1}` });
     });
 
-    // #236: the table ended at the last child row, so the top-level records without children after
+    // IgniteUI/igniteui-jquery#236: the table ended at the last child row, so the top-level records without children after
     // it were outside the table.
     it('ends the table at the last row when the last top-level records have no children', async () => {
         const $grid = await createTreeGrid({

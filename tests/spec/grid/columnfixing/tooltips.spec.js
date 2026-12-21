@@ -76,7 +76,7 @@ describe('igGridColumnFixing with igGridTooltips', () => {
             await expectTooltipNextTo($grid, cellOf($grid, 1, 'ProductDescription'), 'beer1');
         });
 
-        // #210: destroy unbinds igGridTooltips' mouse handlers from the <tbody> of both parts.
+        // IgniteUI/igniteui-jquery#210: destroy unbinds igGridTooltips' mouse handlers from the <tbody> of both parts.
         it('leaves no handlers on the rows of either part once it is destroyed', async () => {
             const $grid = await unitsInStockFixed();
             await hoverCell($grid, cellOf($grid, 2, 'UnitsInStock'));

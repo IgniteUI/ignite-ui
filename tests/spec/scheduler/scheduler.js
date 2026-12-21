@@ -486,7 +486,7 @@ export function dialogBlockedByOssDefect() {
 
 /**
  * The appointment dialog (its jQuery UI `.ui-dialog`), found by its form rather than by its class
- * `ui-igscheduler-appointment-dialog`, which a test checks (#293).
+ * `ui-igscheduler-appointment-dialog`, which a test checks (IgniteUI/igniteui-jquery#293).
  */
 export function appointmentDialog() {
     return jq()('.ui-dialog').has('.ui-igscheduler-appointment-dialog-form');

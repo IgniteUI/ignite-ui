@@ -2010,7 +2010,7 @@
 					this.grid._trigger(this.grid.events.dataBound, null, {owner: this.grid});*/
 					if (this.grid.dataSource.settings.sorting.expressions.length === 0 && oldExprsLen > 0 &&
 						this.grid.dataSource.settings.sorting.defaultFields.length === 0) {
-						/* #189: bind the grid, not only its data source, which dropped a local filter
+						/* IgniteUI/igniteui-jquery#189: bind the grid, not only its data source, which dropped a local filter
 						(as unsortColumn does since bug 264562) */
 						this.grid.dataBind();
 					} else {

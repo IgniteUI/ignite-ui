@@ -32,7 +32,7 @@
     The ASP.NET Core wrappers. By default the source in this repository, packages/mvc/Infragistics.Web.AspNetCore,
     so the samples browser is built and deployed with the wrappers of the same commit or release tag. Build with
     -p:IgniteUIWrapperSource=package to use the published Infragistics.Web.AspNetCore package instead
-    (-p:IgniteUIWrapperVersion=… selects its version). The package still has defects that the source fixes (#57): that
+    (-p:IgniteUIWrapperVersion=… selects its version). The package still has defects that the source fixes (IgniteUI/igniteui-jquery#57): that
     build defines IGNITEUI_WRAPPER_PACKAGE, which keeps the app's workarounds for them (Program.cs,
     Application/PublishedWrapperPackage.cs).
   -->
@@ -72,7 +72,7 @@
     <PackageReference Include="SkiaSharp.HarfBuzz" Version="2.88.9" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
     <!-- SkiaSharp brings its native libraries for Windows and macOS only; the exports fail on Linux without these
-         (#77). They match SkiaSharp and the HarfBuzzSharp of SkiaSharp.HarfBuzz. Linux also needs libfontconfig1. -->
+         (IgniteUI/igniteui-jquery#77). They match SkiaSharp and the HarfBuzzSharp of SkiaSharp.HarfBuzz. Linux also needs libfontconfig1. -->
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="2.88.9" />
     <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="7.3.0.3" />
   </ItemGroup>

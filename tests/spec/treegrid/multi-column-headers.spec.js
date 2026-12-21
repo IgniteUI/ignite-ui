@@ -11,7 +11,7 @@ import { expander, expansionColumnCell, row, rows, tasksTreeGrid } from './treeg
 
 await loadIgnite({ modules: ['igTreeGrid', 'igGridMultiColumnHeaders'] });
 // The AMD wrapper of igTreeGridMultiColumnHeaders names a misspelt dependency
-// (`./infragistics.ui.grid.mullticolumnheaders`, listed in #14), which the harness cannot resolve, so
+// (`./infragistics.ui.grid.mullticolumnheaders`, listed in IgniteUI/igniteui-jquery#14), which the harness cannot resolve, so
 // its file is added by hand once igGridMultiColumnHeaders is loaded.
 await new Promise((resolve, reject) => {
     const script = document.createElement('script');

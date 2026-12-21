@@ -80,7 +80,7 @@ namespace Infragistics.Web.AspNetCore.Tests.Grid
         public LargeJsonResult ChildrenWithoutTheRequest(string path, string layout) => Hierarchical(new GridModel()).GetData(path, layout);
     }
 
-    /// <summary>GridModel.GetData and the request's remote paging, sorting and filtering (#65).</summary>
+    /// <summary>GridModel.GetData and the request's remote paging, sorting and filtering (IgniteUI/igniteui-jquery#65).</summary>
     public class GridModelRequestTests
     {
         private const string SecondPageSortedDescending = "?page=1&pageSize=2&sort(Name)=desc";

@@ -22,7 +22,7 @@ namespace Infragistics.Web.AspNetCore.Tests.Util
         }
     }
 
-    /// <summary>LargeJsonResult, which the models return from GetData (#67).</summary>
+    /// <summary>LargeJsonResult, which the models return from GetData (IgniteUI/igniteui-jquery#67).</summary>
     public class LargeJsonResultTests
     {
         /// <summary>A response body whose writes complete only after a while, as a network's can.</summary>

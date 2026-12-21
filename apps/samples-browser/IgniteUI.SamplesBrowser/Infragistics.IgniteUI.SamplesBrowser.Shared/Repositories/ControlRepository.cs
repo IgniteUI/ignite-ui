@@ -70,7 +70,7 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Repositories
 
         private ClientRuntime GetClientRuntime()
         {
-            // Every control of the catalog is jQuery UI; the jQuery Mobile ones were never released (#88).
+            // Every control of the catalog is jQuery UI; the jQuery Mobile ones were never released (IgniteUI/igniteui-jquery#88).
             return ClientRuntime.jQueryUI;
         }
 
