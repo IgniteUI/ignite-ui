@@ -129,6 +129,10 @@ show the trial watermark on the page. It removes `dist/RELEASE`, where the full 
 | The scheduler, the grid's Excel exporter, the zoom bar | Their modules are in `js/modules`, but they do not work without the missing ones |
 | The charts, the gauges, the map, the sparkline, the barcode, the spreadsheet, the Excel library | Left out, with `infragistics.dv.js` and the Excel, spreadsheet and scheduler combined files |
 
+The *igniteui CI* workflow works the same way in a fork, and for a pull request from one, because GitHub gives them no
+access to the feed: it runs the specs that do not need the missing modules, builds the product without them, and does not
+compare the coverage. For a pull request, the rest is checked on `master` after the merge.
+
 [The dev samples](#the-dev-samples) run too, except those of the controls that do not work. The open-source package
 needs none of this: `npm run build:open-source` builds all of it.
 

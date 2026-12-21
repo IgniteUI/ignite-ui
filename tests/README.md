@@ -28,7 +28,9 @@ The data visualization modules come from `@infragistics/ignite-ui-xplatform`, on
 without the package when it cannot download it, and `npm test` then leaves out the specs that need it: the charts, the
 gauges, the OLAP data sources, the scheduler, the Excel exporter, the zoom bar and a few others, 52 of the 734 spec files
 at the time of writing. [`harness/server/dv.mjs`](harness/server/dv.mjs) lists them; a new spec that loads
-one of those modules has to match a line there. On CI nothing is left out: a missing package fails the run.
+one of those modules has to match a line there. On CI nothing is left out and a missing package fails the run, except for
+a fork, in its own runs and in its pull requests here. A fork has no access to the feed: its jobs set
+`WITHOUT_DV` and run like this.
 
 ### jQuery versions
 
@@ -107,8 +109,10 @@ branches fall more than 0.01 percentage points, and lists the files whose covere
 summary. The percentages come from the covered and total counts, not the rounded `pct` fields. Unchanged
 sources give the same coverage from run to run within a line of timer-dependent code (about 0.003
 points), so the tolerance only absorbs that. Without a baseline (none yet, or older than the artifact's
-90 days) the job passes with a notice. To compare locally, download a `coverage-summary` artifact and run
-`npm run coverage:compare -- --base <its coverage-summary.json>` after `npm run test:coverage`.
+90 days) the job passes with a notice, and so it does for a fork, which runs fewer specs
+(*Without the private package*) and does not publish its coverage either. To compare locally, download a
+`coverage-summary` artifact and run `npm run coverage:compare -- --base <its coverage-summary.json>` after
+`npm run test:coverage`.
 
 ## Layout
 
