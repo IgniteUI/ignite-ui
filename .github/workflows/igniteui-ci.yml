@@ -227,6 +227,9 @@ jobs:
           NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
       - run: npm ci
       - run: npm run build
+      # The build without the private package, which `npm run build` makes for those who do not have it. The
+      # package is installed here, so this forces it.
+      - run: npm run build -- --without-dv
 
   # The API extractor is self-contained (its own package.json, public dependencies only), so it needs
   # no private feed. Its tests run over fixtures; the lint job above covers its scripts.

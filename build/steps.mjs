@@ -20,15 +20,19 @@ const KEPT_COMMENTS = /(?:^!|@(?:license|preserve|cc_on))/;
 // A semantic version, such as 25.1.100 or 25.1.100-beta.1.
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
-/** The version to stamp: the `--version` option, or the one in package.json when it is left out. */
-export function resolveVersion() {
-    const { values } = parseArgs({ options: { version: { type: 'string' } } });
+/**
+ * The options of a build. `version`, the version to stamp, is the `--version` option, or the one in
+ * package.json when it is left out.
+ * @param {object} [extra] Options only this build has, as `parseArgs` takes them.
+ */
+export function readOptions(extra = {}) {
+    const { values } = parseArgs({ options: { version: { type: 'string' }, ...extra } });
     const value = values.version ?? JSON.parse(readText('./package.json')).version;
     if (!VERSION.test(value)) {
         throw new Error(`"${value}" is not a valid version, such as 25.1.100. ` +
             'Leave out --version to use the version in package.json.');
     }
-    return value;
+    return { ...values, version: value };
 }
 
 /** Returns a function that replaces the version and year placeholders the sources carry. */

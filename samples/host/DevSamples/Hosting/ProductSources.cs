@@ -26,7 +26,7 @@ public sealed class ProductSources
         Layers =
         [
             Layer("src", src, "DevSamples:Product does not point at the root of the repository."),
-            Layer("xplatform", xplatform, "Run `npm ci` at the root of the repository. The package comes from the private feed (packages.infragistics.com)."),
+            Layer("xplatform", xplatform, "Sign in to the private feed (packages.infragistics.com) and run `npm ci` at the root of the repository. Without access to the feed, the samples of the charts, the gauges, the pivot controls, the scheduler and the spreadsheet do not work; the others do."),
         ];
         Scripts = new LayeredFileProvider([Path.Combine(src, "js"), Path.Combine(xplatform, "Debug", "js")]);
         // The build ships the style sheets of src; the xplatform package's are a fallback.

@@ -172,7 +172,7 @@ npm ci
 npm run build
 npm test
 ```
-At present `npm ci` needs access to Infragistics' private package feed, for the data visualization modules. A setup that works without it is in progress ([#2315](https://github.com/IgniteUI/ignite-ui/issues/2315)).
+Without access to Infragistics' private package feed they leave out the data visualization modules; the [development guide](docs/development.md#without-access-to-the-private-feed) says what that means.
 
 ## Getting Help
 

@@ -23,7 +23,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@infragistics/ignite-ui-xplatform": "25.1.86",
     "@mswjs/interceptors": "^0.45.15",
     "@stylistic/eslint-plugin": "^6.1.0",
     "@types/ignite-ui": "latest",
@@ -48,5 +47,8 @@
     "terser": "^5.51.4",
     "tinyglobby": "^0.2.17",
     "vitest": "^5.1.1"
+  },
+  "optionalDependencies": {
+    "@infragistics/ignite-ui-xplatform": "25.1.86"
   }
 }

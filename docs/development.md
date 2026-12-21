@@ -37,18 +37,17 @@ source only when that list names it, so a new file is commercial until it is add
 - Node.js 22.12 or later.
 - For the wrappers, the apps and the samples host: the .NET 10 SDK. The MVC 4 and MVC 5 wrappers also need
   Windows, Visual Studio with the ASP.NET web workload, and `nuget.exe`.
-- Access to Infragistics' private package feed. `npm ci` at the root installs the data visualization
-  modules, `@infragistics/ignite-ui-xplatform`, from it. The scope is mapped in [`.npmrc`](../.npmrc); sign in
-  once with your own account:
+- For the whole product: access to Infragistics' private package feed. `npm ci` at the root installs the data
+  visualization modules, `@infragistics/ignite-ui-xplatform`, from it. The scope is mapped in
+  [`.npmrc`](../.npmrc); sign in once with your own account:
 
   ```bash
   npm login --registry=https://packages.infragistics.com/npm/js-licensed/ --scope=@infragistics
   ```
 
-  Without access, `npm ci` fails, so the build and the tests cannot run yet. The open-source package is
-  built without that package, but `npm ci` installs the whole lock file, so for now it needs the feed too. A
-  setup that works without the feed, for forks, is part of #2315. Never commit credentials; CI reads them from
-  the repository's secrets.
+  The package is an optional dependency: without access, or when your sign-in has expired, `npm ci` leaves it
+  out and reports no error. See [Without access to the private feed](#without-access-to-the-private-feed).
+  Never commit credentials; CI reads them from the repository's secrets.
 
 ## Building the product
 
@@ -65,6 +64,7 @@ empty or malformed `--version` fails the build.
 |---|---|
 | `build/build.mjs` | The build, step by step |
 | `build/bundles.mjs` | Which modules go into which combined file, in order, and how each is prepared |
+| `build/dv.mjs` | What the build leaves out without the data visualization package (see [below](#without-access-to-the-private-feed)) |
 | `build/open-source.mjs` | The open-source files of `src` |
 | `build/steps.mjs` | The steps the builds are made of: stamping, copying, combining and minifying files |
 | `build/fs-utils.mjs` | File and glob helpers |
@@ -101,7 +101,36 @@ The build fails when:
   visualization package generates incorrectly; they are listed in `KNOWN_UNPARSABLE` in `build/build.mjs` and
   shipped unminified;
 - a bundle list in `build/bundles.mjs` names a file that does not exist;
-- a style sheet cannot be minified without losing part of it (any error or warning from clean-css).
+- a style sheet cannot be minified without losing part of it (any error or warning from clean-css);
+- the data visualization package is not installed and the build runs on CI (`CI` is set). Anywhere else the
+  build then makes the product without it (see [below](#without-access-to-the-private-feed)).
+
+## Without access to the private feed
+
+If you work from a fork and have no account on the private feed, you can still change, test and build most of the
+product. `npm ci` installs everything except the data visualization modules, without a sign-in.
+
+```bash
+npm ci
+npm run lint
+npx playwright install chromium   # once, for the tests
+npm test                          # the specs that do not need the missing modules
+npm run build                     # the product without them, into dist/TRIAL
+```
+
+Without the data visualization package, `npm run build` says so and makes the English and Japanese trial files, which
+show the trial watermark on the page. It removes `dist/RELEASE`, where the full build puts the licensed files.
+`npm run build -- --without-dv` makes the same where the package is installed, to see what a fork gets.
+
+| | Without the data visualization modules |
+|---|---|
+| `infragistics.core.js`, `infragistics.lob.js` | Built, with the grids, the tree grid, the editors, the combo, the tree and the other controls of `src` |
+| The pivot controls | In `infragistics.lob.js`, but without the OLAP data sources they need to show data |
+| The scheduler, the grid's Excel exporter, the zoom bar | Their modules are in `js/modules`, but they do not work without the missing ones |
+| The charts, the gauges, the map, the sparkline, the barcode, the spreadsheet, the Excel library | Left out, with `infragistics.dv.js` and the Excel, spreadsheet and scheduler combined files |
+
+[The dev samples](#the-dev-samples) run too, except those of the controls that do not work. The open-source package
+needs none of this: `npm run build:open-source` builds all of it.
 
 ## Building the open-source package
 
