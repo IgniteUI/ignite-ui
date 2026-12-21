@@ -1,5 +1,6 @@
 // The entry points of the controls (build/esm.mjs) and the short paths the package gives them:
-// `@infragistics/ignite-ui-full/grid`, `@infragistics/ignite-ui-full/ja/grid`.
+// `@infragistics/ignite-ui-full/grid`, `@infragistics/ignite-ui-full/ja/grid`. And the one jQuery UI
+// of the package, at `@infragistics/ignite-ui-full/jquery-ui`.
 // Runs on the `4-esm` line only, after `npm run build`; see no-global-jquery.spec.js.
 //
 // A browser does not read package.json, so the short paths are mapped with an import map made from
@@ -20,6 +21,13 @@ for (const [path, target] of shortPaths) {
     imports[manifest.name + path.slice(1)] = PACKAGE + target.slice(2);
 }
 const controls = shortPaths.map(([path]) => path.slice(2)).filter((path) => !path.includes('/'));
+// jQuery UI, which the package has once: all of it, and its modules below that path. An import map
+// cannot add the `.js` as "exports" does, so the frames import the modules with it.
+const JQUERY_UI = 'esm/vendor/jquery-ui/';
+if (esmLine) {
+    imports[`${manifest.name}/jquery-ui`] = `${PACKAGE}${JQUERY_UI}jquery-ui.js`;
+    imports[`${manifest.name}/jquery-ui/`] = PACKAGE + JQUERY_UI;
+}
 
 // What an entry point defines when it is not a jQuery plugin named after it: a member of $.ig, or
 // plugins with other names.
@@ -104,6 +112,70 @@ describe.runIf(esmLine)('ES module build, entry points of the controls', () => {
                 expect(manifest.exports[`./${scripts}/${folder}`], `${scripts}/${folder}`).toBe(`./${scripts}/${folder}`);
             }
         }
+    });
+
+    it('has jQuery UI once for the package, with paths of its own', async () => {
+        expect(manifest.exports['./jquery-ui']).toBe(`./${JQUERY_UI}jquery-ui.js`);
+        // A module with its `.js` and without it, and the folders webpack asks for.
+        expect(manifest.exports['./jquery-ui/*.js']).toBe(`./${JQUERY_UI}*.js`);
+        expect(manifest.exports['./jquery-ui/*']).toBe(`./${JQUERY_UI}*.js`);
+        for (const folder of ['effects', 'i18n', 'widgets']) {
+            expect(manifest.exports[`./jquery-ui/${folder}`], folder).toBe(`./${JQUERY_UI}${folder}`);
+        }
+
+        expect((await fetch(`${PACKAGE}${JQUERY_UI}widgets/droppable.js`)).status).toBe(200);
+        expect((await (await fetch(`${PACKAGE}esm/package.json`)).json()).type).toBe('module');
+        // No language has a copy of its own, which an application could import in place of the
+        // one the other language uses.
+        for (const language of ['en', 'ja']) {
+            const copy = `${PACKAGE}${language}/esm/vendor/jquery-ui/jquery-ui.js`;
+            expect((await fetch(copy)).status, language).toBe(404);
+        }
+    });
+
+    it('gives an application all of jQuery UI at "/jquery-ui"', async () => {
+        const result = await inFrame(`
+            const module = await import(${specifier('jquery-ui')});
+            const { default: $ } = await import("jquery");
+            report({
+                jquery: module.default === $,
+                version: $.ui.version,
+                plugins: ["draggable", "droppable", "sortable", "datepicker", "dialog", "tabs"]
+                    .filter((name) => typeof $.fn[name] === "function").length,
+                product: typeof $.ig,
+                global: typeof window.jQuery + ", " + typeof window.$,
+            });`);
+
+        expect(result.jquery).toBe(true);
+        expect(result.version).toMatch(/^1\.14\./);
+        expect(result.plugins).toBe(6);
+        expect(result.product).toBe('undefined');
+        expect(result.global).toBe('undefined, undefined');
+    });
+
+    it.each(['grid', 'ja/grid'])('uses the jQuery UI an application imported from the package, in "/%s"', async (path) => {
+        // A second copy of jQuery UI would define the widgets again and start a new drag and drop
+        // manager, which would not know the droppable the application made before.
+        const result = await inFrame(`
+            const { default: $ } = await import("jquery");
+            await import(${specifier('jquery-ui/widgets/draggable.js')});
+            await import(${specifier('jquery-ui/widgets/droppable.js')});
+            const shared = () => ({ widget: $.widget, base: $.Widget, draggable: $.ui.draggable, manager: $.ui.ddmanager });
+            const first = shared();
+            const $target = $("<div></div>").appendTo(document.body).droppable();
+            await import(${specifier(path)});
+            const now = shared();
+            report({
+                same: Object.keys(first).filter((name) => first[name] === now[name]),
+                droppable: $.ui.ddmanager.droppables.default.includes($target.droppable("instance")),
+                grid: typeof $.fn.igGrid,
+                // The grid's modules import all of jQuery UI.
+                dialog: typeof $.fn.dialog,
+            });`);
+
+        expect(result).toEqual({
+            same: ['widget', 'base', 'draggable', 'manager'], droppable: true, grid: 'function', dialog: 'function',
+        });
     });
 
     it.each(controls)('%s brings what it needs and no global jQuery', async (control) => {

@@ -5,8 +5,8 @@
 //   dist/RELEASE/en/esm/modules/infragistics.ui.grid.paging.js     the same code as an ES module
 //   dist/RELEASE/en/esm/infragistics.lob.js                        imports the modules of the bundle
 //   dist/RELEASE/en/esm/controls/grid.js                           imports igGrid and its features
-//   dist/RELEASE/en/esm/vendor/jquery-ui/                          jQuery UI as ES modules
-//   dist/RELEASE/package.json                                      gets `exports`: "./grid", "./ja/grid", …
+//   dist/RELEASE/esm/vendor/jquery-ui/                             jQuery UI as ES modules, once for the package
+//   dist/RELEASE/package.json                                      gets `exports`: "./grid", "./ja/grid", "./jquery-ui", …
 //
 // Every product script, and every jQuery UI source file, is a UMD wrapper around a factory:
 //
@@ -31,6 +31,13 @@
 // converted the same way and shipped with the modules. They are read from the `jquery-ui`
 // dependency at build time; nothing of jQuery UI is committed.
 //
+// A page must have jQuery UI once: a second copy defines the widgets again and replaces what they
+// share ($.ui.ddmanager, $.datepicker). So a package has one copy, which the modules of all its
+// outputs import, and a path to it for the application that uses jQuery UI itself:
+//
+//   import '@infragistics/ignite-ui-full/jquery-ui';                    // all of jQuery UI
+//   import '@infragistics/ignite-ui-full/jquery-ui/widgets/sortable';   // one module of jquery-ui/ui
+//
 // A control also gets an entry point, a module that imports what the control needs, and the
 // package a short path to it:
 //
@@ -51,8 +58,12 @@ import { expand, readText, writeText } from './fs-utils.mjs';
 
 const JQUERY_UI = './node_modules/jquery-ui/';
 
-// Where jQuery UI goes, relative to an output's `esm/` folder.
-const VENDOR_JQUERY_UI = 'vendor/jquery-ui/';
+// Where jQuery UI goes, relative to a package's folder: one copy for all the outputs of the package.
+const VENDOR_JQUERY_UI = 'esm/vendor/jquery-ui/';
+
+// The path a package gives its jQuery UI in `exports`: all of it, and below it every module by the
+// path it has under jquery-ui/ui ("./jquery-ui/widgets/sortable").
+const JQUERY_UI_PATH = './jquery-ui';
 
 // Where the entry points of the controls go, relative to an output's `esm/` folder.
 const CONTROLS = 'controls/';
@@ -374,7 +385,7 @@ async function jqueryUiModules(minify) {
     return modules;
 }
 
-const jqueryUiNotice = (version) => `jQuery UI ${version} as ES modules
+const jqueryUiNotice = (version, name) => `jQuery UI ${version} as ES modules
 ${'='.repeat(`jQuery UI ${version} as ES modules`.length)}
 
 These files are the sources of jQuery UI ${version} (https://jqueryui.com, the "ui" folder of the
@@ -387,8 +398,36 @@ apart from whitespace and comments removed by minification.
 
 jquery-ui.js imports every module, like the combined jquery-ui.js of the original package.
 
+The ES modules of Ignite UI for jQuery import these files, in every language of the package. A
+page must have jQuery UI only once, so an application that uses jQuery UI itself imports these
+files too, by the path the package gives them:
+
+    import "${name}/jquery-ui";                     all of jQuery UI
+    import "${name}/jquery-ui/widgets/sortable";    one module, by its path under jquery-ui/ui
+
 jQuery UI is licensed under the MIT license; see LICENSE.txt in this folder.
 `;
+
+/**
+ * Writes jQuery UI to a package: one copy, which the modules of every output of the package import.
+ *
+ * @param {string} root The package folder, with a trailing slash (`./dist/RELEASE/`).
+ * @param {Map<string, string>} jqueryUi What jqueryUiModules() returned.
+ * @returns {number} How many modules were written.
+ */
+function writeJqueryUi(root, jqueryUi) {
+    const folder = root + VENDOR_JQUERY_UI;
+    for (const [file, code] of jqueryUi) {
+        writeText(folder + file, code);
+    }
+    const { version } = JSON.parse(readText(`${JQUERY_UI}package.json`));
+    const { name } = JSON.parse(readText(`${root}package.json`));
+    writeText(`${folder}LICENSE.txt`, readText(`${JQUERY_UI}LICENSE.txt`));
+    writeText(`${folder}README.txt`, jqueryUiNotice(version, name));
+    // As in the `esm/` folder of an output: the .js files below are ES modules.
+    writeText(`${root}esm/package.json`, `${JSON.stringify({ type: 'module' }, null, 2)}\n`);
+    return jqueryUi.size;
+}
 
 /** The value of a literal in the loader's table; undefined for anything that is computed. */
 function literalValue(node) {
@@ -515,7 +554,8 @@ const entryPoint = ({ widget, features, modules }) =>
 
 /**
  * Gives a package short paths to the entry points of its controls, by adding `exports` to its
- * package.json: "./grid" for the first language, "./ja/grid" for a named one.
+ * package.json: "./grid" for the first language, "./ja/grid" for a named one. Its jQuery UI gets
+ * "./jquery-ui", and "./jquery-ui/widgets/sortable" for one module.
  *
  * With `exports`, a path that is not in the map does not resolve any more, in Node and in the
  * bundlers that follow it. So the map also lists everything the package has, by its own path, and
@@ -540,31 +580,12 @@ function writePackageExports({ root, languages, controls }) {
         }
         exports[key] = target;
     };
-    for (const name of controls.get(languages[0])) {
-        add(`./${name}`, `./${languages[0]}/esm/${CONTROLS}${name}.js`);
-    }
-    for (const language of languages) {
-        for (const name of controls.get(language)) {
-            add(`./${language}/${name}`, `./${language}/esm/${CONTROLS}${name}.js`);
-        }
-    }
-    const shortPaths = Object.keys(exports).length;
-
-    // Every folder of classic scripts (en/js, ja/js, debug/js): "pkg/en/js/infragistics.core" has
-    // to find infragistics.core.js as before. Among patterns the longest match wins, so a path
-    // that ends in .js takes the first pattern and is not given a second extension.
-    const folders = fs.readdirSync(root, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && fs.existsSync(`${root}${entry.name}/js`))
-        .map((entry) => `${entry.name}/js`);
-    for (const folder of folders) {
-        const scripts = expand('**/*', { cwd: `${root}${folder}/` });
-        const other = scripts.filter((file) => !file.endsWith('.js'));
-        if (other.length) {
-            throw new Error(`${root}${folder} has files that are not scripts (${other[0]}, …); ` +
-                'the "exports" of the package would not find them.');
-        }
-        exports[`./${folder}/*.js`] = `./${folder}/*.js`;
-        exports[`./${folder}/*`] = `./${folder}/*.js`;
+    // The scripts of a folder, below a path: with their `.js` and without it, as `require` and the
+    // bundlers find a script. Among patterns the longest match wins, so a path that ends in .js
+    // takes the first pattern and is not given a second extension.
+    const addScripts = (key, folder, scripts) => {
+        exports[`${key}/*.js`] = `./${folder}/*.js`;
+        exports[`${key}/*`] = `./${folder}/*.js`;
         // The second pattern would give a folder an extension too ("./en/js/modules/i18n" would
         // become "./en/js/modules/i18n.js"), and webpack asks for folders: for require.context(),
         // and for an import() whose path is a template literal. An exact path wins over a
@@ -578,8 +599,37 @@ function writePackageExports({ root, languages, controls }) {
                 throw new Error(`${root}${folder} has both the folder ${subfolder} and the script ${subfolder}.js; ` +
                     'the "exports" of the package can keep only one of the two paths.');
             }
-            exports[`./${folder}/${subfolder}`] = `./${folder}/${subfolder}`;
+            exports[`${key}/${subfolder}`] = `./${folder}/${subfolder}`;
         }
+    };
+    for (const name of controls.get(languages[0])) {
+        add(`./${name}`, `./${languages[0]}/esm/${CONTROLS}${name}.js`);
+    }
+    for (const language of languages) {
+        for (const name of controls.get(language)) {
+            add(`./${language}/${name}`, `./${language}/esm/${CONTROLS}${name}.js`);
+        }
+    }
+    const shortPaths = Object.keys(exports).length;
+
+    // jQuery UI, which the package has once, whatever the language: all of it, and each module by
+    // the path it has under jquery-ui/ui. The license and the notice keep their own paths.
+    add(JQUERY_UI_PATH, `./${VENDOR_JQUERY_UI}jquery-ui.js`);
+    addScripts(JQUERY_UI_PATH, VENDOR_JQUERY_UI.slice(0, -1), expand('**/*.js', { cwd: root + VENDOR_JQUERY_UI }));
+
+    // Every folder of classic scripts (en/js, ja/js, debug/js): "pkg/en/js/infragistics.core" has
+    // to find infragistics.core.js as before.
+    const folders = fs.readdirSync(root, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && fs.existsSync(`${root}${entry.name}/js`))
+        .map((entry) => `${entry.name}/js`);
+    for (const folder of folders) {
+        const scripts = expand('**/*', { cwd: `${root}${folder}/` });
+        const other = scripts.filter((file) => !file.endsWith('.js'));
+        if (other.length) {
+            throw new Error(`${root}${folder} has files that are not scripts (${other[0]}, …); ` +
+                'the "exports" of the package would not find them.');
+        }
+        addScripts(`./${folder}`, folder, scripts);
     }
     // Everything else by its own path: style sheets, images, the ES modules, package.json.
     exports['./*'] = './*';
@@ -645,6 +695,10 @@ function textOutsideModules({ language, files, table, file, resolve }) {
 function writeOutput({ output, language, bundles, skip, jqueryUi, cache }) {
     const js = `${output}js/`;
     const esm = `${output}esm/`;
+    // An output is a folder of its package (dist/RELEASE/en), and jQuery UI is in the package's own
+    // `esm/`, so a module finds it by going up past the output's folder.
+    const inPackage = `${path.posix.basename(output)}/esm/`;
+    const jqueryUiSpecifier = (file, target) => relativeSpecifier(inPackage + file, VENDOR_JQUERY_UI + target);
     // The loader adds script elements and the combined files repeat the modules; neither has a
     // place among ES modules. The combined files become lists of imports below.
     // An empty script has nothing to convert: the build has always written an empty
@@ -678,14 +732,14 @@ function writeOutput({ output, language, bundles, skip, jqueryUi, cache }) {
         const resolve = (written) => {
             const name = MISSPELLED_DEPENDENCIES[written] ?? written;
             if (JQUERY_UI_NAMES.has(name)) {
-                return relativeSpecifier(file, `${VENDOR_JQUERY_UI}jquery-ui.js`);
+                return jqueryUiSpecifier(file, 'jquery-ui.js');
             }
             if (name.startsWith('jquery-ui/ui/')) {
                 const target = `${name.slice('jquery-ui/ui/'.length)}.js`;
                 if (!jqueryUi.has(target)) {
                     throw new Error(`${js}${file} depends on "${name}", which jQuery UI does not have.`);
                 }
-                return relativeSpecifier(file, VENDOR_JQUERY_UI + target);
+                return jqueryUiSpecifier(file, target);
             }
             if (!name.startsWith('.')) {
                 throw new Error(`${js}${file} depends on "${name}", which the ES module build does not know.`);
@@ -771,26 +825,19 @@ function writeOutput({ output, language, bundles, skip, jqueryUi, cache }) {
         writeText(`${esm}${CONTROLS}${name}.js`, entryPoint(control));
     }
 
-    for (const [file, code] of jqueryUi) {
-        writeText(esm + VENDOR_JQUERY_UI + file, code);
-    }
-    const { version } = JSON.parse(readText(`${JQUERY_UI}package.json`));
-    writeText(`${esm}${VENDOR_JQUERY_UI}LICENSE.txt`, readText(`${JQUERY_UI}LICENSE.txt`));
-    writeText(`${esm}${VENDOR_JQUERY_UI}README.txt`, jqueryUiNotice(version));
-
     // Marks the folder's .js files as ES modules for Node and for bundlers, whatever the package
     // itself says.
     writeText(`${esm}package.json`, `${JSON.stringify({ type: 'module' }, null, 2)}\n`);
     return {
-        count: modules.length + bundles.length + controls.size + jqueryUi.size,
+        count: modules.length + bundles.length + controls.size,
         controls: [...controls.keys()],
         leftOut: leftOut.size,
     };
 }
 
 /**
- * Adds the ES modules to every output of the build, and the short paths to their entry points to
- * every package.
+ * Adds the ES modules to every output of the build, and to every package its one copy of jQuery UI
+ * and the short paths to it and to the entry points.
  *
  * @param {object} options
  * @param {string[]} options.packages Package folders with a trailing slash (`./dist/RELEASE/`).
@@ -817,6 +864,7 @@ export async function buildEsModules({ packages, languages, bundles, skip, minif
             result.leftOut += written.leftOut;
             controls.set(language, written.controls);
         }
+        result.files += writeJqueryUi(root, jqueryUi);
         result.paths += writePackageExports({ root, languages, controls });
     }
     return result;

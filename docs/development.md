@@ -106,8 +106,10 @@ each output (`dist/RELEASE/en/esm`, …). The classic files are not changed.
 | `modules/`, `extensions/`, `i18n/` | The scripts of `js/`, each as an ES module that imports `jquery` and the modules it depends on |
 | `infragistics.core.js`, `infragistics.lob.js`, … | Import the modules that the combined file of that name combines |
 | `controls/` | An entry point for every control: `grid.js` imports igGrid, all its features and what they depend on |
-| `vendor/jquery-ui/` | jQuery UI (MIT), converted the same way, with its license. `jquery-ui.js` imports all of it |
 | `package.json` | `{ "type": "module" }`, so that Node and bundlers read the `.js` files of the folder as ES modules |
+
+jQuery UI, which the modules need, is in the package once, for both languages: `dist/RELEASE/esm/vendor/jquery-ui`
+(see *jQuery UI* below).
 
 ```js
 import $ from 'jquery'; // jQuery 4, which is published as an ES module
@@ -134,15 +136,48 @@ also lists everything the package had before: `./*` for every file by its path, 
 (`en/js`, `ja/js`, `debug/js`) once more without the `.js`, as `require` and the bundlers found them. Each
 folder below a script folder has a path to itself too (`./en/js/modules/i18n`): webpack asks for folders, for
 `require.context` and for an `import()` whose path is a template literal, and the pattern without `.js` would
-take a folder for a script. The build fails when a short path would take the place of an existing file or
-folder. There is no entry for the package itself: one module with every control could not leave out the
-unused ones.
+take a folder for a script. jQuery UI has `./jquery-ui`, and below it its modules and folders in the same
+three ways (`./jquery-ui/widgets/sortable.js`, `./jquery-ui/widgets/sortable`, `./jquery-ui/i18n`). The build
+fails when a short path would take the place of an existing file or folder. There is no entry for the package
+itself: one module with every control could not leave out the unused ones.
 
 A page without a bundler maps `jquery`, and the short paths it uses, with an import map.
 
 [`build/esm.mjs`](../build/esm.mjs) describes the conversion: only the UMD wrapper of a script is replaced, the
 code inside is the minified code of the classic file. The build fails when a module would still read
 jQuery from a global. `infragistics.loader.js` and the unminified `debug` output have no ES modules.
+
+**jQuery UI.** jQuery UI is published as scripts for an AMD loader or a global jQuery, so the build converts its
+sources (MIT) the same way, from the `jquery-ui` dev dependency. A package carries them once, in
+`esm/vendor/jquery-ui` with the license, and the modules of both languages import that copy; `jquery-ui.js`
+there imports all of jQuery UI.
+
+A page must have jQuery UI once. A second copy defines the widgets again and replaces what they share
+(`$.widget`, `$.ui.ddmanager`), so a droppable made with the first copy is unknown to the drag and drop of the
+second. An application that uses jQuery UI itself therefore imports the copy of the package, by the paths
+`exports` gives it. They do not depend on the language:
+
+```js
+import '@infragistics/ignite-ui-full/jquery-ui';                     // all of jQuery UI
+import '@infragistics/ignite-ui-full/jquery-ui/widgets/sortable';    // one module, by its path under jquery-ui/ui
+import '@infragistics/ignite-ui-full/jquery-ui/i18n/datepicker-de';  // a localization of the date picker
+```
+
+Code that imports jQuery UI by its own name, such as a plugin, is pointed to the same copy with an alias of the
+bundler:
+
+```js
+// vite.config.js
+resolve: { alias: [{ find: /^jquery-ui\/ui\/(.+?)(\.js)?$/, replacement: '@infragistics/ignite-ui-full/jquery-ui/$1' }] }
+// webpack.config.js
+resolve: { alias: { 'jquery-ui/ui': '@infragistics/ignite-ui-full/jquery-ui' } }
+```
+
+The published `jquery-ui` package cannot take the place of that copy. Without a global jQuery its files fail in
+Vite (`jQuery is not defined`), which takes their globals branch; webpack takes their AMD branch, and the page
+then has two copies. The `jquery-ui` peer dependency of the package stays, for the classic scripts. The version of
+jQuery UI is the one the build converted, which `README.txt` in the folder names: a newer jQuery UI comes with a
+build of the product.
 
 **Text.** A control's text in the language of the output is in its module, where the build merges it, so the ES
 module has it too. The barcode's text is the exception: its file is
