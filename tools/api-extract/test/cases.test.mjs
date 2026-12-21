@@ -73,6 +73,64 @@ test('lines meant as grammar are reported, whatever the comment documents', () =
     ]);
 });
 
+test('a "use strict" directive may stand between the description of a widget and the widget', () => {
+    const model = extract([fixture('cases/infragistics.ui.use_strict.js')]);
+    assert.equal(type(model, 'ui.igStrictBase').description, 'The base widget. Its description stands before the directive.');
+    // A comment further up is not the description of the next widget.
+    assert.equal(type(model, 'ui.igStrictDerived').description, '');
+});
+
+test('theming classes written as joined string literals are one string', () => {
+    const model = extract([fixture('cases/infragistics.ui.use_strict.js')]);
+    const css = type(model, 'ui.igStrictBase').css;
+    assert.equal(member(css, 'container').value, 'ui-strict ui-widget ui-widget-content ui-corner-all');
+    // Anything but string literals stays as written.
+    assert.equal(member(css, 'header').value, '"ui-strict-header " + $.ui.igStrictBase.headerClass');
+});
+
+test('an option says whether it is optional, and lines below a choice belong to the choice', () => {
+    const model = extract([fixture('cases/infragistics.ui.use_strict.js')]);
+    const options = type(model, 'ui.igStrictBase').options;
+    assert.deepEqual(['serverUrl', 'catalog', 'plain'].map((name) => member(options, name).optional), [false, true, null]);
+
+    const spinDelta = member(options, 'spinDelta');
+    assert.equal(spinDelta.description, 'The delta of a spin.\nPeriods without a value use 1.');
+    assert.equal(member(spinDelta.choices, 'object').description, 'A value per period, in the format:\n{ hours: 1, minutes: 30 }');
+});
+
+test('an attribute on the first line that the grammar does not have is reported and not read', () => {
+    const model = extract([fixture('cases/infragistics.ui.use_strict.js')]);
+    const reported = model.diagnostics
+        .filter((diagnostic) => diagnostic.code === 'unparsed-line')
+        .map((diagnostic) => diagnostic.message);
+    // cancel="true" on the option `exporting` is not among them: handlers written as options carry it.
+    assert.deepEqual(reported.sort(), [
+        'ui.igStrictBase option legacy: deprecated="true"',
+        'ui.igStrictBase option width: typle="number"',
+    ]);
+    const options = type(model, 'ui.igStrictBase').options;
+    assert.equal(member(options, 'width').type, null);
+    assert.equal(member(options, 'width').description, 'The width, with its type misspelt.');
+    assert.equal(member(options, 'legacy').deprecated, false);
+    assert.equal(member(options, 'exporting').type, 'function');
+});
+
+test('a member whose comment has only a code sample takes the description of its base', () => {
+    const model = extract([fixture('cases/infragistics.ui.use_strict.js')]);
+    const derived = type(model, 'ui.igStrictDerived');
+    const destroy = member(derived.methods, 'destroy');
+    assert.equal(destroy.inheritedFrom, undefined);
+    assert.equal(destroy.documented, true);
+    assert.deepEqual(destroy.signatures[0], {
+        description: 'Destroys the widget.',
+        examples: [{ code: '$(".selector").igStrictDerived("destroy");', language: null }],
+        parameters: [],
+        returns: { type: 'object', description: 'The widget.' },
+    });
+    // A description of its own stays.
+    assert.equal(member(derived.methods, 'refresh').signatures[0].description, 'Refreshes the derived widget.');
+});
+
 test('a stub base keeps its own members when a class with comments derives from it', () => {
     // The class with comments is read, and resolved, before the stubs.
     const model = extract([fixture('cases/stub-base')]);

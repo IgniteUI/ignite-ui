@@ -27,7 +27,7 @@
                 measureGroupAll: "(Tümü)",
                 rows: "Satırlar",
                 columns: "Sütunlar",
-                measuren: "Ölçü",
+                measures: "Ölçü",
                 filters: "Filtreler",
                 deferUpdate: "Güncellemeyi Ertele",
                 updateLayout: "Düzeni Güncelle",

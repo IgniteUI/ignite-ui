@@ -80,7 +80,9 @@ export function editingCells($grid) {
  * again 5 ms later (`_activateEditor`). The second time the editor enters edit mode afresh and applies
  * `selectionOnFocus` again (by default it selects all its text), and the focus goes back to that
  * editor from any other. A key or click that comes before it can be undone: the caret End put at the
- * end of the text, or the move of a Shift+Tab to another editor. Wait for it before the next input.
+ * end of the text, or the move of a Shift+Tab to another editor. Typed text can be lost too: the editor
+ * takes it as its value on keyup, and a second focus between the input and the keyup puts the old value
+ * back into the field. Wait for it before the next input.
  * The timer of this wait starts after igGridUpdating's, so it runs after it.
  */
 export const refocused = () => delay(20);

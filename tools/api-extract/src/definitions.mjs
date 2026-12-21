@@ -33,6 +33,43 @@ function isFunction(node) {
 }
 
 /**
+ * The value of a string literal, or of string literals joined with `+`, as long lists of
+ * classes are written over several lines.
+ *
+ * @param {import('acorn').Node} node
+ * @returns {string | null} Null for anything else.
+ */
+function stringValue(node) {
+    if (node.type === 'Literal' && typeof node.value === 'string') {
+        return node.value;
+    }
+    if (node.type === 'BinaryExpression' && node.operator === '+') {
+        const left = stringValue(node.left);
+        const right = left === null ? null : stringValue(node.right);
+        return right === null ? null : left + right;
+    }
+    return null;
+}
+
+/**
+ * What `optional="true|false"` in the comment of an option says: the OLAP data sources and the
+ * pivot widgets mark the settings that must be given with `optional="false"`.
+ *
+ * @param {import('./comment.mjs').ParsedComment | null} parsed
+ * @returns {boolean | null} Null when the comment does not say.
+ */
+function optionalOf(parsed) {
+    const value = parsed?.attributes.optional;
+    return value === undefined ? null : value === 'true';
+}
+
+// The attributes the first line of a comment can carry: the type of an option and whether it has
+// to be given, whether an event can be cancelled, the widget a feature plugs into and the name of
+// a plugin. Any other is not read. `cancel` is read for events only, but accepted anywhere: the
+// items of igRadialMenu document their handlers as options, with it.
+const HEAD_ATTRIBUTES = new Set(['type', 'optional', 'cancel', 'parentWidgetName', 'pluginName']);
+
+/**
  * The parameter names of a function.
  *
  * @param {import('acorn').Node} fn
@@ -103,8 +140,9 @@ class DefinitionReader {
     /**
      * Reports the lines of a parsed comment that look like the grammar but were not read: those
      * the grammar does not know, and those of a kind the member does not have (a paramType line
-     * in the comment of an option, an eventArgument line in the comment of a method). Once per
-     * comment.
+     * in the comment of an option, an eventArgument line in the comment of a method). The same
+     * goes for the attributes of the first line: one the grammar does not have (`deprecated="true"`,
+     * a misspelt `typle="number"`) is not read. Once per comment.
      *
      * @param {import('acorn').Comment | undefined} comment
      * @param {import('./comment.mjs').ParsedComment | null} parsed
@@ -117,6 +155,9 @@ class DefinitionReader {
             return;
         }
         const unread = [...new Set([
+            ...Object.entries(parsed.attributes)
+                .filter(([attribute]) => !HEAD_ATTRIBUTES.has(attribute))
+                .map(([attribute, value]) => `${attribute}="${value}"`),
             ...parsed.unparsed,
             ...(kind === 'method' ? [] : [...parsed.lines.parameters, ...parsed.lines.returns]),
             ...(kind === 'event' ? [] : parsed.lines.eventArguments),
@@ -152,15 +193,20 @@ class DefinitionReader {
         return ancestors.filter((node) => /Function/.test(node.type)).length > 1;
     }
 
-    /** The block comment right before the statement that holds a node, if only whitespace separates them. */
+    /**
+     * The block comment right before the statement that holds a node. Only whitespace may separate
+     * them, or a `"use strict"` directive: many modules start with the description of their
+     * widget, then the directive, then the widget.
+     */
     commentBefore(node, ancestors) {
         const statement = [...ancestors].reverse().find((ancestor) => /Statement$|Declaration$/.test(ancestor.type)) ?? node;
         const comments = blockCommentsBetween(this.script, 0, statement.start);
         const comment = comments.at(-1);
-        if (!comment || this.script.text.slice(comment.end, statement.start).trim()) {
+        if (!comment) {
             return null;
         }
-        return comment;
+        const between = this.script.text.slice(comment.end, statement.start).replace(/^\s*(["'])use strict\1\s*;?/, '');
+        return between.trim() ? null : comment;
     }
 
     readWidget(call, ancestors) {
@@ -356,6 +402,7 @@ class DefinitionReader {
                 result.options.push({
                     name,
                     type: parsed?.attributes.type ?? 'object',
+                    optional: optionalOf(parsed),
                     default: '{}',
                     description: parsed?.description ?? '',
                     examples: parsed?.examples ?? [],
@@ -429,6 +476,7 @@ class DefinitionReader {
             const option = {
                 name,
                 type: parsed?.attributes.type ?? null,
+                optional: optionalOf(parsed),
                 default: sourceOf(this.script, value),
                 description: parsed?.description ?? '',
                 examples: parsed?.examples ?? [],
@@ -496,12 +544,9 @@ class DefinitionReader {
                 continue;
             }
             this.reportUnparsed(comments.at(-1), parsed, property, { kind: 'css', owner, name });
-            const value = property.value;
             classes.push({
                 name,
-                value: value.type === 'Literal' && typeof value.value === 'string' ?
-                    value.value :
-                    sourceOf(this.script, value),
+                value: stringValue(property.value) ?? sourceOf(this.script, property.value),
                 description: parsed?.description ?? '',
                 deprecated: parsed?.markers.deprecated ?? false,
                 documented: parsed !== null,

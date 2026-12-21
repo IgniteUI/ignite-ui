@@ -183,7 +183,11 @@
 
 				for (var i = 0 ; i < submittedValues.length; i++) {
 
-					$("#results").append("<p class='p'><span class='header'>" + headers[i].textContent + "</span>  <b>" + submittedValues[i] + "</b></p>");
+					$("<p class='p'></p>")
+						.append($("<span class='header'></span>").text(headers[i].textContent))
+						.append("  ")
+						.append($("<b></b>").text(submittedValues[i]))
+						.appendTo("#results");
 				}
 			});
 		});

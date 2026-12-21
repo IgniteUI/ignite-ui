@@ -142,10 +142,11 @@
     },
     "option": {
       "type": "object",
-      "required": ["name", "type", "default", "description", "examples", "choices", "deprecated", "documented", "source"],
+      "required": ["name", "type", "optional", "default", "description", "examples", "choices", "deprecated", "documented", "source"],
       "additionalProperties": false,
       "properties": {
         "name": { "type": "string", "description": "The option's own name; the path of a nested option is the names of its ancestors and its own, joined with dots (columns.headerText)." },
+        "optional": { "type": ["boolean", "null"], "description": "From optional=\"true|false\" in the option's comment; null when it does not say, as for most options. false marks a setting that has to be given (the server and the catalog of an OLAP data source)." },
         "type": { "type": ["string", "null"], "description": "As written in type=\"…\": a type (bool, number, string, object, array, function, date, dom, …), alternatives separated by | (string|number|null), or enumerated values (date|time|number). Without one, an option with nested options is object, or array for an array of objects; any other is null." },
         "default": { "type": "string", "description": "The default value's source text (null, 25, \"date\", false). An option with nested options has {} or []." },
         "elementType": { "const": "object", "description": "An array option whose items are objects with the nested options (columns)." },

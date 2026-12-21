@@ -70,10 +70,6 @@
             <li class="ui-state-default ui-corner-top"><a href="#@Model.AngularCodeID">@Resources.Main.Angular</a></li>
             <li class="ui-state-default ui-corner-top"><a href="#@Model.AngularModuleCodeID">@Resources.Main.Angular_Module</a></li>
         }
-        @if (Model.HasReact)
-        {
-            <li class="ui-state-default ui-corner-top"><a href="#@Model.ReactCodeID">@Resources.Main.React</a></li>
-        }
         </ul>
 
     @*Inline styles used to work with jQuery UI Tab*@
@@ -163,14 +159,6 @@
             </pre>
         </div>
     }
-    @if (Model.HasReact)
-    {
-        <div id="@Model.ReactCodeID" class="code-viewer" style="display:none">
-            <pre class="prettyprint lang-cs">
-             @Model.React
-            </pre>
-        </div>
-    }
 </div>
 
 <aside class="codeViewerButton codeViewerCollapsed">@Resources.Main.Code_Viewer</aside>
@@ -242,11 +230,6 @@
             <div id="@string.Format("{0}_copy", Model.AngularCodeID)" class="codeViewerPopupAccordionDiv"></div>
             <h3>@Resources.Main.Angular_Module</h3>
             <div id="@string.Format("{0}_copy", Model.AngularModuleCodeID)" class="codeViewerPopupAccordionDiv"></div>
-        }
-        @if (Model.HasReact)
-        {
-            <h3>@Resources.Main.React</h3>
-            <div id="@string.Format("{0}_copy", Model.ReactCodeID)" class="codeViewerPopupAccordionDiv"></div>
         }
     </div>
 </aside>

@@ -297,7 +297,7 @@ open-source tests, one control's folder or one test file of a large folder.
   the state you need and no longer `:animated` (`expect.poll`, as `selectLayout` in
   `spec/grid/groupby/group-by-dialog.js` does), or wait for the widget's event for the end of the
   animation. Do not wait for the first of several events either (one filter per key press): wait for
-  the one that matches the state. Tests that still fail now and then are tracked in #139.
+  the one that matches the state. Tests that still fail now and then are tracked in IgniteUI/igniteui-jquery#139.
 - **Scrollbars take room, as they do for users.** Playwright starts headless Chromium with
   `--hide-scrollbars`; `vitest.config.mjs` turns that off, and a harness test fails if scrollbars are
   hidden again. Take sizes that depend on a scrollbar from `$.ig.util.getScrollWidth()` and
@@ -315,6 +315,15 @@ open-source tests, one control's folder or one test file of a large folder.
   lie over its votes, so a click on a vote never lands. Click the container at a `position` instead
   (`votePoint` in `spec/rating/rating.js`). Aim off the centre when the result depends on the point: at
   the centre of a square part, x and y are the same, and a widget that reads the wrong one still passes.
+- **What moves during a click is not clicked.** The browser fires a click only when the mouse is pressed and
+  released on the same element, and Playwright does not notice when the element moves in between. A message
+  that has faded out gives up its room, and what is below it jumps: a submit button did that in the middle of
+  a click (`validator/submit.spec.js`), once in hundreds of runs. Wait for the end of an animation before the
+  next click, not only for the element to show or hide (`messagesSettled` in `spec/validator/validator.js`,
+  `openMoveSubmenu` in `spec/grid/columnmoving/moving.js`).
+- **The pointer stays where the last spec file left it.** The files of a worker follow each other in one
+  browser page. The harness moves the pointer out of the page before each file (`parkPointer`), so nothing is
+  hovered when a file starts; within a file it stays where the last test left it.
 - **The test browser is not "Chrome" to the product.** `$.ig.util.isChrome` is `window.chrome`, which
   Playwright's headless Chromium does not have, so the product takes the code paths it has for other
   browsers. The editors, for one, apply `selectionOnFocus` at once instead of on Chrome's 100 ms timer,
@@ -334,7 +343,8 @@ open-source tests, one control's folder or one test file of a large folder.
   editing to another cell, it focuses the editor, and again on a 5 ms timer (`_activateEditor`). The
   second time the editor applies `selectionOnFocus` again (selecting all its text) and takes the focus
   back from any other editor, so a key or click that comes first can be undone: the caret End put at
-  the end of a time, a Shift+Tab to another editor. Usually the timer wins, so such a test fails only
-  now and then (#2512). `startEdit`, `editCell` and `addRow` in `spec/grid/updating/updating.js` wait
-  for it; after starting an edit through the API or moving it with keys, wait with `refocused()` from
-  there before the next input.
+  the end of a time, a Shift+Tab to another editor. Typed text can be lost too: the editor takes it as
+  its value on keyup, and a second focus between the input and the keyup puts the old value back into
+  the field. Usually the timer wins, so such a test fails only now and then (#2512, #2514). `startEdit`,
+  `editCell` and `addRow` in `spec/grid/updating/updating.js` wait for it; after starting an edit
+  through the API or moving it with keys, wait with `refocused()` from there before the next input.

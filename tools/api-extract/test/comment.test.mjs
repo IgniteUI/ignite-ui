@@ -140,6 +140,19 @@ test('a line indented deeper than a parameter, return value or event argument co
     assert.equal(argument.eventArguments[0].description, 'The grid,\nwhich fired it.');
 });
 
+test('a line indented deeper than a choice continues it', () => {
+    const parsed = parseComment(` type="number|object" The delta of a spin.
+			number type="number" Applied to every period.
+			object type="object" A value per period, in the format:
+				{ hours: 1, minutes: 30 }
+			Periods without a value use 1.`);
+    assert.equal(parsed.description, 'The delta of a spin.\nPeriods without a value use 1.');
+    assert.deepEqual(parsed.choices, [
+        { name: 'number', type: 'number', description: 'Applied to every period.' },
+        { name: 'object', type: 'object', description: 'A value per period, in the format:\n{ hours: 1, minutes: 30 }' },
+    ]);
+});
+
 test('an empty line, a code sample or the comment\'s opening line ends a continuation', () => {
     // The return value is on the line the comment opens on: its indentation says nothing.
     const opening = parseComment(` 	returnType="bool"

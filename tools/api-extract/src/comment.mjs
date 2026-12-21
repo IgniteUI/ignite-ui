@@ -8,7 +8,7 @@
 //      value type="string" one line per enumerated choice of an option
 //      eventArgument="ui.owner" argType="object" one line per argument of an event
 //      paramType="string" optional="true" one line per parameter of a method, in order
-//          a line indented deeper than the one before continues it
+//          a line indented deeper than a choice, argument, parameter or return value continues it
 //      returnType="object" what a method returns
 //   */
 //
@@ -216,8 +216,9 @@ export function parseComment(text, { typeChoices = true } = {}) {
     const grammarLines = { parameters: [], returns: [], eventArguments: [] };
     let returns = null;
     let descriptionStarted = false;
-    // The parameter, return value or event argument the next lines may continue: a line indented
-    // deeper than its line, with no empty line or code sample in between, adds to its description.
+    // The parameter, return value, event argument or choice the next lines may continue: a line
+    // indented deeper than its line, with no empty line or code sample in between, adds to its
+    // description.
     let continued = null;
     const continueWith = (entry, line) => {
         continued = line.first ? null : { entry, indent: indentWidth(line.text) };
@@ -294,7 +295,9 @@ export function parseComment(text, { typeChoices = true } = {}) {
         // value type="string" description
         const choice = /^(\S+)\s+type\s*=\s*"([^"]*)"\s*(.*)$/.exec(trimmed);
         if (choice) {
-            choices.push({ name: choice[1], type: choice[2], description: choice[3].trim() });
+            const entry = { name: choice[1], type: choice[2], description: choice[3].trim() };
+            choices.push(entry);
+            continueWith(entry, line);
             continue;
         }
         // string The width can be set in pixels. (under type="string|number")

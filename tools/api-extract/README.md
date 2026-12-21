@@ -93,10 +93,13 @@ $.widget("ui.igGrid", $.ui.igWidget, {
 ```
 
 - **Widgets**: every `$.widget(name, [base,] prototype)` outside a function of the module (a widget a
-  method defines on demand is internal). Public methods are those whose name does not start with `_`.
+  method defines on demand is internal). Its description is the comment right before it; a
+  `"use strict"` directive may stand between the two. Public methods are those whose name does not
+  start with `_`.
 - **Classes**: `$.ig.X = $.ig.X || Base.extend({...})`. The first comment in the body is the class's
   description, unless it has attributes: `/* type="object" ... */ settings: {...}` documents the
-  member after it. Each object whose properties are documented (`settings`, `options`, `callbacks`) is
+  member after it. A comment before the assignment is not read: there it is as often a note on the
+  code as a description. Each object whose properties are documented (`settings`, `options`, `callbacks`) is
   an option with nested options, as the old reference showed them; `init` is the constructor.
 - **Plugins**: `$.extend($.ig, { /* pluginName="loader" */ ... })` becomes a type named after the plugin.
 - **Markers**: `@Removed@` and `@Ignored@` leave a member out, also of the widgets that derive from the
@@ -104,9 +107,15 @@ $.widget("ui.igGrid", $.ui.igWidget, {
   member a widget documents again with the text of the widget it mirrors (igHierarchicalGrid repeats
   igGrid's options and events); it is removed, and the comment's own text documents the member. They
   can be anywhere in the comment, and before a method as well as inside it.
-- **Continuation**: a line indented deeper than a `paramType`, `returnType` or `eventArgument` line
-  continues its description (the options of an options object, the fields of a return value). A line
-  at the same indentation, or after an empty line or a code sample, is the member's description again.
+- **Continuation**: a line indented deeper than a `paramType`, `returnType` or `eventArgument` line,
+  or than the line of a choice, continues its description (the options of an options object, the
+  fields of a return value, the format of a value). A line at the same indentation, or after an empty
+  line or a code sample, is the member's description again.
+- **Required options**: `optional="false"` in the comment of an option marks one that has to be given,
+  as the OLAP data sources and the pivot widgets do for their settings. The model has it as
+  `optional`, which is `null` when the comment does not say.
+- **Theming classes**: the value is the string of classes, also when it is written as string literals
+  joined with `+` over several lines. Any other expression is kept as its source text.
 - **Types**: an option that holds nested options and whose comment gives no type is `object`, or
   `array` for an array of objects (`elementType` is then `object`).
 - **Tokens**: `%%WidgetName%%` and `%%WidgetNameLowered%%` become the widget's name (`igGrid`, `iggrid`),
@@ -114,7 +123,9 @@ $.widget("ui.igGrid", $.ui.igWidget, {
   into (`parentWidgetName="igGrid"`). Inherited documentation gets the derived widget's names.
 - **Inheritance**: a widget or class gets the options, events, methods and theming classes of its base.
   One it redeclares without a comment keeps the base's documentation and its own default; nested
-  options are merged, as jQuery UI merges option objects.
+  options are merged, as jQuery UI merges option objects. One whose comment has no description, only
+  a code sample, as many overrides of `destroy` have, takes the description of the base (and its
+  return value, when it gives none) and keeps its own sample.
 - Comments that are directives to linters (`/* jshint ... */`, `/* global ... */`) document nothing.
 
 Which types are in the model is decided by the comments: a type is documented when it has a
@@ -138,8 +149,13 @@ comment (widget, class, option, event, theming class, method), the lines that
   option, an `eventArgument` line in the comment of a method), or carry another kind's attribute
   (`paramType="string" returnType="string"` on one line).
 
+The first line is checked too. It can carry `type` and `optional` (an option), `cancel` (an event),
+`parentWidgetName` and `pluginName`. Any other attribute there is reported and not read:
+`deprecated="true"` (the marker is `@Deprecated@`), a misspelt `typle="number"`.
+
 Lines of the first two kinds stay in the description as written; a line of a kind the member does not
-have is left out, and one with two kinds' attributes is read as the first. Either way the fix is to
+have is left out, and one with two kinds' attributes is read as the first. An attribute of the first
+line that is not read is left out of the description. Either way the fix is to
 repair the comment in its source, not to teach this tool the spelling: in `src` for the modules of
 this repository, open-source and commercial, by an issue for the cross-platform ones. Packages
 published before the repair keep the diagnostic.

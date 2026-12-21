@@ -7,7 +7,8 @@ version, and get a zip with:
 - the combined structure CSS, with its images and fonts;
 - the theme.
 
-It runs on ASP.NET Core on .NET 10, in English and Japanese. It was ported from the ASP.NET MVC 5 app in #191.
+It runs on ASP.NET Core on .NET 10, in English and Japanese. It was ported from the ASP.NET MVC 5 app in
+IgniteUI/igniteui-jquery#191.
 
 ```
 apps/script-combiner/
@@ -56,9 +57,10 @@ The page's other parts come from elsewhere:
   - A user gets the licensed versions when their account lists a product with the role `User` and a number that
     starts with 40, B1, B2 or B3 (`AccountApi:EligibleProductPrefixes`).
   - Everyone else gets the trial version.
-  - What the page posts does not change that (#190).
+  - What the page posts does not change that (IgniteUI/igniteui-jquery#190).
 - **Requests never become paths.** A version is used only if it is one of those offered to the user. Every file
-  path comes from that version's own loader, and is checked to stay inside the version's folder (#81).
+  path comes from that version's own loader, and is checked to stay inside the version's folder
+  (IgniteUI/igniteui-jquery#81).
 - **Downloads are cached** under `{CachePath}/downloads` for an hour (`ScriptCombiner:DownloadCacheExpiration`).
   They are keyed by flavor, language, version, theme, locale and widgets, and identical requests build the zip once.
 
@@ -122,15 +124,17 @@ The secrets, and where their values are kept for a deploy job:
 | `AccountApi:ClientSecret` | The account API's client-credentials secret | `SCRIPT_COMBINER_STAGING_ACCOUNT_API_CLIENT_SECRET` (staging) |
 | `Packages:Licensed:BasicAuth` | Read access to the licensed npm feed: npm's `_auth` value, the base64 of `user:password` | None yet: a read-only feed account for the server is still to be created. `PACKAGES_INFRAGISTICS_COM_NPM_TOKEN` has the same format. |
 
-The staging secrets are the ones the MVC 5 app had in `Web.config`; they are to be rotated (#2). The production
+The staging secrets are the ones the MVC 5 app had in `Web.config`; they are to be rotated (IgniteUI/igniteui-jquery#2).
+The production
 identity server, account API and client ids are not in this repository. A deployment sets them, along with the
 secrets.
 
 ## Hosting
 
-The app runs on Linux, like the samples browser on AWS. The deploy job is not part of this repository yet (#33).
+The app runs on Linux, like the samples browser on AWS. The deploy job is not part of this repository yet
+(IgniteUI/igniteui-jquery#33).
 What is still to be set up outside the repository (the feed account, the identity clients, the secrets, the
-hosting) is tracked, with a checklist, in #197.
+hosting) is tracked, with a checklist, in IgniteUI/igniteui-jquery#197.
 
 ```sh
 cd apps/script-combiner/ScriptCombiner
@@ -182,7 +186,7 @@ network and no credentials.
   - eligibility.
 - **App tests** (`WebApplicationFactory`, both languages) cover:
   - the page for each flavor, and the download;
-  - #190 and crafted versions;
+  - IgniteUI/igniteui-jquery#190 and crafted versions;
   - `api/filelist` and the version change;
   - the sign-in, antiforgery and the security headers;
   - the samples browser's scripts and styles served from the repository, as in local runs.

@@ -369,9 +369,9 @@
         }
     });
 
-    /* An olap data source that interoperates with array of java script objects.
-    Behind the scenes $.ig.FlatdataSource creates and operates with $.ig.DataSource object. */
     $.ig.OlapFlatDataSource = $.ig.OlapFlatDataSource || Class.extend({
+        /* An olap data source that interoperates with array of java script objects.
+        Behind the scenes $.ig.FlatdataSource creates and operates with $.ig.DataSource object. */
         /* type="object" A javascript object containing the data souce configuration options as properties */
         options: {
             /* type="object" optional="true" Specifies any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.
@@ -724,10 +724,10 @@
         }
     });
 
-    /* Represents a node item in the metadata tree.
-    It is different from the actual item that the node displays as the OLAP metadata is not hierarchicaly stored. Some nodes do not have an OLAP metadata item and are just for presentation purposes.
-    */
     $.ig.OlapMetadataTreeItem = $.ig.OlapMetadataTreeItem || Class.extend({
+        /* Represents a node item in the metadata tree.
+        It is different from the actual item that the node displays as the OLAP metadata is not hierarchicaly stored. Some nodes do not have an OLAP metadata item and are just for presentation purposes.
+        */
         item: function () {
             /* Returns the OLAP metadata item that this tree item represents which is an object of type $.ig.Cube, $.ig.Dimension, $.ig.Hierarchy, $.ig.Measure, $.ig.Level.
             returnType="object" an object of type $.ig.Cube, $.ig.Dimension, $.ig.Hierarchy, $.ig.Measure, $.ig.Level.
@@ -786,9 +786,9 @@
         }
     });
 
-    /* A view that provides a methods to transform the source $.ig.OlapResult object into another $.ig.OlapResult object.
-    */
     $.ig.OlapResultView = $.ig.OlapResultView || Class.extend({
+        /* A view that provides a methods to transform the source $.ig.OlapResult object into another $.ig.OlapResult object.
+        */
         options: {
             /* type="object" optional="false" an object of type $.ig.OlapResult which represents the full cached result.
             */
@@ -820,10 +820,10 @@
         }
     });
 
-    /* A view that transforms the $.ig.OlapResult into a table.
-    The view transforms the result during its creation and will not update if the result change. Everytime a new result is retrieved a new view should be created for it.
-    */
     $.ig.OlapTableView = $.ig.OlapTableView || Class.extend({
+        /* A view that transforms the $.ig.OlapResult into a table.
+        The view transforms the result during its creation and will not update if the result change. Everytime a new result is retrieved a new view should be created for it.
+        */
         options: {
             /* type="object" optional="false" an object of type $.ig.OlapResult.
             */
@@ -927,9 +927,9 @@
         }
     });
 
-    /* Provides an information about displayed header cell content and how it relates to $.ig.AxisMember object.
-    */
     $.ig.OlapTableViewHeaderCell = $.ig.OlapTableViewHeaderCell || Class.extend({
+        /* Provides an information about displayed header cell content and how it relates to $.ig.AxisMember object.
+        */
         caption: function () {
             /* Returns the caption for the header cell.
             returnType="string" the caption for the header cell.
@@ -982,9 +982,9 @@
         }
     });
 
-    /* Provides an information about the content of the data cell and how it relates to $.ig.Cell object.
-    */
     $.ig.OlapTableViewResultCell = $.ig.OlapTableViewResultCell || Class.extend({
+        /* Provides an information about the content of the data cell and how it relates to $.ig.Cell object.
+        */
         value: function () {
             /* Returns the value provided by $.ig.Cell object.
             returnType="object" the value of the data cell.
@@ -1007,9 +1007,9 @@
         }
     });
 
-    /* Represents the catalog metadata.
-    */
     $.ig.Catalog = $.ig.Catalog || Class.extend({
+        /* Represents the catalog metadata.
+        */
         name: function (value) {
             /* Returns the name of the catalog.
             returnType="string" the name of the catalog.
@@ -1032,9 +1032,9 @@
         }
     });
 
-    /* Represents the cube metadata.
-    */
     $.ig.Cube = $.ig.Cube || Class.extend({
+        /* Represents the cube metadata.
+        */
         name: function (value) {
             /* Returns the name of the cube.
             returnType="string" the name of the cube.
@@ -1076,9 +1076,9 @@
         }
     });
 
-    /* Represents a dimension within a cube.
-    */
     $.ig.Dimension = $.ig.Dimension || Class.extend({
+        /* Represents a dimension within a cube.
+        */
         name: function (value) {
             /* Returns the name of the dimension.
             returnType="string" the name of the dimension.
@@ -1124,9 +1124,9 @@
         }
     });
 
-    /* Represents a hierarchy within a cube.
-    */
     $.ig.Hierarchy = $.ig.Hierarchy || Class.extend({
+        /* Represents a hierarchy within a cube.
+        */
         name: function (value) {
             /* Returns the name of the hierarchy.
             returnType="string" the name of the hierarchy.
@@ -1184,9 +1184,9 @@
         }
     });
 
-    /* Represents a measure within a cube.
-    */
     $.ig.Measure = $.ig.Measure || Class.extend({
+        /* Represents a measure within a cube.
+        */
         name: function (value) {
             /* Returns the name of the measure.
             returnType="string" the name of the measure.
@@ -1275,9 +1275,9 @@
         }
     });
 
-    /* Represents a level within a cube.
-    */
     $.ig.Level = $.ig.Level || Class.extend({
+        /* Represents a level within a cube.
+        */
         name: function (value) {
             /* Returns the name of the level.
             returnType="string" the name of the level.
@@ -1330,9 +1330,9 @@
         }
     });
 
-    /* Represents a measure group within a cube.
-    */
     $.ig.MeasureGroup = $.ig.MeasureGroup || Class.extend({
+        /* Represents a measure group within a cube.
+        */
         name: function (value) {
             /* Returns the name of the measure group.
             returnType="string" the name of the measure group.
@@ -1360,9 +1360,9 @@
         }
     });
 
-    /* Represents an object that groups all $.ig.Measure objects found in data source measures collection.
-    */
     $.ig.MeasureList = $.ig.MeasureList || Class.extend({
+        /* Represents an object that groups all $.ig.Measure objects found in data source measures collection.
+        */
         caption: function (value) {
             /* Returns the caption of the measure list used when displaying the name of the measure list to the user.
             returnType="string" the caption of the measure list.
@@ -1375,9 +1375,9 @@
         }
     });
 
-    /* Represents the result evaluated for the current state of the data source.
-    */
     $.ig.OlapResult = $.ig.OlapResult || Class.extend({
+        /* Represents the result evaluated for the current state of the data source.
+        */
         isEmpty: function (value) {
             /* Returns a value indicating whether the result object contains any data.
             returnType="bool" a value indicating whether the result object contains any data.
@@ -1395,9 +1395,9 @@
         }
     });
 
-    /* Represents an axis within $.ig.OlapResult.
-    */
     $.ig.OlapResultAxis = $.ig.OlapResultAxis || Class.extend({
+        /* Represents an axis within $.ig.OlapResult.
+        */
         options: {
             /* type="array" optional="false" array of $.ig.OlapResultTuple objects which form the axis.
             */
@@ -1418,9 +1418,9 @@
         }
     });
 
-    /* Represents a tuple object within $.ig.OlapResultAxis.
-    */
     $.ig.OlapResultTuple = $.ig.OlapResultTuple || Class.extend({
+        /* Represents a tuple object within $.ig.OlapResultAxis.
+        */
         options: {
             /* type="array" optional="false" array of $.ig.OlapResultAxisMember objects which form the tuple object.
             */
@@ -1433,9 +1433,9 @@
         }
     });
 
-    /* Represents a member object within $.ig.OlapResultTuple.
-    */
     $.ig.OlapResultAxisMember = $.ig.OlapResultAxisMember || Class.extend({
+        /* Represents a member object within $.ig.OlapResultTuple.
+        */
         uniqueName: function (value) {
             /* Returns the unique name of the axis member.
             returnType="string" the unique name of the axis member.
@@ -1488,9 +1488,9 @@
         }
     });
 
-    /* Represents a data cell object within $.ig.OlapResult.
-    */
     $.ig.OlapResultCell = $.ig.OlapResultCell || Class.extend({
+        /* Represents a data cell object within $.ig.OlapResult.
+        */
         cellOrdinal: function (value) {
             /* Returns the position of the cell when cells are iterated row by row.
             returnType="number" the position of the cell when cells are iterated row by row.

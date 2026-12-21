@@ -61,8 +61,10 @@ function inherit(member, baseName) {
 /**
  * Merges members a type declares with those of its base. The type's own member wins; one it
  * redeclares without a comment keeps the documentation of the base (an option keeps the type's
- * default). Nested options are merged the same way, as jQuery UI merges option objects: a widget
- * that redeclares `locale` with new entries still has the base's.
+ * default). One whose comment has no description, only a code sample, as many overrides of
+ * `destroy` have, takes the description of the base, and its return value when it gives none,
+ * and keeps its own sample. Nested options are merged the same way, as jQuery UI merges option
+ * objects: a widget that redeclares `locale` with new entries still has the base's.
  *
  * @param {object[]} own
  * @param {object[]} inherited - The base's members, already resolved.
@@ -89,6 +91,11 @@ function mergeMembers(own, inherited, baseName, hidden, isOptions) {
                 merged = { ...clone(baseMember), inheritedFrom: baseMember.inheritedFrom ?? baseName };
                 if (isOptions) {
                     merged.default = member.default;
+                }
+            } else if (member.documented && !member.description && baseMember.description) {
+                merged = { ...member, description: baseMember.description };
+                if (member.returns === null && baseMember.returns) {
+                    merged.returns = clone(baseMember.returns);
                 }
             }
             if (isOptions && (member.options || baseMember.options)) {

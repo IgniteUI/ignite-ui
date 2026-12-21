@@ -29,7 +29,7 @@
                 columns: "列",
                 measures: "メジャー",
                 filters: "フィルター",
-                defejapdate: "更新を遅延する",
+                deferUpdate: "更新を遅延する",
                 updateLayout: "レイアウトの更新",
                 selectAll: "すべて選択"
      };

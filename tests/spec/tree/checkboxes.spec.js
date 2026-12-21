@@ -140,6 +140,41 @@ describe('igTree checkboxes', () => {
         expect($tree.igTree('nodeDataFor', '0')[checkedKey]).toBe('on');
     });
 
+    it.each([
+        ['unchecks a checked node that loses its last child', '0', ['0_0_1', '0_0_0'],
+            { 0: 'partial', '0_0': 'off', '0_1': 'on', '0_2': 'on' }],
+        ['checks a partially checked node that loses its only unchecked child', '0_0_0', ['0_0_1'],
+            { 0: 'partial', '0_0': 'on', '0_0_0': 'on', '0_1': 'off', '0_2': 'off' }],
+        ['unchecks a partially checked node that loses its only checked child', '0_0_0', ['0_0_0'],
+            { 0: 'off', '0_0': 'off', '0_0_0': 'off', '0_1': 'off', '0_2': 'off' }],
+        ['keeps a node partially checked whose only child left is partially checked', '0_0_0', ['0_2', '0_1'],
+            { 0: 'partial', '0_0': 'partial', '0_0_0': 'on', '0_0_1': 'off' }],
+    ])('%s with removeAt in triState mode, and its data', (_, checked, removed, states) => {
+        const $tree = smallTree('triState');
+        const t = treeParts($tree);
+        const { checkedKey } = $tree.igTree('option', 'bindings');
+        const paths = Object.keys(states);
+        $tree.igTree('checkNode', $tree.igTree('nodeFromElement', t.node(checked)));
+
+        removed.forEach((path) => $tree.igTree('removeAt', path));
+
+        expect(t.nodes()).toHaveLength(paths.length);
+        expect(Object.fromEntries(paths.map((path) => [path, t.checkState(path)]))).toEqual(states);
+        expect(Object.fromEntries(paths.map((path) => [path, $tree.igTree('nodeDataFor', path)[checkedKey]]))).toEqual(states);
+    });
+
+    it('checks a node that lost its last child with one click in triState mode', async () => {
+        const $tree = smallTree('triState', { expanded: true });
+        const t = treeParts($tree);
+        $tree.igTree('checkNode', $tree.igTree('nodeFromElement', t.node('0_0')));
+        ['0_0_1', '0_0_0'].forEach((path) => $tree.igTree('removeAt', path));
+        expect(t.checkState('0_0')).toBe('off');
+
+        await click(t.checkboxIcon('0_0'));
+
+        expect(t.checkState('0_0')).toBe('on');
+    });
+
     it('toggles a checkbox that is clicked, and only that one, in biState mode, and highlights it under the mouse', async () => {
         const $tree = smallTree('biState', { expanded: true });
         const t = treeParts($tree);

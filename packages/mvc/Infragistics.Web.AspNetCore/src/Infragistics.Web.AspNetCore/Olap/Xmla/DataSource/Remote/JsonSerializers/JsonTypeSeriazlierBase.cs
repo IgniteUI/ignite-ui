@@ -1,5 +1,4 @@
 ﻿using Infragistics.Olap.Core.Data;
-using Newtonsoft.Json;
 
 namespace Infragistics.Olap
 {
@@ -7,12 +6,12 @@ namespace Infragistics.Olap
     {
         public T Deserialize(string s)
         {
-            return this.FromJsonObject(JsonConvert.DeserializeObject(s));
+            return this.FromJsonObject(JsonSerializerUtils.Parse(s));
         }
 
         public string Serialize(T o)
         {
-            return JsonConvert.SerializeObject(this.ToJsonObject(o));
+            return JsonSerializerUtils.Stringify(this.ToJsonObject(o));
         }
 
         public abstract T FromJsonObject(object o);

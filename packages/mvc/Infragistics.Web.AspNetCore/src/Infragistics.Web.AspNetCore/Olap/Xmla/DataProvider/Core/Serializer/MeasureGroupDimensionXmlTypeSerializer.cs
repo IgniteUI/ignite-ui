@@ -17,17 +17,19 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache[MeasureGroupDimensionConstants.CatalogName] = XName.Get(MeasureGroupDimensionConstants.CatalogName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.CubeName] = XName.Get(MeasureGroupDimensionConstants.CubeName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.MeasureGroupName] = XName.Get(MeasureGroupDimensionConstants.MeasureGroupName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.DimensionUniqueName] = XName.Get(MeasureGroupDimensionConstants.DimensionUniqueName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.MeasureGroupCardinality] = XName.Get(MeasureGroupDimensionConstants.MeasureGroupCardinality, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.DimensionCardinality] = XName.Get(MeasureGroupDimensionConstants.DimensionCardinality, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.DimensionIsVisible] = XName.Get(MeasureGroupDimensionConstants.DimensionIsVisible, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.DimensionIsFactDimension] = XName.Get(MeasureGroupDimensionConstants.DimensionIsFactDimension, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.DimensionPath] = XName.Get(MeasureGroupDimensionConstants.DimensionPath, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupDimensionConstants.DimensionGranularity] = XName.Get(MeasureGroupDimensionConstants.DimensionGranularity, XmlaNamespace.Rowset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names[MeasureGroupDimensionConstants.CatalogName] = XName.Get(MeasureGroupDimensionConstants.CatalogName, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.CubeName] = XName.Get(MeasureGroupDimensionConstants.CubeName, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.MeasureGroupName] = XName.Get(MeasureGroupDimensionConstants.MeasureGroupName, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.DimensionUniqueName] = XName.Get(MeasureGroupDimensionConstants.DimensionUniqueName, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.MeasureGroupCardinality] = XName.Get(MeasureGroupDimensionConstants.MeasureGroupCardinality, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.DimensionCardinality] = XName.Get(MeasureGroupDimensionConstants.DimensionCardinality, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.DimensionIsVisible] = XName.Get(MeasureGroupDimensionConstants.DimensionIsVisible, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.DimensionIsFactDimension] = XName.Get(MeasureGroupDimensionConstants.DimensionIsFactDimension, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.DimensionPath] = XName.Get(MeasureGroupDimensionConstants.DimensionPath, XmlaNamespace.Rowset);
+            names[MeasureGroupDimensionConstants.DimensionGranularity] = XName.Get(MeasureGroupDimensionConstants.DimensionGranularity, XmlaNamespace.Rowset);
+            XNamesCache = names;
         }
 
         public MeasureGroupDimension Deserialize(XNode node)

@@ -1,0 +1,36 @@
+# Gives a pull request the labels of the controls, wrappers, apps and parts of the repository its files belong to.
+# .github/labeler.yml says which paths give which label.
+#
+# It runs when a pull request is opened, not on each push, so a label somebody takes off stays off. It only adds
+# labels. Run it by hand to label a pull request that has changed a lot since, or that was opened before this existed.
+#
+# GitHub gives a pull request from a fork a token that cannot set labels, so the job is skipped for those: run it by
+# hand to label one. Do not change the event to pull_request_target to get around that. GitHub blocks that event on
+# public repositories by default, because it runs with write access for code from outside.
+name: label pull requests
+
+on:
+  pull_request:
+    types: [opened, reopened]
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Number of the pull request to label, for example 2558
+        required: true
+        type: number
+
+permissions: {}
+
+jobs:
+  label:
+    name: Label
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # the configuration
+      pull-requests: write # the labels
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        with:
+          pr-number: ${{ github.event.pull_request.number || inputs.pull_request }}

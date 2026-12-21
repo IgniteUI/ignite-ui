@@ -185,7 +185,7 @@
 			```
 			*/
 			multipleCellSelectOnClick: false,
-			/* type="bool" deprecated="true" Enables / disables selection via continuous touch event - only applicable for cell selection and touch-supported environments
+			/* type="bool" @Deprecated@ Enables / disables selection via continuous touch event - only applicable for cell selection and touch-supported environments
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({

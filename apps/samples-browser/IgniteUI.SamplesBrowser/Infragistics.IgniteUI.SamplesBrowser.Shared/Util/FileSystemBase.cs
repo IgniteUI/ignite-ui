@@ -23,7 +23,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public string HTMLSourceDirectory { get { return MapPath("~/HtmlSamples"); } }
         public string TypeScriptDirectory { get { return MapPath("~/TypeScriptSamples"); } }
         public string AngularDirectory { get { return MapPath("~/AngularSamples"); } }
-        public string ReactDirectory { get { return MapPath("~/ReactSamples"); } }
         public string ViewsDirectory { get { return MapPath("~/Views"); } }
         public string ControllersDirectory { get { return MapPath("~/Controllers"); } }
         public string ModelsDirectory { get { return MapPath("~/Models"); } }
@@ -62,11 +61,6 @@ namespace Infragistics.IgniteUI.SamplesBrowser.Shared.Util
         public virtual string AngularModuleSourcePath(string samplePath, string componentPath)
         {
             return string.Format("{0}/{1}/{2}.ts.html", AngularDirectory, componentPath, samplePath);
-        }
-
-        public virtual string ReactSourcePath(string samplePath, string componentPath)
-        {
-            return string.Format("{0}/{1}/{2}.html", ReactDirectory, componentPath, samplePath);
         }
 
 

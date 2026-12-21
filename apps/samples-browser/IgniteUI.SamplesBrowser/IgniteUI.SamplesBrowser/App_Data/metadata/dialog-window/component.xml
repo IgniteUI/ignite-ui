@@ -71,6 +71,5 @@
     <Sample>aspnet-mvc-helper</Sample>
     <Sample>api-and-events</Sample>
     <Sample>typescript</Sample>
-    <Sample>angular</Sample>
   </TOC>
 </Component>

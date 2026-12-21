@@ -17,12 +17,14 @@ namespace Infragistics.Olap.Xmla.Core.Serializer
                 return;
             }
 
-            XNamesCache = new Dictionary<string, XName>();
-            XNamesCache[MeasureGroupConstants.CatalogName] = XName.Get(MeasureGroupConstants.CatalogName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupConstants.CubeName] = XName.Get(MeasureGroupConstants.CubeName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupConstants.MeasureGroupName] = XName.Get(MeasureGroupConstants.MeasureGroupName, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupConstants.MeasureGroupCaption] = XName.Get(MeasureGroupConstants.MeasureGroupCaption, XmlaNamespace.Rowset);
-            XNamesCache[MeasureGroupConstants.Description] = XName.Get(MeasureGroupConstants.Description, XmlaNamespace.Rowset);
+            // Filled before it is shared: requests that run at the same time use it.
+            Dictionary<string, XName> names = new Dictionary<string, XName>();
+            names[MeasureGroupConstants.CatalogName] = XName.Get(MeasureGroupConstants.CatalogName, XmlaNamespace.Rowset);
+            names[MeasureGroupConstants.CubeName] = XName.Get(MeasureGroupConstants.CubeName, XmlaNamespace.Rowset);
+            names[MeasureGroupConstants.MeasureGroupName] = XName.Get(MeasureGroupConstants.MeasureGroupName, XmlaNamespace.Rowset);
+            names[MeasureGroupConstants.MeasureGroupCaption] = XName.Get(MeasureGroupConstants.MeasureGroupCaption, XmlaNamespace.Rowset);
+            names[MeasureGroupConstants.Description] = XName.Get(MeasureGroupConstants.Description, XmlaNamespace.Rowset);
+            XNamesCache = names;
         }
 
         public MeasureGroup Deserialize(XNode node)

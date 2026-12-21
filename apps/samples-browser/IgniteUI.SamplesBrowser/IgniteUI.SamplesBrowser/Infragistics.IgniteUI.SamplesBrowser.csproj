@@ -84,7 +84,7 @@
     files. A `dotnet run` from this folder reads them in place.
   -->
   <PropertyGroup>
-    <SampleContent>App_Data\metadata\**;App_Data\northwind\**;HtmlSamples\**;AngularSamples\**;ReactSamples\**;TypeScriptSamples\**;data-files\**;data-files-ja\**;js\**;css\**;images\**;Scripts\**</SampleContent>
+    <SampleContent>App_Data\metadata\**;App_Data\northwind\**;HtmlSamples\**;AngularSamples\**;TypeScriptSamples\**;data-files\**;data-files-ja\**;js\**;css\**;images\**</SampleContent>
   </PropertyGroup>
   <ItemGroup Label="Sample content">
     <!-- Removed first: the SDK already includes the .json and .config files among them. -->
@@ -118,11 +118,11 @@
 
   <!--
     The client packages the app serves from node_modules (Program.cs), published at the same paths, so a
-    published app needs no npm: the product's en and ja files (not its debug folder), the dock manager, the
-    AngularJS directives and the SignalR client.
+    published app needs no npm: the product's en and ja files (not its debug folder), the dock manager and the
+    SignalR client.
   -->
   <ItemGroup Label="Client packages">
-    <Content Include="node_modules\@infragistics\ignite-ui-full\en\**;node_modules\@infragistics\ignite-ui-full\ja\**;node_modules\@infragistics\igniteui-dockmanager\**;node_modules\igniteui-angularjs\**;node_modules\@microsoft\signalr\dist\browser\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+    <Content Include="node_modules\@infragistics\ignite-ui-full\en\**;node_modules\@infragistics\ignite-ui-full\ja\**;node_modules\@infragistics\igniteui-dockmanager\**;node_modules\@microsoft\signalr\dist\browser\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
   </ItemGroup>
 
   <!-- The Infragistics header and footer: the ig-chrome snapshot the igniteui.com apps share (apps/shared/ig-chrome). -->

@@ -134,6 +134,10 @@ export const igniteCommands = {
         }
         clipboard.waiting = clipboard.waiting.filter((turn) => turn.owner !== owner);
     },
+    /** Moves the mouse out of the page, where it is over nothing; see parkPointer in ../input.js. */
+    igParkPointer({ page }) {
+        return page.mouse.move(-1, -1);
+    },
     /** Resolves a load request into ordered script and style sheet URLs; see sources.mjs. */
     igResolve(_context, request) {
         return resolve(request);
