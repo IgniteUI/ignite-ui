@@ -100,6 +100,10 @@ updates:
       - dependency-name: "jquery-3"
         versions:
           - ">=4.0.0"
+      # The jQuery typings the packages' typings are compiled with, one per line (build/check-typings.mjs).
+      - dependency-name: "types-jquery-*"
+        update-types:
+          - "version-update:semver-major"
       - dependency-name: "jquery-ui-1.13"
         versions:
           - ">=1.14.0"

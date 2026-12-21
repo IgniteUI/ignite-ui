@@ -227,6 +227,8 @@ jobs:
           NPM_TOKEN: ${{ secrets.PACKAGES_INFRAGISTICS_COM_NPM_TOKEN }}
       - run: npm ci
       - run: npm run build
+      # Compiles a small TypeScript project against the typings of both packages.
+      - run: npm run check:typings
 
   # The API extractor is self-contained (its own package.json, public dependencies only), so it needs
   # no private feed. Its tests run over fixtures; the lint job above covers its scripts.

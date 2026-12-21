@@ -157,7 +157,7 @@
 	*/
     $.widget("ui.igToolbar", $.ui.igWidget, {
         options: {
-            /* type="numeric" Set/Get the widget height.
+            /* type="number" Set/Get the widget height.
             ```
                  //Initialize
                 $(".selector").igToolbar({
@@ -172,7 +172,7 @@
             ```
             */
             height: null,
-            /* type="numeric" Set/Get the widget width.
+            /* type="number" Set/Get the widget width.
             ```
                 //Initialize
                 $(".selector").igToolbar({

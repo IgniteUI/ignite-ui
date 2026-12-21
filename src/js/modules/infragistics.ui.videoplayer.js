@@ -5250,7 +5250,7 @@
 			   var screen = $(".selector").igVideoPlayer("screenshot");
 			   ```
 			   paramType="number" min="0.0" max="1.0" optional="true" Specify scale factor between 0 and 1.
-			   returnType="canvasType" Returns HTML5 canvas element that represents the captured screenshot. */
+			   returnType="dom" Returns HTML5 canvas element that represents the captured screenshot. */
 			if (!scaleFactor || $.ig.util.getType(scaleFactor) !== "number") {
 				scaleFactor = 1;
 			}

@@ -13,6 +13,7 @@
 //   dist/RELEASE/debug   unminified files
 //   dist/RELEASE/en|ja   minified files and combined bundles, English and Japanese
 //   dist/TRIAL/en|ja     the same with the licensing module added
+//   dist/*/index.d.ts    the TypeScript typings, the same file for both packages (typings.mjs)
 //
 // Only those two folders are removed and written. `dist/` also holds the open-source package
 // (open-source-package.mjs) and what the pack scripts write; this build leaves them alone.
@@ -27,6 +28,7 @@ import { OPEN_SOURCE } from './open-source.mjs';
 import {
     concat, copy, minifyScripts, minifyStyles, resolveVersion, stamper, step, withDefaultLocale,
 } from './steps.mjs';
+import { createTypings, typingsInputs } from './typings.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
@@ -161,6 +163,16 @@ async function build() {
         minifyStyles(dest, sources);
     }
     step('Minified style sheets', styles.length + 5 + Object.keys(trialModuleStyles).length);
+
+    // 8. The TypeScript typings of both packages, from the API comments in the debug folder.
+    const typings = createTypings({ inputs: typingsInputs({ debug: DEBUG, xplat: XPLAT }), version });
+    for (const flavor of FLAVORS) {
+        writeText(`./dist/${flavor}/index.d.ts`, typings.text);
+    }
+    step('Typings', typings.widgets + typings.classes, 'types');
+    for (const [word, members] of typings.unknown) {
+        console.log(`  "${word}" is not a type, so any: ${members.join(', ')}`);
+    }
 
     const total = expand(FLAVORS.map((flavor) => `${flavor}/**/*`), { cwd: './dist/' }).length;
     console.log(`\nDone: ${total} files in dist/RELEASE and dist/TRIAL, ${((Date.now() - started) / 1000).toFixed(1)} s`);

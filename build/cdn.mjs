@@ -3,8 +3,8 @@
 //   npm run pack:cdn -- --version <version> [--out <folder>]
 //
 // After `npm run build -- --version <version>`. The layout is the one the old pipeline produced:
-//   <patch>/   the English licensed files (dist/RELEASE/en), with the TypeScript definitions of
-//              @types/ignite-ui in typings/. The old pipeline used its build counter; a pre-release adds
+//   <patch>/   the English licensed files (dist/RELEASE/en), with the TypeScript typings of the
+//              build (dist/RELEASE/index.d.ts) in typings/. The old pipeline used its build counter; a pre-release adds
 //              its label (0-beta.1/).
 //   latest/    the English trial files (dist/TRIAL/en)
 // The scripts and style sheets are gzipped under their own names, because the CDN serves them gzipped.
@@ -51,9 +51,7 @@ function addOutput(from, to) {
 
 addOutput('./dist/RELEASE/en', licensedFolder);
 addOutput('./dist/TRIAL/en', 'latest');
-for (const file of expand(['*.ts'], { cwd: './node_modules/@types/ignite-ui' })) {
-    files[`${licensedFolder}/typings/${file}`] = fs.readFileSync(path.join('./node_modules/@types/ignite-ui', file));
-}
+files[`${licensedFolder}/typings/index.d.ts`] = fs.readFileSync('./dist/RELEASE/index.d.ts');
 
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'IgniteUI_CDN_Files.zip'), zipSync(files, { level: 6 }));

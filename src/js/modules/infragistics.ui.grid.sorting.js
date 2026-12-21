@@ -1061,7 +1061,7 @@
 			eventArgument="ui.owner.grid" argType="object" Gets a reference to the grid.
 			eventArgument="ui.columnKey" argType="string" Gets the column key.
 			eventArgument="ui.direction" argType="string" Gets the sorting direction.
-			eventArgument="ui.expressions" argType="expressions" Gets the sorted expressions.
+			eventArgument="ui.expressions" argType="array" Gets the sorted expressions.
 			```
 				//Bind after initialization
 				$(document).on("%%WidgetNameLowered%%columnsorted", ".selector", function (evt, ui) {

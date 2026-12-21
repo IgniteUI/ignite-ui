@@ -1038,18 +1038,175 @@
     //  4. div
     //////////////////////////////////////////////////////////
 
+    /*
+        The igButton is a widget based on jQuery UI that renders a button with a label and up to two icons.
+        It can be created on a button, an a, a div, or an input of type button, submit or reset; an input shows no icons.
+        It triggers the events click, mouseover, mouseout, mousedown, mouseup, focus, blur and keydown, which are handled
+        as options or with the event name in lower case after the name of the widget, such as %%WidgetNameLowered%%click.
+        ```
+            $(".selector").%%WidgetName%%({
+                labelText: "Save",
+                click: function (evt) {
+                    //Handle the click
+                }
+            });
+        ```
+    */
     $.widget("ui.igButton", {
         options: {
+            /* type="string|number|null" Gets/Sets the width of the button.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    width: 100
+                });
+
+                //Get
+                var width = $(".selector").%%WidgetName%%("option", "width");
+
+                //Set
+                $(".selector").%%WidgetName%%("option", "width", "50%");
+            ```
+                string The width in any CSS unit, such as "100px" or "50%".
+                number The width in pixels.
+                null The button is as wide as its content.
+            */
 	        width: null,
+            /* type="string|number|null" Gets/Sets the height of the button.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    height: 40
+                });
+
+                //Get
+                var height = $(".selector").%%WidgetName%%("option", "height");
+
+                //Set
+                $(".selector").%%WidgetName%%("option", "height", "2em");
+            ```
+                string The height in any CSS unit, such as "40px" or "2em".
+                number The height in pixels.
+                null The button is as high as its content.
+            */
 	        height: null,
-	        link: { href: null, target: null, title: null },
+            /* type="object" Gets/Sets the page the button opens when it is clicked. On an a element these are its attributes.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    link: { href: "https://www.example.com", target: "_blank" }
+                });
+
+                //Get
+                var link = $(".selector").%%WidgetName%%("option", "link");
+
+                //Set
+                $(".selector").%%WidgetName%%("option", "link", { href: "https://www.example.com", target: "_blank" });
+            ```
+            */
+	        link: {
+                /* type="string|null" The address of the page. Without one the button opens no page. */
+                href: null,
+                /* type="string|null" Where the page opens. With "_blank" it opens in a new window, otherwise in the same one; an a element takes any value of the attribute. */
+                target: null,
+                /* type="string|null" The tooltip of the link. Used only on an a element. */
+                title: null
+            },
+            /* type="string" Gets/Sets the label of the button. It is rendered as HTML, so encode text that comes from users. When it is empty, the button keeps the text of its element; an input has no label then.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    labelText: "Save"
+                });
+
+                //Get
+                var labelText = $(".selector").%%WidgetName%%("option", "labelText");
+
+                //Set
+                $(".selector").%%WidgetName%%("option", "labelText", "Save");
+            ```
+            */
 	        labelText: "",
+            /* type="bool" Gets/Sets whether the label is positioned in the center of the button.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    centerLabel: true
+                });
+
+                //Get
+                var centerLabel = $(".selector").%%WidgetName%%("option", "centerLabel");
+
+                //Set
+                $(".selector").%%WidgetName%%("option", "centerLabel", false);
+            ```
+            */
 	        centerLabel: false,
+            /* type="object|null" Gets the CSS classes of the parts and states of the button. The classes given replace the default ones; the others stay. Can be set only at initialization.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    css: { buttonHoverClasses: "my-button-hover" }
+                });
+
+                //Get
+                var css = $(".selector").%%WidgetName%%("option", "css");
+            ```
+            */
 	        css: null,
+            /* type="bool" Gets/Sets whether the button has the styles of a button that shows only its icons.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    onlyIcons: true
+                });
+
+                //Get
+                var onlyIcons = $(".selector").%%WidgetName%%("option", "onlyIcons");
+
+                //Set
+                $(".selector").%%WidgetName%%("option", "onlyIcons", false);
+            ```
+            */
             onlyIcons: false,
-            icons: { primary: null, secondary: null },
+            /* type="object" Gets/Sets the icons of the button.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    icons: { primary: "ui-icon-disk" }
+                });
+
+                //Get
+                var icons = $(".selector").%%WidgetName%%("option", "icons");
+
+                //Set
+                $(".selector").%%WidgetName%%("option", "icons", { primary: "ui-icon-disk" });
+            ```
+            */
+            icons: {
+                /* type="string|null" The CSS class of the icon before the label. */
+                primary: null,
+                /* type="string|null" The CSS class of the icon after the label. */
+                secondary: null
+            },
 
 			// M.H. 12 May 2011 - fix bug 74763: add new option for title
+            /* type="string|bool" Gets/Sets the tooltip of the button.
+            ```
+                //Initialize
+                $(".selector").%%WidgetName%%({
+                    title: "Saves the changes"
+                });
+
+                //Get
+                var title = $(".selector").%%WidgetName%%("option", "title");
+
+                //Set
+                $(".selector").%%WidgetName%%("option", "title", false);
+            ```
+                string The text of the tooltip.
+                bool With false the button has no tooltip.
+            */
             title: false
 	    },
         _id: function (suffix) {
@@ -1140,6 +1297,12 @@
         },
 
         setTitle: function (title) {
+            /* Sets or removes the tooltip of the button, without changing the title option.
+            ```
+                $(".selector").%%WidgetName%%("setTitle", "Saves the changes");
+            ```
+                paramType="string|bool" The text of the tooltip, or false to remove it.
+            */
 
             // M.H. 12 May 2011 - fix bug 74763: add method setTitle - add/remove title attribute
             var e = this.element;
@@ -1152,6 +1315,12 @@
         },
 
         widget: function () {
+            /* Returns the element of the button.
+            ```
+                var button = $(".selector").%%WidgetName%%("widget");
+            ```
+                returnType="$" The element the widget was created on.
+            */
 		    return this.element;
 	    },
 
@@ -1575,6 +1744,11 @@
         /************** //Helper Functions *******************/
 
         destroy: function () {
+            /* Removes the button and restores the content and the attributes the element had before.
+            ```
+                $(".selector").%%WidgetName%%("destroy");
+            ```
+            */
             this._dettachEvents();
             this._rollbackInitValues();
 

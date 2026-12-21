@@ -13,6 +13,7 @@
   "scripts": {
     "build": "node build/build.mjs",
     "build:open-source": "node build/open-source-package.mjs",
+    "check:typings": "node build/check-typings.mjs",
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest --browser.headless=false",
@@ -26,9 +27,10 @@
     "@infragistics/ignite-ui-xplatform": "25.1.86",
     "@mswjs/interceptors": "^0.45.15",
     "@stylistic/eslint-plugin": "^6.1.0",
-    "@types/ignite-ui": "latest",
+    "@types/jquery": "^4.0.1",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.1",
+    "acorn": "^8.19.2",
     "clean-css": "^5.3.3",
     "eslint": "^10.16.0",
     "fflate": "^0.8.4",
@@ -47,6 +49,9 @@
     "playwright": "^1.65.2",
     "terser": "^5.51.4",
     "tinyglobby": "^0.2.17",
+    "types-jquery-1.9": "npm:@types/jquery@^1.10.45",
+    "types-jquery-3": "npm:@types/jquery@^3.5.34",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.1"
   }
 }

@@ -6144,7 +6144,7 @@ owner: this,
 				```
 					$(".selector").igCurrencyEditor("currencySymbol", "$");
 				```
-				paramType="sting" optional="true" New currency symbol.
+				paramType="string" optional="true" New currency symbol.
 				returnType="string" Current currency symbol. */
 			if (symbol) {
 				this.options.currencySymbol = symbol;
@@ -6395,7 +6395,7 @@ owner: this,
 				```
 				$(".selector").igPercentEditor("percentSymbol", "pc");
 				```
-				paramType="sting" optional="true" New percent symbol.
+				paramType="string" optional="true" New percent symbol.
 				returnType="string" Current percent symbol. */
 			if (symbol) {
 				this.options.percentSymbol = symbol;
