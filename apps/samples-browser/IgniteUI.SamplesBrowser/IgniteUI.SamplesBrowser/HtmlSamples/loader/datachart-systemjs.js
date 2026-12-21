@@ -2,6 +2,7 @@
 import 'igniteui/css/structure/modules/infragistics.ui.chart.css!'
 
 import 'igniteui/js/modules/infragistics.datachart_category.js'
+import 'igniteui/js/modules/infragistics.datachart_interactivity.js'
 import 'igniteui/js/modules/infragistics.ui.chart.js'
 import 'igniteui/js/modules/infragistics.ui.chartlegend.js'
             

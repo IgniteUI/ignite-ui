@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Text.RegularExpressions;
@@ -114,6 +116,20 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/TypeScriptSamples/..%5Cjs%5Cgrid/typescript.js")).StatusCode);
             // An unknown control was a NullReferenceException (500).
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/TypeScriptSamples/no-such-control/typescript.js")).StatusCode);
+        }
+
+        [TestMethod]
+        public async Task SystemJsSamplesGetTheirScripts()
+        {
+            // The loader's SystemJS samples loaded jspm_packages/system.js, which the site did not have (#2595). The page
+            // loads SystemJS, and its configuration the CSS plugin and the TypeScript that compiles the sample's modules.
+            using HttpClient client = Client(_english);
+            StringAssert.Contains(await client.GetStringAsync("/loader/datachart-systemjs"), "src=\"/Scripts/systemjs/system.js\"");
+            string config = await client.GetStringAsync("/HtmlSamples/loader/systemjs-config.js");
+            List<string> scripts = Regex.Matches(config, "\"(Scripts/[^\"]+)\"").Select(match => "/" + match.Groups[1].Value).Distinct().ToList();
+            CollectionAssert.AreEquivalent(new[] { "/Scripts/typescript/typescript.js", "/Scripts/systemjs-plugin-css/css.js" }, scripts);
+            foreach (string script in scripts.Prepend("/Scripts/systemjs/system.js"))
+                Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync(script)).StatusCode, script);
         }
 
         [TestMethod]

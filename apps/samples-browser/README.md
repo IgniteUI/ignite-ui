@@ -119,6 +119,11 @@ it from its content root (the project folder); only the folders above that hold 
   `/Scripts/signalr/`); the sample's script was changed from the ASP.NET SignalR 2 jQuery client, which ASP.NET
   Core does not support. Behind a proxy, WebSocket upgrades must be passed through (otherwise the client falls
   back to server-sent events or long polling).
+- **SystemJS.** loader/datachart-systemjs and loader/categorychart-systemjs load the product's modules with SystemJS
+  0.19 (`HtmlSamples/loader/systemjs-config.js`). SystemJS, its CSS plugin and TypeScript 1.8, which compiles the
+  samples' ES modules in the browser, come from npm packages (`systemjs`, `systemjs-plugin-css`, `typescript-1.8`) and
+  are served as `/Scripts/systemjs/`, `/Scripts/systemjs-plugin-css/` and `/Scripts/typescript/`. The product's modules
+  get the page's jQuery: a second copy would replace it.
 - **Documents.** The infragistics-excel, -word and -documents samples export with the `Infragistics.Web.Documents.*`
   packages (net7.0 assets; the patched SkiaSharp and System.Security.Cryptography.Pkcs are referenced directly
   because the packages ask for vulnerable versions). The PDF/XPS sample asks for the Meiryo font: the server
@@ -328,6 +333,8 @@ when it serves them (`Shared/Util/SampleStrings.cs`, `Application/SampleText.cs`
   the sample shows and those of `models.xml`, which win where both have a key;
 - the text answers of the samples' controllers under `/aspnet` (JSON, views) and of igUpload, the same way;
 - the files of `js/`, with `js.xml`;
+- a sample's own scripts, `HtmlSamples/{control}/*.js` (the modules of the SystemJS samples), with the strings of the
+  control and those of `models.xml`, as in the sample page;
 - text a controller writes into a file (the Excel, Word and PDF exports) does not pass through the app afterwards,
   so those controllers call `Localize("$$(key)")` (`using static IgniteUI.SamplesBrowser.Application.SampleText`).
 
@@ -341,8 +348,9 @@ dotnet publish -c Release -o <folder>
 
 The folder (about 250 MB) is self-contained apart from the ASP.NET Core 10 runtime: the app, the sample sources
 and metadata, the compiled TypeScript samples, the ig-chrome snapshot, and the client packages it serves from
-`node_modules` (the product's `en` and `ja` files, the dock manager, the AngularJS directives, the SignalR client),
-so the server needs no npm. Run it from that folder, one process per language:
+`node_modules` (the product's `en` and `ja` files, the dock manager, the AngularJS directives, the SignalR client,
+SystemJS with its CSS plugin and TypeScript 1.8), so the server needs no npm. Run it from that folder, one process
+per language:
 
 ```sh
 ASPNETCORE_ENVIRONMENT=Production Localization__Culture=en ASPNETCORE_URLS=http://localhost:5000 ./Infragistics.IgniteUI.SamplesBrowser
@@ -379,9 +387,10 @@ dotnet test Infragistics.IgniteUI.SamplesBrowser.slnx
 `IgniteUI.SamplesBrowser.Tests` has unit tests of the app's own code (the OData query options of the data
 service) and tests of the running app in memory (`WebApplicationFactory`, English and Japanese): the data service
 (JSON, JSONP, errors, per-visitor REST changes), search, sample pages, 404s and redirects, the samples'
-`$$(key)` strings (code viewer, `js/`, controller answers, the Excel export) and the jsFiddle page (its fields,
-URLs, Japanese resources and exclusions). Whether the fiddles run is checked by hand on jsFiddle; a fiddle made
-from a local site loads the data and the site's files from the public site. Pages of ASP.NET samples are not
+`$$(key)` strings (code viewer, `js/`, the samples' own scripts, controller answers, the Excel export), the scripts of
+the SystemJS samples and the jsFiddle page (its fields, URLs, Japanese resources and exclusions). Whether the fiddles
+run is checked by hand on jsFiddle; a fiddle made from a local site loads the data and the site's files from the
+public site. Pages of ASP.NET samples are not
 covered there: the app requests them from itself over HTTP, which needs a real server.
 A test of what only a real server checks runs the app on Kestrel instead (`UseKestrel(0)` and `StartServer()` on the
 factory, on a free local port): Kestrel refuses a write to an answer without a body, such as the 304 for a script

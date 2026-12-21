@@ -118,11 +118,12 @@
 
   <!--
     The client packages the app serves from node_modules (Program.cs), published at the same paths, so a
-    published app needs no npm: the product's en and ja files (not its debug folder), the dock manager and the
-    SignalR client.
+    published app needs no npm: the product's en and ja files (not its debug folder), the dock manager, the
+    SignalR client, and SystemJS, its CSS plugin and the TypeScript it compiles the loader samples' modules with.
   -->
   <ItemGroup Label="Client packages">
     <Content Include="node_modules\@infragistics\ignite-ui-full\en\**;node_modules\@infragistics\ignite-ui-full\ja\**;node_modules\@infragistics\igniteui-dockmanager\**;node_modules\@microsoft\signalr\dist\browser\**" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+    <Content Include="node_modules\systemjs\dist\system.js;node_modules\systemjs\dist\system.js.map;node_modules\systemjs-plugin-css\css.js;node_modules\typescript-1.8\lib\typescript.js" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
   </ItemGroup>
 
   <!-- The Infragistics header and footer: the ig-chrome snapshot the igniteui.com apps share (apps/shared/ig-chrome). -->
