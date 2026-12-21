@@ -17,7 +17,8 @@ Open an issue with one of the forms:
 
 A good bug report has the smallest code that shows the problem, the expected and the actual result, and the versions.
 
-Add the label of the control or area too (`grid`, `combo`, `themes`, …).
+Add the label of the control or area to the issue too (`grid`, `combo`, `themes`, …). A pull request gets these
+labels by itself (see [Changes](#changes)).
 
 ## Status labels
 
@@ -95,7 +96,9 @@ Every bug gets a `severity:` label. When in doubt, start with medium; a develope
    not.
 
 Remember the labels: `status: resolved` on the issue, once there is a pull request for every branch it applies to, and
-`status: awaiting-test` on the pull request.
+`status: awaiting-test` on the pull request. The labels of the controls and areas are set for you: a workflow
+(`label-pull-requests.yml`) adds them when the pull request is opened, from the files it changes. A pull request from
+a fork gets them when a maintainer runs that workflow for it.
 
 A pull request is merged when its checks pass, it is approved, and it has been tested and has `status: verified`.
 
