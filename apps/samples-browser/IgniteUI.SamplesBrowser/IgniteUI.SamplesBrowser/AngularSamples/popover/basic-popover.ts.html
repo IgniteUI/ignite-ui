@@ -4,7 +4,16 @@ import { BrowserModule } from '@angular/platform-browser';
 import { platformBrowserDynamic }	from '@angular/platform-browser-dynamic';
 
 declare var jQuery: any;
-declare var mapHelper;
+
+// The cities of the inputs, by their titles: latitude and longitude.
+const cities: { [title: string]: number[] } = {
+    "Sofia, Bulgaria": [42.6977, 23.3217],
+    "Cranbury, USA": [40.3134, -74.5202],
+    "Montevideo, Uruguay": [-34.9059, -56.1913],
+    "Southbank, Australia": [-37.8254, 144.9640],
+    "Tokyo, Japan": [35.6769, 139.7639],
+    "Uxbridge, United Kingdom": [51.5450, -0.4817]
+};
 
 @Component({
 selector: 'my-app',
@@ -63,11 +72,24 @@ export class AppComponent {
             animationDuration: 0,
             maxHeight: null,
             maxWidth: 250,
+            // A map of the city from OpenStreetMap's tiles, which need no key: the 256 x 256 tiles of zoom level 12 that
+            // cover a 250 x 250 view centered on the city (https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames),
+            // and the attribution OpenStreetMap asks for.
             contentTemplate: function () {
-                var location = $(this)[0].value ? $(this)[0].value : "Cranbury, USA";
-                var imgTemplate = "<img class='map' alt='${value}' src='https://dev.virtualearth.net/REST/V1/Imagery/Map/AerialWithLabels/${value}?mapSize=250,250&format=jpeg&key=${bingKey}'>";
-                var data = [{ value: location, bingKey: mapHelper.bingData() }];
-                return $.ig.tmpl(imgTemplate, data);
+                var city = cities[jQuery(this).attr("title")] || cities["Cranbury, USA"],
+                    zoom = 12, tileSize = 256, viewSize = 250, worldSize = tileSize * Math.pow(2, zoom),
+                    latitude = city[0] * Math.PI / 180,
+                    left = Math.round((city[1] + 180) / 360 * worldSize - viewSize / 2),
+                    top = Math.round((1 - Math.log(Math.tan(latitude) + 1 / Math.cos(latitude)) / Math.PI) / 2 * worldSize - viewSize / 2),
+                    tileTemplate = "<img alt='' src='https://tile.openstreetmap.org/${zoom}/${x}/${y}.png' style='left: ${left}px; top: ${top}px;' />",
+                    tiles = [], x: number, y: number;
+                for (y = Math.floor(top / tileSize); y * tileSize < top + viewSize; y++) {
+                    for (x = Math.floor(left / tileSize); x * tileSize < left + viewSize; x++) {
+                        tiles.push({ zoom: zoom, x: x, y: y, left: x * tileSize - left, top: y * tileSize - top });
+                    }
+                }
+                return "<div class='map'>" + jQuery.ig.tmpl(tileTemplate, tiles) + "<span class='mapMarker'></span></div>" +
+                    "<div class='mapAttribution'>&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank'>OpenStreetMap</a> contributors</div>";
 			},
             selectors: "[title]",
             showOn: "focus"

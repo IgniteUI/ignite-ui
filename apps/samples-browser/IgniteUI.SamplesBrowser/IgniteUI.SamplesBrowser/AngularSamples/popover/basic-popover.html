@@ -8,7 +8,6 @@
     <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
 </head>
 <body>
-    <script src="../../js/map-helper.js" type="text/javascript"></script>
     <my-app>Loading...</my-app>
     <!-- 1. Load libraries -->
     <script src="../../js/modernizr.min.js"></script>
@@ -34,6 +33,34 @@
 
         .mapsInput {
             width: 200px;
+        }
+
+        .map {
+            position: relative;
+            overflow: hidden;
+            width: 250px;
+            height: 250px;
+        }
+
+        .map img {
+            position: absolute;
+            max-width: none;
+        }
+
+        .mapMarker {
+            position: absolute;
+            left: 119px;
+            top: 119px;
+            width: 12px;
+            height: 12px;
+            box-sizing: border-box;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: #e41c24;
+        }
+
+        .mapAttribution {
+            font-size: 0.8em;
         }
 
         .spanText {
