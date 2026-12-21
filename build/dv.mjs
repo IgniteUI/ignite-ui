@@ -1,5 +1,5 @@
 // The build without the data visualization modules, which `npm run build` makes when their package is not installed,
-// and `npm run build:contributor` makes anyway: what it leaves out of the product, because it comes from
+// and `npm run build -- --without-dv` makes anyway: what it leaves out of the product, because it comes from
 // @infragistics/ignite-ui-xplatform. That package is on a private feed, so a contributor who works from a fork does
 // not have it.
 //
