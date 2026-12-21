@@ -16,7 +16,8 @@ namespace IgniteUI.SamplesBrowser.Application
 {
     /// <summary>
     /// The $$(key) strings (SampleStrings) in what the site sends besides the sample pages: the text answers of the
-    /// samples' controllers (/aspnet) and of igUpload, the scripts of js/, and the files the export samples build.
+    /// samples' controllers (/aspnet) and of igUpload, the scripts of js/ and the samples' own scripts, and the files
+    /// the export samples build.
     /// The MVC 5 build had written them into those source files for each language.
     /// </summary>
     public static class SampleText
@@ -114,6 +115,23 @@ namespace IgniteUI.SamplesBrowser.Application
             return Directory.EnumerateDirectories(fileSystem.MetadataDirectory)
                 .Select(Path.GetFileName)
                 .FirstOrDefault(name => name.Replace("-", "").Equals(segments[1], StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>
+        /// The control of a sample's own script, /HtmlSamples/{control}/{file}.js (the modules of the loader's SystemJS
+        /// samples), or null for any other request. The script gets that control's strings, as the sample's page does.
+        /// </summary>
+        public static string ControlOfSampleScript(HttpContext context)
+        {
+            string[] segments = (context.Request.Path.Value ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (segments.Length != 3 || !segments[0].Equals("HtmlSamples", StringComparison.OrdinalIgnoreCase)
+                || !segments[2].EndsWith(".js", StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            IFileSystem fileSystem = context.RequestServices.GetRequiredService<IFileSystem>();
+            return Directory.EnumerateDirectories(fileSystem.MetadataDirectory)
+                .Select(Path.GetFileName)
+                .FirstOrDefault(name => name.Equals(segments[1], StringComparison.OrdinalIgnoreCase));
         }
 
         private static bool IsUtf8Text(HttpResponse response)

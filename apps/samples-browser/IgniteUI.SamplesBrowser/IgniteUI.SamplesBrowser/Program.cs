@@ -175,12 +175,20 @@ void ServeFolder(IApplicationBuilder pipeline, string requestPath, string direct
 ServeFolder(app, "/igniteui/dockmanager", Path.Combine(nodeModules, "@infragistics", "igniteui-dockmanager"));
 // The ASP.NET Core SignalR client of grid/binding-real-time-data (was Scripts/jquery.signalR-1.1.4.min.js).
 ServeFolder(app, "/Scripts/signalr", Path.Combine(nodeModules, "@microsoft", "signalr", "dist", "browser"));
+// SystemJS 0.19, its CSS plugin and the TypeScript it compiles the ES modules with, for the loader's SystemJS samples
+// (HtmlSamples/loader/systemjs-config.js; they used to load them from a jspm_packages folder the site did not have).
+ServeFolder(app, "/Scripts/systemjs", Path.Combine(nodeModules, "systemjs", "dist"));
+ServeFolder(app, "/Scripts/systemjs-plugin-css", Path.Combine(nodeModules, "systemjs-plugin-css"));
+ServeFolder(app, "/Scripts/typescript", Path.Combine(nodeModules, "typescript-1.8", "lib"));
 app.UseWhen(context => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja",
     ja => ServeFolder(ja, "/igniteui", Path.Combine(clientFiles, "ja")));
 ServeFolder(app, "/igniteui", Path.Combine(clientFiles, "en"));
 
 // The $$(key) strings of the shared scripts (js.xml), which the MVC 5 build wrote into the files (SampleText).
 app.UseWhen(context => context.Request.Path.StartsWithSegments("/js"), js => js.UseSampleText(SampleText.ForSharedScripts));
+// And those of the samples' own scripts, which the page does not embed (the modules the SystemJS samples import).
+app.UseWhen(context => SampleText.ControlOfSampleScript(context) != null,
+    scripts => scripts.UseSampleText(context => SampleText.ForControl(context, SampleText.ControlOfSampleScript(context))));
 
 // The site's own static files. Only these folders are public (App_Data, Views, Controllers, … are not).
 foreach (string folder in new[] { "css", "js", "images", "HtmlSamples", "data-files", "data-files-ja", "AngularSamples", "TypeScriptSamples" })

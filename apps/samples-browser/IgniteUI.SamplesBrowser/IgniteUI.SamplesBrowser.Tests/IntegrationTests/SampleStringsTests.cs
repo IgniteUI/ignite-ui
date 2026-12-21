@@ -61,6 +61,17 @@ namespace IgniteUI.SamplesBrowser.Tests.IntegrationTests
         }
 
         [TestMethod]
+        public async Task SampleScriptsGetTheStrings()
+        {
+            // A module of the loader's SystemJS samples, which the sample page does not embed: the chart showed
+            // $$(Chart_title_energy_production). It gets the strings of its control, as the page does.
+            string en = await Get(_english, "/HtmlSamples/loader/datachart-systemjs.js");
+            StringAssert.Contains(en, "title: \"Energy Production Per Country\"");
+            Assert.IsFalse(en.Contains("$$("));
+            StringAssert.Contains(await Get(_japanese, "/HtmlSamples/loader/datachart-systemjs.js"), "title: \"国別エネルギー生産量\"");
+        }
+
+        [TestMethod]
         public async Task SharedScriptsAnswerABrowserThatHasThem()
         {
             // A browser that has a script asks whether it changed, and the answer is 304 without a body. Kestrel
