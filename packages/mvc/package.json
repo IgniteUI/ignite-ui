@@ -5,7 +5,7 @@
   "description": "Builds, packs and archives the ASP.NET MVC and ASP.NET Core wrappers of Ignite UI for jQuery",
   "repository": {
     "type": "git",
-    "url": "https://github.com/IgniteUI/igniteui-jquery.git",
+    "url": "https://github.com/IgniteUI/ignite-ui.git",
     "directory": "packages/mvc"
   },
   "scripts": {
