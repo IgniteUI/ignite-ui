@@ -58,15 +58,10 @@ describe('igDateEditor validator', () => {
                 return true;
             },
         });
-        try {
-            expect(editor.call('validator')).toBe(editor.element.data('igValidator'));
+        expect(editor.call('validator')).toBe(editor.element.data('igValidator'));
 
-            expect(editor.call('validate')).toBe(true);
+        expect(editor.call('validate')).toBe(true);
 
-            expect(validated).toBe(0);
-        } finally {
-            // Before the editor: with jQuery 1.9 the editor's destroy throws while a validator is on it (#2309).
-            editor.element.igValidator('destroy');
-        }
+        expect(validated).toBe(0);
     });
 });

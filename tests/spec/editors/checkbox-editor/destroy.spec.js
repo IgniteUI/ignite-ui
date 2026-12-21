@@ -1,6 +1,6 @@
 // igCheckboxEditor destroy: the page gets back the element the checkbox was created on, as it was.
 import { describe, expect, it } from 'vitest';
-import { fixture } from '#harness';
+import { fixture, track } from '#harness';
 import { createCheckbox, loadCheckboxEditor } from './checkbox-editor.js';
 
 const $ = await loadCheckboxEditor();
@@ -73,5 +73,28 @@ describe('igCheckboxEditor destroy', () => {
 
         expect(handlers(cb.element[0])).toEqual([]);
         expect(cb.element.children()).toHaveLength(0);
+    });
+
+    // #2309: until it was fixed, with jQuery 1.9 destroy threw while an igValidator the page created
+    // validated the checkbox, and the element was left out of the page. The validator shows its message
+    // with an igNotifier on the box, right after the box.
+    it.each([
+        ['input', 'element'], ['input', 'form'], ['span', 'element'], ['span', 'form'],
+    ])('gives back the <%s> in its place when an igValidator on the %s validates it', (tag, on) => {
+        const cb = createCheckbox({}, { tag, form: true });
+        const $form = cb.box().parent();
+        const next = $('<input type="text">').appendTo($form)[0];
+        if (on === 'element') {
+            track(cb.element, 'igValidator').igValidator({ required: true });
+        } else {
+            track($form, 'igValidator').igValidator({ fields: [{ selector: cb.element, required: true }] });
+        }
+        const element = cb.element[0];
+        expect(cb.box().next()[0]).toHaveClass('ui-ignotify');
+
+        expect(() => cb.call('destroy')).not.toThrow();
+
+        expect(element.outerHTML).toBe(`<${tag} id="${element.id}">${tag === 'input' ? '' : `</${tag}>`}`);
+        expect([...$form[0].childNodes]).toEqual([element, next]);
     });
 });

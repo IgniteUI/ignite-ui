@@ -867,13 +867,23 @@
 				this._valueInput.remove();
 			}
 			if (this.element.is("input")) {
-				this.element.unwrap().unwrap();
+				this._unwrapContainer(this.element.unwrap());
 			} else if (this.element.is("div")) {
 				this.element.empty();
 			} else if (this.element.is("span")) {
 				this.element.empty();
-				this.element.unwrap().unwrap();
+				this._unwrapContainer(this.element.unwrap());
 			}
+		},
+		_unwrapContainer: function (element) {
+			// element.unwrap() in the order of jQuery 3 and 4: the contents leave the container, its data is
+			// cleaned (its widgets are destroyed), then they take its place. jQuery 1.9 reads the container's
+			// next sibling before the cleanup and puts them back before it, but an igValidator's igNotifier on
+			// the container removes its message, that sibling, when it is destroyed (#2309)
+			var container = element.parent().not("body"),
+				contents = container.contents().detach();
+			$.cleanData(container);
+			container.replaceWith(contents);
 		},
 		_removeList: function () {
 			if (this._dropDownList) {
@@ -12123,10 +12133,10 @@ owner: this,
 				// The element is the value input: take off the handler of _setReadOnly (#2364)
 				this._valueInput.off("click.readonly");
 				this._editorInput.remove();
-				this.element.unwrap();
+				this._unwrapContainer(this.element);
 			} else if (this.element.is("span") && this._valueInput) {
 				this._valueInput.remove();
-				this.element.unwrap();
+				this._unwrapContainer(this.element);
 			}
 		},
 		_detachEvents: function () {
