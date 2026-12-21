@@ -115,11 +115,11 @@ in the same pull request. The root `README.md` is the public face of the product
   localization files of the commercial controls are the xplatform package's (see the comment in
   `build.mjs`). The bundle definitions in `build/bundles.mjs` are order-sensitive.
 - **Contributor build.** Forks have no access to the private feed. Without the xplatform package, `npm run build` says so
-  and builds the product without it and the combined files made of it; `npm run build:contributor`
-  (`build.mjs --without-dv`) does the same where the package is installed. It leaves only `dist/TRIAL`, so what it
+  and builds the product without it and the combined files made of it; `npm run build -- --without-dv`
+  does the same where the package is installed. It leaves only `dist/TRIAL`, so what it
   makes always has the trial watermark, and its `package.json` is private so that it cannot be published.
   `build/dv.mjs` names what is left out; any other missing file still fails the build. Where the package is installed,
-  CI runs `build:contributor` after the product build. Specs that need the package are listed in
+  CI runs the build with `--without-dv` after the product build. Specs that need the package are listed in
   `tests/harness/server/dv.mjs` and do not run when it is missing. On CI a missing package fails the build and the
   tests, as it means an expired token, except for a fork (its own runs and its pull requests here), which gets no
   secrets: `igniteui-ci.yml` then sets `WITHOUT_DV`, runs those fewer specs and only the build without the package,

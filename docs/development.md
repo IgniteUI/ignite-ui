@@ -120,7 +120,7 @@ npm run build                     # the product without them, into dist/TRIAL
 
 Without the data visualization package, `npm run build` says so and makes the English and Japanese trial files, which
 show the trial watermark on the page. It removes `dist/RELEASE`, where the full build puts the licensed files.
-`npm run build:contributor` makes the same where the package is installed, to see what a fork gets.
+`npm run build -- --without-dv` makes the same where the package is installed, to see what a fork gets.
 
 | | Without the data visualization modules |
 |---|---|

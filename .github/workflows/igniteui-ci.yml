@@ -246,7 +246,7 @@ jobs:
       - run: npm run build
       # The build without the private package, which `npm run build` makes for those who do not have it. Where the
       # package is installed this forces it; for a fork the build above was this one already.
-      - run: npm run build:contributor
+      - run: npm run build -- --without-dv
         if: ${{ env.WITHOUT_DV != 'true' }}
 
   # The API extractor is self-contained (its own package.json, public dependencies only), so it needs

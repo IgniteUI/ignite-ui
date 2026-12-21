@@ -2,7 +2,7 @@
 //
 //   npm run build                         uses the version in package.json, a placeholder (0.0.1)
 //   npm run build -- --version 25.1.100   stamps the given version, as a release build does
-//   npm run build:contributor             builds without the data visualization modules, trial only, even
+//   npm run build -- --without-dv         builds without the data visualization modules, trial only, even
 //                                         where they are installed
 //
 // An empty or malformed --version fails the build instead of falling back to package.json.
@@ -18,8 +18,8 @@
 //
 // The data visualization modules come from a private feed. When their package is not installed, as for those who
 // have no access to the feed, the build says so and builds without them: it leaves out what is made of them
-// (dv.mjs) and writes only dist/TRIAL, so nothing it makes is without the trial watermark. --without-dv, which
-// `npm run build:contributor` passes, does the same where the package is installed. On CI a missing package
+// (dv.mjs) and writes only dist/TRIAL, so nothing it makes is without the trial watermark. --without-dv does the
+// same where the package is installed, so that CI, which has it, checks that build too. On CI a missing package
 // fails the build instead: there it means that the token of the feed is missing or has expired. The exception is a
 // fork, which gets no token: the workflow sets WITHOUT_DV for it.
 //
