@@ -144,6 +144,13 @@ A page without a bundler maps `jquery`, and the short paths it uses, with an imp
 code inside is the minified code of the classic file. The build fails when a module would still read
 jQuery from a global. `infragistics.loader.js` and the unminified `debug` output have no ES modules.
 
+**Text.** A control's text in the language of the output is in its module, where the build merges it, so the ES
+module has it too. The barcode's text is the exception: its file is
+`modules/i18n/infragistics.ui.barcode-<language>.js` and no module has that name, so it is merged into nothing,
+and a page gets it from the combined language file or from the loader. The ES modules have neither, so the
+module the loader lists the text with, `modules/infragistics.barcode_core.js`, imports it. The build fails on a
+text file that no module carries and the loader lists with no script.
+
 **What the ES modules leave out.**
 
 - The Knockout extensions (`extensions/*knockout*`) have no ES modules. Knockout is published as a script only

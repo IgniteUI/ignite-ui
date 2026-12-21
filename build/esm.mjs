@@ -46,6 +46,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'acorn';
 import { analyze } from 'eslint-scope';
+import { pairNameFromLocale } from './bundles.mjs';
 import { expand, readText, writeText } from './fs-utils.mjs';
 
 const JQUERY_UI = './node_modules/jquery-ui/';
@@ -251,12 +252,14 @@ function undeclaredNames(code, file) {
  * @param {string} options.file The script's name, for error messages.
  * @param {(name: string) => string} options.resolve Turns an AMD dependency name, other than
  *   jQuery's, into the specifier to import.
+ * @param {string[]} [options.dependencies] Dependency names no wrapper of the script has. The
+ *   module imports them after the ones the wrappers name.
  * @param {string} [options.jquery="jquery"] The specifier jQuery is imported from.
  * @returns {{ code: string, imports: string[], lookups: string[] } | { needs: string }} The module,
  *   the specifiers it imports besides jQuery, and the names of the global jQuery lookups that were
  *   replaced. Or, for a script that gets no ES module, the library it needs (see NO_ES_MODULE).
  */
-export function toEsModule(code, { file, resolve, jquery = 'jquery' }) {
+export function toEsModule(code, { file, resolve, dependencies = [], jquery = 'jquery' }) {
     let ast;
     try {
         ast = parse(code, { ecmaVersion: 'latest', sourceType: 'script' });
@@ -280,16 +283,14 @@ export function toEsModule(code, { file, resolve, jquery = 'jquery' }) {
             edits.push({ start: statement.start, end: statement.end, text: '' });
         }
     }
-    for (const wrapper of wrappers) {
-        for (const name of wrapper.dependencies) {
-            if (JQUERY_NAMES.has(name)) {
-                continue;
-            }
-            const specifier = resolve(name);
-            if (specifier && !imports.includes(specifier)) {
-                imports.push(specifier);
-            }
+    const addImport = (name) => {
+        const specifier = JQUERY_NAMES.has(name) ? null : resolve(name);
+        if (specifier && !imports.includes(specifier)) {
+            imports.push(specifier);
         }
+    };
+    for (const wrapper of wrappers) {
+        wrapper.dependencies.forEach(addImport);
         const args = factoryArguments(wrapper, code, file);
         const { statement, factory } = wrapper;
         edits.push({
@@ -298,6 +299,7 @@ export function toEsModule(code, { file, resolve, jquery = 'jquery' }) {
             text: `(${code.slice(factory.start, factory.end)})(${args.join(', ')});`,
         });
     }
+    dependencies.forEach(addImport);
     edits.sort((a, b) => a.start - b.start);
 
     const lookups = [];
@@ -589,17 +591,58 @@ function writePackageExports({ root, languages, controls }) {
 }
 
 /**
+ * The text files of an output's language that no module carries, by the script that needs them.
+ *
+ * The text of a control is in its module: the build merges each text file of the output's language
+ * into the module it belongs to (buildLocaleMergePairs() in bundles.mjs). The barcode's text has no
+ * such module, because its file is infragistics.ui.barcode-<language>.js and its scripts are
+ * infragistics.barcode_*.js, so it is merged into a file that stays empty. A page gets that text
+ * from the combined language file or from the loader, which lists a text file with the script that
+ * needs it. ES modules have neither, so the module of that script imports the text.
+ *
+ * @param {object} options
+ * @param {string} options.language The language of the output (`en`, `ja`).
+ * @param {string[]} options.files The scripts of the output that are not empty.
+ * @param {object[]} options.table What readLoaderTable() returned.
+ * @param {string} options.file The loader's name, for error messages.
+ * @param {(script: string) => string | undefined} options.resolve The script of the output the
+ *   loader names.
+ * @returns {Map<string, string[]>}
+ */
+function textOutsideModules({ language, files, table, file, resolve }) {
+    const scripts = new Set(files);
+    const suffix = `-${language}.js`;
+    const needed = new Map();
+    for (const text of files) {
+        if (path.posix.dirname(text) !== 'modules/i18n' || !text.endsWith(suffix) ||
+            scripts.has(pairNameFromLocale(text, language))) {
+            continue;
+        }
+        const listed = `$localePath$/${path.posix.basename(text).slice(0, -suffix.length)}-$locale$.js`;
+        const script = table.find((entry) => entry.locale?.includes(listed))?.scripts?.[0];
+        const target = script && resolve(script.replace('$path$/', ''));
+        if (!target) {
+            throw new Error(`${text} is merged into no module, and the loader (${file}) lists it with no script ` +
+                'that needs it, so no ES module would carry this text.');
+        }
+        needed.set(target, [...(needed.get(target) ?? []), text]);
+    }
+    return needed;
+}
+
+/**
  * Writes the ES modules of one output (`dist/RELEASE/en`, …) to its `esm/` folder, from the
  * finished scripts in its `js/` folder.
  *
  * @param {object} options
  * @param {string} options.output The output folder, with a trailing slash.
+ * @param {string} options.language The language of the output (`en`, `ja`).
  * @param {{ dest: string, src: string[] }[]} options.bundles The combined files of this output.
  * @param {Set<string>} options.skip Names of scripts that are not valid JavaScript.
  * @param {Map<string, string>} options.jqueryUi What jqueryUiModules() returned.
  * @param {Map<string, object>} options.cache Converted scripts, shared between the outputs.
  */
-function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
+function writeOutput({ output, language, bundles, skip, jqueryUi, cache }) {
     const js = `${output}js/`;
     const esm = `${output}esm/`;
     // The loader adds script elements and the combined files repeat the modules; neither has a
@@ -618,6 +661,12 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
         const name = path.posix.basename(file).toLowerCase();
         byName.set(name, byName.has(name) ? null : file);
     }
+
+    const loader = `${js}infragistics.loader.js`;
+    const table = readLoaderTable(readText(loader), loader);
+    const texts = textOutsideModules({
+        language, files, table, file: loader, resolve: (script) => byPath.get(script.toLowerCase()),
+    });
 
     const lookups = new Set();
     // The scripts that get no ES module, each with the library it needs, and the scripts every
@@ -653,9 +702,12 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
             return relativeSpecifier(file, target);
         };
         const source = readText(js + file);
-        const key = `${file}\0${source}`;
+        // The text a script needs and does not carry, as dependencies of its own. They differ by
+        // output, so they are part of what a converted script is cached under.
+        const dependencies = (texts.get(file) ?? []).map((text) => relativeSpecifier(file, text));
+        const key = [file, ...dependencies, source].join('\0');
         if (!cache.has(key)) {
-            cache.set(key, { ...toEsModule(source, { file: js + file, resolve }), targets });
+            cache.set(key, { ...toEsModule(source, { file: js + file, resolve, dependencies }), targets });
         }
         const module = cache.get(key);
         if (module.needs) {
@@ -675,6 +727,11 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
         }
     }
     const modules = files.filter((file) => !leftOut.has(file));
+    const unplaced = [...texts.keys()].find((file) => leftOut.has(file));
+    if (unplaced) {
+        throw new Error(`${js}${unplaced} gets no ES module because it needs ${leftOut.get(unplaced)}, and it is ` +
+            `the one that would import ${texts.get(unplaced).join(', ')}.`);
+    }
     // toEsModule() fails on a lookup it does not know. One that is no longer found means the
     // sources changed, and the namespace root may not be the imported jQuery any more.
     const stale = GLOBAL_JQUERY_LOOKUPS.filter(({ name }) => !lookups.has(name));
@@ -699,9 +756,8 @@ function writeOutput({ output, bundles, skip, jqueryUi, cache }) {
     }
 
     // An entry point for every control the loader of this output offers.
-    const loader = `${js}infragistics.loader.js`;
     const controls = controlEntryPoints({
-        table: readLoaderTable(readText(loader), loader),
+        table,
         file: loader,
         regional: [...regional],
         // The loader names one script in another case than its file has
@@ -756,7 +812,7 @@ export async function buildEsModules({ packages, languages, bundles, skip, minif
             const output = `${root}${language}/`;
             const combined = Object.values(bundles.concat)
                 .filter((target) => target.src && target.dest.startsWith(`${output}js/`));
-            const written = writeOutput({ output, bundles: combined, skip, jqueryUi, cache });
+            const written = writeOutput({ output, language, bundles: combined, skip, jqueryUi, cache });
             result.files += written.count;
             result.leftOut += written.leftOut;
             controls.set(language, written.controls);

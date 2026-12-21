@@ -201,6 +201,18 @@ describe.runIf(esmLine)('ES module build, entry points of the controls', () => {
         expect(result).toEqual({ chosen: 'de', regional: 'de', currency: '€' });
     });
 
+    it('has the text of the barcode, which the build merges into no module', async () => {
+        // The text of a control is in its module. The barcode's is a file of its own, which a page
+        // gets from the combined language file or from the loader; here the barcode's module imports it.
+        const text = (path, language) => inFrame(`
+            const { default: $ } = await import(${specifier(path)});
+            const text = $.ig.locale[${JSON.stringify(language)}]?.Barcode;
+            report({ warning: text?.warningString, current: Boolean(text) && $.ig.Barcode.locale === text });`);
+
+        expect(await text('qr-code-barcode', 'en')).toEqual({ warning: 'Barcode warning: ', current: true });
+        expect(await text('ja/qr-code-barcode', 'ja')).toEqual({ warning: 'Barcode 警告: ', current: true });
+    });
+
     it('draws a chart from "/data-chart" alone', async () => {
         const result = await inFrame(`
             const { default: $ } = await import(${specifier('data-chart')});

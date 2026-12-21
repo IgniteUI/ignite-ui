@@ -396,11 +396,12 @@ function processLocaleFiles(config, locale) {
 }
 
 /**
- * Gets target file of locale
+ * Gets target file of locale: the module the text of a locale file is merged into. A locale file
+ * without such a module is merged into nothing (the barcode's; see build/esm.mjs).
  * @param {string} path Path of locale file
- * @param {string} locale Path of locale file
+ * @param {string} locale Locale of the file
  */
-function pairNameFromLocale(path, locale) {
+export function pairNameFromLocale(path, locale) {
     if (path.indexOf('/infragistics.shared') !== -1) {
         path = path.replace('infragistics.shared', 'infragistics.ui.shared');
     } else if (path.indexOf('/infragistics.ui.grid-') !== -1) {
