@@ -153,7 +153,7 @@
                 currentItem["LastName"] = db[i].LastName;
                 currentItem["City"] = db[i].City;
                 currentItem["Country"] = db[i].Country;
-                var orders = db[i].Orders.results.splice(0,10);
+                var orders = db[i].Orders.slice(0, 10);
                 for (var j = 0; j < 10; j++) {
                     orders[j].RecordsOrderDate = normalizeDate( orders[j].OrderDate );
                 }
