@@ -22,10 +22,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBundleConfig } from './bundles.mjs';
+import { buildEsModules } from './esm.mjs';
 import { copyFile, expand, readText, writeText } from './fs-utils.mjs';
 import { OPEN_SOURCE } from './open-source.mjs';
 import {
-    concat, copy, minifyScripts, minifyStyles, resolveVersion, stamper, step, withDefaultLocale,
+    concat, copy, minifyModule, minifyScripts, minifyStyles, resolveVersion, stamper, step,
+    withDefaultLocale,
 } from './steps.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -161,6 +163,20 @@ async function build() {
         minifyStyles(dest, sources);
     }
     step('Minified style sheets', styles.length + 5 + Object.keys(trialModuleStyles).length);
+
+    // 8. ES modules: the finished scripts of each output again as ES modules, in `esm/` next to
+    //    `js/`, with jQuery UI converted the same way, and an entry point for every control. The
+    //    packages get short paths to the entry points ("exports" in package.json). See build/esm.mjs.
+    const esModules = await buildEsModules({
+        packages: ['./dist/RELEASE/', './dist/TRIAL/'],
+        languages: ['en', 'ja'],
+        bundles,
+        skip: KNOWN_UNPARSABLE,
+        minify: minifyModule,
+    });
+    step('ES modules', esModules.files);
+    step('No ES module (they need Knockout)', esModules.leftOut);
+    step('Short paths to the controls', esModules.paths, 'paths');
 
     const total = expand(FLAVORS.map((flavor) => `${flavor}/**/*`), { cwd: './dist/' }).length;
     console.log(`\nDone: ${total} files in dist/RELEASE and dist/TRIAL, ${((Date.now() - started) / 1000).toFixed(1)} s`);

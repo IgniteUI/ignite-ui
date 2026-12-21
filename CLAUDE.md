@@ -138,6 +138,17 @@ in the same pull request. The root `README.md` is the public face of the product
   (`npm pack ignite-ui@<version>`): the file lists and the bytes must match, apart from the few places
   where a newer minifier writes the same code differently. The packages up to 25.1.3 have `0.0.1` in
   their scripts and `bower.json`; compare with a build made with `--version 0.0.1`.
+- **ES modules (prototype).** `build/esm.mjs` writes the finished scripts of each output again as ES
+  modules, to `esm/` next to `js/`. Only the UMD wrapper of a script is replaced. jQuery UI (MIT) is converted
+  the same way from the `jquery-ui` dependency into `esm/vendor/jquery-ui`; do not commit jQuery UI sources.
+  `esm/controls` has an entry point per control, generated from the loader's table, and the built
+  `package.json` gets `exports`: short paths (`./grid`, `./ja/grid`) and patterns that keep every existing
+  path resolving. The classic files must stay byte-identical. The build fails when a module would read
+  jQuery from a global, when the loader names a script that has no ES module, and when a short path would
+  take the place of an existing file. The Knockout extensions get no ES modules (`NO_ES_MODULE`: Knockout takes
+  jQuery from a global only), no module imports the English regional settings (`NOT_IMPORTED`: they would undo
+  another output's or the application's), and the CDN archive leaves `esm/` out. `docs/development.md` has the
+  reasons.
 - **Version stamping.** Source files carry `<build_number>` and `<year>` placeholders that the build
   replaces. Keep the placeholders in source. The version in the root `package.json` is a
   placeholder too (`0.0.1`); release builds pass the real one with `--version`.
@@ -168,7 +179,11 @@ in the same pull request. The root `README.md` is the public face of the product
 - **Tests.** The product uses Vitest in browser mode (Playwright, Chromium) against the sources,
   no build needed: `npx playwright install chromium` once, then `npm test`; `JQUERY=4|3|1.9|all` picks
   the jQuery line; the libraries the product works with (jsRender, Knockout) and the Knockout mapping
-  plugin some pages build their view models with are dev dependencies the harness loads. Specs are in `tests/spec`, helpers in `tests/harness` (imported as `#harness`), and
+  plugin some pages build their view models with are dev dependencies the harness loads. `JQUERY=4-esm` runs
+  the same specs, and those in `tests/spec/esm`, against the ES modules in `dist/` with jQuery 4's ES module:
+  it needs `npm run build` first, is not part of `all`, and CI does not run it. It leaves out the specs it cannot
+  run (Knockout, the loader, the combined files, data visualization internals): `NOT_FOR_ES_MODULES` in
+  `tests/harness/server/jquery.mjs`. Specs are in `tests/spec`, helpers in `tests/harness` (imported as `#harness`), and
   `tests/README.md` has the conventions, the pitfalls found so far and the rules the QUnit tests were ported by.
   Never change product code to make a test pass. Only a critical product
   defect, a regression (behaviour that used to work, for example on jQuery 3 but not on jQuery 4)
