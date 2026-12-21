@@ -60,8 +60,10 @@ placeholders stay: `0.0.1` in the root `package.json`, `<build_number>` in the s
 A release is started by **publishing a GitHub release**. Its tag is the product version, exactly: `25.2.3`, with no
 `v`.
 
-- Tick *Set as a pre-release* exactly when the version has a label. `npm-publish.yml` stops if the two disagree. The
-  licensed release does not get the setting and goes by the version alone.
+- Tick *Set as a pre-release* exactly when the version has a label. `npm-publish.yml` and
+  `trigger-licensed-release.yml` both stop if the two disagree, so such a release publishes nothing. The licensed
+  release itself does not get the setting and goes by the version alone, as both workflows do when they are run by
+  hand.
 - Create the tag on the commit to release, normally on `master`.
 - A draft release starts nothing; publishing it does.
 

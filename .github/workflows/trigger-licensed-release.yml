@@ -30,11 +30,21 @@ jobs:
       RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
     steps:
       # The tag goes into another repository's workflow, so only a version gets through: the same ones as
-      # parseVersion in packages/mvc/build/version.mjs accepts.
+      # parseVersion in packages/mvc/build/version.mjs accepts. "Set as a pre-release" must be ticked exactly when
+      # the version has a pre-release label (docs/release-process.md). npm-publish.yml stops on a release whose
+      # mark is wrong, so this workflow stops too: otherwise the licensed and trial packages would be published
+      # for a release whose open-source package is not.
       - name: Check the tag
+        env:
+          MARKED_AS_PRERELEASE: ${{ github.event.release.prerelease }} # empty when run by hand
         run: |
           if ! [[ "$RELEASE_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
             echo "::error::\"$RELEASE_TAG\" is not a version such as 25.2.3 or 25.2.0-beta.1."
+            exit 1
+          fi
+          if [[ "$RELEASE_TAG" == *-* ]]; then prerelease=true; else prerelease=false; fi
+          if [[ -n "$MARKED_AS_PRERELEASE" && "$MARKED_AS_PRERELEASE" != "$prerelease" ]]; then
+            echo "::error::The release is marked as a pre-release: $MARKED_AS_PRERELEASE, but for $RELEASE_TAG it must be $prerelease."
             exit 1
           fi
       # A token of the organization's GitHub App that can reach igniteui-actions and nothing else.
