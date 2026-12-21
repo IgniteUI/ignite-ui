@@ -31,6 +31,7 @@
 		// AMD. Register as an anonymous module.
 		define( [
 			"./infragistics.ui.pivot.shared",
+			"./infragistics.trial-watermark", // REMOVE_FROM_BUILD
 			"./infragistics.ui.combo"
 		], factory );
 	} else {

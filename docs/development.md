@@ -88,7 +88,7 @@ empty or malformed `--version` fails the build.
 |---|---|
 | `dist/RELEASE/debug` | Unminified files |
 | `dist/RELEASE/en`, `dist/RELEASE/ja` | Minified files and combined bundles; published as `@infragistics/ignite-ui-full` |
-| `dist/TRIAL/en`, `dist/TRIAL/ja` | The same with the licensing module added; published as `@infragistics/ignite-ui-trial` |
+| `dist/TRIAL/en`, `dist/TRIAL/ja` | The same with the trial watermark in `infragistics.ui.widget.js` and the core bundle; published as `@infragistics/ignite-ui-trial` |
 
 The build removes and writes only these two folders. Whatever else is in `dist/`, such as the open-source
 package or the packages of the pack scripts, stays as it is.

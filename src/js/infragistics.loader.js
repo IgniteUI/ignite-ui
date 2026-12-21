@@ -1295,6 +1295,7 @@ $.ig.dependencies = [
 		widget: "igGrid",
 		dependency: [
 			{ name: "igWidget" },
+			{ name: "modules/infragistics.trial-watermark.js" }, // REMOVE_FROM_BUILD
 			{ name: "regional" },
 			{ name: "igDataSource" },
 			{ name: "igTemplating" },
@@ -1651,6 +1652,7 @@ $.ig.dependencies = [
 		widget: "igPivotDataSelector",
 		dependency: [
 			{ name: "igPivotShared" },
+			{ name: "modules/infragistics.trial-watermark.js" }, // REMOVE_FROM_BUILD
 			{ name: "igCombo" },
 			{ name: "igTree" }
 			],
@@ -2185,6 +2187,7 @@ $.ig.dependencies = [
         widget: "igScheduler",
         dependency: [
             { name: "igWidget" },
+            { name: "modules/infragistics.trial-watermark.js" }, // REMOVE_FROM_BUILD
             { name: "_ig_ext_core" },
             { name: "_ig_ext_collections" },
             { name: "_ig_ext_collections_extended" },

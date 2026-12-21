@@ -1,6 +1,6 @@
 // Bundle definitions for the product build: which modules go into which combined file, and how
 // each file is prepared before it is combined. The lists are order-sensitive.
-import { expand } from './fs-utils.mjs';
+import { expand, readText } from './fs-utils.mjs';
 
 // The configuration created last; the locale processing functions read their own target from it.
 let current;
@@ -26,9 +26,10 @@ function buildLocaleBundles() {
  * Returns source files for the core bundle
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
  * @param {string} locale Locale name to combine in file (en|ja)
- * @param {bool} trial Add licensing file
+ * @param {bool} trial Take the base widget of the trial build, which has the watermark in it
  */
 export function coreBundle(rootPath, locale, trial) {
+    var widgetPath = trial ? `./dist/TRIAL/${locale}` : rootPath;
     var files = [
         `${rootPath}/js/i18n/infragistics-${locale}.js`,
         `${rootPath}/js/modules/infragistics.util.js`,
@@ -36,7 +37,7 @@ export function coreBundle(rootPath, locale, trial) {
         `${rootPath}/js/modules/infragistics.datasource.js`,
         `${rootPath}/js/modules/infragistics.templating.js`,
         `${rootPath}/js/modules/infragistics.templating.advanced.js`,
-        `${rootPath}/js/modules/infragistics.ui.widget.js`,
+        `${widgetPath}/js/modules/infragistics.ui.widget.js`,
         `${rootPath}/js/modules/infragistics.ui.shared.js`,
         `${rootPath}/js/modules/infragistics.ui.scroll.js`,
         `${rootPath}/js/modules/infragistics.ext_core.js`,
@@ -53,19 +54,14 @@ export function coreBundle(rootPath, locale, trial) {
     if (locale === 'ja') {
         files.push(`${rootPath}/js/modules/i18n/regional/infragistics.ui.regional-ja.js`);
     }
-    if (trial) {
-        files.push('./src/js/modules/licensing.js');
-    }
-
     return files;
 }
 
 /**
  * Returns source files for the LoB bundle
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
- * @param {bool} trial Add licensing file
  */
-function lobBundle(rootPath, trial) {
+function lobBundle(rootPath) {
     var files = [
         `${rootPath}/js/modules/infragistics.ui.combo.js`,
         `${rootPath}/js/modules/infragistics.ui.dialog.js`,
@@ -129,19 +125,14 @@ function lobBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.treegrid.resizing.js`,
     ];
 
-    if (trial) {
-        files.push('./src/js/modules/licensing.js');
-    }
-
     return files;
 }
 
 /**
  * Returns source files for the DV bundle
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
- * @param {bool} trial Add licensing file
  */
-export function dvBundle(rootPath, trial) {
+export function dvBundle(rootPath) {
     var files = [
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.dv_jquerydom.js`,
@@ -211,10 +202,6 @@ export function dvBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.zoombar.js`,
     ];
 
-    if (trial) {
-        files.push('./src/js/modules/licensing.js');
-    }
-
     return files;
 }
 
@@ -222,9 +209,8 @@ export function dvBundle(rootPath, trial) {
 /**
  * Returns source files for the Excel bundle
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
- * @param {bool} trial Add licensing file
  */
-function excelBundle(rootPath, trial) {
+function excelBundle(rootPath) {
     var files = [
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.xml.js`,
@@ -240,27 +226,18 @@ function excelBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.dv_interactivity.js`,
     ];
 
-    if (trial) {
-        files.push('./src/js/modules/licensing.js');
-    }
-
     return files;
 }
 
 /**
  * Returns source files for the Spreadsheet bundle
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
- * @param {bool} trial Add licensing file
  */
-function spreadsheetBundle(rootPath, trial) {
+function spreadsheetBundle(rootPath) {
     var files = [
         `${rootPath}/js/modules/infragistics.spreadsheet.js`,
         `${rootPath}/js/modules/infragistics.ui.spreadsheet.js`,
     ];
-
-    if (trial) {
-        files.push('./src/js/modules/licensing.js');
-    }
 
     return files;
 }
@@ -268,9 +245,8 @@ function spreadsheetBundle(rootPath, trial) {
 /**
  * Returns source files for the Scheduler bundle
  * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
- * @param {bool} trial Add licensing file
  */
-function schedulerBundle(rootPath, trial) {
+function schedulerBundle(rootPath) {
     var files = [
         `${rootPath}/js/modules/infragistics.ext_ui.js`,
         `${rootPath}/js/modules/infragistics.dv_core.js`,
@@ -282,53 +258,7 @@ function schedulerBundle(rootPath, trial) {
         `${rootPath}/js/modules/infragistics.ui.scheduler.js`,
     ];
 
-    if (trial) {
-        files.push('./src/js/modules/licensing.js');
-    }
-
     return files;
-}
-
-/**
- * Returns array of file pairs combining the original file with licensing.js
- * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
- * @param {bool} trial Add licensing file
- */
-function allModuleTrialFiles(rootPath) {
-    var files = expand(rootPath + '/*.js'),
-        pairs = {};
-
-    files = files.concat(expand(rootPath + '/../infragistics.loader.js'));
-    for (var i = 0; i < files.length; i++) {
-        if (files[i].indexOf('licensing') === -1) {
-            pairs[files[i]] = [
-                files[i],
-                './src/js/modules/licensing.js',
-            ];
-        }
-    }
-
-    return pairs;
-}
-
-/**
- * Returns array of file pairs combining the original file with licensing.css
- * @param {string} rootPath The root source path, like "./dist/RELEASE/debug"
- */
-function allCSSTrialFiles(rootPath) {
-    var files = expand(rootPath + '/*.css'),
-        pairs = {};
-
-    for (var i = 0; i < files.length; i++) {
-        if (files[i].indexOf('licensing') === -1) {
-            pairs[files[i]] = [
-                files[i],
-                './src/css/structure/modules/licensing.css',
-            ];
-        }
-    }
-
-    return pairs;
 }
 
 /**
@@ -415,8 +345,17 @@ function pairNameFromLocale(path, locale) {
  * @param {string} appendText Text to insert
  */
 function appendAfterAMDWraps(src, appendText) {
-    src = src.replace(/\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{/g, '$&' + appendText);
+    src = src.replace(/\(function\s*\(factory\)\s*\{[\s\S]*?\(function\s*\((\$?)\)\s*\{/g, (wrap) => wrap + appendText);
     return src;
+}
+
+/**
+ * Puts the trial watermark into the base widget, infragistics.ui.widget.js. The commercial controls load that module
+ * whichever way a page loads them, so the trial build needs the watermark nowhere else.
+ * @param {string} src Source text of the base widget
+ */
+export function addTrialWatermark(src) {
+    return appendAfterAMDWraps(src, '\n' + replaceAMDWraps(readText('./src/js/modules/infragistics.trial-watermark.js')));
 }
 
 /**
@@ -813,9 +752,6 @@ export function createBundleConfig() {
                     process: processLocaleFiles('controlsTrialLocale', 'en'),
                 },
             },
-            controlsTrialEn: {
-                files: allModuleTrialFiles('./dist/TRIAL/en/js/modules'),
-            },
             coretrialen: {
                 options: {
                 // Replace all AMD define statements with a single one at the top
@@ -875,7 +811,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/en/js/infragistics.lob.js',
-                src: lobBundle('./dist/RELEASE/debug', true),
+                src: lobBundle('./dist/RELEASE/debug'),
             },
             dvtrialen: {
                 options: {
@@ -908,7 +844,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/en/js/infragistics.dv.js',
-                src: dvBundle('./dist/RELEASE/debug', true),
+                src: dvBundle('./dist/RELEASE/debug'),
             },
             excelTrialEn: {
                 options: {
@@ -930,7 +866,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/en/js/infragistics.excel-bundled.js',
-                src: excelBundle('./dist/RELEASE/debug', true),
+                src: excelBundle('./dist/RELEASE/debug'),
             },
             spreadsheetTrialEn: {
                 options: {
@@ -953,7 +889,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/en/js/infragistics.spreadsheet-bundled.js',
-                src: spreadsheetBundle('./dist/RELEASE/debug', true),
+                src: spreadsheetBundle('./dist/RELEASE/debug'),
             },
             schedulerTrialEn: {
                 options: {
@@ -975,7 +911,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/en/js/infragistics.scheduler-bundled.js',
-                src: schedulerBundle('./dist/RELEASE/debug', true),
+                src: schedulerBundle('./dist/RELEASE/debug'),
             },
             controlsTrialJaLocale: {
                 files: buildLocaleMergePairs('ja', './dist/TRIAL/'),
@@ -983,9 +919,6 @@ export function createBundleConfig() {
                 // Process locale pairs
                     process: processLocaleFiles('controlsTrialJaLocale', 'ja'),
                 },
-            },
-            controlsTrialJa: {
-                files: allModuleTrialFiles('./dist/TRIAL/ja/js/modules'),
             },
             coreTrialJa: {
                 options: {
@@ -1046,7 +979,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/ja/js/infragistics.lob.js',
-                src: lobBundle('./dist/RELEASE/debug', true),
+                src: lobBundle('./dist/RELEASE/debug'),
             },
             dvTrialJa: {
                 options: {
@@ -1079,7 +1012,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/ja/js/infragistics.dv.js',
-                src: dvBundle('./dist/RELEASE/debug', true),
+                src: dvBundle('./dist/RELEASE/debug'),
             },
             excelTrialJa: {
                 options: {
@@ -1101,7 +1034,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/ja/js/infragistics.excel-bundled.js',
-                src: excelBundle('./dist/RELEASE/debug', true),
+                src: excelBundle('./dist/RELEASE/debug'),
             },
             spreadsheetTrialJa: {
                 options: {
@@ -1124,7 +1057,7 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/ja/js/infragistics.spreadsheet-bundled.js',
-                src: spreadsheetBundle('./dist/RELEASE/debug', true),
+                src: spreadsheetBundle('./dist/RELEASE/debug'),
             },
             schedulerTrialJa: {
                 options: {
@@ -1146,11 +1079,8 @@ export function createBundleConfig() {
                     footer: '});',
                 },
                 dest: './dist/TRIAL/ja/js/infragistics.scheduler-bundled.js',
-                src: schedulerBundle('./dist/RELEASE/debug', true),
+                src: schedulerBundle('./dist/RELEASE/debug'),
             },
-        },
-        cssmin: {
-            trialModules: allCSSTrialFiles('./dist/TRIAL/*/css/structure/modules'),
         },
     };
     current = config;

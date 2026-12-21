@@ -6,7 +6,7 @@
 //   node bundles.mjs <root of the repository>
 //
 // Output: { "en": { "infragistics.core.js": ["i18n/infragistics-en.js", "modules/infragistics.util.js", …] }, "ja": … },
-// with paths relative to js/. Only the release builds: the trial builds add the licensing module.
+// with paths relative to js/. Only the release builds: the trial builds add the watermark.
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 

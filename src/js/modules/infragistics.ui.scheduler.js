@@ -57,6 +57,7 @@
 		// AMD. Register as an anonymous module.
 		define([
 			"./infragistics.ui.widget",
+			"./infragistics.trial-watermark", // REMOVE_FROM_BUILD
 			"./infragistics.datasource",
 			"./infragistics.ui.scroll",
 			"./infragistics.scheduler.core",
