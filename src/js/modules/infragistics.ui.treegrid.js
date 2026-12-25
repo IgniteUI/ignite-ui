@@ -93,12 +93,12 @@
 			showExpansionIndicator: true,
 			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
 			Specifies the expansion indicator tooltip text.
-			Use option [locale.expandTooltipText](ui.igtreegrid#options:locale.expandTooltipText).
+			Use option [locale.expandTooltip](ui.igtreegrid#options:locale.expandTooltip).
 			*/
 			expandTooltipText: null,
 			/* @Removed@ type="string" This option has been removed as of 2017.2 Volume release.
 			Specifies the collapse indicator tooltip text.
-			Use option [locale.collapseTooltipText](ui.igtreegrid#options:locale.collapseTooltipText).
+			Use option [locale.collapseTooltip](ui.igtreegrid#options:locale.collapseTooltip).
 			*/
 			collapseTooltipText: null,
 			/* type="string" Unique identifier used in a self-referencing flat data source. Used with primaryKey to create a relationship among flat data sources.
@@ -306,15 +306,15 @@
 					//Initialize
 					$(".selector").%%WidgetName%%({
 						locale: {
-							expandTooltipText : "Click here to expand the row"
+							expandTooltip : "Click here to expand the row"
 						}
 					});
 
 					//Get
-					var collapseTooltip = $(".selector").%%WidgetName%%("option", "locale").expandTooltipText;
+					var expandTooltip = $(".selector").%%WidgetName%%("option", "locale").expandTooltip;
 				```
 				*/
-				expandTooltipText: undefined,
+				expandTooltip: undefined,
 				/* type="string" Specifies the collapse indicator tooltip text.
 				```
 					//Initialize
@@ -325,10 +325,10 @@
 					});
 
 					//Get
-					var collapseTooltip = $(".selector").%%WidgetName%%("option", "locale").collapseTooltipText;
+					var collapseTooltip = $(".selector").%%WidgetName%%("option", "locale").collapseTooltip;
 				```
 				*/
-				collapseTooltipText: undefined
+				collapseTooltip: undefined
 			},
 			/* type="continuous" Determines row virtualization mode. For igTreeGrid only continuous virtualization can be used.
 			```
