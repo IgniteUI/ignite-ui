@@ -37,6 +37,12 @@ ASP.NET Core wrappers (packages/mvc) adds an entry under "Unreleased" in the sam
 
 ### Added
 
+- npm packages: the scripts are also published as ES modules, in `esm` next to `js` (`en/esm`, `ja/esm`), for pages
+  and bundles that import jQuery 4 as an ES module and have no global `jQuery`. Every control has a short path:
+  `import '@infragistics/ignite-ui-full/grid'` loads igGrid with its features, `…/ja/grid` the same with the Japanese
+  resources. jQuery UI is included as ES modules. The Knockout extensions are not among the ES modules, because
+  Knockout needs a global `jQuery`: an application that uses them keeps loading the files in `js`. The files in
+  `js` and the paths to them are unchanged. (IgniteUI/igniteui-jquery#14)
 - jQuery 4: the controls, the loader and the Knockout extensions support jQuery 4, with jQuery UI 1.14, which
   jQuery 4 needs. They no longer use what jQuery 4 removed, such as `jQuery.trim`, `jQuery.camelCase`,
   `jQuery.type`, `jQuery.support.cors` and the array methods of jQuery objects, and they handle boolean attributes

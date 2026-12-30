@@ -21,6 +21,8 @@ const BUNDLES = {
 const CONTENT_TYPES = {
     '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
+    // The package.json of a built package, for its "exports".
+    '.json': 'application/json; charset=utf-8',
     '.png': 'image/png',
     '.gif': 'image/gif',
     '.jpg': 'image/jpeg',
@@ -36,6 +38,8 @@ export const RAW_PREFIXES = [...new Set([
     ...SOURCES.map(({ dir }) => `/${dir}/`),
     ...Object.values(JQUERY_LINES).flatMap((line) => Object.values(line).map((file) => `/${path.posix.dirname(file)}/`)),
     ...Object.values(LIBRARIES).map((file) => `/${path.posix.dirname(file)}/`),
+    // The build output, for the ES module line and the specs in tests/spec/esm.
+    '/dist/',
 ])];
 
 function serveRaw(request, response, next) {

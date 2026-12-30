@@ -8,8 +8,8 @@
 // JQUERY=4 (or 3, 1.9, a comma-separated list, or all) picks the jQuery line; see
 // tests/harness/server/jquery.mjs.
 import { playwright } from '@vitest/browser-playwright';
-import { defineConfig } from 'vitest/config';
-import { selectJQueryLines } from './tests/harness/server/jquery.mjs';
+import { configDefaults, defineConfig } from 'vitest/config';
+import { excludedSpecs, selectJQueryLines } from './tests/harness/server/jquery.mjs';
 import { igniteCommands, igniteTestServer } from './tests/harness/server/plugin.mjs';
 
 export default defineConfig({
@@ -44,6 +44,8 @@ export default defineConfig({
             test: {
                 name: `jquery-${line}`,
                 provide: { jquery: line },
+                // The ES module line leaves out the specs it cannot run; see jquery.mjs.
+                ...(excludedSpecs(line).length ? { exclude: [...configDefaults.exclude, ...excludedSpecs(line)] } : {}),
             },
         })),
         coverage: {
